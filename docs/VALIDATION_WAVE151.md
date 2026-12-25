@@ -2,7 +2,7 @@
 
 - **Référence Blender** : `Blender 5.2.2 LTS` (`d13f752e3b9c4f8c261cda552b1021f8bcc0382c`)
 - **Date** : 2026-12-24
-- **Périmètre** : `102` opérateurs réels en pur Rust (`#![forbid(unsafe_code)]`) dans [ops_wave151.rs](../crates/aether_mcp/src/ops_wave151.rs), [ops_wave151_prefs_ext.rs](../crates/aether_mcp/src/ops_wave151_prefs_ext.rs), [ops_wave151_file_ui.rs](../crates/aether_mcp/src/ops_wave151_file_ui.rs), réutilisant le vrai `TextBuffers` d'[ops_wave82.rs](../crates/aether_mcp/src/ops_wave82.rs) (sans duplication, avec confinement strict dans `repo_root` bloquant chemins absolus et traversées `..`) :
+- **Périmètre** : `102` opérateurs réels en pur Rust (`#![forbid(unsafe_code)]`) dans [ops_wave151.rs](file:///<AETHER_ROOT>/crates/aether_mcp/src/ops_wave151.rs), [ops_wave151_prefs_ext.rs](file:///<AETHER_ROOT>/crates/aether_mcp/src/ops_wave151_prefs_ext.rs), [ops_wave151_file_ui.rs](file:///<AETHER_ROOT>/crates/aether_mcp/src/ops_wave151_file_ui.rs), réutilisant le vrai `TextBuffers` d'[ops_wave82.rs](file:///<AETHER_ROOT>/crates/aether_mcp/src/ops_wave82.rs) (sans duplication, avec confinement strict dans `repo_root` bloquant chemins absolus et traversées `..`) :
   - `extensions.*` (`23`) : registre local de paquets, marquage/obsolescence/désinstallation, verrouillage/rafraîchissement local de dépôts, drapeau `allow_online` sans accès réseau sortant réel, tags, thèmes.
   - `preferences.*` (`24`) : add-ons, chemins `autoexec`, dépôts, keyconfigs (détection de conflits + export/import JSON confiné), studio lights, filtres, thème par défaut.
   - `file.*` (`19`) : navigation réelle confinée (`edit_directory_path`, `parent`, `previous`, `next`, `refresh`, `hidedot`, `start_filter`), `directory_new` réel, sélection, tri, numérotation.

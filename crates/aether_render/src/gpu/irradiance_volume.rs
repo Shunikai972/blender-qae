@@ -202,6 +202,56 @@ fn pack_vec4(data: &[[f32; 4]]) -> Vec<u8> {
     out
 }
 
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn encode_irradiance_pass(
+    device: &wgpu::Device,
+    enc: &mut wgpu::CommandEncoder,
+    volume: &IrradianceVolume,
+    width: u32,
+    height: u32,
+    alpha: f32,
+    depth_reject: f32,
+    pd_buf: &wgpu::Buffer,
+    n_buf: &wgpu::Buffer,
+    h_buf: &wgpu::Buffer,
+    out_buf: &wgpu::Buffer,
+) {
+    let mut ub = [0u8; 64];
+    for (slot, val) in [(0, width), (4, height), (8, volume.dims[0]), (12, volume.dims[1]), (16, volume.dims[2]), (20, 0)] {
+        ub[slot..slot + 4].copy_from_slice(&val.to_le_bytes());
+    }
+    ub[24..28].copy_from_slice(&alpha.to_le_bytes());
+    ub[28..32].copy_from_slice(&depth_reject.to_le_bytes());
+    for k in 0..3 {
+        ub[32 + k * 4..36 + k * 4].copy_from_slice(&volume.bounds_min[k].to_le_bytes());
+        ub[48 + k * 4..52 + k * 4].copy_from_slice(&volume.bounds_max[k].to_le_bytes());
+    }
+    let u_buf = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
+        label: Some("irr_u"), contents: &ub, usage: wgpu::BufferUsages::UNIFORM,
+    });
+    let pr_buf = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
+        label: Some("irr_pr"), contents: &volume.pack_probes(), usage: wgpu::BufferUsages::STORAGE,
+    });
+    static PIPE: std::sync::OnceLock<wgpu::ComputePipeline> = std::sync::OnceLock::new();
+    let pipeline = super::cached_compute_pipeline(&PIPE, device, "irr_pipe", IRRADIANCE_VOL_WGSL);
+    let bgl = pipeline.get_bind_group_layout(0);
+    let bg = device.create_bind_group(&wgpu::BindGroupDescriptor {
+        label: Some("irr_bg"), layout: &bgl,
+        entries: &[
+            wgpu::BindGroupEntry { binding: 0, resource: u_buf.as_entire_binding() },
+            wgpu::BindGroupEntry { binding: 1, resource: pr_buf.as_entire_binding() },
+            wgpu::BindGroupEntry { binding: 2, resource: pd_buf.as_entire_binding() },
+            wgpu::BindGroupEntry { binding: 3, resource: n_buf.as_entire_binding() },
+            wgpu::BindGroupEntry { binding: 4, resource: h_buf.as_entire_binding() },
+            wgpu::BindGroupEntry { binding: 5, resource: out_buf.as_entire_binding() },
+        ],
+    });
+    let mut pass = enc.begin_compute_pass(&Default::default());
+    pass.set_pipeline(pipeline);
+    pass.set_bind_group(0, &bg, &[]);
+    pass.dispatch_workgroups(width.div_ceil(8), height.div_ceil(8), 1);
+}
+
 /// Evaluate trilinear multi-probe irradiance with depth-aware temporal blending on Vulkan GPU.
 /// Each entry of `history_rgb_depth` and output is `[r, g, b, depth]` (`depth <= 0` marks empty/reset).
 pub fn run_gpu_irradiance_volume(
@@ -219,23 +269,6 @@ pub fn run_gpu_irradiance_volume(
         return Err("Mismatched irradiance volume buffer dimensions".into());
     }
     let (device, queue, _) = vulkan_device()?;
-    let mut ub = [0u8; 64];
-    for (slot, val) in [(0, width), (4, height), (8, volume.dims[0]), (12, volume.dims[1]), (16, volume.dims[2]), (20, 0)] {
-        ub[slot..slot + 4].copy_from_slice(&val.to_le_bytes());
-    }
-    ub[24..28].copy_from_slice(&alpha.to_le_bytes());
-    ub[28..32].copy_from_slice(&depth_reject.to_le_bytes());
-    for k in 0..3 {
-        ub[32 + k * 4..36 + k * 4].copy_from_slice(&volume.bounds_min[k].to_le_bytes());
-        ub[48 + k * 4..52 + k * 4].copy_from_slice(&volume.bounds_max[k].to_le_bytes());
-    }
-
-    let u_buf = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
-        label: Some("irr_u"), contents: &ub, usage: wgpu::BufferUsages::UNIFORM,
-    });
-    let pr_buf = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
-        label: Some("irr_pr"), contents: &volume.pack_probes(), usage: wgpu::BufferUsages::STORAGE,
-    });
     let pd_buf = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
         label: Some("irr_pd"), contents: &pack_vec4(pos_depth), usage: wgpu::BufferUsages::STORAGE,
     });
@@ -252,27 +285,8 @@ pub fn run_gpu_irradiance_volume(
     let read_buf = device.create_buffer(&wgpu::BufferDescriptor {
         label: Some("irr_read"), size: byte_len, usage: wgpu::BufferUsages::MAP_READ | wgpu::BufferUsages::COPY_DST, mapped_at_creation: false,
     });
-    static PIPE: std::sync::OnceLock<wgpu::ComputePipeline> = std::sync::OnceLock::new();
-    let pipeline = super::cached_compute_pipeline(&PIPE, &device, "irr_pipe", IRRADIANCE_VOL_WGSL);
-    let bgl = pipeline.get_bind_group_layout(0);
-    let bg = device.create_bind_group(&wgpu::BindGroupDescriptor {
-        label: Some("irr_bg"), layout: &bgl,
-        entries: &[
-            wgpu::BindGroupEntry { binding: 0, resource: u_buf.as_entire_binding() },
-            wgpu::BindGroupEntry { binding: 1, resource: pr_buf.as_entire_binding() },
-            wgpu::BindGroupEntry { binding: 2, resource: pd_buf.as_entire_binding() },
-            wgpu::BindGroupEntry { binding: 3, resource: n_buf.as_entire_binding() },
-            wgpu::BindGroupEntry { binding: 4, resource: h_buf.as_entire_binding() },
-            wgpu::BindGroupEntry { binding: 5, resource: out_buf.as_entire_binding() },
-        ],
-    });
     let mut enc = device.create_command_encoder(&Default::default());
-    {
-        let mut pass = enc.begin_compute_pass(&Default::default());
-        pass.set_pipeline(&pipeline);
-        pass.set_bind_group(0, &bg, &[]);
-        pass.dispatch_workgroups(width.div_ceil(8), height.div_ceil(8), 1);
-    }
+    encode_irradiance_pass(&device, &mut enc, volume, width, height, alpha, depth_reject, &pd_buf, &n_buf, &h_buf, &out_buf);
     enc.copy_buffer_to_buffer(&out_buf, 0, &read_buf, 0, byte_len);
     queue.submit(Some(enc.finish()));
     let slice = read_buf.slice(..);

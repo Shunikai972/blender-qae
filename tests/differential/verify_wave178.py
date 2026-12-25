@@ -57,7 +57,15 @@ def render_case(out_path, kind, env_path):
         bg = w.node_tree.nodes.new("ShaderNodeBackground")
         bg.inputs["Strength"].default_value = 1.5
         te = w.node_tree.nodes.new("ShaderNodeTexEnvironment")
-        te.image = bpy.data.images.load(env_path)
+        # Construct linear float32 image directly in memory (Blender 5.2.2 EXR loader tags
+        # loaded EXR as 'sRGB' which alters texel values, and changing colorspace after load wipes buffers).
+        eimg = bpy.data.images.new("EnvLin", width=4, height=2, alpha=True, float_buffer=True)
+        vals = [
+            [0.4, 0.2, 0.1, 1.0], [0.1, 0.8, 0.2, 1.0], [0.9, 0.1, 0.1, 1.0], [0.2, 0.2, 0.9, 1.0],
+            [0.8, 0.6, 0.2, 1.0], [0.2, 1.2, 0.6, 1.0], [1.6, 0.3, 0.2, 1.0], [0.3, 0.5, 1.4, 1.0],
+        ]
+        eimg.pixels[:] = [c for px in vals for c in px]
+        te.image = eimg
         w.node_tree.links.new(te.outputs["Color"], bg.inputs["Color"])
         w.node_tree.links.new(bg.outputs["Background"], wo.inputs["Surface"])
         bpy.ops.object.camera_add(location=(0, -6, 0))

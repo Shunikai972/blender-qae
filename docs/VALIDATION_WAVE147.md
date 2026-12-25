@@ -2,7 +2,7 @@
 
 - **Référence Blender** : `Blender 5.2.2 LTS` (`d13f752e3b9c4f8c261cda552b1021f8bcc0382c`)
 - **Date** : 2026-12-24
-- **Périmètre** : `25` opérateurs (`21 console.*`, `3 script.*`, `1 text.run_script`) implémentés dans [ops_wave147.rs](../crates/aether_mcp/src/ops_wave147.rs) suite à la demande explicite de l'utilisateur.
+- **Périmètre** : `25` opérateurs (`21 console.*`, `3 script.*`, `1 text.run_script`) implémentés dans [ops_wave147.rs](file:///<AETHER_ROOT>/crates/aether_mcp/src/ops_wave147.rs) suite à la demande explicite de l'utilisateur.
   - Exécution strictement restreinte au parseur sûr pur Rust `aether_python::parse_safe_bpy_script` (zéro shell/OS arbitraire) : `import os`, `eval(`, `exec(`, `open(`, `__import__`, `subprocess`, `socket`, et toute traversée de chemin hors `repo_root` sont refusés.
   - `console.*` gère un vrai REPL à état complet (`input`, `cursor`, `selection`, `history`, `scrollback`, `clipboard`, `autocomplete` branché sur `operators_cache`).
   - `script.reload` recharge réellement `mapping/operators.json`.

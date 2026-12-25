@@ -1,0 +1,56 @@
+{
+  "wave": 198,
+  "blender": "5.2.2 LTS d13f752e3b9c",
+  "passed": 3,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "cycles_vulkan_chiang_color_sun",
+      "passed": true,
+      "max_err": 5.341552515081283e-06,
+      "tol": 0.04,
+      "blender": [
+        0.5790327116847038,
+        0.559082631021738,
+        0.517159428447485
+      ],
+      "aether": [
+        0.5790358,
+        0.5590864,
+        0.51716477
+      ]
+    },
+    {
+      "name": "cycles_vulkan_chiang_melanin_hdri_coat",
+      "passed": true,
+      "max_err": 0.0006776526112985681,
+      "tol": 0.04,
+      "blender": [
+        0.17251148261129856,
+        0.09779706643894315,
+        0.028443370247259736
+      ],
+      "aether": [
+        0.17183383,
+        0.09744888,
+        0.028063253
+      ]
+    },
+    {
+      "name": "cycles_vulkan_chiang_absorption_backlit_point",
+      "passed": true,
+      "max_err": 0.00024769498586652006,
+      "tol": 0.04,
+      "blender": [
+        2.8311051949858665,
+        1.144864022731781,
+        0.22706837626174092
+      ],
+      "aether": [
+        2.8308575,
+        1.1447641,
+        0.22704877
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "wave": 199,
+  "task": "G-7 sparse OpenVDB GPU streaming",
+  "blender": "5.2.2 LTS d13f752e3b9c",
+  "passed": 8,
+  "failed": 0,
+  "footprint": {
+    "active_voxels": 68719477253,
+    "tiles": 3,
+    "leaves": 2,
+    "scalar_source_bytes": 4571,
+    "scalar_gpu_bytes": 4768,
+    "vector_gpu_bytes": 12960
+  },
+  "checks": [
+    {
+      "name": "sparse_active_count_68b",
+      "passed": true,
+      "max_err": 0.0,
+      "tol": 0.0,
+      "detail": {
+        "active_voxels": 68719477253,
+        "scalar_gpu_bytes": 4768,
+        "vector_gpu_bytes": 12960
+      }
+    },
+    {
+      "name": "sparse_scalar_idx_gpu_vs_blender",
+      "passed": true,
+      "max_err": 2.1438598629686112e-07,
+      "tol": 1e-05
+    },
+    {
+      "name": "sparse_vector_idx_gpu_vs_blender",
+      "passed": true,
+      "max_err": 2.1438598629686112e-07,
+      "tol": 1e-05
+    },
+    {
+      "name": "sparse_scalar_world_affine_gpu",
+      "passed": true,
+      "max_err": 2.1438598629686112e-07,
+      "tol": 1e-05
+    },
+    {
+      "name": "sparse_cpu_gpu_exact_parity",
+      "passed": true,
+      "max_err": 0.0,
+      "tol": 0.0
+    },
+    {
+      "name": "sparse_budgets_and_frustum_rejected",
+      "passed": true,
+      "max_err": 0.0,
+      "tol": 0.0,
+      "detail": {
+        "gpu_bytes": true,
+        "tiles": true,
+        "leaves": true,
+        "frustum": true
+      }
+    },
+    {
+      "name": "sparse_raymarch_active_tile_beer_lambert",
+      "passed": true,
+      "max_err": 5.132809505759006e-07,
+      "tol": 0.03,
+      "detail": {
+        "ray_active": [
+          0.6554866,
+          0.49161494,
+          0.3277433,
+          0.18064162
+        ],
+        "expected_trans": 0.18064213328095058
+      }
+    },
+    {
+      "name": "sparse_raymarch_inactive_tile_transparent",
+      "passed": true,
+      "max_err": 0.0,
+      "tol": 1e-06,
+      "detail": {
+        "ray_inactive": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

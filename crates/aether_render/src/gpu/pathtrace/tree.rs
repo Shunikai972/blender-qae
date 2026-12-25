@@ -208,7 +208,32 @@ fn compile_tree_multi(
                 String::new()
             }
             K::BsdfHair{offset}=>{
-                result=Some(format!("surf({},{},{},0.0,11u,{},{nrm_in})",col!("Color",[1.;3]),val!("Offset",*offset),val!("RoughnessU",0.1),val!("RoughnessV",1.0)));
+                let is_chiang = [
+                    "Radial Roughness", "Roughness", "Melanin", "Melanin Redness", "Tint",
+                    "Coat", "IOR", "Parametrization", "Hair H", "Tangent",
+                ].iter().any(|k| links[i].contains_key(k));
+                if is_chiang {
+                    let c = col!("Color", [0.8; 3]);
+                    let r_long = val!("Roughness", 0.3);
+                    let r_rad = val!("Radial Roughness", 0.3);
+                    let ior_h = val!("IOR", 1.55);
+                    let coat_h = val!("Coat", 0.0);
+                    let tint_h = col!("Tint", [1.0; 3]);
+                    let h_off = val!("Hair H", 2.0);
+                    let mel = val!("Melanin", 0.8);
+                    let mel_r = val!("Melanin Redness", 1.0);
+                    let off_a = val!("Offset", *offset);
+                    let param = val!("Parametrization", 0.0);
+                    let tang_h = if links[i].contains_key("Tangent") {
+                        col!("Tangent", [0.0; 3])
+                    } else {
+                        used.insert("Tangent");
+                        "vec3f(0.0)".to_string()
+                    };
+                    result = Some(format!("Surface({c},{r_long},{r_rad},0.0,16u,max(1.01,{ior_h}),{nrm_in},{coat_h},0.03,1.5,0.0,{tint_h},0.5,{mel},{mel_r},0.0,0.5,vec3f(1.0),{h_off},1.0,vec3f(-1.0),vec3f(1.0),0.0,1.33,vec3f(1.0),0.0,{off_a},{param},0.0,1.0,1.4,vec3f(0.0),{tang_h})"));
+                } else {
+                    result=Some(format!("surf({},{},{},0.0,11u,{},{nrm_in})",col!("Color",[1.;3]),val!("Offset",*offset),val!("RoughnessU",0.1),val!("RoughnessV",1.0)));
+                }
                 String::new()
             }
             K::VolumeAbsorption{density}|K::VolumeScatter{density,..}|K::VolumePrincipled{density}=>{
@@ -293,6 +318,8 @@ fn compile_tree_multi(
                 let thin_wall=val!("Thin Wall",0.0);
                 let mix_w=val!("Weight",1.0);
                 let sss_ior=val!("Subsurface IOR",1.4);
+                let sss_skin=val!("Subsurface Skin",0.0);
+                let sss_ior_enc=format!("select(max(1.01,{sss_ior}),-max(1.01,{sss_ior}),{sss_skin}>0.5)");
                 let coat_nrm=if links[i].contains_key("Coat Normal"){
                     col!("Coat Normal",[0.0;3])
                 }else{
@@ -305,7 +332,7 @@ fn compile_tree_multi(
                     used.insert("Tangent");
                     "vec3f(0.0)".to_string()
                 };
-                result=Some(format!("Surface({c},{},{},{},0u,max(1.0,{p_ior}),{nrm_in},{cw},{cr},{cior},{tw},{ctint},{spec_lvl},{sss_w},{sss_r},{sh_w},{sh_r},{sh_t},{diff_r},{alpha},{em_col},{sp_tint},{tf_thick},{tf_ior},{sss_rad},{aniso},{aniso_rot},{sss_aniso},{thin_wall},{mix_w},{sss_ior},{coat_nrm},{tang_in})",val!("Roughness",*roughness),val!("Metallic",*metallic),val!("Emission Strength",*emission_strength)));
+                result=Some(format!("Surface({c},{},{},{},0u,max(1.0,{p_ior}),{nrm_in},{cw},{cr},{cior},{tw},{ctint},{spec_lvl},{sss_w},{sss_r},{sh_w},{sh_r},{sh_t},{diff_r},{alpha},{em_col},{sp_tint},{tf_thick},{tf_ior},{sss_rad},{aniso},{aniso_rot},{sss_aniso},{thin_wall},{mix_w},{sss_ior_enc},{coat_nrm},{tang_in})",val!("Roughness",*roughness),val!("Metallic",*metallic),val!("Emission Strength",*emission_strength)));
                 c
             }
             K::BsdfDiffuse{roughness}|K::BsdfMetallic{roughness,..}=>{
@@ -594,6 +621,25 @@ pub fn render_gpu_shader_trees_hdr_env(
     let (code, atlas) = compile_shader_trees(objects, trees, images)?;
     let emitters = extract_emissive_radiances(trees);
     super::render_program_hdr_env(objects, cfg, volume, code, atlas, images.len(), trees.len(), false, Some(&emitters), lights, env)
+}
+
+/// Render shader trees with full heterogeneous 3D volume options (HG anisotropy, `VolumeAbsorption` mode),
+/// analytic lights (`Point`/`Spot`/`AreaRect`), and optional HDRI world environment.
+#[allow(clippy::too_many_arguments)]
+pub fn render_gpu_shader_trees_hdr_volume_ex(
+    objects: &[GpuPathTraceObject<'_>],
+    cfg: &GpuPathTraceConfig,
+    volume: Option<&GpuVolume<'_>>,
+    vol_opts: GpuVolumeOptions,
+    trees: &[ShaderNodeTree],
+    images: &[Option<GpuTexture<'_>>],
+    lights: &[GpuLight],
+    env: Option<&GpuEnvMap<'_>>,
+    black_world: bool,
+) -> Result<GpuPathTraceHdrOutput, String> {
+    let (code, atlas) = compile_shader_trees(objects, trees, images)?;
+    let emitters = extract_emissive_radiances(trees);
+    super::render_program_hdr_vol_ex(objects, cfg, volume, vol_opts, code, atlas, images.len(), trees.len(), black_world, Some(&emitters), lights, env)
 }
 
 /// Compile shader trees where each object may bind multiple named `TexImage` nodes (`node_id -> texture`).

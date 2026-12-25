@@ -1,0 +1,72 @@
+{
+  "wave": 186,
+  "blender": "5.2.2 LTS d13f752e3b9c",
+  "passed": 4,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "cycles_vulkan_principled_glass_slab_tinted",
+      "passed": true,
+      "max_err": 0.002848729678344819,
+      "tol": 0.025,
+      "blender": [
+        1.1444064378738403,
+        1.5494425296783447,
+        1.0991525650024414
+      ],
+      "aether": [
+        1.142233,
+        1.5465938,
+        1.0984876
+      ]
+    },
+    {
+      "name": "cycles_vulkan_principled_rough_glass_hdri",
+      "passed": true,
+      "max_err": 0.00683498846694941,
+      "tol": 0.03,
+      "blender": [
+        0.5374031066894531,
+        0.636003315448761,
+        0.9433764815330505
+      ],
+      "aether": [
+        0.54135925,
+        0.6407728,
+        0.95021147
+      ]
+    },
+    {
+      "name": "cycles_vulkan_bsdf_glass_smooth",
+      "passed": true,
+      "max_err": 0.00631676744232168,
+      "tol": 0.025,
+      "blender": [
+        1.2113758325576782,
+        1.5520051717758179,
+        1.5542829036712646
+      ],
+      "aether": [
+        1.2176926,
+        1.5582424,
+        1.5581278
+      ]
+    },
+    {
+      "name": "cycles_vulkan_principled_sheen_coat_hdri",
+      "passed": true,
+      "max_err": 0.027348062612915003,
+      "tol": 0.03,
+      "blender": [
+        0.3329545557498932,
+        0.49223604798316956,
+        1.121450662612915
+      ],
+      "aether": [
+        0.32226714,
+        0.47745055,
+        1.0941026
+      ]
+    }
+  ]
+}

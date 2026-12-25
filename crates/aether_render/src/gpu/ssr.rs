@@ -118,20 +118,15 @@ fn pack_vec4(data: &[[f32; 4]]) -> Vec<u8> {
     out
 }
 
-/// Run real-time Screen-Space Reflections on Vulkan GPU (WGSL compute).
-pub fn run_gpu_ssr(
+pub(crate) fn encode_ssr_pass(
+    device: &wgpu::Device,
+    enc: &mut wgpu::CommandEncoder,
     cfg: &SsrConfig,
-    color_rgb: &[[f32; 3]],
-    normal_depth: &[[f32; 4]],
-    rough_metal: &[[f32; 2]],
-) -> Result<Vec<[f32; 3]>, String> {
-    let n = (cfg.width as usize).checked_mul(cfg.height as usize).ok_or("SSR dimensions overflow")?;
-    if n == 0 || color_rgb.len() != n || normal_depth.len() != n || rough_metal.len() != n {
-        return Err("Mismatched SSR buffer dimensions".into());
-    }
-    let (device, queue, _) = vulkan_device()?;
-    let col4: Vec<[f32; 4]> = color_rgb.iter().map(|c| [c[0], c[1], c[2], 1.0]).collect();
-    let rm4: Vec<[f32; 4]> = rough_metal.iter().map(|r| [r[0], r[1], 0.0, 0.0]).collect();
+    c_buf: &wgpu::Buffer,
+    n_buf: &wgpu::Buffer,
+    rm_buf: &wgpu::Buffer,
+    out_buf: &wgpu::Buffer,
+) {
     let mut ub = [0u8; 96];
     ub[0..4].copy_from_slice(&cfg.width.to_le_bytes());
     ub[4..8].copy_from_slice(&cfg.height.to_le_bytes());
@@ -147,6 +142,39 @@ pub fn run_gpu_ssr(
     let u_buf = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
         label: Some("ssr_u"), contents: &ub, usage: wgpu::BufferUsages::UNIFORM,
     });
+    static PIPE: std::sync::OnceLock<wgpu::ComputePipeline> = std::sync::OnceLock::new();
+    let pipeline = super::cached_compute_pipeline(&PIPE, device, "ssr_pipe", SSR_WGSL);
+    let bgl = pipeline.get_bind_group_layout(0);
+    let bg = device.create_bind_group(&wgpu::BindGroupDescriptor {
+        label: Some("ssr_bg"), layout: &bgl,
+        entries: &[
+            wgpu::BindGroupEntry { binding: 0, resource: u_buf.as_entire_binding() },
+            wgpu::BindGroupEntry { binding: 1, resource: c_buf.as_entire_binding() },
+            wgpu::BindGroupEntry { binding: 2, resource: n_buf.as_entire_binding() },
+            wgpu::BindGroupEntry { binding: 3, resource: rm_buf.as_entire_binding() },
+            wgpu::BindGroupEntry { binding: 4, resource: out_buf.as_entire_binding() },
+        ],
+    });
+    let mut pass = enc.begin_compute_pass(&Default::default());
+    pass.set_pipeline(pipeline);
+    pass.set_bind_group(0, &bg, &[]);
+    pass.dispatch_workgroups(cfg.width.div_ceil(8), cfg.height.div_ceil(8), 1);
+}
+
+/// Run real-time Screen-Space Reflections on Vulkan GPU (WGSL compute).
+pub fn run_gpu_ssr(
+    cfg: &SsrConfig,
+    color_rgb: &[[f32; 3]],
+    normal_depth: &[[f32; 4]],
+    rough_metal: &[[f32; 2]],
+) -> Result<Vec<[f32; 3]>, String> {
+    let n = (cfg.width as usize).checked_mul(cfg.height as usize).ok_or("SSR dimensions overflow")?;
+    if n == 0 || color_rgb.len() != n || normal_depth.len() != n || rough_metal.len() != n {
+        return Err("Mismatched SSR buffer dimensions".into());
+    }
+    let (device, queue, _) = vulkan_device()?;
+    let col4: Vec<[f32; 4]> = color_rgb.iter().map(|c| [c[0], c[1], c[2], 1.0]).collect();
+    let rm4: Vec<[f32; 4]> = rough_metal.iter().map(|r| [r[0], r[1], 0.0, 0.0]).collect();
     let c_buf = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
         label: Some("ssr_c"), contents: &pack_vec4(&col4), usage: wgpu::BufferUsages::STORAGE,
     });
@@ -163,26 +191,8 @@ pub fn run_gpu_ssr(
     let read_buf = device.create_buffer(&wgpu::BufferDescriptor {
         label: Some("ssr_read"), size: byte_len, usage: wgpu::BufferUsages::MAP_READ | wgpu::BufferUsages::COPY_DST, mapped_at_creation: false,
     });
-    static PIPE: std::sync::OnceLock<wgpu::ComputePipeline> = std::sync::OnceLock::new();
-    let pipeline = super::cached_compute_pipeline(&PIPE, &device, "ssr_pipe", SSR_WGSL);
-    let bgl = pipeline.get_bind_group_layout(0);
-    let bg = device.create_bind_group(&wgpu::BindGroupDescriptor {
-        label: Some("ssr_bg"), layout: &bgl,
-        entries: &[
-            wgpu::BindGroupEntry { binding: 0, resource: u_buf.as_entire_binding() },
-            wgpu::BindGroupEntry { binding: 1, resource: c_buf.as_entire_binding() },
-            wgpu::BindGroupEntry { binding: 2, resource: n_buf.as_entire_binding() },
-            wgpu::BindGroupEntry { binding: 3, resource: rm_buf.as_entire_binding() },
-            wgpu::BindGroupEntry { binding: 4, resource: out_buf.as_entire_binding() },
-        ],
-    });
     let mut enc = device.create_command_encoder(&Default::default());
-    {
-        let mut pass = enc.begin_compute_pass(&Default::default());
-        pass.set_pipeline(&pipeline);
-        pass.set_bind_group(0, &bg, &[]);
-        pass.dispatch_workgroups(cfg.width.div_ceil(8), cfg.height.div_ceil(8), 1);
-    }
+    encode_ssr_pass(&device, &mut enc, cfg, &c_buf, &n_buf, &rm_buf, &out_buf);
     enc.copy_buffer_to_buffer(&out_buf, 0, &read_buf, 0, byte_len);
     queue.submit(Some(enc.finish()));
     let slice = read_buf.slice(..);

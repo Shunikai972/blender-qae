@@ -2,7 +2,7 @@
 
 - **Référence Blender** : `Blender 5.2.2 LTS` (`d13f752e3b9c4f8c261cda552b1021f8bcc0382c`)
 - **Date** : 2026-12-24
-- **Périmètre** : `160` opérateurs réels en pur Rust (`#![forbid(unsafe_code)]`) dans [ops_wave149.rs](../crates/aether_mcp/src/ops_wave149.rs), [ops_wave149_clip.rs](../crates/aether_mcp/src/ops_wave149_clip.rs), [ops_wave149_outliner.rs](../crates/aether_mcp/src/ops_wave149_outliner.rs) (les branches sans état réel comme `node.join`/`swap_node`, `object.laplaciandeform_bind`/`make_links_*`, `clip.set_axis`/`set_plane` ont été retirées et laissées explicitement refusées).
+- **Périmètre** : `160` opérateurs réels en pur Rust (`#![forbid(unsafe_code)]`) dans [ops_wave149.rs](file:///<AETHER_ROOT>/crates/aether_mcp/src/ops_wave149.rs), [ops_wave149_clip.rs](file:///<AETHER_ROOT>/crates/aether_mcp/src/ops_wave149_clip.rs), [ops_wave149_outliner.rs](file:///<AETHER_ROOT>/crates/aether_mcp/src/ops_wave149_outliner.rs) (les branches sans état réel comme `node.join`/`swap_node`, `object.laplaciandeform_bind`/`make_links_*`, `clip.set_axis`/`set_plane` ont été retirées et laissées explicitement refusées).
   - `clip.*` (`43` : pistes, marqueurs, bundles→mesh, stabilisation, échelle, origin)
   - `outliner.*` (`38` : visibilité/exclusion/holdout/color_tag/link/delete collections, renommage, clipboard ID, drivers, orphans)
   - `node.*` (`28` : viewer, shortcuts, hide/preview/options, sélection liée, listes dynamiques d'items)

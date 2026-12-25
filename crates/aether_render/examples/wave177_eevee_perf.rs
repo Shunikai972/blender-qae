@@ -33,6 +33,15 @@ fn main() {
     }
     let avg_warm_ms = warm_ms.iter().sum::<f64>() / warm_ms.len() as f64;
 
+    let _ = vp.render_with_eevee_stack_live(0.4, 0.3, 1.0, [0.0, 0.0], true, [0.8; 3], 0.2, 0.4, 0.5, 0.3, probe, Some(&vol), Some(vc), 0.5, true).unwrap();
+    let mut live_ms = Vec::new();
+    for _ in 0..10 {
+        let t = Instant::now();
+        let _ = vp.render_with_eevee_stack_live(0.4, 0.3, 1.0, [0.0, 0.0], true, [0.8; 3], 0.2, 0.4, 0.5, 0.3, probe, Some(&vol), Some(vc), 0.5, false).unwrap();
+        live_ms.push(t.elapsed().as_secs_f64() * 1000.0);
+    }
+    let avg_live_ms = live_ms.iter().sum::<f64>() / live_ms.len() as f64;
+
     // Contact shadows & shadowed volumetrics smoke timing (256x144)
     let (cw, ch) = (256u32, 144u32);
     let n = (cw * ch) as usize;
@@ -51,8 +60,18 @@ fn main() {
     let _ = run_gpu_volumetrics_shadowed(&vc2, 8, [1.0, 0.0], 12.0, 2.0, &col, &pd).unwrap();
     let vs_ms = t_vs.elapsed().as_secs_f64() * 1000.0;
 
+    let cs_live_cfg = ContactShadowConfig { width: WIDTH, height: HEIGHT, steps: 8, max_px: 12.0, thickness: 1.5, bias: 0.05, strength: 0.8, light_dir_screen: [0.45, -0.8, 0.0] };
+    let _ = vp.render_with_eevee_stack_live_ex(0.4, 0.3, 1.0, [0.0, 0.0], true, [0.8; 3], 0.2, 0.4, 0.5, 0.3, probe, Some(&vol), Some(vc), Some(cs_live_cfg), 8, [0.45, -0.8], 12.0, 2.0, 0.5, true).unwrap();
+    let mut live_ex_ms = Vec::new();
+    for _ in 0..10 {
+        let t = Instant::now();
+        let _ = vp.render_with_eevee_stack_live_ex(0.4, 0.3, 1.0, [0.0, 0.0], true, [0.8; 3], 0.2, 0.4, 0.5, 0.3, probe, Some(&vol), Some(vc), Some(cs_live_cfg), 8, [0.45, -0.8], 12.0, 2.0, 0.5, false).unwrap();
+        live_ex_ms.push(t.elapsed().as_secs_f64() * 1000.0);
+    }
+    let avg_live_ex_ms = live_ex_ms.iter().sum::<f64>() / live_ex_ms.len() as f64;
+
     println!(
-        "{{\"adapter\":\"{}\",\"res\":\"{}x{}\",\"cold_eevee_ms\":{:.2},\"warm_eevee_ms\":{:.2},\"contact_shadows_ms\":{:.2},\"shadowed_vol_ms\":{:.2}}}",
-        vp.adapter_name, WIDTH, HEIGHT, cold_ms, avg_warm_ms, cs_ms, vs_ms
+        "{{\"adapter\":\"{}\",\"res\":\"{}x{}\",\"cold_eevee_ms\":{:.2},\"warm_eevee_ms\":{:.2},\"live_eevee_ms\":{:.2},\"live_eevee_cs_godrays_ms\":{:.2},\"contact_shadows_ms\":{:.2},\"shadowed_vol_ms\":{:.2}}}",
+        vp.adapter_name, WIDTH, HEIGHT, cold_ms, avg_warm_ms, avg_live_ms, avg_live_ex_ms, cs_ms, vs_ms
     );
 }

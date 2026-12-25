@@ -12,6 +12,7 @@ aether_core.workspace = true
 aether_math.workspace = true
 aether_geometry.workspace = true
 aether_materials.workspace = true
+aether_io.workspace = true
 
 [features]
 vulkan = ["dep:wgpu", "dep:pollster"]
@@ -118,4 +119,16 @@ required-features = ["vulkan"]
 
 [[example]]
 name = "wave178_cycles_env_32"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave180_cycles_alpha_ibl"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave181_cycles_env_mis"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave182_cycles_volume"
 required-features = ["vulkan"]

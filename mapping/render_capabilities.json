@@ -20,7 +20,12 @@
     "face_id_picking",
     "world_pos_pass",
     "wireframe_barycentric",
-    "http_api_view2_and_pick_face"
+    "http_api_view2_and_pick_face",
+    "mrt_4x_rgba16float_gbuffer_gpu_unpack",
+    "eevee_scratch_persistent_vram_live_3_67ms",
+    "eevee_live_ex_contact_shadows_and_godrays_6_75ms",
+    "per_object_pbr_materials_binding6_mat_tex_2x256_mrt_cached_bind_3_70ms",
+    "per_object_mrt_to_ssr_rough_metal_zero_cpu_3_30ms_302fps_10f"
   ],
   "gpu_pathtracer": [
     "bvh_iterative_stack32_acceleration",
@@ -37,6 +42,9 @@
     "homogeneous_volumetric_fog",
     "heterogeneous_3d_volume_raymarch",
     "volume_absorption_cycles_formula",
+    "volume_scatter_chromatic_all_bounce_hg_anisotropy",
+    "volume_multi_bounce_chao_reservoir_walk",
+    "volume_analytic_lights_point_spot_area_rect",
     "cycles_bump_shadowing_term",
     "tangent_normal_mapping_uv_tb",
     "procedural_bump_finite_diff",
@@ -45,6 +53,7 @@
     "deterministic_pcg32_spp",
     "aces_or_raw_linear_output",
     "linear_hdr_and_albedo_normal_guides",
+    "gpu_bvh_geometric_aovs_32bit_ids_and_single_pass_ao_pick",
     "bilateral_denoiser_cpu",
     "external_cpu_oidn_srgb_and_hdr_with_guides",
     "gpu_hdr_compositor_compute_wgsl",
@@ -62,7 +71,30 @@
     "cycles_exact_sheen_ltc_toon_aniso_ggx_ms_hair_burley_sss",
     "cycles_random_walk_sss_hg_256_bounces_thin_shell_trace_scene",
     "principled_bsdf_clearcoat_and_transmission_lobes",
-    "principled_bsdf_coat_tint_spec_ior_level_and_sss_weight"
+    "principled_bsdf_coat_tint_spec_ior_level_and_sss_weight",
+    "principled_bsdf_all_32_blender_522_sockets_wired_gpu",
+    "principled_bsdf_sheen_ltc_oren_nayar_metallic_f82_alpha_emission_post_coat",
+    "principled_bsdf_multiggx_kulla_conty_aniso_rotation_tangent_coat_normal",
+    "principled_bsdf_belcour_barla_thin_film_dielectric_and_conductor",
+    "principled_bsdf_thin_wall_sss_and_chromatic_rgb_random_walk_no_double_fresnel",
+    "principled_bsdf_ggx_vndf_glass_refraction_sqrt_base_color_transmission",
+    "principled_bsdf_multiggx_glass_3d_luts_shader_tables_15904_floats",
+    "principled_bsdf_thin_wall_glass_airy_kulla_conty_3_4",
+    "eval_analytic_lights_thin_film_thin_wall_sss_toon_aniso_hair_translucent",
+    "area_emitter_multi_bounce_veach_mis_binding8",
+    "analytic_lights_point_spot_area_rect_normalized_binding8",
+    "equirect_hdri_world_env_binding9_exact_projection_h",
+    "gpu_hdri_2d_sine_cdf_mis_binding10_exact_jacobian",
+    "bvh_shadow_visibility_alpha_and_colored_transparent_shadows",
+    "gpu_atrous_wavelet_hdr_denoiser_wired_on_hdr_output",
+    "eevee_volumetrics_beer_lambert_hg_temporal_bilateral_contact_and_shadowed",
+    "eevee_oncelock_pipeline_cache_and_gpu_resident_single_encoder_chain",
+    "gpu_motion_vectors_aov_camera_reprojection_1080p_100k_tris",
+    "principled_bsdf_random_walk_skin_exact_bssrdf_h_optional_socket",
+    "principled_bsdf_metallic_indirect_ggx_vndf_f82_fss_thin_film_and_glass_direct_nee",
+    "principled_hair_bsdf_chiang_2016_color_melanin_absorption_exact",
+    "sparse_openvdb_gpu_streaming_v1_a4_affine_hash_raymarch_4768b_68b_voxels",
+    "principled_volume_scatter_absorb_emission_self_scatter_blackbody_exact"
   ],
   "cpu_raytracer": [
     "perspective",
@@ -84,8 +116,11 @@
     "pixel_pick"
   ],
   "missing_for_cycles_eevee": [
-    "full_multi_pass_eevee_next_volumetrics_and_temporal_denoise_in_live_ui",
-    "cycles_multi_bounce_mis_and_sheen_tint_sub_lobes"
+    "cycles_bsdf_hair_principled_huang_2022",
+    "cycles_open_vdb_sparse_v2_trilinear_frustum_pathtrace_disk_streaming",
+    "cycles_cryptomatte_and_object_motion_blur",
+    "eevee_viewport_grid_axes_selection_outline_gizmos_dynamic_resize",
+    "cycles_osl_and_secondary_shader_nodes"
   ],
   "shader_validation": {
     "scope": "aether_materials::ShaderNodeKind",
@@ -103,9 +138,27 @@
       "mapping/wave161_parity_report.json",
       "mapping/wave164_parity_report.json",
       "mapping/wave165_parity_report.json",
-      "mapping/wave166_parity_report.json"
+      "mapping/wave166_parity_report.json",
+      "mapping/wave167_parity_report.json",
+      "mapping/wave168_parity_report.json",
+      "mapping/wave169_parity_report.json",
+      "mapping/wave171_parity_report.json",
+      "mapping/wave172_parity_report.json",
+      "mapping/wave173_parity_report.json",
+      "mapping/wave175_parity_report.json",
+      "mapping/wave176_parity_report.json",
+      "mapping/wave178_parity_report.json",
+      "mapping/wave180_parity_report.json",
+      "mapping/wave181_parity_report.json",
+      "mapping/wave182_parity_report.json",
+      "mapping/wave185_parity_report.json",
+      "mapping/wave186_parity_report.json",
+      "mapping/wave187_parity_report.json",
+      "mapping/wave188_parity_report.json",
+      "mapping/wave193_parity_report.json",
+      "mapping/wave194_parity_report.json"
     ],
-    "limitations": "One image per ShaderNodeTree object in baseline tree compiler. Wave 137 matches Cycles 5.2.2 LTS lossless EXR f32 to 4.70e-9..5.77e-7 on HSV/Blackbody/Wavelength/Mix/Ramp/Sep/Comb/Fresnel and 9.64e-4 on LayerWeight; Wave 161 matches Cycles Sheen LTC (2.90e-6), Toon (4.77e-8), Toon grazing (0.0), Anisotropic GGX+MS with UV_MAP tangent (0.0399), Hair reflection (0.0100), and Burley SSS (2.93e-7); Wave 164 matches closed-cube RANDOM_WALK SSS (0.0228 g=0.0, 0.0460 g=0.5); Wave 165 matches backlit 0.15m thin-shell SSS (0.0250), Principled Clearcoat (0.000311 with BOX filter), and Transmission (0.0125); Wave 166 matches Principled Coat Tint Beer's law (0.0186), Specular IOR Level=0 (1.22e-6), and Subsurface Weight=0.5 mix (0.0103)."
+    "limitations": "Wave 194 reaches 98 non-Codex parity reports (531/531 PASS, 0 failed) and 25/25 aether_render --all-features --lib tests. Added per-object PBR materials in EEVEE Next MRT (W191: 3.70/6.88 ms RX 6600), full 32-bit BVH AOV IDs + single-pass AO (W192), complete analytic light closure coverage (W193: Thin Film 5.22e-2 / 1.79% rel, Thin Wall SSS backlit 5.19e-5, Toon 1.42e-3, Aniso UV 1.04e-2), and exact Apache-2.0 ggx_glass 3D LUT Multi-GGX energy preservation (W194: 2.84e-2, 1.70e-2, 7.91e-3; W188 thin_glass_rough improved 3.46e-3 -> 1.25e-3). Remaining: RANDOM_WALK_SKIN (subsurface_method in aether_materials), BsdfHairPrincipled (Chiang 2016), sparse GPU VDB streaming, motion_vectors AOV, and per-object SSR roughness/metallic."
   },
   "optional_cpu_postprocess": {
     "oidn": "sRGB RGBA8 or linear HDR RGB float extracted directly from Vulkan path tracer with optional albedo and normal guides",

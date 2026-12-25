@@ -203,21 +203,16 @@ fn pack_vec4(data: &[[f32; 4]]) -> Vec<u8> {
     out
 }
 
-/// Run participating-media volumetric raymarch on Vulkan GPU, returning `(rgb, transmittance)` per pixel.
-pub fn run_gpu_volumetrics(
+pub(crate) fn encode_volumetrics_pass(
+    device: &wgpu::Device,
+    cmd: &mut wgpu::CommandEncoder,
     cfg: &VolumetricConfig,
-    color_rgb: &[[f32; 3]],
-    pos_depth: &[[f32; 4]],
-) -> Result<Vec<[f32; 4]>, String> {
-    let n = (cfg.width as usize)
-        .checked_mul(cfg.height as usize)
-        .ok_or("Volumetric resolution overflow")?;
-    if n == 0 || color_rgb.len() != n || pos_depth.len() != n {
-        return Err("Invalid volumetric buffer sizes".into());
-    }
-    let (device, queue, _) = vulkan_device()?;
+    c_buf: &wgpu::Buffer,
+    pd_buf: &wgpu::Buffer,
+    out_buf: &wgpu::Buffer,
+) {
     static PIPE: std::sync::OnceLock<wgpu::ComputePipeline> = std::sync::OnceLock::new();
-    let pipeline = super::cached_compute_pipeline(&PIPE, &device, "Volumetrics pass", VOLUMETRICS_WGSL);
+    let pipeline = super::cached_compute_pipeline(&PIPE, device, "Volumetrics pass", VOLUMETRICS_WGSL);
     let mut params = Vec::with_capacity(96);
     for u in [cfg.width, cfg.height, cfg.steps.max(1), 0] {
         params.extend_from_slice(&u.to_le_bytes());
@@ -231,10 +226,39 @@ pub fn run_gpu_volumetrics(
     ] {
         params.extend_from_slice(&f.to_le_bytes());
     }
-    let col4: Vec<[f32; 4]> = color_rgb.iter().map(|c| [c[0], c[1], c[2], 1.0]).collect();
     let p_buf = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
         label: None, contents: &params, usage: wgpu::BufferUsages::UNIFORM,
     });
+    let bind = device.create_bind_group(&wgpu::BindGroupDescriptor {
+        label: None,
+        layout: &pipeline.get_bind_group_layout(0),
+        entries: &[
+            wgpu::BindGroupEntry { binding: 0, resource: p_buf.as_entire_binding() },
+            wgpu::BindGroupEntry { binding: 1, resource: c_buf.as_entire_binding() },
+            wgpu::BindGroupEntry { binding: 2, resource: pd_buf.as_entire_binding() },
+            wgpu::BindGroupEntry { binding: 3, resource: out_buf.as_entire_binding() },
+        ],
+    });
+    let mut pass = cmd.begin_compute_pass(&Default::default());
+    pass.set_pipeline(pipeline);
+    pass.set_bind_group(0, &bind, &[]);
+    pass.dispatch_workgroups(cfg.width.div_ceil(8), cfg.height.div_ceil(8), 1);
+}
+
+/// Run participating-media volumetric raymarch on Vulkan GPU, returning `(rgb, transmittance)` per pixel.
+pub fn run_gpu_volumetrics(
+    cfg: &VolumetricConfig,
+    color_rgb: &[[f32; 3]],
+    pos_depth: &[[f32; 4]],
+) -> Result<Vec<[f32; 4]>, String> {
+    let n = (cfg.width as usize)
+        .checked_mul(cfg.height as usize)
+        .ok_or("Volumetric resolution overflow")?;
+    if n == 0 || color_rgb.len() != n || pos_depth.len() != n {
+        return Err("Invalid volumetric buffer sizes".into());
+    }
+    let (device, queue, _) = vulkan_device()?;
+    let col4: Vec<[f32; 4]> = color_rgb.iter().map(|c| [c[0], c[1], c[2], 1.0]).collect();
     let c_buf = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
         label: None, contents: &pack_vec4(&col4), usage: wgpu::BufferUsages::STORAGE,
     });
@@ -248,23 +272,8 @@ pub fn run_gpu_volumetrics(
     let read_buf = device.create_buffer(&wgpu::BufferDescriptor {
         label: None, size: out_bytes, usage: wgpu::BufferUsages::COPY_DST | wgpu::BufferUsages::MAP_READ, mapped_at_creation: false,
     });
-    let bind = device.create_bind_group(&wgpu::BindGroupDescriptor {
-        label: None,
-        layout: &pipeline.get_bind_group_layout(0),
-        entries: &[
-            wgpu::BindGroupEntry { binding: 0, resource: p_buf.as_entire_binding() },
-            wgpu::BindGroupEntry { binding: 1, resource: c_buf.as_entire_binding() },
-            wgpu::BindGroupEntry { binding: 2, resource: pd_buf.as_entire_binding() },
-            wgpu::BindGroupEntry { binding: 3, resource: out_buf.as_entire_binding() },
-        ],
-    });
     let mut cmd = device.create_command_encoder(&Default::default());
-    {
-        let mut pass = cmd.begin_compute_pass(&Default::default());
-        pass.set_pipeline(&pipeline);
-        pass.set_bind_group(0, &bind, &[]);
-        pass.dispatch_workgroups(cfg.width.div_ceil(8), cfg.height.div_ceil(8), 1);
-    }
+    encode_volumetrics_pass(&device, &mut cmd, cfg, &c_buf, &pd_buf, &out_buf);
     cmd.copy_buffer_to_buffer(&out_buf, 0, &read_buf, 0, out_bytes);
     queue.submit([cmd.finish()]);
     let (tx, rx) = std::sync::mpsc::channel();
@@ -282,6 +291,50 @@ pub fn run_gpu_volumetrics(
             f32::from_le_bytes(b[12..16].try_into().unwrap()),
         ])
         .collect())
+}
+
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn encode_temporal_bilateral_pass(
+    device: &wgpu::Device,
+    cmd: &mut wgpu::CommandEncoder,
+    cfg: &TemporalDenoiseConfig,
+    c_buf: &wgpu::Buffer,
+    nd_buf: &wgpu::Buffer,
+    hrd_buf: &wgpu::Buffer,
+    hn_buf: &wgpu::Buffer,
+    out_rd_buf: &wgpu::Buffer,
+    out_n_buf: &wgpu::Buffer,
+) {
+    static PIPE: std::sync::OnceLock<wgpu::ComputePipeline> = std::sync::OnceLock::new();
+    let pipeline = super::cached_compute_pipeline(&PIPE, device, "Temporal bilateral pass", TEMPORAL_BILATERAL_WGSL);
+    let mut params = Vec::with_capacity(32);
+    for u in [cfg.width, cfg.height] {
+        params.extend_from_slice(&u.to_le_bytes());
+    }
+    for f in [cfg.alpha, cfg.depth_reject, cfg.normal_reject, cfg.sigma_depth, cfg.sigma_color] {
+        params.extend_from_slice(&f.to_le_bytes());
+    }
+    params.extend_from_slice(&0u32.to_le_bytes());
+    let p_buf = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
+        label: None, contents: &params, usage: wgpu::BufferUsages::UNIFORM,
+    });
+    let bind = device.create_bind_group(&wgpu::BindGroupDescriptor {
+        label: None,
+        layout: &pipeline.get_bind_group_layout(0),
+        entries: &[
+            wgpu::BindGroupEntry { binding: 0, resource: p_buf.as_entire_binding() },
+            wgpu::BindGroupEntry { binding: 1, resource: c_buf.as_entire_binding() },
+            wgpu::BindGroupEntry { binding: 2, resource: nd_buf.as_entire_binding() },
+            wgpu::BindGroupEntry { binding: 3, resource: hrd_buf.as_entire_binding() },
+            wgpu::BindGroupEntry { binding: 4, resource: hn_buf.as_entire_binding() },
+            wgpu::BindGroupEntry { binding: 5, resource: out_rd_buf.as_entire_binding() },
+            wgpu::BindGroupEntry { binding: 6, resource: out_n_buf.as_entire_binding() },
+        ],
+    });
+    let mut pass = cmd.begin_compute_pass(&Default::default());
+    pass.set_pipeline(pipeline);
+    pass.set_bind_group(0, &bind, &[]);
+    pass.dispatch_workgroups(cfg.width.div_ceil(8), cfg.height.div_ceil(8), 1);
 }
 
 /// Run 3x3 joint bilateral denoise + depth/normal-guided temporal accumulation on Vulkan GPU.
@@ -310,20 +363,7 @@ pub fn run_gpu_temporal_bilateral_denoise(
         }
     };
     let (device, queue, _) = vulkan_device()?;
-    static PIPE: std::sync::OnceLock<wgpu::ComputePipeline> = std::sync::OnceLock::new();
-    let pipeline = super::cached_compute_pipeline(&PIPE, &device, "Temporal bilateral pass", TEMPORAL_BILATERAL_WGSL);
-    let mut params = Vec::with_capacity(32);
-    for u in [cfg.width, cfg.height] {
-        params.extend_from_slice(&u.to_le_bytes());
-    }
-    for f in [cfg.alpha, cfg.depth_reject, cfg.normal_reject, cfg.sigma_depth, cfg.sigma_color] {
-        params.extend_from_slice(&f.to_le_bytes());
-    }
-    params.extend_from_slice(&0u32.to_le_bytes());
     let col4: Vec<[f32; 4]> = color_rgb.iter().map(|c| [c[0], c[1], c[2], 1.0]).collect();
-    let p_buf = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
-        label: None, contents: &params, usage: wgpu::BufferUsages::UNIFORM,
-    });
     let c_buf = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
         label: None, contents: &pack_vec4(&col4), usage: wgpu::BufferUsages::STORAGE,
     });
@@ -349,26 +389,8 @@ pub fn run_gpu_temporal_bilateral_denoise(
     let read_n = device.create_buffer(&wgpu::BufferDescriptor {
         label: None, size: out_bytes, usage: wgpu::BufferUsages::COPY_DST | wgpu::BufferUsages::MAP_READ, mapped_at_creation: false,
     });
-    let bind = device.create_bind_group(&wgpu::BindGroupDescriptor {
-        label: None,
-        layout: &pipeline.get_bind_group_layout(0),
-        entries: &[
-            wgpu::BindGroupEntry { binding: 0, resource: p_buf.as_entire_binding() },
-            wgpu::BindGroupEntry { binding: 1, resource: c_buf.as_entire_binding() },
-            wgpu::BindGroupEntry { binding: 2, resource: nd_buf.as_entire_binding() },
-            wgpu::BindGroupEntry { binding: 3, resource: hrd_buf.as_entire_binding() },
-            wgpu::BindGroupEntry { binding: 4, resource: hn_buf.as_entire_binding() },
-            wgpu::BindGroupEntry { binding: 5, resource: out_rd_buf.as_entire_binding() },
-            wgpu::BindGroupEntry { binding: 6, resource: out_n_buf.as_entire_binding() },
-        ],
-    });
     let mut cmd = device.create_command_encoder(&Default::default());
-    {
-        let mut pass = cmd.begin_compute_pass(&Default::default());
-        pass.set_pipeline(&pipeline);
-        pass.set_bind_group(0, &bind, &[]);
-        pass.dispatch_workgroups(cfg.width.div_ceil(8), cfg.height.div_ceil(8), 1);
-    }
+    encode_temporal_bilateral_pass(&device, &mut cmd, cfg, &c_buf, &nd_buf, &hrd_buf, &hn_buf, &out_rd_buf, &out_n_buf);
     cmd.copy_buffer_to_buffer(&out_rd_buf, 0, &read_rd, 0, out_bytes);
     cmd.copy_buffer_to_buffer(&out_n_buf, 0, &read_n, 0, out_bytes);
     queue.submit([cmd.finish()]);
@@ -583,6 +605,46 @@ pub struct ContactShadowConfig {
     pub light_dir_screen: [f32; 3],
 }
 
+/// Encode screen-space contact shadows into an existing `CommandEncoder` (zero CPU readback).
+pub(crate) fn encode_contact_shadows_pass(
+    device: &wgpu::Device,
+    cmd: &mut wgpu::CommandEncoder,
+    cfg: &ContactShadowConfig,
+    c_buf: &wgpu::Buffer,
+    nd_buf: &wgpu::Buffer,
+    out_buf: &wgpu::Buffer,
+) {
+    static PIPE: std::sync::OnceLock<wgpu::ComputePipeline> = std::sync::OnceLock::new();
+    let pipeline = super::cached_compute_pipeline(&PIPE, device, "Contact shadow pass", CONTACT_SHADOW_WGSL);
+    let mut params = Vec::with_capacity(48);
+    for u in [cfg.width, cfg.height, cfg.steps.max(1), 0] {
+        params.extend_from_slice(&u.to_le_bytes());
+    }
+    for f in [
+        cfg.max_px, cfg.thickness, cfg.bias, cfg.strength,
+        cfg.light_dir_screen[0], cfg.light_dir_screen[1], cfg.light_dir_screen[2], 0.0,
+    ] {
+        params.extend_from_slice(&f.to_le_bytes());
+    }
+    let p_buf = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
+        label: None, contents: &params, usage: wgpu::BufferUsages::UNIFORM,
+    });
+    let bind = device.create_bind_group(&wgpu::BindGroupDescriptor {
+        label: None,
+        layout: &pipeline.get_bind_group_layout(0),
+        entries: &[
+            wgpu::BindGroupEntry { binding: 0, resource: p_buf.as_entire_binding() },
+            wgpu::BindGroupEntry { binding: 1, resource: c_buf.as_entire_binding() },
+            wgpu::BindGroupEntry { binding: 2, resource: nd_buf.as_entire_binding() },
+            wgpu::BindGroupEntry { binding: 3, resource: out_buf.as_entire_binding() },
+        ],
+    });
+    let mut pass = cmd.begin_compute_pass(&Default::default());
+    pass.set_pipeline(pipeline);
+    pass.set_bind_group(0, &bind, &[]);
+    pass.dispatch_workgroups(cfg.width.div_ceil(8), cfg.height.div_ceil(8), 1);
+}
+
 /// Run screen-space contact shadow compute pass on Vulkan GPU, returning `(shaded_rgb, visibility)`.
 pub fn run_gpu_contact_shadows(
     cfg: &ContactShadowConfig,
@@ -596,22 +658,7 @@ pub fn run_gpu_contact_shadows(
         return Err("Invalid contact shadow buffer sizes".into());
     }
     let (device, queue, _) = vulkan_device()?;
-    static PIPE: std::sync::OnceLock<wgpu::ComputePipeline> = std::sync::OnceLock::new();
-    let pipeline = super::cached_compute_pipeline(&PIPE, &device, "Contact shadow pass", CONTACT_SHADOW_WGSL);
-    let mut params = Vec::with_capacity(48);
-    for u in [cfg.width, cfg.height, cfg.steps.max(1), 0] {
-        params.extend_from_slice(&u.to_le_bytes());
-    }
-    for f in [
-        cfg.max_px, cfg.thickness, cfg.bias, cfg.strength,
-        cfg.light_dir_screen[0], cfg.light_dir_screen[1], cfg.light_dir_screen[2], 0.0,
-    ] {
-        params.extend_from_slice(&f.to_le_bytes());
-    }
     let col4: Vec<[f32; 4]> = color_rgb.iter().map(|c| [c[0], c[1], c[2], 1.0]).collect();
-    let p_buf = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
-        label: None, contents: &params, usage: wgpu::BufferUsages::UNIFORM,
-    });
     let c_buf = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
         label: None, contents: &pack_vec4(&col4), usage: wgpu::BufferUsages::STORAGE,
     });
@@ -625,23 +672,8 @@ pub fn run_gpu_contact_shadows(
     let read_buf = device.create_buffer(&wgpu::BufferDescriptor {
         label: None, size: out_bytes, usage: wgpu::BufferUsages::COPY_DST | wgpu::BufferUsages::MAP_READ, mapped_at_creation: false,
     });
-    let bind = device.create_bind_group(&wgpu::BindGroupDescriptor {
-        label: None,
-        layout: &pipeline.get_bind_group_layout(0),
-        entries: &[
-            wgpu::BindGroupEntry { binding: 0, resource: p_buf.as_entire_binding() },
-            wgpu::BindGroupEntry { binding: 1, resource: c_buf.as_entire_binding() },
-            wgpu::BindGroupEntry { binding: 2, resource: nd_buf.as_entire_binding() },
-            wgpu::BindGroupEntry { binding: 3, resource: out_buf.as_entire_binding() },
-        ],
-    });
     let mut cmd = device.create_command_encoder(&Default::default());
-    {
-        let mut pass = cmd.begin_compute_pass(&Default::default());
-        pass.set_pipeline(pipeline);
-        pass.set_bind_group(0, &bind, &[]);
-        pass.dispatch_workgroups(cfg.width.div_ceil(8), cfg.height.div_ceil(8), 1);
-    }
+    encode_contact_shadows_pass(&device, &mut cmd, cfg, &c_buf, &nd_buf, &out_buf);
     cmd.copy_buffer_to_buffer(&out_buf, 0, &read_buf, 0, out_bytes);
     queue.submit([cmd.finish()]);
     let (tx, rx) = std::sync::mpsc::channel();
@@ -661,6 +693,55 @@ pub fn run_gpu_contact_shadows(
         .collect())
 }
 
+/// Encode shadowed volumetric raymarch (screen-space god-rays) into an existing `CommandEncoder`.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn encode_volumetrics_shadowed_pass(
+    device: &wgpu::Device,
+    cmd: &mut wgpu::CommandEncoder,
+    cfg: &VolumetricConfig,
+    shadow_steps: u32,
+    shadow_screen_dir: [f32; 2],
+    shadow_max_px: f32,
+    shadow_thickness: f32,
+    c_buf: &wgpu::Buffer,
+    pd_buf: &wgpu::Buffer,
+    out_buf: &wgpu::Buffer,
+) {
+    static PIPE: std::sync::OnceLock<wgpu::ComputePipeline> = std::sync::OnceLock::new();
+    let pipeline = super::cached_compute_pipeline(&PIPE, device, "Volumetrics shadowed pass", VOLUMETRICS_SHADOWED_WGSL);
+    let mut params = Vec::with_capacity(112);
+    for u in [cfg.width, cfg.height, cfg.steps.max(1), shadow_steps] {
+        params.extend_from_slice(&u.to_le_bytes());
+    }
+    for f in [
+        cfg.sigma_s, cfg.sigma_a, cfg.height_falloff, cfg.base_height,
+        cfg.anisotropy, cfg.max_dist, cfg.sun_intensity, cfg.ambient_intensity,
+        cfg.sun_dir[0], cfg.sun_dir[1], cfg.sun_dir[2], 0.0,
+        cfg.scatter_color[0], cfg.scatter_color[1], cfg.scatter_color[2], 0.0,
+        cfg.sun_color[0], cfg.sun_color[1], cfg.sun_color[2], 0.0,
+        shadow_screen_dir[0], shadow_screen_dir[1], shadow_max_px, shadow_thickness,
+    ] {
+        params.extend_from_slice(&f.to_le_bytes());
+    }
+    let p_buf = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
+        label: None, contents: &params, usage: wgpu::BufferUsages::UNIFORM,
+    });
+    let bind = device.create_bind_group(&wgpu::BindGroupDescriptor {
+        label: None,
+        layout: &pipeline.get_bind_group_layout(0),
+        entries: &[
+            wgpu::BindGroupEntry { binding: 0, resource: p_buf.as_entire_binding() },
+            wgpu::BindGroupEntry { binding: 1, resource: c_buf.as_entire_binding() },
+            wgpu::BindGroupEntry { binding: 2, resource: pd_buf.as_entire_binding() },
+            wgpu::BindGroupEntry { binding: 3, resource: out_buf.as_entire_binding() },
+        ],
+    });
+    let mut pass = cmd.begin_compute_pass(&Default::default());
+    pass.set_pipeline(pipeline);
+    pass.set_bind_group(0, &bind, &[]);
+    pass.dispatch_workgroups(cfg.width.div_ceil(8), cfg.height.div_ceil(8), 1);
+}
+
 /// Run shadowed volumetric raymarch (screen-space volumetric occlusion / god-rays) on Vulkan GPU.
 pub fn run_gpu_volumetrics_shadowed(
     cfg: &VolumetricConfig,
@@ -678,26 +759,7 @@ pub fn run_gpu_volumetrics_shadowed(
         return Err("Invalid volumetric buffer sizes".into());
     }
     let (device, queue, _) = vulkan_device()?;
-    static PIPE: std::sync::OnceLock<wgpu::ComputePipeline> = std::sync::OnceLock::new();
-    let pipeline = super::cached_compute_pipeline(&PIPE, &device, "Volumetrics shadowed pass", VOLUMETRICS_SHADOWED_WGSL);
-    let mut params = Vec::with_capacity(112);
-    for u in [cfg.width, cfg.height, cfg.steps.max(1), shadow_steps] {
-        params.extend_from_slice(&u.to_le_bytes());
-    }
-    for f in [
-        cfg.sigma_s, cfg.sigma_a, cfg.height_falloff, cfg.base_height,
-        cfg.anisotropy, cfg.max_dist, cfg.sun_intensity, cfg.ambient_intensity,
-        cfg.sun_dir[0], cfg.sun_dir[1], cfg.sun_dir[2], 0.0,
-        cfg.scatter_color[0], cfg.scatter_color[1], cfg.scatter_color[2], 0.0,
-        cfg.sun_color[0], cfg.sun_color[1], cfg.sun_color[2], 0.0,
-        shadow_screen_dir[0], shadow_screen_dir[1], shadow_max_px, shadow_thickness,
-    ] {
-        params.extend_from_slice(&f.to_le_bytes());
-    }
     let col4: Vec<[f32; 4]> = color_rgb.iter().map(|c| [c[0], c[1], c[2], 1.0]).collect();
-    let p_buf = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
-        label: None, contents: &params, usage: wgpu::BufferUsages::UNIFORM,
-    });
     let c_buf = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
         label: None, contents: &pack_vec4(&col4), usage: wgpu::BufferUsages::STORAGE,
     });
@@ -711,23 +773,10 @@ pub fn run_gpu_volumetrics_shadowed(
     let read_buf = device.create_buffer(&wgpu::BufferDescriptor {
         label: None, size: out_bytes, usage: wgpu::BufferUsages::COPY_DST | wgpu::BufferUsages::MAP_READ, mapped_at_creation: false,
     });
-    let bind = device.create_bind_group(&wgpu::BindGroupDescriptor {
-        label: None,
-        layout: &pipeline.get_bind_group_layout(0),
-        entries: &[
-            wgpu::BindGroupEntry { binding: 0, resource: p_buf.as_entire_binding() },
-            wgpu::BindGroupEntry { binding: 1, resource: c_buf.as_entire_binding() },
-            wgpu::BindGroupEntry { binding: 2, resource: pd_buf.as_entire_binding() },
-            wgpu::BindGroupEntry { binding: 3, resource: out_buf.as_entire_binding() },
-        ],
-    });
     let mut cmd = device.create_command_encoder(&Default::default());
-    {
-        let mut pass = cmd.begin_compute_pass(&Default::default());
-        pass.set_pipeline(pipeline);
-        pass.set_bind_group(0, &bind, &[]);
-        pass.dispatch_workgroups(cfg.width.div_ceil(8), cfg.height.div_ceil(8), 1);
-    }
+    encode_volumetrics_shadowed_pass(
+        &device, &mut cmd, cfg, shadow_steps, shadow_screen_dir, shadow_max_px, shadow_thickness, &c_buf, &pd_buf, &out_buf,
+    );
     cmd.copy_buffer_to_buffer(&out_buf, 0, &read_buf, 0, out_bytes);
     queue.submit([cmd.finish()]);
     let (tx, rx) = std::sync::mpsc::channel();

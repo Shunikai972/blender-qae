@@ -22,6 +22,7 @@ pub mod denoise;
 pub mod env_ibl;
 pub mod irradiance_volume;
 pub mod pathtrace;
+pub mod sparse_vdb;
 pub mod ssgi;
 pub mod ssr;
 pub mod viewport;

@@ -175,6 +175,45 @@ fn uniform_bytes(u: &SsgiUniform) -> [u8; 96] {
     b
 }
 
+pub(crate) fn encode_ssgi_pass(
+    device: &wgpu::Device,
+    enc: &mut wgpu::CommandEncoder,
+    cfg: &SsgiConfig,
+    c_buf: &wgpu::Buffer,
+    n_buf: &wgpu::Buffer,
+    a_buf: &wgpu::Buffer,
+    out_buf: &wgpu::Buffer,
+) {
+    let u = SsgiUniform {
+        width: cfg.width, height: cfg.height, ray_count: cfg.ray_count, steps: cfg.steps,
+        radius_px: cfg.radius_px, thickness: cfg.thickness, intensity: cfg.intensity, pad: 0.0,
+        sh_dc: [cfg.probe.dc[0], cfg.probe.dc[1], cfg.probe.dc[2], 0.0],
+        sh_x: [cfg.probe.x[0], cfg.probe.x[1], cfg.probe.x[2], 0.0],
+        sh_y: [cfg.probe.y[0], cfg.probe.y[1], cfg.probe.y[2], 0.0],
+        sh_z: [cfg.probe.z[0], cfg.probe.z[1], cfg.probe.z[2], 0.0],
+    };
+    let u_buf = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
+        label: Some("ssgi_u"), contents: &uniform_bytes(&u), usage: wgpu::BufferUsages::UNIFORM,
+    });
+    static PIPE: std::sync::OnceLock<wgpu::ComputePipeline> = std::sync::OnceLock::new();
+    let pipeline = super::cached_compute_pipeline(&PIPE, device, "ssgi_pipe", SSGI_WGSL);
+    let bgl = pipeline.get_bind_group_layout(0);
+    let bg = device.create_bind_group(&wgpu::BindGroupDescriptor {
+        label: Some("ssgi_bg"), layout: &bgl,
+        entries: &[
+            wgpu::BindGroupEntry { binding: 0, resource: u_buf.as_entire_binding() },
+            wgpu::BindGroupEntry { binding: 1, resource: c_buf.as_entire_binding() },
+            wgpu::BindGroupEntry { binding: 2, resource: n_buf.as_entire_binding() },
+            wgpu::BindGroupEntry { binding: 3, resource: a_buf.as_entire_binding() },
+            wgpu::BindGroupEntry { binding: 4, resource: out_buf.as_entire_binding() },
+        ],
+    });
+    let mut pass = enc.begin_compute_pass(&Default::default());
+    pass.set_pipeline(pipeline);
+    pass.set_bind_group(0, &bg, &[]);
+    pass.dispatch_workgroups(cfg.width.div_ceil(8), cfg.height.div_ceil(8), 1);
+}
+
 /// Run real-time SSGI + L1 SH irradiance probe fallback on Vulkan GPU.
 pub fn run_gpu_ssgi(
     cfg: &SsgiConfig,
@@ -189,17 +228,6 @@ pub fn run_gpu_ssgi(
     let (device, queue, _) = vulkan_device()?;
     let col4: Vec<[f32; 4]> = direct_rgb.iter().map(|c| [c[0], c[1], c[2], 1.0]).collect();
     let alb4: Vec<[f32; 4]> = albedo.iter().map(|c| [c[0], c[1], c[2], 1.0]).collect();
-    let u = SsgiUniform {
-        width: cfg.width, height: cfg.height, ray_count: cfg.ray_count, steps: cfg.steps,
-        radius_px: cfg.radius_px, thickness: cfg.thickness, intensity: cfg.intensity, pad: 0.0,
-        sh_dc: [cfg.probe.dc[0], cfg.probe.dc[1], cfg.probe.dc[2], 0.0],
-        sh_x: [cfg.probe.x[0], cfg.probe.x[1], cfg.probe.x[2], 0.0],
-        sh_y: [cfg.probe.y[0], cfg.probe.y[1], cfg.probe.y[2], 0.0],
-        sh_z: [cfg.probe.z[0], cfg.probe.z[1], cfg.probe.z[2], 0.0],
-    };
-    let u_buf = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
-        label: Some("ssgi_u"), contents: &uniform_bytes(&u), usage: wgpu::BufferUsages::UNIFORM,
-    });
     let c_buf = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
         label: Some("ssgi_c"), contents: &f32_slice_bytes(&col4), usage: wgpu::BufferUsages::STORAGE,
     });
@@ -216,26 +244,8 @@ pub fn run_gpu_ssgi(
     let read_buf = device.create_buffer(&wgpu::BufferDescriptor {
         label: Some("ssgi_read"), size: byte_len, usage: wgpu::BufferUsages::MAP_READ | wgpu::BufferUsages::COPY_DST, mapped_at_creation: false,
     });
-    static PIPE: std::sync::OnceLock<wgpu::ComputePipeline> = std::sync::OnceLock::new();
-    let pipeline = super::cached_compute_pipeline(&PIPE, &device, "ssgi_pipe", SSGI_WGSL);
-    let bgl = pipeline.get_bind_group_layout(0);
-    let bg = device.create_bind_group(&wgpu::BindGroupDescriptor {
-        label: Some("ssgi_bg"), layout: &bgl,
-        entries: &[
-            wgpu::BindGroupEntry { binding: 0, resource: u_buf.as_entire_binding() },
-            wgpu::BindGroupEntry { binding: 1, resource: c_buf.as_entire_binding() },
-            wgpu::BindGroupEntry { binding: 2, resource: n_buf.as_entire_binding() },
-            wgpu::BindGroupEntry { binding: 3, resource: a_buf.as_entire_binding() },
-            wgpu::BindGroupEntry { binding: 4, resource: out_buf.as_entire_binding() },
-        ],
-    });
     let mut enc = device.create_command_encoder(&Default::default());
-    {
-        let mut pass = enc.begin_compute_pass(&Default::default());
-        pass.set_pipeline(&pipeline);
-        pass.set_bind_group(0, &bg, &[]);
-        pass.dispatch_workgroups(cfg.width.div_ceil(8), cfg.height.div_ceil(8), 1);
-    }
+    encode_ssgi_pass(&device, &mut enc, cfg, &c_buf, &n_buf, &a_buf, &out_buf);
     enc.copy_buffer_to_buffer(&out_buf, 0, &read_buf, 0, byte_len);
     queue.submit(Some(enc.finish()));
     let slice = read_buf.slice(..);

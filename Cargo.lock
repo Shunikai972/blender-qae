@@ -230,6 +230,7 @@ version = "0.1.0"
 dependencies = [
  "aether_core",
  "aether_geometry",
+ "aether_io",
  "aether_materials",
  "aether_math",
  "pollster",

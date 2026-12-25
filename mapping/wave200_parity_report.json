@@ -1,0 +1,80 @@
+{
+  "wave": 200,
+  "blender": "5.2.2 LTS d13f752e3b9c",
+  "passed": 4,
+  "failed": 0,
+  "bench": {
+    "tris": 100352,
+    "aov_1080p_100k_ms": 1308.67,
+    "pick_center_hit": true,
+    "mv_1080p_100k_ms": 1317.52,
+    "mv_nonzero": true,
+    "eevee_768x432_10f_avg_ms": 3.3,
+    "eevee_fps": 302.6
+  },
+  "checks": [
+    {
+      "name": "cycles_vulkan_pv_scatter_absorb_sun",
+      "passed": true,
+      "max_err": 0.005368552139592649,
+      "tol": 0.02,
+      "blender": [
+        0.03356458153575659,
+        0.04257826413959265,
+        0.038312228163704276
+      ],
+      "aether": [
+        0.0293677,
+        0.037209712,
+        0.033769667
+      ]
+    },
+    {
+      "name": "cycles_vulkan_pv_emission_with_extinction",
+      "passed": true,
+      "max_err": 0.00012230435361859637,
+      "tol": 0.02,
+      "blender": [
+        0.6735200956463814,
+        0.29934234730899334,
+        0.14967117365449667
+      ],
+      "aether": [
+        0.6736424,
+        0.2993966,
+        0.1496983
+      ]
+    },
+    {
+      "name": "cycles_vulkan_pv_blackbody_2500k",
+      "passed": true,
+      "max_err": 0.00045503190212237143,
+      "tol": 0.03,
+      "blender": [
+        2.9169832319021225,
+        0.9766367822885513,
+        0.15730185061693192
+      ],
+      "aether": [
+        2.9165282,
+        0.9766629,
+        0.15733977
+      ]
+    },
+    {
+      "name": "gpu_rx6600_1080p_100k_and_eevee_10f",
+      "passed": true,
+      "max_err": 0.0,
+      "tol": 0.0,
+      "bench": {
+        "tris": 100352,
+        "aov_1080p_100k_ms": 1308.67,
+        "pick_center_hit": true,
+        "mv_1080p_100k_ms": 1317.52,
+        "mv_nonzero": true,
+        "eevee_768x432_10f_avg_ms": 3.3,
+        "eevee_fps": 302.6
+      }
+    }
+  ]
+}
