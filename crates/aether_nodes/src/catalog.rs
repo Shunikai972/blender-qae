@@ -169,6 +169,7 @@ pub fn eval_blender_node(bl_idname: &str, inputs: &BTreeMap<String, CatalogValue
     if let Some(value) = crate::w2_functions::route(bl_idname, inputs) { return Some(value); }
     if let Some(value) = crate::w2_lists::route(bl_idname, inputs) { return Some(value); }
     if let Some(value) = crate::w2_curve_fields::route(bl_idname, inputs) { return Some(value); }
+    if let Some(value) = crate::w2_extrude::route(bl_idname, inputs) { return Some(value); }
     if let Some(value) = crate::w2_mesh_ops::route(bl_idname, inputs) { return Some(value); }
     if let Some(value) = crate::w2_domains::route(bl_idname, inputs) { return Some(value); }
     if let Some(value) = crate::fields::mesh_fields::catalog(bl_idname, inputs) { return Some(value); }

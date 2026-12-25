@@ -158,3 +158,49 @@ Python/official-Blosc investigations are not counted as production success.
 Report `mapping/codex_w6_point_data_report.json` SHA
 `e57e92e6e43614a773919457cf0fa87e2a555e82dbd659bd1ceb1f1468196c9f`.
 No C/Python dependency in production reader.
+
+## R7: native RAW full-width PointDataGrid writer and real OpenVDB cache replay
+
+97 unique tests in consolidated campaign (92 R6 contained, one new A4 test,
+four new shared IO/USD tests from A5 not credited to A4). Rust signed-coordinate
+point leaf writer test checks local/world positions, exact signed int values,
+typed metadata, invalid metadata/half writer rejection and native raw readback.
+
+Public `write_sparse_archive_with_points` appends independent PointDataGrid
+RAW trees with actual Ogawa-independent VDB multipass descriptors, sparse
+internal masks, 0xffff raw offset marker, leaf cumulative offsets and original
+typed null-codec full-width columns. Ordinary grid encoding caller-selected.
+Checked archive/point budgets, duplicate names, signed leaves. Currently only
+full-width null-codec input accepted for point writer; quantized source
+explicitly rejected, no silent precision restoration or fake point aliases.
+R6 reader still supports tested half/fixedpoint codecs. Manta application-specific
+`file_base_resolution` vec3i and `file_voxel_size` float validated and preserved
+in both point and ordinary grid metadata; derived stale file_bbox/count/memory
+statistics dropped.
+
+`verify_codex_w7_point_replay.py --no-build` generates genuine Blender 5.2.2
+Mantaflow 16³ six full32 NONE OpenVDB data archives. Rust independently decodes
+and **reconstructs both grids** (particles and velocity) rather than copying
+source .vdb body. Native roundtrip compares typed point offsets and values
+bitwise, active velocity regions and all 16³ samples incl inactive. Original
+config/scene remain unchanged in copy; only six data archives replaced.
+6 actual independent OpenVDB SDK reopen checks EXACT (masks/offsets/transforms,
+metadata). Separate Blender process opens each .blend and executes
+`bpy.ops.fluid.bake_mesh`. 6/6 decompressed bobj payload byte exact
+(648–662 vertices, 1292–1320 triangles), including vertex/normal/topology.
+
+**Separate negative consumption control:** third pristine isolated clone has
+only frame3 data replaced with a different native output (frame1 VDB). Actual
+frame3 bake_mesh output SHA changes from original frame3
+`af10de84e2cf194fe12b6db4f3bf9d24a47a4d890b67271b6166deb77e31227f`
+to `cb55cc6024fb03b38ef6f3652098429bc43a888e5fe6ea8ba2a00a777df25fee`,
+exact original frame1 mesh SHA. This proves consumption of the replaced data,
+not unrelated deterministic resimulation. Report counts 12 exact payload
+comparisons plus one separate expected-change control; do not aggregate it
+into 13 equivalent-payload assertions.
+
+`mapping/codex_w7_point_replay_report.json` SHA
+`ac45b9a61711b199d8e6c58d3afe473778a94f4da6c231877aa17b1332632fd7`,
+all 13 checks passed/0 failed. No native bobj/config encoder or universal
+Mantaflow solver parity; writer only full null codec point trees, not general
+point construction yet.

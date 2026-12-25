@@ -5,6 +5,9 @@ use aether_core::AetherError;
 use std::collections::BTreeMap;
 use std::io::Read;
 
+#[path="codex_rigs/usdc_scalar_comp.rs"]
+pub mod scalar;
+
 #[derive(Debug)]
 pub struct Reference {
     pub owner: String,

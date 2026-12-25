@@ -11,7 +11,7 @@ type P=BTreeMap<String,V>;
 type R<T>=Result<T,String>;
 type F3=[f32;3];
 const MAX_CHECKS:usize=40_000_000;
-fn input<'a>(p:&'a P,mesh_only:bool)->R<&'a Mesh>{
+pub(crate) fn input<'a>(p:&'a P,mesh_only:bool)->R<&'a Mesh>{
     let key=if mesh_only{"Mesh"}else{"Geometry"};
     match p.get(key).or_else(||p.get(if mesh_only{"Geometry"}else{"Mesh"})){
         Some(V::Geometry(m))=>{Context::new(m).ok_or("invalid mesh context")?;validate_attributes(m)?;Ok(m)},
@@ -38,7 +38,7 @@ fn validate_attributes(m:&Mesh)->R<()>{
     Ok(())
 }
 fn f32_checked(x:f64)->R<f32>{let v=x as f32;if v.is_finite(){Ok(v)}else{Err("nonfinite geometry parameter".into())}}
-fn v32(v:[f64;3])->R<F3>{Ok([f32_checked(v[0])?,f32_checked(v[1])?,f32_checked(v[2])?])}
+pub(crate) fn v32(v:[f64;3])->R<F3>{Ok([f32_checked(v[0])?,f32_checked(v[1])?,f32_checked(v[2])?])}
 fn sub(a:F3,b:F3)->F3{std::array::from_fn(|i|a[i]-b[i])}
 fn dot(a:F3,b:F3)->f32{a[0]*b[0]+a[1]*b[1]+a[2]*b[2]}
 fn cross(a:F3,b:F3)->F3{[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
@@ -46,7 +46,7 @@ fn normal(v:F3,fallback:F3)->F3{
     let l=dot(v,v);
     if l>1e-35&&l.is_finite(){let a=l.sqrt().recip();v.map(|x|x*a)}else{fallback}
 }
-fn normals(m:&mut Mesh)->R<()>{
+pub(crate) fn normals(m:&mut Mesh)->R<()>{
     let p=m.vertices.iter().map(|&v|v32(v)).collect::<R<Vec<_>>>()?;
     let mut v_acc=vec![[0.;3];p.len()];
     let mut face=Vec::with_capacity(m.faces.len());
@@ -68,7 +68,7 @@ fn normals(m:&mut Mesh)->R<()>{
     m.face_normals=face;m.vertex_normals=v_acc.into_iter().map(|x|normal(x,[0.;3]).map(f64::from)).collect();
     Ok(())
 }
-fn select(m:&Mesh,domain:Domain,p:&P)->R<Vec<bool>>{
+pub(crate) fn select(m:&Mesh,domain:Domain,p:&P)->R<Vec<bool>>{
     if let Some(V::List{element,values})=p.get("Selection"){
         if *element!=K::Bool{return Err("selection list must have boolean element type".into());}
         crate::w2_lists::validate(*element,values).map_err(str::to_owned)?;

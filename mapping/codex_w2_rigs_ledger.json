@@ -54,14 +54,16 @@
       "feature": "USD layer strength, sublayers and references",
       "evidence": "W1 typed prim traversal, not complete opinions; no general resolver.",
       "acceptance": "Actual UsdStage with inherited values, overrides, and edit strength; compare paths and values.",
-      "status": "PARTIAL"
+      "status": "EXACT_MATCH",
+      "local_evidence": "R7 bounded scalar/default opinions: independently authored 5 genuine PXR USDC files (root, strong, weak, baseA/baseB) with 34 authored resolved attributes and path set; 35/35 Blender/PXR EXACT_MATCH, 4 native guards. Local layer-stack strength, sublayers, internal/external refs including defaultPrim, explicit/prepend/append/delete list operations, explicit empty reset, value blocks. Includes int64 1234567890123, double 0.1234567890123, bool/token/string/float3 exact. API resolver supplied, max external depth8, layer budget256, internal active-chain max64. Arrays/unknown types visible as Unsupported, unsupported arcs explicit. No general composition; arbitrary inheritance, time/samples, payload/instances/clips, activation, relocates and list add/order not certified."
     },
     {
       "id": "usd.comp.variant",
       "feature": "USD payloads, variantsets, instances, inherits & specializes",
       "evidence": "Unverified selection and composition.",
       "acceptance": "Create PXR corpus and compare active specs/prim graph.",
-      "status": "UNTESTED"
+      "status": "PARTIAL",
+      "local_evidence": "R7 actual PXR selected blue variant defaults and /Variant/Blue child are exact, red opinion absent. This is bounded selected path/scalar-default composition only; payload, inherits, specializes, nested instance and full LIVRPS compositions remain open."
     },
     {
       "id": "usd.skel.remap",
@@ -452,6 +454,39 @@
         "limit_scale": 2
       },
       "limitation": "Positive finite TRS world-space only, no legacy ConstraintSpec mutation or MCP routing."
+    },
+    {
+      "id": "W2-R7",
+      "rust_tests": {
+        "passed": 4,
+        "failed": 0,
+        "ignored": 0,
+        "new": 4,
+        "filtered_out": 52
+      },
+      "build_attempts": [
+        0
+      ],
+      "diff_reports": [
+        {
+          "path": "mapping/codex_w2_rigs_usd_scalar_report.json",
+          "sha256": "c677aeb47ec0f62deb7355f088ab95cd93c5e16b8ff10e4a1968b3fba9e83d14",
+          "passed": 39,
+          "failed": 0,
+          "statuses": {
+            "EXACT_MATCH": 39
+          },
+          "duration_s": 4.0,
+          "max_error": 0
+        }
+      ],
+      "unique_measurements": 39,
+      "blender_differential": 35,
+      "native_guards": 4,
+      "limitations": [
+        "USD scalar default composition only with explicit resolver and bounded layers/arcs",
+        "No full USD composition or arbitrary unsupported values/arcs claim"
+      ]
     }
   ]
 }

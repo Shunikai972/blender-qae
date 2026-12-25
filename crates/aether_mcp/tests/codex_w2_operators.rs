@@ -525,3 +525,88 @@ fn scoped_modal_mesh_selection_rails_and_checked_invalid_operators(){
     assert!(op(&mut e,"mesh.loopcut",json!({"object":"Grid","edge":[0,3],"number_cuts":1})).is_err());
     assert_eq!(slid,serde_json::to_value(&e.scene).unwrap());
 }
+
+
+fn tiny_clip_avi(width:u32,height:u32,frames:u32,color:[u8;3])->Vec<u8>{
+    fn ch(tag:&[u8;4],b:&[u8])->Vec<u8>{
+        let mut v=tag.to_vec();v.extend((b.len() as u32).to_le_bytes());v.extend(b);
+        if b.len()%2!=0{v.push(0)}v
+    }
+    fn ls(tag:&[u8;4],v:&[Vec<u8>])->Vec<u8>{
+        let mut b=tag.to_vec();for c in v{b.extend(c)}ch(b"LIST",&b)
+    }
+    fn u(b:&mut [u8],i:usize,n:u32){b[i..i+4].copy_from_slice(&n.to_le_bytes());}
+    let stride=(width*3).div_ceil(4)*4;let size=stride*height;
+    let mut avih=vec![0;56];u(&mut avih,0,41667);u(&mut avih,16,frames);u(&mut avih,24,1);u(&mut avih,32,width);u(&mut avih,36,height);
+    let mut sh=vec![0;56];sh[..4].copy_from_slice(b"vids");sh[4..8].copy_from_slice(b"DIB ");
+    u(&mut sh,20,1);u(&mut sh,24,24);u(&mut sh,32,frames);u(&mut sh,36,size);
+    let mut sf=vec![0;40];u(&mut sf,0,40);u(&mut sf,4,width);u(&mut sf,8,height);sf[12]=1;sf[14]=24;u(&mut sf,20,size);
+    let mut pixels=vec![0;size as usize];
+    for y in 0..height as usize{for x in 0..width as usize{
+        let i=y*stride as usize+x*3;pixels[i..i+3].copy_from_slice(&[color[2],color[1],color[0]]);
+    }}
+    let mut b=b"AVI ".to_vec();
+    b.extend(ls(b"hdrl",&[ch(b"avih",&avih),ls(b"strl",&[ch(b"strh",&sh),ch(b"strf",&sf)])]));
+    b.extend(ls(b"movi",&vec![ch(b"00db",&pixels);frames as usize]));ch(b"RIFF",&b)
+}
+
+#[test]
+fn clip_media_source_reload_is_atomic_and_undo_does_not_write(){
+    use std::{fs,time::{SystemTime,UNIX_EPOCH}};
+    let root=std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests");
+    let id=SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos();
+    let dir=root.join(format!("w2_clip_media_test_{}_{}",std::process::id(),id));
+    fs::create_dir(&dir).unwrap();
+    let a=tiny_clip_avi(1,4,1,[1,2,3]);let b=tiny_clip_avi(2,4,2,[7,8,9]);
+    let path=dir.join("Clip.avi");let other=dir.join("Other.avi");
+    fs::write(&path,&a).unwrap();fs::write(&other,&b).unwrap();
+    let mut e=AetherEngine::new(&dir);
+    let p=json!({"directory":".","files":[{"name":"Clip.avi"}],"relative_path":false});
+    let inf=|e:&mut AetherEngine|e.call_tool("clip.media_info",&json!({})).unwrap();
+    let pix=|e:&mut AetherEngine,f:i32|e.call_tool("clip.media_frame",&json!({"clip_frame":f})).unwrap();
+    assert!(op(&mut e,"clip.reload",json!({})).is_err());
+    assert!(e.call_tool("clip.media_info",&json!({})).is_err());
+    let init=serde_json::to_value(&e.w149.clip).unwrap();
+    assert!(op(&mut e,"clip.open",json!({"directory":".","files":[{"name":"../Clip.avi"}]})).is_err());
+    assert_eq!(init,serde_json::to_value(&e.w149.clip).unwrap());
+    op(&mut e,"clip.open",p.clone()).unwrap();
+    let opened=inf(&mut e);let rgb_a=pix(&mut e,1);
+    assert_eq!(opened["size"],json!([1,4]));assert_eq!(opened["frame_duration"],1);
+    assert_eq!(rgb_a["rgb_hex"],"010203010203010203010203");
+    op(&mut e,"ed.undo",json!({"editor":"CLIP"})).unwrap();
+    assert!(e.w149.clip.w2_media.is_none());assert_eq!(init,serde_json::to_value(&e.w149.clip).unwrap());
+    op(&mut e,"ed.redo",json!({"editor":"CLIP"})).unwrap();assert_eq!(inf(&mut e),opened);
+    op(&mut e,"clip.add_marker",json!({"name":"Tracking","frame":1,"location":[0.25,0.5]})).unwrap();
+    let tracked=inf(&mut e);
+    assert_eq!(tracked["tracks"],json!([{"name":"Tracking","markers":[[1,[0.25,0.5]]]}]));
+    assert_eq!(op(&mut e,"clip.open",p.clone()).unwrap()["changed"],false);assert_eq!(inf(&mut e),tracked);
+    assert!(op(&mut e,"clip.open",json!({"directory":".","files":[{"name":"Other.avi"}]})).is_err());
+    assert!(op(&mut e,"clip.set_active_clip",json!({"clip":"Other.avi"})).is_err());
+    assert_eq!(inf(&mut e),tracked);
+    // Disk changes by synthetic fixture owner, never by production operator.
+    fs::write(&path,&b[..b.len()-1]).unwrap();
+    assert!(op(&mut e,"clip.reload",json!({})).is_err());assert_eq!(inf(&mut e),tracked);assert_eq!(pix(&mut e,1),rgb_a);
+    fs::write(&path,&b).unwrap();
+    // Open same clip keeps cached bytes; reload is explicit.
+    assert_eq!(op(&mut e,"clip.open",p.clone()).unwrap()["changed"],false);assert_eq!(inf(&mut e),tracked);
+    e.call_tool("transaction.begin",&json!({"label":"outer"})).unwrap();
+    assert!(op(&mut e,"clip.reload",json!({})).is_err());assert_eq!(inf(&mut e),tracked);
+    e.call_tool("transaction.rollback",&json!({})).unwrap();
+    op(&mut e,"clip.reload",json!({})).unwrap();
+    let after=inf(&mut e);let rgb_b=pix(&mut e,2);
+    assert_eq!(after["size"],json!([2,4]));assert_eq!(after["frame_duration"],2);
+    assert_eq!(after["tracks"],tracked["tracks"]);assert_eq!(rgb_b["rgb_hex"],"070809".repeat(8));
+    assert!(e.call_tool("clip.media_frame",&json!({"clip_frame":3})).is_err());
+    op(&mut e,"ed.undo",json!({"editor":"CLIP"})).unwrap();
+    assert_eq!(inf(&mut e)["size"],opened["size"]);assert_eq!(inf(&mut e)["tracks"],tracked["tracks"]);assert_eq!(pix(&mut e,1),rgb_a);
+    assert_eq!(fs::read(&path).unwrap(),b);
+    op(&mut e,"ed.redo",json!({"editor":"CLIP"})).unwrap();assert_eq!(inf(&mut e),after);assert_eq!(pix(&mut e,2),rgb_b);
+    assert_eq!(fs::read(&path).unwrap(),b);
+    // Explicit replace moves to another actual loaded clip; undo restores both
+    // old source and marker identity, not merely the old name.
+    op(&mut e,"clip.open",json!({"directory":".","files":[{"name":"Other.avi"}],"replace":true})).unwrap();
+    assert_eq!(inf(&mut e)["name"],"Other.avi");assert_eq!(inf(&mut e)["tracks"],json!([]));
+    op(&mut e,"ed.undo",json!({"editor":"CLIP"})).unwrap();
+    assert_eq!(inf(&mut e)["name"],"Clip.avi");assert_eq!(inf(&mut e)["tracks"],tracked["tracks"]);
+    drop(e);fs::remove_file(path).unwrap();fs::remove_file(other).unwrap();fs::remove_dir(dir).unwrap();
+}

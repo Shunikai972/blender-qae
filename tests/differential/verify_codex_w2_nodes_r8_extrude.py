@@ -89,14 +89,50 @@ for c in json.loads((D/'cases.json').read_text(encoding='utf8')):
     out[c['name']]={'source_edges':[list(x.vertices)for x in m.edges],'output':observed}
     ev.to_mesh_clear();bpy.data.objects.remove(obj,do_unlink=True);bpy.data.node_groups.remove(g);bpy.data.meshes.remove(m)
 """
+def align_source(c,actual):
+    c=copy.deepcopy(c);raw=c['mesh']
+    old={tuple(sorted(e)):i for i,e in enumerate(raw['edges'])}
+    assert len(old)==len(raw['edges'])==len(actual)
+    assert set(old)=={tuple(sorted(e))for e in actual}
+    order=[old[tuple(sorted(e))]for e in actual]
+    raw['edges']=actual
+    for a in raw['attributes']:
+        if a['domain']=='EDGE':
+            ty,v=next(iter(a['values'].items()));a['values'][ty]=[v[i]for i in order]
+    return c
 def main():
-    if '--oracle-only'not in sys.argv:raise SystemExit('R8 native implementation not yet connected.')
+    import math,hashlib,subprocess
+    from verify_codex_w2_nodes import normalize,error
+    from codex_common import HASH
     source=cases()
     with tempfile.TemporaryDirectory(dir=ROOT/'tests',prefix='codex_r8_extrude_')as d:
         d=Path(d);(d/'cases.json').write_text(json.dumps(source),encoding='utf8');o=blender(d,BODY)
     assert o.keys()=={c['name']for c in source}
-    print('Blender real ExtrudeMesh graphs',len(o))
-    for k,v in o.items():
-        a=v['output'];print(k,len(a['verts']),len(a['edges']),len(a['faces']),a['attributes']['check_top'],a['attributes']['check_side'])
+    if '--oracle-only'in sys.argv:
+        print('Blender real ExtrudeMesh graphs',len(o))
+        for k,v in o.items():
+            a=v['output'];print(k,len(a['verts']),len(a['edges']),len(a['faces']),a['attributes']['check_top'],a['attributes']['check_side'])
+        return
+    if '--built'not in sys.argv:raise SystemExit('R8 build under token then run --built')
+    exe=ROOT/'target/codex_w2_nodes/debug/examples/codex_w2_nodes_r8_extrude.exe'
+    tracked=list((ROOT/'crates/aether_nodes/src').rglob('*.rs'))+[ROOT/'crates/aether_nodes/examples/codex_w2_nodes_r8_extrude.rs']
+    if not exe.exists()or any(p.stat().st_mtime_ns>exe.stat().st_mtime_ns for p in tracked):raise SystemExit('native binary missing or obsolete')
+    aligned=[align_source(c,o[c['name']]['source_edges'])for c in source]
+    a=json.loads(subprocess.check_output([exe],input=json.dumps(aligned),encoding='utf8',text=True,cwd=ROOT))
+    assert a.keys()==o.keys()
+    rows={}
+    for c in aligned:
+        k=c['name'];bv=normalize(o[k]['output']);av=normalize(a[k]);err=error(av,bv)
+        parts={key:error(av.get(key),bv.get(key))for key in bv}if isinstance(av,dict)else{}
+        classes=[c['node']]
+        if c['post']=='top_offset':classes.append('GeometryNodeSetPosition')
+        elif c['post']=='top_flip':classes.append('GeometryNodeFlipFaces')
+        rows[k]=dict(bl_idname=c['node'],observed_classes=classes,parameters=c,rust=av,blender=bv,
+            components={k:x if math.isfinite(x)else None for k,x in parts.items()},
+            max_abs_error=err if math.isfinite(err)else None,tolerance=3e-6,status='EXACT_MATCH'if err==0 else'NUMERICAL_MATCH'if err<=3e-6 else'FAILED',passed=err<=3e-6,
+            limits='Actual Geometry Nodes output with captured Top/Side domains and masks, full positions/faces/corner UV/attributes/materials/smooth/face normals. Source edge order aligned before native execution; only undirected edge output rows canonicalized. Post examples use real imported native graph with explicit Top mask list and Blender anonymous Top field; no generic anonymous field identity claim.')
+    report=dict(blender='5.2.2 LTS',hash=HASH,native_sha256=hashlib.sha256(exe.read_bytes()).hexdigest(),cases=rows,passed=sum(c['passed']for c in rows.values()),failed=sum(not c['passed']for c in rows.values()))
+    (ROOT/'mapping/codex_w2_nodes_r8_extrude_parity_report.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n',encoding='utf8')
+    print(report['passed'],report['failed'],[(k,v['components'])for k,v in rows.items()if not v['passed']]);sys.exit(bool(report['failed']))
 if __name__=='__main__':main()
 

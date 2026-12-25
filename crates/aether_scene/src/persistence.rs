@@ -50,7 +50,18 @@ impl Scene{
     /// No preexisting file is removed by this function; concurrent writers use
     /// distinct siblings. Last successful rename wins for the named scene path.
     pub fn save_json_atomic(&self,path:&Path)->Result<(),AetherError>{
-        let content=serde_json::to_vec_pretty(self).map_err(io)?;
+        write_json_atomic(self,path)
+    }
+    pub fn load_json_checked(path:&Path,max_bytes:u64)->Result<Self,AetherError>{
+        let scene:Scene=read_json_bounded(path,max_bytes)?;
+        scene.validate_datablocks()?;
+        Ok(scene)
+    }
+}
+
+/// Shared atomic file path for validated scene and frame documents.
+pub(crate) fn write_json_atomic<T:serde::Serialize>(document:&T,path:&Path)->Result<(),AetherError>{
+    let content=serde_json::to_vec_pretty(document).map_err(io)?;
         let parent=path.parent().filter(|p|!p.as_os_str().is_empty()).unwrap_or_else(||Path::new("."));
         std::fs::create_dir_all(parent).map_err(io)?;
         let fname=path.file_name().ok_or_else(||invalid("Invalid scene output path"))?;
@@ -77,14 +88,12 @@ impl Scene{
         if res.is_err(){let _=std::fs::remove_file(&temp);}
         res
     }
-    pub fn load_json_checked(path:&Path,max_bytes:u64)->Result<Self,AetherError>{
+
+pub(crate) fn read_json_bounded<T:serde::de::DeserializeOwned>(path:&Path,max_bytes:u64)->Result<T,AetherError>{
         use std::io::Read;
         if max_bytes==0||max_bytes>2_147_483_648{return Err(invalid("Invalid scene byte budget"))}
         let mut content=Vec::new();
         File::open(path).map_err(io)?.take(max_bytes+1).read_to_end(&mut content).map_err(io)?;
         if content.len() as u64>max_bytes{return Err(invalid("Scene byte budget exceeded"))}
-        let scene:Scene=serde_json::from_slice(&content).map_err(io)?;
-        scene.validate_datablocks()?;
-        Ok(scene)
-    }
+        serde_json::from_slice(&content).map_err(io)
 }

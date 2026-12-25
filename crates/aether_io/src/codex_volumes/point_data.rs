@@ -279,3 +279,107 @@ mod tests{
         let mut r=Reader(&bytes,false,4);assert!(page_headers(&mut r,&m,0,PointDataBudget{max_attribute_bytes:23,..Default::default()}).is_err());
     }
 }
+
+impl PointDataGrid{
+    /// R7 bounded RAW full-width null-codec writer. Does not silently change a
+    /// quantized source's descriptor: half/fixed-point encoding unsupported here.
+    pub(super) fn write_raw_grid(&self,out:&mut Vec<u8>,name:&str)->Result<()>{
+        if self.half_tag||self.columns.iter().any(|a|a.codec!="null"){return Err(bad("RAW PointData writer currently requires full-width null-codec input"))}
+        if name.is_empty()||name.len()>1024||name.contains('\0'){return Err(bad("point writer grid name"))}
+        let mut roots:BTreeMap<P,BTreeSet<usize>>=BTreeMap::new();let mut mids:BTreeMap<P,BTreeSet<usize>>=BTreeMap::new();let mut leaf_map=BTreeMap::new();
+        let base=|p:P,s:i32|p.map(|x|x.div_euclid(s)*s);
+        let index=|p:P,bits:u32,shift:u32|(0..3).map(|j|(((p[j]>>shift)&((1<<bits)-1))as usize)<<(bits*(2-j) as u32)).sum::<usize>();
+        let coords=|p:P,i:usize,bits:u32,side:i32|->P{std::array::from_fn(|j|p[j]+side*(((i>>(bits*(2-j)as u32))&((1<<bits)-1)) as i32))};
+        for (i,l) in self.leaves.iter().enumerate(){
+            let p=l.origin;if p.iter().any(|x|x%8!=0)||leaf_map.insert(p,i).is_some(){return Err(bad("duplicate/misaligned point leaf"))}
+            roots.entry(base(p,4096)).or_default().insert(index(p,5,7));mids.entry(base(p,128)).or_default().insert(index(p,4,3));
+        }
+        let bytes_width:usize=self.columns.iter().map(|a|match &a.values{PointAttributeValues::Vec3f(_)=>12,PointAttributeValues::I32(_)=>4}).sum();
+        let raw_attrs=self.count.checked_mul(bytes_width).ok_or_else(||bad("point writer attribute size overflow"))?;
+        let estimate=out.len().checked_add(16*1024*1024)
+            .and_then(|n|n.checked_add(roots.len()*(32768*4+8192+13)))
+            .and_then(|n|n.checked_add(mids.len()*(4096*4+1024+1)))
+            .and_then(|n|n.checked_add(self.leaves.len()*(64+64+2048+4+self.columns.len()*15)))
+            .and_then(|n|n.checked_add(raw_attrs)).ok_or_else(||bad("point writer archive overflow"))?;
+        if self.leaves.is_empty()||roots.len()>1024||roots.len()+mids.len()>2048||estimate>256*1024*1024{return Err(bad("point writer archive budget"))}
+        fn field(o:&mut Vec<u8>,b:&[u8]){
+            o.extend((b.len() as u32).to_le_bytes());o.extend(b);
+        }
+        fn metadata(o:&mut Vec<u8>,m:&Meta){
+            o.extend((m.len() as u32).to_le_bytes());
+            for (k,(t,v)) in m{field(o,k.as_bytes());field(o,t.as_bytes());field(o,v);}
+        }
+        fn internal(o:&mut Vec<u8>,n:usize,c:&BTreeSet<usize>){
+            let mut mask=vec![0;n/8];for &i in c{mask[i/8]|=1<<(i%8);}
+            o.extend(mask);o.resize(o.len()+n/8,0);o.push(6);o.resize(o.len()+n*4,0);
+        }
+        field(out,name.as_bytes());field(out,b"Tree_ptdataidx32_5_4_3");field(out,b"");let patch=out.len();out.extend([0;24]);let start=out.len();
+        out.extend(0u32.to_le_bytes());let mut gm=Meta::new();
+        for (k,(t,v)) in &self.metadata{if super::sparse_io::keep_grid_metadata(k,t,v)?{gm.insert(k.clone(),(t.clone(),v.clone()));}}
+        gm.insert("name".into(),("string".into(),name.as_bytes().to_vec()));
+        gm.insert("is_saved_as_half_float".into(),("bool".into(),vec![0]));if gm.len()>128{return Err(bad("point writer grid metadata count"))}metadata(out,&gm);
+        field(out,b"AffineMap");for v in self.index_to_world.iter().flatten(){out.extend(v.to_le_bytes())}
+        out.extend(1u32.to_le_bytes());out.extend(0u32.to_le_bytes());out.extend(0u32.to_le_bytes());out.extend((roots.len() as u32).to_le_bytes());
+        let mut order=Vec::with_capacity(self.leaves.len());
+        for (p,child) in roots{
+            for x in p{out.extend(x.to_le_bytes())}
+            internal(out,32768,&child);
+            for i in child{
+                let mid=coords(p,i,5,128);let slots=&mids[&mid];internal(out,4096,slots);
+                for &j in slots{let leaf=coords(mid,j,4,8);let l=&self.leaves[leaf_map[&leaf]];out.extend(l.active_mask);order.push(l);}
+            }
+        }
+        let block=out.len();let n=self.columns.len();out.extend(((4+2*n) as u16).to_le_bytes());
+        for _ in &order{out.extend(u16::MAX.to_le_bytes())}
+        out.push(1);out.extend((n as u64).to_le_bytes());
+        for c in &self.columns{field(out,c.value_type.as_bytes());field(out,c.codec.as_bytes());}
+        let names:BTreeMap<_,_>=self.columns.iter().enumerate().map(|(i,c)|(&c.name,i)).collect();
+        for (name,i) in names{field(out,name.as_bytes());out.extend((i as u64).to_le_bytes());}
+        out.extend(0u64.to_le_bytes());metadata(out,&self.descriptor_metadata);
+        for l in &order{
+            let count=l.offsets[511] as usize;
+            for (i,c) in self.columns.iter().enumerate(){
+                let w=match &c.values{PointAttributeValues::Vec3f(_)=>12,PointAttributeValues::I32(_)=>4};
+                let bytes=(count*w+6) as u64;out.extend(bytes.to_le_bytes());out.push(l.attribute_flags[i]);out.push(0);out.extend((count as u32).to_le_bytes());
+            }
+        }
+        for l in &order{out.extend(l.active_mask);out.extend(u16::MAX.to_le_bytes());for x in l.offsets{out.extend(x.to_le_bytes());}}
+        for c in &self.columns{for l in &order{
+            out.push(0);let start=l.point_base;let end=start+l.offsets[511] as usize;
+            match &c.values{
+                PointAttributeValues::Vec3f(v)=>for p in &v[start..end]{for x in p{out.extend(x.to_le_bytes());}},
+                PointAttributeValues::I32(v)=>for x in &v[start..end]{out.extend(x.to_le_bytes());}
+            }
+        }}
+        let end=out.len();if end>256*1024*1024{return Err(bad("point writer archive budget"))}
+        for (i,p) in [start,block,end].into_iter().enumerate(){out[patch+i*8..patch+i*8+8].copy_from_slice(&(p as u64).to_le_bytes());}
+        Ok(())
+    }
+}
+
+#[cfg(test)]
+mod writer_tests{
+ use super::*;
+ use super::super::{write_sparse_archive_with_points,SparseEncoding};
+ fn grid(half:bool)->PointDataGrid{
+  let p=PointAttribute{name:"P".into(),value_type:"vec3s".into(),codec:"null".into(),values:PointAttributeValues::Vec3f(vec![[0.25,-0.125,0.],[0.125,0.,-0.25]])};
+  let flag=PointAttribute{name:"U".into(),value_type:"int32".into(),codec:"null".into(),values:PointAttributeValues::I32(vec![i32::MIN,i32::MAX])};
+  let mut mask=[0u8;64];mask[0]=1;
+  let l=PointLeafBlock{origin:[-8,0,0],active_mask:mask,offsets:[2;512],point_base:0,attribute_flags:vec![8,8]};
+  let mut metadata=Meta::new();metadata.insert("file_base_resolution".into(),("vec3i".into(),[16i32.to_le_bytes();3].concat()));
+  metadata.insert("file_voxel_size".into(),("float".into(),0.25_f32.to_le_bytes().to_vec()));
+  metadata.insert("file_mem_bytes".into(),("int64".into(),1_000_i64.to_le_bytes().to_vec()));
+  PointDataGrid{index_to_world:[[0.25,0.,0.,0.],[0.,0.25,0.,0.],[0.,0.,0.25,0.],[1.,2.,3.,1.]],metadata,descriptor_metadata:Default::default(),compression:0,half_tag:half,leaves:vec![l],columns:vec![p,flag],position_column:0,count:2}
+ }
+ #[test]
+ fn raw_writer_signed_point_leaf_and_metadata_contract(){
+  let g=grid(false);let b=write_sparse_archive_with_points(&[],&[("points",&g)],SparseEncoding::Raw).unwrap();
+  let r=read_point_data_grid(&b,"points",Default::default()).unwrap();assert_eq!(r.point_count(),2);assert_eq!(r.leaves()[0].origin,[-8,0,0]);assert_eq!(r.leaves()[0].offsets,[2;512]);
+  let q=r.iter_points().collect::<Vec<_>>();assert_eq!(q[0].index_position,[-7.75,-0.125,0.]);assert_eq!(q[0].world_position,[-0.9375,1.96875,3.]);
+  let PointAttributeValues::I32(u)=&r.attribute("U").unwrap().values else{panic!("typed flags")};assert_eq!(u,&[i32::MIN,i32::MAX]);
+  assert_eq!(r.metadata().get("file_base_resolution"),g.metadata().get("file_base_resolution"));assert!(!r.metadata().contains_key("file_mem_bytes"));
+  assert!(write_sparse_archive_with_points(&[],&[("points",&grid(true))],SparseEncoding::Raw).is_err());
+  let mut bad=grid(false);bad.metadata.insert("file_voxel_size".into(),("float".into(),0f32.to_le_bytes().to_vec()));
+  assert!(write_sparse_archive_with_points(&[],&[("points",&bad)],SparseEncoding::Raw).is_err());
+ }
+}

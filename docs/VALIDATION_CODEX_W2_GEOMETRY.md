@@ -162,3 +162,23 @@ Rapport `mapping/codex_w2_geometry_scene_project.json`. Choix automatique des ci
 `MultiresControl::erase_surface_detail` : construit la surface limite sans résidu à partir de la base, applique les poids explicites et bstrength dans l'espace objet, puis résout la surface éditée avec le CGLS vérifié avant commit (tolérance 1e-10 dans le banc). Vrai Blender multires lvl1 sur cube fermé size0,2, clone de surface évaluée translaté +0,03 en Z, `bpy.ops.object.multires_reshape` FINISHED, clone retiré puis undo précédant SCULPT. Asset réel Erase Multires Displacement (DISPLACEMENT_ERASER) avec stroke constant plein rayon, compare rest/before/after des deux solveurs. Alpha=1 efface le déplacement (erreur max 1,93715095e-8), alpha=0,5 réduit de 25% (erreur max 2,30967998e-8). 2/2 NUMERICAL_MATCH, `mapping/codex_w2_geometry_displacement_erase.json`. Pas d'équivalence revendiquée du stockage Grid/PBVH et MDisps tangent-space, du contexte arbitraire ou de la topologie générale ; la précédente sonde plane sans détail a des conventions limite différentes.
 
 Ledger : deux entrées de brosse progressent UNTESTED vers PARTIAL avec bancs numériques scindés. Signatures transmises à A6, pas de prétention de validation intégrée MCP avant tests spécifiques. Les scripts temporaires ont nettoyé leurs deux dossiers de référence, et les véritables sorties Blender sont conservées dans les JSON.
+
+## W2-7 - Twist / Rotate et Topology Slide Brush
+
+**61/61 tests Rust**, 11 BMesh, 22 geometry, 16 modifiers, 12 sculpt. Quatre crates all-targets --locked, exemple plus suite historique --lib --tests RC0. Le lot ajoute deux modules, sans autre mutation de noyaux.
+
+`aether_sculpt::rotate_w2::dial_rotation` : le bouton de direction démarre au premier point au-delà du seuil de 5 pixels, conserve l'orientation initiale, déroule les passages +/-pi et retourne l'angle absolu signé. `rotate_dab` travaille sur les positions d'origine du stroke, avec Rodrigues autour de l'axe donné, angle × bstrength × facteur par sommet, axes verrouillables. Le vrai asset Twist, type ROTATE, source plane, masque et constante, rejoue trois gestes. Alpha est converti en bstrength alpha² dans le banc.
+
+`aether_sculpt::topology_slide_w2::topology_slide_dab` : DRAG, PINCH, EXPAND, directions explicites normalisées depuis le stroke ou le centre et la position courante. Somme des influences des voisins connectés orientés avec la direction, facteurs calculés depuis l'origine du stroke, no-op premier pas. Vrai asset Relax Slide type TOPOLOGY, trois variantes, grille 16 sommets/9 faces et masque. Bstrength 2×alpha² pour ce geste en pression pleine.
+
+| Cas | Statut | Erreur coordonnée max |
+|---|---|---:|
+| Twist quarter | NUMERICAL_MATCH | 7,45058060e-9 |
+| Twist masked | NUMERICAL_MATCH | 2,62501658e-9 |
+| Twist 450° avant alpha² | NUMERICAL_MATCH | 8,57589313e-9 |
+| Twist ray-miss context | CONTEXT_REQUIRED | n/a |
+| Relax Slide DRAG | NUMERICAL_MATCH | 2,69686018e-9 |
+| Relax Slide PINCH | NUMERICAL_MATCH | 4,76255038e-9 |
+| Relax Slide EXPAND | NUMERICAL_MATCH | 3,16731491e-9 |
+
+`mapping/codex_w2_geometry_rotate_topology.json`. Le premier probe Twist avec `override_location=True` ne tourne pratiquement pas même si FINISHED : source PaintStroke::exec recalcule chaque location par rayon et peut sauter les misses. Ce cas est conservé CONTEXT_REQUIRED. Les positifs utilisent `override_location=False` pour rejouer positions de surface connues et écran/mouse events indépendants ; référence Blender et geste non synthétiques. Pas de parité complète du viewport, PBVH, alt-smooth relax ou symétrie arbitraire revendiquée. Le ledger marque ROTATE et TOPOLOGY PARTIAL au niveau global de leurs types ; signatures remises A6 pour validation intégrée.

@@ -16,8 +16,8 @@
       "UNTESTED": 1
     },
     "GEOMETRY": {
-      "PARTIAL": 64,
-      "UNTESTED": 193,
+      "PARTIAL": 65,
+      "UNTESTED": 192,
       "CONTEXT_REQUIRED": 9
     },
     "INTERNAL": {
@@ -5780,11 +5780,142 @@
     {
       "bl_idname": "GeometryNodeExtrudeMesh",
       "category": "GEOMETRY",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "owner": "A3",
       "prior_geometry_scope_status": "UNTESTED",
-      "prior_evidence": [],
-      "next_experiment": "Create graph with real input/output connections and nondefault parameters; compare complete actual output against native API."
+      "prior_evidence": [
+        {
+          "report": "codex_w2_nodes_r8_extrude_parity_report.json",
+          "case": "vertex.constant.True",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r8_extrude_parity_report.json",
+          "case": "vertex.constant.False",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r8_extrude_parity_report.json",
+          "case": "vertex.constant.point_mask",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r8_extrude_parity_report.json",
+          "case": "vertex.normal",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r8_extrude_parity_report.json",
+          "case": "vertex.field",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r8_extrude_parity_report.json",
+          "case": "edge.constant.True",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r8_extrude_parity_report.json",
+          "case": "edge.constant.False",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r8_extrude_parity_report.json",
+          "case": "edge.constant.edge_mask",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r8_extrude_parity_report.json",
+          "case": "edge.field",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r8_extrude_parity_report.json",
+          "case": "edge.normal",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r8_extrude_parity_report.json",
+          "case": "face.constant.True.True",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r8_extrude_parity_report.json",
+          "case": "face.constant.True.False",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r8_extrude_parity_report.json",
+          "case": "face.constant.True.face_mask",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r8_extrude_parity_report.json",
+          "case": "face.normal.True",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r8_extrude_parity_report.json",
+          "case": "face.field.True",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r8_extrude_parity_report.json",
+          "case": "face.constant.False.True",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r8_extrude_parity_report.json",
+          "case": "face.constant.False.False",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r8_extrude_parity_report.json",
+          "case": "face.constant.False.face_mask",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r8_extrude_parity_report.json",
+          "case": "face.normal.False",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r8_extrude_parity_report.json",
+          "case": "face.field.False",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r8_extrude_parity_report.json",
+          "case": "vertex.top_offset",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r8_extrude_parity_report.json",
+          "case": "face.top_flip",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r8_extrude_parity_report.json",
+          "case": "cube.True.True",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r8_extrude_parity_report.json",
+          "case": "cube.True.face_mask",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r8_extrude_parity_report.json",
+          "case": "cube.False.True",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r8_extrude_parity_report.json",
+          "case": "cube.False.face_mask",
+          "status": "EXACT_MATCH"
+        }
+      ],
+      "next_experiment": "Test additional modes, socket/domain types and degenerate cases; current tests cover cited cases only."
     },
     {
       "bl_idname": "GeometryNodeFaceOfCorner",
@@ -6339,6 +6470,11 @@
         {
           "report": "codex_w2_nodes_r7_parity_report.json",
           "case": "flip.quad.point",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r8_extrude_parity_report.json",
+          "case": "face.top_flip",
           "status": "NUMERICAL_MATCH"
         }
       ],
@@ -9536,6 +9672,11 @@
         {
           "report": "codex_w2_nodes_r7_parity_report.json",
           "case": "position.adapt_offset",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r8_extrude_parity_report.json",
+          "case": "vertex.top_offset",
           "status": "NUMERICAL_MATCH"
         }
       ],

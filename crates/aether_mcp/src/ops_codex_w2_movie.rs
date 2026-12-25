@@ -42,17 +42,21 @@ fn validate(reg:&MovieRegistry,tl:&SequenceTimeline)->Result<BTreeSet<String>,Ae
     }
     Ok(names)
 }
-fn relative_avi(root:&Path,rel:&str)->Result<(AviMovie,String),AetherError>{
+pub(crate) fn workspace_avi_path(root:&Path,rel:&str)->Result<std::path::PathBuf,AetherError>{
     if rel.is_empty()||rel.contains('\0')||rel.contains(':'){return Err(err("Explicit workspace-relative AVI file path required"))}
     let root=fs::canonicalize(root).map_err(io_error)?;
     let path=fs::canonicalize(crate::ops_wave151::resolve_workspace_path(&root,rel)?).map_err(io_error)?;
     if !path.starts_with(&root)||!fs::metadata(&path).map_err(io_error)?.is_file(){return Err(err("Canonical movie path escapes workspace or is not regular file"))}
     if !path.extension().and_then(|s|s.to_str()).is_some_and(|s|s.eq_ignore_ascii_case("avi")){return Err(err("Only explicit binary AVI supported"))}
+    Ok(path)
+}
+pub(crate) fn relative_avi(root:&Path,rel:&str)->Result<(AviMovie,String,std::path::PathBuf),AetherError>{
+    let path=workspace_avi_path(root,rel)?;
     let mut f=File::open(&path).map_err(io_error)?.take((MAX_INPUT+1) as u64);
     let mut data=Vec::new();f.read_to_end(&mut data).map_err(io_error)?;
     if data.len()>MAX_INPUT{return Err(err("AVI exceeds workspace read byte budget"))}
     let name=Path::new(rel).file_stem().and_then(|s|s.to_str()).filter(|s|!s.is_empty()&&s.len()<=63).ok_or_else(||err("Invalid movie name"))?.to_owned();
-    Ok((AviMovie::decode(&data).map_err(err)?,name))
+    Ok((AviMovie::decode(&data).map_err(err)?,name,path))
 }
 fn unique_name(base:&str,used:&BTreeSet<String>)->Result<String,AetherError>{
     if !used.contains(base){return Ok(base.into())}
@@ -79,7 +83,7 @@ pub fn add(reg:&MovieRegistry,tl:&SequenceTimeline,root:&Path,p:&Value)->Result<
     let frame=p["frame_start"].as_i64().and_then(|v|i32::try_from(v).ok()).filter(|v|(-1_048_574..=1_048_574).contains(v)).ok_or_else(||err("Explicit valid start frame required"))?;
     let channel=p["channel"].as_u64().filter(|v|(1..=128).contains(v)).ok_or_else(||err("Explicit channel 1..128 required"))? as u32;
     let used=validate(reg,tl)?;
-    let (movie,stem)=relative_avi(root,rel)?;
+    let (movie,stem,_)=relative_avi(root,rel)?;
     if (movie.fps()-tl.fps).abs()>1.0e-9{return Err(err("AVI frame rate must match timeline; implicit retiming unsupported"))}
     let source_frames=i32::try_from(movie.frame_count()).map_err(|_|err("Movie duration overflow"))?;
     let end=frame.checked_add(source_frames).ok_or_else(||err("Movie timeline overflow"))?;

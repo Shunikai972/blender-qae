@@ -10,6 +10,7 @@ pub mod lattice;
 pub mod metaball;
 pub mod media_data;
 pub mod persistence;
+pub mod frame_document;
 pub mod join;
 use aether_core::{
     AetherError, CorrespondenceStatus, ElementMappingRecord, IdAllocator, MaterialId, MeshId,

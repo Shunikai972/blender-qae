@@ -9,7 +9,7 @@
       "functionality": "sequencer.deinterlace_selected_movies and native AVI decoder",
       "input": {
         "id": "single_selected",
-        "filepath": "tests/w2_movie_native_30_1ri8a/single_selected.avi",
+        "filepath": "tests/w2_movie_native_5tv_3n0z/single_selected.avi",
         "width": 8,
         "height": 8,
         "frames": 3,
@@ -285,7 +285,7 @@
       "functionality": "sequencer.deinterlace_selected_movies and native AVI decoder",
       "input": {
         "id": "all_selected_padded",
-        "filepath": "tests/w2_movie_native_30_1ri8a/all_selected_padded.avi",
+        "filepath": "tests/w2_movie_native_5tv_3n0z/all_selected_padded.avi",
         "width": 5,
         "height": 6,
         "frames": 2,
@@ -557,7 +557,7 @@
       "functionality": "sequencer.deinterlace_selected_movies and native AVI decoder",
       "input": {
         "id": "none_selected",
-        "filepath": "tests/w2_movie_native_30_1ri8a/none_selected.avi",
+        "filepath": "tests/w2_movie_native_5tv_3n0z/none_selected.avi",
         "width": 7,
         "height": 5,
         "frames": 3,
@@ -845,5 +845,5 @@
       "unchanged": true
     }
   },
-  "native_binary_sha256": "68ff4b68dd0969f07680148d1961b08d8378fcd8ecc59fb6a2f105d7646eb903"
+  "native_binary_sha256": "9299b04bce4cb50b88f0146e9eb17d92ad1b561bba1b416c7c14000f40063407"
 }

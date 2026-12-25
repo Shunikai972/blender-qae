@@ -608,7 +608,7 @@ pub use gpu_stream::{SparseAffineStream,SparseStreamBudget,SparseStreamStats,Spa
 pub mod manta_cache;
 #[path = "codex_volumes/sparse_io.rs"]
 mod sparse_io;
-pub use sparse_io::{SparseArchiveGrid, SparseEncoding, FrustumTransform, SparseGridInstance, write_sparse_archive, write_sparse_archive_with_instances};
+pub use sparse_io::{SparseArchiveGrid, SparseEncoding, FrustumTransform, SparseGridInstance, write_sparse_archive, write_sparse_archive_with_instances,write_sparse_archive_with_points};
 
 /// Index-space sparse tree. Each tile covers [origin, origin + side) on all axes.
 /// Absent keys resolve to the root background, including negative coordinates.

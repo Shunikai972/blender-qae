@@ -325,3 +325,37 @@ fn join_material_index_presence_follows_shared_source_datablock(){
     assert_eq!(scene.objects[&a].source_mesh.faces.len(),18);
     assert!(scene.objects[&a].source_mesh.faces.iter().all(|f|f.material_index==0));
 }
+
+#[test]
+fn frame_document_keeps_world_and_rejects_bad_persisted_context(){
+    use aether_scene::{frame_document::FrameDocument,frame::{FrameRuntime,FrameDemand,CollectionInstance,TransformKey,CopyLocation}};
+    use aether_math::{Mat4,Vec3};
+    let mut scene=Scene::new("Frame document");
+    let p=scene.add_object("P",Mesh::create_box("P",[1.;3]),Transform{location:[2.,1.,0.],rotation_euler:[0.2,0.3,0.4],scale:[2.,1.,1.]});
+    let q=scene.add_object("Q",Mesh::new("Q",vec![],vec![]),Transform{location:[-2.,1.,0.],rotation_euler:[-0.1,0.2,0.3],scale:[1.,1.5,0.8]});
+    let c=scene.add_object("C",Mesh::create_box("C",[1.;3]),Transform{location:[1.,0.,0.],rotation_euler:[0.2,0.5,0.7],..Default::default()});
+    scene.set_parent(c,Some(p)).unwrap();
+    let mut doc=FrameDocument::new(scene);doc.options.parent_inverse.insert(c,Mat4::from_translation(Vec3::new(0.1,0.2,0.3)));
+    let mut rt=FrameRuntime::default();rt.evaluate_demand(&doc.scene,&doc.options,&FrameDemand::default(),1).unwrap();let before=rt.matrix(c).unwrap();
+    doc.apply_transform_keep_children(p).unwrap();rt.evaluate_demand(&doc.scene,&doc.options,&FrameDemand::default(),1).unwrap();
+    assert!(before.m.iter().flatten().zip(rt.matrix(c).unwrap().m.iter().flatten()).all(|(a,b)|(a-b).abs()<1e-8));
+    doc.reparent_keep_world(c,Some(q)).unwrap();rt.evaluate_demand(&doc.scene,&doc.options,&FrameDemand::default(),1).unwrap();
+    assert!(before.m.iter().flatten().zip(rt.matrix(c).unwrap().m.iter().flatten()).all(|(a,b)|(a-b).abs()<1e-8));
+    let before_blob=serde_json::to_vec(&doc).unwrap();
+    assert!(doc.reparent_keep_world(q,Some(c)).is_err());assert_eq!(before_blob,serde_json::to_vec(&doc).unwrap());
+    // Keyed active apply must not silently bake or rewrite animation.
+    let keyed=doc.scene.objects[&q].transform;
+    doc.options.tracks.insert(q,vec![TransformKey{frame:1.,transform:keyed}]);
+    let before_blob=serde_json::to_vec(&doc).unwrap();assert!(doc.apply_transform_keep_children(q).is_err());assert_eq!(before_blob,serde_json::to_vec(&doc).unwrap());
+    // Explicit cyclic collection options are rejected even if no root uses them.
+    doc.options.collections.insert(q,CollectionInstance{members:vec![q],offset:[0.;3]});assert!(doc.validate().is_err());doc.options.collections.clear();
+    doc.options.copy_location.insert(c,vec![CopyLocation{target:p,axes:[true,false,false],invert:[false;3],use_offset:false,influence:0.1}]);
+    let path=std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(format!("../../target/codex_w2_core/frame_doc_test_{}.json",std::process::id()));
+    doc.save_json_atomic(&path).unwrap();let first=std::fs::read(&path).unwrap();
+    assert!(FrameDocument::load_json_checked(&path,64).is_err());
+    let restored=FrameDocument::load_json_checked(&path,10_000_000).unwrap();
+    assert_eq!(serde_json::to_vec(&restored).unwrap(),serde_json::to_vec(&doc).unwrap());
+    doc.options.copy_location.get_mut(&c).unwrap()[0].target=c;
+    assert!(doc.save_json_atomic(&path).is_err());assert_eq!(first,std::fs::read(&path).unwrap());
+    std::fs::remove_file(path).unwrap();
+}

@@ -205,7 +205,7 @@ fn write_grid<const N:usize,T:WriteScalar>(out:&mut Vec<u8>,name:&str,g:&SparseG
         g.tiles.iter().any(|(&(s,_),(v,_))|s!=4096&&v.iter().any(|x|x.quantize().is_none()))) {return Err(bad("value outside finite binary16 range"))}
     field(out,name.as_bytes());field(out,&tag);field(out,b"");
     let offset=out.len();out.extend([0;24]);let start=out.len();out.extend(flags.to_le_bytes());
-    let meta:Vec<_>=g.metadata.iter().filter(|(s,_)|s.as_str()!="name"&&s.as_str()!="is_saved_as_half_float"&&!s.starts_with("file_")).collect();
+    let mut meta=vec![];for (s,(ty,raw)) in &g.metadata{if keep_grid_metadata(s,ty,raw)?{meta.push((s,(ty,raw)));}}
     if meta.len()+1+usize::from(half)>128{return Err(bad("metadata limit"))}
     out.extend(((meta.len()+1+usize::from(half)) as u32).to_le_bytes());if half{field(out,b"is_saved_as_half_float");field(out,b"bool");field(out,&[1]);}
     for (key,(ty,raw)) in meta{if key.len()>65536||ty.len()>65536||raw.len()>8*1024*1024||out.len().checked_add(12+key.len()+ty.len()+raw.len()).is_none_or(|n|n>256<<20){return Err(bad("metadata size"))}field(out,key.as_bytes());field(out,ty.as_bytes());field(out,raw);}
@@ -237,6 +237,38 @@ fn write_grid<const N:usize,T:WriteScalar>(out:&mut Vec<u8>,name:&str,g:&SparseG
         if out.len()>256<<20{return Err(bad("archive size limit"))}}
     let end=out.len();for (i,pos) in [start,block,end].into_iter().enumerate(){out[offset+8*i..offset+8*i+8].copy_from_slice(&(pos as u64).to_le_bytes());}Ok(())
 }
+
+/// All derived OpenVDB file stats are dropped rather than copied stale. Manta's
+/// application-defined resolution/voxel_size are distinct from those stats.
+pub(super) fn keep_grid_metadata(key:&str,ty:&str,raw:&[u8])->Result<bool,AetherError>{
+    match key{
+        "name"|"is_saved_as_half_float"=>Ok(false),
+        "file_base_resolution"=>{
+            if ty!="vec3i"||raw.len()!=12||raw.chunks_exact(4).any(|x|i32::from_le_bytes(x.try_into().unwrap())<=0){return Err(bad("invalid Manta file_base_resolution"))}
+            Ok(true)
+        }
+        "file_voxel_size"=>{
+            if ty!="float"||raw.len()!=4{return Err(bad("invalid Manta file_voxel_size type"))}
+            let x=f32::from_le_bytes(raw.try_into().unwrap());if !x.is_finite()||x<=0.0{return Err(bad("invalid Manta file_voxel_size"))}Ok(true)
+        }
+        _=>Ok(!key.starts_with("file_"))
+    }
+}
+/// Mixed ordinary sparse grids and full-width RAW PointDataGrid trees. Points
+/// currently require null-codec full precision; ordinary encoding remains
+/// caller-selected. No point-grid alias or hidden quantization is performed.
+pub fn write_sparse_archive_with_points(grids:&[SparseArchiveGrid<'_>],points:&[(&str,&super::point_data::PointDataGrid)],enc:SparseEncoding)->Result<Vec<u8>,AetherError>{
+    let total=grids.len().checked_add(points.len()).ok_or_else(||bad("grid count overflow"))?;
+    if total>64{return Err(bad("grid count limit"))}
+    let mut out=write_sparse_archive(grids,enc)?;
+    let names=crate::parse_vdb_header(&out)?;
+    let mut seen:std::collections::BTreeSet<_>=names.grids.into_iter().map(|g|g.name).collect();
+    let prefix=crate::openvdb::write_vdb_header_only("ae7e0000-0000-4000-8000-000000000001","AETHER").len();
+    out[prefix-4..prefix].copy_from_slice(&(total as u32).to_le_bytes());
+    for (name,g) in points{if !seen.insert((*name).to_owned()){return Err(bad("duplicate point grid name"))}g.write_raw_grid(&mut out,name)?;}
+    Ok(out)
+}
+
 /// Writes mixed sparse grids without physically shared trees.
 pub fn write_sparse_archive(grids:&[SparseArchiveGrid<'_>],enc:SparseEncoding)->Result<Vec<u8>,AetherError>{
     write_sparse_archive_with_instances(grids,&[],enc)
@@ -285,7 +317,7 @@ pub fn write_sparse_archive_with_instances(grids:&[SparseArchiveGrid<'_>],instan
         let half=tag.ends_with(b"_HalfFloat");
         field(&mut out,i.name.as_bytes());field(&mut out,tag);field(&mut out,source.as_bytes());
         let offset=out.len();out.extend([0;24]);let start=out.len();out.extend(enc.bits().to_le_bytes());
-        let meta:Vec<_>=i.metadata.iter().filter(|(s,_)|s.as_str()!="name"&&s.as_str()!="is_saved_as_half_float"&&!s.starts_with("file_")).collect();
+        let mut meta=vec![];for (s,(ty,raw)) in i.metadata{if keep_grid_metadata(s,ty,raw)?{meta.push((s,(ty,raw)));}}
         if meta.len()+1+usize::from(half)>128{return Err(bad("metadata limit"))}
         out.extend(((meta.len()+1+usize::from(half)) as u32).to_le_bytes());if half{field(&mut out,b"is_saved_as_half_float");field(&mut out,b"bool");field(&mut out,&[1]);}
         for (key,(ty,raw)) in meta{if key.len()>65536||ty.len()>65536||raw.len()>8*1024*1024||out.len().checked_add(12+key.len()+ty.len()+raw.len()).is_none_or(|n|n>256<<20){return Err(bad("metadata size"))}field(&mut out,key.as_bytes());field(&mut out,ty.as_bytes());field(&mut out,raw);}

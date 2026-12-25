@@ -1,0 +1,611 @@
+{
+  "generated_at": "2026-12-25T03:23:16.638438+00:00",
+  "cases": [
+    {
+      "id": "defaults.path_set",
+      "type": "Blender/PXR differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": [
+        "/DefaultCopy.BOnly",
+        "/DefaultCopy.blocked",
+        "/DefaultCopy.fraction",
+        "/DefaultCopy.large",
+        "/DefaultCopy.tag",
+        "/DefaultCopy.value",
+        "/DefaultCopy/Child.note",
+        "/DefaultCopy/Child.vector",
+        "/External.AOnly",
+        "/External.blocked",
+        "/External.fraction",
+        "/External.large",
+        "/External.tag",
+        "/External.value",
+        "/External/Child.note",
+        "/External/Child.vector",
+        "/Internal.flag",
+        "/Internal/Child.name",
+        "/List.BOnly",
+        "/List.blocked",
+        "/List.fraction",
+        "/List.large",
+        "/List.tag",
+        "/List.value",
+        "/List/Child.note",
+        "/List/Child.vector",
+        "/LocalBase.flag",
+        "/LocalBase/Child.name",
+        "/Sub.strongOnly",
+        "/Sub.top",
+        "/Sub.w",
+        "/Sub.weakOnly",
+        "/Variant.choice",
+        "/Variant/Blue.chosen"
+      ],
+      "blender_values": [
+        "/DefaultCopy.BOnly",
+        "/DefaultCopy.blocked",
+        "/DefaultCopy.fraction",
+        "/DefaultCopy.large",
+        "/DefaultCopy.tag",
+        "/DefaultCopy.value",
+        "/DefaultCopy/Child.note",
+        "/DefaultCopy/Child.vector",
+        "/External.AOnly",
+        "/External.blocked",
+        "/External.fraction",
+        "/External.large",
+        "/External.tag",
+        "/External.value",
+        "/External/Child.note",
+        "/External/Child.vector",
+        "/Internal.flag",
+        "/Internal/Child.name",
+        "/List.BOnly",
+        "/List.blocked",
+        "/List.fraction",
+        "/List.large",
+        "/List.tag",
+        "/List.value",
+        "/List/Child.note",
+        "/List/Child.vector",
+        "/LocalBase.flag",
+        "/LocalBase/Child.name",
+        "/Sub.strongOnly",
+        "/Sub.top",
+        "/Sub.w",
+        "/Sub.weakOnly",
+        "/Variant.choice",
+        "/Variant/Blue.chosen"
+      ],
+      "max_abs_error": 0.0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH",
+      "limitations": "Authored scalar/default vector opinions and list operations, not general USD composition of time, payloads, instances or all arrays."
+    },
+    {
+      "id": "defaults./DefaultCopy.BOnly",
+      "type": "Blender/PXR differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": true,
+      "blender_values": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH",
+      "limitations": "Authored scalar/default vector opinions and list operations, not general USD composition of time, payloads, instances or all arrays."
+    },
+    {
+      "id": "defaults./DefaultCopy.blocked",
+      "type": "Blender/PXR differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": 99,
+      "blender_values": 99,
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH",
+      "limitations": "Authored scalar/default vector opinions and list operations, not general USD composition of time, payloads, instances or all arrays."
+    },
+    {
+      "id": "defaults./DefaultCopy.fraction",
+      "type": "Blender/PXR differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": 0.1234567890123,
+      "blender_values": 0.1234567890123,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-07,
+      "status": "EXACT_MATCH",
+      "limitations": "Authored scalar/default vector opinions and list operations, not general USD composition of time, payloads, instances or all arrays."
+    },
+    {
+      "id": "defaults./DefaultCopy.large",
+      "type": "Blender/PXR differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": 1234567890123,
+      "blender_values": 1234567890123,
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH",
+      "limitations": "Authored scalar/default vector opinions and list operations, not general USD composition of time, payloads, instances or all arrays."
+    },
+    {
+      "id": "defaults./DefaultCopy.tag",
+      "type": "Blender/PXR differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": "B",
+      "blender_values": "B",
+      "max_abs_error": 0.0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH",
+      "limitations": "Authored scalar/default vector opinions and list operations, not general USD composition of time, payloads, instances or all arrays."
+    },
+    {
+      "id": "defaults./DefaultCopy.value",
+      "type": "Blender/PXR differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": 20,
+      "blender_values": 20,
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH",
+      "limitations": "Authored scalar/default vector opinions and list operations, not general USD composition of time, payloads, instances or all arrays."
+    },
+    {
+      "id": "defaults./DefaultCopy/Child.note",
+      "type": "Blender/PXR differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": "B child",
+      "blender_values": "B child",
+      "max_abs_error": 0.0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH",
+      "limitations": "Authored scalar/default vector opinions and list operations, not general USD composition of time, payloads, instances or all arrays."
+    },
+    {
+      "id": "defaults./DefaultCopy/Child.vector",
+      "type": "Blender/PXR differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": [
+        1.25,
+        -2.5,
+        0.75
+      ],
+      "blender_values": [
+        1.25,
+        -2.5,
+        0.75
+      ],
+      "max_abs_error": 0.0,
+      "tolerance": 1e-07,
+      "status": "EXACT_MATCH",
+      "limitations": "Authored scalar/default vector opinions and list operations, not general USD composition of time, payloads, instances or all arrays."
+    },
+    {
+      "id": "defaults./External.AOnly",
+      "type": "Blender/PXR differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": true,
+      "blender_values": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH",
+      "limitations": "Authored scalar/default vector opinions and list operations, not general USD composition of time, payloads, instances or all arrays."
+    },
+    {
+      "id": "defaults./External.blocked",
+      "type": "Blender/PXR differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": null,
+      "blender_values": null,
+      "max_abs_error": 0.0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH",
+      "limitations": "Authored scalar/default vector opinions and list operations, not general USD composition of time, payloads, instances or all arrays."
+    },
+    {
+      "id": "defaults./External.fraction",
+      "type": "Blender/PXR differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": 0.1234567890123,
+      "blender_values": 0.1234567890123,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-07,
+      "status": "EXACT_MATCH",
+      "limitations": "Authored scalar/default vector opinions and list operations, not general USD composition of time, payloads, instances or all arrays."
+    },
+    {
+      "id": "defaults./External.large",
+      "type": "Blender/PXR differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": 1234567890123,
+      "blender_values": 1234567890123,
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH",
+      "limitations": "Authored scalar/default vector opinions and list operations, not general USD composition of time, payloads, instances or all arrays."
+    },
+    {
+      "id": "defaults./External.tag",
+      "type": "Blender/PXR differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": "A",
+      "blender_values": "A",
+      "max_abs_error": 0.0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH",
+      "limitations": "Authored scalar/default vector opinions and list operations, not general USD composition of time, payloads, instances or all arrays."
+    },
+    {
+      "id": "defaults./External.value",
+      "type": "Blender/PXR differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": 7,
+      "blender_values": 7,
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH",
+      "limitations": "Authored scalar/default vector opinions and list operations, not general USD composition of time, payloads, instances or all arrays."
+    },
+    {
+      "id": "defaults./External/Child.note",
+      "type": "Blender/PXR differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": "A child",
+      "blender_values": "A child",
+      "max_abs_error": 0.0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH",
+      "limitations": "Authored scalar/default vector opinions and list operations, not general USD composition of time, payloads, instances or all arrays."
+    },
+    {
+      "id": "defaults./External/Child.vector",
+      "type": "Blender/PXR differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": [
+        1.25,
+        -2.5,
+        0.75
+      ],
+      "blender_values": [
+        1.25,
+        -2.5,
+        0.75
+      ],
+      "max_abs_error": 0.0,
+      "tolerance": 1e-07,
+      "status": "EXACT_MATCH",
+      "limitations": "Authored scalar/default vector opinions and list operations, not general USD composition of time, payloads, instances or all arrays."
+    },
+    {
+      "id": "defaults./Internal.flag",
+      "type": "Blender/PXR differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": true,
+      "blender_values": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH",
+      "limitations": "Authored scalar/default vector opinions and list operations, not general USD composition of time, payloads, instances or all arrays."
+    },
+    {
+      "id": "defaults./Internal/Child.name",
+      "type": "Blender/PXR differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": "internal",
+      "blender_values": "internal",
+      "max_abs_error": 0.0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH",
+      "limitations": "Authored scalar/default vector opinions and list operations, not general USD composition of time, payloads, instances or all arrays."
+    },
+    {
+      "id": "defaults./List.BOnly",
+      "type": "Blender/PXR differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": true,
+      "blender_values": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH",
+      "limitations": "Authored scalar/default vector opinions and list operations, not general USD composition of time, payloads, instances or all arrays."
+    },
+    {
+      "id": "defaults./List.blocked",
+      "type": "Blender/PXR differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": 99,
+      "blender_values": 99,
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH",
+      "limitations": "Authored scalar/default vector opinions and list operations, not general USD composition of time, payloads, instances or all arrays."
+    },
+    {
+      "id": "defaults./List.fraction",
+      "type": "Blender/PXR differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": 0.1234567890123,
+      "blender_values": 0.1234567890123,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-07,
+      "status": "EXACT_MATCH",
+      "limitations": "Authored scalar/default vector opinions and list operations, not general USD composition of time, payloads, instances or all arrays."
+    },
+    {
+      "id": "defaults./List.large",
+      "type": "Blender/PXR differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": 1234567890123,
+      "blender_values": 1234567890123,
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH",
+      "limitations": "Authored scalar/default vector opinions and list operations, not general USD composition of time, payloads, instances or all arrays."
+    },
+    {
+      "id": "defaults./List.tag",
+      "type": "Blender/PXR differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": "B",
+      "blender_values": "B",
+      "max_abs_error": 0.0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH",
+      "limitations": "Authored scalar/default vector opinions and list operations, not general USD composition of time, payloads, instances or all arrays."
+    },
+    {
+      "id": "defaults./List.value",
+      "type": "Blender/PXR differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": 20,
+      "blender_values": 20,
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH",
+      "limitations": "Authored scalar/default vector opinions and list operations, not general USD composition of time, payloads, instances or all arrays."
+    },
+    {
+      "id": "defaults./List/Child.note",
+      "type": "Blender/PXR differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": "B child",
+      "blender_values": "B child",
+      "max_abs_error": 0.0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH",
+      "limitations": "Authored scalar/default vector opinions and list operations, not general USD composition of time, payloads, instances or all arrays."
+    },
+    {
+      "id": "defaults./List/Child.vector",
+      "type": "Blender/PXR differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": [
+        1.25,
+        -2.5,
+        0.75
+      ],
+      "blender_values": [
+        1.25,
+        -2.5,
+        0.75
+      ],
+      "max_abs_error": 0.0,
+      "tolerance": 1e-07,
+      "status": "EXACT_MATCH",
+      "limitations": "Authored scalar/default vector opinions and list operations, not general USD composition of time, payloads, instances or all arrays."
+    },
+    {
+      "id": "defaults./LocalBase.flag",
+      "type": "Blender/PXR differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": true,
+      "blender_values": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH",
+      "limitations": "Authored scalar/default vector opinions and list operations, not general USD composition of time, payloads, instances or all arrays."
+    },
+    {
+      "id": "defaults./LocalBase/Child.name",
+      "type": "Blender/PXR differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": "internal",
+      "blender_values": "internal",
+      "max_abs_error": 0.0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH",
+      "limitations": "Authored scalar/default vector opinions and list operations, not general USD composition of time, payloads, instances or all arrays."
+    },
+    {
+      "id": "defaults./Sub.strongOnly",
+      "type": "Blender/PXR differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": true,
+      "blender_values": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH",
+      "limitations": "Authored scalar/default vector opinions and list operations, not general USD composition of time, payloads, instances or all arrays."
+    },
+    {
+      "id": "defaults./Sub.top",
+      "type": "Blender/PXR differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": "TOP",
+      "blender_values": "TOP",
+      "max_abs_error": 0.0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH",
+      "limitations": "Authored scalar/default vector opinions and list operations, not general USD composition of time, payloads, instances or all arrays."
+    },
+    {
+      "id": "defaults./Sub.w",
+      "type": "Blender/PXR differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": 2,
+      "blender_values": 2,
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH",
+      "limitations": "Authored scalar/default vector opinions and list operations, not general USD composition of time, payloads, instances or all arrays."
+    },
+    {
+      "id": "defaults./Sub.weakOnly",
+      "type": "Blender/PXR differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": "weak",
+      "blender_values": "weak",
+      "max_abs_error": 0.0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH",
+      "limitations": "Authored scalar/default vector opinions and list operations, not general USD composition of time, payloads, instances or all arrays."
+    },
+    {
+      "id": "defaults./Variant.choice",
+      "type": "Blender/PXR differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": "blue",
+      "blender_values": "blue",
+      "max_abs_error": 0.0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH",
+      "limitations": "Authored scalar/default vector opinions and list operations, not general USD composition of time, payloads, instances or all arrays."
+    },
+    {
+      "id": "defaults./Variant/Blue.chosen",
+      "type": "Blender/PXR differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": "blue",
+      "blender_values": "blue",
+      "max_abs_error": 0.0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH",
+      "limitations": "Authored scalar/default vector opinions and list operations, not general USD composition of time, payloads, instances or all arrays."
+    },
+    {
+      "id": "defaults.no_unresolved",
+      "type": "native expected resolved inputs",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": [],
+      "blender_values": [],
+      "max_abs_error": 0.0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH",
+      "limitations": "Authored scalar/default vector opinions and list operations, not general USD composition of time, payloads, instances or all arrays."
+    },
+    {
+      "id": "defaults.no_unsupported_arcs",
+      "type": "native supported corpus scope",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": [],
+      "blender_values": [],
+      "max_abs_error": 0.0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH",
+      "limitations": "Authored scalar/default vector opinions and list operations, not general USD composition of time, payloads, instances or all arrays."
+    },
+    {
+      "id": "negative.missing_asset_reported",
+      "type": "native missing asset guard",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": 1,
+      "blender_values": 1,
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH",
+      "limitations": "Authored scalar/default vector opinions and list operations, not general USD composition of time, payloads, instances or all arrays."
+    },
+    {
+      "id": "negative.no_fabrication",
+      "type": "native missing asset guard",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": 1,
+      "blender_values": 1,
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH",
+      "limitations": "Authored scalar/default vector opinions and list operations, not general USD composition of time, payloads, instances or all arrays."
+    }
+  ],
+  "blender_version": "5.2.2 LTS",
+  "blender_hash": "d13f752e3b9c",
+  "duration_s": 4.0,
+  "passed": 39,
+  "failed": 0
+}

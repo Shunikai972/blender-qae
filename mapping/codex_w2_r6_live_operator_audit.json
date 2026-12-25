@@ -2,8 +2,8 @@
   "reference": "Pinned Blender operator RNA catalog, actual W2 MCP JSON-RPC operator.describe only",
   "generated_from_example": true,
   "probed": 2499,
-  "native_binary_sha256": "68ff4b68dd0969f07680148d1961b08d8378fcd8ecc59fb6a2f105d7646eb903",
-  "binary_mtime_ns": 1798168760984946400,
+  "native_binary_sha256": "9299b04bce4cb50b88f0146e9eb17d92ad1b561bba1b416c7c14000f40063407",
+  "binary_mtime_ns": 1798169576983195100,
   "catalog_sha256": "0b227360f6248d7632e827e32b112eca53e6a8329ea2b2bcd5ae9b1a065db0ad",
   "static_audit_sha256": "bd12008c5fa8814c7f8329be2b1a522ccf08b6f803fcea78279c8352de9b7374",
   "description_counts": {

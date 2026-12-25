@@ -22,6 +22,8 @@ mod w2_math;
 mod w2_dynamics;
 #[path = "codex_w2/mesh_ops.rs"]
 mod w2_mesh_ops;
+#[path = "codex_w2/extrude.rs"]
+mod w2_extrude;
 #[path = "codex_w2/lists.rs"]
 mod w2_lists;
 pub mod catalog_extra;

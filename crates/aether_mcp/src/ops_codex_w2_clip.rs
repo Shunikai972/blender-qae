@@ -1,5 +1,5 @@
 //! Native deterministic tracking settings transfer. No image tracking or media decoding implied.
-use crate::{AetherEngine,ops_wave149_clip::ClipTrack};
+use crate::{AetherEngine,ops_wave149_clip::ClipTrack,ops_codex_w2_clip_media::{self,ClipMedia}};
 use aether_core::AetherError;
 use serde::{Deserialize,Serialize};
 use serde_json::{json,Value};
@@ -41,22 +41,44 @@ fn keys(p:&Value,allowed:&[&str])->Result<(),AetherError>{
         if !allowed.contains(&k.as_str()){return Err(err(format!("Unknown clip parameter {k}")))}
     }Ok(())
 }
-pub const OPERATORS:&[&str]=&["clip.track_settings_to_track"];
+pub const OPERATORS:&[&str]=&["clip.track_settings_to_track","clip.open","clip.reload"];
 pub fn supports_operator(id:&str)->bool{OPERATORS.contains(&id)}
 pub fn explicit_history(id:&str,p:&Value)->bool{
     matches!(id,"ed.undo"|"ed.redo")&&p.get("editor").and_then(Value::as_str)==Some("CLIP")
 }
 #[derive(Debug,Clone,PartialEq)]
-struct Shot{clip:String,active:Option<String>,tracks:Vec<ClipTrack>,frame_start:i32}
+struct Shot{
+    clip:String,active:Option<String>,tracks:Vec<ClipTrack>,frame_start:i32,media:Option<ClipMedia>,
+    mode:String,tracking_objects:Vec<String>,track_clipboard:Vec<ClipTrack>,plane_tracks:Vec<String>,
+    stabilized_tracks:BTreeSet<String>,stabilized_rot_tracks:BTreeSet<String>,origin:[f64;3],solution_scale:f64,
+    solved:bool,selection_locked:bool,filter_text:String,
+}
 #[derive(Debug,Clone)]
 struct Step{before:Shot,after:Shot}
 #[derive(Debug,Clone,Default)]
 pub struct ClipHistory{undo:Vec<Step>,redo:Vec<Step>}
-fn shot(e:&AetherEngine)->Shot{
-    let c=&e.w149.clip;Shot{clip:c.active_clip.clone(),active:c.w2_active_track.clone(),tracks:c.tracks.clone(),frame_start:c.w2_frame_start}
+fn shot(e:&AetherEngine)->Result<Shot,AetherError>{
+    let c=&e.w149.clip;
+    if c.tracks.len()+c.track_clipboard.len()>10_000 ||
+        c.tracks.iter().chain(&c.track_clipboard).try_fold(0usize,|n,t|n.checked_add(t.markers.len()).and_then(|v|v.checked_add(t.w2_marker_windows.len()))).is_none_or(|v|v>100_000){
+        return Err(err("Clip state history track/marker budget exceeded"))
+    }
+    Ok(Shot{clip:c.active_clip.clone(),active:c.w2_active_track.clone(),tracks:c.tracks.clone(),frame_start:c.w2_frame_start,
+        media:c.w2_media.clone(),mode:c.mode.clone(),tracking_objects:c.tracking_objects.clone(),track_clipboard:c.track_clipboard.clone(),
+        plane_tracks:c.plane_tracks.clone(),stabilized_tracks:c.stabilized_tracks.clone(),stabilized_rot_tracks:c.stabilized_rot_tracks.clone(),
+        origin:c.origin,solution_scale:c.solution_scale,solved:c.solved,selection_locked:c.selection_locked,filter_text:c.filter_text.clone()})
 }
 fn apply(e:&mut AetherEngine,s:Shot){
-    e.w149.clip.tracks=s.tracks;e.w149.clip.w2_active_track=s.active;
+    let c=&mut e.w149.clip;c.active_clip=s.clip;c.w2_active_track=s.active;c.tracks=s.tracks;c.w2_frame_start=s.frame_start;
+    c.w2_media=s.media;c.mode=s.mode;c.tracking_objects=s.tracking_objects;c.track_clipboard=s.track_clipboard;c.plane_tracks=s.plane_tracks;
+    c.stabilized_tracks=s.stabilized_tracks;c.stabilized_rot_tracks=s.stabilized_rot_tracks;c.origin=s.origin;c.solution_scale=s.solution_scale;
+    c.solved=s.solved;c.selection_locked=s.selection_locked;c.filter_text=s.filter_text;
+}
+fn remember(e:&mut AetherEngine,before:Shot,after:Shot)->bool{
+    if before==after{return false}
+    apply(e,after.clone());let h=&mut e.w149.clip.w2_history;
+    h.redo.clear();h.undo.push(Step{before,after});if h.undo.len()>8{h.undo.remove(0);}
+    true
 }
 /// Port the pinned BKE_tracking_marker_get binary search, including endpoint
 /// clamping and exact=False fallback. This is not interpolation.
@@ -74,11 +96,12 @@ fn marker_key(t:&ClipTrack,frame:i32)->Result<i32,AetherError>{
 }
 fn history(e:&mut AetherEngine,id:&str,p:&Value)->Result<Value,AetherError>{
     keys(p,&["editor"])?;
+    if e.tx.is_active(){return Err(err("Clip editor history cannot mix with scene transaction"))}
     let undo=id=="ed.undo";
     let h=&e.w149.clip.w2_history;
     let s=if undo{h.undo.last()}else{h.redo.last()}.cloned().ok_or_else(||err("Clip editor history empty"))?;
     let (expect,restore)=if undo{(&s.after,s.before.clone())}else{(&s.before,s.after.clone())};
-    if shot(e)!=*expect{return Err(err("Clip editor history stale"))}
+    if shot(e)?!=*expect{return Err(err("Clip editor history stale"))}
     apply(e,restore);let h=&mut e.w149.clip.w2_history;
     if undo{h.undo.pop();h.redo.push(s);}else{h.redo.pop();h.undo.push(s);}
     Ok(json!({"op":id,"editor":"CLIP","restored":true,"backend":"rust_native"}))
@@ -86,6 +109,8 @@ fn history(e:&mut AetherEngine,id:&str,p:&Value)->Result<Value,AetherError>{
 pub fn execute(e:&mut AetherEngine,id:&str,p:&Value)->Result<Value,AetherError>{
     if explicit_history(id,p){return history(e,id,p)}
     if !supports_operator(id){return Err(err("Unsupported W2 clip operator"))}
+    if e.tx.is_active(){return Err(err("Clip editor operation cannot mix with scene transaction"))}
+    if matches!(id,"clip.open"|"clip.reload"){return media_operation(e,id,p)}
     keys(p,&["active_track","frame"])?;
     let c=&e.w149.clip;
     if c.mode!="TRACKING"||c.active_clip.is_empty()||c.tracks.is_empty(){return Err(err("No headless implementation: clip.track_settings_to_track without active tracking context"))}
@@ -110,7 +135,7 @@ pub fn execute(e:&mut AetherEngine,id:&str,p:&Value)->Result<Value,AetherError>{
     settings.validate()?;
     let window=source.w2_marker_windows.get(&src_frame).cloned().ok_or_else(||err("Active marker pattern/search window not initialized"))?;
     window.validate()?;
-    let before=shot(e);let mut after=before.clone();
+    let before=shot(e)?;let mut after=before.clone();
     let mut targets=Vec::new();
     for t in after.tracks.iter_mut().filter(|t|t.selected&&t.name!=active){
         let key=marker_key(t,frame)?;
@@ -118,14 +143,42 @@ pub fn execute(e:&mut AetherEngine,id:&str,p:&Value)->Result<Value,AetherError>{
         t.w2_marker_windows.insert(key,window.clone());
         targets.push((t.name.clone(),key));
     }
-    let changed=after!=before;
-    if changed{
-        apply(e,after.clone());
-        let h=&mut e.w149.clip.w2_history;
-        h.redo.clear();h.undo.push(Step{before,after});
-        if h.undo.len()>8{h.undo.remove(0);}
-    }
+    let changed=remember(e,before,after);
     Ok(json!({"op":id,"active_track":active,"source_frame":src_frame,"targets":targets,
         "changed":changed,"status":"FINISHED","backend":"rust_native"}))
 }
 
+
+fn media_operation(e:&mut AetherEngine,id:&str,p:&Value)->Result<Value,AetherError>{
+    if e.tx.is_active(){return Err(err("Clip media session editor history cannot mix with scene transaction"))}
+    if e.w149.clip.mode!="TRACKING"{return Err(err("Explicit clip TRACKING editor mode required"))}
+    let before=shot(e)?;
+    let mut after=before.clone();
+    if id=="clip.open"{
+        let (media,name)=ops_codex_w2_clip_media::open_source(e,p)?;
+        if let Some(media)=media{
+            after.clip=name;after.media=Some(media);after.frame_start=1;after.active=None;
+            // New active Clip datablock owns its own tracking state; editor-level
+            // clipboard/mode/filter remain unchanged. Entire old state is restorable.
+            after.tracks.clear();after.tracking_objects=vec!["Camera".into()];after.plane_tracks.clear();
+            after.stabilized_tracks.clear();after.stabilized_rot_tracks.clear();
+            after.origin=[0.0;3];after.solution_scale=1.0;after.solved=false;
+        }
+    }else{
+        // Decode candidate bytes completely before publishing. Markers/settings
+        // stay attached to the same actual clip identity.
+        after.media=Some(ops_codex_w2_clip_media::reload_source(e,p)?);
+    }
+    let changed=remember(e,before,after);
+    Ok(json!({"op":id,"status":"FINISHED","changed":changed,"state":ops_codex_w2_clip_media::info(e,&json!({}))?,
+        "backend":"rust_native","limits":"Native bounded silent AVI source, reload/undo memory only; never writes source media"}))
+}
+pub fn media_tool(e:&AetherEngine,id:&str,p:&Value)->Result<Value,AetherError>{
+    if id=="clip.media_info"{
+        let mut v=ops_codex_w2_clip_media::info(e,p)?;
+        v["undo_depth"]=json!(e.w149.clip.w2_history.undo.len());v["redo_depth"]=json!(e.w149.clip.w2_history.redo.len());
+        return Ok(v)
+    }
+    if id=="clip.media_frame"{return ops_codex_w2_clip_media::frame(e,p)}
+    Err(err("Unknown clip media tool"))
+}

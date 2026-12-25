@@ -474,23 +474,30 @@
     },
     {
       "id": "sculpt.brush.rotate",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "criterion": "Actual Blender sculpt brush type ROTATE with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
       "evidence": {
         "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
-        "historical_scoped_report": null
+        "historical_scoped_report": null,
+        "report": "mapping/codex_w2_geometry_rotate_topology.json",
+        "numerical": 3,
+        "max_abs_error": 8.575893127582557e-09,
+        "context_required": 1
       },
-      "remaining": "Dedicated native brush implementation and direct positive Blender fixture; or explicit context required."
+      "remaining": "Actual Twist asset stroke: quarter, signed masked, 450 degree dial wrap; original snapshot and explicit normal, mask/falloff. Explicit location path with override_location=False works; ray-miss context True later steps skipped, no positive match claimed. General viewport/PBVH/symmetry preparation pending."
     },
     {
       "id": "sculpt.brush.topology",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "criterion": "Actual Blender sculpt brush type TOPOLOGY with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
       "evidence": {
         "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
-        "historical_scoped_report": null
+        "historical_scoped_report": null,
+        "report": "mapping/codex_w2_geometry_rotate_topology.json",
+        "numerical": 3,
+        "max_abs_error": 4.762550381842701e-09
       },
-      "remaining": "Dedicated native brush implementation and direct positive Blender fixture; or explicit context required."
+      "remaining": "Actual Relax Slide/TOPOLOGY brush, three modes DRAG/PINCH/EXPAND on masked grid, explicit original/current geometry and neighbor incidence, no-op first step. Alt-smooth topology relax, arbitrary viewport/cache and grids/BMesh remain."
     },
     {
       "id": "sculpt.brush.boundary",
@@ -637,8 +644,8 @@
     "bmesh": 11,
     "geometry": 22,
     "modifiers": 16,
-    "sculpt": 10,
-    "total": 59,
+    "sculpt": 12,
+    "total": 61,
     "failed": 0
   },
   "verification_reports": [
@@ -659,6 +666,7 @@
     "mapping/codex_w2_geometry_torus_orientation.json",
     "mapping/codex_w2_geometry_quad_r5.json",
     "mapping/codex_w2_geometry_scene_project.json",
-    "mapping/codex_w2_geometry_displacement_erase.json"
+    "mapping/codex_w2_geometry_displacement_erase.json",
+    "mapping/codex_w2_geometry_rotate_topology.json"
   ]
 }

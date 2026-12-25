@@ -472,9 +472,102 @@ fn checked_geom_cases(fs:&[Value])->Vec<Value>{
     result
 }
 
+
+fn clip_media_case(x:&Value)->Value{
+    use std::{fs,io::Write,time::{SystemTime,UNIX_EPOCH}};
+    // Only the explicit test harness writes authored synthetic fixture bytes.
+    // It creates its own directory/file; no caller-provided path is writable.
+    let root=std::env::current_dir().unwrap().canonicalize().unwrap();
+    let testing=root.join("tests").canonicalize().unwrap();
+    assert!(testing.starts_with(&root));
+    let now=SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos();
+    let dir=testing.join(format!("w2_clip_media_native_{}_{}",std::process::id(),now));
+    fs::create_dir(&dir).unwrap();
+    let path=dir.join("Clip.avi");
+    let bytes=|key:&str|{
+        let v:Vec<u8>=serde_json::from_value(x[key].clone()).unwrap();
+        assert!(!v.is_empty()&&v.len()<=1024*1024);v
+    };
+    let a=bytes("first");let b=bytes("replacement");
+    let mut owned=fs::OpenOptions::new().create_new(true).write(true).open(&path).unwrap();
+    owned.write_all(&a).unwrap();owned.sync_all().unwrap();drop(owned);
+    let rel=dir.strip_prefix(&root).unwrap().to_str().unwrap();
+    let mut e=AetherEngine::new(&root);
+    let p=json!({"directory":rel,"files":[{"name":"Clip.avi"}],"relative_path":false});
+    let info=|e:&mut AetherEngine|{
+        let r=rna_call(e,"clip.media_info",json!({}),7);assert_eq!(r["isError"],false,"{r}");
+        r["structuredContent"].clone()
+    };
+    let frames=|e:&mut AetherEngine,n:u64|{
+        (1..=n).map(|i|{
+            let r=rna_call(e,"clip.media_frame",json!({"clip_frame":i}),8);
+            assert_eq!(r["isError"],false,"{r}");
+            r["structuredContent"]["rgb_hex"].clone()
+        }).collect::<Vec<_>>()
+    };
+    let model=|v:&Value|json!({"name":v["name"],"size":v["size"],"frame_duration":v["frame_duration"],
+        "fps":v["fps"],"frame_start":v["frame_start"],"tracks":v["tracks"]});
+    let initial=serde_json::to_value(&e.w149.clip).unwrap();
+    let opened=call(&mut e,"clip.open",p.clone(),1);
+    let first=info(&mut e);let rgb_a=frames(&mut e,first["frame_duration"].as_u64().unwrap());
+    let undo_open=call(&mut e,"ed.undo",json!({"editor":"CLIP"}),2);
+    let unopen=undo_open["isError"]==false&&e.w149.clip.w2_media.is_none()&&initial==serde_json::to_value(&e.w149.clip).unwrap();
+    let redo_open=call(&mut e,"ed.redo",json!({"editor":"CLIP"}),3);
+    let re_open=redo_open["isError"]==false&&first==info(&mut e);
+    assert_eq!(call(&mut e,"clip.add_marker",json!({"name":"Tracking","frame":1,"location":[0.25,0.5]}),4)["isError"],false);
+    let tracked=info(&mut e);
+    let reopen=call(&mut e,"clip.open",p.clone(),5);
+    let reopen_state=info(&mut e);
+    let no_reopen=reopen["isError"]==false&&reopen["structuredContent"]["changed"]==false&&tracked==reopen_state;
+    // Replace bytes of our freshly created local fixture, preserving source identity.
+    fs::write(&path,&b).unwrap();
+    let reload=call(&mut e,"clip.reload",json!({}),6);
+    let loaded=info(&mut e);let rgb_b=frames(&mut e,loaded["frame_duration"].as_u64().unwrap());
+    let no_change_file=fs::read(&path).unwrap()==b;
+    fs::write(&path,&b[..b.len()-1]).unwrap();
+    let bad_reload=call(&mut e,"clip.reload",json!({}),9);
+    let bad_gate=bad_reload["isError"]==true&&loaded==info(&mut e);
+    fs::write(&path,&b).unwrap();
+    let undo_reload=call(&mut e,"ed.undo",json!({"editor":"CLIP"}),10);
+    let undo_state=info(&mut e);
+    let undo_gate=undo_reload["isError"]==false&&model(&undo_state)==model(&tracked)&&
+        frames(&mut e,3)==rgb_a&&fs::read(&path).unwrap()==b;
+    let redo_reload=call(&mut e,"ed.redo",json!({"editor":"CLIP"}),11);
+    let redo_state=info(&mut e);
+    let redo_gate=redo_reload["isError"]==false&&loaded==redo_state&&frames(&mut e,5)==rgb_b&&fs::read(&path).unwrap()==b;
+    let describe=|e:&mut AetherEngine,id:&str| e.call_tool("operator.describe",&json!({"idname":id})).unwrap();
+    let d_open=describe(&mut e,"clip.open");let d_reload=describe(&mut e,"clip.reload");
+    let mut negatives=Vec::new();
+    for q in [json!({"directory":rel,"files":[{"name":"../Clip.avi"}]}),
+        json!({"directory":"../","files":[{"name":"Clip.avi"}]}),
+        json!({"directory":rel,"files":[]}),
+        json!({"directory":rel,"files":[{"name":"Clip.avi"},{"name":"Clip.avi"}]})]{
+        let r=call(&mut e,"clip.open",q,12);
+        negatives.push(r["isError"]==true&&info(&mut e)==loaded);
+    }
+    let out=json!({"opened":opened,"first":model(&first),"tracked":model(&tracked),
+        "reopen":reopen,"reopen_state":model(&reopen_state),"reload":reload,"after":model(&loaded),
+        "first_frames":rgb_a,"reload_frames":rgb_b,"undo_open":unopen,"redo_open":re_open,
+        "reopen_unchanged":no_reopen,"reload_invalid_atomic":bad_gate,"bad_reload":bad_reload,
+        "undo_reload":undo_gate,"redo_reload":redo_gate,"disk_unchanged":no_change_file,
+        "negatives":negatives,"open_description":d_open,"reload_description":d_reload});
+    drop(e);fs::remove_file(&path).unwrap();fs::remove_dir(&dir).unwrap();
+    out
+}
+
 fn main(){
     let mut input=String::new();io::stdin().read_to_string(&mut input).unwrap();
     let request:Value=serde_json::from_str(&input).unwrap();
+    if let Some(f)=request.get("clip_media_fixture"){
+        println!("{}",clip_media_case(f));return
+    }
+    if let Some(gate)=request.get("clip_media_negative"){
+        let mut e=AetherEngine::new(std::path::PathBuf::from(gate["fixture_root"].as_str().unwrap()));
+        let before=serde_json::to_value(&e.w149.clip).unwrap();
+        let reply=call(&mut e,"clip.open",gate["params"].clone(),1);
+        let after=serde_json::to_value(&e.w149.clip).unwrap();
+        println!("{}",json!({"reply":reply,"unchanged":before==after&&e.w149.clip.w2_media.is_none()}));return
+    }
     if let Some(fs)=request.get("checked_geom_fixtures").and_then(Value::as_array){
         println!("{}",json!(checked_geom_cases(fs)));return
     }

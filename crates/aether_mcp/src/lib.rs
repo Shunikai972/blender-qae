@@ -56,6 +56,7 @@ mod ops_codex_w2_movie;
 pub mod ops_codex_w2_rna;
 pub mod ops_codex_w2_selection;
 pub mod ops_codex_w2_clip;
+pub mod ops_codex_w2_clip_media;
 pub mod ops_codex_w2_frame;
 pub mod ops_codex_w2_drop;
 pub mod ops_codex_w2_gp;
@@ -249,6 +250,7 @@ impl AetherEngine {
             }
             "scene.evaluate_frame" => ops_codex_w2_frame::execute(self, args),
             "sequencer.movie_info" | "sequencer.movie_frame" => ops_codex_w2_timeline::movie_tool(self, name, args),
+            "clip.media_info" | "clip.media_frame" => ops_codex_w2_clip::media_tool(self,name,args),
             "scene.inspect" => {
                 self.scene.refresh_spatial_semantics_checked(1e-4)?;
                 let objs: Vec<Value> = self
@@ -3767,6 +3769,8 @@ fn build_tool_specs() -> Vec<ToolSpec> {
     };
     let mut specs = vec![
         t("scene.list", "SCENE", "rust_native", "List objects in the current scene with IDs and counts.", json!({"type":"object","properties":{}})),
+        t("clip.media_info", "CLIP", "rust_native", "Inspect actual active native silent BGR24 AVI clip source, frame duration and tracking markers. No arbitrary codecs or tracking algorithm.", json!({"type":"object","properties":{}})),
+        t("clip.media_frame", "CLIP", "rust_native", "Read raw source RGB24 BOTTOM_UP bytes from explicit native AVI clip 1-based source frame, no color management/audio.", json!({"type":"object","required":["clip_frame"],"properties":{"clip_frame":{"type":"integer","minimum":1}}})),
         t("sequencer.movie_info", "SEQUENCER", "rust_native", "Inspect bounded native AVI MovieStrips and actual selected/deinterlace flags.", json!({"type":"object","properties":{}})),
         t("sequencer.movie_frame", "SEQUENCER", "rust_native", "Read raw source RGB24 BOTTOM_UP bytes of a native MovieStrip at a timeline frame. Deinterlace flag honored, no color management/composite/audio.", json!({"type":"object","required":["strip","timeline_frame"],"properties":{"strip":{"type":"string"},"timeline_frame":{"type":"integer"}}})),
         t("scene.evaluate_frame", "SCENE", "rust_native", "Evaluate a request-local frame graph from explicit native transform, constraint and instance options; source scene unchanged.", json!({"type":"object","required":["frame"],"properties":{"frame":{"type":"number"},"workers":{"type":"integer","minimum":1,"maximum":4},"options":{"type":"object","properties":{"parent_inverse":{"type":"object"},"tracks":{"type":"object"},"copy_location":{"type":"object"},"collections":{"type":"object"},"root_instancers":{"type":"array","items":{"type":"integer"}}}}}})),

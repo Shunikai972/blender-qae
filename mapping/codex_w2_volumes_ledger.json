@@ -206,7 +206,7 @@
       "id": "cache.native_blender",
       "status": "EXACT_MATCH",
       "criterion": "Authentic BPHYS/Manta cache formats, no claim of compatibility from own JSON",
-      "evidence": "48 genuine UNI records (liquid 18/gas 30, six frames each) decompressed source vs native transcode byte-identical MNT3/PB02/PD01. R5 native reencoded 18 liquid data UNI (different compressed bytes), source configuration and .blend unchanged; separate actual Blender factory instances reopen and bake mesh. All six .bobj.gz decompressed payloads exactly identical (648–662 vertices, 1292–1320 triangles), including vertex/normal/topology; no native .bobj encoder, native config, BPHYS/4D/secondary particle support."
+      "evidence": "48 genuine UNI records (liquid 18/gas 30, six frames each) decompressed source vs native transcode byte-identical MNT3/PB02/PD01. R5 native reencoded 18 liquid data UNI (different compressed bytes), source configuration and .blend unchanged; separate actual Blender factory instances reopen and bake mesh. All six .bobj.gz decompressed payloads exactly identical (648–662 vertices, 1292–1320 triangles), including vertex/normal/topology; no native .bobj encoder, native config, BPHYS/4D/secondary particle support. R7 six complete RAW OPENVDB archives reconstructed both PointDataGrid and velocity natively, independent SDK data and actual bake_mesh replay all 12 payload assertions exact; separate negative frame3 substituted frame1 cache produced original frame1 mesh SHA. BPHYS, native config, secondary/4D mesh encoder remain."
     },
     {
       "id": "blender.physics.reference",
@@ -242,7 +242,13 @@
       "id": "vdb.point_data",
       "status": "PARTIAL",
       "criterion": "Genuine PointDataGrid multi-pass descriptor, voxel offsets and positions/attribute codecs plus paged/blosc data and independent SDK reference",
-      "evidence": "R6 native bounded PointDataGrid reader pure Rust: homogeneous vec3s/int32 typed null/truncate/position fixedpoint8 codecs, active sparse leaf masks and u32 cumulative offsets, raw/ZIP/Blosc topology, raw/unpaged/paged attribute blocks. 18 actual SDK EXACT (coordinates, offset values, leaf counts, transforms, descriptors, half tags) +18 NUM independent genuine Blender 16³ UNI PB02/PD01 bake per-point bijection (644 particles per archive, 9 compression/depth profiles ×2 frames), no failed. Position max 7.90885e-7 / 1.89847e-4 / 0.0064967985 grid-voxel at 32/16/8; actual world max 1.48291e-7 / 3.55963e-5 / 0.0012181497m. Exact codec-quantized velocity, zero flags mismatch. Explicit reject group/alias/heterogeneous/empty/inactive/unknown codec/variable or nonunit stride/non-affine/point tiles. Native budgets/malformed/truncation tested. No writer/replay/SDK attribute getter (binding only active voxels) yet; paired independent UNI is per-particle reference."
+      "evidence": "R6 native bounded PointDataGrid reader pure Rust: homogeneous vec3s/int32 typed null/truncate/position fixedpoint8 codecs, active sparse leaf masks and u32 cumulative offsets, raw/ZIP/Blosc topology, raw/unpaged/paged attribute blocks. 18 actual SDK EXACT (coordinates, offset values, leaf counts, transforms, descriptors, half tags) +18 NUM independent genuine Blender 16³ UNI PB02/PD01 bake per-point bijection (644 particles per archive, 9 compression/depth profiles ×2 frames), no failed. Position max 7.90885e-7 / 1.89847e-4 / 0.0064967985 grid-voxel at 32/16/8; actual world max 1.48291e-7 / 3.55963e-5 / 0.0012181497m. Exact codec-quantized velocity, zero flags mismatch. Explicit reject group/alias/heterogeneous/empty/inactive/unknown codec/variable or nonunit stride/non-affine/point tiles. Native budgets/malformed/truncation tested. R7 full-width null RAW writer and true cache replay now verified (separate entry); half/quantized writer unsupported. No SDK attribute getter (binding only active voxels); paired independent UNI is per-particle reference."
+    },
+    {
+      "id": "vdb.point_data.writer",
+      "status": "EXACT_MATCH",
+      "criterion": "Full-width null-codec PointDataGrid RAW archive write plus ordinary native velocity, genuine SDK readback and Mantaflow disk cache consumption",
+      "evidence": "6 complete real Mantaflow full32 NONE source archives reserialized natively both grids. Preserve exact typed point attr float bits and velocity active regions/all 16³ samples incl inactive; retain file_base_resolution vec3i and file_voxel_size float, drop stale derived file stats. Independent SDK exact 6; genuine Blender separate factory opens .blend and executes bake_mesh, six decompressed bobj payload byte exact (648–662 vert,1292–1320 triangles). Separate negative control native frame1 substituted for frame3 changes frame3 mesh SHA to original frame1 SHA exactly, proving real disk consumption. 12 payload EXACT +1 consumption proof/0 failed. Rust signed root, invalid metadata/duplicate name/quantized writer refusal. No half/fixedpoint writer, alias or point construction/general archive parity."
     }
   ],
   "rust_first_link": {
@@ -333,6 +339,13 @@
       "max_velocity_quantized_error": 0,
       "flag_mismatches": 0,
       "sha256": "e57e92e6e43614a773919457cf0fa87e2a555e82dbd659bd1ceb1f1468196c9f"
+    },
+    "point_replay_w7": {
+      "count": 13,
+      "exact_payload": 12,
+      "consumption_control": 1,
+      "failed": 0,
+      "sha256": "ac45b9a61711b199d8e6c58d3afe473778a94f4da6c231877aa17b1332632fd7"
     }
   },
   "rust_third_link": {
@@ -363,5 +376,13 @@
     "passed": 92,
     "failed": 0,
     "notes": "90 prior tests contained, 2 new unit tests for point codecs and malformed Truncate/page headers. Actual reference example also executes invalid budget, missing grid, corrupted pass/descriptor/offset size and truncated archive refusal."
+  },
+  "rust_seventh_link": {
+    "historical": 62,
+    "new_a4": 31,
+    "new_shared_a5": 4,
+    "passed": 97,
+    "failed": 0,
+    "notes": "R6 92 contained. New 1 A4 signed point writer/metadata/invalid-half and 4 shared IO USD tests from A5, not attributed to A4."
   }
 }

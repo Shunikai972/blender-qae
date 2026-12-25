@@ -45,6 +45,8 @@ pub struct ClipState {
     pub w2_frame_start: i32,
     #[serde(skip)]
     pub w2_history: crate::ops_codex_w2_clip::ClipHistory,
+    #[serde(skip)]
+    pub w2_media: Option<crate::ops_codex_w2_clip_media::ClipMedia>,
 }
 
 fn default_frame_start()->i32{1}
@@ -68,6 +70,7 @@ impl Default for ClipState {
             w2_active_track: None,
             w2_frame_start: 1,
             w2_history: Default::default(),
+            w2_media: None,
         }
     }
 }
@@ -234,7 +237,14 @@ pub fn execute_clip(engine: &mut AetherEngine, idname: &str, params: &Value) -> 
         "clip.filter_tracks" => { st.filter_text = opt_str(params, "text").unwrap_or("").into(); Ok(json!({ "op": idname, "filter": st.filter_text, "backend": "rust_native" })) }
         "clip.create_plane_track" => { st.plane_tracks.push(format!("PlaneTrack_{}", st.plane_tracks.len() + 1)); Ok(json!({ "op": idname, "plane_tracks": st.plane_tracks.len(), "backend": "rust_native" })) }
         "clip.track_copy_color" => { if let Some(c) = st.tracks.iter().find(|t| t.selected).map(|t| t.color) { for t in &mut st.tracks { if t.selected { t.color = c; } } } Ok(json!({ "op": idname, "backend": "rust_native" })) }
-        "clip.set_active_clip" => { st.active_clip = opt_str(params, "clip").unwrap_or("Clip").into(); Ok(json!({ "op": idname, "clip": st.active_clip, "backend": "rust_native" })) }
+        "clip.set_active_clip" => {
+            let name=opt_str(params,"clip").unwrap_or("Clip");
+            if st.w2_media.is_some() && name!=st.active_clip {
+                return Err(AetherError::InvalidInput("Native active movieclip source requires clip.open with explicit replace:true".into()));
+            }
+            st.active_clip=name.into();
+            Ok(json!({ "op": idname, "clip": st.active_clip, "backend": "rust_native" }))
+        }
         _ => Err(AetherError::InvalidInput(format!("No headless implementation: {idname}"))),
     }
 }
