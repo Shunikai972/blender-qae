@@ -1,0 +1,1108 @@
+{
+  "reference": "Blender 5.2.2 LTS d13f752e3b9c4f8c261cda552b1021f8bcc0382c",
+  "status": "REFERENCE_ONLY",
+  "native_status": "UNTESTED",
+  "scope": "Actual fresh bpy constraint mutations/evaluated translations/real .blend save and reopen; no native comparision, no absolute paths.",
+  "probe_sha256": "5e7f3c388a586ec9ab090cd449ed0cdfb3b44026289702507250633a51710219",
+  "lifecycle": {
+    "default_none": {
+      "base": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "world": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "constraints": [
+        {
+          "name": "Copy Location",
+          "type": "COPY_LOCATION",
+          "target": null,
+          "axes": [
+            true,
+            true,
+            true
+          ],
+          "invert": [
+            false,
+            false,
+            false
+          ],
+          "offset": false,
+          "influence": 1.0,
+          "mute": false,
+          "owner_space": "WORLD",
+          "target_space": "WORLD",
+          "is_valid": false
+        }
+      ]
+    },
+    "single": {
+      "base": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "world": [
+        2.0,
+        2.0,
+        1.25
+      ],
+      "constraints": [
+        {
+          "name": "Copy Location",
+          "type": "COPY_LOCATION",
+          "target": "TargetB",
+          "axes": [
+            true,
+            false,
+            true
+          ],
+          "invert": [
+            false,
+            false,
+            true
+          ],
+          "offset": true,
+          "influence": 0.25,
+          "mute": false,
+          "owner_space": "WORLD",
+          "target_space": "WORLD",
+          "is_valid": true
+        }
+      ]
+    },
+    "stack": {
+      "base": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "world": [
+        2.0,
+        4.0,
+        1.25
+      ],
+      "constraints": [
+        {
+          "name": "Copy Location",
+          "type": "COPY_LOCATION",
+          "target": "TargetB",
+          "axes": [
+            true,
+            false,
+            true
+          ],
+          "invert": [
+            false,
+            false,
+            true
+          ],
+          "offset": true,
+          "influence": 0.25,
+          "mute": false,
+          "owner_space": "WORLD",
+          "target_space": "WORLD",
+          "is_valid": true
+        },
+        {
+          "name": "Copy Location.001",
+          "type": "COPY_LOCATION",
+          "target": "TargetC",
+          "axes": [
+            false,
+            true,
+            false
+          ],
+          "invert": [
+            false,
+            false,
+            false
+          ],
+          "offset": false,
+          "influence": 0.5,
+          "mute": false,
+          "owner_space": "WORLD",
+          "target_space": "WORLD",
+          "is_valid": true
+        }
+      ]
+    },
+    "mute_second": {
+      "base": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "world": [
+        2.0,
+        2.0,
+        1.25
+      ],
+      "constraints": [
+        {
+          "name": "Copy Location",
+          "type": "COPY_LOCATION",
+          "target": "TargetB",
+          "axes": [
+            true,
+            false,
+            true
+          ],
+          "invert": [
+            false,
+            false,
+            true
+          ],
+          "offset": true,
+          "influence": 0.25,
+          "mute": false,
+          "owner_space": "WORLD",
+          "target_space": "WORLD",
+          "is_valid": true
+        },
+        {
+          "name": "Copy Location.001",
+          "type": "COPY_LOCATION",
+          "target": "TargetC",
+          "axes": [
+            false,
+            true,
+            false
+          ],
+          "invert": [
+            false,
+            false,
+            false
+          ],
+          "offset": false,
+          "influence": 0.5,
+          "mute": true,
+          "owner_space": "WORLD",
+          "target_space": "WORLD",
+          "is_valid": true
+        }
+      ]
+    },
+    "duplicate_name": {
+      "base": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "world": [
+        2.0,
+        4.0,
+        1.25
+      ],
+      "constraints": [
+        {
+          "name": "Copy Location",
+          "type": "COPY_LOCATION",
+          "target": "TargetB",
+          "axes": [
+            true,
+            false,
+            true
+          ],
+          "invert": [
+            false,
+            false,
+            true
+          ],
+          "offset": true,
+          "influence": 0.25,
+          "mute": false,
+          "owner_space": "WORLD",
+          "target_space": "WORLD",
+          "is_valid": true
+        },
+        {
+          "name": "Copy Location.001",
+          "type": "COPY_LOCATION",
+          "target": "TargetC",
+          "axes": [
+            false,
+            true,
+            false
+          ],
+          "invert": [
+            false,
+            false,
+            false
+          ],
+          "offset": false,
+          "influence": 0.5,
+          "mute": false,
+          "owner_space": "WORLD",
+          "target_space": "WORLD",
+          "is_valid": true
+        }
+      ]
+    },
+    "moved": {
+      "base": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "world": [
+        2.0,
+        4.0,
+        1.25
+      ],
+      "constraints": [
+        {
+          "name": "Copy Location.001",
+          "type": "COPY_LOCATION",
+          "target": "TargetC",
+          "axes": [
+            false,
+            true,
+            false
+          ],
+          "invert": [
+            false,
+            false,
+            false
+          ],
+          "offset": false,
+          "influence": 0.5,
+          "mute": false,
+          "owner_space": "WORLD",
+          "target_space": "WORLD",
+          "is_valid": true
+        },
+        {
+          "name": "Copy Location",
+          "type": "COPY_LOCATION",
+          "target": "TargetB",
+          "axes": [
+            true,
+            false,
+            true
+          ],
+          "invert": [
+            false,
+            false,
+            true
+          ],
+          "offset": true,
+          "influence": 0.25,
+          "mute": false,
+          "owner_space": "WORLD",
+          "target_space": "WORLD",
+          "is_valid": true
+        }
+      ]
+    },
+    "duplicate": {
+      "name": "Owner.001",
+      "owner": {
+        "base": [
+          1.0,
+          2.0,
+          3.0
+        ],
+        "world": [
+          2.0,
+          4.0,
+          1.25
+        ],
+        "constraints": [
+          {
+            "name": "Copy Location",
+            "type": "COPY_LOCATION",
+            "target": "TargetB",
+            "axes": [
+              true,
+              false,
+              true
+            ],
+            "invert": [
+              false,
+              false,
+              true
+            ],
+            "offset": true,
+            "influence": 0.25,
+            "mute": false,
+            "owner_space": "WORLD",
+            "target_space": "WORLD",
+            "is_valid": true
+          },
+          {
+            "name": "Copy Location.001",
+            "type": "COPY_LOCATION",
+            "target": "TargetC",
+            "axes": [
+              false,
+              true,
+              false
+            ],
+            "invert": [
+              false,
+              false,
+              false
+            ],
+            "offset": false,
+            "influence": 0.5,
+            "mute": false,
+            "owner_space": "WORLD",
+            "target_space": "WORLD",
+            "is_valid": true
+          }
+        ]
+      },
+      "duplicate": {
+        "base": [
+          1.0,
+          2.0,
+          3.0
+        ],
+        "world": [
+          2.0,
+          4.0,
+          1.25
+        ],
+        "constraints": [
+          {
+            "name": "Copy Location",
+            "type": "COPY_LOCATION",
+            "target": "TargetB",
+            "axes": [
+              true,
+              false,
+              true
+            ],
+            "invert": [
+              false,
+              false,
+              true
+            ],
+            "offset": true,
+            "influence": 0.25,
+            "mute": false,
+            "owner_space": "WORLD",
+            "target_space": "WORLD",
+            "is_valid": true
+          },
+          {
+            "name": "Copy Location.001",
+            "type": "COPY_LOCATION",
+            "target": "TargetC",
+            "axes": [
+              false,
+              true,
+              false
+            ],
+            "invert": [
+              false,
+              false,
+              false
+            ],
+            "offset": false,
+            "influence": 0.5,
+            "mute": false,
+            "owner_space": "WORLD",
+            "target_space": "WORLD",
+            "is_valid": true
+          }
+        ]
+      }
+    },
+    "separate_edit": {
+      "owner": {
+        "base": [
+          1.0,
+          2.0,
+          3.0
+        ],
+        "world": [
+          2.0,
+          4.0,
+          1.25
+        ],
+        "constraints": [
+          {
+            "name": "Copy Location",
+            "type": "COPY_LOCATION",
+            "target": "TargetB",
+            "axes": [
+              true,
+              false,
+              true
+            ],
+            "invert": [
+              false,
+              false,
+              true
+            ],
+            "offset": true,
+            "influence": 0.25,
+            "mute": false,
+            "owner_space": "WORLD",
+            "target_space": "WORLD",
+            "is_valid": true
+          },
+          {
+            "name": "Copy Location.001",
+            "type": "COPY_LOCATION",
+            "target": "TargetC",
+            "axes": [
+              false,
+              true,
+              false
+            ],
+            "invert": [
+              false,
+              false,
+              false
+            ],
+            "offset": false,
+            "influence": 0.5,
+            "mute": false,
+            "owner_space": "WORLD",
+            "target_space": "WORLD",
+            "is_valid": true
+          }
+        ]
+      },
+      "duplicate": {
+        "base": [
+          1.0,
+          2.0,
+          3.0
+        ],
+        "world": [
+          4.599999904632568,
+          4.0,
+          -3.299999713897705
+        ],
+        "constraints": [
+          {
+            "name": "Copy Location",
+            "type": "COPY_LOCATION",
+            "target": "TargetB",
+            "axes": [
+              true,
+              false,
+              true
+            ],
+            "invert": [
+              false,
+              false,
+              true
+            ],
+            "offset": true,
+            "influence": 0.8999999761581421,
+            "mute": false,
+            "owner_space": "WORLD",
+            "target_space": "WORLD",
+            "is_valid": true
+          },
+          {
+            "name": "Copy Location.001",
+            "type": "COPY_LOCATION",
+            "target": "TargetC",
+            "axes": [
+              false,
+              true,
+              false
+            ],
+            "invert": [
+              false,
+              false,
+              false
+            ],
+            "offset": false,
+            "influence": 0.5,
+            "mute": false,
+            "owner_space": "WORLD",
+            "target_space": "WORLD",
+            "is_valid": true
+          }
+        ]
+      }
+    },
+    "target_move": {
+      "owner": {
+        "base": [
+          1.0,
+          2.0,
+          3.0
+        ],
+        "world": [
+          0.5,
+          4.0,
+          2.674999952316284
+        ],
+        "constraints": [
+          {
+            "name": "Copy Location",
+            "type": "COPY_LOCATION",
+            "target": "TargetB",
+            "axes": [
+              true,
+              false,
+              true
+            ],
+            "invert": [
+              false,
+              false,
+              true
+            ],
+            "offset": true,
+            "influence": 0.25,
+            "mute": false,
+            "owner_space": "WORLD",
+            "target_space": "WORLD",
+            "is_valid": true
+          },
+          {
+            "name": "Copy Location.001",
+            "type": "COPY_LOCATION",
+            "target": "TargetC",
+            "axes": [
+              false,
+              true,
+              false
+            ],
+            "invert": [
+              false,
+              false,
+              false
+            ],
+            "offset": false,
+            "influence": 0.5,
+            "mute": false,
+            "owner_space": "WORLD",
+            "target_space": "WORLD",
+            "is_valid": true
+          }
+        ]
+      },
+      "duplicate": {
+        "base": [
+          1.0,
+          2.0,
+          3.0
+        ],
+        "world": [
+          -0.7999999523162842,
+          4.0,
+          1.8300000429153442
+        ],
+        "constraints": [
+          {
+            "name": "Copy Location",
+            "type": "COPY_LOCATION",
+            "target": "TargetB",
+            "axes": [
+              true,
+              false,
+              true
+            ],
+            "invert": [
+              false,
+              false,
+              true
+            ],
+            "offset": true,
+            "influence": 0.8999999761581421,
+            "mute": false,
+            "owner_space": "WORLD",
+            "target_space": "WORLD",
+            "is_valid": true
+          },
+          {
+            "name": "Copy Location.001",
+            "type": "COPY_LOCATION",
+            "target": "TargetC",
+            "axes": [
+              false,
+              true,
+              false
+            ],
+            "invert": [
+              false,
+              false,
+              false
+            ],
+            "offset": false,
+            "influence": 0.5,
+            "mute": false,
+            "owner_space": "WORLD",
+            "target_space": "WORLD",
+            "is_valid": true
+          }
+        ]
+      }
+    },
+    "reload": {
+      "owner": {
+        "base": [
+          1.0,
+          2.0,
+          3.0
+        ],
+        "world": [
+          0.5,
+          4.0,
+          2.674999952316284
+        ],
+        "constraints": [
+          {
+            "name": "Copy Location",
+            "type": "COPY_LOCATION",
+            "target": "TargetB",
+            "axes": [
+              true,
+              false,
+              true
+            ],
+            "invert": [
+              false,
+              false,
+              true
+            ],
+            "offset": true,
+            "influence": 0.25,
+            "mute": false,
+            "owner_space": "WORLD",
+            "target_space": "WORLD",
+            "is_valid": true
+          },
+          {
+            "name": "Copy Location.001",
+            "type": "COPY_LOCATION",
+            "target": "TargetC",
+            "axes": [
+              false,
+              true,
+              false
+            ],
+            "invert": [
+              false,
+              false,
+              false
+            ],
+            "offset": false,
+            "influence": 0.5,
+            "mute": false,
+            "owner_space": "WORLD",
+            "target_space": "WORLD",
+            "is_valid": true
+          }
+        ]
+      },
+      "duplicate": {
+        "base": [
+          1.0,
+          2.0,
+          3.0
+        ],
+        "world": [
+          -0.7999999523162842,
+          4.0,
+          1.8300000429153442
+        ],
+        "constraints": [
+          {
+            "name": "Copy Location",
+            "type": "COPY_LOCATION",
+            "target": "TargetB",
+            "axes": [
+              true,
+              false,
+              true
+            ],
+            "invert": [
+              false,
+              false,
+              true
+            ],
+            "offset": true,
+            "influence": 0.8999999761581421,
+            "mute": false,
+            "owner_space": "WORLD",
+            "target_space": "WORLD",
+            "is_valid": true
+          },
+          {
+            "name": "Copy Location.001",
+            "type": "COPY_LOCATION",
+            "target": "TargetC",
+            "axes": [
+              false,
+              true,
+              false
+            ],
+            "invert": [
+              false,
+              false,
+              false
+            ],
+            "offset": false,
+            "influence": 0.5,
+            "mute": false,
+            "owner_space": "WORLD",
+            "target_space": "WORLD",
+            "is_valid": true
+          }
+        ]
+      }
+    },
+    "delete_target": {
+      "owner": {
+        "base": [
+          1.0,
+          2.0,
+          3.0
+        ],
+        "world": [
+          1.0,
+          4.0,
+          3.0
+        ],
+        "constraints": [
+          {
+            "name": "Copy Location",
+            "type": "COPY_LOCATION",
+            "target": null,
+            "axes": [
+              true,
+              false,
+              true
+            ],
+            "invert": [
+              false,
+              false,
+              true
+            ],
+            "offset": true,
+            "influence": 0.25,
+            "mute": false,
+            "owner_space": "WORLD",
+            "target_space": "WORLD",
+            "is_valid": true
+          },
+          {
+            "name": "Copy Location.001",
+            "type": "COPY_LOCATION",
+            "target": "TargetC",
+            "axes": [
+              false,
+              true,
+              false
+            ],
+            "invert": [
+              false,
+              false,
+              false
+            ],
+            "offset": false,
+            "influence": 0.5,
+            "mute": false,
+            "owner_space": "WORLD",
+            "target_space": "WORLD",
+            "is_valid": true
+          }
+        ]
+      },
+      "duplicate": {
+        "base": [
+          1.0,
+          2.0,
+          3.0
+        ],
+        "world": [
+          1.0,
+          4.0,
+          3.0
+        ],
+        "constraints": [
+          {
+            "name": "Copy Location",
+            "type": "COPY_LOCATION",
+            "target": null,
+            "axes": [
+              true,
+              false,
+              true
+            ],
+            "invert": [
+              false,
+              false,
+              true
+            ],
+            "offset": true,
+            "influence": 0.8999999761581421,
+            "mute": false,
+            "owner_space": "WORLD",
+            "target_space": "WORLD",
+            "is_valid": true
+          },
+          {
+            "name": "Copy Location.001",
+            "type": "COPY_LOCATION",
+            "target": "TargetC",
+            "axes": [
+              false,
+              true,
+              false
+            ],
+            "invert": [
+              false,
+              false,
+              false
+            ],
+            "offset": false,
+            "influence": 0.5,
+            "mute": false,
+            "owner_space": "WORLD",
+            "target_space": "WORLD",
+            "is_valid": true
+          }
+        ]
+      }
+    },
+    "remove_one": {
+      "base": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "world": [
+        1.0,
+        4.0,
+        3.0
+      ],
+      "constraints": [
+        {
+          "name": "Copy Location.001",
+          "type": "COPY_LOCATION",
+          "target": "TargetC",
+          "axes": [
+            false,
+            true,
+            false
+          ],
+          "invert": [
+            false,
+            false,
+            false
+          ],
+          "offset": false,
+          "influence": 0.5,
+          "mute": false,
+          "owner_space": "WORLD",
+          "target_space": "WORLD",
+          "is_valid": true
+        }
+      ]
+    },
+    "join": {
+      "active": {
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "constraints": [
+          {
+            "name": "Copy Location",
+            "type": "COPY_LOCATION",
+            "target": null,
+            "axes": [
+              true,
+              true,
+              true
+            ],
+            "invert": [
+              false,
+              false,
+              false
+            ],
+            "offset": false,
+            "influence": 1.0,
+            "mute": false,
+            "owner_space": "WORLD",
+            "target_space": "WORLD",
+            "is_valid": false
+          }
+        ]
+      },
+      "witness": {
+        "base": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "world": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "constraints": [
+          {
+            "name": "Copy Location",
+            "type": "COPY_LOCATION",
+            "target": null,
+            "axes": [
+              true,
+              true,
+              true
+            ],
+            "invert": [
+              false,
+              false,
+              false
+            ],
+            "offset": false,
+            "influence": 1.0,
+            "mute": false,
+            "owner_space": "WORLD",
+            "target_space": "WORLD",
+            "is_valid": true
+          }
+        ]
+      },
+      "source_exists": false,
+      "active_vertices": 6
+    },
+    "self_target": {
+      "target": null,
+      "error": null,
+      "is_valid": false
+    }
+  },
+  "overlap_and_assignment": {
+    "forward": {
+      "base": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "world": [
+        -0.625,
+        2.0,
+        3.0
+      ],
+      "constraints": [
+        {
+          "name": "Copy Location",
+          "type": "COPY_LOCATION",
+          "target": "A1",
+          "axes": [
+            true,
+            false,
+            false
+          ],
+          "invert": [
+            false,
+            false,
+            false
+          ],
+          "offset": false,
+          "influence": 0.25,
+          "mute": false,
+          "owner_space": "WORLD",
+          "target_space": "WORLD",
+          "is_valid": true
+        },
+        {
+          "name": "Copy Location.001",
+          "type": "COPY_LOCATION",
+          "target": "A2",
+          "axes": [
+            true,
+            false,
+            false
+          ],
+          "invert": [
+            false,
+            false,
+            false
+          ],
+          "offset": false,
+          "influence": 0.5,
+          "mute": false,
+          "owner_space": "WORLD",
+          "target_space": "WORLD",
+          "is_valid": true
+        }
+      ]
+    },
+    "reverse": {
+      "base": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "world": [
+        0.25,
+        2.0,
+        3.0
+      ],
+      "constraints": [
+        {
+          "name": "Copy Location.001",
+          "type": "COPY_LOCATION",
+          "target": "A2",
+          "axes": [
+            true,
+            false,
+            false
+          ],
+          "invert": [
+            false,
+            false,
+            false
+          ],
+          "offset": false,
+          "influence": 0.5,
+          "mute": false,
+          "owner_space": "WORLD",
+          "target_space": "WORLD",
+          "is_valid": true
+        },
+        {
+          "name": "Copy Location",
+          "type": "COPY_LOCATION",
+          "target": "A1",
+          "axes": [
+            true,
+            false,
+            false
+          ],
+          "invert": [
+            false,
+            false,
+            false
+          ],
+          "offset": false,
+          "influence": 0.25,
+          "mute": false,
+          "owner_space": "WORLD",
+          "target_space": "WORLD",
+          "is_valid": true
+        }
+      ]
+    },
+    "self_replace": {
+      "target": null,
+      "error": null
+    },
+    "clamp_low": 0.0,
+    "clamp_high": 1.0
+  }
+}

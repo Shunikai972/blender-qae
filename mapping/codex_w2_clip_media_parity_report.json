@@ -1,7 +1,7 @@
 {
   "blender": "5.2.2",
   "hash": "d13f752e3b9c",
-  "native_binary_sha256": "9299b04bce4cb50b88f0146e9eb17d92ad1b561bba1b416c7c14000f40063407",
+  "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894",
   "passed": 3,
   "failed": 0,
   "cases": [
@@ -38,7 +38,7 @@
       "rust_reply": {
         "content": [
           {
-            "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"limits\": \"Native bounded silent AVI source, reload/undo memory only; never writes source media\",\n  \"op\": \"clip.open\",\n  \"state\": {\n    \"backend\": \"rust_native\",\n    \"filepath\": \"tests\\\\w2_clip_media_native_91488_1798169588189721900\\\\Clip.avi\",\n    \"fps\": 24.0,\n    \"frame_duration\": 3,\n    \"frame_start\": 1,\n    \"limits\": \"Native bounded silent active AVI clip; no tracking algorithm or datablock library parity\",\n    \"name\": \"Clip.avi\",\n    \"size\": [\n      8,\n      8\n    ],\n    \"tracks\": []\n  },\n  \"status\": \"FINISHED\"\n}",
+            "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"limits\": \"Native bounded silent AVI source, reload/undo memory only; never writes source media\",\n  \"op\": \"clip.open\",\n  \"state\": {\n    \"backend\": \"rust_native\",\n    \"filepath\": \"tests\\\\w2_clip_media_native_58592_1798170541906546900\\\\Clip.avi\",\n    \"fps\": 24.0,\n    \"frame_duration\": 3,\n    \"frame_start\": 1,\n    \"limits\": \"Native bounded silent active AVI clip; no tracking algorithm or datablock library parity\",\n    \"name\": \"Clip.avi\",\n    \"size\": [\n      8,\n      8\n    ],\n    \"tracks\": []\n  },\n  \"status\": \"FINISHED\"\n}",
             "type": "text"
           }
         ],
@@ -50,7 +50,7 @@
           "op": "clip.open",
           "state": {
             "backend": "rust_native",
-            "filepath": "tests\\w2_clip_media_native_91488_1798169588189721900\\Clip.avi",
+            "filepath": "tests\\w2_clip_media_native_58592_1798170541906546900\\Clip.avi",
             "fps": 24.0,
             "frame_duration": 3,
             "frame_start": 1,
@@ -65,7 +65,7 @@
           "status": "FINISHED"
         }
       },
-      "declared_route_verified": false,
+      "declared_route_verified": true,
       "max_abs_error": 0,
       "tolerance": 0,
       "limits": "Native one active silent uncompressed AVI clip, no interactive file browser, multi-datablock library, arbitrary codecs, image tracking, color-management or Blender clip renderer claim"
@@ -129,7 +129,7 @@
       "rust_reply": {
         "content": [
           {
-            "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": false,\n  \"limits\": \"Native bounded silent AVI source, reload/undo memory only; never writes source media\",\n  \"op\": \"clip.open\",\n  \"state\": {\n    \"backend\": \"rust_native\",\n    \"filepath\": \"tests\\\\w2_clip_media_native_91488_1798169588189721900\\\\Clip.avi\",\n    \"fps\": 24.0,\n    \"frame_duration\": 3,\n    \"frame_start\": 1,\n    \"limits\": \"Native bounded silent active AVI clip; no tracking algorithm or datablock library parity\",\n    \"name\": \"Clip.avi\",\n    \"size\": [\n      8,\n      8\n    ],\n    \"tracks\": [\n      {\n        \"markers\": [\n          [\n            1,\n            [\n              0.25,\n              0.5\n            ]\n          ]\n        ],\n        \"name\": \"Tracking\"\n      }\n    ]\n  },\n  \"status\": \"FINISHED\"\n}",
+            "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": false,\n  \"limits\": \"Native bounded silent AVI source, reload/undo memory only; never writes source media\",\n  \"op\": \"clip.open\",\n  \"state\": {\n    \"backend\": \"rust_native\",\n    \"filepath\": \"tests\\\\w2_clip_media_native_58592_1798170541906546900\\\\Clip.avi\",\n    \"fps\": 24.0,\n    \"frame_duration\": 3,\n    \"frame_start\": 1,\n    \"limits\": \"Native bounded silent active AVI clip; no tracking algorithm or datablock library parity\",\n    \"name\": \"Clip.avi\",\n    \"size\": [\n      8,\n      8\n    ],\n    \"tracks\": [\n      {\n        \"markers\": [\n          [\n            1,\n            [\n              0.25,\n              0.5\n            ]\n          ]\n        ],\n        \"name\": \"Tracking\"\n      }\n    ]\n  },\n  \"status\": \"FINISHED\"\n}",
             "type": "text"
           }
         ],
@@ -141,7 +141,7 @@
           "op": "clip.open",
           "state": {
             "backend": "rust_native",
-            "filepath": "tests\\w2_clip_media_native_91488_1798169588189721900\\Clip.avi",
+            "filepath": "tests\\w2_clip_media_native_58592_1798170541906546900\\Clip.avi",
             "fps": 24.0,
             "frame_duration": 3,
             "frame_start": 1,
@@ -169,7 +169,7 @@
           "status": "FINISHED"
         }
       },
-      "declared_route_verified": false,
+      "declared_route_verified": true,
       "max_abs_error": 0,
       "tolerance": 0,
       "limits": "Native one active silent uncompressed AVI clip, no interactive file browser, multi-datablock library, arbitrary codecs, image tracking, color-management or Blender clip renderer claim"
@@ -233,7 +233,7 @@
       "rust_reply": {
         "content": [
           {
-            "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"limits\": \"Native bounded silent AVI source, reload/undo memory only; never writes source media\",\n  \"op\": \"clip.reload\",\n  \"state\": {\n    \"backend\": \"rust_native\",\n    \"filepath\": \"tests\\\\w2_clip_media_native_91488_1798169588189721900\\\\Clip.avi\",\n    \"fps\": 24.0,\n    \"frame_duration\": 5,\n    \"frame_start\": 1,\n    \"limits\": \"Native bounded silent active AVI clip; no tracking algorithm or datablock library parity\",\n    \"name\": \"Clip.avi\",\n    \"size\": [\n      6,\n      8\n    ],\n    \"tracks\": [\n      {\n        \"markers\": [\n          [\n            1,\n            [\n              0.25,\n              0.5\n            ]\n          ]\n        ],\n        \"name\": \"Tracking\"\n      }\n    ]\n  },\n  \"status\": \"FINISHED\"\n}",
+            "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"limits\": \"Native bounded silent AVI source, reload/undo memory only; never writes source media\",\n  \"op\": \"clip.reload\",\n  \"state\": {\n    \"backend\": \"rust_native\",\n    \"filepath\": \"tests\\\\w2_clip_media_native_58592_1798170541906546900\\\\Clip.avi\",\n    \"fps\": 24.0,\n    \"frame_duration\": 5,\n    \"frame_start\": 1,\n    \"limits\": \"Native bounded silent active AVI clip; no tracking algorithm or datablock library parity\",\n    \"name\": \"Clip.avi\",\n    \"size\": [\n      6,\n      8\n    ],\n    \"tracks\": [\n      {\n        \"markers\": [\n          [\n            1,\n            [\n              0.25,\n              0.5\n            ]\n          ]\n        ],\n        \"name\": \"Tracking\"\n      }\n    ]\n  },\n  \"status\": \"FINISHED\"\n}",
             "type": "text"
           }
         ],
@@ -245,7 +245,7 @@
           "op": "clip.reload",
           "state": {
             "backend": "rust_native",
-            "filepath": "tests\\w2_clip_media_native_91488_1798169588189721900\\Clip.avi",
+            "filepath": "tests\\w2_clip_media_native_58592_1798170541906546900\\Clip.avi",
             "fps": 24.0,
             "frame_duration": 5,
             "frame_start": 1,
@@ -273,7 +273,7 @@
           "status": "FINISHED"
         }
       },
-      "declared_route_verified": false,
+      "declared_route_verified": true,
       "max_abs_error": 0,
       "tolerance": 0,
       "limits": "Native one active silent uncompressed AVI clip, no interactive file browser, multi-datablock library, arbitrary codecs, image tracking, color-management or Blender clip renderer claim"

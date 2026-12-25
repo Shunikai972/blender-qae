@@ -1,6 +1,6 @@
 //! Weighted XPBD distance constraints with accumulated multipliers, swept external
 //! surface collisions and positional vertex/triangle self-contact (bounded).
-use super::{ClothSimulation,ForceField};
+use super::{ClothSimulation,ForceField,dihedral::{DihedralBendConstraint,signed_dihedral_gradients,wrap}};
 use aether_core::AetherError;
 use aether_geometry::{Bvh,Mesh,TopologyGraph};
 use aether_math::{Vec3,closest_point_on_triangle};
@@ -11,6 +11,8 @@ pub struct ClothStepSettings{pub dt:f64,pub substeps:usize,pub iterations:usize,
 impl Default for ClothStepSettings{fn default()->Self{Self{dt:1./24.,substeps:4,iterations:8,thickness:0.005,friction:0.1,self_contact:false}}}
 #[derive(Clone,Debug)]
 pub struct ClothStepReport{pub external_contacts:usize,pub self_contacts:usize,pub max_constraint_error:f64}
+#[derive(Clone,Debug)]
+pub struct ClothBendStepReport{pub step:ClothStepReport,pub max_dihedral_error_rad:f64,pub degenerate_hinge_visits:usize}
 fn valid_mesh(m:&Mesh)->bool{m.vertices.iter().copied().all(finite)&&m.faces.iter().all(|f|f.vertices.iter().all(|&i|(i as usize)<m.vertices.len()))}
 fn nearest_normal(bvh:&Bvh,mesh:&Mesh,p:Vec3,fallback:Vec3,closed:bool)->Option<(Vec3,Vec3,f64)>{
     let nearest=bvh.nearest_point(p)?;let q=Vec3::from_array(nearest.point);
@@ -55,7 +57,13 @@ impl ClothSimulation{
     /// override input mass. previous_positions is frame-displacement state, not per-substep.
     /// For variable frame durations supply the previous frame dt separately.
     pub fn step_xpbd(&mut self,settings:ClothStepSettings,previous_dt:f64,inv_mass:&[f64],forces:&[ForceField],collider:Option<&Mesh>)->Result<ClothStepReport,AetherError>{
+        self.step_xpbd_with_dihedral(settings,previous_dt,inv_mass,forces,collider,&[]).map(|r|r.step)
+    }
+    /// Adds true signed-dihedral XPBD bending; callers should not simultaneously
+    /// insert legacy opposite-vertex distance bending for the same hinges.
+    pub fn step_xpbd_with_dihedral(&mut self,settings:ClothStepSettings,previous_dt:f64,inv_mass:&[f64],forces:&[ForceField],collider:Option<&Mesh>,bends:&[DihedralBendConstraint])->Result<ClothBendStepReport,AetherError>{
         let s=settings;let n=self.mesh.vertices.len();
+        if bends.len()>32768||bends.len().checked_mul(s.substeps).and_then(|v|v.checked_mul(s.iterations)).is_none_or(|v|v>16_000_000)||bends.iter().any(|b|b.verts.iter().any(|&v|v>=n)||b.verts.iter().collect::<std::collections::BTreeSet<_>>().len()!=4||!b.rest_angle.is_finite()||b.rest_angle.abs()>std::f64::consts::PI||!b.compliance.is_finite()||b.compliance<0.){return Err(bad("invalid dihedral state/settings"))}
         if n>16384||!valid_mesh(&self.mesh)||self.prev_positions.len()!=n||!self.prev_positions.iter().copied().all(finite)||!finite(self.gravity)||self.ground_z.is_some_and(|x|!x.is_finite())||!(0.0..=1.).contains(&self.damping)||
             inv_mass.len()!=n||inv_mass.iter().any(|v|!v.is_finite()||*v<0.)||self.pinned.iter().any(|&v|v>=n)||
             self.constraints.iter().any(|c|c.a>=n||c.b>=n||c.a==c.b||!c.rest_length.is_finite()||c.rest_length<0.||!c.compliance.is_finite()||c.compliance<0.)||
@@ -70,19 +78,27 @@ impl ClothSimulation{
         let mut p:Vec<_>=stage.mesh.vertices.iter().copied().map(Vec3::from_array).collect();
         let mut vel:Vec<_>=p.iter().zip(&stage.prev_positions).enumerate().map(|(i,(&x,&q))|if mass[i]>0.{(x-Vec3::from_array(q))/previous_dt}else{Vec3::ZERO}).collect();
         let sub=s.dt/s.substeps as f64;let damping=stage.damping.powf(1./s.substeps as f64);let g=Vec3::from_array(stage.gravity);
-        let mut external_contacts=0;let mut self_contacts=0;
+        let mut external_contacts=0;let mut self_contacts=0;let mut degenerate_hinge_visits=0usize;
         for _ in 0..s.substeps{
             let before=p.clone();let mut normals=vec![None;n];
             for i in 0..n{if mass[i]==0.{continue}
                 let a=forces.iter().fold(g,|a,f|a+f.evaluate_accel(p[i]));vel[i]=vel[i]*damping+a*sub;p[i]=p[i]+vel[i]*sub;
                 if let Some((m,b,closed))=&col{if let Some((q,normal))=surface_contact(b,m,before[i],p[i],s.thickness,*closed){p[i]=q;normals[i]=Some(normal);external_contacts+=1;}}
             }
-            let mut lambda=vec![0.;stage.constraints.len()];
+            let mut lambda=vec![0.;stage.constraints.len()];let mut bend_lambda=vec![0.;bends.len()];
             for _ in 0..s.iterations{
                 for (j,c) in stage.constraints.iter().enumerate(){
                     let a=c.a;let b=c.b;let d=p[b]-p[a];let len=d.length();let w=mass[a]+mass[b];if len<1e-12||w==0.{continue}
                     let alpha=c.compliance/(sub*sub);let dl=(-(len-c.rest_length)-alpha*lambda[j])/(w+alpha);lambda[j]+=dl;
                     let grad=d/len;p[a]=p[a]-grad*(mass[a]*dl);p[b]=p[b]+grad*(mass[b]*dl);
+                }
+                for (j,b) in bends.iter().enumerate(){
+                    let Some((theta,gr))=signed_dihedral_gradients(b.verts.map(|i|p[i].to_array()))else{degenerate_hinge_visits+=1;continue};
+                    let grads=gr.map(Vec3::from_array);let alpha=b.compliance/(sub*sub);
+                    let w=(0..4).map(|k|mass[b.verts[k]]*grads[k].dot(grads[k])).sum::<f64>();
+                    if w<=1e-20{continue}
+                    let dl=(-wrap(theta-b.rest_angle)-alpha*bend_lambda[j])/(w+alpha);bend_lambda[j]+=dl;
+                    for k in 0..4{let i=b.verts[k];p[i]=p[i]+grads[k]*(mass[i]*dl);}
                 }
                 // Vertex-face contact on nonincident triangles. This is a positional
                 // approximation, not continuous edge/edge collision.
@@ -109,7 +125,9 @@ impl ClothSimulation{
         }
         for i in 0..n{stage.mesh.vertices[i]=p[i].to_array();stage.prev_positions[i]=(p[i]-vel[i]*s.dt).to_array()}
         stage.mesh.recompute_normals();stage.frame=stage.frame.checked_add(1).ok_or_else(||bad("frame overflow"))?;
+        let mut max_dihedral_error_rad: f64=0.;
+        for b in bends{if let Some((theta,_))=signed_dihedral_gradients(b.verts.map(|i|p[i].to_array())){max_dihedral_error_rad=max_dihedral_error_rad.max(wrap(theta-b.rest_angle).abs());}else{degenerate_hinge_visits+=1;}}
         let error=stage.validate().max_constraint_error_m;*self=stage;
-        Ok(ClothStepReport{external_contacts,self_contacts,max_constraint_error:error})
+        Ok(ClothBendStepReport{step:ClothStepReport{external_contacts,self_contacts,max_constraint_error:error},max_dihedral_error_rad,degenerate_hinge_visits})
     }
 }

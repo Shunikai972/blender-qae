@@ -204,3 +204,49 @@ into 13 equivalent-payload assertions.
 all 13 checks passed/0 failed. No native bobj/config encoder or universal
 Mantaflow solver parity; writer only full null codec point trees, not general
 point construction yet.
+
+## R8: native signed angular XPBD triangular cloth hinge
+
+104 unique campaign Rust tests RC0 (97 R7 contained; +3 A4 tests below,
++4 shared A5 FBX tangent tests). Public `aether_physics::dihedral::dihedral_constraints`,
+`signed_dihedral_gradients`, `xpbd::ClothSimulation::step_xpbd_with_dihedral`.
+True signed radians dihedral constraint with analytic 4-vertex gradients and
+accumulated XPBD multiplier per substep, separate from legacy opposite-vertex
+distance bending; do not combine both for the same hinge unless intended.
+Triangular manifold oriented rest mesh only; degenerate faces/invalid winding/
+nonmanifold hinges rejected, diagnostic degeneracy count at runtime, finite
+validated input and explicit iteration×hinge budget. Existing `step_xpbd`
+calls internal with no hinges; unchanged distance API.
+
+Native tests: centered finite differences of analytic gradients and translation
+invariance; folded 60° triangular hinge constrained flat with three exact pins,
+invalid winding explicit refusal; nonincident positional VF contact increases
+separation 0.001→0.02m while opt-out negative remains 0.001 and no contact.
+Self-contact is positional approximation only, not continuous VF/EE.
+
+Actual real Blender 5.2.2 d13f752e3b9c ANGULAR two-triangle pinned gravity
+hinge reference 40 frames, 24fps, B=.1/10. Source-derived mapping from pinned
+upstream `SIM_mass_spring.cc` and `implicit_blender.cc`: frame-time solver
+and gravity multiplier .001, stiffness angular B*edge*.1 divided across three
+face vertices, equivalent SI fps² for this one-free-vertex unit-height triangle;
+angular damping .5/9 in internal time (average velocity/force across triangle),
+structural stiffness 50/mean edge × fps². No fitted parameters, no general
+Blender-*all-cloth* conversion claim.
+
+| Bend B | Blender final rad | Rust final rad | max angle err rad | final angle err | max free-vertex err m |
+|---|---:|---:|---:|---:|---:|
+| .1 | .7030420332257873 | .7066241383529152 | .036352715158670335 | .003582105127127866 | .03635217686100694 |
+| 10 | .008680246784084019 | .00886815981650702 | .002486797550428967 | .0001879130324230014 | .0024867991481274704 |
+
+Pin drift exact 0 in both; no degenerate hinge visits and correct stiffness
+response. 3 QUALITY_COMPARISON (2 trajectories + trend), 0 failed. Gate set
+before actual differential: max angle <.06rad, final <.015rad, max vertex
+<.08m, pins <1e-6m. The earlier broad cloth 20-frame .430062m RMS divergence
+remains PARTIAL and **is not replaced by this simpler hinge test**. Initial
+shape-key rest-only preliminary Blender fixture did not move, no success claim
+was made. No n-gon bending, continuous EE/self-collision parity, full implicit
+Blender solver, cloth pressure/sewing or generalized damping conversion claim.
+
+`verify_codex_w8_dihedral.py --no-build`; report
+`mapping/codex_w8_dihedral_report.json` SHA
+`d791410349fc065b51e79ad87fd4dc84faa3425b161c3654996a0cabed3df0e5`.

@@ -1,0 +1,5245 @@
+{
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "passed": 29,
+  "failed": 0,
+  "cases": [
+    {
+      "id": "loc_full",
+      "functionality": "rig.apply_constraint COPY_LOCATION",
+      "input": {
+        "id": "loc_full",
+        "kind": "COPY_LOCATION",
+        "params": {
+          "target_object": "Target",
+          "influence": 1.0
+        },
+        "owner": {
+          "location": [
+            0.2,
+            -0.4,
+            0.7
+          ],
+          "rotation_euler": [
+            0.3,
+            -0.48,
+            0.21
+          ],
+          "scale": [
+            1.1,
+            0.82,
+            1.3
+          ]
+        },
+        "target": {
+          "location": [
+            1.3,
+            1.1,
+            -0.6
+          ],
+          "rotation_euler": [
+            -0.2,
+            0.37,
+            1.2
+          ],
+          "scale": [
+            0.7,
+            1.3,
+            1.7
+          ]
+        }
+      },
+      "seed": null,
+      "comparison": "Actual evaluated Blender world TRS matrix and optional effective distance, native JSON-RPC one-shot transform and transaction undo/redo",
+      "status": "NUMERICAL_MATCH",
+      "blender": {
+        "id": "loc_full",
+        "matrix": [
+          [
+            0.9542593359947205,
+            -0.2727454602718353,
+            -0.48081618547439575,
+            1.2999999523162842
+          ],
+          [
+            0.2033931463956833,
+            0.7428389191627502,
+            -0.4952881932258606,
+            1.100000023841858
+          ],
+          [
+            0.5079571008682251,
+            0.21494244039058685,
+            1.1015921831130981,
+            -0.6000000238418579
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rust": {
+        "id": "loc_full",
+        "matrix": [
+          [
+            0.9542593012496485,
+            -0.27274545891260854,
+            -0.48081620974486755,
+            1.3
+          ],
+          [
+            0.20339316004322525,
+            0.742838921650559,
+            -0.4952881962061126,
+            1.1
+          ],
+          [
+            0.5079570930956312,
+            0.2149424367675802,
+            1.1015922000202591,
+            -0.6
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"constraint\": \"COPY_LOCATION\",\n  \"effective_radius\": null,\n  \"limits\": \"Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack\",\n  \"matrix\": [\n    [\n      0.9542593012496485,\n      -0.27274545891260854,\n      -0.48081620974486755,\n      1.3\n    ],\n    [\n      0.20339316004322525,\n      0.742838921650559,\n      -0.4952881962061126,\n      1.1\n    ],\n    [\n      0.5079570930956312,\n      0.2149424367675802,\n      1.1015922000202591,\n      -0.6\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      1.0\n    ]\n  ],\n  \"object\": \"Owner\",\n  \"transform\": {\n    \"location\": [\n      1.3,\n      1.1,\n      -0.6\n    ],\n    \"rotation_euler\": [\n      0.3,\n      -0.48,\n      0.21\n    ],\n    \"scale\": [\n      1.1,\n      0.82,\n      1.3\n    ]\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "constraint": "COPY_LOCATION",
+            "effective_radius": null,
+            "limits": "Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack",
+            "matrix": [
+              [
+                0.9542593012496485,
+                -0.27274545891260854,
+                -0.48081620974486755,
+                1.3
+              ],
+              [
+                0.20339316004322525,
+                0.742838921650559,
+                -0.4952881962061126,
+                1.1
+              ],
+              [
+                0.5079570930956312,
+                0.2149424367675802,
+                1.1015922000202591,
+                -0.6
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "object": "Owner",
+            "transform": {
+              "location": [
+                1.3,
+                1.1,
+                -0.6
+              ],
+              "rotation_euler": [
+                0.3,
+                -0.48,
+                0.21
+              ],
+              "scale": [
+                1.1,
+                0.82,
+                1.3
+              ]
+            }
+          }
+        },
+        "undo": true
+      },
+      "max_abs_error": 4.768371586472142e-08,
+      "tolerance": 3e-06,
+      "limits": "Unparented finite positive world TRS; explicit actual target object or documented component vectors and optional bounds. No persistent binding, shear, arbitrary spaces."
+    },
+    {
+      "id": "loc_mask_inverse",
+      "functionality": "rig.apply_constraint COPY_LOCATION",
+      "input": {
+        "id": "loc_mask_inverse",
+        "kind": "COPY_LOCATION",
+        "params": {
+          "target_object": "Target",
+          "axes": [
+            true,
+            false,
+            true
+          ],
+          "invert": [
+            true,
+            false,
+            true
+          ],
+          "influence": 0.37
+        },
+        "owner": {
+          "location": [
+            0.2,
+            -0.4,
+            0.7
+          ],
+          "rotation_euler": [
+            0.3,
+            -0.48,
+            0.21
+          ],
+          "scale": [
+            1.1,
+            0.82,
+            1.3
+          ]
+        },
+        "target": {
+          "location": [
+            1.3,
+            1.1,
+            -0.6
+          ],
+          "rotation_euler": [
+            -0.2,
+            0.37,
+            1.2
+          ],
+          "scale": [
+            0.7,
+            1.3,
+            1.7
+          ]
+        }
+      },
+      "seed": null,
+      "comparison": "Actual evaluated Blender world TRS matrix and optional effective distance, native JSON-RPC one-shot transform and transaction undo/redo",
+      "status": "NUMERICAL_MATCH",
+      "blender": {
+        "id": "loc_mask_inverse",
+        "matrix": [
+          [
+            0.9542596936225891,
+            -0.2727457284927368,
+            -0.4808163046836853,
+            -0.35499995946884155
+          ],
+          [
+            0.2033933401107788,
+            0.7428393959999084,
+            -0.49528834223747253,
+            -0.4000000059604645
+          ],
+          [
+            0.5079573392868042,
+            0.2149425894021988,
+            1.1015921831130981,
+            0.6629999876022339
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rust": {
+        "id": "loc_mask_inverse",
+        "matrix": [
+          [
+            0.9542593012496485,
+            -0.27274545891260854,
+            -0.48081620974486755,
+            -0.355
+          ],
+          [
+            0.20339316004322525,
+            0.742838921650559,
+            -0.4952881962061126,
+            -0.4
+          ],
+          [
+            0.5079570930956312,
+            0.2149424367675802,
+            1.1015922000202591,
+            0.6629999999999999
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"constraint\": \"COPY_LOCATION\",\n  \"effective_radius\": null,\n  \"limits\": \"Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack\",\n  \"matrix\": [\n    [\n      0.9542593012496485,\n      -0.27274545891260854,\n      -0.48081620974486755,\n      -0.355\n    ],\n    [\n      0.20339316004322525,\n      0.742838921650559,\n      -0.4952881962061126,\n      -0.4\n    ],\n    [\n      0.5079570930956312,\n      0.2149424367675802,\n      1.1015922000202591,\n      0.6629999999999999\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      1.0\n    ]\n  ],\n  \"object\": \"Owner\",\n  \"transform\": {\n    \"location\": [\n      -0.355,\n      -0.4,\n      0.6629999999999999\n    ],\n    \"rotation_euler\": [\n      0.3,\n      -0.48,\n      0.21\n    ],\n    \"scale\": [\n      1.1,\n      0.82,\n      1.3\n    ]\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "constraint": "COPY_LOCATION",
+            "effective_radius": null,
+            "limits": "Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack",
+            "matrix": [
+              [
+                0.9542593012496485,
+                -0.27274545891260854,
+                -0.48081620974486755,
+                -0.355
+              ],
+              [
+                0.20339316004322525,
+                0.742838921650559,
+                -0.4952881962061126,
+                -0.4
+              ],
+              [
+                0.5079570930956312,
+                0.2149424367675802,
+                1.1015922000202591,
+                0.6629999999999999
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "object": "Owner",
+            "transform": {
+              "location": [
+                -0.355,
+                -0.4,
+                0.6629999999999999
+              ],
+              "rotation_euler": [
+                0.3,
+                -0.48,
+                0.21
+              ],
+              "scale": [
+                1.1,
+                0.82,
+                1.3
+              ]
+            }
+          }
+        },
+        "undo": true
+      },
+      "max_abs_error": 4.743493494663298e-07,
+      "tolerance": 3e-06,
+      "limits": "Unparented finite positive world TRS; explicit actual target object or documented component vectors and optional bounds. No persistent binding, shear, arbitrary spaces."
+    },
+    {
+      "id": "loc_explicit_offset",
+      "functionality": "rig.apply_constraint COPY_LOCATION",
+      "input": {
+        "id": "loc_explicit_offset",
+        "kind": "COPY_LOCATION",
+        "params": {
+          "target_location": [
+            1.3,
+            1.1,
+            -0.6
+          ],
+          "use_offset": true,
+          "axes": [
+            true,
+            true,
+            false
+          ],
+          "influence": 0.6
+        },
+        "owner": {
+          "location": [
+            0.2,
+            -0.4,
+            0.7
+          ],
+          "rotation_euler": [
+            0.3,
+            -0.48,
+            0.21
+          ],
+          "scale": [
+            1.1,
+            0.82,
+            1.3
+          ]
+        },
+        "target": {
+          "location": [
+            1.3,
+            1.1,
+            -0.6
+          ],
+          "rotation_euler": [
+            -0.2,
+            0.37,
+            1.2
+          ],
+          "scale": [
+            0.7,
+            1.3,
+            1.7
+          ]
+        }
+      },
+      "seed": null,
+      "comparison": "Actual evaluated Blender world TRS matrix and optional effective distance, native JSON-RPC one-shot transform and transaction undo/redo",
+      "status": "NUMERICAL_MATCH",
+      "blender": {
+        "id": "loc_explicit_offset",
+        "matrix": [
+          [
+            0.9542596936225891,
+            -0.2727457284927368,
+            -0.4808163046836853,
+            0.9800000190734863
+          ],
+          [
+            0.2033933401107788,
+            0.7428393959999084,
+            -0.49528834223747253,
+            0.2600000500679016
+          ],
+          [
+            0.5079573392868042,
+            0.2149425894021988,
+            1.1015921831130981,
+            0.699999988079071
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rust": {
+        "id": "loc_explicit_offset",
+        "matrix": [
+          [
+            0.9542593012496485,
+            -0.27274545891260854,
+            -0.48081620974486755,
+            0.98
+          ],
+          [
+            0.20339316004322525,
+            0.742838921650559,
+            -0.4952881962061126,
+            0.26
+          ],
+          [
+            0.5079570930956312,
+            0.2149424367675802,
+            1.1015922000202591,
+            0.7
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"constraint\": \"COPY_LOCATION\",\n  \"effective_radius\": null,\n  \"limits\": \"Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack\",\n  \"matrix\": [\n    [\n      0.9542593012496485,\n      -0.27274545891260854,\n      -0.48081620974486755,\n      0.98\n    ],\n    [\n      0.20339316004322525,\n      0.742838921650559,\n      -0.4952881962061126,\n      0.26\n    ],\n    [\n      0.5079570930956312,\n      0.2149424367675802,\n      1.1015922000202591,\n      0.7\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      1.0\n    ]\n  ],\n  \"object\": \"Owner\",\n  \"transform\": {\n    \"location\": [\n      0.98,\n      0.26,\n      0.7\n    ],\n    \"rotation_euler\": [\n      0.3,\n      -0.48,\n      0.21\n    ],\n    \"scale\": [\n      1.1,\n      0.82,\n      1.3\n    ]\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "constraint": "COPY_LOCATION",
+            "effective_radius": null,
+            "limits": "Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack",
+            "matrix": [
+              [
+                0.9542593012496485,
+                -0.27274545891260854,
+                -0.48081620974486755,
+                0.98
+              ],
+              [
+                0.20339316004322525,
+                0.742838921650559,
+                -0.4952881962061126,
+                0.26
+              ],
+              [
+                0.5079570930956312,
+                0.2149424367675802,
+                1.1015922000202591,
+                0.7
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "object": "Owner",
+            "transform": {
+              "location": [
+                0.98,
+                0.26,
+                0.7
+              ],
+              "rotation_euler": [
+                0.3,
+                -0.48,
+                0.21
+              ],
+              "scale": [
+                1.1,
+                0.82,
+                1.3
+              ]
+            }
+          }
+        },
+        "undo": true
+      },
+      "max_abs_error": 4.743493494663298e-07,
+      "tolerance": 3e-06,
+      "limits": "Unparented finite positive world TRS; explicit actual target object or documented component vectors and optional bounds. No persistent binding, shear, arbitrary spaces."
+    },
+    {
+      "id": "loc_zero",
+      "functionality": "rig.apply_constraint COPY_LOCATION",
+      "input": {
+        "id": "loc_zero",
+        "kind": "COPY_LOCATION",
+        "params": {
+          "target_object": "Target",
+          "influence": 0.0
+        },
+        "owner": {
+          "location": [
+            0.2,
+            -0.4,
+            0.7
+          ],
+          "rotation_euler": [
+            0.3,
+            -0.48,
+            0.21
+          ],
+          "scale": [
+            1.1,
+            0.82,
+            1.3
+          ]
+        },
+        "target": {
+          "location": [
+            1.3,
+            1.1,
+            -0.6
+          ],
+          "rotation_euler": [
+            -0.2,
+            0.37,
+            1.2
+          ],
+          "scale": [
+            0.7,
+            1.3,
+            1.7
+          ]
+        }
+      },
+      "seed": null,
+      "comparison": "Actual evaluated Blender world TRS matrix and optional effective distance, native JSON-RPC one-shot transform and transaction undo/redo",
+      "status": "NUMERICAL_MATCH",
+      "blender": {
+        "id": "loc_zero",
+        "matrix": [
+          [
+            0.9542593359947205,
+            -0.2727454602718353,
+            -0.48081618547439575,
+            0.20000000298023224
+          ],
+          [
+            0.2033931463956833,
+            0.7428389191627502,
+            -0.4952881932258606,
+            -0.4000000059604645
+          ],
+          [
+            0.5079571008682251,
+            0.21494244039058685,
+            1.1015921831130981,
+            0.699999988079071
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rust": {
+        "id": "loc_zero",
+        "matrix": [
+          [
+            0.9542593012496485,
+            -0.27274545891260854,
+            -0.48081620974486755,
+            0.2
+          ],
+          [
+            0.20339316004322525,
+            0.742838921650559,
+            -0.4952881962061126,
+            -0.4
+          ],
+          [
+            0.5079570930956312,
+            0.2149424367675802,
+            1.1015922000202591,
+            0.7
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": false,\n  \"constraint\": \"COPY_LOCATION\",\n  \"effective_radius\": null,\n  \"limits\": \"Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack\",\n  \"matrix\": [\n    [\n      0.9542593012496485,\n      -0.27274545891260854,\n      -0.48081620974486755,\n      0.2\n    ],\n    [\n      0.20339316004322525,\n      0.742838921650559,\n      -0.4952881962061126,\n      -0.4\n    ],\n    [\n      0.5079570930956312,\n      0.2149424367675802,\n      1.1015922000202591,\n      0.7\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      1.0\n    ]\n  ],\n  \"object\": \"Owner\",\n  \"transform\": {\n    \"location\": [\n      0.2,\n      -0.4,\n      0.7\n    ],\n    \"rotation_euler\": [\n      0.3,\n      -0.48,\n      0.21\n    ],\n    \"scale\": [\n      1.1,\n      0.82,\n      1.3\n    ]\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": false,
+            "constraint": "COPY_LOCATION",
+            "effective_radius": null,
+            "limits": "Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack",
+            "matrix": [
+              [
+                0.9542593012496485,
+                -0.27274545891260854,
+                -0.48081620974486755,
+                0.2
+              ],
+              [
+                0.20339316004322525,
+                0.742838921650559,
+                -0.4952881962061126,
+                -0.4
+              ],
+              [
+                0.5079570930956312,
+                0.2149424367675802,
+                1.1015922000202591,
+                0.7
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "object": "Owner",
+            "transform": {
+              "location": [
+                0.2,
+                -0.4,
+                0.7
+              ],
+              "rotation_euler": [
+                0.3,
+                -0.48,
+                0.21
+              ],
+              "scale": [
+                1.1,
+                0.82,
+                1.3
+              ]
+            }
+          }
+        },
+        "undo": true
+      },
+      "max_abs_error": 3.474507193068632e-08,
+      "tolerance": 3e-06,
+      "limits": "Unparented finite positive world TRS; explicit actual target object or documented component vectors and optional bounds. No persistent binding, shear, arbitrary spaces."
+    },
+    {
+      "id": "scale_full",
+      "functionality": "rig.apply_constraint COPY_SCALE",
+      "input": {
+        "id": "scale_full",
+        "kind": "COPY_SCALE",
+        "params": {
+          "target_object": "Target",
+          "influence": 1.0
+        },
+        "owner": {
+          "location": [
+            0.2,
+            -0.4,
+            0.7
+          ],
+          "rotation_euler": [
+            0.3,
+            -0.48,
+            0.21
+          ],
+          "scale": [
+            1.1,
+            0.82,
+            1.3
+          ]
+        },
+        "target": {
+          "location": [
+            1.3,
+            1.1,
+            -0.6
+          ],
+          "rotation_euler": [
+            -0.2,
+            0.37,
+            1.2
+          ],
+          "scale": [
+            0.7,
+            1.3,
+            1.7
+          ]
+        }
+      },
+      "seed": null,
+      "comparison": "Actual evaluated Blender world TRS matrix and optional effective distance, native JSON-RPC one-shot transform and transaction undo/redo",
+      "status": "NUMERICAL_MATCH",
+      "blender": {
+        "id": "scale_full",
+        "matrix": [
+          [
+            0.6072559356689453,
+            -0.4324013292789459,
+            -0.6287595629692078,
+            0.20000000298023224
+          ],
+          [
+            0.12943199276924133,
+            1.1776714324951172,
+            -0.6476845145225525,
+            -0.4000000059604645
+          ],
+          [
+            0.32324543595314026,
+            0.3407623767852783,
+            1.4405434131622314,
+            0.699999988079071
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rust": {
+        "id": "scale_full",
+        "matrix": [
+          [
+            0.607255918977049,
+            -0.43240133730047703,
+            -0.6287596588971345,
+            0.2
+          ],
+          [
+            0.12943201093659787,
+            1.1776714611533254,
+            -0.6476845642695318,
+            -0.4
+          ],
+          [
+            0.32324542287903796,
+            0.3407623997534808,
+            1.4405436461803387,
+            0.7
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"constraint\": \"COPY_SCALE\",\n  \"effective_radius\": null,\n  \"limits\": \"Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack\",\n  \"matrix\": [\n    [\n      0.607255918977049,\n      -0.43240133730047703,\n      -0.6287596588971345,\n      0.2\n    ],\n    [\n      0.12943201093659787,\n      1.1776714611533254,\n      -0.6476845642695318,\n      -0.4\n    ],\n    [\n      0.32324542287903796,\n      0.3407623997534808,\n      1.4405436461803387,\n      0.7\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      1.0\n    ]\n  ],\n  \"object\": \"Owner\",\n  \"transform\": {\n    \"location\": [\n      0.2,\n      -0.4,\n      0.7\n    ],\n    \"rotation_euler\": [\n      0.3,\n      -0.48,\n      0.21\n    ],\n    \"scale\": [\n      0.7,\n      1.3,\n      1.7\n    ]\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "constraint": "COPY_SCALE",
+            "effective_radius": null,
+            "limits": "Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack",
+            "matrix": [
+              [
+                0.607255918977049,
+                -0.43240133730047703,
+                -0.6287596588971345,
+                0.2
+              ],
+              [
+                0.12943201093659787,
+                1.1776714611533254,
+                -0.6476845642695318,
+                -0.4
+              ],
+              [
+                0.32324542287903796,
+                0.3407623997534808,
+                1.4405436461803387,
+                0.7
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "object": "Owner",
+            "transform": {
+              "location": [
+                0.2,
+                -0.4,
+                0.7
+              ],
+              "rotation_euler": [
+                0.3,
+                -0.48,
+                0.21
+              ],
+              "scale": [
+                0.7,
+                1.3,
+                1.7
+              ]
+            }
+          }
+        },
+        "undo": true
+      },
+      "max_abs_error": 2.3301810725406824e-07,
+      "tolerance": 3e-06,
+      "limits": "Unparented finite positive world TRS; explicit actual target object or documented component vectors and optional bounds. No persistent binding, shear, arbitrary spaces."
+    },
+    {
+      "id": "scale_mask_power",
+      "functionality": "rig.apply_constraint COPY_SCALE",
+      "input": {
+        "id": "scale_mask_power",
+        "kind": "COPY_SCALE",
+        "params": {
+          "target_object": "Target",
+          "axes": [
+            true,
+            false,
+            true
+          ],
+          "power": 0.5,
+          "influence": 0.37
+        },
+        "owner": {
+          "location": [
+            0.2,
+            -0.4,
+            0.7
+          ],
+          "rotation_euler": [
+            0.3,
+            -0.48,
+            0.21
+          ],
+          "scale": [
+            1.1,
+            0.82,
+            1.3
+          ]
+        },
+        "target": {
+          "location": [
+            1.3,
+            1.1,
+            -0.6
+          ],
+          "rotation_euler": [
+            -0.2,
+            0.37,
+            1.2
+          ],
+          "scale": [
+            0.7,
+            1.3,
+            1.7
+          ]
+        }
+      },
+      "seed": null,
+      "comparison": "Actual evaluated Blender world TRS matrix and optional effective distance, native JSON-RPC one-shot transform and transaction undo/redo",
+      "status": "NUMERICAL_MATCH",
+      "blender": {
+        "id": "scale_mask_power",
+        "matrix": [
+          [
+            0.8697332739830017,
+            -0.2727457284927368,
+            -0.4813418686389923,
+            0.20000000298023224
+          ],
+          [
+            0.18537713587284088,
+            0.7428393363952637,
+            -0.49582967162132263,
+            -0.4000000059604645
+          ],
+          [
+            0.4629634916782379,
+            0.2149425595998764,
+            1.1027963161468506,
+            0.699999988079071
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rust": {
+        "id": "scale_mask_power",
+        "matrix": [
+          [
+            0.869732929380415,
+            -0.27274545891260854,
+            -0.48134177070554196,
+            0.2
+          ],
+          [
+            0.18537700252822034,
+            0.742838921650559,
+            -0.4958295759161413,
+            -0.4
+          ],
+          [
+            0.46296327423697325,
+            0.2149424367675802,
+            1.1027963063776993,
+            0.7
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"constraint\": \"COPY_SCALE\",\n  \"effective_radius\": null,\n  \"limits\": \"Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack\",\n  \"matrix\": [\n    [\n      0.869732929380415,\n      -0.27274545891260854,\n      -0.48134177070554196,\n      0.2\n    ],\n    [\n      0.18537700252822034,\n      0.742838921650559,\n      -0.4958295759161413,\n      -0.4\n    ],\n    [\n      0.46296327423697325,\n      0.2149424367675802,\n      1.1027963063776993,\n      0.7\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      1.0\n    ]\n  ],\n  \"object\": \"Owner\",\n  \"transform\": {\n    \"location\": [\n      0.2,\n      -0.4,\n      0.7\n    ],\n    \"rotation_euler\": [\n      0.3,\n      -0.48,\n      0.21\n    ],\n    \"scale\": [\n      1.002564209817608,\n      0.82,\n      1.3014209779849961\n    ]\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "constraint": "COPY_SCALE",
+            "effective_radius": null,
+            "limits": "Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack",
+            "matrix": [
+              [
+                0.869732929380415,
+                -0.27274545891260854,
+                -0.48134177070554196,
+                0.2
+              ],
+              [
+                0.18537700252822034,
+                0.742838921650559,
+                -0.4958295759161413,
+                -0.4
+              ],
+              [
+                0.46296327423697325,
+                0.2149424367675802,
+                1.1027963063776993,
+                0.7
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "object": "Owner",
+            "transform": {
+              "location": [
+                0.2,
+                -0.4,
+                0.7
+              ],
+              "rotation_euler": [
+                0.3,
+                -0.48,
+                0.21
+              ],
+              "scale": [
+                1.002564209817608,
+                0.82,
+                1.3014209779849961
+              ]
+            }
+          }
+        },
+        "undo": true
+      },
+      "max_abs_error": 4.1474470469093916e-07,
+      "tolerance": 3e-06,
+      "limits": "Unparented finite positive world TRS; explicit actual target object or documented component vectors and optional bounds. No persistent binding, shear, arbitrary spaces."
+    },
+    {
+      "id": "scale_uniform_mult",
+      "functionality": "rig.apply_constraint COPY_SCALE",
+      "input": {
+        "id": "scale_uniform_mult",
+        "kind": "COPY_SCALE",
+        "params": {
+          "target_object": "Target",
+          "axes": [
+            true,
+            false,
+            true
+          ],
+          "use_make_uniform": true,
+          "use_offset": true,
+          "power": 1.3,
+          "influence": 0.37
+        },
+        "owner": {
+          "location": [
+            0.2,
+            -0.4,
+            0.7
+          ],
+          "rotation_euler": [
+            0.3,
+            -0.48,
+            0.21
+          ],
+          "scale": [
+            1.1,
+            0.82,
+            1.3
+          ]
+        },
+        "target": {
+          "location": [
+            1.3,
+            1.1,
+            -0.6
+          ],
+          "rotation_euler": [
+            -0.2,
+            0.37,
+            1.2
+          ],
+          "scale": [
+            0.7,
+            1.3,
+            1.7
+          ]
+        }
+      },
+      "seed": null,
+      "comparison": "Actual evaluated Blender world TRS matrix and optional effective distance, native JSON-RPC one-shot transform and transaction undo/redo",
+      "status": "NUMERICAL_MATCH",
+      "blender": {
+        "id": "scale_uniform_mult",
+        "matrix": [
+          [
+            0.981903076171875,
+            -0.2806467115879059,
+            -0.4947448968887329,
+            0.20000000298023224
+          ],
+          [
+            0.20928528904914856,
+            0.7643583416938782,
+            -0.5096361041069031,
+            -0.4000000059604645
+          ],
+          [
+            0.5226719975471497,
+            0.22116915881633759,
+            1.133503794670105,
+            0.699999988079071
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rust": {
+        "id": "scale_uniform_mult",
+        "matrix": [
+          [
+            0.9819028781861313,
+            -0.28064651899937265,
+            -0.49474479275053956,
+            0.2
+          ],
+          [
+            0.2092851796029469,
+            0.7643579415387277,
+            -0.5096360127163899,
+            -0.4
+          ],
+          [
+            0.5226719100903755,
+            0.22116902295848098,
+            1.1335038080014557,
+            0.7
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"constraint\": \"COPY_SCALE\",\n  \"effective_radius\": null,\n  \"limits\": \"Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack\",\n  \"matrix\": [\n    [\n      0.9819028781861313,\n      -0.28064651899937265,\n      -0.49474479275053956,\n      0.2\n    ],\n    [\n      0.2092851796029469,\n      0.7643579415387277,\n      -0.5096360127163899,\n      -0.4\n    ],\n    [\n      0.5226719100903755,\n      0.22116902295848098,\n      1.1335038080014557,\n      0.7\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      1.0\n    ]\n  ],\n  \"object\": \"Owner\",\n  \"transform\": {\n    \"location\": [\n      0.2,\n      -0.4,\n      0.7\n    ],\n    \"rotation_euler\": [\n      0.3,\n      -0.48,\n      0.21\n    ],\n    \"scale\": [\n      1.1318654841407472,\n      0.8437542699958296,\n      1.3376592085299739\n    ]\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "constraint": "COPY_SCALE",
+            "effective_radius": null,
+            "limits": "Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack",
+            "matrix": [
+              [
+                0.9819028781861313,
+                -0.28064651899937265,
+                -0.49474479275053956,
+                0.2
+              ],
+              [
+                0.2092851796029469,
+                0.7643579415387277,
+                -0.5096360127163899,
+                -0.4
+              ],
+              [
+                0.5226719100903755,
+                0.22116902295848098,
+                1.1335038080014557,
+                0.7
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "object": "Owner",
+            "transform": {
+              "location": [
+                0.2,
+                -0.4,
+                0.7
+              ],
+              "rotation_euler": [
+                0.3,
+                -0.48,
+                0.21
+              ],
+              "scale": [
+                1.1318654841407472,
+                0.8437542699958296,
+                1.3376592085299739
+              ]
+            }
+          }
+        },
+        "undo": true
+      },
+      "max_abs_error": 4.0015515045954686e-07,
+      "tolerance": 3e-06,
+      "limits": "Unparented finite positive world TRS; explicit actual target object or documented component vectors and optional bounds. No persistent binding, shear, arbitrary spaces."
+    },
+    {
+      "id": "scale_add",
+      "functionality": "rig.apply_constraint COPY_SCALE",
+      "input": {
+        "id": "scale_add",
+        "kind": "COPY_SCALE",
+        "params": {
+          "target_scale": [
+            0.7,
+            1.3,
+            1.7
+          ],
+          "use_offset": true,
+          "use_add": true,
+          "influence": 0.7
+        },
+        "owner": {
+          "location": [
+            0.2,
+            -0.4,
+            0.7
+          ],
+          "rotation_euler": [
+            0.3,
+            -0.48,
+            0.21
+          ],
+          "scale": [
+            1.1,
+            0.82,
+            1.3
+          ]
+        },
+        "target": {
+          "location": [
+            1.3,
+            1.1,
+            -0.6
+          ],
+          "rotation_euler": [
+            -0.2,
+            0.37,
+            1.2
+          ],
+          "scale": [
+            0.7,
+            1.3,
+            1.7
+          ]
+        }
+      },
+      "seed": null,
+      "comparison": "Actual evaluated Blender world TRS matrix and optional effective distance, native JSON-RPC one-shot transform and transaction undo/redo",
+      "status": "NUMERICAL_MATCH",
+      "blender": {
+        "id": "scale_add",
+        "matrix": [
+          [
+            0.7720826268196106,
+            -0.3425949811935425,
+            -0.6620469093322754,
+            0.20000000298023224
+          ],
+          [
+            0.16456356644630432,
+            0.9330783486366272,
+            -0.6819738149642944,
+            -0.4000000059604645
+          ],
+          [
+            0.41098350286483765,
+            0.2699887454509735,
+            1.5168076753616333,
+            0.699999988079071
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rust": {
+        "id": "scale_add",
+        "matrix": [
+          [
+            0.7720825255565338,
+            -0.34259490570730106,
+            -0.6620469349563946,
+            0.2
+          ],
+          [
+            0.16456355676224588,
+            0.9330781576830193,
+            -0.6819737470838012,
+            -0.4
+          ],
+          [
+            0.4109834662319197,
+            0.26998867057391174,
+            1.516807721566357,
+            0.7
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"constraint\": \"COPY_SCALE\",\n  \"effective_radius\": null,\n  \"limits\": \"Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack\",\n  \"matrix\": [\n    [\n      0.7720825255565338,\n      -0.34259490570730106,\n      -0.6620469349563946,\n      0.2\n    ],\n    [\n      0.16456355676224588,\n      0.9330781576830193,\n      -0.6819737470838012,\n      -0.4\n    ],\n    [\n      0.4109834662319197,\n      0.26998867057391174,\n      1.516807721566357,\n      0.7\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      1.0\n    ]\n  ],\n  \"object\": \"Owner\",\n  \"transform\": {\n    \"location\": [\n      0.2,\n      -0.4,\n      0.7\n    ],\n    \"rotation_euler\": [\n      0.3,\n      -0.48,\n      0.21\n    ],\n    \"scale\": [\n      0.89,\n      1.03,\n      1.79\n    ]\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "constraint": "COPY_SCALE",
+            "effective_radius": null,
+            "limits": "Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack",
+            "matrix": [
+              [
+                0.7720825255565338,
+                -0.34259490570730106,
+                -0.6620469349563946,
+                0.2
+              ],
+              [
+                0.16456355676224588,
+                0.9330781576830193,
+                -0.6819737470838012,
+                -0.4
+              ],
+              [
+                0.4109834662319197,
+                0.26998867057391174,
+                1.516807721566357,
+                0.7
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "object": "Owner",
+            "transform": {
+              "location": [
+                0.2,
+                -0.4,
+                0.7
+              ],
+              "rotation_euler": [
+                0.3,
+                -0.48,
+                0.21
+              ],
+              "scale": [
+                0.89,
+                1.03,
+                1.79
+              ]
+            }
+          }
+        },
+        "undo": true
+      },
+      "max_abs_error": 1.9095360792587002e-07,
+      "tolerance": 3e-06,
+      "limits": "Unparented finite positive world TRS; explicit actual target object or documented component vectors and optional bounds. No persistent binding, shear, arbitrary spaces."
+    },
+    {
+      "id": "scale_zero",
+      "functionality": "rig.apply_constraint COPY_SCALE",
+      "input": {
+        "id": "scale_zero",
+        "kind": "COPY_SCALE",
+        "params": {
+          "target_object": "Target",
+          "influence": 0.0
+        },
+        "owner": {
+          "location": [
+            0.2,
+            -0.4,
+            0.7
+          ],
+          "rotation_euler": [
+            0.3,
+            -0.48,
+            0.21
+          ],
+          "scale": [
+            1.1,
+            0.82,
+            1.3
+          ]
+        },
+        "target": {
+          "location": [
+            1.3,
+            1.1,
+            -0.6
+          ],
+          "rotation_euler": [
+            -0.2,
+            0.37,
+            1.2
+          ],
+          "scale": [
+            0.7,
+            1.3,
+            1.7
+          ]
+        }
+      },
+      "seed": null,
+      "comparison": "Actual evaluated Blender world TRS matrix and optional effective distance, native JSON-RPC one-shot transform and transaction undo/redo",
+      "status": "NUMERICAL_MATCH",
+      "blender": {
+        "id": "scale_zero",
+        "matrix": [
+          [
+            0.9542593359947205,
+            -0.2727454602718353,
+            -0.48081618547439575,
+            0.20000000298023224
+          ],
+          [
+            0.2033931463956833,
+            0.7428389191627502,
+            -0.4952881932258606,
+            -0.4000000059604645
+          ],
+          [
+            0.5079571008682251,
+            0.21494244039058685,
+            1.1015921831130981,
+            0.699999988079071
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rust": {
+        "id": "scale_zero",
+        "matrix": [
+          [
+            0.9542593012496485,
+            -0.27274545891260854,
+            -0.48081620974486755,
+            0.2
+          ],
+          [
+            0.20339316004322525,
+            0.742838921650559,
+            -0.4952881962061126,
+            -0.4
+          ],
+          [
+            0.5079570930956312,
+            0.2149424367675802,
+            1.1015922000202591,
+            0.7
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": false,\n  \"constraint\": \"COPY_SCALE\",\n  \"effective_radius\": null,\n  \"limits\": \"Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack\",\n  \"matrix\": [\n    [\n      0.9542593012496485,\n      -0.27274545891260854,\n      -0.48081620974486755,\n      0.2\n    ],\n    [\n      0.20339316004322525,\n      0.742838921650559,\n      -0.4952881962061126,\n      -0.4\n    ],\n    [\n      0.5079570930956312,\n      0.2149424367675802,\n      1.1015922000202591,\n      0.7\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      1.0\n    ]\n  ],\n  \"object\": \"Owner\",\n  \"transform\": {\n    \"location\": [\n      0.2,\n      -0.4,\n      0.7\n    ],\n    \"rotation_euler\": [\n      0.3,\n      -0.48,\n      0.21\n    ],\n    \"scale\": [\n      1.1,\n      0.82,\n      1.3\n    ]\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": false,
+            "constraint": "COPY_SCALE",
+            "effective_radius": null,
+            "limits": "Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack",
+            "matrix": [
+              [
+                0.9542593012496485,
+                -0.27274545891260854,
+                -0.48081620974486755,
+                0.2
+              ],
+              [
+                0.20339316004322525,
+                0.742838921650559,
+                -0.4952881962061126,
+                -0.4
+              ],
+              [
+                0.5079570930956312,
+                0.2149424367675802,
+                1.1015922000202591,
+                0.7
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "object": "Owner",
+            "transform": {
+              "location": [
+                0.2,
+                -0.4,
+                0.7
+              ],
+              "rotation_euler": [
+                0.3,
+                -0.48,
+                0.21
+              ],
+              "scale": [
+                1.1,
+                0.82,
+                1.3
+              ]
+            }
+          }
+        },
+        "undo": true
+      },
+      "max_abs_error": 3.474507193068632e-08,
+      "tolerance": 3e-06,
+      "limits": "Unparented finite positive world TRS; explicit actual target object or documented component vectors and optional bounds. No persistent binding, shear, arbitrary spaces."
+    },
+    {
+      "id": "rot_XYZ_REPLACE",
+      "functionality": "rig.apply_constraint COPY_ROTATION",
+      "input": {
+        "id": "rot_XYZ_REPLACE",
+        "kind": "COPY_ROTATION",
+        "params": {
+          "target_object": "Target",
+          "axes": [
+            true,
+            false,
+            true
+          ],
+          "invert": [
+            false,
+            true,
+            true
+          ],
+          "euler_order": "XYZ",
+          "mix_mode": "REPLACE",
+          "influence": 0.37
+        },
+        "owner": {
+          "location": [
+            0.2,
+            -0.4,
+            0.7
+          ],
+          "rotation_euler": [
+            0.3,
+            -0.48,
+            0.21
+          ],
+          "scale": [
+            1.1,
+            0.82,
+            1.3
+          ]
+        },
+        "target": {
+          "location": [
+            1.3,
+            1.1,
+            -0.6
+          ],
+          "rotation_euler": [
+            -0.2,
+            0.37,
+            1.2
+          ],
+          "scale": [
+            0.7,
+            1.3,
+            1.7
+          ]
+        }
+      },
+      "seed": null,
+      "comparison": "Actual evaluated Blender world TRS matrix and optional effective distance, native JSON-RPC one-shot transform and transaction undo/redo",
+      "status": "NUMERICAL_MATCH",
+      "blender": {
+        "id": "rot_XYZ_REPLACE",
+        "matrix": [
+          [
+            0.9633808732032776,
+            0.21348261833190918,
+            -0.5283733606338501,
+            0.20000000298023224
+          ],
+          [
+            -0.3107146620750427,
+            0.7865930199623108,
+            0.007524559274315834,
+            -0.4000000059604645
+          ],
+          [
+            0.4305281937122345,
+            0.08998458087444305,
+            1.1877564191818237,
+            0.699999988079071
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rust": {
+        "id": "rot_XYZ_REPLACE",
+        "matrix": [
+          [
+            0.9633805375333984,
+            0.21348247645787055,
+            -0.5283732480067541,
+            0.2
+          ],
+          [
+            -0.31071447092284815,
+            0.786592664901894,
+            0.007524555556129235,
+            -0.4
+          ],
+          [
+            0.43052811459995893,
+            0.08998450848869244,
+            1.187756326800441,
+            0.7
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"constraint\": \"COPY_ROTATION\",\n  \"effective_radius\": null,\n  \"limits\": \"Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack\",\n  \"matrix\": [\n    [\n      0.9633805375333984,\n      0.21348247645787055,\n      -0.5283732480067541,\n      0.2\n    ],\n    [\n      -0.31071447092284815,\n      0.786592664901894,\n      0.007524555556129235,\n      -0.4\n    ],\n    [\n      0.43052811459995893,\n      0.08998450848869244,\n      1.187756326800441,\n      0.7\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      1.0\n    ]\n  ],\n  \"object\": \"Owner\",\n  \"transform\": {\n    \"location\": [\n      0.2,\n      -0.4,\n      0.7\n    ],\n    \"rotation_euler\": [\n      0.11953483564767678,\n      -0.40214073400418726,\n      -0.31199187348324775\n    ],\n    \"scale\": [\n      1.1,\n      0.82,\n      1.3\n    ]\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "constraint": "COPY_ROTATION",
+            "effective_radius": null,
+            "limits": "Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack",
+            "matrix": [
+              [
+                0.9633805375333984,
+                0.21348247645787055,
+                -0.5283732480067541,
+                0.2
+              ],
+              [
+                -0.31071447092284815,
+                0.786592664901894,
+                0.007524555556129235,
+                -0.4
+              ],
+              [
+                0.43052811459995893,
+                0.08998450848869244,
+                1.187756326800441,
+                0.7
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "object": "Owner",
+            "transform": {
+              "location": [
+                0.2,
+                -0.4,
+                0.7
+              ],
+              "rotation_euler": [
+                0.11953483564767678,
+                -0.40214073400418726,
+                -0.31199187348324775
+              ],
+              "scale": [
+                1.1,
+                0.82,
+                1.3
+              ]
+            }
+          }
+        },
+        "undo": true
+      },
+      "max_abs_error": 3.550604168456317e-07,
+      "tolerance": 3e-06,
+      "limits": "Unparented finite positive world TRS; explicit actual target object or documented component vectors and optional bounds. No persistent binding, shear, arbitrary spaces."
+    },
+    {
+      "id": "rot_XZY_ADD",
+      "functionality": "rig.apply_constraint COPY_ROTATION",
+      "input": {
+        "id": "rot_XZY_ADD",
+        "kind": "COPY_ROTATION",
+        "params": {
+          "target_object": "Target",
+          "axes": [
+            true,
+            false,
+            true
+          ],
+          "invert": [
+            false,
+            true,
+            true
+          ],
+          "euler_order": "XZY",
+          "mix_mode": "ADD",
+          "influence": 0.37
+        },
+        "owner": {
+          "location": [
+            0.2,
+            -0.4,
+            0.7
+          ],
+          "rotation_euler": [
+            0.3,
+            -0.48,
+            0.21
+          ],
+          "scale": [
+            1.1,
+            0.82,
+            1.3
+          ]
+        },
+        "target": {
+          "location": [
+            1.3,
+            1.1,
+            -0.6
+          ],
+          "rotation_euler": [
+            -0.2,
+            0.37,
+            1.2
+          ],
+          "scale": [
+            0.7,
+            1.3,
+            1.7
+          ]
+        }
+      },
+      "seed": null,
+      "comparison": "Actual evaluated Blender world TRS matrix and optional effective distance, native JSON-RPC one-shot transform and transaction undo/redo",
+      "status": "NUMERICAL_MATCH",
+      "blender": {
+        "id": "rot_XZY_ADD",
+        "matrix": [
+          [
+            1.0074505805969238,
+            0.12650540471076965,
+            -0.48186537623405457,
+            0.20000000298023224
+          ],
+          [
+            -0.21487079560756683,
+            0.8018065690994263,
+            -0.0983780175447464,
+            -0.4000000059604645
+          ],
+          [
+            0.38584333658218384,
+            0.11620478332042694,
+            1.2033817768096924,
+            0.699999988079071
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rust": {
+        "id": "rot_XZY_ADD",
+        "matrix": [
+          [
+            1.0074500703477594,
+            0.12650532878442122,
+            -0.48186525232797583,
+            0.2
+          ],
+          [
+            -0.21487066035441413,
+            0.801806007307898,
+            -0.09837800272190897,
+            -0.4
+          ],
+          [
+            0.38584317419795416,
+            0.11620468335705075,
+            1.2033817545481336,
+            0.7
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"constraint\": \"COPY_ROTATION\",\n  \"effective_radius\": null,\n  \"limits\": \"Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack\",\n  \"matrix\": [\n    [\n      1.0074500703477594,\n      0.12650532878442122,\n      -0.48186525232797583,\n      0.2\n    ],\n    [\n      -0.21487066035441413,\n      0.801806007307898,\n      -0.09837800272190897,\n      -0.4\n    ],\n    [\n      0.38584317419795416,\n      0.11620468335705075,\n      1.2033817545481336,\n      0.7\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      1.0\n    ]\n  ],\n  \"object\": \"Owner\",\n  \"transform\": {\n    \"location\": [\n      0.2,\n      -0.4,\n      0.7\n    ],\n    \"rotation_euler\": [\n      0.15191156808065506,\n      -0.35838950721284585,\n      -0.2101331972613568\n    ],\n    \"scale\": [\n      1.1,\n      0.82,\n      1.3\n    ]\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "constraint": "COPY_ROTATION",
+            "effective_radius": null,
+            "limits": "Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack",
+            "matrix": [
+              [
+                1.0074500703477594,
+                0.12650532878442122,
+                -0.48186525232797583,
+                0.2
+              ],
+              [
+                -0.21487066035441413,
+                0.801806007307898,
+                -0.09837800272190897,
+                -0.4
+              ],
+              [
+                0.38584317419795416,
+                0.11620468335705075,
+                1.2033817545481336,
+                0.7
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "object": "Owner",
+            "transform": {
+              "location": [
+                0.2,
+                -0.4,
+                0.7
+              ],
+              "rotation_euler": [
+                0.15191156808065506,
+                -0.35838950721284585,
+                -0.2101331972613568
+              ],
+              "scale": [
+                1.1,
+                0.82,
+                1.3
+              ]
+            }
+          }
+        },
+        "undo": true
+      },
+      "max_abs_error": 5.61791528297384e-07,
+      "tolerance": 3e-06,
+      "limits": "Unparented finite positive world TRS; explicit actual target object or documented component vectors and optional bounds. No persistent binding, shear, arbitrary spaces."
+    },
+    {
+      "id": "rot_YXZ_BEFORE",
+      "functionality": "rig.apply_constraint COPY_ROTATION",
+      "input": {
+        "id": "rot_YXZ_BEFORE",
+        "kind": "COPY_ROTATION",
+        "params": {
+          "target_object": "Target",
+          "axes": [
+            true,
+            false,
+            true
+          ],
+          "invert": [
+            false,
+            true,
+            true
+          ],
+          "euler_order": "YXZ",
+          "mix_mode": "BEFORE",
+          "influence": 0.37
+        },
+        "owner": {
+          "location": [
+            0.2,
+            -0.4,
+            0.7
+          ],
+          "rotation_euler": [
+            0.3,
+            -0.48,
+            0.21
+          ],
+          "scale": [
+            1.1,
+            0.82,
+            1.3
+          ]
+        },
+        "target": {
+          "location": [
+            1.3,
+            1.1,
+            -0.6
+          ],
+          "rotation_euler": [
+            -0.2,
+            0.37,
+            1.2
+          ],
+          "scale": [
+            0.7,
+            1.3,
+            1.7
+          ]
+        }
+      },
+      "seed": null,
+      "comparison": "Actual evaluated Blender world TRS matrix and optional effective distance, native JSON-RPC one-shot transform and transaction undo/redo",
+      "status": "NUMERICAL_MATCH",
+      "blender": {
+        "id": "rot_YXZ_BEFORE",
+        "matrix": [
+          [
+            0.9701970815658569,
+            0.10396541655063629,
+            -0.5900423526763916,
+            0.20000000298023224
+          ],
+          [
+            -0.22775977849960327,
+            0.7949448227882385,
+            -0.17101667821407318,
+            -0.4000000059604645
+          ],
+          [
+            0.46566444635391235,
+            0.17220450937747955,
+            1.1456891298294067,
+            0.699999988079071
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rust": {
+        "id": "rot_YXZ_BEFORE",
+        "matrix": [
+          [
+            0.9701969562190629,
+            0.10396541436808054,
+            -0.590042367899982,
+            0.2
+          ],
+          [
+            -0.22775979235265745,
+            0.7949445427953009,
+            -0.17101661801750181,
+            -0.4
+          ],
+          [
+            0.4656644104188553,
+            0.17220443227525556,
+            1.1456890155905477,
+            0.7
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"constraint\": \"COPY_ROTATION\",\n  \"effective_radius\": null,\n  \"limits\": \"Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack\",\n  \"matrix\": [\n    [\n      0.9701969562190629,\n      0.10396541436808054,\n      -0.590042367899982,\n      0.2\n    ],\n    [\n      -0.22775979235265745,\n      0.7949445427953009,\n      -0.17101661801750181,\n      -0.4\n    ],\n    [\n      0.4656644104188553,\n      0.17220443227525556,\n      1.1456890155905477,\n      0.7\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      1.0\n    ]\n  ],\n  \"object\": \"Owner\",\n  \"transform\": {\n    \"location\": [\n      0.2,\n      -0.4,\n      0.7\n    ],\n    \"rotation_euler\": [\n      0.23392813960961262,\n      -0.43711918847174763,\n      -0.23058094778457422\n    ],\n    \"scale\": [\n      1.1,\n      0.82,\n      1.3\n    ]\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "constraint": "COPY_ROTATION",
+            "effective_radius": null,
+            "limits": "Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack",
+            "matrix": [
+              [
+                0.9701969562190629,
+                0.10396541436808054,
+                -0.590042367899982,
+                0.2
+              ],
+              [
+                -0.22775979235265745,
+                0.7949445427953009,
+                -0.17101661801750181,
+                -0.4
+              ],
+              [
+                0.4656644104188553,
+                0.17220443227525556,
+                1.1456890155905477,
+                0.7
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "object": "Owner",
+            "transform": {
+              "location": [
+                0.2,
+                -0.4,
+                0.7
+              ],
+              "rotation_euler": [
+                0.23392813960961262,
+                -0.43711918847174763,
+                -0.23058094778457422
+              ],
+              "scale": [
+                1.1,
+                0.82,
+                1.3
+              ]
+            }
+          }
+        },
+        "undo": true
+      },
+      "max_abs_error": 2.799929376129384e-07,
+      "tolerance": 3e-06,
+      "limits": "Unparented finite positive world TRS; explicit actual target object or documented component vectors and optional bounds. No persistent binding, shear, arbitrary spaces."
+    },
+    {
+      "id": "rot_YZX_AFTER",
+      "functionality": "rig.apply_constraint COPY_ROTATION",
+      "input": {
+        "id": "rot_YZX_AFTER",
+        "kind": "COPY_ROTATION",
+        "params": {
+          "target_object": "Target",
+          "axes": [
+            true,
+            false,
+            true
+          ],
+          "invert": [
+            false,
+            true,
+            true
+          ],
+          "euler_order": "YZX",
+          "mix_mode": "AFTER",
+          "influence": 0.37
+        },
+        "owner": {
+          "location": [
+            0.2,
+            -0.4,
+            0.7
+          ],
+          "rotation_euler": [
+            0.3,
+            -0.48,
+            0.21
+          ],
+          "scale": [
+            1.1,
+            0.82,
+            1.3
+          ]
+        },
+        "target": {
+          "location": [
+            1.3,
+            1.1,
+            -0.6
+          ],
+          "rotation_euler": [
+            -0.2,
+            0.37,
+            1.2
+          ],
+          "scale": [
+            0.7,
+            1.3,
+            1.7
+          ]
+        }
+      },
+      "seed": null,
+      "comparison": "Actual evaluated Blender world TRS matrix and optional effective distance, native JSON-RPC one-shot transform and transaction undo/redo",
+      "status": "NUMERICAL_MATCH",
+      "blender": {
+        "id": "rot_YZX_AFTER",
+        "matrix": [
+          [
+            0.9398962259292603,
+            0.11067965626716614,
+            -0.6522002220153809,
+            0.20000000298023224
+          ],
+          [
+            -0.2940983176231384,
+            0.7726168036460876,
+            -0.2624194324016571,
+            -0.4000000059604645
+          ],
+          [
+            0.4900015890598297,
+            0.25142353773117065,
+            1.0935132503509521,
+            0.699999988079071
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rust": {
+        "id": "rot_YZX_AFTER",
+        "matrix": [
+          [
+            0.9398960372147547,
+            0.11067966181080173,
+            -0.6522001433557131,
+            0.2
+          ],
+          [
+            -0.29409838096260493,
+            0.7726165083782434,
+            -0.26241937911853624,
+            -0.4
+          ],
+          [
+            0.4900016138169088,
+            0.25142343455385824,
+            1.093513165201878,
+            0.7
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"constraint\": \"COPY_ROTATION\",\n  \"effective_radius\": null,\n  \"limits\": \"Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack\",\n  \"matrix\": [\n    [\n      0.9398960372147547,\n      0.11067966181080173,\n      -0.6522001433557131,\n      0.2\n    ],\n    [\n      -0.29409838096260493,\n      0.7726165083782434,\n      -0.26241937911853624,\n      -0.4\n    ],\n    [\n      0.4900016138169088,\n      0.25142343455385824,\n      1.093513165201878,\n      0.7\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      1.0\n    ]\n  ],\n  \"object\": \"Owner\",\n  \"transform\": {\n    \"location\": [\n      0.2,\n      -0.4,\n      0.7\n    ],\n    \"rotation_euler\": [\n      0.3495437199985163,\n      -0.4616835346707287,\n      -0.30325399868915653\n    ],\n    \"scale\": [\n      1.1,\n      0.82,\n      1.3\n    ]\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "constraint": "COPY_ROTATION",
+            "effective_radius": null,
+            "limits": "Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack",
+            "matrix": [
+              [
+                0.9398960372147547,
+                0.11067966181080173,
+                -0.6522001433557131,
+                0.2
+              ],
+              [
+                -0.29409838096260493,
+                0.7726165083782434,
+                -0.26241937911853624,
+                -0.4
+              ],
+              [
+                0.4900016138169088,
+                0.25142343455385824,
+                1.093513165201878,
+                0.7
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "object": "Owner",
+            "transform": {
+              "location": [
+                0.2,
+                -0.4,
+                0.7
+              ],
+              "rotation_euler": [
+                0.3495437199985163,
+                -0.4616835346707287,
+                -0.30325399868915653
+              ],
+              "scale": [
+                1.1,
+                0.82,
+                1.3
+              ]
+            }
+          }
+        },
+        "undo": true
+      },
+      "max_abs_error": 2.952678442857959e-07,
+      "tolerance": 3e-06,
+      "limits": "Unparented finite positive world TRS; explicit actual target object or documented component vectors and optional bounds. No persistent binding, shear, arbitrary spaces."
+    },
+    {
+      "id": "rot_ZXY_OFFSET",
+      "functionality": "rig.apply_constraint COPY_ROTATION",
+      "input": {
+        "id": "rot_ZXY_OFFSET",
+        "kind": "COPY_ROTATION",
+        "params": {
+          "target_object": "Target",
+          "axes": [
+            true,
+            false,
+            true
+          ],
+          "invert": [
+            false,
+            true,
+            true
+          ],
+          "euler_order": "ZXY",
+          "mix_mode": "OFFSET",
+          "influence": 0.37
+        },
+        "owner": {
+          "location": [
+            0.2,
+            -0.4,
+            0.7
+          ],
+          "rotation_euler": [
+            0.3,
+            -0.48,
+            0.21
+          ],
+          "scale": [
+            1.1,
+            0.82,
+            1.3
+          ]
+        },
+        "target": {
+          "location": [
+            1.3,
+            1.1,
+            -0.6
+          ],
+          "rotation_euler": [
+            -0.2,
+            0.37,
+            1.2
+          ],
+          "scale": [
+            0.7,
+            1.3,
+            1.7
+          ]
+        }
+      },
+      "seed": null,
+      "comparison": "Actual evaluated Blender world TRS matrix and optional effective distance, native JSON-RPC one-shot transform and transaction undo/redo",
+      "status": "NUMERICAL_MATCH",
+      "blender": {
+        "id": "rot_ZXY_OFFSET",
+        "matrix": [
+          [
+            0.9112932085990906,
+            0.1994529515504837,
+            -0.6558376550674438,
+            0.20000000298023224
+          ],
+          [
+            -0.40042293071746826,
+            0.7530943751335144,
+            -0.20146721601486206,
+            -0.4000000059604645
+          ],
+          [
+            0.46819576621055603,
+            0.255867600440979,
+            1.1042139530181885,
+            0.699999988079071
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rust": {
+        "id": "rot_ZXY_OFFSET",
+        "matrix": [
+          [
+            0.9112928181630529,
+            0.1994528194434176,
+            -0.6558374995910772,
+            0.2
+          ],
+          [
+            -0.40042270494781573,
+            0.7530939119352639,
+            -0.20146716284570426,
+            -0.4
+          ],
+          [
+            0.4681955327923536,
+            0.2558674121925503,
+            1.1042138182548824,
+            0.7
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"constraint\": \"COPY_ROTATION\",\n  \"effective_radius\": null,\n  \"limits\": \"Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack\",\n  \"matrix\": [\n    [\n      0.9112928181630529,\n      0.1994528194434176,\n      -0.6558374995910772,\n      0.2\n    ],\n    [\n      -0.40042270494781573,\n      0.7530939119352639,\n      -0.20146716284570426,\n      -0.4\n    ],\n    [\n      0.4681955327923536,\n      0.2558674121925503,\n      1.1042138182548824,\n      0.7\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      1.0\n    ]\n  ],\n  \"object\": \"Owner\",\n  \"transform\": {\n    \"location\": [\n      0.2,\n      -0.4,\n      0.7\n    ],\n    \"rotation_euler\": [\n      0.35205539968055455,\n      -0.4396605278520456,\n      -0.4140046716969449\n    ],\n    \"scale\": [\n      1.1,\n      0.82,\n      1.3\n    ]\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "constraint": "COPY_ROTATION",
+            "effective_radius": null,
+            "limits": "Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack",
+            "matrix": [
+              [
+                0.9112928181630529,
+                0.1994528194434176,
+                -0.6558374995910772,
+                0.2
+              ],
+              [
+                -0.40042270494781573,
+                0.7530939119352639,
+                -0.20146716284570426,
+                -0.4
+              ],
+              [
+                0.4681955327923536,
+                0.2558674121925503,
+                1.1042138182548824,
+                0.7
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "object": "Owner",
+            "transform": {
+              "location": [
+                0.2,
+                -0.4,
+                0.7
+              ],
+              "rotation_euler": [
+                0.35205539968055455,
+                -0.4396605278520456,
+                -0.4140046716969449
+              ],
+              "scale": [
+                1.1,
+                0.82,
+                1.3
+              ]
+            }
+          }
+        },
+        "undo": true
+      },
+      "max_abs_error": 4.631982505332033e-07,
+      "tolerance": 3e-06,
+      "limits": "Unparented finite positive world TRS; explicit actual target object or documented component vectors and optional bounds. No persistent binding, shear, arbitrary spaces."
+    },
+    {
+      "id": "rot_ZYX_REPLACE",
+      "functionality": "rig.apply_constraint COPY_ROTATION",
+      "input": {
+        "id": "rot_ZYX_REPLACE",
+        "kind": "COPY_ROTATION",
+        "params": {
+          "target_object": "Target",
+          "axes": [
+            true,
+            false,
+            true
+          ],
+          "invert": [
+            false,
+            true,
+            true
+          ],
+          "euler_order": "ZYX",
+          "mix_mode": "REPLACE",
+          "influence": 0.37
+        },
+        "owner": {
+          "location": [
+            0.2,
+            -0.4,
+            0.7
+          ],
+          "rotation_euler": [
+            0.3,
+            -0.48,
+            0.21
+          ],
+          "scale": [
+            1.1,
+            0.82,
+            1.3
+          ]
+        },
+        "target": {
+          "location": [
+            1.3,
+            1.1,
+            -0.6
+          ],
+          "rotation_euler": [
+            -0.2,
+            0.37,
+            1.2
+          ],
+          "scale": [
+            0.7,
+            1.3,
+            1.7
+          ]
+        }
+      },
+      "seed": null,
+      "comparison": "Actual evaluated Blender world TRS matrix and optional effective distance, native JSON-RPC one-shot transform and transaction undo/redo",
+      "status": "NUMERICAL_MATCH",
+      "blender": {
+        "id": "rot_ZYX_REPLACE",
+        "matrix": [
+          [
+            0.9294965267181396,
+            0.1482512205839157,
+            -0.654268741607666,
+            0.20000000298023224
+          ],
+          [
+            -0.2972640097141266,
+            0.784308671951294,
+            -0.14316999912261963,
+            -0.4000000059604645
+          ],
+          [
+            0.5076131820678711,
+            0.18783536553382874,
+            1.114197015762329,
+            0.699999988079071
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rust": {
+        "id": "rot_ZYX_REPLACE",
+        "matrix": [
+          [
+            0.9294962116969151,
+            0.14825116053444976,
+            -0.6542685924631072,
+            0.2
+          ],
+          [
+            -0.29726387367482765,
+            0.7843082965623304,
+            -0.14316999981950115,
+            -0.4
+          ],
+          [
+            0.5076130237187774,
+            0.1878352718306241,
+            1.1141970023600085,
+            0.7
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"constraint\": \"COPY_ROTATION\",\n  \"effective_radius\": null,\n  \"limits\": \"Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack\",\n  \"matrix\": [\n    [\n      0.9294962116969151,\n      0.14825116053444976,\n      -0.6542685924631072,\n      0.2\n    ],\n    [\n      -0.29726387367482765,\n      0.7843082965623304,\n      -0.14316999981950115,\n      -0.4\n    ],\n    [\n      0.5076130237187774,\n      0.1878352718306241,\n      1.1141970023600085,\n      0.7\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      1.0\n    ]\n  ],\n  \"object\": \"Owner\",\n  \"transform\": {\n    \"location\": [\n      0.2,\n      -0.4,\n      0.7\n    ],\n    \"rotation_euler\": [\n      0.2611623962995785,\n      -0.47964739184637745,\n      -0.30953223349318276\n    ],\n    \"scale\": [\n      1.1,\n      0.82,\n      1.3\n    ]\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "constraint": "COPY_ROTATION",
+            "effective_radius": null,
+            "limits": "Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack",
+            "matrix": [
+              [
+                0.9294962116969151,
+                0.14825116053444976,
+                -0.6542685924631072,
+                0.2
+              ],
+              [
+                -0.29726387367482765,
+                0.7843082965623304,
+                -0.14316999981950115,
+                -0.4
+              ],
+              [
+                0.5076130237187774,
+                0.1878352718306241,
+                1.1141970023600085,
+                0.7
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "object": "Owner",
+            "transform": {
+              "location": [
+                0.2,
+                -0.4,
+                0.7
+              ],
+              "rotation_euler": [
+                0.2611623962995785,
+                -0.47964739184637745,
+                -0.30953223349318276
+              ],
+              "scale": [
+                1.1,
+                0.82,
+                1.3
+              ]
+            }
+          }
+        },
+        "undo": true
+      },
+      "max_abs_error": 3.753889635804697e-07,
+      "tolerance": 3e-06,
+      "limits": "Unparented finite positive world TRS; explicit actual target object or documented component vectors and optional bounds. No persistent binding, shear, arbitrary spaces."
+    },
+    {
+      "id": "rot_full_explicit",
+      "functionality": "rig.apply_constraint COPY_ROTATION",
+      "input": {
+        "id": "rot_full_explicit",
+        "kind": "COPY_ROTATION",
+        "params": {
+          "target_rotation_euler": [
+            -0.2,
+            0.37,
+            1.2
+          ],
+          "influence": 1.0
+        },
+        "owner": {
+          "location": [
+            0.2,
+            -0.4,
+            0.7
+          ],
+          "rotation_euler": [
+            0.3,
+            -0.48,
+            0.21
+          ],
+          "scale": [
+            1.1,
+            0.82,
+            1.3
+          ]
+        },
+        "target": {
+          "location": [
+            1.3,
+            1.1,
+            -0.6
+          ],
+          "rotation_euler": [
+            -0.2,
+            0.37,
+            1.2
+          ],
+          "scale": [
+            0.7,
+            1.3,
+            1.7
+          ]
+        }
+      },
+      "seed": null,
+      "comparison": "Actual evaluated Blender world TRS matrix and optional effective distance, native JSON-RPC one-shot transform and transaction undo/redo",
+      "status": "NUMERICAL_MATCH",
+      "blender": {
+        "id": "rot_full_explicit",
+        "matrix": [
+          [
+            0.3716196119785309,
+            -0.7703841328620911,
+            -0.07376901805400848,
+            0.20000000298023224
+          ],
+          [
+            0.9558621048927307,
+            0.2363036870956421,
+            0.5230039954185486,
+            -0.4000000059604645
+          ],
+          [
+            -0.3977770209312439,
+            -0.15188437700271606,
+            1.1878657341003418,
+            0.699999988079071
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rust": {
+        "id": "rot_full_explicit",
+        "matrix": [
+          [
+            0.3716196477301003,
+            -0.7703841168807257,
+            -0.07376900013600345,
+            0.2
+          ],
+          [
+            0.9558620797229886,
+            0.23630372092437102,
+            0.5230039546078004,
+            -0.4
+          ],
+          [
+            -0.3977769751614582,
+            -0.15188437686345904,
+            1.1878657323466892,
+            0.7
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"constraint\": \"COPY_ROTATION\",\n  \"effective_radius\": null,\n  \"limits\": \"Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack\",\n  \"matrix\": [\n    [\n      0.3716196477301003,\n      -0.7703841168807257,\n      -0.07376900013600345,\n      0.2\n    ],\n    [\n      0.9558620797229886,\n      0.23630372092437102,\n      0.5230039546078004,\n      -0.4\n    ],\n    [\n      -0.3977769751614582,\n      -0.15188437686345904,\n      1.1878657323466892,\n      0.7\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      1.0\n    ]\n  ],\n  \"object\": \"Owner\",\n  \"transform\": {\n    \"location\": [\n      0.2,\n      -0.4,\n      0.7\n    ],\n    \"rotation_euler\": [\n      -0.2,\n      0.37,\n      1.2\n    ],\n    \"scale\": [\n      1.1,\n      0.82,\n      1.3\n    ]\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "constraint": "COPY_ROTATION",
+            "effective_radius": null,
+            "limits": "Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack",
+            "matrix": [
+              [
+                0.3716196477301003,
+                -0.7703841168807257,
+                -0.07376900013600345,
+                0.2
+              ],
+              [
+                0.9558620797229886,
+                0.23630372092437102,
+                0.5230039546078004,
+                -0.4
+              ],
+              [
+                -0.3977769751614582,
+                -0.15188437686345904,
+                1.1878657323466892,
+                0.7
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "object": "Owner",
+            "transform": {
+              "location": [
+                0.2,
+                -0.4,
+                0.7
+              ],
+              "rotation_euler": [
+                -0.2,
+                0.37,
+                1.2
+              ],
+              "scale": [
+                1.1,
+                0.82,
+                1.3
+              ]
+            }
+          }
+        },
+        "undo": true
+      },
+      "max_abs_error": 4.576978568371359e-08,
+      "tolerance": 3e-06,
+      "limits": "Unparented finite positive world TRS; explicit actual target object or documented component vectors and optional bounds. No persistent binding, shear, arbitrary spaces."
+    },
+    {
+      "id": "rot_zero",
+      "functionality": "rig.apply_constraint COPY_ROTATION",
+      "input": {
+        "id": "rot_zero",
+        "kind": "COPY_ROTATION",
+        "params": {
+          "target_object": "Target",
+          "influence": 0.0
+        },
+        "owner": {
+          "location": [
+            0.2,
+            -0.4,
+            0.7
+          ],
+          "rotation_euler": [
+            0.3,
+            -0.48,
+            0.21
+          ],
+          "scale": [
+            1.1,
+            0.82,
+            1.3
+          ]
+        },
+        "target": {
+          "location": [
+            1.3,
+            1.1,
+            -0.6
+          ],
+          "rotation_euler": [
+            -0.2,
+            0.37,
+            1.2
+          ],
+          "scale": [
+            0.7,
+            1.3,
+            1.7
+          ]
+        }
+      },
+      "seed": null,
+      "comparison": "Actual evaluated Blender world TRS matrix and optional effective distance, native JSON-RPC one-shot transform and transaction undo/redo",
+      "status": "NUMERICAL_MATCH",
+      "blender": {
+        "id": "rot_zero",
+        "matrix": [
+          [
+            0.9542593359947205,
+            -0.2727454602718353,
+            -0.48081618547439575,
+            0.20000000298023224
+          ],
+          [
+            0.2033931463956833,
+            0.7428389191627502,
+            -0.4952881932258606,
+            -0.4000000059604645
+          ],
+          [
+            0.5079571008682251,
+            0.21494244039058685,
+            1.1015921831130981,
+            0.699999988079071
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rust": {
+        "id": "rot_zero",
+        "matrix": [
+          [
+            0.9542593012496485,
+            -0.27274545891260854,
+            -0.48081620974486755,
+            0.2
+          ],
+          [
+            0.20339316004322525,
+            0.742838921650559,
+            -0.4952881962061126,
+            -0.4
+          ],
+          [
+            0.5079570930956312,
+            0.2149424367675802,
+            1.1015922000202591,
+            0.7
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": false,\n  \"constraint\": \"COPY_ROTATION\",\n  \"effective_radius\": null,\n  \"limits\": \"Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack\",\n  \"matrix\": [\n    [\n      0.9542593012496485,\n      -0.27274545891260854,\n      -0.48081620974486755,\n      0.2\n    ],\n    [\n      0.20339316004322525,\n      0.742838921650559,\n      -0.4952881962061126,\n      -0.4\n    ],\n    [\n      0.5079570930956312,\n      0.2149424367675802,\n      1.1015922000202591,\n      0.7\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      1.0\n    ]\n  ],\n  \"object\": \"Owner\",\n  \"transform\": {\n    \"location\": [\n      0.2,\n      -0.4,\n      0.7\n    ],\n    \"rotation_euler\": [\n      0.3,\n      -0.48,\n      0.21\n    ],\n    \"scale\": [\n      1.1,\n      0.82,\n      1.3\n    ]\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": false,
+            "constraint": "COPY_ROTATION",
+            "effective_radius": null,
+            "limits": "Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack",
+            "matrix": [
+              [
+                0.9542593012496485,
+                -0.27274545891260854,
+                -0.48081620974486755,
+                0.2
+              ],
+              [
+                0.20339316004322525,
+                0.742838921650559,
+                -0.4952881962061126,
+                -0.4
+              ],
+              [
+                0.5079570930956312,
+                0.2149424367675802,
+                1.1015922000202591,
+                0.7
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "object": "Owner",
+            "transform": {
+              "location": [
+                0.2,
+                -0.4,
+                0.7
+              ],
+              "rotation_euler": [
+                0.3,
+                -0.48,
+                0.21
+              ],
+              "scale": [
+                1.1,
+                0.82,
+                1.3
+              ]
+            }
+          }
+        },
+        "undo": true
+      },
+      "max_abs_error": 3.474507193068632e-08,
+      "tolerance": 3e-06,
+      "limits": "Unparented finite positive world TRS; explicit actual target object or documented component vectors and optional bounds. No persistent binding, shear, arbitrary spaces."
+    },
+    {
+      "id": "scale_limit_partial",
+      "functionality": "rig.apply_constraint LIMIT_SCALE",
+      "input": {
+        "id": "scale_limit_partial",
+        "kind": "LIMIT_SCALE",
+        "params": {
+          "min": [
+            1.4,
+            null,
+            null
+          ],
+          "max": [
+            null,
+            0.65,
+            0.92
+          ],
+          "influence": 0.37
+        },
+        "owner": {
+          "location": [
+            0.2,
+            -0.4,
+            0.7
+          ],
+          "rotation_euler": [
+            0.3,
+            -0.48,
+            0.21
+          ],
+          "scale": [
+            1.1,
+            0.82,
+            1.3
+          ]
+        },
+        "target": {
+          "location": [
+            1.3,
+            1.1,
+            -0.6
+          ],
+          "rotation_euler": [
+            -0.2,
+            0.37,
+            1.2
+          ],
+          "scale": [
+            0.7,
+            1.3,
+            1.7
+          ]
+        }
+      },
+      "seed": null,
+      "comparison": "Actual evaluated Blender world TRS matrix and optional effective distance, native JSON-RPC one-shot transform and transaction undo/redo",
+      "status": "NUMERICAL_MATCH",
+      "blender": {
+        "id": "scale_limit_partial",
+        "matrix": [
+          [
+            1.0505530834197998,
+            -0.2518240809440613,
+            -0.4288141429424286,
+            0.20000000298023224
+          ],
+          [
+            0.22391749918460846,
+            0.6858581900596619,
+            -0.4417209029197693,
+            -0.4000000059604645
+          ],
+          [
+            0.5592147707939148,
+            0.19845488667488098,
+            0.9824507236480713,
+            0.699999988079071
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rust": {
+        "id": "scale_limit_partial",
+        "matrix": [
+          [
+            1.050552739830295,
+            -0.2518238865155316,
+            -0.4288140873678458,
+            0.2
+          ],
+          [
+            0.22391737892031432,
+            0.6858577409532173,
+            -0.44172087283182077,
+            -0.4
+          ],
+          [
+            0.5592145815807358,
+            0.19845477911796947,
+            0.9824507666949913,
+            0.7
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"constraint\": \"LIMIT_SCALE\",\n  \"effective_radius\": null,\n  \"limits\": \"Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack\",\n  \"matrix\": [\n    [\n      1.050552739830295,\n      -0.2518238865155316,\n      -0.4288140873678458,\n      0.2\n    ],\n    [\n      0.22391737892031432,\n      0.6858577409532173,\n      -0.44172087283182077,\n      -0.4\n    ],\n    [\n      0.5592145815807358,\n      0.19845477911796947,\n      0.9824507666949913,\n      0.7\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      1.0\n    ]\n  ],\n  \"object\": \"Owner\",\n  \"transform\": {\n    \"location\": [\n      0.2,\n      -0.4,\n      0.7\n    ],\n    \"rotation_euler\": [\n      0.3,\n      -0.48,\n      0.21\n    ],\n    \"scale\": [\n      1.211,\n      0.7570999999999999,\n      1.1594000000000002\n    ]\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "constraint": "LIMIT_SCALE",
+            "effective_radius": null,
+            "limits": "Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack",
+            "matrix": [
+              [
+                1.050552739830295,
+                -0.2518238865155316,
+                -0.4288140873678458,
+                0.2
+              ],
+              [
+                0.22391737892031432,
+                0.6858577409532173,
+                -0.44172087283182077,
+                -0.4
+              ],
+              [
+                0.5592145815807358,
+                0.19845477911796947,
+                0.9824507666949913,
+                0.7
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "object": "Owner",
+            "transform": {
+              "location": [
+                0.2,
+                -0.4,
+                0.7
+              ],
+              "rotation_euler": [
+                0.3,
+                -0.48,
+                0.21
+              ],
+              "scale": [
+                1.211,
+                0.7570999999999999,
+                1.1594000000000002
+              ]
+            }
+          }
+        },
+        "undo": true
+      },
+      "max_abs_error": 4.4910644458884263e-07,
+      "tolerance": 3e-06,
+      "limits": "Unparented finite positive world TRS; explicit actual target object or documented component vectors and optional bounds. No persistent binding, shear, arbitrary spaces."
+    },
+    {
+      "id": "scale_limit_full",
+      "functionality": "rig.apply_constraint LIMIT_SCALE",
+      "input": {
+        "id": "scale_limit_full",
+        "kind": "LIMIT_SCALE",
+        "params": {
+          "min": [
+            1.4,
+            null,
+            null
+          ],
+          "max": [
+            null,
+            0.65,
+            0.92
+          ],
+          "influence": 1.0
+        },
+        "owner": {
+          "location": [
+            0.2,
+            -0.4,
+            0.7
+          ],
+          "rotation_euler": [
+            0.3,
+            -0.48,
+            0.21
+          ],
+          "scale": [
+            1.1,
+            0.82,
+            1.3
+          ]
+        },
+        "target": {
+          "location": [
+            1.3,
+            1.1,
+            -0.6
+          ],
+          "rotation_euler": [
+            -0.2,
+            0.37,
+            1.2
+          ],
+          "scale": [
+            0.7,
+            1.3,
+            1.7
+          ]
+        }
+      },
+      "seed": null,
+      "comparison": "Actual evaluated Blender world TRS matrix and optional effective distance, native JSON-RPC one-shot transform and transaction undo/redo",
+      "status": "NUMERICAL_MATCH",
+      "blender": {
+        "id": "scale_limit_full",
+        "matrix": [
+          [
+            1.2145118713378906,
+            -0.21620066463947296,
+            -0.34026989340782166,
+            0.20000000298023224
+          ],
+          [
+            0.25886398553848267,
+            0.5888357162475586,
+            -0.3505116105079651,
+            -0.4000000059604645
+          ],
+          [
+            0.6464908719062805,
+            0.17038118839263916,
+            0.7795882821083069,
+            0.699999988079071
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rust": {
+        "id": "scale_limit_full",
+        "matrix": [
+          [
+            1.214511837954098,
+            -0.21620066865023851,
+            -0.34026993305021397,
+            0.2
+          ],
+          [
+            0.25886402187319574,
+            0.5888357305766627,
+            -0.3505116465458643,
+            -0.4
+          ],
+          [
+            0.6464908457580759,
+            0.1703811998767404,
+            0.7795883261681834,
+            0.7
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"constraint\": \"LIMIT_SCALE\",\n  \"effective_radius\": null,\n  \"limits\": \"Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack\",\n  \"matrix\": [\n    [\n      1.214511837954098,\n      -0.21620066865023851,\n      -0.34026993305021397,\n      0.2\n    ],\n    [\n      0.25886402187319574,\n      0.5888357305766627,\n      -0.3505116465458643,\n      -0.4\n    ],\n    [\n      0.6464908457580759,\n      0.1703811998767404,\n      0.7795883261681834,\n      0.7\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      1.0\n    ]\n  ],\n  \"object\": \"Owner\",\n  \"transform\": {\n    \"location\": [\n      0.2,\n      -0.4,\n      0.7\n    ],\n    \"rotation_euler\": [\n      0.3,\n      -0.48,\n      0.21\n    ],\n    \"scale\": [\n      1.4,\n      0.65,\n      0.92\n    ]\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "constraint": "LIMIT_SCALE",
+            "effective_radius": null,
+            "limits": "Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack",
+            "matrix": [
+              [
+                1.214511837954098,
+                -0.21620066865023851,
+                -0.34026993305021397,
+                0.2
+              ],
+              [
+                0.25886402187319574,
+                0.5888357305766627,
+                -0.3505116465458643,
+                -0.4
+              ],
+              [
+                0.6464908457580759,
+                0.1703811998767404,
+                0.7795883261681834,
+                0.7
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "object": "Owner",
+            "transform": {
+              "location": [
+                0.2,
+                -0.4,
+                0.7
+              ],
+              "rotation_euler": [
+                0.3,
+                -0.48,
+                0.21
+              ],
+              "scale": [
+                1.4,
+                0.65,
+                0.92
+              ]
+            }
+          }
+        },
+        "undo": true
+      },
+      "max_abs_error": 4.4059876525004427e-08,
+      "tolerance": 3e-06,
+      "limits": "Unparented finite positive world TRS; explicit actual target object or documented component vectors and optional bounds. No persistent binding, shear, arbitrary spaces."
+    },
+    {
+      "id": "scale_limit_conflict",
+      "functionality": "rig.apply_constraint LIMIT_SCALE",
+      "input": {
+        "id": "scale_limit_conflict",
+        "kind": "LIMIT_SCALE",
+        "params": {
+          "min": [
+            1.4,
+            null,
+            null
+          ],
+          "max": [
+            0.7,
+            null,
+            null
+          ],
+          "influence": 0.6
+        },
+        "owner": {
+          "location": [
+            0.2,
+            -0.4,
+            0.7
+          ],
+          "rotation_euler": [
+            0.3,
+            -0.48,
+            0.21
+          ],
+          "scale": [
+            1.1,
+            0.82,
+            1.3
+          ]
+        },
+        "target": {
+          "location": [
+            1.3,
+            1.1,
+            -0.6
+          ],
+          "rotation_euler": [
+            -0.2,
+            0.37,
+            1.2
+          ],
+          "scale": [
+            0.7,
+            1.3,
+            1.7
+          ]
+        }
+      },
+      "seed": null,
+      "comparison": "Actual evaluated Blender world TRS matrix and optional effective distance, native JSON-RPC one-shot transform and transaction undo/redo",
+      "status": "NUMERICAL_MATCH",
+      "blender": {
+        "id": "scale_limit_conflict",
+        "matrix": [
+          [
+            0.746057391166687,
+            -0.2727455496788025,
+            -0.4808162748813629,
+            0.20000000298023224
+          ],
+          [
+            0.15901650488376617,
+            0.7428392171859741,
+            -0.49528825283050537,
+            -0.4000000059604645
+          ],
+          [
+            0.39713019132614136,
+            0.2149425595998764,
+            1.1015923023223877,
+            0.699999988079071
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rust": {
+        "id": "scale_limit_conflict",
+        "matrix": [
+          [
+            0.7460572718860888,
+            -0.27274545891260854,
+            -0.48081620974486755,
+            0.2
+          ],
+          [
+            0.15901647057924884,
+            0.742838921650559,
+            -0.4952881962061126,
+            -0.4
+          ],
+          [
+            0.3971300909656753,
+            0.2149424367675802,
+            1.1015922000202591,
+            0.7
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"constraint\": \"LIMIT_SCALE\",\n  \"effective_radius\": null,\n  \"limits\": \"Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack\",\n  \"matrix\": [\n    [\n      0.7460572718860888,\n      -0.27274545891260854,\n      -0.48081620974486755,\n      0.2\n    ],\n    [\n      0.15901647057924884,\n      0.742838921650559,\n      -0.4952881962061126,\n      -0.4\n    ],\n    [\n      0.3971300909656753,\n      0.2149424367675802,\n      1.1015922000202591,\n      0.7\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      1.0\n    ]\n  ],\n  \"object\": \"Owner\",\n  \"transform\": {\n    \"location\": [\n      0.2,\n      -0.4,\n      0.7\n    ],\n    \"rotation_euler\": [\n      0.3,\n      -0.48,\n      0.21\n    ],\n    \"scale\": [\n      0.8600000000000001,\n      0.82,\n      1.3\n    ]\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "constraint": "LIMIT_SCALE",
+            "effective_radius": null,
+            "limits": "Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack",
+            "matrix": [
+              [
+                0.7460572718860888,
+                -0.27274545891260854,
+                -0.48081620974486755,
+                0.2
+              ],
+              [
+                0.15901647057924884,
+                0.742838921650559,
+                -0.4952881962061126,
+                -0.4
+              ],
+              [
+                0.3971300909656753,
+                0.2149424367675802,
+                1.1015922000202591,
+                0.7
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "object": "Owner",
+            "transform": {
+              "location": [
+                0.2,
+                -0.4,
+                0.7
+              ],
+              "rotation_euler": [
+                0.3,
+                -0.48,
+                0.21
+              ],
+              "scale": [
+                0.8600000000000001,
+                0.82,
+                1.3
+              ]
+            }
+          }
+        },
+        "undo": true
+      },
+      "max_abs_error": 2.955354151401579e-07,
+      "tolerance": 3e-06,
+      "limits": "Unparented finite positive world TRS; explicit actual target object or documented component vectors and optional bounds. No persistent binding, shear, arbitrary spaces."
+    },
+    {
+      "id": "distance_inside",
+      "functionality": "rig.apply_constraint LIMIT_DISTANCE",
+      "input": {
+        "id": "distance_inside",
+        "kind": "LIMIT_DISTANCE",
+        "params": {
+          "target_object": "Target",
+          "distance": 0.5,
+          "limit_mode": "LIMITDIST_INSIDE",
+          "influence": 0.37
+        },
+        "owner": {
+          "location": [
+            0.2,
+            -0.4,
+            0.7
+          ],
+          "rotation_euler": [
+            0.3,
+            -0.48,
+            0.21
+          ],
+          "scale": [
+            1.1,
+            0.82,
+            1.3
+          ]
+        },
+        "target": {
+          "location": [
+            1.3,
+            1.1,
+            -0.6
+          ],
+          "rotation_euler": [
+            -0.2,
+            0.37,
+            1.2
+          ],
+          "scale": [
+            0.7,
+            1.3,
+            1.7
+          ]
+        }
+      },
+      "seed": null,
+      "comparison": "Actual evaluated Blender world TRS matrix and optional effective distance, native JSON-RPC one-shot transform and transaction undo/redo",
+      "status": "NUMERICAL_MATCH",
+      "blender": {
+        "id": "distance_inside",
+        "matrix": [
+          [
+            0.9542596936225891,
+            -0.2727457284927368,
+            -0.4808163046836853,
+            0.5173271894454956
+          ],
+          [
+            0.2033933401107788,
+            0.7428393959999084,
+            -0.49528834223747253,
+            0.03271889686584473
+          ],
+          [
+            0.5079573392868042,
+            0.2149425894021988,
+            1.1015921831130981,
+            0.32497692108154297
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "effective_radius": 0.5
+      },
+      "rust": {
+        "id": "distance_inside",
+        "matrix": [
+          [
+            0.9542593012496485,
+            -0.27274545891260854,
+            -0.48081620974486755,
+            0.5173271858798163
+          ],
+          [
+            0.20339316004322525,
+            0.742838921650559,
+            -0.4952881962061126,
+            0.03271888983611315
+          ],
+          [
+            0.5079570930956312,
+            0.2149424367675802,
+            1.1015922000202591,
+            0.3249769621420352
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"constraint\": \"LIMIT_DISTANCE\",\n  \"effective_radius\": 0.5,\n  \"limits\": \"Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack\",\n  \"matrix\": [\n    [\n      0.9542593012496485,\n      -0.27274545891260854,\n      -0.48081620974486755,\n      0.5173271858798163\n    ],\n    [\n      0.20339316004322525,\n      0.742838921650559,\n      -0.4952881962061126,\n      0.03271888983611315\n    ],\n    [\n      0.5079570930956312,\n      0.2149424367675802,\n      1.1015922000202591,\n      0.3249769621420352\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      1.0\n    ]\n  ],\n  \"object\": \"Owner\",\n  \"transform\": {\n    \"location\": [\n      0.5173271858798163,\n      0.03271888983611315,\n      0.3249769621420352\n    ],\n    \"rotation_euler\": [\n      0.3,\n      -0.48,\n      0.21\n    ],\n    \"scale\": [\n      1.1,\n      0.82,\n      1.3\n    ]\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "constraint": "LIMIT_DISTANCE",
+            "effective_radius": 0.5,
+            "limits": "Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack",
+            "matrix": [
+              [
+                0.9542593012496485,
+                -0.27274545891260854,
+                -0.48081620974486755,
+                0.5173271858798163
+              ],
+              [
+                0.20339316004322525,
+                0.742838921650559,
+                -0.4952881962061126,
+                0.03271888983611315
+              ],
+              [
+                0.5079570930956312,
+                0.2149424367675802,
+                1.1015922000202591,
+                0.3249769621420352
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "object": "Owner",
+            "transform": {
+              "location": [
+                0.5173271858798163,
+                0.03271888983611315,
+                0.3249769621420352
+              ],
+              "rotation_euler": [
+                0.3,
+                -0.48,
+                0.21
+              ],
+              "scale": [
+                1.1,
+                0.82,
+                1.3
+              ]
+            }
+          }
+        },
+        "undo": true
+      },
+      "max_abs_error": 4.743493494663298e-07,
+      "tolerance": 3e-06,
+      "limits": "Unparented finite positive world TRS; explicit actual target object or documented component vectors and optional bounds. No persistent binding, shear, arbitrary spaces."
+    },
+    {
+      "id": "distance_outside",
+      "functionality": "rig.apply_constraint LIMIT_DISTANCE",
+      "input": {
+        "id": "distance_outside",
+        "kind": "LIMIT_DISTANCE",
+        "params": {
+          "target_object": "Target",
+          "distance": 3.0,
+          "limit_mode": "LIMITDIST_OUTSIDE",
+          "influence": 1.0
+        },
+        "owner": {
+          "location": [
+            0.2,
+            -0.4,
+            0.7
+          ],
+          "rotation_euler": [
+            0.3,
+            -0.48,
+            0.21
+          ],
+          "scale": [
+            1.1,
+            0.82,
+            1.3
+          ]
+        },
+        "target": {
+          "location": [
+            1.3,
+            1.1,
+            -0.6
+          ],
+          "rotation_euler": [
+            -0.2,
+            0.37,
+            1.2
+          ],
+          "scale": [
+            0.7,
+            1.3,
+            1.7
+          ]
+        }
+      },
+      "seed": null,
+      "comparison": "Actual evaluated Blender world TRS matrix and optional effective distance, native JSON-RPC one-shot transform and transaction undo/redo",
+      "status": "NUMERICAL_MATCH",
+      "blender": {
+        "id": "distance_outside",
+        "matrix": [
+          [
+            0.9542593359947205,
+            -0.2727454602718353,
+            -0.48081618547439575,
+            -0.15415382385253906
+          ],
+          [
+            0.2033931463956833,
+            0.7428389191627502,
+            -0.4952881932258606,
+            -0.8829371333122253
+          ],
+          [
+            0.5079571008682251,
+            0.21494244039058685,
+            1.1015921831130981,
+            1.1185455322265625
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "effective_radius": 3.0
+      },
+      "rust": {
+        "id": "distance_outside",
+        "matrix": [
+          [
+            0.9542593012496485,
+            -0.27274545891260854,
+            -0.48081620974486755,
+            -0.154153742489465
+          ],
+          [
+            0.20339316004322525,
+            0.742838921650559,
+            -0.4952881962061126,
+            -0.882936921576543
+          ],
+          [
+            0.5079570930956312,
+            0.2149424367675802,
+            1.1015922000202591,
+            1.1185453320330039
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"constraint\": \"LIMIT_DISTANCE\",\n  \"effective_radius\": 3.0,\n  \"limits\": \"Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack\",\n  \"matrix\": [\n    [\n      0.9542593012496485,\n      -0.27274545891260854,\n      -0.48081620974486755,\n      -0.154153742489465\n    ],\n    [\n      0.20339316004322525,\n      0.742838921650559,\n      -0.4952881962061126,\n      -0.882936921576543\n    ],\n    [\n      0.5079570930956312,\n      0.2149424367675802,\n      1.1015922000202591,\n      1.1185453320330039\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      1.0\n    ]\n  ],\n  \"object\": \"Owner\",\n  \"transform\": {\n    \"location\": [\n      -0.154153742489465,\n      -0.882936921576543,\n      1.1185453320330039\n    ],\n    \"rotation_euler\": [\n      0.3,\n      -0.48,\n      0.21\n    ],\n    \"scale\": [\n      1.1,\n      0.82,\n      1.3\n    ]\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "constraint": "LIMIT_DISTANCE",
+            "effective_radius": 3.0,
+            "limits": "Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack",
+            "matrix": [
+              [
+                0.9542593012496485,
+                -0.27274545891260854,
+                -0.48081620974486755,
+                -0.154153742489465
+              ],
+              [
+                0.20339316004322525,
+                0.742838921650559,
+                -0.4952881962061126,
+                -0.882936921576543
+              ],
+              [
+                0.5079570930956312,
+                0.2149424367675802,
+                1.1015922000202591,
+                1.1185453320330039
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "object": "Owner",
+            "transform": {
+              "location": [
+                -0.154153742489465,
+                -0.882936921576543,
+                1.1185453320330039
+              ],
+              "rotation_euler": [
+                0.3,
+                -0.48,
+                0.21
+              ],
+              "scale": [
+                1.1,
+                0.82,
+                1.3
+              ]
+            }
+          }
+        },
+        "undo": true
+      },
+      "max_abs_error": 2.117356823205796e-07,
+      "tolerance": 3e-06,
+      "limits": "Unparented finite positive world TRS; explicit actual target object or documented component vectors and optional bounds. No persistent binding, shear, arbitrary spaces."
+    },
+    {
+      "id": "distance_surface",
+      "functionality": "rig.apply_constraint LIMIT_DISTANCE",
+      "input": {
+        "id": "distance_surface",
+        "kind": "LIMIT_DISTANCE",
+        "params": {
+          "target_location": [
+            1.3,
+            1.1,
+            -0.6
+          ],
+          "distance": 0.8,
+          "limit_mode": "LIMITDIST_ONSURFACE",
+          "influence": 0.6
+        },
+        "owner": {
+          "location": [
+            0.2,
+            -0.4,
+            0.7
+          ],
+          "rotation_euler": [
+            0.3,
+            -0.48,
+            0.21
+          ],
+          "scale": [
+            1.1,
+            0.82,
+            1.3
+          ]
+        },
+        "target": {
+          "location": [
+            1.3,
+            1.1,
+            -0.6
+          ],
+          "rotation_euler": [
+            -0.2,
+            0.37,
+            1.2
+          ],
+          "scale": [
+            0.7,
+            1.3,
+            1.7
+          ]
+        }
+      },
+      "seed": null,
+      "comparison": "Actual evaluated Blender world TRS matrix and optional effective distance, native JSON-RPC one-shot transform and transaction undo/redo",
+      "status": "NUMERICAL_MATCH",
+      "blender": {
+        "id": "distance_surface",
+        "matrix": [
+          [
+            0.9542596936225891,
+            -0.2727457284927368,
+            -0.4808163046836853,
+            0.6273353695869446
+          ],
+          [
+            0.2033933401107788,
+            0.7428393959999084,
+            -0.49528834223747253,
+            0.18273010849952698
+          ],
+          [
+            0.5079573392868042,
+            0.2149425894021988,
+            1.1015921831130981,
+            0.19496721029281616
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "effective_radius": 0.800000011920929
+      },
+      "rust": {
+        "id": "distance_surface",
+        "matrix": [
+          [
+            0.9542593012496485,
+            -0.27274545891260854,
+            -0.48081620974486755,
+            0.6273354012016856
+          ],
+          [
+            0.20339316004322525,
+            0.742838921650559,
+            -0.4952881962061126,
+            0.18273009254775313
+          ],
+          [
+            0.5079570930956312,
+            0.2149424367675802,
+            1.1015922000202591,
+            0.1949672531252806
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"constraint\": \"LIMIT_DISTANCE\",\n  \"effective_radius\": 0.8,\n  \"limits\": \"Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack\",\n  \"matrix\": [\n    [\n      0.9542593012496485,\n      -0.27274545891260854,\n      -0.48081620974486755,\n      0.6273354012016856\n    ],\n    [\n      0.20339316004322525,\n      0.742838921650559,\n      -0.4952881962061126,\n      0.18273009254775313\n    ],\n    [\n      0.5079570930956312,\n      0.2149424367675802,\n      1.1015922000202591,\n      0.1949672531252806\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      1.0\n    ]\n  ],\n  \"object\": \"Owner\",\n  \"transform\": {\n    \"location\": [\n      0.6273354012016856,\n      0.18273009254775313,\n      0.1949672531252806\n    ],\n    \"rotation_euler\": [\n      0.3,\n      -0.48,\n      0.21\n    ],\n    \"scale\": [\n      1.1,\n      0.82,\n      1.3\n    ]\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "constraint": "LIMIT_DISTANCE",
+            "effective_radius": 0.8,
+            "limits": "Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack",
+            "matrix": [
+              [
+                0.9542593012496485,
+                -0.27274545891260854,
+                -0.48081620974486755,
+                0.6273354012016856
+              ],
+              [
+                0.20339316004322525,
+                0.742838921650559,
+                -0.4952881962061126,
+                0.18273009254775313
+              ],
+              [
+                0.5079570930956312,
+                0.2149424367675802,
+                1.1015922000202591,
+                0.1949672531252806
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "object": "Owner",
+            "transform": {
+              "location": [
+                0.6273354012016856,
+                0.18273009254775313,
+                0.1949672531252806
+              ],
+              "rotation_euler": [
+                0.3,
+                -0.48,
+                0.21
+              ],
+              "scale": [
+                1.1,
+                0.82,
+                1.3
+              ]
+            }
+          }
+        },
+        "undo": true
+      },
+      "max_abs_error": 4.743493494663298e-07,
+      "tolerance": 3e-06,
+      "limits": "Unparented finite positive world TRS; explicit actual target object or documented component vectors and optional bounds. No persistent binding, shear, arbitrary spaces."
+    },
+    {
+      "id": "distance_auto",
+      "functionality": "rig.apply_constraint LIMIT_DISTANCE",
+      "input": {
+        "id": "distance_auto",
+        "kind": "LIMIT_DISTANCE",
+        "params": {
+          "target_object": "Target",
+          "distance": 0.0,
+          "limit_mode": "LIMITDIST_ONSURFACE",
+          "influence": 1.0
+        },
+        "owner": {
+          "location": [
+            0.2,
+            -0.4,
+            0.7
+          ],
+          "rotation_euler": [
+            0.3,
+            -0.48,
+            0.21
+          ],
+          "scale": [
+            1.1,
+            0.82,
+            1.3
+          ]
+        },
+        "target": {
+          "location": [
+            1.3,
+            1.1,
+            -0.6
+          ],
+          "rotation_euler": [
+            -0.2,
+            0.37,
+            1.2
+          ],
+          "scale": [
+            0.7,
+            1.3,
+            1.7
+          ]
+        }
+      },
+      "seed": null,
+      "comparison": "Actual evaluated Blender world TRS matrix and optional effective distance, native JSON-RPC one-shot transform and transaction undo/redo",
+      "status": "NUMERICAL_MATCH",
+      "blender": {
+        "id": "distance_auto",
+        "matrix": [
+          [
+            0.9542593359947205,
+            -0.2727454602718353,
+            -0.48081618547439575,
+            0.20000000298023224
+          ],
+          [
+            0.2033931463956833,
+            0.7428389191627502,
+            -0.4952881932258606,
+            -0.4000000059604645
+          ],
+          [
+            0.5079571008682251,
+            0.21494244039058685,
+            1.1015921831130981,
+            0.699999988079071
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "effective_radius": 2.2693610191345215
+      },
+      "rust": {
+        "id": "distance_auto",
+        "matrix": [
+          [
+            0.9542593012496485,
+            -0.27274545891260854,
+            -0.48081620974486755,
+            0.2
+          ],
+          [
+            0.20339316004322525,
+            0.742838921650559,
+            -0.4952881962061126,
+            -0.4
+          ],
+          [
+            0.5079570930956312,
+            0.2149424367675802,
+            1.1015922000202591,
+            0.7
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": false,\n  \"constraint\": \"LIMIT_DISTANCE\",\n  \"effective_radius\": 2.269361143582043,\n  \"limits\": \"Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack\",\n  \"matrix\": [\n    [\n      0.9542593012496485,\n      -0.27274545891260854,\n      -0.48081620974486755,\n      0.2\n    ],\n    [\n      0.20339316004322525,\n      0.742838921650559,\n      -0.4952881962061126,\n      -0.4\n    ],\n    [\n      0.5079570930956312,\n      0.2149424367675802,\n      1.1015922000202591,\n      0.7\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      1.0\n    ]\n  ],\n  \"object\": \"Owner\",\n  \"transform\": {\n    \"location\": [\n      0.2,\n      -0.4,\n      0.7\n    ],\n    \"rotation_euler\": [\n      0.3,\n      -0.48,\n      0.21\n    ],\n    \"scale\": [\n      1.1,\n      0.82,\n      1.3\n    ]\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": false,
+            "constraint": "LIMIT_DISTANCE",
+            "effective_radius": 2.269361143582043,
+            "limits": "Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack",
+            "matrix": [
+              [
+                0.9542593012496485,
+                -0.27274545891260854,
+                -0.48081620974486755,
+                0.2
+              ],
+              [
+                0.20339316004322525,
+                0.742838921650559,
+                -0.4952881962061126,
+                -0.4
+              ],
+              [
+                0.5079570930956312,
+                0.2149424367675802,
+                1.1015922000202591,
+                0.7
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "object": "Owner",
+            "transform": {
+              "location": [
+                0.2,
+                -0.4,
+                0.7
+              ],
+              "rotation_euler": [
+                0.3,
+                -0.48,
+                0.21
+              ],
+              "scale": [
+                1.1,
+                0.82,
+                1.3
+              ]
+            }
+          }
+        },
+        "undo": true
+      },
+      "max_abs_error": 1.2444752162110717e-07,
+      "tolerance": 3e-06,
+      "limits": "Unparented finite positive world TRS; explicit actual target object or documented component vectors and optional bounds. No persistent binding, shear, arbitrary spaces."
+    },
+    {
+      "id": "distance_inside_no_move",
+      "functionality": "rig.apply_constraint LIMIT_DISTANCE",
+      "input": {
+        "id": "distance_inside_no_move",
+        "kind": "LIMIT_DISTANCE",
+        "params": {
+          "target_object": "Target",
+          "distance": 5.0,
+          "limit_mode": "LIMITDIST_INSIDE",
+          "influence": 1.0
+        },
+        "owner": {
+          "location": [
+            0.2,
+            -0.4,
+            0.7
+          ],
+          "rotation_euler": [
+            0.3,
+            -0.48,
+            0.21
+          ],
+          "scale": [
+            1.1,
+            0.82,
+            1.3
+          ]
+        },
+        "target": {
+          "location": [
+            1.3,
+            1.1,
+            -0.6
+          ],
+          "rotation_euler": [
+            -0.2,
+            0.37,
+            1.2
+          ],
+          "scale": [
+            0.7,
+            1.3,
+            1.7
+          ]
+        }
+      },
+      "seed": null,
+      "comparison": "Actual evaluated Blender world TRS matrix and optional effective distance, native JSON-RPC one-shot transform and transaction undo/redo",
+      "status": "NUMERICAL_MATCH",
+      "blender": {
+        "id": "distance_inside_no_move",
+        "matrix": [
+          [
+            0.9542593359947205,
+            -0.2727454602718353,
+            -0.48081618547439575,
+            0.20000000298023224
+          ],
+          [
+            0.2033931463956833,
+            0.7428389191627502,
+            -0.4952881932258606,
+            -0.4000000059604645
+          ],
+          [
+            0.5079571008682251,
+            0.21494244039058685,
+            1.1015921831130981,
+            0.699999988079071
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "effective_radius": 5.0
+      },
+      "rust": {
+        "id": "distance_inside_no_move",
+        "matrix": [
+          [
+            0.9542593012496485,
+            -0.27274545891260854,
+            -0.48081620974486755,
+            0.2
+          ],
+          [
+            0.20339316004322525,
+            0.742838921650559,
+            -0.4952881962061126,
+            -0.4
+          ],
+          [
+            0.5079570930956312,
+            0.2149424367675802,
+            1.1015922000202591,
+            0.7
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": false,\n  \"constraint\": \"LIMIT_DISTANCE\",\n  \"effective_radius\": 5.0,\n  \"limits\": \"Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack\",\n  \"matrix\": [\n    [\n      0.9542593012496485,\n      -0.27274545891260854,\n      -0.48081620974486755,\n      0.2\n    ],\n    [\n      0.20339316004322525,\n      0.742838921650559,\n      -0.4952881962061126,\n      -0.4\n    ],\n    [\n      0.5079570930956312,\n      0.2149424367675802,\n      1.1015922000202591,\n      0.7\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      1.0\n    ]\n  ],\n  \"object\": \"Owner\",\n  \"transform\": {\n    \"location\": [\n      0.2,\n      -0.4,\n      0.7\n    ],\n    \"rotation_euler\": [\n      0.3,\n      -0.48,\n      0.21\n    ],\n    \"scale\": [\n      1.1,\n      0.82,\n      1.3\n    ]\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": false,
+            "constraint": "LIMIT_DISTANCE",
+            "effective_radius": 5.0,
+            "limits": "Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack",
+            "matrix": [
+              [
+                0.9542593012496485,
+                -0.27274545891260854,
+                -0.48081620974486755,
+                0.2
+              ],
+              [
+                0.20339316004322525,
+                0.742838921650559,
+                -0.4952881962061126,
+                -0.4
+              ],
+              [
+                0.5079570930956312,
+                0.2149424367675802,
+                1.1015922000202591,
+                0.7
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "object": "Owner",
+            "transform": {
+              "location": [
+                0.2,
+                -0.4,
+                0.7
+              ],
+              "rotation_euler": [
+                0.3,
+                -0.48,
+                0.21
+              ],
+              "scale": [
+                1.1,
+                0.82,
+                1.3
+              ]
+            }
+          }
+        },
+        "undo": true
+      },
+      "max_abs_error": 3.474507193068632e-08,
+      "tolerance": 3e-06,
+      "limits": "Unparented finite positive world TRS; explicit actual target object or documented component vectors and optional bounds. No persistent binding, shear, arbitrary spaces."
+    },
+    {
+      "id": "location_limit_partial",
+      "functionality": "rig.apply_constraint LIMIT_LOCATION",
+      "input": {
+        "id": "location_limit_partial",
+        "kind": "LIMIT_LOCATION",
+        "params": {
+          "min": [
+            0.5,
+            null,
+            null
+          ],
+          "max": [
+            null,
+            -0.5,
+            0.4
+          ],
+          "influence": 0.37
+        },
+        "owner": {
+          "location": [
+            0.2,
+            -0.4,
+            0.7
+          ],
+          "rotation_euler": [
+            0.3,
+            -0.48,
+            0.21
+          ],
+          "scale": [
+            1.1,
+            0.82,
+            1.3
+          ]
+        },
+        "target": {
+          "location": [
+            1.3,
+            1.1,
+            -0.6
+          ],
+          "rotation_euler": [
+            -0.2,
+            0.37,
+            1.2
+          ],
+          "scale": [
+            0.7,
+            1.3,
+            1.7
+          ]
+        }
+      },
+      "seed": null,
+      "comparison": "Actual evaluated Blender world TRS matrix and optional effective distance, native JSON-RPC one-shot transform and transaction undo/redo",
+      "status": "NUMERICAL_MATCH",
+      "blender": {
+        "id": "location_limit_partial",
+        "matrix": [
+          [
+            0.9542596936225891,
+            -0.2727457284927368,
+            -0.4808163046836853,
+            0.3109999895095825
+          ],
+          [
+            0.2033933401107788,
+            0.7428393959999084,
+            -0.49528834223747253,
+            -0.43700000643730164
+          ],
+          [
+            0.5079573392868042,
+            0.2149425894021988,
+            1.1015921831130981,
+            0.5889999866485596
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rust": {
+        "id": "location_limit_partial",
+        "matrix": [
+          [
+            0.9542593012496485,
+            -0.27274545891260854,
+            -0.48081620974486755,
+            0.311
+          ],
+          [
+            0.20339316004322525,
+            0.742838921650559,
+            -0.4952881962061126,
+            -0.437
+          ],
+          [
+            0.5079570930956312,
+            0.2149424367675802,
+            1.1015922000202591,
+            0.589
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"constraint\": \"LIMIT_LOCATION\",\n  \"effective_radius\": null,\n  \"limits\": \"Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack\",\n  \"matrix\": [\n    [\n      0.9542593012496485,\n      -0.27274545891260854,\n      -0.48081620974486755,\n      0.311\n    ],\n    [\n      0.20339316004322525,\n      0.742838921650559,\n      -0.4952881962061126,\n      -0.437\n    ],\n    [\n      0.5079570930956312,\n      0.2149424367675802,\n      1.1015922000202591,\n      0.589\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      1.0\n    ]\n  ],\n  \"object\": \"Owner\",\n  \"transform\": {\n    \"location\": [\n      0.311,\n      -0.437,\n      0.589\n    ],\n    \"rotation_euler\": [\n      0.3,\n      -0.48,\n      0.21\n    ],\n    \"scale\": [\n      1.1,\n      0.82,\n      1.3\n    ]\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "constraint": "LIMIT_LOCATION",
+            "effective_radius": null,
+            "limits": "Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack",
+            "matrix": [
+              [
+                0.9542593012496485,
+                -0.27274545891260854,
+                -0.48081620974486755,
+                0.311
+              ],
+              [
+                0.20339316004322525,
+                0.742838921650559,
+                -0.4952881962061126,
+                -0.437
+              ],
+              [
+                0.5079570930956312,
+                0.2149424367675802,
+                1.1015922000202591,
+                0.589
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "object": "Owner",
+            "transform": {
+              "location": [
+                0.311,
+                -0.437,
+                0.589
+              ],
+              "rotation_euler": [
+                0.3,
+                -0.48,
+                0.21
+              ],
+              "scale": [
+                1.1,
+                0.82,
+                1.3
+              ]
+            }
+          }
+        },
+        "undo": true
+      },
+      "max_abs_error": 4.743493494663298e-07,
+      "tolerance": 3e-06,
+      "limits": "Unparented finite positive world TRS; explicit actual target object or documented component vectors and optional bounds. No persistent binding, shear, arbitrary spaces."
+    },
+    {
+      "id": "location_limit_full",
+      "functionality": "rig.apply_constraint LIMIT_LOCATION",
+      "input": {
+        "id": "location_limit_full",
+        "kind": "LIMIT_LOCATION",
+        "params": {
+          "min": [
+            0.5,
+            null,
+            null
+          ],
+          "max": [
+            null,
+            -0.5,
+            0.4
+          ],
+          "influence": 1.0
+        },
+        "owner": {
+          "location": [
+            0.2,
+            -0.4,
+            0.7
+          ],
+          "rotation_euler": [
+            0.3,
+            -0.48,
+            0.21
+          ],
+          "scale": [
+            1.1,
+            0.82,
+            1.3
+          ]
+        },
+        "target": {
+          "location": [
+            1.3,
+            1.1,
+            -0.6
+          ],
+          "rotation_euler": [
+            -0.2,
+            0.37,
+            1.2
+          ],
+          "scale": [
+            0.7,
+            1.3,
+            1.7
+          ]
+        }
+      },
+      "seed": null,
+      "comparison": "Actual evaluated Blender world TRS matrix and optional effective distance, native JSON-RPC one-shot transform and transaction undo/redo",
+      "status": "NUMERICAL_MATCH",
+      "blender": {
+        "id": "location_limit_full",
+        "matrix": [
+          [
+            0.9542593359947205,
+            -0.2727454602718353,
+            -0.48081618547439575,
+            0.5
+          ],
+          [
+            0.2033931463956833,
+            0.7428389191627502,
+            -0.4952881932258606,
+            -0.5
+          ],
+          [
+            0.5079571008682251,
+            0.21494244039058685,
+            1.1015921831130981,
+            0.4000000059604645
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rust": {
+        "id": "location_limit_full",
+        "matrix": [
+          [
+            0.9542593012496485,
+            -0.27274545891260854,
+            -0.48081620974486755,
+            0.5
+          ],
+          [
+            0.20339316004322525,
+            0.742838921650559,
+            -0.4952881962061126,
+            -0.5
+          ],
+          [
+            0.5079570930956312,
+            0.2149424367675802,
+            1.1015922000202591,
+            0.4
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"constraint\": \"LIMIT_LOCATION\",\n  \"effective_radius\": null,\n  \"limits\": \"Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack\",\n  \"matrix\": [\n    [\n      0.9542593012496485,\n      -0.27274545891260854,\n      -0.48081620974486755,\n      0.5\n    ],\n    [\n      0.20339316004322525,\n      0.742838921650559,\n      -0.4952881962061126,\n      -0.5\n    ],\n    [\n      0.5079570930956312,\n      0.2149424367675802,\n      1.1015922000202591,\n      0.4\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      1.0\n    ]\n  ],\n  \"object\": \"Owner\",\n  \"transform\": {\n    \"location\": [\n      0.5,\n      -0.5,\n      0.4\n    ],\n    \"rotation_euler\": [\n      0.3,\n      -0.48,\n      0.21\n    ],\n    \"scale\": [\n      1.1,\n      0.82,\n      1.3\n    ]\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "constraint": "LIMIT_LOCATION",
+            "effective_radius": null,
+            "limits": "Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack",
+            "matrix": [
+              [
+                0.9542593012496485,
+                -0.27274545891260854,
+                -0.48081620974486755,
+                0.5
+              ],
+              [
+                0.20339316004322525,
+                0.742838921650559,
+                -0.4952881962061126,
+                -0.5
+              ],
+              [
+                0.5079570930956312,
+                0.2149424367675802,
+                1.1015922000202591,
+                0.4
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "object": "Owner",
+            "transform": {
+              "location": [
+                0.5,
+                -0.5,
+                0.4
+              ],
+              "rotation_euler": [
+                0.3,
+                -0.48,
+                0.21
+              ],
+              "scale": [
+                1.1,
+                0.82,
+                1.3
+              ]
+            }
+          }
+        },
+        "undo": true
+      },
+      "max_abs_error": 3.474507193068632e-08,
+      "tolerance": 3e-06,
+      "limits": "Unparented finite positive world TRS; explicit actual target object or documented component vectors and optional bounds. No persistent binding, shear, arbitrary spaces."
+    },
+    {
+      "id": "floor_below",
+      "functionality": "rig.apply_constraint FLOOR",
+      "input": {
+        "id": "floor_below",
+        "kind": "FLOOR",
+        "params": {
+          "height_z": 1.1,
+          "offset": 0.2,
+          "influence": 0.37
+        },
+        "owner": {
+          "location": [
+            0.2,
+            -0.4,
+            0.7
+          ],
+          "rotation_euler": [
+            0.3,
+            -0.48,
+            0.21
+          ],
+          "scale": [
+            1.1,
+            0.82,
+            1.3
+          ]
+        },
+        "target": {
+          "location": [
+            1.3,
+            1.1,
+            -0.6
+          ],
+          "rotation_euler": [
+            -0.2,
+            0.37,
+            1.2
+          ],
+          "scale": [
+            0.7,
+            1.3,
+            1.7
+          ]
+        }
+      },
+      "seed": null,
+      "comparison": "Actual evaluated Blender world TRS matrix and optional effective distance, native JSON-RPC one-shot transform and transaction undo/redo",
+      "status": "NUMERICAL_MATCH",
+      "blender": {
+        "id": "floor_below",
+        "matrix": [
+          [
+            0.9542596936225891,
+            -0.2727457284927368,
+            -0.4808163046836853,
+            0.20000000298023224
+          ],
+          [
+            0.2033933401107788,
+            0.7428393959999084,
+            -0.49528834223747253,
+            -0.4000000059604645
+          ],
+          [
+            0.5079573392868042,
+            0.2149425894021988,
+            1.1015921831130981,
+            0.9220000505447388
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rust": {
+        "id": "floor_below",
+        "matrix": [
+          [
+            0.9542593012496485,
+            -0.27274545891260854,
+            -0.48081620974486755,
+            0.2
+          ],
+          [
+            0.20339316004322525,
+            0.742838921650559,
+            -0.4952881962061126,
+            -0.4
+          ],
+          [
+            0.5079570930956312,
+            0.2149424367675802,
+            1.1015922000202591,
+            0.9219999999999999
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"constraint\": \"FLOOR\",\n  \"effective_radius\": null,\n  \"limits\": \"Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack\",\n  \"matrix\": [\n    [\n      0.9542593012496485,\n      -0.27274545891260854,\n      -0.48081620974486755,\n      0.2\n    ],\n    [\n      0.20339316004322525,\n      0.742838921650559,\n      -0.4952881962061126,\n      -0.4\n    ],\n    [\n      0.5079570930956312,\n      0.2149424367675802,\n      1.1015922000202591,\n      0.9219999999999999\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      1.0\n    ]\n  ],\n  \"object\": \"Owner\",\n  \"transform\": {\n    \"location\": [\n      0.2,\n      -0.4,\n      0.9219999999999999\n    ],\n    \"rotation_euler\": [\n      0.3,\n      -0.48,\n      0.21\n    ],\n    \"scale\": [\n      1.1,\n      0.82,\n      1.3\n    ]\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "constraint": "FLOOR",
+            "effective_radius": null,
+            "limits": "Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack",
+            "matrix": [
+              [
+                0.9542593012496485,
+                -0.27274545891260854,
+                -0.48081620974486755,
+                0.2
+              ],
+              [
+                0.20339316004322525,
+                0.742838921650559,
+                -0.4952881962061126,
+                -0.4
+              ],
+              [
+                0.5079570930956312,
+                0.2149424367675802,
+                1.1015922000202591,
+                0.9219999999999999
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "object": "Owner",
+            "transform": {
+              "location": [
+                0.2,
+                -0.4,
+                0.9219999999999999
+              ],
+              "rotation_euler": [
+                0.3,
+                -0.48,
+                0.21
+              ],
+              "scale": [
+                1.1,
+                0.82,
+                1.3
+              ]
+            }
+          }
+        },
+        "undo": true
+      },
+      "max_abs_error": 4.743493494663298e-07,
+      "tolerance": 3e-06,
+      "limits": "Unparented finite positive world TRS; explicit actual target object or documented component vectors and optional bounds. No persistent binding, shear, arbitrary spaces."
+    },
+    {
+      "id": "floor_above",
+      "functionality": "rig.apply_constraint FLOOR",
+      "input": {
+        "id": "floor_above",
+        "kind": "FLOOR",
+        "params": {
+          "height_z": -1.1,
+          "offset": 0.2,
+          "influence": 1.0
+        },
+        "owner": {
+          "location": [
+            0.2,
+            -0.4,
+            0.7
+          ],
+          "rotation_euler": [
+            0.3,
+            -0.48,
+            0.21
+          ],
+          "scale": [
+            1.1,
+            0.82,
+            1.3
+          ]
+        },
+        "target": {
+          "location": [
+            1.3,
+            1.1,
+            -0.6
+          ],
+          "rotation_euler": [
+            -0.2,
+            0.37,
+            1.2
+          ],
+          "scale": [
+            0.7,
+            1.3,
+            1.7
+          ]
+        }
+      },
+      "seed": null,
+      "comparison": "Actual evaluated Blender world TRS matrix and optional effective distance, native JSON-RPC one-shot transform and transaction undo/redo",
+      "status": "NUMERICAL_MATCH",
+      "blender": {
+        "id": "floor_above",
+        "matrix": [
+          [
+            0.9542593359947205,
+            -0.2727454602718353,
+            -0.48081618547439575,
+            0.20000000298023224
+          ],
+          [
+            0.2033931463956833,
+            0.7428389191627502,
+            -0.4952881932258606,
+            -0.4000000059604645
+          ],
+          [
+            0.5079571008682251,
+            0.21494244039058685,
+            1.1015921831130981,
+            0.699999988079071
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rust": {
+        "id": "floor_above",
+        "matrix": [
+          [
+            0.9542593012496485,
+            -0.27274545891260854,
+            -0.48081620974486755,
+            0.2
+          ],
+          [
+            0.20339316004322525,
+            0.742838921650559,
+            -0.4952881962061126,
+            -0.4
+          ],
+          [
+            0.5079570930956312,
+            0.2149424367675802,
+            1.1015922000202591,
+            0.7
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": false,\n  \"constraint\": \"FLOOR\",\n  \"effective_radius\": null,\n  \"limits\": \"Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack\",\n  \"matrix\": [\n    [\n      0.9542593012496485,\n      -0.27274545891260854,\n      -0.48081620974486755,\n      0.2\n    ],\n    [\n      0.20339316004322525,\n      0.742838921650559,\n      -0.4952881962061126,\n      -0.4\n    ],\n    [\n      0.5079570930956312,\n      0.2149424367675802,\n      1.1015922000202591,\n      0.7\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      1.0\n    ]\n  ],\n  \"object\": \"Owner\",\n  \"transform\": {\n    \"location\": [\n      0.2,\n      -0.4,\n      0.7\n    ],\n    \"rotation_euler\": [\n      0.3,\n      -0.48,\n      0.21\n    ],\n    \"scale\": [\n      1.1,\n      0.82,\n      1.3\n    ]\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": false,
+            "constraint": "FLOOR",
+            "effective_radius": null,
+            "limits": "Explicit world positive TRS; one-shot evaluated transform, no persistent Blender constraint stack",
+            "matrix": [
+              [
+                0.9542593012496485,
+                -0.27274545891260854,
+                -0.48081620974486755,
+                0.2
+              ],
+              [
+                0.20339316004322525,
+                0.742838921650559,
+                -0.4952881962061126,
+                -0.4
+              ],
+              [
+                0.5079570930956312,
+                0.2149424367675802,
+                1.1015922000202591,
+                0.7
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "object": "Owner",
+            "transform": {
+              "location": [
+                0.2,
+                -0.4,
+                0.7
+              ],
+              "rotation_euler": [
+                0.3,
+                -0.48,
+                0.21
+              ],
+              "scale": [
+                1.1,
+                0.82,
+                1.3
+              ]
+            }
+          }
+        },
+        "undo": true
+      },
+      "max_abs_error": 3.474507193068632e-08,
+      "tolerance": 3e-06,
+      "limits": "Unparented finite positive world TRS; explicit actual target object or documented component vectors and optional bounds. No persistent binding, shear, arbitrary spaces."
+    }
+  ],
+  "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894",
+  "persistent_constraint_gap": {
+    "status": "CONTEXT_REQUIRED",
+    "blender": {
+      "status": [
+        "FINISHED"
+      ],
+      "before_count": 0,
+      "after_count": 1,
+      "kind": "COPY_LOCATION",
+      "target_is_none": true,
+      "matrix_unchanged": true
+    },
+    "native_rejection": {
+      "absent": {
+        "content": [
+          {
+            "text": "ERROR: InvalidInput: Explicit checked constraint kind required; no implicit Floor",
+            "type": "text"
+          }
+        ],
+        "isError": true
+      },
+      "description": {
+        "operator": {
+          "description": "Add a constraint to the active object",
+          "idname": "object.constraint_add",
+          "label": "Add Constraint",
+          "module": "object",
+          "name": "constraint_add"
+        },
+        "routed": true,
+        "rust_native_available": false,
+        "status": "UNSUPPORTED"
+      },
+      "legacy": {
+        "content": [
+          {
+            "text": "ERROR: InvalidInput: No headless implementation: object.constraint_add requires a real persistent object constraint datablock/stack; use explicit rig.apply_constraint only for one-shot transform evaluation",
+            "type": "text"
+          }
+        ],
+        "isError": true
+      },
+      "reply": {
+        "content": [
+          {
+            "text": "ERROR: InvalidInput: No headless implementation: object.constraint_add requires a real persistent object constraint datablock/stack; use explicit rig.apply_constraint only for one-shot transform evaluation",
+            "type": "text"
+          }
+        ],
+        "isError": true
+      },
+      "unchanged": true,
+      "unknown": {
+        "content": [
+          {
+            "text": "ERROR: InvalidInput: Unsupported checked constraint kind DOES_NOT_EXIST; no persistent stack or fallback",
+            "type": "text"
+          }
+        ],
+        "isError": true
+      }
+    },
+    "passed_fail_closed": true,
+    "limits": "Actual Blender creates persistent constraint, AETHER rejects this operation until canonical stack. This is negative safety/truthfulness proof, NOT operator parity."
+  }
+}

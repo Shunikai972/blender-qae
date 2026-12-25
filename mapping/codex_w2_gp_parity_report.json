@@ -5302,5 +5302,5 @@
       "limits": "Single visible unlocked POLY drawing, identity world transform, whole-stroke selection; no gesture, transforms or unsupported datablock attributes"
     }
   ],
-  "native_binary_sha256": "9299b04bce4cb50b88f0146e9eb17d92ad1b561bba1b416c7c14000f40063407"
+  "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894"
 }

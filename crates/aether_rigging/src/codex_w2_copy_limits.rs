@@ -62,10 +62,10 @@ fn axis_rot(axis:usize,angle:f64)->Mat4{
 fn eulomat(e:[f64;3],order:EulerOrder)->Mat4{
  let (axes,_)=order.axes();let mut m=Mat4::IDENTITY;for i in axes{m=axis_rot(i,e[i]).mul_mat(m);}m
 }
-fn eul_candidates(m:Mat4,order:EulerOrder)->([f64;3],[f64;3]){
+fn eul_candidates(m:Mat4,order:EulerOrder,epsilon:f64)->([f64;3],[f64;3]){
  let([i,j,k],neg)=order.axes();let m=m.m;
  let cy=m[i][i].hypot(m[j][i]);let mut a=[0.;3];let mut b=[0.;3];
- if cy>1e-6{
+ if cy>epsilon{
    a[i]=m[k][j].atan2(m[k][k]);a[j]=(-m[k][i]).atan2(cy);a[k]=m[j][i].atan2(m[i][i]);
    b[i]=(-m[k][j]).atan2(-m[k][k]);b[j]=(-m[k][i]).atan2(-cy);b[k]=(-m[j][i]).atan2(-m[i][i]);
  }else{a[i]=(-m[j][k]).atan2(m[j][j]);a[j]=(-m[k][i]).atan2(cy);b=a;}
@@ -76,7 +76,10 @@ fn wrap(e:[f64;3],old:[f64;3])->[f64;3]{
  std::array::from_fn(|i|{let d=e[i]-old[i];if d.abs()>std::f64::consts::PI{e[i]-std::f64::consts::TAU*(d/std::f64::consts::TAU).round()}else{e[i]}})
 }
 fn to_eul(m:Mat4,order:EulerOrder,old:Option<[f64;3]>)->[f64;3]{
- let(a,b)=eul_candidates(m,order);
+ to_eul_eps(m,order,old,1e-6)
+}
+fn to_eul_eps(m:Mat4,order:EulerOrder,old:Option<[f64;3]>,epsilon:f64)->[f64;3]{
+ let(a,b)=eul_candidates(m,order,epsilon);
  let(a,b,base)=if let Some(o)=old{(wrap(a,o),wrap(b,o),o)}else{(a,b,[0.;3])};
  let d=|e:[f64;3]|e.iter().zip(base).map(|(a,b)|(a-b).abs()).sum::<f64>();
  if d(a)>d(b){b}else{a}
@@ -100,4 +103,20 @@ pub fn copy_rotation_world(owner:Transform,target:Transform,axes:[bool;3],invert
  let mut result=if w==1.{solved}else{qmatrix(slerp(quat(r),quat(solved),w))};
  for i in 0..3{for j in 0..3{result.m[i][j]*=owner.scale[j];}result.m[i][3]=owner.location[i];}
  Ok(result)
+}
+
+/// Checked one-shot transform adapter for the historical XYZ Euler owner storage.
+pub fn copy_rotation_transform(owner:Transform,target:Transform,axes:[bool;3],invert:[bool;3],order:EulerOrder,mix:RotationMix,w:f64)->Result<Transform,AetherError>{
+ let matrix=copy_rotation_world(owner,target,axes,invert,order,mix,w)?;
+ if w==0.{return Ok(owner);}
+ let mut r=Mat4::IDENTITY;
+ for i in 0..3{for j in 0..3{r.m[i][j]=matrix.m[i][j]/owner.scale[j];}}
+ // For storage conversion, use a much smaller numerical singularity threshold than
+ // Blender's compatible-Euler mixing algorithm. No change to solver semantics.
+ let v=Transform{rotation_euler:to_eul_eps(r,EulerOrder::XYZ,Some(owner.rotation_euler),1e-12),..owner};
+ let back=v.to_matrix();
+ if back.m.iter().flatten().zip(matrix.m.iter().flatten()).any(|(a,b)|!a.is_finite()||(a-b).abs()>1e-9){
+    return Err(AetherError::InvalidInput("Copy Rotation cannot roundtrip into XYZ TRS at required precision".into()));
+ }
+ Ok(v)
 }

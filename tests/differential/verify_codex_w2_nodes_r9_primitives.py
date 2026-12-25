@@ -61,14 +61,41 @@ for c in json.loads((D/'cases.json').read_text(encoding='utf8')):
     ev.to_mesh_clear();bpy.data.objects.remove(obj,do_unlink=True);bpy.data.node_groups.remove(g);bpy.data.meshes.remove(m)
 """
 def main():
-    if '--oracle-only'not in sys.argv:raise SystemExit('R9 native implementation not yet connected.')
+    import math,hashlib,subprocess
+    from verify_codex_w2_nodes import error
+    from codex_common import HASH
     source=cases()
     with tempfile.TemporaryDirectory(dir=ROOT/'tests',prefix='codex_r9_primitives_')as d:
         d=Path(d);(d/'cases.json').write_text(json.dumps(source),encoding='utf8');o=blender(d,BODY)
     assert o.keys()=={c['name']for c in source}
-    print('Blender real primitive graphs',len(o))
-    for k,a in o.items():
-        print(k,'verts',len(a['verts']),'edges',len(a['edges']),'faces',len(a['faces']),'uv',a['uv_domain'],len(a['uvs']))
-        if k.startswith(('line.','grid.line','grid.point','cube.xy','cube.xz','cube.yz')):print('positions',a['verts'][:15])
+    if '--oracle-only'in sys.argv:
+        print('Blender real primitive graphs',len(o))
+        for k,a in o.items():
+            print(k,'verts',len(a['verts']),'edges',len(a['edges']),'faces',len(a['faces']),'uv',a['uv_domain'],len(a['uvs']))
+            if k.startswith(('line.','grid.line','grid.point','cube.xy','cube.xz','cube.yz')):print('positions',a['verts'][:15])
+        return
+    if '--built'not in sys.argv:raise SystemExit('R9 build under token then run --built')
+    exe=ROOT/'target/codex_w2_nodes/debug/examples/codex_w2_nodes_r9_primitives.exe'
+    tracked=list((ROOT/'crates/aether_nodes/src').rglob('*.rs'))+[ROOT/'crates/aether_nodes/examples/codex_w2_nodes_r9_primitives.rs']
+    if not exe.exists()or any(p.stat().st_mtime_ns>exe.stat().st_mtime_ns for p in tracked):raise SystemExit('native binary missing or obsolete')
+    a=json.loads(subprocess.check_output([exe],input=json.dumps(source),encoding='utf8',text=True,cwd=ROOT))
+    assert a.keys()==o.keys()
+    def normalize(v,cube):
+        if 'edges'not in v:return v
+        es=[sorted(e)for e in v['edges']]
+        return dict(v,edges=sorted(es)if cube else es)
+    rows={}
+    for c in source:
+        k=c['name'];cube=c['node']=='GeometryNodeMeshCube';av=normalize(a[k],cube);bv=normalize(o[k],cube)
+        e=error(av,bv)
+        parts={key:error(av.get(key),bv.get(key))for key in bv}if isinstance(av,dict)else{}
+        classes=[c['node']]+(['GeometryNodeStoreNamedAttribute']if c['uv']else[])
+        rows[k]=dict(bl_idname=c['node'],observed_classes=classes,parameters=c,rust=av,blender=bv,
+            components={k:x if math.isfinite(x)else None for k,x in parts.items()},
+            max_abs_error=e if math.isfinite(e)else None,tolerance=3e-6,status='EXACT_MATCH'if e==0 else'NUMERICAL_MATCH'if e<=3e-6 else'FAILED',passed=e<=3e-6,
+            limits='Actual Geometry Nodes primitive mesh, positions, edge topology, exact face vertex order/winding, corner UV Map captured by Store Named Attribute via true Blender anonymous field and explicit native typed graph list. Undirected endpoints canonicalized, only Cube edge row order normalized (derived edges), other primitives edge order directly compared. Default empty material slot identity and arbitrary field adaptation excluded.')
+    report=dict(blender='5.2.2 LTS',hash=HASH,native_sha256=hashlib.sha256(exe.read_bytes()).hexdigest(),cases=rows,passed=sum(c['passed']for c in rows.values()),failed=sum(not c['passed']for c in rows.values()))
+    (ROOT/'mapping/codex_w2_nodes_r9_primitives_parity_report.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n',encoding='utf8')
+    print(report['passed'],report['failed'],[(k,v['components'])for k,v in rows.items()if not v['passed']]);sys.exit(bool(report['failed']))
 if __name__=='__main__':main()
 

@@ -334,13 +334,21 @@
     },
     {
       "id": "sculpt.brush.layer",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "criterion": "Actual Blender sculpt brush type LAYER with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
       "evidence": {
         "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
-        "historical_scoped_report": null
+        "historical_scoped_report": null,
+        "report": "mapping/codex_w2_geometry_layer.json",
+        "numerical": 3,
+        "partial": 1,
+        "max_positive_position_error": 7.450580569168253e-10,
+        "max_positive_displacement_error": 2.615814209683265e-08,
+        "large_context_position_error": 0.011812500655651093,
+        "large_context_displacement_error": 0.14765623576278686,
+        "earlier_view_update_exit_code": 3221225477
       },
-      "remaining": "Dedicated native brush implementation and direct positive Blender fixture; or explicit context required."
+      "remaining": "Actual Layer asset, one/three dabs plus persistent set_persistent_base and subsequent normal/invert reset, all verified at height .008 persistent. At height .08 later strokes FINISHED but unchanged, old mode reset/save-reopen trials unchanged; view update crash 3221225477. General viewport/PBVH, normals and persistent multires/grids remain."
     },
     {
       "id": "sculpt.brush.inflate",
@@ -444,13 +452,15 @@
     },
     {
       "id": "sculpt.brush.thumb",
-      "status": "UNTESTED",
+      "status": "CONTEXT_REQUIRED",
       "criterion": "Actual Blender sculpt brush type THUMB with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
       "evidence": {
         "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
-        "historical_scoped_report": null
+        "historical_scoped_report": null,
+        "reference_only": "mapping/codex_w2_geometry_nudge_thumb_context.json",
+        "analytic_projection_error": 0.0001823902130126953
       },
-      "remaining": "Dedicated native brush implementation and direct positive Blender fixture; or explicit context required."
+      "remaining": "Actual asset moves mesh, but the independent bpy_extras viewport projection vs ED_view3d_win_to_3d differs by 1.8239e-4. Context not equivalent; no native implementation/positive comparison, no output-fitting. Resolve via valid viewport matrices/event cache."
     },
     {
       "id": "sculpt.brush.pose",
@@ -464,13 +474,15 @@
     },
     {
       "id": "sculpt.brush.nudge",
-      "status": "UNTESTED",
+      "status": "CONTEXT_REQUIRED",
       "criterion": "Actual Blender sculpt brush type NUDGE with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
       "evidence": {
         "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
-        "historical_scoped_report": null
+        "historical_scoped_report": null,
+        "reference_only": "mapping/codex_w2_geometry_nudge_thumb_context.json",
+        "analytic_projection_error": 0.0001823902130126953
       },
-      "remaining": "Dedicated native brush implementation and direct positive Blender fixture; or explicit context required."
+      "remaining": "Actual asset moves mesh, but the independent bpy_extras viewport projection vs ED_view3d_win_to_3d differs by 1.8239e-4. Context not equivalent; no native implementation/positive comparison, no output-fitting. Resolve via valid viewport matrices/event cache."
     },
     {
       "id": "sculpt.brush.rotate",
@@ -644,8 +656,8 @@
     "bmesh": 11,
     "geometry": 22,
     "modifiers": 16,
-    "sculpt": 12,
-    "total": 61,
+    "sculpt": 13,
+    "total": 62,
     "failed": 0
   },
   "verification_reports": [
@@ -667,6 +679,8 @@
     "mapping/codex_w2_geometry_quad_r5.json",
     "mapping/codex_w2_geometry_scene_project.json",
     "mapping/codex_w2_geometry_displacement_erase.json",
-    "mapping/codex_w2_geometry_rotate_topology.json"
+    "mapping/codex_w2_geometry_rotate_topology.json",
+    "mapping/codex_w2_geometry_layer.json",
+    "mapping/codex_w2_geometry_nudge_thumb_context.json"
   ]
 }

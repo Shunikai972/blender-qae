@@ -1,7 +1,7 @@
 //! Explicit frame evaluation for object-space parenting, shared mesh datablocks,
 //! linear transform tracks, world-space Copy Location and nested collection instances.
 //! Never mutates the editable Scene. A successful frame publishes immutable COW data.
-use crate::Scene;
+use crate::{Scene,lattice::Lattice};
 use aether_core::{AetherError,MeshId,ObjectId};
 use aether_depsgraph::evaluation::EvaluationGraph;
 use aether_geometry::{Mesh,Bvh};
@@ -41,6 +41,27 @@ pub struct FrameOptions {
     pub copy_location:BTreeMap<ObjectId,Vec<CopyLocation>>,
     pub collections:BTreeMap<ObjectId,CollectionInstance>,
     pub root_instancers:Vec<ObjectId>,
+}
+
+/// Explicit cross-object lattice modifier context; separate from FrameOptions to
+/// preserve existing serialized graphs and public literals.
+#[derive(Debug,Clone,Default,Serialize,Deserialize)]
+#[serde(default,deny_unknown_fields)]
+pub struct FrameDeformOptions {
+    pub lattices:BTreeMap<ObjectId,Lattice>,
+    pub bindings:BTreeMap<ObjectId,Vec<LatticeBinding>>,
+}
+#[derive(Debug,Clone,Serialize,Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct LatticeBinding {
+    pub lattice:ObjectId,
+    /// Position relative to the existing modifier entries (including disabled
+    /// entries). 0 applies before all, len applies after all. Equal positions
+    /// execute in list order.
+    pub insert_before_modifier:usize,
+    pub strength:f64,
+    pub vertex_group:Option<String>,
+    pub invert_vertex_group:bool,
 }
 
 /// Additive AI-first demand: every object's transform is evaluated, but only
@@ -122,7 +143,26 @@ impl FrameRuntime {
     }
 
     pub fn evaluate_demand(&mut self,scene:&Scene,options:&FrameOptions,demand:&FrameDemand,workers:usize)->Result<Vec<FrameKey>,AetherError>{
+        self.evaluate_with_deformations(scene,options,&FrameDeformOptions::default(),demand,workers)
+    }
+
+    pub fn evaluate_with_deformations(&mut self,scene:&Scene,options:&FrameOptions,deforms:&FrameDeformOptions,
+                                     demand:&FrameDemand,workers:usize)->Result<Vec<FrameKey>,AetherError>{
         if !scene.frame.is_finite() {return Err(bad("Non-finite scene frame"))}
+        for &id in deforms.lattices.keys(){
+            if scene.objects.get(&id).is_none_or(|o|o.object_type!="LATTICE"){
+                return Err(bad("Lattice context requires an actual lattice owner object"))
+            }
+        }
+        for (&id,bindings) in &deforms.bindings{
+            let obj=scene.objects.get(&id).ok_or_else(||bad("Missing lattice modifier object"))?;
+            if obj.object_type!="MESH"||bindings.len()>256||
+                bindings.windows(2).any(|p|p[0].insert_before_modifier>p[1].insert_before_modifier)||
+                bindings.iter().any(|b|!deforms.lattices.contains_key(&b.lattice)||b.insert_before_modifier>obj.modifiers.len()||!b.strength.is_finite()) {
+                return Err(bad("Invalid lattice modifier binding/order"))
+            }
+        }
+
         let world:BTreeSet<_>=demand.world_meshes.union(&demand.spatial_indexes).copied().collect();
         let locals:BTreeSet<_>=world.union(&demand.local_meshes).copied().collect();
         if locals.iter().any(|id|!scene.objects.contains_key(id)){return Err(bad("Demand includes nonexistent object"))}
@@ -155,8 +195,15 @@ impl FrameRuntime {
                 sources.insert(obj.mesh_id,&obj.source_mesh);
                 topology.insert(source_key,BTreeSet::new());
                 if locals.contains(&id){
-                    topology.insert(FrameKey::Local(id),BTreeSet::from([source_key]));
-                    signatures.insert(FrameKey::Local(id),encode(&obj.modifiers)?);
+                    let bindings=deforms.bindings.get(&id).map(Vec::as_slice).unwrap_or_default();
+                    let mut deps=BTreeSet::from([source_key]);
+                    if !bindings.is_empty(){
+                        deps.insert(FrameKey::Matrix(id));
+                        for b in bindings{deps.insert(FrameKey::Matrix(b.lattice));}
+                    }
+                    topology.insert(FrameKey::Local(id),deps);
+                    let context:Vec<_>=bindings.iter().map(|b|(b,&deforms.lattices[&b.lattice])).collect();
+                    signatures.insert(FrameKey::Local(id),encode(&(&obj.modifiers,context))?);
                 }
             }
             let t=sample_track(options.tracks.get(&id).map(Vec::as_slice).unwrap_or_default(),scene.frame)?.unwrap_or(obj.transform);
@@ -188,8 +235,45 @@ impl FrameRuntime {
                 FrameKey::Local(id)=>{
                     let obj=&scene.objects[&id];
                     let mut current=get_mesh(FrameKey::Source(obj.mesh_id))?.clone();
-                    for entry in obj.modifiers.iter().filter(|m|m.enabled) {
-                        current=Arc::new(entry.spec.evaluate(&current).0);
+                    let bindings=deforms.bindings.get(&id).map(Vec::as_slice).unwrap_or_default();
+                    if !bindings.is_empty()&&current.shape_keys.iter().any(|k|k.value!=0.0){
+                        return Err(bad("Active shape-key evaluation before lattice requires explicit animation context"))
+                    }
+                    let mut cursor=0;
+                    for i in 0..=obj.modifiers.len(){
+                        while let Some(b)=bindings.get(cursor).filter(|b|b.insert_before_modifier==i){
+                            let group=match b.vertex_group.as_ref().filter(|s|!s.is_empty()){
+                                Some(name)=>{
+                                    let mut groups=current.vertex_groups.iter().filter(|g|g.name==*name);
+                                    if let Some(g)=groups.next(){
+                                        if groups.next().is_some(){return Err(bad("Ambiguous lattice modifier group"))}
+                                        let mut weights=vec![0.;current.vertices.len()];
+                                        let mut seen=BTreeSet::new();
+                                        for &(v,w) in &g.weights{
+                                            if !seen.insert(v){return Err(bad("Duplicate lattice group vertex weight"))}
+                                            let value=weights.get_mut(v as usize).ok_or_else(||bad("Lattice group vertex index stale"))?;
+                                            *value=w as f64;
+                                        }
+                                        Some(weights)
+                                    }else{
+                                        // Real BKE lattice modifier: nonexistent named group is
+                                        // unrestricted, including with invert enabled; existing
+                                        // sparse group has zero for unassigned vertices.
+                                        None
+                                    }
+                                }
+                                None=>None,
+                            };
+                            let owner=get_matrix(FrameKey::Matrix(b.lattice))?;
+                            let target=get_matrix(FrameKey::Matrix(id))?;
+                            let evaluated=deforms.lattices[&b.lattice].deform(&current.vertices,target,owner,b.strength,group.as_deref(),b.invert_vertex_group)?;
+                            let mut next=(*current).clone();
+                            next.vertices=evaluated;next.recompute_normals();next.analytical_source=None;
+                            current=Arc::new(next);cursor+=1;
+                        }
+                        if let Some(entry)=obj.modifiers.get(i).filter(|m|m.enabled){
+                            current=Arc::new(entry.spec.evaluate(&current).0);
+                        }
                     }
                     if current.vertices.iter().flatten().any(|v|!v.is_finite())||
                         current.faces.iter().flat_map(|f|&f.vertices).any(|&v|v as usize>=current.vertices.len())||

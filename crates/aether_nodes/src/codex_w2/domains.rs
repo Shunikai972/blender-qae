@@ -72,6 +72,20 @@ fn subset(m:&Mesh, d:Domain, keep: &[bool], mode:&str, constant:bool)->R<Mesh>{
     Ok(out)
 }
 
+fn list_field(m:&Mesh,d:Domain,p:&P,ty:Value)->R<Option<Vec<Value>>>{
+    let Some(V::List{element,values})=p.get("Value")else{return Ok(None);};
+    use crate::ListElementKind as K;
+    let kind=match ty{Value::Bool(_)=>K::Bool,Value::Int(_)=>K::Int,Value::Float(_)=>K::Float,Value::Vector(_)=>K::Vec3};
+    if *element!=kind||values.len()!=n(m,d)||!p.contains_key("Domain"){return Err("explicit stored field list requires matching domain, size and element type");}
+    crate::w2_lists::validate(*element,values)?;
+    values.iter().map(|v|match v{
+        V::Bool(x)=>Ok(Value::Bool(*x)),
+        V::Int(x)=>Ok(Value::Int(i32::try_from(*x).map_err(|_|"int32 field value overflow")?)),
+        V::Float(x)if (*x as f32).is_finite()=>Ok(Value::Float(*x as f32)),
+        V::Vec3(x)if x.iter().all(|v|(*v as f32).is_finite())=>Ok(Value::Vector(x.map(|v|v as f32))),
+        _=>Err("invalid explicit stored field list value")
+    }).collect::<R<Vec<_>>>().map(Some)
+}
 fn store(m:&Mesh,p:&P)->R<Mesh>{
     let d=domain(p,Domain::Point)?;
     let name=text(p,"Name","attr")?;
@@ -81,9 +95,11 @@ fn store(m:&Mesh,p:&P)->R<Mesh>{
     let ty=match text(p,"Data Type",match value{Some(V::Int(_))=>"INT",Some(V::Bool(_))=>"BOOLEAN",Some(V::Vec3(_))=>"FLOAT_VECTOR",_=>"FLOAT"})?{
         "FLOAT"=>Value::Float(0.),"INT"=>Value::Int(0),"BOOLEAN"=>Value::Bool(false),"FLOAT_VECTOR"=>Value::Vector([0.;3]),_=>return Err("unsupported attribute storage type")
     };
+    let explicit=list_field(m,d,p,ty)?;
+    if explicit.is_some()&&m.vertices.is_empty()&&m.edges.is_empty()&&m.faces.is_empty(){return Ok(m.clone());}
     let ctx=Context::new(m).ok_or("invalid mesh")?;
     let select=mask(m,d,p)?;
-    let values=ctx.evaluate(&expr(value,ty,ty)?,d).ok_or("invalid value field")?.values;
+    let values=match explicit{Some(v)=>v,None=>ctx.evaluate(&expr(value,ty,ty)?,d).ok_or("invalid value field")?.values};
     let mut prior=ctx.evaluate(&Expr::NamedTyped(name.into(),ty),d).ok_or("invalid previous attribute")?.values;
     for ((slot,v),yes) in prior.iter_mut().zip(values).zip(select){if yes{*slot=v;}}
     let mut out=m.clone();out.custom_attributes.retain(|a|a.name!=name);

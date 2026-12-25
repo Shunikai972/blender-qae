@@ -324,9 +324,16 @@
       "evidence": "Native optimization equivalence only: every first-match struct/property pointer and property order checked across 4012 structs/76856 generated RNA properties; all 5 RNA lib tests green (one new). Unknown IDs, inheritance, nonfinite and fractional numeric checks remain. Same-native debug direct lookup median 189.5356ms vs 0.4064ms for 771 queries, 466.377x; cold index+257 queries 67.1563ms. Not Blender performance or added callbacks.",
       "next": "MCP caller integration regression under A6 later; broader pointers, dynamic array shapes and enum flags remain unproven.",
       "native_equivalence": "EXACT (entire generated registry first matches and declaration order); not Blender callback parity"
+    },
+    {
+      "id": "scene.lattice_cross_object_depsgraph",
+      "track": "P1",
+      "status": "NUMERICAL_MATCH",
+      "evidence": "R9 actual Blender 90/90 groups, 2700 scalar, max4.326125e-7 <=3e-6 (original36/1080, holdout54/1620). Independent owner animation + target parent + Array before/after, real sparse vertex group/invert, missing group unrestricted with invert ignored, actual control mutation and shared source; native COW/failed frame rollback validated. Explicit FrameDeformOptions, not arbitrary modifier/GN or active shape-key animation.",
+      "next": "MCP explicit context adoption A6, cross-object multiple lattice owner/relative group stages, full shape-key/animation evaluation and lattice datablock persistence separate."
     }
   ],
-  "updated": "2026-12-25T03:25:25.490503+00:00",
+  "updated": "2026-12-25T03:38:55.166700+00:00",
   "rust_tests": 39,
   "differentials": {
     "frame": {
@@ -453,6 +460,26 @@
       "numeric_max_abs": 1.6109537637198912e-07,
       "max_native_world_delta": 4.440892098500626e-16,
       "max_reload_delta": 0.0
+    },
+    "cross_lattice_R9": {
+      "passed": 90,
+      "failed": 0,
+      "scalar_values": 2700,
+      "original": {
+        "passed": 36,
+        "failed": 0,
+        "scalars": 1080,
+        "max_abs": 4.326124525277919e-07
+      },
+      "holdouts": {
+        "passed": 54,
+        "failed": 0,
+        "scalars": 1620,
+        "max_abs": 2.996066541527398e-07
+      },
+      "max_abs": 4.326124525277919e-07,
+      "report": "mapping/codex_w2_cross_lattice_report.json",
+      "scope": "actual Blender world/local mesh arrays and shared control mesh positions, not all modifier stacks"
     }
   },
   "cross_lane_rna_mcp": {
@@ -519,6 +546,19 @@
       "crates/aether_scene/examples/codex_w2_frame_document.rs": "5d594c96fbe1ded53aa172a33a2efc1e811cf93e6d5d9ff85e3621dd04f5fc42",
       "tests/differential/verify_codex_w2_core_frame_document.py": "72b5fc3a82626c6df518ebdb9532c31fe4b97b22ea42328fed1850b13507360f",
       "target/codex_w2_core/debug/examples/codex_w2_frame_document.exe": "367ab88052116801a345d2b4adc3cc3f96762fec660c9dfb064d516f712d012f"
+    }
+  },
+  "R9_targeted_replay": {
+    "rust_tests": 15,
+    "failed": 0,
+    "new_native_tests": 0,
+    "scope": "aether_scene codex_w2_datablocks repeat prior R8 tests; extra compiled example has native invariant assertions",
+    "example_build": "RC0 (initial example compile failed only invalid leading-dot Rust literals corrected; production scene tests RC0 at once)",
+    "hashes": {
+      "crates/aether_scene/src/frame.rs": "0aef3428658ca5acd927a3bfba18fe0461febfac4ae084f59880ac5b10c046ed",
+      "crates/aether_scene/examples/codex_w2_cross_lattice.rs": "c6673c6d7397741bdea0ea742257da2cbf0c05f4e3d2dcb4f8c2d8e4983db1ef",
+      "tests/differential/verify_codex_w2_core_cross_lattice.py": "bf7cc4e36a73d433684214c23687ae1af868fe7bb7ef08da5590658f39260167",
+      "target/codex_w2_core/debug/examples/codex_w2_cross_lattice.exe": "b23b5fa6f828241a5d0b4ee78ab4e30b95b8106c4290c5d666c01bef59d4a5f0"
     }
   }
 }

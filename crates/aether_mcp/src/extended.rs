@@ -17,7 +17,7 @@ use aether_modifiers::apply_shrinkwrap_nearest;
 use aether_physics::{ClothSimulation, ForceField};
 use aether_python::parse_safe_bpy_script;
 use aether_render::{draw_workbench_wireframe, pick_pixel, render_multipass, Camera, Light, LightKind, RenderObject};
-use aether_rigging::{apply_constraint, diagnose_deformation, eval_driver_expr, Armature, Bone, ConstraintSpec, PoseTransform, SkinningMethod};
+use aether_rigging::{diagnose_deformation, eval_driver_expr, Armature, Bone, PoseTransform, SkinningMethod};
 use std::collections::BTreeMap;
 use aether_sculpt::{apply_sculpt_stroke, BrushFalloff, SculptBrush, SculptStrokeParams};
 use aether_sequencer::{SequenceTimeline, Strip, StripKind};
@@ -541,26 +541,14 @@ pub fn dispatch_extended_tool(engine: &mut AetherEngine, name: &str, args: &Valu
         "rig.apply_constraint" => {
             match req_s(args, "object") {
                 Ok(o) => {
-                    let kind = args.get("kind").and_then(|v| v.as_str()).unwrap_or("FLOOR").to_ascii_uppercase();
-                    if kind=="TRACK_TO" { return Some(crate::ops_codex_w2_track_to::apply(engine,&o,args)); }
-                    let inf = args.get("influence").and_then(|v| v.as_f64()).unwrap_or(1.0);
-                    let cst = match kind.as_str() {
-                        "COPY_LOCATION" => ConstraintSpec::CopyLocation { target_loc: opt_v3(args, "target_location").unwrap_or([0.0; 3]), use_axis: [true, true, true], influence: inf },
-                        "COPY_SCALE" => ConstraintSpec::CopyScale { target_scale: opt_v3(args, "target_scale").unwrap_or([1.0; 3]), use_axis: [true, true, true], influence: inf },
-                        "LIMIT_LOCATION" => ConstraintSpec::LimitLocation { min: [Some(-5.0), Some(-5.0), Some(0.0)], max: [Some(5.0), Some(5.0), Some(5.0)], influence: inf },
-                        _ => ConstraintSpec::Floor { height_z: args.get("height_z").and_then(|v| v.as_f64()).unwrap_or(0.0), offset: args.get("offset").and_then(|v| v.as_f64()).unwrap_or(0.0), influence: inf },
+                    let kind=match args.get("kind").and_then(Value::as_str) {
+                        Some(k) if !k.is_empty()=>k.to_ascii_uppercase(),
+                        _=>return Some(Err(AetherError::InvalidInput("Explicit checked constraint kind required; no implicit Floor".into()))),
                     };
-                    match engine.scene.find_by_name_mut(&o) {
-                        Some(obj) => {
-                            obj.transform = apply_constraint(obj.transform, &cst);
-                            let tr = obj.transform;
-                            engine.scene.bump_revision(format!("rig.apply_constraint {kind} '{o}'"));
-                            Ok(json!({ "object": o, "constraint": kind, "transform": tr, "backend": "rust_native" }))
-                        }
-                        None => Err(AetherError::NotFound(format!("Object '{o}'"))),
-                    }
+                    if kind=="TRACK_TO" { return Some(crate::ops_codex_w2_track_to::apply(engine,&o,args)); }
+                    crate::ops_codex_w2_copy_limits::apply(engine,&o,&kind,args)
                 }
-                Err(e) => Err(e),
+                Err(e)=>Err(e),
             }
         }
         "rig.eval_driver" => {
@@ -922,7 +910,25 @@ pub fn extended_tool_specs() -> Vec<crate::ToolSpec> {
         t("rna.properties", "RNA", "Return typed Blender 5.2.2 LTS RNA property schemas (type, readonly, min, max, default, enum_items) for a core struct.", json!({"type":"object","required":["struct_id"],"properties":{"struct_id":{"type":"string"}}})),
         t("rna.validate_property", "RNA", "Validate a numeric or enum property value against Blender 5.2.2 LTS RNA hard_min/hard_max/enum_items constraints.", json!({"type":"object","required":["struct_id","property"],"properties":{"struct_id":{"type":"string"},"property":{"type":"string"},"number":{"type":"number"},"enum_item":{"type":"string"}}})),
         t("material.eval_shader", "MATERIALS", "Evaluate procedural ShaderPattern (checker/noise/voronoi) at a world position.", json!({"type":"object","properties":{"pattern":{"type":"string"},"scale":{"type":"number"},"position":{"type":"array"}}})),
-        t("rig.apply_constraint", "RIGGING", "Apply constraint to object transform; TRACK_TO uses checked unparented world TRS and explicit target object or position (one-time, not persistent binding).", json!({"type":"object","required":["object","kind"],"properties":{"object":{"type":"string"},"kind":{"type":"string"},"target_location":{"type":"array"},"target_object":{"type":"string"},"target_rotation_euler":{"type":"array"},"track_axis":{"enum":["TRACK_X","TRACK_Y","TRACK_Z","TRACK_NEGATIVE_X","TRACK_NEGATIVE_Y","TRACK_NEGATIVE_Z"]},"up_axis":{"enum":["UP_X","UP_Y","UP_Z"]},"use_target_z":{"type":"boolean"},"target_scale":{"type":"array"},"height_z":{"type":"number"},"offset":{"type":"number"},"influence":{"type":"number"}}})),
+        t("rig.apply_constraint", "RIGGING", "Checked one-shot unparented world positive TRS transform from explicit constraint kind/target. No persistent Blender stack, arbitrary parent spaces or implicit Floor fallback.", json!({
+            "type":"object","required":["object","kind"],"properties":{
+                "object":{"type":"string"},
+                "kind":{"enum":["TRACK_TO","COPY_LOCATION","COPY_SCALE","COPY_ROTATION","LIMIT_LOCATION","LIMIT_SCALE","LIMIT_DISTANCE","FLOOR"]},
+                "target_location":{"type":"array","minItems":3,"maxItems":3,"items":{"type":"number"}},"target_object":{"type":"string"},
+                "target_rotation_euler":{"type":"array","minItems":3,"maxItems":3,"items":{"type":"number"}},
+                "target_scale":{"type":"array","minItems":3,"maxItems":3,"items":{"type":"number"}},
+                "track_axis":{"enum":["TRACK_X","TRACK_Y","TRACK_Z","TRACK_NEGATIVE_X","TRACK_NEGATIVE_Y","TRACK_NEGATIVE_Z"]},
+                "up_axis":{"enum":["UP_X","UP_Y","UP_Z"]},"use_target_z":{"type":"boolean"},
+                "axes":{"type":"array","minItems":3,"maxItems":3,"items":{"type":"boolean"}},
+                "invert":{"type":"array","minItems":3,"maxItems":3,"items":{"type":"boolean"}},
+                "use_offset":{"type":"boolean"},"use_add":{"type":"boolean"},"use_make_uniform":{"type":"boolean"},"power":{"type":"number"},
+                "euler_order":{"enum":["XYZ","XZY","YXZ","YZX","ZXY","ZYX"]},
+                "mix_mode":{"enum":["REPLACE","ADD","BEFORE","AFTER","OFFSET"]},
+                "min":{"type":"array","minItems":3,"maxItems":3,"items":{"type":["number","null"]}},
+                "max":{"type":"array","minItems":3,"maxItems":3,"items":{"type":["number","null"]}},
+                "distance":{"type":"number","minimum":0},"limit_mode":{"enum":["LIMITDIST_INSIDE","LIMITDIST_OUTSIDE","LIMITDIST_ONSURFACE"]},
+                "height_z":{"type":"number"},"offset":{"type":"number"},"influence":{"type":"number","minimum":0,"maximum":1}
+            }})),
         t("rig.eval_driver", "RIGGING", "Evaluate safe arithmetic rigging driver expression (zero eval).", json!({"type":"object","required":["expression"],"properties":{"expression":{"type":"string"},"vars":{"type":"object"}}})),
         t("modifier.boolean", "MODIFIERS", "Execute pure-Rust BSP CSG Boolean (UNION/DIFFERENCE/INTERSECTION).", json!({"type":"object","required":["object_a","object_b","operation"],"properties":{"object_a":{"type":"string"},"object_b":{"type":"string"},"operation":{"type":"string"},"output_name":{"type":"string"}}})),
         t("modifier.shrinkwrap", "MODIFIERS", "Shrinkwrap object vertices onto nearest surface point of target.", json!({"type":"object","required":["object","target"],"properties":{"object":{"type":"string"},"target":{"type":"string"},"offset":{"type":"number"}}})),

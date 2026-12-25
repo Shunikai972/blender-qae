@@ -170,6 +170,7 @@ pub fn eval_blender_node(bl_idname: &str, inputs: &BTreeMap<String, CatalogValue
     if let Some(value) = crate::w2_lists::route(bl_idname, inputs) { return Some(value); }
     if let Some(value) = crate::w2_curve_fields::route(bl_idname, inputs) { return Some(value); }
     if let Some(value) = crate::w2_extrude::route(bl_idname, inputs) { return Some(value); }
+    if let Some(value) = crate::w2_primitives::route(bl_idname, inputs) { return Some(value); }
     if let Some(value) = crate::w2_mesh_ops::route(bl_idname, inputs) { return Some(value); }
     if let Some(value) = crate::w2_domains::route(bl_idname, inputs) { return Some(value); }
     if let Some(value) = crate::fields::mesh_fields::catalog(bl_idname, inputs) { return Some(value); }
@@ -412,34 +413,8 @@ pub fn eval_blender_node(bl_idname: &str, inputs: &BTreeMap<String, CatalogValue
         }
 
         // === GEOMETRY (core real operations + fallback typed geometry passthrough) ===
-        "GeometryNodeMeshCube" => CatalogValue::Geometry(Mesh::create_box("Cube", [f("SizeX", 1.0), f("SizeY", 1.0), f("SizeZ", 1.0)])),
         "GeometryNodeMeshUVSphere" | "GeometryNodeMeshIcoSphere" => CatalogValue::Geometry(Mesh::create_uv_sphere("Sphere", f("Radius", 1.0), 16, 12)),
         "GeometryNodeMeshCylinder" => CatalogValue::Geometry(Mesh::create_cylinder("Cylinder", f("Radius", 1.0), f("Depth", 2.0), i_in("Vertices", 16).clamp(3, 512) as u32)),
-        "GeometryNodeMeshGrid" => {
-            let sx = f("Size X", 2.0);
-            let sy = f("Size Y", 2.0);
-            let nx = i_in("Vertices X", 3).clamp(2, 128) as usize;
-            let ny = i_in("Vertices Y", 3).clamp(2, 128) as usize;
-            let mut verts = Vec::with_capacity(nx * ny);
-            for iy in 0..ny {
-                for ix in 0..nx {
-                    let x = (ix as f64 / (nx - 1) as f64 - 0.5) * sx;
-                    let y = (iy as f64 / (ny - 1) as f64 - 0.5) * sy;
-                    verts.push([x, y, 0.0]);
-                }
-            }
-            let mut faces = Vec::with_capacity((nx - 1) * (ny - 1));
-            for iy in 0..(ny - 1) {
-                for ix in 0..(nx - 1) {
-                    let a = (iy * nx + ix) as u32;
-                    let b = a + 1;
-                    let c = a + nx as u32 + 1;
-                    let d = a + nx as u32;
-                    faces.push(Face { vertices: vec![a, b, c, d], material_index: 0, smooth: false });
-                }
-            }
-            CatalogValue::Geometry(Mesh::new("Grid", verts, faces))
-        }
         "GeometryNodeMeshCone" => {
             let r_bot = f("Radius Bottom", 1.0).max(0.0);
             let r_top = f("Radius Top", 0.0).max(0.0);
@@ -582,13 +557,6 @@ pub fn eval_blender_node(bl_idname: &str, inputs: &BTreeMap<String, CatalogValue
             } else {
                 CatalogValue::Geometry(Mesh::new(m.name, vec![], vec![]))
             }
-        }
-        "GeometryNodeMeshLine" => {
-            let n = i_in("Count", 4).max(1) as usize;
-            let verts: Vec<[f64; 3]> = (0..n).map(|i| [0.0, 0.0, i as f64]).collect();
-            let mut m = Mesh::new("Line", verts, vec![]);
-            m.edges = (0..n.saturating_sub(1)).map(|i| [i as u32, (i + 1) as u32]).collect();
-            CatalogValue::Geometry(m)
         }
         "GeometryNodeCurvePrimitiveLine" => {
             let a = v_in("Start", [0.0; 3]);
@@ -826,7 +794,7 @@ pub fn eval_blender_node(bl_idname: &str, inputs: &BTreeMap<String, CatalogValue
         }
         "GeometryNodeIsViewport" => CatalogValue::Bool(false),
         "GeometryNodeInputSceneTime" => CatalogValue::Float(f("Frame", 1.0) / f("FPS", 24.0).max(1e-6)),
-        "GeometryNodeMeshCircle" | "GeometryNodeCurvePrimitiveCircle" => {
+        "GeometryNodeCurvePrimitiveCircle" => {
             let n = i_in("Vertices", 16).max(3) as usize;
             let r = f("Radius", 1.0);
             let verts: Vec<[f64; 3]> = (0..n).map(|i| { let a = i as f64 * std::f64::consts::TAU / n as f64; [r * a.cos(), r * a.sin(), 0.0] }).collect();

@@ -182,3 +182,22 @@ Ledger : deux entrées de brosse progressent UNTESTED vers PARTIAL avec bancs nu
 | Relax Slide EXPAND | NUMERICAL_MATCH | 3,16731491e-9 |
 
 `mapping/codex_w2_geometry_rotate_topology.json`. Le premier probe Twist avec `override_location=True` ne tourne pratiquement pas même si FINISHED : source PaintStroke::exec recalcule chaque location par rayon et peut sauter les misses. Ce cas est conservé CONTEXT_REQUIRED. Les positifs utilisent `override_location=False` pour rejouer positions de surface connues et écran/mouse events indépendants ; référence Blender et geste non synthétiques. Pas de parité complète du viewport, PBVH, alt-smooth relax ou symétrie arbitraire revendiquée. Le ledger marque ROTATE et TOPOLOGY PARTIAL au niveau global de leurs types ; signatures remises A6 pour validation intégrée.
+
+## W2-8 - Layer state, persistent base et reset
+
+**62/62 tests Rust** : 11 BMesh, 22 geometry, 16 modifiers, 13 sculpt ; all-targets --locked, exemple plus tests historiques liés RC0. Le seul nouveau noyau est `aether_sculpt::layer_w2::LayerState` (base des positions et normales explicites, displacement par sommet, état persistant ou local stroke). Pour les facteurs explicites incluant masque, accumulateur d += facteur × bstrength × (1,05 - |d|), clamp [-1+mask,1-mask]. Position courante déplacée vers base + normal × hauteur × d, avec facteur appliqué de nouveau. Invert avec persistent base : d réduit vers zéro, selon la formule Blender. Les données invalides/stale topology ne commettent pas de mutation.
+
+Banc réel asset Layer type LAYER, pleine pression, rayon constant et masque. Nonpersistent 1 et 3 dabs ; persistent `bpy.ops.sculpt.set_persistent_base`, 2 dabs puis deux strokes distincts, le dernier mode INVERT. Positions et attr Blender `.sculpt_persistent_disp` comparées :
+
+| Cas | Statut | Erreur coordonnée max | Erreur attr d |
+|---|---|---:|---:|
+| one | NUMERICAL_MATCH | 7,45058057e-10 | n/a |
+| three | NUMERICAL_MATCH | 7,45058057e-10 | n/a |
+| layer_hold_reset hauteur 0,008 | NUMERICAL_MATCH | 7,45058057e-10 | 2,61581421e-8 |
+| large_persistent_context hauteur 0,08 | PARTIAL | 0,0118125007 | 0,147656236 |
+
+`mapping/codex_w2_geometry_layer.json`. Le cas grande hauteur native donne encore un déplacement/reset ; Blender retourne FINISHED mais les 2e/3e strokes ne modifient ni les positions ni l'attr. Réapplication après retour mode Object/undo et save/reopen de fichier temporaire n'a pas résolu le contexte. Un essai avec mise à jour des matrices du viewport a crashé Blender background code 3221225477. La fixture positive de petite hauteur est un autre contexte, non un assouplissement du seuil ou une modification de la sortie du cas grand. Ces résultats ne prouvent pas le comportement persistent arbitraire, la sélection via viewport ni autres backends PBVH. Le type LAYER reste PARTIAL au niveau global.
+
+Nudge/Thumb : sondes de référence réelles séparées `mapping/codex_w2_geometry_nudge_thumb_context.json`, 2 CONTEXT_REQUIRED, aucun Rust implémenté ni pass. Les assets Nudge et Thumb produisent un déplacement, mais le delta tangent prévu depuis la projection publique bpy_extras indépendante dans ce viewport headless donne un écart 1,82390213e-4 (probable état matrices/cache projection, diagnostic non démontré). Pas de récupération du delta par fit de la sortie ; les signatures/cas nécessitent contexte ray de l'éditeur réellement équivalent. Ledger conserve explicitement les deux statuts.
+
+Signatures Layer persistent remises A6 pour futur test intégration ; cette suite est une preuve de noyau numérique, pas de routage MCP complet.

@@ -8,7 +8,7 @@ def reference():
     import bpy
     assert bpy.app.version==(5,2,2) and bpy.app.build_hash.decode().startswith("d13f752e3b9c")
     cases=[];out={}
-    for mode in ["before","after"]:
+    for mode in ["before","after","missing","missing_invert","real_invert"]:
         bpy.ops.wm.read_factory_settings(use_empty=True);s=bpy.context.scene
         latt=bpy.data.lattices.new("Data");lo=bpy.data.objects.new("Lattice",latt);s.collection.objects.link(lo)
         latt.points_u=3;latt.points_v=2;latt.points_w=4
@@ -30,12 +30,13 @@ def reference():
             m=ob.modifiers.new("Array","ARRAY");m.count=2;m.use_relative_offset=False;m.use_constant_offset=True;m.constant_offset_displace=(1.1,-.2,.3)
         def modlat():
             m=ob.modifiers.new("Lattice","LATTICE");m.object=lo;m.strength=.65
-            if mode=="before":
+            if mode!="after":
                 g=ob.vertex_groups.new(name="Weights")
                 for i,w in enumerate([0,.25,.5,.75,1,.4]):g.add([i],w,"REPLACE")
-                m.vertex_group=g.name
+                m.vertex_group="Missing" if mode.startswith("missing") else g.name
+                m.invert_vertex_group=mode.endswith("invert")
             return m
-        if mode=="before":m=modlat();arr()
+        if mode!="after":m=modlat();arr()
         else:arr();m=modlat()
         def trs(o):return dict(location=list(o.location),rotation_euler=list(o.rotation_euler),scale=list(o.scale))
         start=trs(lo);lo.keyframe_insert(data_path="location",frame=1);lo.location=(.8,.1,-.2);end=trs(lo);lo.keyframe_insert(data_path="location",frame=11)
@@ -54,7 +55,7 @@ def reference():
             dg=bpy.context.evaluated_depsgraph_get();ev=ob.evaluated_get(dg);me=ev.to_mesh()
             k=f"{mode}.{i}";out[k+".local"]=[list(v.co) for v in me.vertices];out[k+".world"]=[list(ev.matrix_world @ v.co) for v in me.vertices];ev.to_mesh_clear()
             ctl=independent.evaluated_get(dg);me=ctl.to_mesh();out[k+".control"]=[list(ctl.matrix_world @ v.co) for v in me.vertices];ctl.to_mesh_clear()
-        cases.append(dict(id=mode,mesh=raw,target=trs(ob),parent=trs(parent),owner=start,owner_end=end,lattice=initial,mutated=lattice(),before_array=mode=="before",group=m.vertex_group or None,strength=m.strength))
+        cases.append(dict(id=mode,mesh=raw,target=trs(ob),parent=trs(parent),owner=start,owner_end=end,lattice=initial,mutated=lattice(),before_array=mode!="after",group=m.vertex_group or None,invert=m.invert_vertex_group,strength=m.strength))
     print("CODEX_W2_CROSS_LATTICE="+json.dumps(dict(cases=cases,expected=out),allow_nan=False))
 def main():
     parser=argparse.ArgumentParser();parser.add_argument("--reference-only",action="store_true");args=parser.parse_args()
@@ -67,7 +68,7 @@ def main():
     for k,expected in ref["expected"].items():
         got=actual[k]
         error=max(abs(x-y) for a,b in zip(expected,got) for x,y in zip(a,b))
-        ok=len(expected)==len(got) and error<=3e-6
+        ok=len(expected)==len(got) and all(len(a)==len(b)==3 for a,b in zip(expected,got)) and error<=3e-6
         checks.append(dict(id=k,status="NUMERICAL_MATCH" if ok else "FAILED",expected=expected,actual=got,max_abs=error));print(k,error,"PASS" if ok else "FAIL")
     result=dict(reference="Blender 5.2.2 d13f752e3b9c",checks=checks,passed=sum(c["status"]=="NUMERICAL_MATCH" for c in checks),failed=sum(c["status"]=="FAILED" for c in checks),atol=3e-6)
     (ROOT/"mapping/codex_w2_cross_lattice_report.json").write_text(json.dumps(result,indent=2),encoding="utf-8")

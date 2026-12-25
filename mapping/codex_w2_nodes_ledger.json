@@ -16,8 +16,8 @@
       "UNTESTED": 1
     },
     "GEOMETRY": {
-      "PARTIAL": 65,
-      "UNTESTED": 192,
+      "PARTIAL": 69,
+      "UNTESTED": 188,
       "CONTEXT_REQUIRED": 9
     },
     "INTERNAL": {
@@ -7884,11 +7884,62 @@
     {
       "bl_idname": "GeometryNodeMeshCircle",
       "category": "GEOMETRY",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "owner": "A3",
       "prior_geometry_scope_status": null,
-      "prior_evidence": [],
-      "next_experiment": "Create graph with real input/output connections and nondefault parameters; compare complete actual output against native API."
+      "prior_evidence": [
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "circle.NONE.five",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "circle.NONE.tri",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "circle.NONE.zero",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "circle.NGON.five",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "circle.NGON.tri",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "circle.NGON.zero",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "circle.TRIANGLE_FAN.five",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "circle.TRIANGLE_FAN.tri",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "circle.TRIANGLE_FAN.zero",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "circle.invalid_count",
+          "status": "EXACT_MATCH"
+        }
+      ],
+      "next_experiment": "Test additional modes, socket/domain types and degenerate cases; current tests cover cited cases only."
     },
     {
       "bl_idname": "GeometryNodeMeshCone",
@@ -7902,11 +7953,72 @@
     {
       "bl_idname": "GeometryNodeMeshCube",
       "category": "GEOMETRY",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "owner": "A3",
       "prior_geometry_scope_status": null,
-      "prior_evidence": [],
-      "next_experiment": "Create graph with real input/output connections and nondefault parameters; compare complete actual output against native API."
+      "prior_evidence": [
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "cube.default",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "cube.subdiv",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "cube.asymmetric",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "cube.xy",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "cube.xz",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "cube.yz",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "cube.line_x",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "cube.line_y",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "cube.line_z",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "cube.point",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "cube.zero_size",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "cube.zero_count",
+          "status": "EXACT_MATCH"
+        }
+      ],
+      "next_experiment": "Test additional modes, socket/domain types and degenerate cases; current tests cover cited cases only."
     },
     {
       "bl_idname": "GeometryNodeMeshCylinder",
@@ -7929,11 +8041,47 @@
     {
       "bl_idname": "GeometryNodeMeshGrid",
       "category": "GEOMETRY",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "owner": "A3",
       "prior_geometry_scope_status": null,
-      "prior_evidence": [],
-      "next_experiment": "Create graph with real input/output connections and nondefault parameters; compare complete actual output against native API."
+      "prior_evidence": [
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "grid.default",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "grid.rect",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "grid.line_y",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "grid.line_x",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "grid.point",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "grid.zero_size",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "grid.zero_count",
+          "status": "EXACT_MATCH"
+        }
+      ],
+      "next_experiment": "Test additional modes, socket/domain types and degenerate cases; current tests cover cited cases only."
     },
     {
       "bl_idname": "GeometryNodeMeshIcoSphere",
@@ -7947,11 +8095,57 @@
     {
       "bl_idname": "GeometryNodeMeshLine",
       "category": "GEOMETRY",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "owner": "A3",
       "prior_geometry_scope_status": null,
-      "prior_evidence": [],
-      "next_experiment": "Create graph with real input/output connections and nondefault parameters; compare complete actual output against native API."
+      "prior_evidence": [
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "line.defaults",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "line.offset",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "line.offset.single",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "line.zero_count",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "line.end_total",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "line.end_single",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "line.end_resolution",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "line.end_zero_length",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "line.resolution_clamp",
+          "status": "EXACT_MATCH"
+        }
+      ],
+      "next_experiment": "Test additional modes, socket/domain types and degenerate cases; current tests cover cited cases only."
     },
     {
       "bl_idname": "GeometryNodeMeshToCurve",
@@ -9954,6 +10148,101 @@
           "report": "codex_w2_nodes_parity_report.json",
           "case": "store.field.adapt",
           "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "grid.default",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "grid.rect",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "grid.line_y",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "grid.line_x",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "grid.point",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "grid.zero_size",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "grid.zero_count",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "cube.default",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "cube.subdiv",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "cube.asymmetric",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "cube.xy",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "cube.xz",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "cube.yz",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "cube.line_x",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "cube.line_y",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "cube.line_z",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "cube.point",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "cube.zero_size",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r9_primitives_parity_report.json",
+          "case": "cube.zero_count",
+          "status": "EXACT_MATCH"
         }
       ],
       "next_experiment": "Test additional modes, socket/domain types and degenerate cases; current tests cover cited cases only."

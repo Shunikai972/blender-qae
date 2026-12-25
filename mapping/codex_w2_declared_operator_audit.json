@@ -81,8 +81,9 @@
     "world": 2
   },
   "statuses": {
-    "UNTESTED": 2175,
-    "PARTIAL": 15
+    "UNTESTED": 2174,
+    "PARTIAL": 15,
+    "CONTEXT_REQUIRED": 1
   },
   "operators": [
     {
@@ -4301,11 +4302,11 @@
       "certainty": "Actual whole POLY stroke duplicate operation on native explicit drawing store compared to Blender; no unsupported selection/context parity claims.",
       "proof": {
         "report": "mapping/codex_w2_gp_parity_report.json",
-        "report_sha256": "2ea8c062273018af300ac4045d2b25481ca97ccdcd167d3359358e20e316071f",
+        "report_sha256": "90552a697c7e50a035ad5e1c686d9a4fe9ddadf704487d24c82b628a1f136ff2",
         "case_ids": [
           "duplicate_only"
         ],
-        "native_binary_sha256": "9299b04bce4cb50b88f0146e9eb17d92ad1b561bba1b416c7c14000f40063407"
+        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894"
       },
       "finding": "FORMER_EMPTY_SELECTION_COPIED_ALL_AND_NO_SELECTION_UPDATE",
       "detail": "R5 routes explicit frame context, clone selected strokes preserving attrs, deselect originals and select copies. No-op preserves history."
@@ -5753,11 +5754,11 @@
       "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
       "proof": {
         "report": "mapping/codex_w2_checked_geom_mcp_parity_report.json",
-        "report_sha256": "bbf76175629954ec7a4a60dded1c0fb1b1c09d06007de3ffebd4b2ac26b90096",
+        "report_sha256": "b48d61559753a27ae119d2fa6196b8c7feba974ad56bbb9fe6e2ef815f770342",
         "case_ids": [
           "bisect"
         ],
-        "native_binary_sha256": "9299b04bce4cb50b88f0146e9eb17d92ad1b561bba1b416c7c14000f40063407"
+        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894"
       },
       "certainty": "Actual bpy numeric mesh/transform operator, source topology/positions/selected vertex and edge coordinates compared, native explicit edit selection and atomic generation.",
       "detail": "Former generic/fake result replaced by explicit checked A1 mesh preview, no mouse projection."
@@ -6229,11 +6230,11 @@
       "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
       "proof": {
         "report": "mapping/codex_w2_checked_geom_mcp_parity_report.json",
-        "report_sha256": "bbf76175629954ec7a4a60dded1c0fb1b1c09d06007de3ffebd4b2ac26b90096",
+        "report_sha256": "b48d61559753a27ae119d2fa6196b8c7feba974ad56bbb9fe6e2ef815f770342",
         "case_ids": [
           "loopcut"
         ],
-        "native_binary_sha256": "9299b04bce4cb50b88f0146e9eb17d92ad1b561bba1b416c7c14000f40063407"
+        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894"
       },
       "certainty": "Actual bpy numeric mesh/transform operator, source topology/positions/selected vertex and edge coordinates compared, native explicit edit selection and atomic generation.",
       "detail": "Former generic/fake result replaced by explicit checked A1 mesh preview, no mouse projection."
@@ -6246,11 +6247,11 @@
       "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
       "proof": {
         "report": "mapping/codex_w2_checked_geom_mcp_parity_report.json",
-        "report_sha256": "bbf76175629954ec7a4a60dded1c0fb1b1c09d06007de3ffebd4b2ac26b90096",
+        "report_sha256": "b48d61559753a27ae119d2fa6196b8c7feba974ad56bbb9fe6e2ef815f770342",
         "case_ids": [
           "loopcut_slide"
         ],
-        "native_binary_sha256": "9299b04bce4cb50b88f0146e9eb17d92ad1b561bba1b416c7c14000f40063407"
+        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894"
       },
       "certainty": "Actual bpy numeric mesh/transform operator, source topology/positions/selected vertex and edge coordinates compared, native explicit edit selection and atomic generation.",
       "detail": "Former generic/fake result replaced by explicit checked A1 mesh preview, no mouse projection. Only loopcut macro with explicit zero slide; nonzero mouse/rail macro unknown."
@@ -8084,7 +8085,7 @@
       "detail": "Current dispatch returns node_count only; historical wave97 test asserts count, not actual node selection. Requires selected flags for active node tree and undo.",
       "proof": {
         "report": "mapping/codex_w2_selection_parity_report.json",
-        "report_sha256": "abecfd45060ac7f871b9b6ed49b4dbc002bac7740ba07a8ed9e3876322771ae8",
+        "report_sha256": "02ee5f2d67de301ab6f5badb75cfcec05c79812057c5cdd0fa8728cc4cd304c2",
         "case_ids": [
           "node_select",
           "node_deselect",
@@ -8093,7 +8094,7 @@
           "node_toggle_empty",
           "node_noop"
         ],
-        "native_binary_sha256": "9299b04bce4cb50b88f0146e9eb17d92ad1b561bba1b416c7c14000f40063407"
+        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894"
       }
     },
     {
@@ -8358,9 +8359,20 @@
     {
       "id": "object.constraint_add",
       "module": "object",
-      "status": "UNTESTED",
+      "status": "CONTEXT_REQUIRED",
       "historical_description": "IMPLEMENTED",
-      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2."
+      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
+      "finding": "Historical direct MCP alias was a one-shot transform change, not the persistent object constraint datablock Blender creates; now explicit fail-closed and audit UNSUPPORTED. Actual Blender creates target=None COPY_LOCATION stack entry with unchanged world matrix.",
+      "proof": {
+        "report": "mapping/codex_w2_copy_limits_r9_mcp_parity_report.json",
+        "report_sha256": "376dfef0f87d63f0542480f173b8795693d9861ed82316bea01015b9574ea6d3",
+        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894",
+        "section": "persistent_constraint_gap",
+        "status": "FAIL_CLOSED_GAP",
+        "declared_route_verified": false
+      },
+      "next_action": "A2 canonical Scene ObjectConstraintRecord ordered COPY_LOCATION stack, stable ConstraintId, dependency graph evaluation and mutation APIs with A6 operator MCP actual tests; then controlled promotion, no side table.",
+      "limitations": "Native rejection safety/truthfulness proof only, not a Blender operation match."
     },
     {
       "id": "object.constraint_add_with_targets",
@@ -8651,13 +8663,13 @@
       "certainty": "Proven exact explicit-context mutations and native undo/reply status; untested UI contexts remain.",
       "proof": {
         "report": "mapping/codex_w2_selection_parity_report.json",
-        "report_sha256": "abecfd45060ac7f871b9b6ed49b4dbc002bac7740ba07a8ed9e3876322771ae8",
+        "report_sha256": "02ee5f2d67de301ab6f5badb75cfcec05c79812057c5cdd0fa8728cc4cd304c2",
         "case_ids": [
           "reveal_select",
           "reveal_without_select",
           "reveal_no_hidden"
         ],
-        "native_binary_sha256": "9299b04bce4cb50b88f0146e9eb17d92ad1b561bba1b416c7c14000f40063407"
+        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894"
       }
     },
     {
@@ -8676,13 +8688,13 @@
       "detail": "Current dispatch obtains object and returns requested hidden flag without updating actual hidden state. Verify selected/unselected visibility and undo against Blender.",
       "proof": {
         "report": "mapping/codex_w2_selection_parity_report.json",
-        "report_sha256": "abecfd45060ac7f871b9b6ed49b4dbc002bac7740ba07a8ed9e3876322771ae8",
+        "report_sha256": "02ee5f2d67de301ab6f5badb75cfcec05c79812057c5cdd0fa8728cc4cd304c2",
         "case_ids": [
           "hide_selected",
           "hide_unselected",
           "hide_no_selection"
         ],
-        "native_binary_sha256": "9299b04bce4cb50b88f0146e9eb17d92ad1b561bba1b416c7c14000f40063407"
+        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894"
       }
     },
     {
@@ -9359,7 +9371,7 @@
       "detail": "Current dispatch returns object_count; does not mutate object selection. Verify selected IDs under SELECT/DESELECT/INVERT/TOGGLE and hidden/active handling.",
       "proof": {
         "report": "mapping/codex_w2_selection_parity_report.json",
-        "report_sha256": "abecfd45060ac7f871b9b6ed49b4dbc002bac7740ba07a8ed9e3876322771ae8",
+        "report_sha256": "02ee5f2d67de301ab6f5badb75cfcec05c79812057c5cdd0fa8728cc4cd304c2",
         "case_ids": [
           "object_select",
           "object_deselect",
@@ -9369,7 +9381,7 @@
           "object_cancel_already_selected",
           "object_no_visible"
         ],
-        "native_binary_sha256": "9299b04bce4cb50b88f0146e9eb17d92ad1b561bba1b416c7c14000f40063407"
+        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894"
       }
     },
     {
@@ -12432,13 +12444,13 @@
       "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
       "proof": {
         "report": "mapping/codex_w2_checked_geom_mcp_parity_report.json",
-        "report_sha256": "bbf76175629954ec7a4a60dded1c0fb1b1c09d06007de3ffebd4b2ac26b90096",
+        "report_sha256": "b48d61559753a27ae119d2fa6196b8c7feba974ad56bbb9fe6e2ef815f770342",
         "case_ids": [
           "resolution4",
           "resolution8",
           "resolution12"
         ],
-        "native_binary_sha256": "9299b04bce4cb50b88f0146e9eb17d92ad1b561bba1b416c7c14000f40063407"
+        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894"
       },
       "certainty": "Actual Blender constant detail and independent checked native schedule real closed manifold/area/edge/sampled deviation QUALITY only (non-identical triangle counts).",
       "detail": "Former voxel/no-op route replaced by explicit constant-detail native context. No PBVH identity."
@@ -12451,13 +12463,13 @@
       "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
       "proof": {
         "report": "mapping/codex_w2_checked_geom_mcp_parity_report.json",
-        "report_sha256": "bbf76175629954ec7a4a60dded1c0fb1b1c09d06007de3ffebd4b2ac26b90096",
+        "report_sha256": "b48d61559753a27ae119d2fa6196b8c7feba974ad56bbb9fe6e2ef815f770342",
         "case_ids": [
           "resolution4",
           "resolution8",
           "resolution12"
         ],
-        "native_binary_sha256": "9299b04bce4cb50b88f0146e9eb17d92ad1b561bba1b416c7c14000f40063407"
+        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894"
       },
       "certainty": "Actual Blender mode entry/exit status or Dyntopo enable in fixture, native unique active object context, mode gate true; geometry proof separately measured, no general transition or PBVH identity.",
       "detail": "Former global bool/fake singleton POINT attribute replaced by actual object-scoped native context. Scene data state remains separate from interactive viewport."
@@ -12561,7 +12573,7 @@
       "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
       "proof": {
         "report": "mapping/codex_w2_checked_geom_mcp_parity_report.json",
-        "report_sha256": "bbf76175629954ec7a4a60dded1c0fb1b1c09d06007de3ffebd4b2ac26b90096",
+        "report_sha256": "b48d61559753a27ae119d2fa6196b8c7feba974ad56bbb9fe6e2ef815f770342",
         "case_ids": [
           "SMOOTH",
           "SMOOTH_hidden",
@@ -12576,7 +12588,7 @@
           "CONTRAST_DECREASE",
           "CONTRAST_DECREASE_hidden"
         ],
-        "native_binary_sha256": "9299b04bce4cb50b88f0146e9eb17d92ad1b561bba1b416c7c14000f40063407"
+        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894"
       },
       "certainty": "Actual 12 Blender mask_filter cases, numerical threshold and real native mask/hide arrays, transaction undo/redo.",
       "detail": "Former constant .5 result replaced by A1 checked mesh filter with real authored mask and hidden domains."
@@ -12652,7 +12664,7 @@
       "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
       "proof": {
         "report": "mapping/codex_w2_checked_geom_mcp_parity_report.json",
-        "report_sha256": "bbf76175629954ec7a4a60dded1c0fb1b1c09d06007de3ffebd4b2ac26b90096",
+        "report_sha256": "b48d61559753a27ae119d2fa6196b8c7feba974ad56bbb9fe6e2ef815f770342",
         "case_ids": [
           "SMOOTH",
           "SMOOTH_hidden",
@@ -12670,7 +12682,7 @@
           "resolution8",
           "resolution12"
         ],
-        "native_binary_sha256": "9299b04bce4cb50b88f0146e9eb17d92ad1b561bba1b416c7c14000f40063407"
+        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894"
       },
       "certainty": "Actual Blender mode entry/exit status or Dyntopo enable in fixture, native unique active object context, mode gate true; geometry proof separately measured, no general transition or PBVH identity.",
       "detail": "Former global bool/fake singleton POINT attribute replaced by actual object-scoped native context. Scene data state remains separate from interactive viewport."
@@ -13125,7 +13137,7 @@
       "detail": "Current dispatch returns strip_count/cuts only. Correct with true sequence + handle selection flags and compare RNA actions.",
       "proof": {
         "report": "mapping/codex_w2_operators_parity_report.json",
-        "report_sha256": "a65b610ee57e2eb85713d88e9cce06ecd0e02158a4f5eb3fd5778940215b229f",
+        "report_sha256": "a6e7a7d97e0a3023ddd440bc76d0dc450c6fd33937e5314b8c6a60320b523a9f",
         "case_ids": [
           "select_all_select",
           "select_all_deselect",
@@ -13133,7 +13145,7 @@
           "select_all_toggle",
           "select_all_toggle_empty"
         ],
-        "native_binary_sha256": "9299b04bce4cb50b88f0146e9eb17d92ad1b561bba1b416c7c14000f40063407"
+        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894"
       }
     },
     {
@@ -13956,14 +13968,14 @@
       "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
       "proof": {
         "report": "mapping/codex_w2_checked_geom_mcp_parity_report.json",
-        "report_sha256": "bbf76175629954ec7a4a60dded1c0fb1b1c09d06007de3ffebd4b2ac26b90096",
+        "report_sha256": "b48d61559753a27ae119d2fa6196b8c7feba974ad56bbb9fe6e2ef815f770342",
         "case_ids": [
           "edge_slide_positive",
           "edge_slide_negative",
           "edge_slide_even",
           "edge_slide_even_flipped"
         ],
-        "native_binary_sha256": "9299b04bce4cb50b88f0146e9eb17d92ad1b561bba1b416c7c14000f40063407"
+        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894"
       },
       "certainty": "Actual bpy numeric mesh/transform operator, source topology/positions/selected vertex and edge coordinates compared, native explicit edit selection and atomic generation.",
       "detail": "Former generic/fake result replaced by explicit checked A1 mesh preview, no mouse projection."
@@ -14095,11 +14107,11 @@
       "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
       "proof": {
         "report": "mapping/codex_w2_checked_geom_mcp_parity_report.json",
-        "report_sha256": "bbf76175629954ec7a4a60dded1c0fb1b1c09d06007de3ffebd4b2ac26b90096",
+        "report_sha256": "b48d61559753a27ae119d2fa6196b8c7feba974ad56bbb9fe6e2ef815f770342",
         "case_ids": [
           "vert_slide"
         ],
-        "native_binary_sha256": "9299b04bce4cb50b88f0146e9eb17d92ad1b561bba1b416c7c14000f40063407"
+        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894"
       },
       "certainty": "Actual bpy numeric mesh/transform operator, source topology/positions/selected vertex and edge coordinates compared, native explicit edit selection and atomic generation.",
       "detail": "Former generic/fake result replaced by explicit checked A1 mesh preview, no mouse projection. Explicit positive-first rails adapter maps to A1 legacy positive-second kernel, factor [0,1] only. Negative/unproven even/flip refused."

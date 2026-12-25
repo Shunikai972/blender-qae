@@ -11,7 +11,7 @@
         "id": "simple",
         "existing": [],
         "params": {
-          "directory": "tests/w2_drop_e2b4cf9a/simple",
+          "directory": "tests/w2_drop_q01gvkrl/simple",
           "files": [
             {
               "name": "Triangle.stl"
@@ -144,7 +144,7 @@
         "id": "weld_duplicate",
         "existing": [],
         "params": {
-          "directory": "tests/w2_drop_e2b4cf9a/weld_duplicate",
+          "directory": "tests/w2_drop_q01gvkrl/weld_duplicate",
           "files": [
             {
               "name": "Welded.stl"
@@ -307,7 +307,7 @@
         "id": "batch",
         "existing": [],
         "params": {
-          "directory": "tests/w2_drop_e2b4cf9a/batch",
+          "directory": "tests/w2_drop_q01gvkrl/batch",
           "files": [
             {
               "name": "Alpha.stl"
@@ -507,7 +507,7 @@
           "Triangle"
         ],
         "params": {
-          "directory": "tests/w2_drop_e2b4cf9a/existing_name",
+          "directory": "tests/w2_drop_q01gvkrl/existing_name",
           "files": [
             {
               "name": "Triangle.stl"
@@ -666,5 +666,5 @@
       "undo": false
     }
   },
-  "native_binary_sha256": "9299b04bce4cb50b88f0146e9eb17d92ad1b561bba1b416c7c14000f40063407"
+  "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894"
 }

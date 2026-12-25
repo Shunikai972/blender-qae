@@ -1,7 +1,7 @@
 {
   "runtime": 2499,
   "routed": 2439,
-  "described_native": 2219,
+  "described_native": 2220,
   "fully_routed_modules": 65,
   "modules": 77,
   "missing": 60,
@@ -83,9 +83,9 @@
   ],
   "described_routes": 2439,
   "unverified": 0,
-  "refused": 220,
+  "refused": 219,
   "unverified_by_kind": {
-    "UNSUPPORTED": 220
+    "UNSUPPORTED": 219
   },
   "route_classification": {
     "anim.channel_view_pick": "UNSUPPORTED",
@@ -101,11 +101,9 @@
     "clip.graph_delete_knot": "UNSUPPORTED",
     "clip.graph_select_box": "UNSUPPORTED",
     "clip.new_image_from_plane_marker": "UNSUPPORTED",
-    "clip.open": "UNSUPPORTED",
     "clip.prefetch": "UNSUPPORTED",
     "clip.rebuild_proxy": "UNSUPPORTED",
     "clip.refine_markers": "UNSUPPORTED",
-    "clip.reload": "UNSUPPORTED",
     "clip.select_box": "UNSUPPORTED",
     "clip.select_circle": "UNSUPPORTED",
     "clip.select_lasso": "UNSUPPORTED",
@@ -185,6 +183,7 @@
     "object.bake": "UNSUPPORTED",
     "object.bake_image": "UNSUPPORTED",
     "object.collection_external_asset_drop": "UNSUPPORTED",
+    "object.constraint_add": "UNSUPPORTED",
     "object.drop_geometry_nodes": "UNSUPPORTED",
     "object.drop_named_material": "UNSUPPORTED",
     "object.geometry_nodes_move_to_nodes": "UNSUPPORTED",

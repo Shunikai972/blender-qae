@@ -130,12 +130,13 @@
       "id": "cloth.xpbd",
       "status": "PARTIAL",
       "criterion": "Existing distances but no accumulated lambda; weighted pins/rest compliance, dt/substep validation",
-      "evidence": "Native accumulated lambda invariant across 1 and 20 iterations for single constraint; weighted pins; actual Blender cloth pin drift identical 0, final RMS 0.430062m (quality, not full parity)."
+      "evidence": "Native accumulated lambda invariant across 1 and 20 iterations for single constraint; weighted pins; actual Blender cloth pin drift identical 0, final RMS 0.430062m (quality, not full parity). R8 separate narrow two-triangle signed angular test with actual Blender source-derived frame-unit mapping, pin exact0 and maximum vertex error .03636m. Earlier broad .430062m cloth divergence unchanged, no replacement of prior fixture."
     },
     {
       "id": "cloth.bend",
       "status": "PARTIAL",
-      "criterion": "Existing opposite-vertex distances; robust deterministic seam/bending/dihedral and n-gon handling"
+      "criterion": "Existing opposite-vertex distances; robust deterministic seam/bending/dihedral and n-gon handling",
+      "evidence": "R8 native oriented triangular manifold signed-dihedral XPBD bending, analytic four-vertex gradients and accumulated multiplier per substep; existing distance-only bending preserved on legacy API. Finite difference gradient test, folded hinge resolves, strict pin and winding/nonmanifold/degenerate checks. Actual Blender Angular two-triangle pinned gravity hinge stiffness .1/10: native final angle .706624138/.008868160 vs .703042033/.008680247 rad, max angle error .036352715/.002486798, position max .036352177m/.002486799m, pin drift 0. QUALITY only; n-gon bending, continuous EE and full implicit solver remain."
     },
     {
       "id": "cloth.collider",
@@ -145,9 +146,9 @@
     },
     {
       "id": "cloth.self_collision",
-      "status": "IMPLEMENTED_UNVERIFIED",
+      "status": "PARTIAL",
       "criterion": "Existing spatial vertex repulsion; robust VF/EE and neighborhood exclusion",
-      "evidence": "Bounded positional vertex-triangle with one-ring exclusion; no continuous VF/EE and no test yet."
+      "evidence": "Native bounded positional vertex-triangle with one-ring exclusion. R8 actual Rust nonincident triangle fixture moves free vertex from .001 to .02 m separation with no pin drift, opt-out negative remains .001/no contacts. Continuous VF/EE and real external self-collision scene not established."
     },
     {
       "id": "cloth.constraints",
@@ -212,7 +213,7 @@
       "id": "blender.physics.reference",
       "status": "QUALITY_COMPARISON",
       "criterion": "Factory-startup actual rigid/cloth/particle/fluid simulations, compare invariant and quantitative metrics; no universal parity claim",
-      "evidence": "Actual Bullet 40 frames (free fall 12 numerical, bounce quality max .563m), cloth 20 frames (pin drift 0, RMS .430m), Manta 6-frame liquid/gas both quality comparison. Full solver parity not claimed."
+      "evidence": "Actual Bullet 40 frames (free fall 12 numerical, bounce quality max .563m), cloth 20 frames (pin drift 0, RMS .430m), Manta 6-frame liquid/gas both quality comparison. Full solver parity not claimed. R8 independent ANGULAR pinned two-triangle hinge 40 frames ×2 stiffness, 3 QUALITY (including rank response); source-derived frame units, no fitting."
     },
     {
       "id": "vdb.stream.affine",
@@ -249,6 +250,12 @@
       "status": "EXACT_MATCH",
       "criterion": "Full-width null-codec PointDataGrid RAW archive write plus ordinary native velocity, genuine SDK readback and Mantaflow disk cache consumption",
       "evidence": "6 complete real Mantaflow full32 NONE source archives reserialized natively both grids. Preserve exact typed point attr float bits and velocity active regions/all 16³ samples incl inactive; retain file_base_resolution vec3i and file_voxel_size float, drop stale derived file stats. Independent SDK exact 6; genuine Blender separate factory opens .blend and executes bake_mesh, six decompressed bobj payload byte exact (648–662 vert,1292–1320 triangles). Separate negative control native frame1 substituted for frame3 changes frame3 mesh SHA to original frame1 SHA exactly, proving real disk consumption. 12 payload EXACT +1 consumption proof/0 failed. Rust signed root, invalid metadata/duplicate name/quantized writer refusal. No half/fixedpoint writer, alias or point construction/general archive parity."
+    },
+    {
+      "id": "cloth.angular_hinge",
+      "status": "QUALITY_COMPARISON",
+      "criterion": "Native signed-dihedral XPBD analytic gradients, triangular manifold hinge constraints and actual Blender angle trajectories",
+      "evidence": "3 Rust new tests (finite-difference gradients, folded pinned solve, nonincident VF + negative off). Actual Blender Angular hinge B=.1,10 native final .706624138/.008868160 rad vs .703042033/.008680247; max angle .036352715/.002486798 rad, final .003582105/.000187913, max vertex .036352177/.002486799m, 0 pin drift/degenerate. Source-derived mapping internal frames gravity*.001 fps², stiffness B*.1 edge/3 fps², one free vertex damping .5/9 fps, structural k 50/mean edge × fps². No fitted params; only this case; broad old cloth .430m remains."
     }
   ],
   "rust_first_link": {
@@ -346,6 +353,15 @@
       "consumption_control": 1,
       "failed": 0,
       "sha256": "ac45b9a61711b199d8e6c58d3afe473778a94f4da6c231877aa17b1332632fd7"
+    },
+    "dihedral_w8": {
+      "count": 3,
+      "quality": 3,
+      "failed": 0,
+      "max_angle_rad": 0.036352715158670335,
+      "max_position_m": 0.03635217686100694,
+      "max_pin_drift_m": 0,
+      "sha256": "d791410349fc065b51e79ad87fd4dc84faa3425b161c3654996a0cabed3df0e5"
     }
   },
   "rust_third_link": {
@@ -384,5 +400,13 @@
     "passed": 97,
     "failed": 0,
     "notes": "R6 92 contained. New 1 A4 signed point writer/metadata/invalid-half and 4 shared IO USD tests from A5, not attributed to A4."
+  },
+  "rust_eighth_link": {
+    "historical": 62,
+    "new_a4": 34,
+    "new_shared_a5": 8,
+    "passed": 104,
+    "failed": 0,
+    "notes": "97 R7 contained; R8 +3 A4 native gradient/unfold/positional VF opt-out tests, +4 new shared IO A5 tangents tests (total 8 A5 shared, not attributed to A4)."
   }
 }

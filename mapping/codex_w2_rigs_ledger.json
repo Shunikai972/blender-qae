@@ -32,8 +32,8 @@
       "feature": "FBX cubic, user/auto/weighted tangents",
       "evidence": "Reject unsupported flags from W1; inspect ufbx tangent attributes and exact evaluation.",
       "acceptance": "Sample real weighted and unweighted asymmetric curves, compare ufbx Blender imported Fcurves.",
-      "status": "PARTIAL",
-      "local_evidence": "Official Blender FBX importer fbx_import_anim.cc intentionally converts UFBX_INTERPOLATION_CUBIC to LINEAR before building TRS curves. Source cubic behavior and Blender projection therefore require separate oracles. Exact ufbx tangent reader not yet implemented."
+      "status": "NUMERICAL_MATCH",
+      "local_evidence": "R8 true authored FBX binary curve key flags/attributes RLE, weighted user-broken tangents (packed decimal weight), auto/time independent/clamp progressive, TCB. Source sampler retains cubic handles and samples Bezier time, separately Blender 5.2 importer projects cubic TRS keys to LINEAR. 6 source comparisons pinned ufbx C oracle (3 curves x source values/handles) max1.409e-10 values/4.904e-10 handles; 3 true Blender import projection comparisons max1.453e-7, 2 exact native guards. 13 dates including subframes. Source weighted time handles outside interval reject, no source extrapolation beyond clamp; velocity semantics remain uncertified as in ufbx. Legacy read retains Curve ABI but strict malformed authored attributes/RLE rejected. No cross-layer stack composition yet."
     },
     {
       "id": "fbx.normals.smooth",
@@ -118,7 +118,7 @@
       "evidence": "Existing subset ConstraintSpec; Euler TrackTo approximation.",
       "acceptance": "Compare actual Blender matrices including negative axis and partial influence.",
       "status": "NUMERICAL_MATCH",
-      "local_evidence": "R4 Track To only: explicit positive-TRS world-space kernel, valid signed axes and UP including target_z, influence 0/0.37/1, 72 numeric actual Blender matrix comparisons; 3 extra legacy API replays of matching axes; all 75 conform. Three Rust unit tests include negative parameter/scale, same-axis identity, actual entry point default -Z/upY; checked API errors; legacy infallible fallback unchanged for invalid. Broader constraints/shear/negative-scale not certified. R6 checked positive finite TRS world-space CopyLocation axes/invert/offset, CopyScale uniform/power/multiply/add-legacy, CopyRotation six Euler orders five mix modes with inversion/mask and influence, LimitScale and LimitDistance (inside/outside/surface and radius=0 initialization). Actual Blender 316/316 NUMERICAL_MATCH (240+48+8+2+18); max 1.71953019856e-6 <=3e-5. Native 4 new tests, 4 historic replays. Legacy ConstraintSpec and MCP application not changed. No claim for general spaces/shear/negative scale/other constraint types.",
+      "local_evidence": "R4 Track To only: explicit positive-TRS world-space kernel, valid signed axes and UP including target_z, influence 0/0.37/1, 72 numeric actual Blender matrix comparisons; 3 extra legacy API replays of matching axes; all 75 conform. Three Rust unit tests include negative parameter/scale, same-axis identity, actual entry point default -Z/upY; checked API errors; legacy infallible fallback unchanged for invalid. Broader constraints/shear/negative-scale not certified. R6 checked positive finite TRS world-space CopyLocation axes/invert/offset, CopyScale uniform/power/multiply/add-legacy, CopyRotation six Euler orders five mix modes with inversion/mask and influence, LimitScale and LimitDistance (inside/outside/surface and radius=0 initialization). Actual Blender 316/316 NUMERICAL_MATCH (240+48+8+2+18); max 1.71953019856e-6 <=3e-5. Native 4 new tests, 4 historic replays. Legacy ConstraintSpec and MCP application not changed. No claim for general spaces/shear/negative scale/other constraint types. R8 additive checked copy_rotation_transform wrapper converts solution matrix to XYZ Euler preserving owner translation & scale, roundtrip tolerance abs<=1e-9, returns Err if not representable. One native test 90 combinations (6 Euler options ×5 mix ×3 influences), all pass; no changes to R6 solver semantics.",
       "next_tranche": "General owner/target space switching, negative/shear decomposition, LimitRotation and other constraints, plus persistent object/bone-context integration. A6 may bind checked positive world-TRS API only after explicit root approval."
     },
     {
@@ -486,6 +486,52 @@
       "limitations": [
         "USD scalar default composition only with explicit resolver and bounded layers/arcs",
         "No full USD composition or arbitrary unsupported values/arcs claim"
+      ]
+    },
+    {
+      "id": "W2-R8",
+      "rust_tests": {
+        "passed": 67,
+        "failed": 0,
+        "ignored": 0,
+        "new": 5,
+        "historical_replay": 62
+      },
+      "build_attempts": [
+        0
+      ],
+      "diff_reports": [
+        {
+          "path": "mapping/codex_w2_rigs_fbx_tangents_report.json",
+          "sha256": "7baa65d5bcd08057b2458b7e3544513858c620905b1e4cb587ccd32605a13733",
+          "passed": 11,
+          "failed": 0,
+          "statuses": {
+            "EXACT_MATCH": 2,
+            "NUMERICAL_MATCH": 9
+          },
+          "duration_s": 3.8119999999180436,
+          "max_error": 1.4528632164001465e-07,
+          "source_ufbx_manifest": {
+            "blender_commit": "d13f752e3b9c4f8c261cda552b1021f8bcc0382c",
+            "sha256": {
+              "ufbx_c": "97269f7878e47ada8ee6c6595e491c5957811fb1332bf1ec0d9cd39939c3c0fa",
+              "ufbx_h": "f9e1a5764a6fedb2623cb73acfbfbabe5a63fa5e347ed0de5ec9fff5924b681d",
+              "oracle_c": "9a976fc9b6ccb214a69dbc95b1f4518a05593d642b177737b8e585716c29810c",
+              "oracle_binary": "7aca0a3030ee13cdea05cf1b74cb728ff4f77e2f28a6e694780dca0eeaf59bf4"
+            }
+          }
+        }
+      ],
+      "unique_measurements": 11,
+      "blender_differential": 3,
+      "ufbx_source_differential": 6,
+      "native_guards": 2,
+      "wrapper_native_configurations": 90,
+      "limitations": [
+        "source cubic UFBX and Blender linear projection explicitly distinct",
+        "weighted/user auto and TCB, no all FBX layer mixing",
+        "wrapper native 90 checks count as one Rust test, not Blender comparisons"
       ]
     }
   ]

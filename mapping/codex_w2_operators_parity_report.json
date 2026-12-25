@@ -1,5 +1,5 @@
 {
-  "native_binary_sha256": "9299b04bce4cb50b88f0146e9eb17d92ad1b561bba1b416c7c14000f40063407",
+  "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894",
   "blender": "5.2.2 LTS",
   "hash": "d13f752e3b9c",
   "passed": 18,
@@ -127,7 +127,7 @@
         "status": [
           "FINISHED"
         ],
-        "elapsed_ms": 0.5000000819563866
+        "elapsed_ms": 0.6365999579429626
       },
       "rust": {
         "description": {
@@ -142,7 +142,7 @@
           "rust_native_available": true,
           "status": "IMPLEMENTED"
         },
-        "elapsed_ms": 0.4845,
+        "elapsed_ms": 0.7543,
         "final": [
           {
             "channel": 2,
@@ -353,8 +353,8 @@
       "route_verified": true,
       "limits": "Simple ColorStrip, no media/data ownership, collisions refused; Blender UI global undo not compared",
       "duration_ms": {
-        "blender": 0.5000000819563866,
-        "rust": 0.4845
+        "blender": 0.6365999579429626,
+        "rust": 0.7543
       }
     },
     {
@@ -479,7 +479,7 @@
         "status": [
           "FINISHED"
         ],
-        "elapsed_ms": 0.23969996254891157
+        "elapsed_ms": 0.3352999920025468
       },
       "rust": {
         "description": {
@@ -494,7 +494,7 @@
           "rust_native_available": true,
           "status": "IMPLEMENTED"
         },
-        "elapsed_ms": 0.0821,
+        "elapsed_ms": 0.1344,
         "final": [
           {
             "channel": 2,
@@ -705,8 +705,8 @@
       "route_verified": true,
       "limits": "Simple ColorStrip, no media/data ownership, collisions refused; Blender UI global undo not compared",
       "duration_ms": {
-        "blender": 0.23969996254891157,
-        "rust": 0.0821
+        "blender": 0.3352999920025468,
+        "rust": 0.1344
       }
     },
     {
@@ -831,7 +831,7 @@
         "status": [
           "FINISHED"
         ],
-        "elapsed_ms": 0.2625000197440386
+        "elapsed_ms": 0.2960000419989228
       },
       "rust": {
         "description": {
@@ -846,7 +846,7 @@
           "rust_native_available": true,
           "status": "IMPLEMENTED"
         },
-        "elapsed_ms": 0.0808,
+        "elapsed_ms": 0.15919999999999998,
         "final": [
           {
             "channel": 2,
@@ -1057,8 +1057,8 @@
       "route_verified": true,
       "limits": "Simple ColorStrip, no media/data ownership, collisions refused; Blender UI global undo not compared",
       "duration_ms": {
-        "blender": 0.2625000197440386,
-        "rust": 0.0808
+        "blender": 0.2960000419989228,
+        "rust": 0.15919999999999998
       }
     },
     {
@@ -1234,7 +1234,7 @@
         "status": [
           "FINISHED"
         ],
-        "elapsed_ms": 0.22259994875639677
+        "elapsed_ms": 0.28570007998496294
       },
       "rust": {
         "description": {
@@ -1249,7 +1249,7 @@
           "rust_native_available": true,
           "status": "IMPLEMENTED"
         },
-        "elapsed_ms": 0.09119999999999999,
+        "elapsed_ms": 0.1523,
         "final": [
           {
             "channel": 1,
@@ -1542,8 +1542,8 @@
       "route_verified": true,
       "limits": "Simple ColorStrip, no media/data ownership, collisions refused; Blender UI global undo not compared",
       "duration_ms": {
-        "blender": 0.22259994875639677,
-        "rust": 0.09119999999999999
+        "blender": 0.28570007998496294,
+        "rust": 0.1523
       }
     },
     {
@@ -1682,7 +1682,7 @@
         "status": [
           "FINISHED"
         ],
-        "elapsed_ms": 0.25949999690055847
+        "elapsed_ms": 0.2506000455468893
       },
       "rust": {
         "description": {
@@ -1697,7 +1697,7 @@
           "rust_native_available": true,
           "status": "IMPLEMENTED"
         },
-        "elapsed_ms": 0.1082,
+        "elapsed_ms": 0.1383,
         "final": [
           {
             "channel": 1,
@@ -1938,8 +1938,8 @@
       "route_verified": true,
       "limits": "Simple ColorStrip, no media/data ownership, collisions refused; Blender UI global undo not compared",
       "duration_ms": {
-        "blender": 0.25949999690055847,
-        "rust": 0.1082
+        "blender": 0.2506000455468893,
+        "rust": 0.1383
       }
     },
     {
@@ -2064,7 +2064,7 @@
         "status": [
           "FINISHED"
         ],
-        "elapsed_ms": 0.22529996931552887
+        "elapsed_ms": 0.2272999845445156
       },
       "rust": {
         "description": {
@@ -2079,7 +2079,7 @@
           "rust_native_available": true,
           "status": "IMPLEMENTED"
         },
-        "elapsed_ms": 0.0877,
+        "elapsed_ms": 0.0889,
         "final": [
           {
             "channel": 1,
@@ -2290,8 +2290,8 @@
       "route_verified": true,
       "limits": "Simple ColorStrip, no media/data ownership, collisions refused; Blender UI global undo not compared",
       "duration_ms": {
-        "blender": 0.22529996931552887,
-        "rust": 0.0877
+        "blender": 0.2272999845445156,
+        "rust": 0.0889
       }
     },
     {
@@ -2379,7 +2379,7 @@
         "status": [
           "FINISHED"
         ],
-        "elapsed_ms": 0.20560005214065313
+        "elapsed_ms": 0.21130009554326534
       },
       "rust": {
         "description": {
@@ -2394,7 +2394,7 @@
           "rust_native_available": true,
           "status": "IMPLEMENTED"
         },
-        "elapsed_ms": 0.0819,
+        "elapsed_ms": 0.1013,
         "final": [
           {
             "channel": 1,
@@ -2553,8 +2553,8 @@
       "route_verified": true,
       "limits": "Simple ColorStrip, no media/data ownership, collisions refused; Blender UI global undo not compared",
       "duration_ms": {
-        "blender": 0.20560005214065313,
-        "rust": 0.0819
+        "blender": 0.21130009554326534,
+        "rust": 0.1013
       }
     },
     {
@@ -2739,7 +2739,7 @@
         "status": [
           "FINISHED"
         ],
-        "elapsed_ms": 0.04719989374279976
+        "elapsed_ms": 0.046200002543628216
       },
       "rust": {
         "description": {
@@ -2754,7 +2754,7 @@
           "rust_native_available": true,
           "status": "IMPLEMENTED"
         },
-        "elapsed_ms": 0.0987,
+        "elapsed_ms": 0.0976,
         "final": [
           {
             "channel": 1,
@@ -3030,8 +3030,8 @@
       "route_verified": true,
       "limits": "Simple ColorStrip, no media/data ownership, collisions refused; Blender UI global undo not compared",
       "duration_ms": {
-        "blender": 0.04719989374279976,
-        "rust": 0.0987
+        "blender": 0.046200002543628216,
+        "rust": 0.0976
       }
     },
     {
@@ -3216,7 +3216,7 @@
         "status": [
           "FINISHED"
         ],
-        "elapsed_ms": 0.04369998350739479
+        "elapsed_ms": 0.04409998655319214
       },
       "rust": {
         "description": {
@@ -3231,7 +3231,7 @@
           "rust_native_available": true,
           "status": "IMPLEMENTED"
         },
-        "elapsed_ms": 0.07669999999999999,
+        "elapsed_ms": 0.1262,
         "final": [
           {
             "channel": 1,
@@ -3525,8 +3525,8 @@
       "route_verified": true,
       "limits": "Simple ColorStrip, no media/data ownership, collisions refused; Blender UI global undo not compared",
       "duration_ms": {
-        "blender": 0.04369998350739479,
-        "rust": 0.07669999999999999
+        "blender": 0.04409998655319214,
+        "rust": 0.1262
       }
     },
     {
@@ -3711,7 +3711,7 @@
         "status": [
           "FINISHED"
         ],
-        "elapsed_ms": 0.04800001624971628
+        "elapsed_ms": 0.07319997530430555
       },
       "rust": {
         "description": {
@@ -3726,7 +3726,7 @@
           "rust_native_available": true,
           "status": "IMPLEMENTED"
         },
-        "elapsed_ms": 0.075,
+        "elapsed_ms": 0.12079999999999999,
         "final": [
           {
             "channel": 1,
@@ -4022,8 +4022,8 @@
       "route_verified": true,
       "limits": "Simple ColorStrip, no media/data ownership, collisions refused; Blender UI global undo not compared",
       "duration_ms": {
-        "blender": 0.04800001624971628,
-        "rust": 0.075
+        "blender": 0.07319997530430555,
+        "rust": 0.12079999999999999
       }
     },
     {
@@ -4208,7 +4208,7 @@
         "status": [
           "FINISHED"
         ],
-        "elapsed_ms": 0.043100095354020596
+        "elapsed_ms": 0.04610000178217888
       },
       "rust": {
         "description": {
@@ -4223,7 +4223,7 @@
           "rust_native_available": true,
           "status": "IMPLEMENTED"
         },
-        "elapsed_ms": 0.0779,
+        "elapsed_ms": 0.12219999999999999,
         "final": [
           {
             "channel": 1,
@@ -4521,8 +4521,8 @@
       "route_verified": true,
       "limits": "Simple ColorStrip, no media/data ownership, collisions refused; Blender UI global undo not compared",
       "duration_ms": {
-        "blender": 0.043100095354020596,
-        "rust": 0.0779
+        "blender": 0.04610000178217888,
+        "rust": 0.12219999999999999
       }
     },
     {
@@ -4707,7 +4707,7 @@
         "status": [
           "FINISHED"
         ],
-        "elapsed_ms": 0.04710000939667225
+        "elapsed_ms": 0.04539999645203352
       },
       "rust": {
         "description": {
@@ -4722,7 +4722,7 @@
           "rust_native_available": true,
           "status": "IMPLEMENTED"
         },
-        "elapsed_ms": 0.07339999999999999,
+        "elapsed_ms": 0.1158,
         "final": [
           {
             "channel": 1,
@@ -5019,8 +5019,8 @@
       "route_verified": true,
       "limits": "Simple ColorStrip, no media/data ownership, collisions refused; Blender UI global undo not compared",
       "duration_ms": {
-        "blender": 0.04710000939667225,
-        "rust": 0.07339999999999999
+        "blender": 0.04539999645203352,
+        "rust": 0.1158
       }
     },
     {
@@ -5205,7 +5205,7 @@
         "status": [
           "FINISHED"
         ],
-        "elapsed_ms": 0.04279997665435076
+        "elapsed_ms": 0.04329998046159744
       },
       "rust": {
         "description": {
@@ -5220,7 +5220,7 @@
           "rust_native_available": true,
           "status": "IMPLEMENTED"
         },
-        "elapsed_ms": 0.0741,
+        "elapsed_ms": 0.1189,
         "final": [
           {
             "channel": 1,
@@ -5521,8 +5521,8 @@
       "route_verified": true,
       "limits": "Simple ColorStrip, no media/data ownership, collisions refused; Blender UI global undo not compared",
       "duration_ms": {
-        "blender": 0.04279997665435076,
-        "rust": 0.0741
+        "blender": 0.04329998046159744,
+        "rust": 0.1189
       }
     },
     {
@@ -5670,7 +5670,7 @@
         "status": [
           "FINISHED"
         ],
-        "elapsed_ms": 0.048200017772614956
+        "elapsed_ms": 0.05100003909319639
       },
       "rust": {
         "description": {
@@ -5685,7 +5685,7 @@
           "rust_native_available": true,
           "status": "IMPLEMENTED"
         },
-        "elapsed_ms": 0.0701,
+        "elapsed_ms": 0.1085,
         "final": [
           {
             "channel": 1,
@@ -5929,8 +5929,8 @@
       "route_verified": true,
       "limits": "Simple ColorStrip, no media/data ownership, collisions refused; Blender UI global undo not compared",
       "duration_ms": {
-        "blender": 0.048200017772614956,
-        "rust": 0.0701
+        "blender": 0.05100003909319639,
+        "rust": 0.1085
       }
     },
     {
@@ -6078,7 +6078,7 @@
         "status": [
           "FINISHED"
         ],
-        "elapsed_ms": 0.04339998122304678
+        "elapsed_ms": 0.044599990360438824
       },
       "rust": {
         "description": {
@@ -6093,7 +6093,7 @@
           "rust_native_available": true,
           "status": "IMPLEMENTED"
         },
-        "elapsed_ms": 0.0731,
+        "elapsed_ms": 0.10160000000000001,
         "final": [
           {
             "channel": 1,
@@ -6329,8 +6329,8 @@
       "route_verified": true,
       "limits": "Simple ColorStrip, no media/data ownership, collisions refused; Blender UI global undo not compared",
       "duration_ms": {
-        "blender": 0.04339998122304678,
-        "rust": 0.0731
+        "blender": 0.044599990360438824,
+        "rust": 0.10160000000000001
       }
     },
     {
@@ -6478,7 +6478,7 @@
         "status": [
           "FINISHED"
         ],
-        "elapsed_ms": 0.04349998198449612
+        "elapsed_ms": 0.04309997893869877
       },
       "rust": {
         "description": {
@@ -6493,7 +6493,7 @@
           "rust_native_available": true,
           "status": "IMPLEMENTED"
         },
-        "elapsed_ms": 0.06889999999999999,
+        "elapsed_ms": 0.11069999999999999,
         "final": [
           {
             "channel": 1,
@@ -6735,8 +6735,8 @@
       "route_verified": true,
       "limits": "Simple ColorStrip, no media/data ownership, collisions refused; Blender UI global undo not compared",
       "duration_ms": {
-        "blender": 0.04349998198449612,
-        "rust": 0.06889999999999999
+        "blender": 0.04309997893869877,
+        "rust": 0.11069999999999999
       }
     },
     {
@@ -6884,7 +6884,7 @@
         "status": [
           "FINISHED"
         ],
-        "elapsed_ms": 0.041499966755509377
+        "elapsed_ms": 0.0420999713242054
       },
       "rust": {
         "description": {
@@ -6899,7 +6899,7 @@
           "rust_native_available": true,
           "status": "IMPLEMENTED"
         },
-        "elapsed_ms": 0.0649,
+        "elapsed_ms": 0.10450000000000001,
         "final": [
           {
             "channel": 1,
@@ -7135,8 +7135,8 @@
       "route_verified": true,
       "limits": "Simple ColorStrip, no media/data ownership, collisions refused; Blender UI global undo not compared",
       "duration_ms": {
-        "blender": 0.041499966755509377,
-        "rust": 0.0649
+        "blender": 0.0420999713242054,
+        "rust": 0.10450000000000001
       }
     },
     {
@@ -7241,7 +7241,7 @@
         "status": [
           "FINISHED"
         ],
-        "elapsed_ms": 0.039100064896047115
+        "elapsed_ms": 0.04099996294826269
       },
       "rust": {
         "description": {
@@ -7256,7 +7256,7 @@
           "rust_native_available": true,
           "status": "IMPLEMENTED"
         },
-        "elapsed_ms": 0.0657,
+        "elapsed_ms": 0.09770000000000001,
         "final": [
           {
             "channel": 1,
@@ -7443,8 +7443,8 @@
       "route_verified": true,
       "limits": "Simple ColorStrip, no media/data ownership, collisions refused; Blender UI global undo not compared",
       "duration_ms": {
-        "blender": 0.039100064896047115,
-        "rust": 0.0657
+        "blender": 0.04099996294826269,
+        "rust": 0.09770000000000001
       }
     }
   ],

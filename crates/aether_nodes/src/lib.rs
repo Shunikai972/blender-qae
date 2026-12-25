@@ -24,6 +24,8 @@ mod w2_dynamics;
 mod w2_mesh_ops;
 #[path = "codex_w2/extrude.rs"]
 mod w2_extrude;
+#[path = "codex_w2/primitives.rs"]
+mod w2_primitives;
 #[path = "codex_w2/lists.rs"]
 mod w2_lists;
 pub mod catalog_extra;
@@ -313,7 +315,9 @@ impl NodeTree {
             let node = by_id[nid.as_str()];
             match &node.kind {
                 NodeKind::MeshCube { size } => {
-                    outputs.insert((nid.clone(), "Mesh".into()), SocketValue::Geometry(Mesh::create_box(&node.label, *size)));
+                    let p=BTreeMap::from([("Size".into(),CatalogValue::Vec3(*size))]);
+                    let m=crate::w2_primitives::legacy_mesh("GeometryNodeMeshCube",&p,&node.label).map_err(AetherError::InvalidInput)?;
+                    outputs.insert((nid.clone(),"Mesh".into()),SocketValue::Geometry(m));
                 }
                 NodeKind::MeshUvSphere { radius, segments, rings } => {
                     outputs.insert((nid.clone(), "Mesh".into()), SocketValue::Geometry(Mesh::create_uv_sphere(&node.label, *radius, *segments, *rings)));
@@ -546,35 +550,14 @@ impl NodeTree {
                     }
                 }
                 NodeKind::MeshGrid { size_x, size_y, vertices_x, vertices_y } => {
-                    let nx = (*vertices_x).max(2) as usize;
-                    let ny = (*vertices_y).max(2) as usize;
-                    let mut verts = Vec::with_capacity(nx * ny);
-                    for j in 0..ny {
-                        let y = -size_y * 0.5 + size_y * (j as f64) / ((ny - 1) as f64);
-                        for i in 0..nx {
-                            let x = -size_x * 0.5 + size_x * (i as f64) / ((nx - 1) as f64);
-                            verts.push([x, y, 0.0]);
-                        }
-                    }
-                    let mut faces = Vec::with_capacity((nx - 1) * (ny - 1));
-                    for j in 0..(ny - 1) {
-                        for i in 0..(nx - 1) {
-                            let a = (j * nx + i) as u32;
-                            faces.push(Face { vertices: vec![a, a + 1, a + nx as u32 + 1, a + nx as u32], material_index: 0, smooth: false });
-                        }
-                    }
-                    outputs.insert((nid.clone(), "Mesh".into()), SocketValue::Geometry(Mesh::new(&node.label, verts, faces)));
+                    let p=BTreeMap::from([("Size X".into(),CatalogValue::Float(*size_x)),("Size Y".into(),CatalogValue::Float(*size_y)),("Vertices X".into(),CatalogValue::Int(i64::from(*vertices_x))),("Vertices Y".into(),CatalogValue::Int(i64::from(*vertices_y)))]);
+                    let m=crate::w2_primitives::legacy_mesh("GeometryNodeMeshGrid",&p,&node.label).map_err(AetherError::InvalidInput)?;
+                    outputs.insert((nid.clone(),"Mesh".into()),SocketValue::Geometry(m));
                 }
                 NodeKind::MeshCircle { radius, vertices, fill } => {
-                    let n = (*vertices).max(3) as usize;
-                    let verts: Vec<[f64; 3]> = (0..n).map(|i| {
-                        let a = std::f64::consts::TAU * (i as f64) / (n as f64);
-                        [radius * a.cos(), radius * a.sin(), 0.0]
-                    }).collect();
-                    let faces = if *fill { vec![Face { vertices: (0..n as u32).collect(), material_index: 0, smooth: false }] } else { vec![] };
-                    let mut m = Mesh::new(&node.label, verts, faces);
-                    if !*fill { m.edges = (0..n as u32).map(|i| [i, (i + 1) % n as u32]).collect(); }
-                    outputs.insert((nid.clone(), "Mesh".into()), SocketValue::Geometry(m));
+                    let p=BTreeMap::from([("Radius".into(),CatalogValue::Float(*radius)),("Vertices".into(),CatalogValue::Int(i64::from(*vertices))),("Fill Type".into(),CatalogValue::Text(if *fill{"NGON"}else{"NONE"}.into()))]);
+                    let m=crate::w2_primitives::legacy_mesh("GeometryNodeMeshCircle",&p,&node.label).map_err(AetherError::InvalidInput)?;
+                    outputs.insert((nid.clone(),"Mesh".into()),SocketValue::Geometry(m));
                 }
                 NodeKind::MathClamp { min, max } => {
                     let a = match gather_inputs(&self.links, &outputs, &nid, "Value").first() { Some(SocketValue::Float(v)) => *v, _ => 0.0 };
@@ -628,11 +611,9 @@ impl NodeTree {
                     }
                 }
                 NodeKind::MeshLine { count, step } => {
-                    let n = (*count).max(2) as usize;
-                    let verts: Vec<[f64; 3]> = (0..n).map(|i| [step[0] * i as f64, step[1] * i as f64, step[2] * i as f64]).collect();
-                    let mut m = Mesh::new(&node.label, verts, vec![]);
-                    m.edges = (0..(n - 1) as u32).map(|i| [i, i + 1]).collect();
-                    outputs.insert((nid.clone(), "Mesh".into()), SocketValue::Geometry(m));
+                    let p=BTreeMap::from([("Count".into(),CatalogValue::Int(i64::from(*count))),("Offset".into(),CatalogValue::Vec3(*step))]);
+                    let m=crate::w2_primitives::legacy_mesh("GeometryNodeMeshLine",&p,&node.label).map_err(AetherError::InvalidInput)?;
+                    outputs.insert((nid.clone(),"Mesh".into()),SocketValue::Geometry(m));
                 }
                 NodeKind::MeshTorus { major_radius, minor_radius, major_segments, minor_segments } => {
                     let maj_s = (*major_segments).max(3) as usize;

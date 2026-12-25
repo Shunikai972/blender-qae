@@ -254,7 +254,7 @@ fn track_cases(fs:&[Value])->Vec<Value>{
         let m=aether_geometry::Mesh::new("Track",vec![],vec![]);
         let oid=e.scene.add_object("Owner",m.clone(),owner);e.scene.add_object("Target",m,target);
         let before=serde_json::to_value(&e.scene).unwrap();
-        let mut p=x["params"].clone();p["object"]=json!("Owner");p["kind"]=json!("TRACK_TO");
+        let mut p=x["params"].clone();p["object"]=json!("Owner");p["kind"]=x.get("kind").cloned().unwrap_or_else(||json!("TRACK_TO"));
         let reply=rna_call(&mut e,"rig.apply_constraint",p,1);
         let matrix=e.scene.objects[&oid].transform.to_matrix().m;
         let after=serde_json::to_value(&e.scene).unwrap();
@@ -590,6 +590,22 @@ fn main(){
     }
     if let Some(fs)=request.get("movie_fixtures").and_then(Value::as_array){
         println!("{}",json!(movie_cases(fs)));return
+    }
+    if let Some(fs)=request.get("constraint_mcp").and_then(Value::as_array){
+        println!("{}",json!(track_cases(fs)));return
+    }
+    if request.get("constraint_add_gap").and_then(Value::as_bool)==Some(true){
+        let mut e=AetherEngine::new(std::env::current_dir().unwrap());
+        let create=call(&mut e,"mesh.primitive_cube_add",json!({"name":"Owner","location":[0.2,-0.4,0.7]}),1);
+        assert_eq!(create["isError"],false);
+        let before=serde_json::to_value(&e.scene).unwrap();
+        let reply=call(&mut e,"object.constraint_add",json!({"type":"COPY_LOCATION","object":"Owner"}),2);
+        let legacy=call(&mut e,"object.constraint_add",json!({"kind":"COPY_LOCATION","target_location":[1,2,3],"object":"Owner"}),3);
+        let unknown=rna_call(&mut e,"rig.apply_constraint",json!({"object":"Owner","kind":"DOES_NOT_EXIST","height_z":100}),4);
+        let absent=rna_call(&mut e,"rig.apply_constraint",json!({"object":"Owner","height_z":100}),5);
+        let unchanged=before==serde_json::to_value(&e.scene).unwrap();
+        let describe=e.call_tool("operator.describe",&json!({"idname":"object.constraint_add"})).unwrap();
+        println!("{}",json!({"reply":reply,"legacy":legacy,"unknown":unknown,"absent":absent,"unchanged":unchanged,"description":describe}));return
     }
     if let Some(fs)=request.get("track_mcp").and_then(Value::as_array){
         println!("{}",json!(track_cases(fs)));return

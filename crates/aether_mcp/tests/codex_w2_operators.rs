@@ -610,3 +610,61 @@ fn clip_media_source_reload_is_atomic_and_undo_does_not_write(){
     assert_eq!(inf(&mut e)["name"],"Clip.avi");assert_eq!(inf(&mut e)["tracks"],tracked["tracks"]);
     drop(e);fs::remove_file(path).unwrap();fs::remove_file(other).unwrap();fs::remove_dir(dir).unwrap();
 }
+
+
+#[test]
+fn checked_copy_limits_mcp_is_explicit_atomic_and_never_implicit_floor(){
+    use aether_math::Transform;
+    let mut e=fixture();
+    let m=aether_geometry::Mesh::new("OwnerMesh",vec![],vec![]);
+    let own=Transform{location:[0.2,-0.4,0.7],rotation_euler:[0.3,-0.48,0.21],scale:[1.1,0.82,1.3]};
+    let tar=Transform{location:[1.3,1.1,-0.6],rotation_euler:[-0.2,0.37,1.2],scale:[0.7,1.3,1.7]};
+    let oid=e.scene.add_object("Owner",m.clone(),own);let tid=e.scene.add_object("Target",m,tar);
+    let initial=serde_json::to_value(&e.scene).unwrap();
+    let apply=|e:&mut AetherEngine,p:Value|e.call_tool("rig.apply_constraint",&p);
+    for p in [
+        json!({"object":"Owner","height_z":100}),
+        json!({"object":"Owner","kind":"DOES_NOT_EXIST","height_z":100}),
+        json!({"object":"Owner","kind":"COPY_LOCATION"}),
+        json!({"object":"Owner","kind":"COPY_LOCATION","target_object":"Owner"}),
+        json!({"object":"Owner","kind":"COPY_LOCATION","target_object":"Target","target_location":[1,2,3]}),
+        json!({"object":"Owner","kind":"COPY_LOCATION","target_object":"Target","axes":[true,false]}),
+        json!({"object":"Owner","kind":"COPY_LOCATION","target_object":"Target","owner_space":"LOCAL"}),
+        json!({"object":"Owner","kind":"COPY_SCALE","target_scale":[0,1,1]}),
+        json!({"object":"Owner","kind":"COPY_SCALE","target_object":"Target","use_add":true}),
+        json!({"object":"Owner","kind":"COPY_ROTATION","target_object":"Target","mix_mode":"UNKNOWN"}),
+        json!({"object":"Owner","kind":"LIMIT_SCALE","min":[0,null,null]}),
+        json!({"object":"Owner","kind":"LIMIT_LOCATION"}),
+        json!({"object":"Owner","kind":"LIMIT_DISTANCE","target_object":"Target","distance":-1}),
+        json!({"object":"Owner","kind":"FLOOR"}),
+        json!({"object":"Owner","kind":"FLOOR","height_z":10,"influence":2})
+    ]{
+        assert!(apply(&mut e,p).is_err());
+        assert_eq!(serde_json::to_value(&e.scene).unwrap(),initial);
+    }
+    assert!(op(&mut e,"object.constraint_add",json!({"object":"Owner","type":"COPY_LOCATION"})).is_err());
+    assert!(op(&mut e,"object.constraint_add",json!({"object":"Owner","kind":"COPY_LOCATION","target_location":[1,2,3]})).is_err());
+    assert_eq!(serde_json::to_value(&e.scene).unwrap(),initial);
+    let r=apply(&mut e,json!({"object":"Owner","kind":"COPY_LOCATION","target_object":"Target","axes":[true,false,true],"invert":[true,false,true],"influence":0.5})).unwrap();
+    assert_eq!(r["changed"],true);
+    let t=e.scene.objects[&oid].transform;
+    for (a,b) in t.location.iter().zip([-0.55,-0.4,0.65]){assert!((a-b).abs()<1e-12);}
+    let after=serde_json::to_value(&e.scene).unwrap();
+    e.call_tool("transaction.undo",&json!({})).unwrap();assert_eq!(serde_json::to_value(&e.scene).unwrap(),initial);
+    e.call_tool("transaction.redo",&json!({})).unwrap();assert_eq!(serde_json::to_value(&e.scene).unwrap(),after);
+    e.call_tool("transaction.undo",&json!({})).unwrap();
+    assert!(!apply(&mut e,json!({"object":"Owner","kind":"FLOOR","height_z":-2.0})).unwrap()["changed"].as_bool().unwrap());
+    assert_eq!(serde_json::to_value(&e.scene).unwrap(),initial);
+    let r=apply(&mut e,json!({"object":"Owner","kind":"LIMIT_DISTANCE","target_object":"Target","distance":0.0,"limit_mode":"LIMITDIST_ONSURFACE"})).unwrap();
+    assert!((r["effective_radius"].as_f64().unwrap()-(aether_math::Vec3::from_array(own.location)-aether_math::Vec3::from_array(tar.location)).length()).abs()<1e-12);
+    assert_eq!(r["changed"],false);assert_eq!(serde_json::to_value(&e.scene).unwrap(),initial);
+    e.scene.set_parent(oid,Some(tid)).unwrap();let parented=serde_json::to_value(&e.scene).unwrap();
+    assert!(apply(&mut e,json!({"object":"Owner","kind":"COPY_LOCATION","target_location":[1,2,3]})).is_err());
+    assert_eq!(serde_json::to_value(&e.scene).unwrap(),parented);
+    e.scene.set_parent(oid,None).unwrap();
+    let baseline=serde_json::to_value(&e.scene).unwrap();
+    e.call_tool("transaction.begin",&json!({"label":"outer constraint"})).unwrap();
+    apply(&mut e,json!({"object":"Owner","kind":"COPY_ROTATION","target_object":"Target","mix_mode":"BEFORE","euler_order":"YZX","influence":0.37})).unwrap();
+    assert_ne!(serde_json::to_value(&e.scene).unwrap(),baseline);
+    e.call_tool("transaction.rollback",&json!({})).unwrap();assert_eq!(serde_json::to_value(&e.scene).unwrap(),baseline);
+}

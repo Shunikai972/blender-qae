@@ -205,9 +205,11 @@ def main():
         labels.pop(name, None)
     # No writable non-local brush asset and restore provenance in the native scene IR.
     unsupported.add("brush.asset_revert")
+    # Explicit fail-closed until canonical persistent object constraint stack.
+    unsupported.add("object.constraint_add")
     # W2 editor exact explicit-context fixtures; promotion does not imply full UI parity.
     w2_timeline_verified = {"sequencer.duplicate_move", "sequencer.duplicate_move_linked",
-                            "sequencer.select_handles", "clip.track_settings_to_track", "wm.drop_import_file", "grease_pencil.duplicate_move", "anim.version_bone_hide_property",
+                            "sequencer.select_handles", "clip.track_settings_to_track", "clip.open", "clip.reload", "wm.drop_import_file", "grease_pencil.duplicate_move", "anim.version_bone_hide_property",
                             "node.closure_input_item_move",
                             "node.closure_output_item_move",
                             "node.closure_to_list_item_move",

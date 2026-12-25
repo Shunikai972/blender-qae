@@ -9,6 +9,7 @@
 pub mod advanced;
 pub mod continuous;
 pub mod xpbd;
+pub mod dihedral;
 pub mod checkpoint;
 pub mod particles;
 pub mod rigid3d;

@@ -32,3 +32,19 @@ fn invalid_constraint_parameters_are_errors(){
  let neg=Transform{scale:[-1.,1.,1.],..owner};
  assert!(copy_rotation_world(neg,target,[true;3],[false;3],EulerOrder::XYZ,RotationMix::After,1.).is_err());
 }
+
+#[test]
+fn copy_rotation_transform_adapter_matches_matrix_across_orders(){
+ let o=Transform{location:[0.2,-0.4,0.7],rotation_euler:[2.4,-1.05,2.1],scale:[1.1,0.82,1.3]};
+ let t=Transform{rotation_euler:[-2.7,0.91,-2.4],..o};
+ for order in [EulerOrder::XYZ,EulerOrder::XZY,EulerOrder::YXZ,EulerOrder::YZX,EulerOrder::ZXY,EulerOrder::ZYX]{
+  for mix in [RotationMix::Replace,RotationMix::Add,RotationMix::Before,RotationMix::After,RotationMix::OffsetLegacy]{
+   for w in [0.,0.37,1.]{
+    let m=copy_rotation_world(o,t,[true,false,true],[false,true,true],order,mix,w).unwrap();
+    let v=copy_rotation_transform(o,t,[true,false,true],[false,true,true],order,mix,w).unwrap();
+    assert_eq!(v.location,o.location);assert_eq!(v.scale,o.scale);
+    assert!(m.m.iter().flatten().zip(v.to_matrix().m.iter().flatten()).all(|(a,b)|(a-b).abs()<1e-9));
+   }
+  }
+ }
+}

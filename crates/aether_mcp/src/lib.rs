@@ -61,6 +61,7 @@ pub mod ops_codex_w2_frame;
 pub mod ops_codex_w2_drop;
 pub mod ops_codex_w2_gp;
 mod ops_codex_w2_track_to;
+mod ops_codex_w2_copy_limits;
 pub mod ops_codex_w2_slots;
 pub mod ops_codex_w2_socket_items;
 pub mod ops_codex_w2_sculpt;
@@ -1513,6 +1514,9 @@ impl AetherEngine {
                 }
                 if route_index::EXTRA.binary_search_by_key(&idname.as_str(), |&(name,_)|name)
                     .is_ok_and(|i|route_index::EXTRA[i].1=="UNSUPPORTED"){
+                    if idname=="object.constraint_add" {
+                        return Err(AetherError::InvalidInput("No headless implementation: object.constraint_add requires a real persistent object constraint datablock/stack; use explicit rig.apply_constraint only for one-shot transform evaluation".into()));
+                    }
                     return Err(AetherError::InvalidInput(format!("No headless implementation: {idname}")));
                 }
                 if ops_wave85::supports_operator(&idname) {
@@ -1893,7 +1897,7 @@ impl AetherEngine {
                     }
                     "mesh.boolean" => self.call_tool("modifier.boolean", &params),
                     "mesh.shrinkwrap" => self.call_tool("modifier.shrinkwrap", &params),
-                    "object.constraint_add" => self.call_tool("rig.apply_constraint", &params),
+                    "object.constraint_add" => Err(AetherError::InvalidInput("No headless implementation: object.constraint_add requires a real persistent object constraint datablock/stack; use explicit rig.apply_constraint only for one-shot transform evaluation".into())),
                     "object.multires_subdivide" => {
                         let o_n = params.get("object").and_then(|v| v.as_str()).unwrap_or("Cube");
                         self.call_tool("modifier.add", &json!({ "object": o_n, "type": "SUBSURF", "levels": 1 }))?;
