@@ -6,6 +6,7 @@ pub mod dyntopo_w2;
 pub mod mask_filters_w2;
 pub mod mesh_filters_w2;
 pub mod face_sets_w2;
+pub mod scene_project_w2;
 use aether_geometry::Mesh;
 use aether_math::Vec3;
 use serde::{Deserialize, Serialize};

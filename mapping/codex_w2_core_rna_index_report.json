@@ -1,0 +1,26 @@
+{
+  "scope": "same native registry, original linear predicate vs warmed index, debug build, not Blender performance",
+  "properties": 76856,
+  "structs": 4012,
+  "query_count_each_trial": 771,
+  "cold_index_plus_257_queries_ms": 67.1563,
+  "trials": [
+    {
+      "linear_ms": 190.8868,
+      "indexed_ms": 0.4064,
+      "queries": 771
+    },
+    {
+      "linear_ms": 189.5356,
+      "indexed_ms": 0.6232,
+      "queries": 771
+    },
+    {
+      "linear_ms": 186.9573,
+      "indexed_ms": 0.3892,
+      "queries": 771
+    }
+  ],
+  "median_ratio": 466.376968503937,
+  "binary_sha256": "032275dcdced4d71a67e7ff209a679ad54a6e05da1f0b6fc3d1a3e3cc9f347b0"
+}

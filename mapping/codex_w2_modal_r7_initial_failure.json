@@ -1,0 +1,26 @@
+{
+  "reference": "R7 first real Rust MCP test, retained failed attempt",
+  "passed": 21,
+  "failed": 1,
+  "case": "scoped_modal_mesh_selection_rails_and_checked_invalid_operators",
+  "assertion_expected": [
+    1.5,
+    0.0,
+    0.0
+  ],
+  "actual": [
+    0.75,
+    0.0,
+    0.0
+  ],
+  "root_cause": "Legacy A1 vertex_slide positive factor indexes rail[1] while edge_slide positive indexes rail[0]; explicit RPC declared positive-first for both. Adapter now reverses ordering only for vertex_slide; no expectation/tolerance changes.",
+  "corrected_source": "crates/aether_mcp/src/ops_codex_w2_modal_mesh.rs",
+  "corrected_sha256": "1355b8dddd3e6b83b0e1d8b5be29b39eb4596187219fa64f5aea4e8f16549994",
+  "notes": "First unit failed before differential build. Negative vertex factor unsupported and remains refused. Rerun pending.",
+  "rerun": {
+    "passed": 22,
+    "failed": 0,
+    "native_binary_sha256": "68ff4b68dd0969f07680148d1961b08d8378fcd8ecc59fb6a2f105d7646eb903",
+    "differential_vert_slide": "NUMERICAL_MATCH, positions and selected vertex exact"
+  }
+}

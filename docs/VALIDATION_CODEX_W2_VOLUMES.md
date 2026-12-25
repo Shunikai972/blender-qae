@@ -113,3 +113,48 @@ Link fifth campaign (90 unique Rust tests, RC0; preceding 86 contained, not adde
 - PointDataGrid remains **UNTESTED** in R5 (no production decoder): read-only preliminary real Mantaflow source probes identify 32/16/8 depth, multipass leaf-offset stream, P/U/particles_velocity descriptor; 4 leaves, 121 active voxels, 644 point records consistent with genuine UNI PB02 count. Counts alone do not prove attributes or spatial reconstruction.
 
 All figures reference `d13f752e3b9c` binary. Independent reports distinguish 30/9/6 exact assertions from the single quality and partial animation cases; do not aggregate with historical or shared root test counts.
+
+## R6: native typed OpenVDB PointDataGrid multi-pass reader
+
+92 unique Rust tests RC0 (90 prior contained; two new codec/page tests in IO
+lib). Actual `verify_codex_w6_point_data.py --no-build`: 18 real archives
+across NONE, ZIP and BLOSC × depth 32, 16, 8 × two actual bake frames. Genuine
+Blender 5.2.2 d13f752e3b9c with OpenVDB bindings supplies exact coordinates
+and each active voxel's cumulative point-offset value, leaf counts, transforms
+and half flags. Separately, a genuine Mantaflow UNI PB02/PD01 bake of the same
+synthetic scene supplies 644 particles/frame (frame2 nonzero velocity).
+Deterministic bipartite maximum matching gives a **bijection** for each archive;
+no nearest duplication; per-point flags and codec-quantized velocity exact.
+36/36 checks, 18 EXACT SDK and 18 NUMERICAL per-particle, zero failed:
+
+| depth | max index position error (voxel) | max world position error (m) | tolerance (voxel) | max velocity vs codec |
+|---|---:|---:|---:|---:|
+| 32 | 7.908853596279382e-7 | 1.4829100493023843e-7 | 1.5e-6 | 0 |
+| 16 | 0.00018984707211123507 | 3.5596326020856575e-5 | 0.00025 | 0 |
+| 8 | 0.006496798496106888 | 0.0012181497180200414 | 0.0069 | 0 |
+
+Half/mini actual velocity vs nonquantized UNI max 0.00041413307286822763.
+All flags equal. SDK binding does not expose per-particle attributes in this
+build: per-attribute reference is independent genuine UNI, not a fictional
+OpenVDB attribute getter.
+
+Public `aether_io::vdb_dense::{read_point_data_grid,PointDataGrid,PointDataBudget,PointDataRef,PointLeafBlock,PointAttribute,PointAttributeValues}`.
+Borrowed typed column data Vec3f/I32; point iterator identifies column index,
+voxel coord, P offset, index/world position. Bounded sparse storage: ≤8192 leaf
+blocks, ≤2M points, ≤128MiB expanded attribute bytes, ≤256MiB archive, 2048
+internal nodes (caller may lower limits). Genuine shared homogeneous descriptor,
+constant stride 1, multipass read of uint16 leaf offset length (including raw
+2048 byte sentinel), monotonic uint32 offsets, Null/Truncate/FixedPoint8 position
+codecs, paged/unpaged uniform and nonuniform blocks, raw/ZIP/Blosc topology.
+Explicit refusals for unknown codecs/types, groups, alias grids, heterogeneous
+descriptor, variable/nonunit stride, empty point tree, inactive points,
+nonempty internal point tiles, nonlinear transform, non-finite/out-of-voxel P,
+truncated/extra pages/metadata/bytes/overflow. Actual example corrupts passes,
+offset length and descriptor header, truncates source and exercises low budgets;
+native tests independently reject malformed page headers and codec lengths.
+No writer/cache replay yet, no general PointDataGrid parity. The preliminary
+Python/official-Blosc investigations are not counted as production success.
+
+Report `mapping/codex_w6_point_data_report.json` SHA
+`e57e92e6e43614a773919457cf0fa87e2a555e82dbd659bd1ceb1f1468196c9f`.
+No C/Python dependency in production reader.

@@ -141,3 +141,24 @@ Inventaire RNA Brush vivant Blender 5.2.2 : 32 types, consignés dans `mapping/c
 - Candidat natif de correction d'orientation du tore : 3 normales opposées deviennent 0, 240 quads conservés, distances échantillonnées max 0,1650 vers 0,1468 et 0,1228 vers 0,1035 ; aspect et aire améliorés. Néanmoins erreur relative de volume 0,1003874 vers 0,10863155. **Expérience refusée pour production.** `mapping/codex_w2_geometry_torus_orientation.json` conserve le résultat candidat et la décision. Pas d'activation automatique, auxiliaire de diagnostic seulement. `mapping/codex_w2_geometry_quad_r5.json` vérifie 7 QUALITY_COMPARISON, 5 PARTIAL, 0 FAILED après restauration, aucun seuil assoupli. Les mêmes 5 lacunes demeurent.
 
 Signatures natives envoyées à A6. Le lien MCP réel et les états de scène/viewport doivent être validés indépendamment, et non déduits des succès des noyaux.
+
+## W2-6 - Scene Project et Erase Multires Displacement
+
+**59/59 tests Rust** : 11 BMesh, 22 geometry, 16 modifiers, 10 sculpt. Quatre crates all-targets --locked, deux exemples linked --locked, et suite --lib --tests RC0. Pas de modification des autres routes de géométrie.
+
+`aether_sculpt::scene_project_w2::scene_project_dab` : stage native pour cibles évaluées dans les coordonnées de l'objet actif. Paramètres explicites de direction, rayon, seuil de distance, axes, masque, visibilités et facteur de stroke. Le BVH cherche hits le long du rayon, éventuellement l'inverse, compare distance absolue puis soustrait distance minimale signée avant d'appliquer les facteurs. Aucun déplacement en cas de miss. Avant BVH, géométrie/corners/longueur/indices, budget et convexité/planarité des cibles sont vérifiés. Les cibles concaves ou non planaires doivent être fournies avec tessellation vraie ; pas de fan invalide silencieux. Le test négatif polygonale concave exige erreur. L'asset réel Scene Project (SCENE_PROJECT), contexte sculpt undo, normale planaire, constante, pression 1, donne :
+
+| Cas | Statut | Erreur coordonnée max |
+|---|---|---:|
+| down | NUMERICAL_MATCH | 0 |
+| masked_offset | NUMERICAL_MATCH | 2,98023223e-9 |
+| bidir_nearest | NUMERICAL_MATCH | 1,49011612e-8 |
+| one_direction_above | NUMERICAL_MATCH | 0 |
+| miss | NUMERICAL_MATCH | 0 |
+| tilt | NUMERICAL_MATCH | 5,83816770e-8 |
+
+Rapport `mapping/codex_w2_geometry_scene_project.json`. Choix automatique des cibles évaluées, contexte de rayons depuis matrices du viewport, symétrie et falloff arbitraire pas encore couverts par ce banc.
+
+`MultiresControl::erase_surface_detail` : construit la surface limite sans résidu à partir de la base, applique les poids explicites et bstrength dans l'espace objet, puis résout la surface éditée avec le CGLS vérifié avant commit (tolérance 1e-10 dans le banc). Vrai Blender multires lvl1 sur cube fermé size0,2, clone de surface évaluée translaté +0,03 en Z, `bpy.ops.object.multires_reshape` FINISHED, clone retiré puis undo précédant SCULPT. Asset réel Erase Multires Displacement (DISPLACEMENT_ERASER) avec stroke constant plein rayon, compare rest/before/after des deux solveurs. Alpha=1 efface le déplacement (erreur max 1,93715095e-8), alpha=0,5 réduit de 25% (erreur max 2,30967998e-8). 2/2 NUMERICAL_MATCH, `mapping/codex_w2_geometry_displacement_erase.json`. Pas d'équivalence revendiquée du stockage Grid/PBVH et MDisps tangent-space, du contexte arbitraire ou de la topologie générale ; la précédente sonde plane sans détail a des conventions limite différentes.
+
+Ledger : deux entrées de brosse progressent UNTESTED vers PARTIAL avec bancs numériques scindés. Signatures transmises à A6, pas de prétention de validation intégrée MCP avant tests spécifiques. Les scripts temporaires ont nettoyé leurs deux dossiers de référence, et les véritables sorties Blender sont conservées dans les JSON.

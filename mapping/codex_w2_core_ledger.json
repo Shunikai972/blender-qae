@@ -316,9 +316,17 @@
       "status": "UNTESTED",
       "evidence": "CDF parse/service + filter done; reload unsaved overlays and deletion persistence missing.",
       "next": "Read pinned asset_catalog_test.cc reload fixture; pure service state merge and explicit conflict/deletion diagnostics, preserve first-loaded."
+    },
+    {
+      "id": "rna.registry_lookup_index",
+      "track": "P0",
+      "status": "PARTIAL",
+      "evidence": "Native optimization equivalence only: every first-match struct/property pointer and property order checked across 4012 structs/76856 generated RNA properties; all 5 RNA lib tests green (one new). Unknown IDs, inheritance, nonfinite and fractional numeric checks remain. Same-native debug direct lookup median 189.5356ms vs 0.4064ms for 771 queries, 466.377x; cold index+257 queries 67.1563ms. Not Blender performance or added callbacks.",
+      "next": "MCP caller integration regression under A6 later; broader pointers, dynamic array shapes and enum flags remain unproven.",
+      "native_equivalence": "EXACT (entire generated registry first matches and declaration order); not Blender callback parity"
     }
   ],
-  "updated": "2026-12-25T02:52:23.943311+00:00",
+  "updated": "2026-12-25T03:10:32.344770+00:00",
   "rust_tests": 39,
   "differentials": {
     "frame": {
@@ -454,7 +462,7 @@
     "count_only_under_A6": true,
     "note": "A6 R5 replay after FrameDemand/R5 source updates, still request-local fixture."
   },
-  "rust_test_scope": "R6 fresh broad replay 25 lib (6 crates) +14 scene integration, --locked, all 8 examples rebuilt.",
+  "rust_test_scope": "39 R6 broad (25 lib +14 scene integration), R7 targeted RNA 5/5 overlaps four prior tests and adds one; do not sum test runs as independent cases.",
   "cross_lane_clip_mcp": {
     "owner": "A6",
     "report": "mapping/codex_w2_clip_parity_report.json",
@@ -469,5 +477,22 @@
     "failed": 0,
     "status": "all 14 RC0",
     "native_tests": 39
+  },
+  "R7_targeted_replay": {
+    "rust_tests": 5,
+    "failed": 0,
+    "new_native_tests": 1,
+    "scope": "aether_rna --lib; no R7 broad 6-crate recompile",
+    "example_build": "RC0",
+    "report": "mapping/codex_w2_core_rna_index_report.json",
+    "native_library_sha256": "41855a0c95f469e2c28e38dd438b1e832b3d4f41c5555364712c954b965505c8",
+    "benchmark": {
+      "query_count_per_trial": 771,
+      "median_linear_ms": 189.5356,
+      "median_indexed_ms": 0.4064,
+      "median_ratio": 466.376968503937,
+      "cold_index_plus_257_queries_ms": 67.1563,
+      "scope": "same native registry, original linear predicate vs warmed index, debug build, not Blender performance"
+    }
   }
 }

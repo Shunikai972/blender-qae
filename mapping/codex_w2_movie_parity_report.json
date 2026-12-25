@@ -9,7 +9,7 @@
       "functionality": "sequencer.deinterlace_selected_movies and native AVI decoder",
       "input": {
         "id": "single_selected",
-        "filepath": "tests/w2_movie_native_ax9zta5q/single_selected.avi",
+        "filepath": "tests/w2_movie_native_30_1ri8a/single_selected.avi",
         "width": 8,
         "height": 8,
         "frames": 3,
@@ -143,8 +143,8 @@
             "name": "deinterlace_selected_movies"
           },
           "routed": true,
-          "rust_native_available": false,
-          "status": "UNSUPPORTED"
+          "rust_native_available": true,
+          "status": "IMPLEMENTED"
         },
         "filtered": [
           "d9a93af9a94d19a92039a93359a94679a95999a96cb9a97fba7a9eda7ab1fa7a441a7a573a7a2a5a7a3d7a7a509a7a639b7bb9bb7bccdb7b9ffb7bb21b7b453b7b585b7b2b7b7b3e7cbc949cbca7bcbcbadcbccdfcbca01cbcb33cbc465cbc595dbd6f7dbd829dbd95bdbda8ddbdbbfdbdce1dbda13dbdb43e7e4a5e7e5d7e7e709e7e83be7e96de7ea9fe7ebc1e7ecf1f3f253f3f385f3f4b7f3f5e9f3f71bf3f84df3f97ff3faa00100920101c40102f601042801055a01068c0107be0108e",
@@ -275,7 +275,7 @@
         "second_unchanged": true,
         "undo": true
       },
-      "route_verified": false,
+      "route_verified": true,
       "max_abs_error": 0,
       "tolerance": 0,
       "limits": "Uncompressed silent BGR24 bottom-up AVI only; interactive movie_strip_add crashed headless (not retried) so add equivalence not tested; no compositing/color-management/retiming/codec claims"
@@ -285,7 +285,7 @@
       "functionality": "sequencer.deinterlace_selected_movies and native AVI decoder",
       "input": {
         "id": "all_selected_padded",
-        "filepath": "tests/w2_movie_native_ax9zta5q/all_selected_padded.avi",
+        "filepath": "tests/w2_movie_native_30_1ri8a/all_selected_padded.avi",
         "width": 5,
         "height": 6,
         "frames": 2,
@@ -417,8 +417,8 @@
             "name": "deinterlace_selected_movies"
           },
           "routed": true,
-          "rust_native_available": false,
-          "status": "UNSUPPORTED"
+          "rust_native_available": true,
+          "status": "IMPLEMENTED"
         },
         "filtered": [
           "9b6bb0bb6bc3db6bd6fb6be91b6b3c7cbc949cbca7bcbcbadcbccdfcbca05dbd6f7dbd829dbd95bdbda8ddbdbb3e7e4a5e7e5d7e7e709e7e83be7e961f3f253f3f385f3f4b7f3f5e9f3f7100100920101c40102f601042801055",
@@ -547,7 +547,7 @@
         "second_unchanged": true,
         "undo": true
       },
-      "route_verified": false,
+      "route_verified": true,
       "max_abs_error": 0,
       "tolerance": 0,
       "limits": "Uncompressed silent BGR24 bottom-up AVI only; interactive movie_strip_add crashed headless (not retried) so add equivalence not tested; no compositing/color-management/retiming/codec claims"
@@ -557,7 +557,7 @@
       "functionality": "sequencer.deinterlace_selected_movies and native AVI decoder",
       "input": {
         "id": "none_selected",
-        "filepath": "tests/w2_movie_native_ax9zta5q/none_selected.avi",
+        "filepath": "tests/w2_movie_native_30_1ri8a/none_selected.avi",
         "width": 7,
         "height": 5,
         "frames": 3,
@@ -691,8 +691,8 @@
             "name": "deinterlace_selected_movies"
           },
           "routed": true,
-          "rust_native_available": false,
-          "status": "UNSUPPORTED"
+          "rust_native_available": true,
+          "status": "IMPLEMENTED"
         },
         "filtered": [
           "7cfc949cfca7bcfcbadcfccdfcfce01cfcf33cfc065dbd6f7dbd829dbd95bdbda8ddbdbbfdbdce1dbde13e7e4a5e7e5d7e7e709e7e83be7e96de7ea9fe7ebc1f3f253f3f385f3f4b7f3f5e9f3f71bf3f84df3f9700000020001340002660003980004ca0005fc00072",
@@ -823,7 +823,7 @@
         "second_unchanged": true,
         "undo": true
       },
-      "route_verified": false,
+      "route_verified": true,
       "max_abs_error": 0,
       "tolerance": 0,
       "limits": "Uncompressed silent BGR24 bottom-up AVI only; interactive movie_strip_add crashed headless (not retried) so add equivalence not tested; no compositing/color-management/retiming/codec claims"
@@ -845,5 +845,5 @@
       "unchanged": true
     }
   },
-  "native_binary_sha256": "5f23a42080a5aa28182de35be7904b74dc5e7f9451008f03093c1c8e391f81ff"
+  "native_binary_sha256": "68ff4b68dd0969f07680148d1961b08d8378fcd8ecc59fb6a2f105d7646eb903"
 }

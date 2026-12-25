@@ -6,7 +6,7 @@ use aether_math::{Mat4,Transform,Vec3};
 pub struct TrackAxis{pub axis:usize,pub negative:bool}
 fn bad()->AetherError{AetherError::InvalidInput("Invalid Track To axes, scale or transform".into())}
 fn col(m:Mat4,i:usize)->Vec3{Vec3::new(m.m[0][i],m.m[1][i],m.m[2][i])}
-fn quat(m:Mat4)->[f64;4]{
+pub(super) fn quat(m:Mat4)->[f64;4]{
     let a=m.m;let tr=a[0][0]+a[1][1]+a[2][2];
     let q=if tr>0.{
         let s=2.*(tr+1.).sqrt();[s/4.,(a[2][1]-a[1][2])/s,(a[0][2]-a[2][0])/s,(a[1][0]-a[0][1])/s]
@@ -19,14 +19,14 @@ fn quat(m:Mat4)->[f64;4]{
     };
     let n=q.iter().map(|x|x*x).sum::<f64>().sqrt();q.map(|x|x/n)
 }
-fn slerp(a:[f64;4],mut b:[f64;4],t:f64)->[f64;4]{
+pub(super) fn slerp(a:[f64;4],mut b:[f64;4],t:f64)->[f64;4]{
     let mut dot=a.iter().zip(b).map(|(a,b)|a*b).sum::<f64>();
     if dot<0.{dot=-dot;b=b.map(|x|-x);}
     let th=dot.clamp(-1.,1.).acos();let s=th.sin();
     let (u,v)=if s.abs()>1e-8{(((1.-t)*th).sin()/s,(t*th).sin()/s)}else{(1.-t,t)};
     let q=std::array::from_fn::<_,4,_>(|i|u*a[i]+v*b[i]);let n=q.iter().map(|x|x*x).sum::<f64>().sqrt();q.map(|x|x/n)
 }
-fn qmatrix(q:[f64;4])->Mat4{
+pub(super) fn qmatrix(q:[f64;4])->Mat4{
     let [w,x,y,z]=q;
     Mat4{m:[[1.-2.*(y*y+z*z),2.*(x*y-w*z),2.*(x*z+w*y),0.],
         [2.*(x*y+w*z),1.-2.*(x*x+z*z),2.*(y*z-w*x),0.],

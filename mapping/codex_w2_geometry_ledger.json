@@ -504,13 +504,16 @@
     },
     {
       "id": "sculpt.brush.scene_project",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "criterion": "Actual Blender sculpt brush type SCENE_PROJECT with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
       "evidence": {
         "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
-        "historical_scoped_report": null
+        "historical_scoped_report": null,
+        "report": "mapping/codex_w2_geometry_scene_project.json",
+        "numerical": 6,
+        "max_abs_error": 5.8381677020546974e-08
       },
-      "remaining": "Dedicated native brush implementation and direct positive Blender fixture; or explicit context required."
+      "remaining": "Actual Scene Project asset; planar source, known evaluated targets in active coordinate space, explicit ray/strength/radius. Six NUM with tilt, offset, mask, signed nearest, one direction and misses. Target nonplanar/concave must be triangulated rather than fan; arbitrary camera/scene target selection, symmetry and falloff still not verified."
     },
     {
       "id": "sculpt.brush.cloth",
@@ -557,13 +560,16 @@
     },
     {
       "id": "sculpt.brush.displacement_eraser",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "criterion": "Actual Blender sculpt brush type DISPLACEMENT_ERASER with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
       "evidence": {
         "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
-        "historical_scoped_report": null
+        "historical_scoped_report": null,
+        "report": "mapping/codex_w2_geometry_displacement_erase.json",
+        "numerical": 2,
+        "max_abs_error": 2.309679984768831e-08
       },
-      "remaining": "Dedicated native brush implementation and direct positive Blender fixture; or explicit context required."
+      "remaining": "Actual Erase Multires Displacement, two full-radius strength cases on uniform translated closed cube multires lvl1. Native zero-detail limit and CGLS surface fit at 1e-10. Arbitrary tangent MDisps/grids, seams, topology, context and partial mask factors not proven."
     },
     {
       "id": "sculpt.brush.displacement_smear",
@@ -630,9 +636,9 @@
   "tests_current_scope": {
     "bmesh": 11,
     "geometry": 22,
-    "modifiers": 15,
-    "sculpt": 8,
-    "total": 56,
+    "modifiers": 16,
+    "sculpt": 10,
+    "total": 59,
     "failed": 0
   },
   "verification_reports": [
@@ -651,6 +657,8 @@
     "mapping/codex_w2_geometry_edge_slide.json",
     "mapping/codex_w2_geometry_face_sets.json",
     "mapping/codex_w2_geometry_torus_orientation.json",
-    "mapping/codex_w2_geometry_quad_r5.json"
+    "mapping/codex_w2_geometry_quad_r5.json",
+    "mapping/codex_w2_geometry_scene_project.json",
+    "mapping/codex_w2_geometry_displacement_erase.json"
   ]
 }

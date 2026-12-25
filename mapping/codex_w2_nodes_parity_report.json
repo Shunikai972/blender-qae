@@ -1,8 +1,8 @@
 {
   "blender": "5.2.2 LTS",
   "hash": "d13f752e3b9c",
-  "native_sha256": "444524b5989027f792bad03f02e480582007f0715a87f93beeee177af2783685",
-  "duration_seconds": 3.35999999998603,
+  "native_sha256": "821c93c277cbfda18a6e8838853df3a34d51e2d22ae15992ae3c0934c8abbb3f",
+  "duration_seconds": 3.734000000054948,
   "cases": {
     "delete.POINT.ALL": {
       "bl_idname": "GeometryNodeDeleteGeometry",
@@ -314,12 +314,6 @@
         "edges": [],
         "faces": [],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": []
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -330,10 +324,16 @@
               ]
             }
           ],
-          "face_val": [
-            "FACE",
+          "edge_mask": [
+            "EDGE",
             {
-              "Vec3": []
+              "Bool": []
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": []
             }
           ],
           "point_mask": [
@@ -352,20 +352,20 @@
               "Float": []
             }
           ],
-          "face_mask": [
+          "face_val": [
             "FACE",
             {
-              "Bool": []
+              "Vec3": []
             }
           ],
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": []
-            }
-          ],
-          "edge_mask": [
+          "edge_val": [
             "EDGE",
+            {
+              "Float": []
+            }
+          ],
+          "face_mask": [
+            "FACE",
             {
               "Bool": []
             }
@@ -736,12 +736,6 @@
         "edges": [],
         "faces": [],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": []
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -756,10 +750,16 @@
               ]
             }
           ],
-          "face_val": [
-            "FACE",
+          "edge_mask": [
+            "EDGE",
             {
-              "Vec3": []
+              "Bool": []
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": []
             }
           ],
           "point_mask": [
@@ -782,20 +782,20 @@
               "Float": []
             }
           ],
-          "face_mask": [
+          "face_val": [
             "FACE",
             {
-              "Bool": []
+              "Vec3": []
             }
           ],
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": []
-            }
-          ],
-          "edge_mask": [
+          "edge_val": [
             "EDGE",
+            {
+              "Float": []
+            }
+          ],
+          "face_mask": [
+            "FACE",
             {
               "Bool": []
             }
@@ -1230,19 +1230,6 @@
         ],
         "faces": [],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": [
-                0.5,
-                2.0,
-                1.5,
-                -1.0,
-                4.0,
-                8.0
-              ]
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -1257,10 +1244,23 @@
               ]
             }
           ],
-          "face_val": [
-            "FACE",
+          "edge_mask": [
+            "EDGE",
             {
-              "Vec3": []
+              "Bool": [
+                true,
+                false,
+                false,
+                false,
+                true,
+                true
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": []
             }
           ],
           "point_mask": [
@@ -1283,29 +1283,29 @@
               "Float": []
             }
           ],
+          "face_val": [
+            "FACE",
+            {
+              "Vec3": []
+            }
+          ],
+          "edge_val": [
+            "EDGE",
+            {
+              "Float": [
+                0.5,
+                2.0,
+                1.5,
+                -1.0,
+                4.0,
+                8.0
+              ]
+            }
+          ],
           "face_mask": [
             "FACE",
             {
               "Bool": []
-            }
-          ],
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": []
-            }
-          ],
-          "edge_mask": [
-            "EDGE",
-            {
-              "Bool": [
-                true,
-                false,
-                false,
-                false,
-                true,
-                true
-              ]
             }
           ]
         }
@@ -1700,16 +1700,6 @@
           ]
         ],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": [
-                2.0,
-                1.5,
-                4.0
-              ]
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -1721,15 +1711,23 @@
               ]
             }
           ],
-          "face_val": [
-            "FACE",
+          "edge_mask": [
+            "EDGE",
             {
-              "Vec3": [
-                [
-                  0.25,
-                  0.5,
-                  1.0
-                ]
+              "Bool": [
+                false,
+                false,
+                true
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                false,
+                false,
+                true
               ]
             }
           ],
@@ -1754,30 +1752,32 @@
               ]
             }
           ],
+          "face_val": [
+            "FACE",
+            {
+              "Vec3": [
+                [
+                  0.25,
+                  0.5,
+                  1.0
+                ]
+              ]
+            }
+          ],
+          "edge_val": [
+            "EDGE",
+            {
+              "Float": [
+                2.0,
+                1.5,
+                4.0
+              ]
+            }
+          ],
           "face_mask": [
             "FACE",
             {
               "Bool": [
-                true
-              ]
-            }
-          ],
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                false,
-                false,
-                true
-              ]
-            }
-          ],
-          "edge_mask": [
-            "EDGE",
-            {
-              "Bool": [
-                false,
-                false,
                 true
               ]
             }
@@ -2100,12 +2100,6 @@
         "edges": [],
         "faces": [],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": []
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -2116,10 +2110,16 @@
               ]
             }
           ],
-          "face_val": [
-            "FACE",
+          "edge_mask": [
+            "EDGE",
             {
-              "Vec3": []
+              "Bool": []
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": []
             }
           ],
           "point_mask": [
@@ -2138,20 +2138,20 @@
               "Float": []
             }
           ],
-          "face_mask": [
+          "face_val": [
             "FACE",
             {
-              "Bool": []
+              "Vec3": []
             }
           ],
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": []
-            }
-          ],
-          "edge_mask": [
+          "edge_val": [
             "EDGE",
+            {
+              "Float": []
+            }
+          ],
+          "face_mask": [
+            "FACE",
             {
               "Bool": []
             }
@@ -2520,16 +2520,6 @@
         ],
         "faces": [],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": [
-                2.0,
-                1.5,
-                -1.0
-              ]
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -2541,10 +2531,20 @@
               ]
             }
           ],
-          "face_val": [
-            "FACE",
+          "edge_mask": [
+            "EDGE",
             {
-              "Vec3": []
+              "Bool": [
+                false,
+                false,
+                false
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": []
             }
           ],
           "point_mask": [
@@ -2564,26 +2564,26 @@
               "Float": []
             }
           ],
+          "face_val": [
+            "FACE",
+            {
+              "Vec3": []
+            }
+          ],
+          "edge_val": [
+            "EDGE",
+            {
+              "Float": [
+                2.0,
+                1.5,
+                -1.0
+              ]
+            }
+          ],
           "face_mask": [
             "FACE",
             {
               "Bool": []
-            }
-          ],
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": []
-            }
-          ],
-          "edge_mask": [
-            "EDGE",
-            {
-              "Bool": [
-                false,
-                false,
-                false
-              ]
             }
           ]
         }
@@ -2986,16 +2986,6 @@
         ],
         "faces": [],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": [
-                2.0,
-                1.5,
-                -1.0
-              ]
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -3010,10 +3000,20 @@
               ]
             }
           ],
-          "face_val": [
-            "FACE",
+          "edge_mask": [
+            "EDGE",
             {
-              "Vec3": []
+              "Bool": [
+                false,
+                false,
+                false
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": []
             }
           ],
           "point_mask": [
@@ -3036,26 +3036,26 @@
               "Float": []
             }
           ],
+          "face_val": [
+            "FACE",
+            {
+              "Vec3": []
+            }
+          ],
+          "edge_val": [
+            "EDGE",
+            {
+              "Float": [
+                2.0,
+                1.5,
+                -1.0
+              ]
+            }
+          ],
           "face_mask": [
             "FACE",
             {
               "Bool": []
-            }
-          ],
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": []
-            }
-          ],
-          "edge_mask": [
-            "EDGE",
-            {
-              "Bool": [
-                false,
-                false,
-                false
-              ]
             }
           ]
         }
@@ -3488,19 +3488,6 @@
         ],
         "faces": [],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": [
-                0.5,
-                2.0,
-                1.5,
-                -1.0,
-                4.0,
-                8.0
-              ]
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -3515,10 +3502,23 @@
               ]
             }
           ],
-          "face_val": [
-            "FACE",
+          "edge_mask": [
+            "EDGE",
             {
-              "Vec3": []
+              "Bool": [
+                true,
+                false,
+                false,
+                false,
+                true,
+                true
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": []
             }
           ],
           "point_mask": [
@@ -3541,29 +3541,29 @@
               "Float": []
             }
           ],
+          "face_val": [
+            "FACE",
+            {
+              "Vec3": []
+            }
+          ],
+          "edge_val": [
+            "EDGE",
+            {
+              "Float": [
+                0.5,
+                2.0,
+                1.5,
+                -1.0,
+                4.0,
+                8.0
+              ]
+            }
+          ],
           "face_mask": [
             "FACE",
             {
               "Bool": []
-            }
-          ],
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": []
-            }
-          ],
-          "edge_mask": [
-            "EDGE",
-            {
-              "Bool": [
-                true,
-                false,
-                false,
-                false,
-                true,
-                true
-              ]
             }
           ]
         }
@@ -3954,16 +3954,6 @@
         ],
         "faces": [],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": [
-                0.5,
-                4.0,
-                8.0
-              ]
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -3977,10 +3967,20 @@
               ]
             }
           ],
-          "face_val": [
-            "FACE",
+          "edge_mask": [
+            "EDGE",
             {
-              "Vec3": []
+              "Bool": [
+                true,
+                true,
+                true
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": []
             }
           ],
           "point_mask": [
@@ -4002,26 +4002,26 @@
               "Float": []
             }
           ],
+          "face_val": [
+            "FACE",
+            {
+              "Vec3": []
+            }
+          ],
+          "edge_val": [
+            "EDGE",
+            {
+              "Float": [
+                0.5,
+                4.0,
+                8.0
+              ]
+            }
+          ],
           "face_mask": [
             "FACE",
             {
               "Bool": []
-            }
-          ],
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": []
-            }
-          ],
-          "edge_mask": [
-            "EDGE",
-            {
-              "Bool": [
-                true,
-                true,
-                true
-              ]
             }
           ]
         }
@@ -4388,16 +4388,6 @@
         ],
         "faces": [],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": [
-                2.0,
-                1.5,
-                -1.0
-              ]
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -4409,10 +4399,20 @@
               ]
             }
           ],
-          "face_val": [
-            "FACE",
+          "edge_mask": [
+            "EDGE",
             {
-              "Vec3": []
+              "Bool": [
+                false,
+                false,
+                false
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": []
             }
           ],
           "point_mask": [
@@ -4432,26 +4432,26 @@
               "Float": []
             }
           ],
+          "face_val": [
+            "FACE",
+            {
+              "Vec3": []
+            }
+          ],
+          "edge_val": [
+            "EDGE",
+            {
+              "Float": [
+                2.0,
+                1.5,
+                -1.0
+              ]
+            }
+          ],
           "face_mask": [
             "FACE",
             {
               "Bool": []
-            }
-          ],
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": []
-            }
-          ],
-          "edge_mask": [
-            "EDGE",
-            {
-              "Bool": [
-                false,
-                false,
-                false
-              ]
             }
           ]
         }
@@ -4834,16 +4834,6 @@
           ]
         ],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": [
-                0.5,
-                1.5,
-                -1.0
-              ]
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -4854,15 +4844,23 @@
               ]
             }
           ],
-          "face_val": [
-            "FACE",
+          "edge_mask": [
+            "EDGE",
             {
-              "Vec3": [
-                [
-                  1.0,
-                  2.0,
-                  3.0
-                ]
+              "Bool": [
+                true,
+                false,
+                false
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true
               ]
             }
           ],
@@ -4886,30 +4884,32 @@
               ]
             }
           ],
+          "face_val": [
+            "FACE",
+            {
+              "Vec3": [
+                [
+                  1.0,
+                  2.0,
+                  3.0
+                ]
+              ]
+            }
+          ],
+          "edge_val": [
+            "EDGE",
+            {
+              "Float": [
+                0.5,
+                1.5,
+                -1.0
+              ]
+            }
+          ],
           "face_mask": [
             "FACE",
             {
               "Bool": [
-                false
-              ]
-            }
-          ],
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true
-              ]
-            }
-          ],
-          "edge_mask": [
-            "EDGE",
-            {
-              "Bool": [
-                true,
-                false,
                 false
               ]
             }
@@ -5342,16 +5342,6 @@
           ]
         ],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": [
-                0.5,
-                1.5,
-                -1.0
-              ]
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -5366,15 +5356,23 @@
               ]
             }
           ],
-          "face_val": [
-            "FACE",
+          "edge_mask": [
+            "EDGE",
             {
-              "Vec3": [
-                [
-                  1.0,
-                  2.0,
-                  3.0
-                ]
+              "Bool": [
+                true,
+                false,
+                false
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true
               ]
             }
           ],
@@ -5402,30 +5400,32 @@
               ]
             }
           ],
+          "face_val": [
+            "FACE",
+            {
+              "Vec3": [
+                [
+                  1.0,
+                  2.0,
+                  3.0
+                ]
+              ]
+            }
+          ],
+          "edge_val": [
+            "EDGE",
+            {
+              "Float": [
+                0.5,
+                1.5,
+                -1.0
+              ]
+            }
+          ],
           "face_mask": [
             "FACE",
             {
               "Bool": [
-                false
-              ]
-            }
-          ],
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true
-              ]
-            }
-          ],
-          "edge_mask": [
-            "EDGE",
-            {
-              "Bool": [
-                true,
-                false,
                 false
               ]
             }
@@ -5888,19 +5888,6 @@
           ]
         ],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": [
-                0.5,
-                2.0,
-                1.5,
-                -1.0,
-                4.0,
-                8.0
-              ]
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -5915,15 +5902,26 @@
               ]
             }
           ],
-          "face_val": [
-            "FACE",
+          "edge_mask": [
+            "EDGE",
             {
-              "Vec3": [
-                [
-                  1.0,
-                  2.0,
-                  3.0
-                ]
+              "Bool": [
+                true,
+                false,
+                false,
+                false,
+                true,
+                true
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true
               ]
             }
           ],
@@ -5951,34 +5949,36 @@
               ]
             }
           ],
+          "face_val": [
+            "FACE",
+            {
+              "Vec3": [
+                [
+                  1.0,
+                  2.0,
+                  3.0
+                ]
+              ]
+            }
+          ],
+          "edge_val": [
+            "EDGE",
+            {
+              "Float": [
+                0.5,
+                2.0,
+                1.5,
+                -1.0,
+                4.0,
+                8.0
+              ]
+            }
+          ],
           "face_mask": [
             "FACE",
             {
               "Bool": [
                 false
-              ]
-            }
-          ],
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true
-              ]
-            }
-          ],
-          "edge_mask": [
-            "EDGE",
-            {
-              "Bool": [
-                true,
-                false,
-                false,
-                false,
-                true,
-                true
               ]
             }
           ]
@@ -6362,16 +6362,6 @@
           ]
         ],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": [
-                2.0,
-                1.5,
-                4.0
-              ]
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -6382,15 +6372,23 @@
               ]
             }
           ],
-          "face_val": [
-            "FACE",
+          "edge_mask": [
+            "EDGE",
             {
-              "Vec3": [
-                [
-                  0.25,
-                  0.5,
-                  1.0
-                ]
+              "Bool": [
+                false,
+                false,
+                true
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                false,
+                false,
+                true
               ]
             }
           ],
@@ -6414,30 +6412,32 @@
               ]
             }
           ],
+          "face_val": [
+            "FACE",
+            {
+              "Vec3": [
+                [
+                  0.25,
+                  0.5,
+                  1.0
+                ]
+              ]
+            }
+          ],
+          "edge_val": [
+            "EDGE",
+            {
+              "Float": [
+                2.0,
+                1.5,
+                4.0
+              ]
+            }
+          ],
           "face_mask": [
             "FACE",
             {
               "Bool": [
-                true
-              ]
-            }
-          ],
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                false,
-                false,
-                true
-              ]
-            }
-          ],
-          "edge_mask": [
-            "EDGE",
-            {
-              "Bool": [
-                false,
-                false,
                 true
               ]
             }
@@ -6822,16 +6822,6 @@
           ]
         ],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": [
-                0.5,
-                1.5,
-                -1.0
-              ]
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -6842,15 +6832,23 @@
               ]
             }
           ],
-          "face_val": [
-            "FACE",
+          "edge_mask": [
+            "EDGE",
             {
-              "Vec3": [
-                [
-                  1.0,
-                  2.0,
-                  3.0
-                ]
+              "Bool": [
+                true,
+                false,
+                false
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true
               ]
             }
           ],
@@ -6874,30 +6872,32 @@
               ]
             }
           ],
+          "face_val": [
+            "FACE",
+            {
+              "Vec3": [
+                [
+                  1.0,
+                  2.0,
+                  3.0
+                ]
+              ]
+            }
+          ],
+          "edge_val": [
+            "EDGE",
+            {
+              "Float": [
+                0.5,
+                1.5,
+                -1.0
+              ]
+            }
+          ],
           "face_mask": [
             "FACE",
             {
               "Bool": [
-                false
-              ]
-            }
-          ],
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true
-              ]
-            }
-          ],
-          "edge_mask": [
-            "EDGE",
-            {
-              "Bool": [
-                true,
-                false,
                 false
               ]
             }
@@ -7402,33 +7402,6 @@
           ]
         ],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": [
-                0.5,
-                2.0,
-                1.5,
-                -1.0,
-                4.0,
-                8.0
-              ]
-            }
-          ],
-          "new_field": [
-            "POINT",
-            {
-              "Int": [
-                16777223,
-                0,
-                16777223,
-                16777223,
-                0,
-                16777223,
-                0
-              ]
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -7443,20 +7416,29 @@
               ]
             }
           ],
-          "face_val": [
-            "FACE",
+          "edge_mask": [
+            "EDGE",
             {
-              "Vec3": [
-                [
-                  1.0,
-                  2.0,
-                  3.0
-                ],
-                [
-                  0.25,
-                  0.5,
-                  1.0
-                ]
+              "Bool": [
+                true,
+                false,
+                false,
+                false,
+                true,
+                true
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                true
               ]
             }
           ],
@@ -7487,37 +7469,55 @@
               ]
             }
           ],
+          "face_val": [
+            "FACE",
+            {
+              "Vec3": [
+                [
+                  1.0,
+                  2.0,
+                  3.0
+                ],
+                [
+                  0.25,
+                  0.5,
+                  1.0
+                ]
+              ]
+            }
+          ],
+          "new_field": [
+            "POINT",
+            {
+              "Int": [
+                16777223,
+                0,
+                16777223,
+                16777223,
+                0,
+                16777223,
+                0
+              ]
+            }
+          ],
+          "edge_val": [
+            "EDGE",
+            {
+              "Float": [
+                0.5,
+                2.0,
+                1.5,
+                -1.0,
+                4.0,
+                8.0
+              ]
+            }
+          ],
           "face_mask": [
             "FACE",
             {
               "Bool": [
                 false,
-                true
-              ]
-            }
-          ],
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                false,
-                false,
-                true
-              ]
-            }
-          ],
-          "edge_mask": [
-            "EDGE",
-            {
-              "Bool": [
-                true,
-                false,
-                false,
-                false,
-                true,
                 true
               ]
             }
@@ -8022,33 +8022,6 @@
           ]
         ],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": [
-                0.5,
-                2.0,
-                1.5,
-                -1.0,
-                4.0,
-                8.0
-              ]
-            }
-          ],
-          "new_field": [
-            "POINT",
-            {
-              "Int": [
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0
-              ]
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -8063,20 +8036,29 @@
               ]
             }
           ],
-          "face_val": [
-            "FACE",
+          "edge_mask": [
+            "EDGE",
             {
-              "Vec3": [
-                [
-                  1.0,
-                  2.0,
-                  3.0
-                ],
-                [
-                  0.25,
-                  0.5,
-                  1.0
-                ]
+              "Bool": [
+                true,
+                false,
+                false,
+                false,
+                true,
+                true
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                true
               ]
             }
           ],
@@ -8107,37 +8089,55 @@
               ]
             }
           ],
+          "face_val": [
+            "FACE",
+            {
+              "Vec3": [
+                [
+                  1.0,
+                  2.0,
+                  3.0
+                ],
+                [
+                  0.25,
+                  0.5,
+                  1.0
+                ]
+              ]
+            }
+          ],
+          "new_field": [
+            "POINT",
+            {
+              "Int": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "edge_val": [
+            "EDGE",
+            {
+              "Float": [
+                0.5,
+                2.0,
+                1.5,
+                -1.0,
+                4.0,
+                8.0
+              ]
+            }
+          ],
           "face_mask": [
             "FACE",
             {
               "Bool": [
                 false,
-                true
-              ]
-            }
-          ],
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                false,
-                false,
-                true
-              ]
-            }
-          ],
-          "edge_mask": [
-            "EDGE",
-            {
-              "Bool": [
-                true,
-                false,
-                false,
-                false,
-                true,
                 true
               ]
             }
@@ -8641,32 +8641,6 @@
           ]
         ],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": [
-                0.5,
-                2.0,
-                1.5,
-                -1.0,
-                4.0,
-                8.0
-              ]
-            }
-          ],
-          "new_field": [
-            "EDGE",
-            {
-              "Bool": [
-                true,
-                false,
-                false,
-                false,
-                true,
-                true
-              ]
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -8681,20 +8655,29 @@
               ]
             }
           ],
-          "face_val": [
-            "FACE",
+          "edge_mask": [
+            "EDGE",
             {
-              "Vec3": [
-                [
-                  1.0,
-                  2.0,
-                  3.0
-                ],
-                [
-                  0.25,
-                  0.5,
-                  1.0
-                ]
+              "Bool": [
+                true,
+                false,
+                false,
+                false,
+                true,
+                true
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                true
               ]
             }
           ],
@@ -8725,29 +8708,24 @@
               ]
             }
           ],
-          "face_mask": [
+          "face_val": [
             "FACE",
             {
-              "Bool": [
-                false,
-                true
+              "Vec3": [
+                [
+                  1.0,
+                  2.0,
+                  3.0
+                ],
+                [
+                  0.25,
+                  0.5,
+                  1.0
+                ]
               ]
             }
           ],
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                false,
-                false,
-                true
-              ]
-            }
-          ],
-          "edge_mask": [
+          "new_field": [
             "EDGE",
             {
               "Bool": [
@@ -8756,6 +8734,28 @@
                 false,
                 false,
                 true,
+                true
+              ]
+            }
+          ],
+          "edge_val": [
+            "EDGE",
+            {
+              "Float": [
+                0.5,
+                2.0,
+                1.5,
+                -1.0,
+                4.0,
+                8.0
+              ]
+            }
+          ],
+          "face_mask": [
+            "FACE",
+            {
+              "Bool": [
+                false,
                 true
               ]
             }
@@ -9259,32 +9259,6 @@
           ]
         ],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": [
-                0.5,
-                2.0,
-                1.5,
-                -1.0,
-                4.0,
-                8.0
-              ]
-            }
-          ],
-          "new_field": [
-            "EDGE",
-            {
-              "Bool": [
-                false,
-                false,
-                false,
-                false,
-                false,
-                false
-              ]
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -9299,20 +9273,29 @@
               ]
             }
           ],
-          "face_val": [
-            "FACE",
+          "edge_mask": [
+            "EDGE",
             {
-              "Vec3": [
-                [
-                  1.0,
-                  2.0,
-                  3.0
-                ],
-                [
-                  0.25,
-                  0.5,
-                  1.0
-                ]
+              "Bool": [
+                true,
+                false,
+                false,
+                false,
+                true,
+                true
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                true
               ]
             }
           ],
@@ -9343,37 +9326,54 @@
               ]
             }
           ],
+          "face_val": [
+            "FACE",
+            {
+              "Vec3": [
+                [
+                  1.0,
+                  2.0,
+                  3.0
+                ],
+                [
+                  0.25,
+                  0.5,
+                  1.0
+                ]
+              ]
+            }
+          ],
+          "new_field": [
+            "EDGE",
+            {
+              "Bool": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            }
+          ],
+          "edge_val": [
+            "EDGE",
+            {
+              "Float": [
+                0.5,
+                2.0,
+                1.5,
+                -1.0,
+                4.0,
+                8.0
+              ]
+            }
+          ],
           "face_mask": [
             "FACE",
             {
               "Bool": [
                 false,
-                true
-              ]
-            }
-          ],
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                false,
-                false,
-                true
-              ]
-            }
-          ],
-          "edge_mask": [
-            "EDGE",
-            {
-              "Bool": [
-                true,
-                false,
-                false,
-                false,
-                true,
                 true
               ]
             }
@@ -9885,36 +9885,6 @@
           ]
         ],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": [
-                0.5,
-                2.0,
-                1.5,
-                -1.0,
-                4.0,
-                8.0
-              ]
-            }
-          ],
-          "new_field": [
-            "FACE",
-            {
-              "Vec3": [
-                [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                [
-                  -2.25,
-                  3.0,
-                  0.75
-                ]
-              ]
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -9929,20 +9899,29 @@
               ]
             }
           ],
-          "face_val": [
-            "FACE",
+          "edge_mask": [
+            "EDGE",
             {
-              "Vec3": [
-                [
-                  1.0,
-                  2.0,
-                  3.0
-                ],
-                [
-                  0.25,
-                  0.5,
-                  1.0
-                ]
+              "Bool": [
+                true,
+                false,
+                false,
+                false,
+                true,
+                true
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                true
               ]
             }
           ],
@@ -9973,37 +9952,58 @@
               ]
             }
           ],
+          "face_val": [
+            "FACE",
+            {
+              "Vec3": [
+                [
+                  1.0,
+                  2.0,
+                  3.0
+                ],
+                [
+                  0.25,
+                  0.5,
+                  1.0
+                ]
+              ]
+            }
+          ],
+          "new_field": [
+            "FACE",
+            {
+              "Vec3": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  -2.25,
+                  3.0,
+                  0.75
+                ]
+              ]
+            }
+          ],
+          "edge_val": [
+            "EDGE",
+            {
+              "Float": [
+                0.5,
+                2.0,
+                1.5,
+                -1.0,
+                4.0,
+                8.0
+              ]
+            }
+          ],
           "face_mask": [
             "FACE",
             {
               "Bool": [
                 false,
-                true
-              ]
-            }
-          ],
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                false,
-                false,
-                true
-              ]
-            }
-          ],
-          "edge_mask": [
-            "EDGE",
-            {
-              "Bool": [
-                true,
-                false,
-                false,
-                false,
-                true,
                 true
               ]
             }
@@ -10515,36 +10515,6 @@
           ]
         ],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": [
-                0.5,
-                2.0,
-                1.5,
-                -1.0,
-                4.0,
-                8.0
-              ]
-            }
-          ],
-          "new_field": [
-            "FACE",
-            {
-              "Vec3": [
-                [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                [
-                  0.0,
-                  0.0,
-                  0.0
-                ]
-              ]
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -10559,20 +10529,29 @@
               ]
             }
           ],
-          "face_val": [
-            "FACE",
+          "edge_mask": [
+            "EDGE",
             {
-              "Vec3": [
-                [
-                  1.0,
-                  2.0,
-                  3.0
-                ],
-                [
-                  0.25,
-                  0.5,
-                  1.0
-                ]
+              "Bool": [
+                true,
+                false,
+                false,
+                false,
+                true,
+                true
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                true
               ]
             }
           ],
@@ -10603,37 +10582,58 @@
               ]
             }
           ],
+          "face_val": [
+            "FACE",
+            {
+              "Vec3": [
+                [
+                  1.0,
+                  2.0,
+                  3.0
+                ],
+                [
+                  0.25,
+                  0.5,
+                  1.0
+                ]
+              ]
+            }
+          ],
+          "new_field": [
+            "FACE",
+            {
+              "Vec3": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            }
+          ],
+          "edge_val": [
+            "EDGE",
+            {
+              "Float": [
+                0.5,
+                2.0,
+                1.5,
+                -1.0,
+                4.0,
+                8.0
+              ]
+            }
+          ],
           "face_mask": [
             "FACE",
             {
               "Bool": [
                 false,
-                true
-              ]
-            }
-          ],
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                false,
-                false,
-                true
-              ]
-            }
-          ],
-          "edge_mask": [
-            "EDGE",
-            {
-              "Bool": [
-                true,
-                false,
-                false,
-                false,
-                true,
                 true
               ]
             }
@@ -11137,32 +11137,6 @@
           ]
         ],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": [
-                0.5,
-                2.0,
-                1.5,
-                -1.0,
-                4.0,
-                8.0
-              ]
-            }
-          ],
-          "new_field": [
-            "CORNER",
-            {
-              "Float": [
-                0.875,
-                0.0,
-                0.875,
-                0.0,
-                0.0,
-                0.875
-              ]
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -11177,20 +11151,29 @@
               ]
             }
           ],
-          "face_val": [
-            "FACE",
+          "edge_mask": [
+            "EDGE",
             {
-              "Vec3": [
-                [
-                  1.0,
-                  2.0,
-                  3.0
-                ],
-                [
-                  0.25,
-                  0.5,
-                  1.0
-                ]
+              "Bool": [
+                true,
+                false,
+                false,
+                false,
+                true,
+                true
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                true
               ]
             }
           ],
@@ -11221,37 +11204,54 @@
               ]
             }
           ],
+          "face_val": [
+            "FACE",
+            {
+              "Vec3": [
+                [
+                  1.0,
+                  2.0,
+                  3.0
+                ],
+                [
+                  0.25,
+                  0.5,
+                  1.0
+                ]
+              ]
+            }
+          ],
+          "new_field": [
+            "CORNER",
+            {
+              "Float": [
+                0.875,
+                0.0,
+                0.875,
+                0.0,
+                0.0,
+                0.875
+              ]
+            }
+          ],
+          "edge_val": [
+            "EDGE",
+            {
+              "Float": [
+                0.5,
+                2.0,
+                1.5,
+                -1.0,
+                4.0,
+                8.0
+              ]
+            }
+          ],
           "face_mask": [
             "FACE",
             {
               "Bool": [
                 false,
-                true
-              ]
-            }
-          ],
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                false,
-                false,
-                true
-              ]
-            }
-          ],
-          "edge_mask": [
-            "EDGE",
-            {
-              "Bool": [
-                true,
-                false,
-                false,
-                false,
-                true,
                 true
               ]
             }
@@ -11755,32 +11755,6 @@
           ]
         ],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": [
-                0.5,
-                2.0,
-                1.5,
-                -1.0,
-                4.0,
-                8.0
-              ]
-            }
-          ],
-          "new_field": [
-            "CORNER",
-            {
-              "Float": [
-                0.0,
-                0.0,
-                0.0,
-                0.0,
-                0.0,
-                0.0
-              ]
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -11795,20 +11769,29 @@
               ]
             }
           ],
-          "face_val": [
-            "FACE",
+          "edge_mask": [
+            "EDGE",
             {
-              "Vec3": [
-                [
-                  1.0,
-                  2.0,
-                  3.0
-                ],
-                [
-                  0.25,
-                  0.5,
-                  1.0
-                ]
+              "Bool": [
+                true,
+                false,
+                false,
+                false,
+                true,
+                true
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                true
               ]
             }
           ],
@@ -11839,37 +11822,54 @@
               ]
             }
           ],
+          "face_val": [
+            "FACE",
+            {
+              "Vec3": [
+                [
+                  1.0,
+                  2.0,
+                  3.0
+                ],
+                [
+                  0.25,
+                  0.5,
+                  1.0
+                ]
+              ]
+            }
+          ],
+          "new_field": [
+            "CORNER",
+            {
+              "Float": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "edge_val": [
+            "EDGE",
+            {
+              "Float": [
+                0.5,
+                2.0,
+                1.5,
+                -1.0,
+                4.0,
+                8.0
+              ]
+            }
+          ],
           "face_mask": [
             "FACE",
             {
               "Bool": [
                 false,
-                true
-              ]
-            }
-          ],
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                false,
-                false,
-                true
-              ]
-            }
-          ],
-          "edge_mask": [
-            "EDGE",
-            {
-              "Bool": [
-                true,
-                false,
-                false,
-                false,
-                true,
                 true
               ]
             }
@@ -12360,19 +12360,6 @@
           ]
         ],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": [
-                0.5,
-                2.0,
-                1.5,
-                -1.0,
-                4.0,
-                8.0
-              ]
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -12387,20 +12374,29 @@
               ]
             }
           ],
-          "face_val": [
-            "FACE",
+          "edge_mask": [
+            "EDGE",
             {
-              "Vec3": [
-                [
-                  1.0,
-                  2.0,
-                  3.0
-                ],
-                [
-                  0.25,
-                  0.5,
-                  1.0
-                ]
+              "Bool": [
+                true,
+                false,
+                false,
+                false,
+                true,
+                true
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                true
               ]
             }
           ],
@@ -12431,37 +12427,41 @@
               ]
             }
           ],
+          "face_val": [
+            "FACE",
+            {
+              "Vec3": [
+                [
+                  1.0,
+                  2.0,
+                  3.0
+                ],
+                [
+                  0.25,
+                  0.5,
+                  1.0
+                ]
+              ]
+            }
+          ],
+          "edge_val": [
+            "EDGE",
+            {
+              "Float": [
+                0.5,
+                2.0,
+                1.5,
+                -1.0,
+                4.0,
+                8.0
+              ]
+            }
+          ],
           "face_mask": [
             "FACE",
             {
               "Bool": [
                 false,
-                true
-              ]
-            }
-          ],
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                false,
-                false,
-                true
-              ]
-            }
-          ],
-          "edge_mask": [
-            "EDGE",
-            {
-              "Bool": [
-                true,
-                false,
-                false,
-                false,
-                true,
                 true
               ]
             }
@@ -12989,19 +12989,6 @@
           ]
         ],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": [
-                0.5,
-                2.0,
-                1.5,
-                -1.0,
-                4.0,
-                8.0
-              ]
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -13016,20 +13003,56 @@
               ]
             }
           ],
-          "face_val": [
-            "FACE",
+          "edge_mask": [
+            "EDGE",
             {
-              "Vec3": [
-                [
-                  1.0,
-                  2.0,
-                  3.0
-                ],
-                [
-                  0.25,
-                  0.5,
-                  1.0
-                ]
+              "Bool": [
+                true,
+                false,
+                false,
+                false,
+                true,
+                true
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                true
+              ]
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                true,
+                false,
+                true,
+                false
+              ]
+            }
+          ],
+          "corner_val": [
+            "CORNER",
+            {
+              "Float": [
+                2.0,
+                4.0,
+                6.0,
+                8.0,
+                10.0,
+                12.0
               ]
             }
           ],
@@ -13070,30 +13093,33 @@
               ]
             }
           ],
-          "point_mask": [
-            "POINT",
+          "face_val": [
+            "FACE",
             {
-              "Bool": [
-                true,
-                false,
-                true,
-                true,
-                false,
-                true,
-                false
+              "Vec3": [
+                [
+                  1.0,
+                  2.0,
+                  3.0
+                ],
+                [
+                  0.25,
+                  0.5,
+                  1.0
+                ]
               ]
             }
           ],
-          "corner_val": [
-            "CORNER",
+          "edge_val": [
+            "EDGE",
             {
               "Float": [
+                0.5,
                 2.0,
+                1.5,
+                -1.0,
                 4.0,
-                6.0,
-                8.0,
-                10.0,
-                12.0
+                8.0
               ]
             }
           ],
@@ -13102,32 +13128,6 @@
             {
               "Bool": [
                 false,
-                true
-              ]
-            }
-          ],
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                false,
-                false,
-                true
-              ]
-            }
-          ],
-          "edge_mask": [
-            "EDGE",
-            {
-              "Bool": [
-                true,
-                false,
-                false,
-                false,
-                true,
                 true
               ]
             }
@@ -14371,21 +14371,6 @@
               ]
             }
           ],
-          "point_mask": [
-            "POINT",
-            {
-              "Bool": [
-                true,
-                true,
-                true,
-                true,
-                true,
-                true,
-                true,
-                true
-              ]
-            }
-          ],
           "duplicate_index": [
             "POINT",
             {
@@ -14398,6 +14383,21 @@
                 1,
                 0,
                 1
+              ]
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
               ]
             }
           ]
@@ -14658,16 +14658,16 @@
               "Int": []
             }
           ],
-          "point_mask": [
-            "POINT",
-            {
-              "Bool": []
-            }
-          ],
           "duplicate_index": [
             "POINT",
             {
               "Int": []
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": []
             }
           ]
         }
@@ -15152,19 +15152,6 @@
         ],
         "faces": [],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": [
-                0.5,
-                0.5,
-                4.0,
-                4.0,
-                8.0,
-                8.0
-              ]
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -15181,6 +15168,32 @@
                 12,
                 10,
                 12
+              ]
+            }
+          ],
+          "edge_mask": [
+            "EDGE",
+            {
+              "Bool": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ]
+            }
+          ],
+          "duplicate_index": [
+            "EDGE",
+            {
+              "Int": [
+                0,
+                1,
+                0,
+                1,
+                0,
+                1
               ]
             }
           ],
@@ -15203,29 +15216,16 @@
               ]
             }
           ],
-          "duplicate_index": [
+          "edge_val": [
             "EDGE",
             {
-              "Int": [
-                0,
-                1,
-                0,
-                1,
-                0,
-                1
-              ]
-            }
-          ],
-          "edge_mask": [
-            "EDGE",
-            {
-              "Bool": [
-                true,
-                true,
-                true,
-                true,
-                true,
-                true
+              "Float": [
+                0.5,
+                0.5,
+                4.0,
+                4.0,
+                8.0,
+                8.0
               ]
             }
           ]
@@ -15492,20 +15492,14 @@
         "edges": [],
         "faces": [],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": []
-            }
-          ],
           "point_val": [
             "POINT",
             {
               "Int": []
             }
           ],
-          "point_mask": [
-            "POINT",
+          "edge_mask": [
+            "EDGE",
             {
               "Bool": []
             }
@@ -15516,10 +15510,16 @@
               "Int": []
             }
           ],
-          "edge_mask": [
-            "EDGE",
+          "point_mask": [
+            "POINT",
             {
               "Bool": []
+            }
+          ],
+          "edge_val": [
+            "EDGE",
+            {
+              "Float": []
             }
           ]
         }
@@ -16002,19 +16002,6 @@
           ]
         ],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": [
-                1.5,
-                2.0,
-                4.0,
-                1.5,
-                2.0,
-                4.0
-              ]
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -16028,20 +16015,38 @@
               ]
             }
           ],
-          "face_val": [
+          "edge_mask": [
+            "EDGE",
+            {
+              "Bool": [
+                false,
+                false,
+                true,
+                false,
+                false,
+                true
+              ]
+            }
+          ],
+          "duplicate_index": [
             "FACE",
             {
-              "Vec3": [
-                [
-                  0.25,
-                  0.5,
-                  1.0
-                ],
-                [
-                  0.25,
-                  0.5,
-                  1.0
-                ]
+              "Int": [
+                0,
+                1
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                false,
+                false,
+                true,
+                false,
+                false,
+                true
               ]
             }
           ],
@@ -16071,12 +16076,33 @@
               ]
             }
           ],
-          "duplicate_index": [
+          "face_val": [
             "FACE",
             {
-              "Int": [
-                0,
-                1
+              "Vec3": [
+                [
+                  0.25,
+                  0.5,
+                  1.0
+                ],
+                [
+                  0.25,
+                  0.5,
+                  1.0
+                ]
+              ]
+            }
+          ],
+          "edge_val": [
+            "EDGE",
+            {
+              "Float": [
+                1.5,
+                2.0,
+                4.0,
+                1.5,
+                2.0,
+                4.0
               ]
             }
           ],
@@ -16085,32 +16111,6 @@
             {
               "Bool": [
                 true,
-                true
-              ]
-            }
-          ],
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                false,
-                false,
-                true,
-                false,
-                false,
-                true
-              ]
-            }
-          ],
-          "edge_mask": [
-            "EDGE",
-            {
-              "Bool": [
-                false,
-                false,
-                true,
-                false,
-                false,
                 true
               ]
             }
@@ -16402,22 +16402,28 @@
         "edges": [],
         "faces": [],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": []
-            }
-          ],
           "point_val": [
             "POINT",
             {
               "Int": []
             }
           ],
-          "face_val": [
+          "edge_mask": [
+            "EDGE",
+            {
+              "Bool": []
+            }
+          ],
+          "duplicate_index": [
             "FACE",
             {
-              "Vec3": []
+              "Int": []
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": []
             }
           ],
           "point_mask": [
@@ -16432,26 +16438,20 @@
               "Float": []
             }
           ],
-          "duplicate_index": [
+          "face_val": [
             "FACE",
             {
-              "Int": []
+              "Vec3": []
+            }
+          ],
+          "edge_val": [
+            "EDGE",
+            {
+              "Float": []
             }
           ],
           "face_mask": [
             "FACE",
-            {
-              "Bool": []
-            }
-          ],
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": []
-            }
-          ],
-          "edge_mask": [
-            "EDGE",
             {
               "Bool": []
             }
@@ -16930,19 +16930,6 @@
           ]
         ],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": [
-                0.5,
-                2.0,
-                1.5,
-                -1.0,
-                4.0,
-                8.0
-              ]
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -16957,20 +16944,29 @@
               ]
             }
           ],
-          "face_val": [
-            "FACE",
+          "edge_mask": [
+            "EDGE",
             {
-              "Vec3": [
-                [
-                  1.0,
-                  2.0,
-                  3.0
-                ],
-                [
-                  0.25,
-                  0.5,
-                  1.0
-                ]
+              "Bool": [
+                true,
+                false,
+                false,
+                false,
+                true,
+                true
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                true
               ]
             }
           ],
@@ -17001,37 +16997,41 @@
               ]
             }
           ],
+          "face_val": [
+            "FACE",
+            {
+              "Vec3": [
+                [
+                  1.0,
+                  2.0,
+                  3.0
+                ],
+                [
+                  0.25,
+                  0.5,
+                  1.0
+                ]
+              ]
+            }
+          ],
+          "edge_val": [
+            "EDGE",
+            {
+              "Float": [
+                0.5,
+                2.0,
+                1.5,
+                -1.0,
+                4.0,
+                8.0
+              ]
+            }
+          ],
           "face_mask": [
             "FACE",
             {
               "Bool": [
                 false,
-                true
-              ]
-            }
-          ],
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                false,
-                false,
-                true
-              ]
-            }
-          ],
-          "edge_mask": [
-            "EDGE",
-            {
-              "Bool": [
-                true,
-                false,
-                false,
-                false,
-                true,
                 true
               ]
             }
@@ -17544,20 +17544,6 @@
           ]
         ],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": [
-                2.0,
-                1.5,
-                0.5,
-                -1.0,
-                4.0,
-                8.0,
-                1.5
-              ]
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -17574,20 +17560,30 @@
               ]
             }
           ],
-          "face_val": [
-            "FACE",
+          "edge_mask": [
+            "EDGE",
             {
-              "Vec3": [
-                [
-                  1.0,
-                  2.0,
-                  3.0
-                ],
-                [
-                  0.25,
-                  0.5,
-                  1.0
-                ]
+              "Bool": [
+                false,
+                false,
+                true,
+                false,
+                true,
+                true,
+                false
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                true
               ]
             }
           ],
@@ -17620,39 +17616,43 @@
               ]
             }
           ],
+          "face_val": [
+            "FACE",
+            {
+              "Vec3": [
+                [
+                  1.0,
+                  2.0,
+                  3.0
+                ],
+                [
+                  0.25,
+                  0.5,
+                  1.0
+                ]
+              ]
+            }
+          ],
+          "edge_val": [
+            "EDGE",
+            {
+              "Float": [
+                2.0,
+                1.5,
+                0.5,
+                -1.0,
+                4.0,
+                8.0,
+                1.5
+              ]
+            }
+          ],
           "face_mask": [
             "FACE",
             {
               "Bool": [
                 false,
                 true
-              ]
-            }
-          ],
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                false,
-                false,
-                true
-              ]
-            }
-          ],
-          "edge_mask": [
-            "EDGE",
-            {
-              "Bool": [
-                false,
-                false,
-                true,
-                false,
-                true,
-                true,
-                false
               ]
             }
           ]
@@ -18130,19 +18130,6 @@
           ]
         ],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": [
-                0.5,
-                2.0,
-                1.5,
-                -1.0,
-                4.0,
-                8.0
-              ]
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -18157,20 +18144,29 @@
               ]
             }
           ],
-          "face_val": [
-            "FACE",
+          "edge_mask": [
+            "EDGE",
             {
-              "Vec3": [
-                [
-                  1.0,
-                  2.0,
-                  3.0
-                ],
-                [
-                  0.25,
-                  0.5,
-                  1.0
-                ]
+              "Bool": [
+                true,
+                false,
+                false,
+                false,
+                true,
+                true
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                true
               ]
             }
           ],
@@ -18201,37 +18197,41 @@
               ]
             }
           ],
+          "face_val": [
+            "FACE",
+            {
+              "Vec3": [
+                [
+                  1.0,
+                  2.0,
+                  3.0
+                ],
+                [
+                  0.25,
+                  0.5,
+                  1.0
+                ]
+              ]
+            }
+          ],
+          "edge_val": [
+            "EDGE",
+            {
+              "Float": [
+                0.5,
+                2.0,
+                1.5,
+                -1.0,
+                4.0,
+                8.0
+              ]
+            }
+          ],
           "face_mask": [
             "FACE",
             {
               "Bool": [
                 false,
-                true
-              ]
-            }
-          ],
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                false,
-                false,
-                true
-              ]
-            }
-          ],
-          "edge_mask": [
-            "EDGE",
-            {
-              "Bool": [
-                true,
-                false,
-                false,
-                false,
-                true,
                 true
               ]
             }
@@ -19087,25 +19087,6 @@
           ]
         ],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": [
-                0.5,
-                2.0,
-                1.5,
-                -1.0,
-                4.0,
-                8.0,
-                0.5,
-                2.0,
-                1.5,
-                -1.0,
-                4.0,
-                8.0
-              ]
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -19127,30 +19108,41 @@
               ]
             }
           ],
-          "face_val": [
-            "FACE",
+          "edge_mask": [
+            "EDGE",
             {
-              "Vec3": [
-                [
-                  1.0,
-                  2.0,
-                  3.0
-                ],
-                [
-                  0.25,
-                  0.5,
-                  1.0
-                ],
-                [
-                  1.0,
-                  2.0,
-                  3.0
-                ],
-                [
-                  0.25,
-                  0.5,
-                  1.0
-                ]
+              "Bool": [
+                true,
+                false,
+                false,
+                false,
+                true,
+                true,
+                true,
+                false,
+                false,
+                false,
+                true,
+                true
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                true,
+                true,
+                false,
+                true,
+                false,
+                false,
+                true
               ]
             }
           ],
@@ -19194,6 +19186,52 @@
               ]
             }
           ],
+          "face_val": [
+            "FACE",
+            {
+              "Vec3": [
+                [
+                  1.0,
+                  2.0,
+                  3.0
+                ],
+                [
+                  0.25,
+                  0.5,
+                  1.0
+                ],
+                [
+                  1.0,
+                  2.0,
+                  3.0
+                ],
+                [
+                  0.25,
+                  0.5,
+                  1.0
+                ]
+              ]
+            }
+          ],
+          "edge_val": [
+            "EDGE",
+            {
+              "Float": [
+                0.5,
+                2.0,
+                1.5,
+                -1.0,
+                4.0,
+                8.0,
+                0.5,
+                2.0,
+                1.5,
+                -1.0,
+                4.0,
+                8.0
+              ]
+            }
+          ],
           "face_mask": [
             "FACE",
             {
@@ -19201,44 +19239,6 @@
                 false,
                 true,
                 false,
-                true
-              ]
-            }
-          ],
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                false,
-                false,
-                true,
-                true,
-                false,
-                true,
-                false,
-                false,
-                true
-              ]
-            }
-          ],
-          "edge_mask": [
-            "EDGE",
-            {
-              "Bool": [
-                true,
-                false,
-                false,
-                false,
-                true,
-                true,
-                true,
-                false,
-                false,
-                false,
-                true,
                 true
               ]
             }
@@ -20038,25 +20038,6 @@
           ]
         ],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": [
-                0.5,
-                2.0,
-                1.5,
-                -1.0,
-                4.0,
-                8.0,
-                0.0,
-                0.0,
-                0.0,
-                0.0,
-                0.0,
-                0.0
-              ]
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -20078,30 +20059,41 @@
               ]
             }
           ],
-          "face_val": [
-            "FACE",
+          "edge_mask": [
+            "EDGE",
             {
-              "Vec3": [
-                [
-                  1.0,
-                  2.0,
-                  3.0
-                ],
-                [
-                  0.25,
-                  0.5,
-                  1.0
-                ],
-                [
-                  1.0,
-                  2.0,
-                  3.0
-                ],
-                [
-                  0.25,
-                  0.5,
-                  1.0
-                ]
+              "Bool": [
+                true,
+                false,
+                false,
+                false,
+                true,
+                true,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
               ]
             }
           ],
@@ -20145,6 +20137,52 @@
               ]
             }
           ],
+          "face_val": [
+            "FACE",
+            {
+              "Vec3": [
+                [
+                  1.0,
+                  2.0,
+                  3.0
+                ],
+                [
+                  0.25,
+                  0.5,
+                  1.0
+                ],
+                [
+                  1.0,
+                  2.0,
+                  3.0
+                ],
+                [
+                  0.25,
+                  0.5,
+                  1.0
+                ]
+              ]
+            }
+          ],
+          "edge_val": [
+            "EDGE",
+            {
+              "Float": [
+                0.5,
+                2.0,
+                1.5,
+                -1.0,
+                4.0,
+                8.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
           "face_mask": [
             "FACE",
             {
@@ -20153,44 +20191,6 @@
                 true,
                 false,
                 true
-              ]
-            }
-          ],
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                false,
-                false,
-                true,
-                false,
-                false,
-                false,
-                false,
-                false,
-                false
-              ]
-            }
-          ],
-          "edge_mask": [
-            "EDGE",
-            {
-              "Bool": [
-                true,
-                false,
-                false,
-                false,
-                true,
-                true,
-                false,
-                false,
-                false,
-                false,
-                false,
-                false
               ]
             }
           ]
@@ -21092,25 +21092,6 @@
           ]
         ],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": [
-                0.5,
-                2.0,
-                1.5,
-                -1.0,
-                4.0,
-                8.0,
-                0.5,
-                2.0,
-                1.5,
-                -1.0,
-                4.0,
-                8.0
-              ]
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -21129,6 +21110,84 @@
                 10,
                 12,
                 17
+              ]
+            }
+          ],
+          "edge_mask": [
+            "EDGE",
+            {
+              "Bool": [
+                true,
+                false,
+                false,
+                false,
+                true,
+                true,
+                true,
+                false,
+                false,
+                false,
+                true,
+                true
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                true,
+                true,
+                false,
+                true,
+                false,
+                false,
+                true
+              ]
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                true,
+                false,
+                true,
+                false,
+                true,
+                false,
+                true,
+                true,
+                false,
+                true,
+                false
+              ]
+            }
+          ],
+          "corner_val": [
+            "CORNER",
+            {
+              "Float": [
+                2.0,
+                4.0,
+                6.0,
+                8.0,
+                10.0,
+                12.0,
+                2.0,
+                4.0,
+                6.0,
+                8.0,
+                10.0,
+                12.0
               ]
             }
           ],
@@ -21209,43 +21268,22 @@
               ]
             }
           ],
-          "point_mask": [
-            "POINT",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                true,
-                false,
-                true,
-                false,
-                true,
-                false,
-                true,
-                true,
-                false,
-                true,
-                false
-              ]
-            }
-          ],
-          "corner_val": [
-            "CORNER",
+          "edge_val": [
+            "EDGE",
             {
               "Float": [
+                0.5,
                 2.0,
+                1.5,
+                -1.0,
                 4.0,
-                6.0,
                 8.0,
-                10.0,
-                12.0,
+                0.5,
                 2.0,
+                1.5,
+                -1.0,
                 4.0,
-                6.0,
-                8.0,
-                10.0,
-                12.0
+                8.0
               ]
             }
           ],
@@ -21256,44 +21294,6 @@
                 false,
                 true,
                 false,
-                true
-              ]
-            }
-          ],
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                false,
-                false,
-                true,
-                true,
-                false,
-                true,
-                false,
-                false,
-                true
-              ]
-            }
-          ],
-          "edge_mask": [
-            "EDGE",
-            {
-              "Bool": [
-                true,
-                false,
-                false,
-                false,
-                true,
-                true,
-                true,
-                false,
-                false,
-                false,
-                true,
                 true
               ]
             }
@@ -21862,12 +21862,12 @@
           [
             2.5,
             -2.0,
-            0.45
+            0.44999998807907104
           ],
           [
             1.0,
             0.0,
-            0.35
+            0.3499999940395355
           ],
           [
             2.5,
@@ -21963,19 +21963,6 @@
           ]
         ],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": [
-                0.5,
-                2.0,
-                1.5,
-                -1.0,
-                4.0,
-                8.0
-              ]
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -21990,15 +21977,26 @@
               ]
             }
           ],
-          "face_val": [
-            "FACE",
+          "edge_mask": [
+            "EDGE",
             {
-              "Vec3": [
-                [
-                  1.0,
-                  2.0,
-                  3.0
-                ]
+              "Bool": [
+                true,
+                false,
+                false,
+                false,
+                true,
+                true
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true
               ]
             }
           ],
@@ -22026,6 +22024,31 @@
               ]
             }
           ],
+          "face_val": [
+            "FACE",
+            {
+              "Vec3": [
+                [
+                  1.0,
+                  2.0,
+                  3.0
+                ]
+              ]
+            }
+          ],
+          "edge_val": [
+            "EDGE",
+            {
+              "Float": [
+                0.5,
+                2.0,
+                1.5,
+                -1.0,
+                4.0,
+                8.0
+              ]
+            }
+          ],
           "face_mask": [
             "FACE",
             {
@@ -22047,36 +22070,13 @@
                 16777223
               ]
             }
-          ],
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true
-              ]
-            }
-          ],
-          "edge_mask": [
-            "EDGE",
-            {
-              "Bool": [
-                true,
-                false,
-                false,
-                false,
-                true,
-                true
-              ]
-            }
           ]
         },
         "Count": 7
       },
-      "max_abs_error": 1.1920928966180355e-08,
+      "max_abs_error": 0.0,
       "tolerance": 1e-06,
-      "status": "NUMERICAL_MATCH",
+      "status": "EXACT_MATCH",
       "limits": "Mesh domain operations, complete topology and typed attributes on a multi-face fixture with loose geometry. Edge rows normalized only.",
       "passed": true
     },
@@ -22636,12 +22636,12 @@
           [
             0.0,
             0.75,
-            2.2
+            2.200000047683716
           ],
           [
             -1.5,
             2.75,
-            2.1
+            2.0999999046325684
           ],
           [
             0.0,
@@ -22737,19 +22737,6 @@
           ]
         ],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": [
-                0.5,
-                2.0,
-                1.5,
-                -1.0,
-                4.0,
-                8.0
-              ]
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -22764,15 +22751,26 @@
               ]
             }
           ],
-          "face_val": [
-            "FACE",
+          "edge_mask": [
+            "EDGE",
             {
-              "Vec3": [
-                [
-                  1.0,
-                  2.0,
-                  3.0
-                ]
+              "Bool": [
+                true,
+                false,
+                false,
+                false,
+                true,
+                true
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true
               ]
             }
           ],
@@ -22800,6 +22798,31 @@
               ]
             }
           ],
+          "face_val": [
+            "FACE",
+            {
+              "Vec3": [
+                [
+                  1.0,
+                  2.0,
+                  3.0
+                ]
+              ]
+            }
+          ],
+          "edge_val": [
+            "EDGE",
+            {
+              "Float": [
+                0.5,
+                2.0,
+                1.5,
+                -1.0,
+                4.0,
+                8.0
+              ]
+            }
+          ],
           "face_mask": [
             "FACE",
             {
@@ -22821,36 +22844,13 @@
                 16777224
               ]
             }
-          ],
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true
-              ]
-            }
-          ],
-          "edge_mask": [
-            "EDGE",
-            {
-              "Bool": [
-                true,
-                false,
-                false,
-                false,
-                true,
-                true
-              ]
-            }
           ]
         },
         "Count": 7
       },
-      "max_abs_error": 9.536743172944284e-08,
+      "max_abs_error": 0.0,
       "tolerance": 1e-06,
-      "status": "NUMERICAL_MATCH",
+      "status": "EXACT_MATCH",
       "limits": "Mesh domain operations, complete topology and typed attributes on a multi-face fixture with loose geometry. Edge rows normalized only.",
       "passed": true
     },
@@ -23417,19 +23417,6 @@
           ]
         ],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": [
-                0.5,
-                2.0,
-                1.5,
-                -1.0,
-                4.0,
-                8.0
-              ]
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -23444,20 +23431,29 @@
               ]
             }
           ],
-          "face_val": [
-            "FACE",
+          "edge_mask": [
+            "EDGE",
             {
-              "Vec3": [
-                [
-                  1.0,
-                  2.0,
-                  3.0
-                ],
-                [
-                  0.25,
-                  0.5,
-                  1.0
-                ]
+              "Bool": [
+                true,
+                false,
+                false,
+                false,
+                true,
+                true
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                true
               ]
             }
           ],
@@ -23488,37 +23484,41 @@
               ]
             }
           ],
+          "face_val": [
+            "FACE",
+            {
+              "Vec3": [
+                [
+                  1.0,
+                  2.0,
+                  3.0
+                ],
+                [
+                  0.25,
+                  0.5,
+                  1.0
+                ]
+              ]
+            }
+          ],
+          "edge_val": [
+            "EDGE",
+            {
+              "Float": [
+                0.5,
+                2.0,
+                1.5,
+                -1.0,
+                4.0,
+                8.0
+              ]
+            }
+          ],
           "face_mask": [
             "FACE",
             {
               "Bool": [
                 false,
-                true
-              ]
-            }
-          ],
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                false,
-                false,
-                true
-              ]
-            }
-          ],
-          "edge_mask": [
-            "EDGE",
-            {
-              "Bool": [
-                true,
-                false,
-                false,
-                false,
-                true,
                 true
               ]
             }
@@ -23989,12 +23989,12 @@
           [
             2.75,
             -2.0,
-            0.7
+            0.699999988079071
           ],
           [
             1.25,
             0.0,
-            0.6
+            0.6000000238418579
           ],
           [
             2.75,
@@ -24095,19 +24095,6 @@
           ]
         ],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": [
-                0.5,
-                2.0,
-                1.5,
-                -1.0,
-                4.0,
-                8.0
-              ]
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -24122,20 +24109,29 @@
               ]
             }
           ],
-          "face_val": [
-            "FACE",
+          "edge_mask": [
+            "EDGE",
             {
-              "Vec3": [
-                [
-                  1.0,
-                  2.0,
-                  3.0
-                ],
-                [
-                  0.25,
-                  0.5,
-                  1.0
-                ]
+              "Bool": [
+                true,
+                false,
+                false,
+                false,
+                true,
+                true
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                true
               ]
             }
           ],
@@ -24166,6 +24162,36 @@
               ]
             }
           ],
+          "face_val": [
+            "FACE",
+            {
+              "Vec3": [
+                [
+                  1.0,
+                  2.0,
+                  3.0
+                ],
+                [
+                  0.25,
+                  0.5,
+                  1.0
+                ]
+              ]
+            }
+          ],
+          "edge_val": [
+            "EDGE",
+            {
+              "Float": [
+                0.5,
+                2.0,
+                1.5,
+                -1.0,
+                4.0,
+                8.0
+              ]
+            }
+          ],
           "face_mask": [
             "FACE",
             {
@@ -24174,39 +24200,13 @@
                 true
               ]
             }
-          ],
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                false,
-                false,
-                true
-              ]
-            }
-          ],
-          "edge_mask": [
-            "EDGE",
-            {
-              "Bool": [
-                true,
-                false,
-                false,
-                false,
-                true,
-                true
-              ]
-            }
           ]
         },
         "Count": 7
       },
-      "max_abs_error": 2.384185793236071e-08,
+      "max_abs_error": 0.0,
       "tolerance": 1e-06,
-      "status": "NUMERICAL_MATCH",
+      "status": "EXACT_MATCH",
       "limits": "Mesh domain operations, complete topology and typed attributes on a multi-face fixture with loose geometry. Edge rows normalized only.",
       "passed": true
     },
@@ -24667,12 +24667,12 @@
           [
             5.25,
             -6.0,
-            1.7
+            1.7000000476837158
           ],
           [
             3.75,
             -4.0,
-            1.6
+            1.600000023841858
           ],
           [
             5.25,
@@ -24773,19 +24773,6 @@
           ]
         ],
         "attributes": {
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": [
-                0.5,
-                2.0,
-                1.5,
-                -1.0,
-                4.0,
-                8.0
-              ]
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -24800,20 +24787,29 @@
               ]
             }
           ],
-          "face_val": [
-            "FACE",
+          "edge_mask": [
+            "EDGE",
             {
-              "Vec3": [
-                [
-                  1.0,
-                  2.0,
-                  3.0
-                ],
-                [
-                  0.25,
-                  0.5,
-                  1.0
-                ]
+              "Bool": [
+                true,
+                false,
+                false,
+                false,
+                true,
+                true
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                true
               ]
             }
           ],
@@ -24844,6 +24840,36 @@
               ]
             }
           ],
+          "face_val": [
+            "FACE",
+            {
+              "Vec3": [
+                [
+                  1.0,
+                  2.0,
+                  3.0
+                ],
+                [
+                  0.25,
+                  0.5,
+                  1.0
+                ]
+              ]
+            }
+          ],
+          "edge_val": [
+            "EDGE",
+            {
+              "Float": [
+                0.5,
+                2.0,
+                1.5,
+                -1.0,
+                4.0,
+                8.0
+              ]
+            }
+          ],
           "face_mask": [
             "FACE",
             {
@@ -24852,39 +24878,13 @@
                 true
               ]
             }
-          ],
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                false,
-                false,
-                true
-              ]
-            }
-          ],
-          "edge_mask": [
-            "EDGE",
-            {
-              "Bool": [
-                true,
-                false,
-                false,
-                false,
-                true,
-                true
-              ]
-            }
           ]
         },
         "Count": 7
       },
-      "max_abs_error": 4.768371586472142e-08,
+      "max_abs_error": 0.0,
       "tolerance": 1e-06,
-      "status": "NUMERICAL_MATCH",
+      "status": "EXACT_MATCH",
       "limits": "Mesh domain operations, complete topology and typed attributes on a multi-face fixture with loose geometry. Edge rows normalized only.",
       "passed": true
     },
@@ -25147,7 +25147,7 @@
           [
             0.25,
             1.0,
-            2.1
+            2.0999999046325684
           ],
           [
             1.75,
@@ -25187,17 +25187,6 @@
         "edges": [],
         "faces": [],
         "attributes": {
-          "point_val": [
-            "POINT",
-            {
-              "Int": [
-                1,
-                -4,
-                9,
-                12
-              ]
-            }
-          ],
           "point_mask": [
             "POINT",
             {
@@ -25208,13 +25197,24 @@
                 true
               ]
             }
+          ],
+          "point_val": [
+            "POINT",
+            {
+              "Int": [
+                1,
+                -4,
+                9,
+                12
+              ]
+            }
           ]
         },
         "Count": 4
       },
-      "max_abs_error": 9.536743172944284e-08,
+      "max_abs_error": 0.0,
       "tolerance": 1e-06,
-      "status": "NUMERICAL_MATCH",
+      "status": "EXACT_MATCH",
       "limits": "Mesh domain operations, complete topology and typed attributes on a multi-face fixture with loose geometry. Edge rows normalized only.",
       "passed": true
     },
@@ -25490,12 +25490,12 @@
           [
             1.75,
             -1.0,
-            2.2
+            2.200000047683716
           ],
           [
             0.25,
             1.0,
-            2.1
+            2.0999999046325684
           ],
           [
             1.75,
@@ -25563,6 +25563,16 @@
         ],
         "faces": [],
         "attributes": {
+          "edge_mask": [
+            "EDGE",
+            {
+              "Bool": [
+                true,
+                true,
+                true
+              ]
+            }
+          ],
           "point_val": [
             "POINT",
             {
@@ -25575,23 +25585,13 @@
                 12
               ]
             }
-          ],
-          "edge_mask": [
-            "EDGE",
-            {
-              "Bool": [
-                true,
-                true,
-                true
-              ]
-            }
           ]
         },
         "Count": 6
       },
-      "max_abs_error": 9.536743172944284e-08,
+      "max_abs_error": 0.0,
       "tolerance": 1e-06,
-      "status": "NUMERICAL_MATCH",
+      "status": "EXACT_MATCH",
       "limits": "Mesh domain operations, complete topology and typed attributes on a multi-face fixture with loose geometry. Edge rows normalized only.",
       "passed": true
     },
@@ -25869,7 +25869,7 @@
           [
             0.25,
             1.0,
-            2.1
+            2.0999999046325684
           ]
         ]
       },
@@ -25934,9 +25934,9 @@
         },
         "Count": 3
       },
-      "max_abs_error": 9.536743172944284e-08,
+      "max_abs_error": 0.0,
       "tolerance": 1e-06,
-      "status": "NUMERICAL_MATCH",
+      "status": "EXACT_MATCH",
       "limits": "Mesh domain operations, complete topology and typed attributes on a multi-face fixture with loose geometry. Edge rows normalized only.",
       "passed": true
     }

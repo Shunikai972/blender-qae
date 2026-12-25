@@ -598,6 +598,9 @@ mod tests {
     }
 }
 
+#[path = "codex_volumes/point_data.rs"]
+mod point_data;
+pub use point_data::{read_point_data_grid,PointDataGrid,PointDataBudget,PointDataRef,PointLeafBlock,PointAttribute,PointAttributeValues};
 #[path = "codex_volumes/gpu_stream.rs"]
 mod gpu_stream;
 pub use gpu_stream::{SparseAffineStream,SparseStreamBudget,SparseStreamStats,SparseTileRef,SparseLeafRef};

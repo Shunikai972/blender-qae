@@ -116,8 +116,8 @@
       "evidence": "Existing subset ConstraintSpec; Euler TrackTo approximation.",
       "acceptance": "Compare actual Blender matrices including negative axis and partial influence.",
       "status": "NUMERICAL_MATCH",
-      "local_evidence": "R4 Track To only: explicit positive-TRS world-space kernel, valid signed axes and UP including target_z, influence 0/0.37/1, 72 numeric actual Blender matrix comparisons; 3 extra legacy API replays of matching axes; all 75 conform. Three Rust unit tests include negative parameter/scale, same-axis identity, actual entry point default -Z/upY; checked API errors; legacy infallible fallback unchanged for invalid. Broader constraints/shear/negative-scale not certified.",
-      "next_tranche": "R6 checked CopyLocation axes/invert/offset; CopyScale axes/uniform/power/legacy additive/multiplicative offset; LimitScale and LimitDistance radius auto initialization/inside/outside/surface; CopyRotation all six Euler orders + five mix modes incl OFFSET, world positive TRS. Real independent Blender oracle RC0 316 matrices/values, mathematical Python precheck rotation candidate formulas max 8.34465e-7; no native measurement yet."
+      "local_evidence": "R4 Track To only: explicit positive-TRS world-space kernel, valid signed axes and UP including target_z, influence 0/0.37/1, 72 numeric actual Blender matrix comparisons; 3 extra legacy API replays of matching axes; all 75 conform. Three Rust unit tests include negative parameter/scale, same-axis identity, actual entry point default -Z/upY; checked API errors; legacy infallible fallback unchanged for invalid. Broader constraints/shear/negative-scale not certified. R6 checked positive finite TRS world-space CopyLocation axes/invert/offset, CopyScale uniform/power/multiply/add-legacy, CopyRotation six Euler orders five mix modes with inversion/mask and influence, LimitScale and LimitDistance (inside/outside/surface and radius=0 initialization). Actual Blender 316/316 NUMERICAL_MATCH (240+48+8+2+18); max 1.71953019856e-6 <=3e-5. Native 4 new tests, 4 historic replays. Legacy ConstraintSpec and MCP application not changed. No claim for general spaces/shear/negative scale/other constraint types.",
+      "next_tranche": "General owner/target space switching, negative/shear decomposition, LimitRotation and other constraints, plus persistent object/bone-context integration. A6 may bind checked positive world-TRS API only after explicit root approval."
     },
     {
       "id": "rigging.ik.itasc",
@@ -416,6 +416,42 @@
         "separate from exact/numerical count",
         "No full iTaSC SDLS/cache/multitask simulation/replay certification"
       ]
+    },
+    {
+      "id": "W2-R6",
+      "rust_tests": {
+        "passed": 8,
+        "failed": 0,
+        "ignored": 0,
+        "new": 4,
+        "historical_replay": 4
+      },
+      "build_attempts": [
+        0
+      ],
+      "diff_reports": [
+        {
+          "path": "mapping/codex_w2_rigs_copy_limits_report.json",
+          "sha256": "75a55854712d9193c803db438a5e98f844b719b8aa3e6a901b0e611609b3548f",
+          "passed": 316,
+          "failed": 0,
+          "statuses": {
+            "NUMERICAL_MATCH": 316
+          },
+          "duration_s": 3.843999999924563,
+          "max_error": 1.7195301985628575e-06
+        }
+      ],
+      "unique_measurements": 316,
+      "blender_differential": 316,
+      "groups": {
+        "copy_rotation": 240,
+        "copy_scale": 48,
+        "limit_distance": 18,
+        "copy_location": 8,
+        "limit_scale": 2
+      },
+      "limitation": "Positive finite TRS world-space only, no legacy ConstraintSpec mutation or MCP routing."
     }
   ]
 }

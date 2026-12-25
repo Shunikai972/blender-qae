@@ -41,7 +41,7 @@ with tempfile.TemporaryDirectory(dir=ROOT/'tests',prefix='w2_scene_project_')as 
     for m in r['targets']:lines+=mesh_lines(m)
  p.write_text('\n'.join(lines))
  if '--hold-link'in sys.argv:input('Reference ready. Enter to build.')
- subprocess.run(['cargo','build','--profile','test','--offline','--target-dir','target/codex_w2_geometry','-p','aether_sculpt','--example','codex_w2_scene_project'],cwd=ROOT,check=True)
+ subprocess.run(['cargo','build','--profile','test','--offline','--locked','--target-dir','target/codex_w2_geometry','-p','aether_sculpt','--example','codex_w2_scene_project'],cwd=ROOT,check=True)
  a=json.loads(subprocess.check_output([ROOT/'target/codex_w2_geometry/debug/examples'/('codex_w2_scene_project'+('.exe' if os.name=='nt'else '')),p],cwd=ROOT,text=True,encoding='utf8'))
 rows={}
 for k,r in b.items():

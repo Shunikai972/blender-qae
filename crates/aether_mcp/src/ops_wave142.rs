@@ -72,6 +72,8 @@ pub struct OceanBakeFrame {
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct Wave142State {
     pub object_mode: String,
+    #[serde(skip)]
+    pub w2_modal_mesh: crate::ops_codex_w2_modal_mesh::ModalContext,
     pub pose_mode: bool,
     pub hidden_objects: BTreeSet<String>,
     pub hidden_render: BTreeSet<String>,
@@ -138,7 +140,10 @@ pub fn execute(engine: &mut AetherEngine, idname: &str, params: &Value) -> Resul
     let obj_n = opt_str(params, "object").unwrap_or("Cube");
     match idname {
         "object.mode_set" | "object.mode_set_with_submode" => {
-            engine.w142.object_mode = opt_str(params, "mode").unwrap_or("OBJECT").into();
+            let next=opt_str(params,"mode").unwrap_or("OBJECT");
+            if next!="SCULPT"{engine.w139.w2_sculpt.clear();engine.w139.sculpt_mode=false;}
+            if next!="EDIT"{engine.w142.w2_modal_mesh.clear();}
+            engine.w142.object_mode=next.into();
             Ok(json!({ "op": idname, "mode": engine.w142.object_mode, "backend": "rust_native" }))
         }
         "object.posemode_toggle" => {

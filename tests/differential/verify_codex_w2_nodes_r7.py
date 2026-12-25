@@ -49,6 +49,7 @@ def cases():
         ('zero_scale',{'Scale':{'Vec3':[1.,0.,2.]}}),
         ('quat',{'Rotation':{'Quat':[.75,.25,-.25,.25]},'Scale':{'Vec3':[1.25,2.,.5]}}),
         ('matrix_shear',{'Mode':{'Text':'Matrix'},'Transform':{'Matrix4':affine}}),
+        ('matrix_typed_menu',{'Mode':{'Menu':{'selected':1,'items':[{'id':0,'name':'Components'},{'id':1,'name':'Matrix'}]}},'Transform':{'Matrix4':affine}}),
         ('matrix_perspective',{'Mode':{'Text':'Matrix'},'Transform':{'Matrix4':perspective}}),
         ('matrix_reflect',{'Mode':{'Text':'Matrix'},'Transform':{'Matrix4':[-2.,0.,0.,1.,0.,1.,0.,2.,0.,0.,1.5,-1.,0.,0.,0.,1.]}})
     ]:add('transform.'+label,'Transform',**s)
@@ -66,6 +67,11 @@ def cases():
     for label,raw,dist in [('pairs',pairs,.1),('chain',chain,.08),('mask',mask,.1),('collapse',collapse,.125),('duplicate',duplicate,.08),('equal_threshold',boundary,.125),('zero_distance',boundary,0.)]:
         for mode in ('All','Connected'):
             add(f'merge.{label}.{mode}','MergeByDistance',raw,Mode={'Text':mode},Distance={'Float':dist},Selection={'Text':'point_mask'})
+    high=weld_mesh([[0,0,0],[.015625,0,0],[1,0,0],[1.015625,0,0]],[[0,1],[2,3]])
+    next(a for a in high['attributes']if a['name']=='point_int')['values']['Int']=[16777221,16777223,-2,-3]
+    for mode in ('All','Connected'):
+        add('merge.int_precision.'+mode,'MergeByDistance',high,Mode={'Text':mode},Distance={'Float':.125},Selection={'Bool':True})
+    add('merge.typed_menu','MergeByDistance',chain,Mode={'Menu':{'selected':1,'items':[{'id':0,'name':'All'},{'id':1,'name':'Connected'}]}},Distance={'Float':.08},Selection={'Bool':True})
     add('merge.no_selection','MergeByDistance',pairs,Mode={'Text':'All'},Distance={'Float':.3},Selection={'Bool':False})
     return cases
 BODY=shared_body.split("for c in json.loads((D/'cases.json').read_text(encoding='utf8')):")[0]+"""
@@ -89,7 +95,13 @@ for c in json.loads((D/'cases.json').read_text(encoding='utf8')):
     for k,data in c['sockets'].items():
         ty,v=next(iter(data.items()))
         s=n.inputs[k]
-        if k=='Mode':s.default_value=v
+        if k=='Mode':
+            if ty=='Menu':
+                mn=g.nodes.new('FunctionNodeInputMenu');link=g.links.new(mn.outputs[0],s)
+                bpy.context.view_layer.update()
+                mn.value=next(item['name']for item in v['items']if item['id']==v['selected'])
+                assert link.is_valid
+            else:s.default_value=v
         elif k in ('Position','Offset','Selection')and ty=='Text':
             if v=='Position':field=g.nodes.new('GeometryNodeInputPosition');g.links.new(field.outputs[0],s)
             else:
@@ -120,20 +132,55 @@ for c in json.loads((D/'cases.json').read_text(encoding='utf8')):
     out[c['name']]={'source_edges':[list(x.vertices)for x in m.edges],'output':observed}
     ev.to_mesh_clear();bpy.data.objects.remove(obj,do_unlink=True);bpy.data.node_groups.remove(g);bpy.data.meshes.remove(m)
 """
+def align_source(c,actual):
+    # Connected merge evaluates edges sequentially. Feed the exact Blender
+    # source index/edge order, not a sorted output or a different graph.
+    c=copy.deepcopy(c);raw=c['mesh']
+    old={tuple(sorted(e)):i for i,e in enumerate(raw['edges'])}
+    assert len(old)==len(raw['edges'])==len(actual)
+    assert set(old)=={tuple(sorted(e))for e in actual}
+    order=[old[tuple(sorted(e))]for e in actual]
+    raw['edges']=actual
+    for a in raw['attributes']:
+        if a['domain']=='EDGE':
+            ty,v=next(iter(a['values'].items()));a['values'][ty]=[v[i]for i in order]
+    return c
 def main():
-    if '--oracle-only'not in sys.argv:raise SystemExit('R7 source not yet connected. Run --oracle-only.')
     source=cases()
     with tempfile.TemporaryDirectory(dir=ROOT/'tests',prefix='codex_w2_r7_')as d:
         d=Path(d);(d/'cases.json').write_text(json.dumps(source),encoding='utf8');o=blender(d,BODY)
     assert o.keys()=={c['name']for c in source}
-    print('Real Blender cases',len(o))
-    for k,v in o.items():
-        a=v['output']
-        if k.startswith('merge.'):
-            print(k,'verts',a['verts'],'edges',a['edges'],'faces',a['faces'],'attrs',a['attributes'],'uvs',a['uvs'])
-        elif k.startswith('flip.'):
-            print(k,'faces',a['faces'],'uvs',a['uvs'])
-        elif k.startswith('transform.'):
-            print(k,'verts',a['verts'][:2],'normals',a['face_normals'])
+    if '--oracle-only'in sys.argv:
+        print('Real Blender cases',len(o))
+        for k,v in o.items():
+            a=v['output']
+            if k.startswith('merge.'):
+                print(k,'verts',a['verts'],'edges',a['edges'],'faces',a['faces'],'attrs',a['attributes'],'uvs',a['uvs'])
+            elif k.startswith('flip.'):
+                print(k,'faces',a['faces'],'uvs',a['uvs'])
+            elif k.startswith('transform.'):
+                print(k,'verts',a['verts'][:2],'normals',a['face_normals'])
+        return
+    if '--built'not in sys.argv:raise SystemExit('R7 build under token then --built')
+    exe=ROOT/'target/codex_w2_nodes/debug/examples/codex_w2_nodes_r7.exe'
+    tracked=list((ROOT/'crates/aether_nodes/src').rglob('*.rs'))+[ROOT/'crates/aether_nodes/examples/codex_w2_nodes_r7.rs']
+    if not exe.exists()or any(p.stat().st_mtime_ns>exe.stat().st_mtime_ns for p in tracked):raise SystemExit('native binary missing or obsolete')
+    aligned=[align_source(c,o[c['name']]['source_edges'])for c in source]
+    a=json.loads(subprocess.check_output([exe],input=json.dumps(aligned),encoding='utf8',text=True,cwd=ROOT))
+    assert a.keys()==o.keys()
+    rows={}
+    for c in aligned:
+        k=c['name'];bv=normalize(o[k]['output']);av=normalize(a[k]);err=error(av,bv)
+        parts={key:error(av.get(key),bv.get(key))for key in bv}if isinstance(av,dict)else{}
+        rows[k]=dict(bl_idname=c['node'],parameters=c,rust=av,blender=bv,
+            components={k:x if math.isfinite(x)else None for k,x in parts.items()},
+            max_abs_error=err if math.isfinite(err)else None,tolerance=3e-6,
+            status='EXACT_MATCH'if err==0 else'NUMERICAL_MATCH'if err<=3e-6 else'FAILED',passed=err<=3e-6,
+            limits='Actual mesh output; vertices/face order and winding, attribute domains/values, UV corners, material index, smooth flag, face normals; only undirected edge rows normalized. Source edge order aligned before native execution. Merge fixture covers contiguous corner collapse and duplicate faces, not arbitrary nonconsecutive polygon splitting or arbitrary fields/components.')
+    report=dict(blender='5.2.2 LTS',hash=HASH,native_sha256=hashlib.sha256(exe.read_bytes()).hexdigest(),
+        cases=rows,passed=sum(c['passed']for c in rows.values()),failed=sum(not c['passed']for c in rows.values()))
+    (ROOT/'mapping/codex_w2_nodes_r7_parity_report.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n',encoding='utf8')
+    print(report['passed'],report['failed'],[(k,v['components'])for k,v in rows.items()if not v['passed']])
+    sys.exit(bool(report['failed']))
 if __name__=='__main__':main()
 

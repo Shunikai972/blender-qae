@@ -20,6 +20,8 @@ mod w2_functions;
 mod w2_math;
 #[path = "codex_w2/dynamics.rs"]
 mod w2_dynamics;
+#[path = "codex_w2/mesh_ops.rs"]
+mod w2_mesh_ops;
 #[path = "codex_w2/lists.rs"]
 mod w2_lists;
 pub mod catalog_extra;

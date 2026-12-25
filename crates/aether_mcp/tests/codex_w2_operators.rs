@@ -465,3 +465,63 @@ fn ordered_socket_graph_move_mutates_actual_schema_and_guards_real_wires(){
     op(&mut e,"ed.redo",json!({"editor":"SOCKET_ITEMS","tree":"SocketGraph"})).unwrap();
     assert_eq!(snap(&mut e),after);
 }
+
+#[test]
+fn scoped_sculpt_mask_filter_actual_point_mask_invalid_context_and_undo(){
+    let mut e=fixture();
+    let m=aether_geometry::Mesh::new("Grid",vec![[0.,0.,0.],[1.,0.,0.],[1.,1.,0.],[0.,1.,0.]],vec![
+        aether_geometry::Face{vertices:vec![0,1,2,3],material_index:0,smooth:false}
+    ]);
+    e.scene.add_object("Grid",m.clone(),Default::default());e.scene.add_object("Other",m,Default::default());
+    let old=serde_json::to_value(&e.scene).unwrap();
+    assert!(op(&mut e,"sculpt.mask_filter",json!({"object":"Grid"})).is_err());
+    assert!(e.call_tool("sculpt.mask_context_set",&json!({"object":"Grid","mask":[0.,1.,0.,2.]})).is_err());
+    assert_eq!(old,serde_json::to_value(&e.scene).unwrap());
+    e.call_tool("sculpt.mask_context_set",&json!({"object":"Grid","mask":[0.,1.,0.,0.],
+        "hide_vert":[false,false,false,false],"hide_poly":[false]})).unwrap();
+    op(&mut e,"sculpt.sculptmode_toggle",json!({"object":"Grid"})).unwrap();
+    let before=serde_json::to_value(&e.scene).unwrap();
+    assert!(op(&mut e,"sculpt.mask_filter",json!({"object":"Other","filter_type":"GROW"})).is_err());
+    assert!(op(&mut e,"sculpt.mask_filter",json!({"object":"Grid","filter_type":"NOT_A_FILTER"})).is_err());
+    assert!(op(&mut e,"sculpt.dynamic_topology_toggle",json!({"object":"Grid"})).is_err()); // nontriangular source
+    assert_eq!(before,serde_json::to_value(&e.scene).unwrap());
+    op(&mut e,"sculpt.mask_filter",json!({"object":"Grid","filter_type":"GROW","iterations":1,"auto_iteration_count":false})).unwrap();
+    let r=e.call_tool("sculpt.mask_inspect",&json!({"object":"Grid"})).unwrap();
+    assert_eq!(r["mask"],json!([1.0,1.0,1.0,0.0]));
+    assert_eq!(r["sculpt_active"],true);assert_eq!(r["dyntopo"],false);
+    let after=serde_json::to_value(&e.scene).unwrap();
+    e.call_tool("transaction.undo",&json!({})).unwrap();assert_eq!(before,serde_json::to_value(&e.scene).unwrap());
+    e.call_tool("transaction.redo",&json!({})).unwrap();assert_eq!(after,serde_json::to_value(&e.scene).unwrap());
+    op(&mut e,"object.mode_set",json!({"object":"Grid","mode":"OBJECT"})).unwrap();
+    assert!(op(&mut e,"sculpt.mask_filter",json!({"object":"Grid","filter_type":"GROW"})).is_err());
+    assert_eq!(after,serde_json::to_value(&e.scene).unwrap());
+}
+#[test]
+fn scoped_modal_mesh_selection_rails_and_checked_invalid_operators(){
+    let mut e=fixture();
+    let p=vec![[0.,0.,0.],[1.,0.,0.],[3.,0.,0.],[0.,1.,0.],[1.,1.,0.],[3.,1.,0.]];
+    let f=vec![aether_geometry::Face{vertices:vec![0,1,4,3],material_index:0,smooth:false},
+        aether_geometry::Face{vertices:vec![1,2,5,4],material_index:0,smooth:false}];
+    let oid=e.scene.add_object("Grid",aether_geometry::Mesh::new("Grid",p,f),Default::default());
+    let selection=json!({"mode":"VERT","verts":[1],"edges":[],"faces":[],"hidden_verts":[],"hidden_edges":[],"hidden_faces":[],
+        "active_vert":1,"active_face":null});
+    let before=serde_json::to_value(&e.scene).unwrap();
+    assert!(op(&mut e,"transform.vert_slide",json!({"object":"Grid","rails":{"1":[2,0]},"value":0.25})).is_err());
+    let mut bad=selection.clone();bad["verts"]=json!([999]);
+    assert!(e.call_tool("mesh.edit_context_set",&json!({"object":"Grid","selection":bad})).is_err());
+    assert_eq!(before,serde_json::to_value(&e.scene).unwrap());
+    e.call_tool("mesh.edit_context_set",&json!({"object":"Grid","selection":selection})).unwrap();
+    let selected=serde_json::to_value(&e.scene).unwrap();
+    assert!(op(&mut e,"transform.vert_slide",json!({"object":"Grid","rails":{"1":[5,0]},"value":0.25})).is_err());
+    assert!(op(&mut e,"transform.vert_slide",json!({"object":"Grid","rails":{"1":[2,0]},"value":-0.25})).is_err());
+    assert!(op(&mut e,"mesh.loopcut",json!({"object":"Grid","edge":[99,100],"number_cuts":1})).is_err());
+    assert_eq!(selected,serde_json::to_value(&e.scene).unwrap());
+    op(&mut e,"transform.vert_slide",json!({"object":"Grid","rails":{"1":[2,0]},"value":0.25,"correct_uv":false})).unwrap();
+    assert_eq!(e.scene.objects[&oid].source_mesh.vertices[1],[1.5,0.,0.]);
+    let slid=serde_json::to_value(&e.scene).unwrap();
+    e.call_tool("transaction.undo",&json!({})).unwrap();assert_eq!(selected,serde_json::to_value(&e.scene).unwrap());
+    e.call_tool("transaction.redo",&json!({})).unwrap();assert_eq!(slid,serde_json::to_value(&e.scene).unwrap());
+    op(&mut e,"object.mode_set",json!({"object":"Grid","mode":"OBJECT"})).unwrap();
+    assert!(op(&mut e,"mesh.loopcut",json!({"object":"Grid","edge":[0,3],"number_cuts":1})).is_err());
+    assert_eq!(slid,serde_json::to_value(&e.scene).unwrap());
+}

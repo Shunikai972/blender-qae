@@ -6,6 +6,8 @@ use aether_math::Transform;
 
 #[path="codex_w2_track_to.rs"]
 pub mod track_to;
+#[path="codex_w2_copy_limits.rs"]
+pub mod copy_limits;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 

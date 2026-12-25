@@ -62,6 +62,8 @@ pub struct Wave139State {
     pub overrides_editable: BTreeSet<String>,
     pub previews: BTreeSet<String>,
     pub sculpt_mode: bool,
+    #[serde(skip)]
+    pub w2_sculpt: crate::ops_codex_w2_sculpt::SculptContext,
     pub dyntopo_detail: f64,
     pub sculpt_pivot: [f64; 3],
     pub persistent_base: Option<Vec<[f64; 3]>>,

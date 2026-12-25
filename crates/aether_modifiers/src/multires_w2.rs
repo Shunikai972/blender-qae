@@ -86,6 +86,22 @@ impl MultiresControl{
         }
         self.replace_control_level(level,&control)
     }
+
+    /// Explicit Displacement Eraser factors on the displayed multires level.
+    /// The reference is the zero-detail limit of the original base.
+    pub fn erase_surface_detail(&mut self,level:usize,factors:&[f64],bstrength:f64,tolerance:f64)->Result<(),String>{
+        if level==0 || level>self.details.len()||!bstrength.is_finite()||bstrength<0.{return Err("invalid displacement eraser level or strength".into())}
+        let mut edited=self.evaluate_surface(level)?;
+        if factors.len()!=edited.vertices.len()||factors.iter().any(|w|!w.is_finite()||*w<0.||*w>1.){return Err("invalid displacement eraser factors".into())}
+        let mut clean=MultiresControl::new(self.base.clone())?;for _ in 0..level{clean.add_level()?}
+        let rest=clean.evaluate_surface(level)?;
+        if !same_topology(&edited,&rest){return Err("invalid displacement eraser topology".into())}
+        for ((p,q),&w)in edited.vertices.iter_mut().zip(rest.vertices).zip(factors){
+            let t=w*bstrength.min(1.);for k in 0..3{p[k]+=(q[k]-p[k])*t;}
+        }
+        self.replace_surface_level(level,&edited,tolerance)
+    }
+
     pub fn base(&self)->&Mesh{&self.base}
 }
 #[derive(Clone,Debug)]pub struct StackEntry{pub name:String,pub enabled:bool,pub spec:ModifierSpec}

@@ -81,8 +81,8 @@
     "world": 2
   },
   "statuses": {
-    "UNTESTED": 2184,
-    "PARTIAL": 6
+    "UNTESTED": 2175,
+    "PARTIAL": 15
   },
   "operators": [
     {
@@ -4301,11 +4301,11 @@
       "certainty": "Actual whole POLY stroke duplicate operation on native explicit drawing store compared to Blender; no unsupported selection/context parity claims.",
       "proof": {
         "report": "mapping/codex_w2_gp_parity_report.json",
-        "report_sha256": "88286dd39c3e5e17b0aab36255bb267bc00127f0dd07bc7928d2ab26b02c62a1",
+        "report_sha256": "6515e3effd74c7f7204cddff0f5f4e834eb1289f5470ecf7ad4452172e9ba533",
         "case_ids": [
           "duplicate_only"
         ],
-        "native_binary_sha256": "5f23a42080a5aa28182de35be7904b74dc5e7f9451008f03093c1c8e391f81ff"
+        "native_binary_sha256": "68ff4b68dd0969f07680148d1961b08d8378fcd8ecc59fb6a2f105d7646eb903"
       },
       "finding": "FORMER_EMPTY_SELECTION_COPIED_ALL_AND_NO_SELECTION_UPDATE",
       "detail": "R5 routes explicit frame context, clone selected strokes preserving attrs, deselect originals and select copies. No-op preserves history."
@@ -5748,9 +5748,19 @@
     {
       "id": "mesh.bisect",
       "module": "mesh",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "historical_description": "IMPLEMENTED",
-      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2."
+      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
+      "proof": {
+        "report": "mapping/codex_w2_checked_geom_mcp_parity_report.json",
+        "report_sha256": "ed497aeab627a3183c26ea0439f277db5917ba2c1de82e73903abdc62af9e147",
+        "case_ids": [
+          "bisect"
+        ],
+        "native_binary_sha256": "68ff4b68dd0969f07680148d1961b08d8378fcd8ecc59fb6a2f105d7646eb903"
+      },
+      "certainty": "Actual bpy numeric mesh/transform operator, source topology/positions/selected vertex and edge coordinates compared, native explicit edit selection and atomic generation.",
+      "detail": "Former generic/fake result replaced by explicit checked A1 mesh preview, no mouse projection."
     },
     {
       "id": "mesh.blend_from_shape",
@@ -6163,7 +6173,7 @@
         "test": "checked_boolean_open_input_fails_without_object_or_scene_mutation",
         "file": "crates/aether_mcp/tests/codex_w2_operators.rs",
         "status": "PASS",
-        "native_binary_sha256": "5f23a42080a5aa28182de35be7904b74dc5e7f9451008f03093c1c8e391f81ff",
+        "native_binary_sha256": "68ff4b68dd0969f07680148d1961b08d8378fcd8ecc59fb6a2f105d7646eb903",
         "note": "No positive Blender operator differential; retain UNTESTED for full route parity."
       }
     },
@@ -6179,7 +6189,7 @@
         "test": "checked_boolean_open_input_fails_without_object_or_scene_mutation",
         "file": "crates/aether_mcp/tests/codex_w2_operators.rs",
         "status": "PASS",
-        "native_binary_sha256": "5f23a42080a5aa28182de35be7904b74dc5e7f9451008f03093c1c8e391f81ff",
+        "native_binary_sha256": "68ff4b68dd0969f07680148d1961b08d8378fcd8ecc59fb6a2f105d7646eb903",
         "note": "No positive Blender operator differential; retain UNTESTED for full route parity."
       }
     },
@@ -6214,16 +6224,36 @@
     {
       "id": "mesh.loopcut",
       "module": "mesh",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "historical_description": "IMPLEMENTED",
-      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2."
+      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
+      "proof": {
+        "report": "mapping/codex_w2_checked_geom_mcp_parity_report.json",
+        "report_sha256": "ed497aeab627a3183c26ea0439f277db5917ba2c1de82e73903abdc62af9e147",
+        "case_ids": [
+          "loopcut"
+        ],
+        "native_binary_sha256": "68ff4b68dd0969f07680148d1961b08d8378fcd8ecc59fb6a2f105d7646eb903"
+      },
+      "certainty": "Actual bpy numeric mesh/transform operator, source topology/positions/selected vertex and edge coordinates compared, native explicit edit selection and atomic generation.",
+      "detail": "Former generic/fake result replaced by explicit checked A1 mesh preview, no mouse projection."
     },
     {
       "id": "mesh.loopcut_slide",
       "module": "mesh",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "historical_description": "IMPLEMENTED",
-      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2."
+      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
+      "proof": {
+        "report": "mapping/codex_w2_checked_geom_mcp_parity_report.json",
+        "report_sha256": "ed497aeab627a3183c26ea0439f277db5917ba2c1de82e73903abdc62af9e147",
+        "case_ids": [
+          "loopcut_slide"
+        ],
+        "native_binary_sha256": "68ff4b68dd0969f07680148d1961b08d8378fcd8ecc59fb6a2f105d7646eb903"
+      },
+      "certainty": "Actual bpy numeric mesh/transform operator, source topology/positions/selected vertex and edge coordinates compared, native explicit edit selection and atomic generation.",
+      "detail": "Former generic/fake result replaced by explicit checked A1 mesh preview, no mouse projection. Only loopcut macro with explicit zero slide; nonzero mouse/rail macro unknown."
     },
     {
       "id": "mesh.mark_freestyle_edge",
@@ -8054,7 +8084,7 @@
       "detail": "Current dispatch returns node_count only; historical wave97 test asserts count, not actual node selection. Requires selected flags for active node tree and undo.",
       "proof": {
         "report": "mapping/codex_w2_selection_parity_report.json",
-        "report_sha256": "22298acea8bc14761afe5f43d7257d5abdffb60aeea8d3229385325bbaf7f6ad",
+        "report_sha256": "26572eb5d09e032d1ec84fc3e101d56a4e179059b7b6011776fa3ea1d2ee6df2",
         "case_ids": [
           "node_select",
           "node_deselect",
@@ -8063,7 +8093,7 @@
           "node_toggle_empty",
           "node_noop"
         ],
-        "native_binary_sha256": "5f23a42080a5aa28182de35be7904b74dc5e7f9451008f03093c1c8e391f81ff"
+        "native_binary_sha256": "68ff4b68dd0969f07680148d1961b08d8378fcd8ecc59fb6a2f105d7646eb903"
       }
     },
     {
@@ -8621,13 +8651,13 @@
       "certainty": "Proven exact explicit-context mutations and native undo/reply status; untested UI contexts remain.",
       "proof": {
         "report": "mapping/codex_w2_selection_parity_report.json",
-        "report_sha256": "22298acea8bc14761afe5f43d7257d5abdffb60aeea8d3229385325bbaf7f6ad",
+        "report_sha256": "26572eb5d09e032d1ec84fc3e101d56a4e179059b7b6011776fa3ea1d2ee6df2",
         "case_ids": [
           "reveal_select",
           "reveal_without_select",
           "reveal_no_hidden"
         ],
-        "native_binary_sha256": "5f23a42080a5aa28182de35be7904b74dc5e7f9451008f03093c1c8e391f81ff"
+        "native_binary_sha256": "68ff4b68dd0969f07680148d1961b08d8378fcd8ecc59fb6a2f105d7646eb903"
       }
     },
     {
@@ -8646,13 +8676,13 @@
       "detail": "Current dispatch obtains object and returns requested hidden flag without updating actual hidden state. Verify selected/unselected visibility and undo against Blender.",
       "proof": {
         "report": "mapping/codex_w2_selection_parity_report.json",
-        "report_sha256": "22298acea8bc14761afe5f43d7257d5abdffb60aeea8d3229385325bbaf7f6ad",
+        "report_sha256": "26572eb5d09e032d1ec84fc3e101d56a4e179059b7b6011776fa3ea1d2ee6df2",
         "case_ids": [
           "hide_selected",
           "hide_unselected",
           "hide_no_selection"
         ],
-        "native_binary_sha256": "5f23a42080a5aa28182de35be7904b74dc5e7f9451008f03093c1c8e391f81ff"
+        "native_binary_sha256": "68ff4b68dd0969f07680148d1961b08d8378fcd8ecc59fb6a2f105d7646eb903"
       }
     },
     {
@@ -9329,7 +9359,7 @@
       "detail": "Current dispatch returns object_count; does not mutate object selection. Verify selected IDs under SELECT/DESELECT/INVERT/TOGGLE and hidden/active handling.",
       "proof": {
         "report": "mapping/codex_w2_selection_parity_report.json",
-        "report_sha256": "22298acea8bc14761afe5f43d7257d5abdffb60aeea8d3229385325bbaf7f6ad",
+        "report_sha256": "26572eb5d09e032d1ec84fc3e101d56a4e179059b7b6011776fa3ea1d2ee6df2",
         "case_ids": [
           "object_select",
           "object_deselect",
@@ -9339,7 +9369,7 @@
           "object_cancel_already_selected",
           "object_no_visible"
         ],
-        "native_binary_sha256": "5f23a42080a5aa28182de35be7904b74dc5e7f9451008f03093c1c8e391f81ff"
+        "native_binary_sha256": "68ff4b68dd0969f07680148d1961b08d8378fcd8ecc59fb6a2f105d7646eb903"
       }
     },
     {
@@ -12397,16 +12427,40 @@
     {
       "id": "sculpt.detail_flood_fill",
       "module": "sculpt",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "historical_description": "IMPLEMENTED",
-      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2."
+      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
+      "proof": {
+        "report": "mapping/codex_w2_checked_geom_mcp_parity_report.json",
+        "report_sha256": "ed497aeab627a3183c26ea0439f277db5917ba2c1de82e73903abdc62af9e147",
+        "case_ids": [
+          "resolution4",
+          "resolution8",
+          "resolution12"
+        ],
+        "native_binary_sha256": "68ff4b68dd0969f07680148d1961b08d8378fcd8ecc59fb6a2f105d7646eb903"
+      },
+      "certainty": "Actual Blender constant detail and independent checked native schedule real closed manifold/area/edge/sampled deviation QUALITY only (non-identical triangle counts).",
+      "detail": "Former voxel/no-op route replaced by explicit constant-detail native context. No PBVH identity."
     },
     {
       "id": "sculpt.dynamic_topology_toggle",
       "module": "sculpt",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "historical_description": "IMPLEMENTED",
-      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2."
+      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
+      "proof": {
+        "report": "mapping/codex_w2_checked_geom_mcp_parity_report.json",
+        "report_sha256": "ed497aeab627a3183c26ea0439f277db5917ba2c1de82e73903abdc62af9e147",
+        "case_ids": [
+          "resolution4",
+          "resolution8",
+          "resolution12"
+        ],
+        "native_binary_sha256": "68ff4b68dd0969f07680148d1961b08d8378fcd8ecc59fb6a2f105d7646eb903"
+      },
+      "certainty": "Actual Blender mode entry/exit status or Dyntopo enable in fixture, native unique active object context, mode gate true; geometry proof separately measured, no general transition or PBVH identity.",
+      "detail": "Former global bool/fake singleton POINT attribute replaced by actual object-scoped native context. Scene data state remains separate from interactive viewport."
     },
     {
       "id": "sculpt.dyntopo_detail_size_edit",
@@ -12502,9 +12556,30 @@
     {
       "id": "sculpt.mask_filter",
       "module": "sculpt",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "historical_description": "IMPLEMENTED",
-      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2."
+      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
+      "proof": {
+        "report": "mapping/codex_w2_checked_geom_mcp_parity_report.json",
+        "report_sha256": "ed497aeab627a3183c26ea0439f277db5917ba2c1de82e73903abdc62af9e147",
+        "case_ids": [
+          "SMOOTH",
+          "SMOOTH_hidden",
+          "SHARPEN",
+          "SHARPEN_hidden",
+          "GROW",
+          "GROW_hidden",
+          "SHRINK",
+          "SHRINK_hidden",
+          "CONTRAST_INCREASE",
+          "CONTRAST_INCREASE_hidden",
+          "CONTRAST_DECREASE",
+          "CONTRAST_DECREASE_hidden"
+        ],
+        "native_binary_sha256": "68ff4b68dd0969f07680148d1961b08d8378fcd8ecc59fb6a2f105d7646eb903"
+      },
+      "certainty": "Actual 12 Blender mask_filter cases, numerical threshold and real native mask/hide arrays, transaction undo/redo.",
+      "detail": "Former constant .5 result replaced by A1 checked mesh filter with real authored mask and hidden domains."
     },
     {
       "id": "sculpt.mask_from_boundary",
@@ -12572,9 +12647,33 @@
     {
       "id": "sculpt.sculptmode_toggle",
       "module": "sculpt",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "historical_description": "IMPLEMENTED",
-      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2."
+      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
+      "proof": {
+        "report": "mapping/codex_w2_checked_geom_mcp_parity_report.json",
+        "report_sha256": "ed497aeab627a3183c26ea0439f277db5917ba2c1de82e73903abdc62af9e147",
+        "case_ids": [
+          "SMOOTH",
+          "SMOOTH_hidden",
+          "SHARPEN",
+          "SHARPEN_hidden",
+          "GROW",
+          "GROW_hidden",
+          "SHRINK",
+          "SHRINK_hidden",
+          "CONTRAST_INCREASE",
+          "CONTRAST_INCREASE_hidden",
+          "CONTRAST_DECREASE",
+          "CONTRAST_DECREASE_hidden",
+          "resolution4",
+          "resolution8",
+          "resolution12"
+        ],
+        "native_binary_sha256": "68ff4b68dd0969f07680148d1961b08d8378fcd8ecc59fb6a2f105d7646eb903"
+      },
+      "certainty": "Actual Blender mode entry/exit status or Dyntopo enable in fixture, native unique active object context, mode gate true; geometry proof separately measured, no general transition or PBVH identity.",
+      "detail": "Former global bool/fake singleton POINT attribute replaced by actual object-scoped native context. Scene data state remains separate from interactive viewport."
     },
     {
       "id": "sculpt.set_persistent_base",
@@ -13026,7 +13125,7 @@
       "detail": "Current dispatch returns strip_count/cuts only. Correct with true sequence + handle selection flags and compare RNA actions.",
       "proof": {
         "report": "mapping/codex_w2_operators_parity_report.json",
-        "report_sha256": "b971cba234a3abd20b9332e1964cd87bde55ceb2c27e6e5470203ed63e3cac3d",
+        "report_sha256": "d563fc55cecade86de1908872926f87fb1cde0500df7e46110373f108f71c605",
         "case_ids": [
           "select_all_select",
           "select_all_deselect",
@@ -13034,7 +13133,7 @@
           "select_all_toggle",
           "select_all_toggle_empty"
         ],
-        "native_binary_sha256": "5f23a42080a5aa28182de35be7904b74dc5e7f9451008f03093c1c8e391f81ff"
+        "native_binary_sha256": "68ff4b68dd0969f07680148d1961b08d8378fcd8ecc59fb6a2f105d7646eb903"
       }
     },
     {
@@ -13852,9 +13951,22 @@
     {
       "id": "transform.edge_slide",
       "module": "transform",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "historical_description": "IMPLEMENTED",
-      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2."
+      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
+      "proof": {
+        "report": "mapping/codex_w2_checked_geom_mcp_parity_report.json",
+        "report_sha256": "ed497aeab627a3183c26ea0439f277db5917ba2c1de82e73903abdc62af9e147",
+        "case_ids": [
+          "edge_slide_positive",
+          "edge_slide_negative",
+          "edge_slide_even",
+          "edge_slide_even_flipped"
+        ],
+        "native_binary_sha256": "68ff4b68dd0969f07680148d1961b08d8378fcd8ecc59fb6a2f105d7646eb903"
+      },
+      "certainty": "Actual bpy numeric mesh/transform operator, source topology/positions/selected vertex and edge coordinates compared, native explicit edit selection and atomic generation.",
+      "detail": "Former generic/fake result replaced by explicit checked A1 mesh preview, no mouse projection."
     },
     {
       "id": "transform.from_gizmo",
@@ -13978,9 +14090,19 @@
     {
       "id": "transform.vert_slide",
       "module": "transform",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "historical_description": "IMPLEMENTED",
-      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2."
+      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
+      "proof": {
+        "report": "mapping/codex_w2_checked_geom_mcp_parity_report.json",
+        "report_sha256": "ed497aeab627a3183c26ea0439f277db5917ba2c1de82e73903abdc62af9e147",
+        "case_ids": [
+          "vert_slide"
+        ],
+        "native_binary_sha256": "68ff4b68dd0969f07680148d1961b08d8378fcd8ecc59fb6a2f105d7646eb903"
+      },
+      "certainty": "Actual bpy numeric mesh/transform operator, source topology/positions/selected vertex and edge coordinates compared, native explicit edit selection and atomic generation.",
+      "detail": "Former generic/fake result replaced by explicit checked A1 mesh preview, no mouse projection. Explicit positive-first rails adapter maps to A1 legacy positive-second kernel, factor [0,1] only. Negative/unproven even/flip refused."
     },
     {
       "id": "transform.vertex_random",

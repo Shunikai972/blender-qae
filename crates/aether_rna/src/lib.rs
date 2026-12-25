@@ -9,6 +9,8 @@ pub use generated_props::{RnaPropInfo, RNA_CORE_PROPS};
 pub use generated_structs::{BLENDER_RNA_VERSION, RNA_STRUCTS};
 
 use serde::Serialize;
+use std::collections::HashMap;
+use std::sync::OnceLock;
 
 #[derive(Debug, Clone, Copy, Serialize)]
 pub struct RnaStructInfo {
@@ -20,12 +22,40 @@ pub struct RnaStructInfo {
     pub description: &'static str,
 }
 
+// Lazy indexes preserve the generated registry's public shape, first-match
+// semantics and declaration order. No generated metadata is changed.
+static STRUCT_INDEX:OnceLock<HashMap<&'static str,&'static RnaStructInfo>>=OnceLock::new();
+#[derive(Default)]
+struct PropertyGroup {
+    ordered:Vec<&'static RnaPropInfo>,
+    by_id:HashMap<&'static str,&'static RnaPropInfo>,
+}
+static PROPERTY_INDEX:OnceLock<HashMap<&'static str,PropertyGroup>>=OnceLock::new();
+fn structs_by_id()->&'static HashMap<&'static str,&'static RnaStructInfo>{
+    STRUCT_INDEX.get_or_init(||{
+        let mut map=HashMap::with_capacity(RNA_STRUCTS.len());
+        for s in RNA_STRUCTS{map.entry(s.identifier).or_insert(s);}
+        map
+    })
+}
+fn property_groups()->&'static HashMap<&'static str,PropertyGroup>{
+    PROPERTY_INDEX.get_or_init(||{
+        let mut map:HashMap<&'static str,PropertyGroup>=HashMap::new();
+        for p in RNA_CORE_PROPS{
+            let group=map.entry(p.struct_id).or_default();
+            group.ordered.push(p);
+            group.by_id.entry(p.id).or_insert(p);
+        }
+        map
+    })
+}
+
 pub fn count() -> usize {
     RNA_STRUCTS.len()
 }
 
 pub fn get_struct(identifier: &str) -> Option<&'static RnaStructInfo> {
-    RNA_STRUCTS.iter().find(|s| s.identifier == identifier)
+    structs_by_id().get(identifier).copied()
 }
 
 pub fn ancestors(identifier: &str) -> Vec<&'static str> {
@@ -74,11 +104,11 @@ pub fn total_functions_declared() -> u64 {
 }
 
 pub fn properties_of(struct_id: &str) -> Vec<&'static RnaPropInfo> {
-    RNA_CORE_PROPS.iter().filter(|p| p.struct_id == struct_id).collect()
+    property_groups().get(struct_id).map(|p|p.ordered.clone()).unwrap_or_default()
 }
 
 pub fn get_property(struct_id: &str, prop_id: &str) -> Option<&'static RnaPropInfo> {
-    RNA_CORE_PROPS.iter().find(|p| p.struct_id == struct_id && p.id == prop_id)
+    property_groups().get(struct_id)?.by_id.get(prop_id).copied()
 }
 
 pub fn validate_float_prop(struct_id: &str, prop_id: &str, value: f64) -> Result<f64, String> {
@@ -118,6 +148,33 @@ pub fn validate_enum_prop(struct_id: &str, prop_id: &str, item: &str) -> Result<
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn lazy_index_preserves_all_first_matches_and_order(){
+        let mut structs=std::collections::HashSet::new();
+        for s in RNA_STRUCTS{
+            if structs.insert(s.identifier){assert!(std::ptr::eq(s,get_struct(s.identifier).unwrap()))}
+        }
+        assert!(get_struct("__unknown__").is_none());
+        assert!(ancestors("__unknown__").is_empty());
+        let mut seen:std::collections::HashSet<(&str,&str)>=std::collections::HashSet::new();
+        let mut groups:HashMap<&str,Vec<&RnaPropInfo>>=HashMap::new();
+        for p in RNA_CORE_PROPS{
+            if seen.insert((p.struct_id,p.id)){
+                assert!(std::ptr::eq(p,get_property(p.struct_id,p.id).unwrap()));
+            }
+            groups.entry(p.struct_id).or_default().push(p);
+        }
+        for (s,group) in groups{
+            assert!(properties_of(s).iter().zip(&group).all(|(a,b)|std::ptr::eq(*a,*b)));
+            assert_eq!(properties_of(s).len(),group.len());
+        }
+        assert!(get_property("Object","__nonexistent__").is_none());
+        assert!(properties_of("__unknown__").is_empty());
+        assert!(is_subtype_of("BevelModifier","Modifier"));
+        assert!(validate_float_prop("SubsurfModifier","levels",2.5).is_err());
+        assert!(validate_float_prop("BevelModifier","width",f64::NAN).is_err());
+    }
 
     #[test]
     fn rna_registry_contains_all_blender_522_structs_with_inheritance() {

@@ -105,3 +105,20 @@ cargo test --locked --profile dev -j 2 --target-dir target/codex_w2_rigs -p aeth
 python tests/differential/verify_codex_w2_rigs_dls.py --no-build
 ```
 W2 : 147 mesures exactes/numériques précédentes (dont 3 replays), +4 comparaisons de qualité DLS, 31 tests Rust ciblés/historiques distincts (15 W2 et 16 de non-régression, replay FABRIK non additionné). 50 tests IO lib historiques déjà comptés A4 restent replay distinct. Scope suivant copy/limit constraints : 316 références Blender indépendantes préparées, pas de mesure native encore.
+
+
+## W2 R6 : Copy/Limit constraints checked
+
+Le module `aether_rigging::constraints::copy_limits` ajoute des noyaux natifs Rust checked, monde positif TRS fini, influence 0..1. CopyLocation : axes, inversion, offset. CopyScale : axes, uniformisation par moyenne géométrique des axes sélectionnés (volume), puissance, offsets multiplicatif/additif legacy. LimitScale : min/max par axe. LimitDistance : intérieur/extérieur/surface, rayon zéro initialisé à la distance courante et retourné explicitement à persister, pas de téléportation arbitraire. CopyRotation : 6 ordres Euler, modes REPLACE/ADD/BEFORE/AFTER/OFFSET legacy, inversion/mask, sélection Euler compatible (2 candidats), compositions matricielles et interpolation quaternion, retour Mat4 avec position/échelle d'origine. Validation finite/TRS positif et influences. L'ancien ConstraintSpec n'est pas modifié ; aucune liaison persistante MCP n'est revendiquée.
+
+Véritable Blender 5.2.2 d13f752, 316 mesures numériques sur matrices monde 4×4 et rayon effectif le cas échéant : 240 CopyRotation (2 poses dont passage d'angle, 6 ordres ×5 mixes ×2 masks ×2 influences), 48 CopyScale (2 masks, uniform, 3 offsets, 2 powers, 2 influences), 18 LimitDistance, 8 CopyLocation, 2 LimitScale. **316/316 NUMERICAL_MATCH**, max 1,7195302e-6 <= seuil 3e-5 fixé avant native, pire rotation.0.YZX.OFFSET.0.1.0. Rapport SHA 75a55854712d9193c803db438a5e98f844b719b8aa3e6a901b0e611609b3548f, durée 3,844 s. Build --locked RC0 14,48 s ; tests 8/8 RC0 13,10 s (4 nouveaux, 4 historiques replay). Toutes les preuves sont numériques sur matrices/valeurs réelles et pas une comparaison d'implémentations théoriques.
+
+```powershell
+cargo build --locked -j 2 --target-dir target/codex_w2_rigs -p aether_rigging --example codex_w2_copy_limits
+cargo test --locked --profile dev -j 2 --target-dir target/codex_w2_rigs -p aether_rigging --lib --test codex_w2_copy_limits --test codex_w2_track_to
+python tests/differential/verify_codex_w2_rigs_copy_limits.py --no-build
+```
+
+W2 cumul : 463 mesures exactes/numériques (51 exactes +412 numériques, 455 Blender dont 3 replays, 8 native). 460 mesures/configurations hors les 3 replays TrackTo. +4 comparaisons de qualité DLS distinctes. Tests Rust 35 distincts (19 W2 +16 historiques), 50 historiques IO en replay déjà comptés A4. LimitRotation, espaces owner/target, shear/negative scale et persistance de contraintes ne sont pas certifiés.
+
+Prochaines tranches déjà préparées mais non appliquées/compilées : R7 USD composition scalar defaults avec véritable PXR Blender; R8 richesse des tangentes FBX source comparée au ufbx épinglé, distincte de la réelle projection LINEAR de Blender; R9 EXR HALF conversions et codecs scanline lossless, sans changer l'ordre legacy déclaré. Aucun résultat native de R7–R9 n'est compté avant leurs liens.

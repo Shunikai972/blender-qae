@@ -20,4 +20,12 @@ use aether_modifiers::ModifierSpec;
 #[test]fn checked_stack_reports_first_topology_change(){let mesh=Mesh::create_box("c",[2.;3]);let steps=[StackEntry{name:"disabled".into(),enabled:false,spec:ModifierSpec::Subsurf{levels:3}},StackEntry{name:"smooth".into(),enabled:true,spec:ModifierSpec::Smooth{factor:0.25,iterations:1,use_axis:[true;3]}},StackEntry{name:"sub".into(),enabled:true,spec:ModifierSpec::Subsurf{levels:1}}];
  let(out,status)=evaluate_stack_checked(&mesh,&steps).unwrap();assert_eq!(out.faces.len(),24);assert!(status[0].source_identity_preserved);assert!(status[1].source_identity_preserved);assert!(!status[2].source_identity_preserved);}
 
+
+#[test]fn displacement_eraser_blends_surface_toward_base(){
+ let mut m=MultiresControl::new(Mesh::create_box("c",[2.;3])).unwrap();m.add_level().unwrap();let rest=m.evaluate_surface(1).unwrap();let mut edit=rest.clone();for p in &mut edit.vertices{p[2]+=0.12}
+ m.replace_surface_level(1,&edit,1e-10).unwrap();let weights=vec![0.5;edit.vertices.len()];m.erase_surface_detail(1,&weights,0.5,1e-10).unwrap();let r=m.evaluate_surface(1).unwrap();
+ for(a,b)in r.vertices.iter().zip(rest.vertices){assert!((a[2]-b[2]-0.09).abs()<2e-10)}
+ assert!(m.erase_surface_detail(1,&[1.],0.5,1e-10).is_err());
+}
+
 #[test]fn surface_edit_solver_reaches_tolerance_before_commit(){let mut m=MultiresControl::new(Mesh::create_box("c",[2.;3])).unwrap();m.add_level().unwrap();let mut edit=m.evaluate_surface(1).unwrap();edit.vertices[8][2]+=0.08;m.replace_surface_level(1,&edit,1e-10).unwrap();let actual=m.evaluate_surface(1).unwrap();for(a,b)in actual.vertices.iter().zip(edit.vertices){for k in 0..3{assert!((a[k]-b[k]).abs()<=1.1e-10)}}}

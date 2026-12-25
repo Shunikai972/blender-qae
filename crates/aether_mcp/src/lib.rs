@@ -62,6 +62,8 @@ pub mod ops_codex_w2_gp;
 mod ops_codex_w2_track_to;
 pub mod ops_codex_w2_slots;
 pub mod ops_codex_w2_socket_items;
+pub mod ops_codex_w2_sculpt;
+pub mod ops_codex_w2_modal_mesh;
 mod ops_codex_w2_boolean;
 mod ops_wave98_uv;
 mod route_index;
@@ -1226,6 +1228,8 @@ impl AetherEngine {
             }
 
             // === DISCOVERY ===
+            "sculpt.mask_context_set" | "sculpt.mask_inspect" => ops_codex_w2_sculpt::tool(self, name, args),
+            "mesh.edit_context_set" | "mesh.edit_context_inspect" => ops_codex_w2_modal_mesh::tool(self, name, args),
             "node.socket_graph_configure" | "node.socket_graph_inspect" => ops_codex_w2_socket_items::tool(self, name, args),
             "animation.slotted_configure" | "animation.slotted_inspect" => ops_codex_w2_slots::tool(self, name, args),
             "gp.drawing_set" | "gp.drawing_inspect" => ops_codex_w2_gp::tool(self, name, args),
@@ -1430,7 +1434,7 @@ impl AetherEngine {
                         | "mesh.knife_bisect"
                         | "render.opengl"
                         | "render.render"
-                ) || ops_wave56::supports_operator(op.idname.as_str()) || ops_wave58::supports_operator(op.idname.as_str()) || ops_wave59::supports_operator(op.idname.as_str()) || ops_wave61::supports_operator(op.idname.as_str()) || ops_wave62::supports_operator(op.idname.as_str()) || ops_wave82::supports_operator(&idname) || ops_wave84::supports_operator(&idname) || ops_wave85::supports_operator(&idname) || ops_wave85::is_verified_wave96(&idname) || ops_wave85::is_verified_wave97(&idname) || ops_wave98::supports_operator(&idname) || ops_wave134::supports_operator(&idname) || ops_wave136::supports_operator(&idname) || ops_wave139::supports_operator(&idname) || ops_wave140::supports_operator(&idname) || ops_wave142::supports_operator(&idname) || ops_wave143::supports_operator(&idname) || ops_wave145::supports_operator(&idname) || ops_wave147::supports_operator(&idname) || ops_wave148::supports_operator(&idname) || ops_wave149::supports_operator(&idname) || ops_wave150::supports_operator(&idname) || ops_wave151::supports_operator(&idname) || ops_wave152::supports_operator(&idname) || ops_wave153::supports_operator(&idname) || ops_wave162::supports_operator(&idname) || ops_wave163::supports_operator(&idname) || ops_codex_advanced::supports_operator(&idname) || ops_codex_w2_timeline::supports_operator(&idname) || ops_codex_w2_clip::supports_operator(&idname) || ops_codex_w2_drop::supports_operator(&idname) || ops_codex_w2_gp::supports_operator(&idname) || ops_codex_w2_slots::supports_operator(&idname);
+                ) || ops_wave56::supports_operator(op.idname.as_str()) || ops_wave58::supports_operator(op.idname.as_str()) || ops_wave59::supports_operator(op.idname.as_str()) || ops_wave61::supports_operator(op.idname.as_str()) || ops_wave62::supports_operator(op.idname.as_str()) || ops_wave82::supports_operator(&idname) || ops_wave84::supports_operator(&idname) || ops_wave85::supports_operator(&idname) || ops_wave85::is_verified_wave96(&idname) || ops_wave85::is_verified_wave97(&idname) || ops_wave98::supports_operator(&idname) || ops_wave134::supports_operator(&idname) || ops_wave136::supports_operator(&idname) || ops_wave139::supports_operator(&idname) || ops_wave140::supports_operator(&idname) || ops_wave142::supports_operator(&idname) || ops_wave143::supports_operator(&idname) || ops_wave145::supports_operator(&idname) || ops_wave147::supports_operator(&idname) || ops_wave148::supports_operator(&idname) || ops_wave149::supports_operator(&idname) || ops_wave150::supports_operator(&idname) || ops_wave151::supports_operator(&idname) || ops_wave152::supports_operator(&idname) || ops_wave153::supports_operator(&idname) || ops_wave162::supports_operator(&idname) || ops_wave163::supports_operator(&idname) || ops_codex_advanced::supports_operator(&idname) || ops_codex_w2_timeline::supports_operator(&idname) || ops_codex_w2_clip::supports_operator(&idname) || ops_codex_w2_drop::supports_operator(&idname) || ops_codex_w2_gp::supports_operator(&idname) || ops_codex_w2_slots::supports_operator(&idname) || ops_codex_w2_socket_items::supports_operator(&idname);
                 let extra = route_index::EXTRA;
                 let label = extra.binary_search_by_key(&idname.as_str(), |&(name, _)| name)
                     .ok().map(|i| extra[i].1);
@@ -1448,6 +1452,12 @@ impl AetherEngine {
             "operator.execute" => {
                 let idname = req_str(args, "idname")?;
                 let params = args.get("params").cloned().unwrap_or_else(|| json!({}));
+                if ops_codex_w2_sculpt::supports_operator(&idname) {
+                    return ops_codex_w2_sculpt::execute(self, &idname, &params);
+                }
+                if ops_codex_w2_modal_mesh::supports_operator(&idname) {
+                    return ops_codex_w2_modal_mesh::execute(self, &idname, &params);
+                }
                 if ops_codex_w2_socket_items::supports_operator(&idname) || ops_codex_w2_socket_items::explicit_history(&idname, &params) {
                     return ops_codex_w2_socket_items::execute(self, &idname, &params);
                 }
@@ -3831,6 +3841,10 @@ fn build_tool_specs() -> Vec<ToolSpec> {
         t("transaction.rollback", "TRANSACTIONS", "rust_native", "Rollback active transaction to exact snapshot state.", json!({"type":"object","properties":{}})),
         t("transaction.undo", "TRANSACTIONS", "rust_native", "Undo last committed transaction.", json!({"type":"object","properties":{}})),
         t("transaction.redo", "TRANSACTIONS", "rust_native", "Redo last undone transaction.", json!({"type":"object","properties":{}})),
+        t("sculpt.mask_context_set", "SCULPT", "rust_native", "Set an actual mesh point mask and optional vertex/face hidden state with exact lengths and transaction undo, no fake brush context.", json!({"type":"object","required":["object","mask"],"properties":{"object":{"type":"string"},"mask":{"type":"array","items":{"type":"number","minimum":0,"maximum":1}},"hide_vert":{"type":"array","items":{"type":"boolean"}},"hide_poly":{"type":"array","items":{"type":"boolean"}}}})),
+        t("sculpt.mask_inspect", "SCULPT", "rust_native", "Inspect actual mesh mask and hidden-domain attributes plus native active sculpt context.", json!({"type":"object","properties":{"object":{"type":"string"}}})),
+        t("mesh.edit_context_set", "MESH", "rust_native", "Set explicit native object edit context and actual mesh selection with transaction undo. Stable vertex/edge/face indices; hidden and active state validated.", ops_codex_w2_modal_mesh::context_schema()),
+        t("mesh.edit_context_inspect", "MESH", "rust_native", "Inspect explicit native edit mesh and actual selection state.", json!({"type":"object","properties":{"object":{"type":"string"}}})),
         t("node.socket_graph_configure", "NODES", "rust_native", "Create explicit bounded native catalog Graph editor with typed input schema, ordered stable item identities/ports and actual wires. Graph names isolated from legacy NodeTrees; replace required for existing graph.", ops_codex_w2_socket_items::configure_schema()),
         t("node.socket_graph_inspect", "NODES", "rust_native", "Inspect actual native catalog graph and stable ordered dynamic socket schema.", json!({"type":"object","required":["tree"],"properties":{"tree":{"type":"string"}}})),
         t("animation.slotted_configure", "ANIMATION", "rust_native", "Create explicit native slotted actions and assign armature data/object slots by real stable scene object ID. One layer/strip, bounded keyframes, no legacy flat-action name collisions. Session undo; replace:true required for existing registry.", ops_codex_w2_slots::configure_schema()),

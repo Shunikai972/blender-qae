@@ -1,12 +1,12 @@
 {
-  "status": "FIFTH_CYCLE_CHECKPOINT_VALIDATED_NOT_FULL_PARITY",
-  "updated_utc": "2026-12-25T03:07:33.005126+00:00",
+  "status": "SIXTH_CYCLE_CHECKPOINT_VALIDATED_NOT_FULL_PARITY",
+  "updated_utc": "2026-12-25T03:22:08.247276+00:00",
   "agent_count": 6,
   "model": "gpt-6.2-astra",
   "effort": "ultra",
   "first_wave_verified_commit": "182600aac2d125239d8029b599d26f445d6458b5",
   "plan": "docs/CODEX_GEMINI_COORDINATION_W2.md",
-  "queue": "A6 R6 frozen for fifth snapshot; next A5 R6 -> A2 R7 -> A1 R6 -> A4 R6 -> A3 R7 -> A6 R7",
+  "queue": "A6 R7 frozen for sixth snapshot; next A5 R7 -> A2 R8 -> A1 R7 -> A4 R7 -> A3 R8 -> A6 R8",
   "gemini": {
     "existing_session": "Gemini Helium Extra High in Antigravity",
     "direct_message_queued": true,
@@ -16,9 +16,17 @@
     "direct_message_delivered": true,
     "observed_working": true,
     "ack_file": "docs/CODEX_GEMINI_ACK_W2.md",
-    "latest_verified_scope": "Gemini reported W198 Hair 3/3, W199 sparse GPU V1 8/8; G4-G6 remaining; G7 V2 optional, pathtrace integration not yet complete.",
+    "latest_verified_scope": "W198 Hair 3/3, W199 sparse GPU V1 8/8, W200 Principled Volume 4/4; G4-G6 partial remainder; G7 V2 optional; W200 render benches EEVEE 3.30ms fixture; 1080p 100352 tris BVH AOV+pick 1308.67ms, motion 1317.52ms, not universal FPS.",
     "sparse_interface": "docs/CODEX_GEMINI_VDB_INTERFACE_W2.md",
-    "g7_acknowledged": true
+    "g7_acknowledged": true,
+    "validated_snapshot_requested_in_app": true,
+    "validated_snapshot_message_state": "immutable W200 snapshot received, verified and published",
+    "publication": {
+      "commit": "65275cb91b148c68cdf5373cab997c2fb8278fa4",
+      "remote_verified": true,
+      "files": 102,
+      "check": "cargo check --workspace --all-targets --locked --offline --features aether_cli/vulkan RC0 (189s)"
+    }
   },
   "progress": {
     "A1": "48 Rust tests, quad 7 QUALITY+5 PARTIAL, R2 diagonal collapse rejected and restored, real Multires/stack/cage 5 NUMERICAL_MATCH. Dyntopo true crash remains CONTEXT_REQUIRED.",
@@ -31,36 +39,36 @@
   "ledgers": [
     {
       "path": "mapping/codex_w2_core_ledger.json",
-      "sha256": "76b85982995dd8ad81d32e6a009989fdbbc8373fd51ff9167b3eb1ef8b8b8299"
+      "sha256": "923ad7fad4691f1bd193da29fbd6724e330f9183296636ac625faeea6fe306ca"
     },
     {
       "path": "mapping/codex_w2_geometry_ledger.json",
-      "sha256": "ed565d58f67b780829ce4fb47c827bb64634a9f46ca1cbd8571b9655ec52a861"
+      "sha256": "c631605d254e7512510809ec0dbbd4c12698dbd25707ecfe76be53eecdea3cd9"
     },
     {
       "path": "mapping/codex_w2_nodes_ledger.json",
-      "sha256": "0ea3352976dcc28dda400f3102ca25dd47d0c8da587fe73770af7a172c1b2c84"
+      "sha256": "a88c0709ab8117cd65fcfe4ceb679e7803653543847f97d19538d64058fe7147"
     },
     {
       "path": "mapping/codex_w2_operators_ledger.json",
-      "sha256": "a826a37d7bfa048b5724aef73a27ddbe54d536ffa88984b38cef7ac67c9e04dd"
+      "sha256": "d1a65d21a7ac5e69b1dbc9602fc2ca7babef4a24acd30a5db7c2d4ef7a724c5b"
     },
     {
       "path": "mapping/codex_w2_rigs_ledger.json",
-      "sha256": "fe222e0cdf1f97e1b6269d59def1ba8e1a30d993511c740c764ded29347faa63"
+      "sha256": "552e99a2aced1ccd1a9524d65ade2f556c575237ab660a3657ee0a05397f7ea7"
     },
     {
       "path": "mapping/codex_w2_volumes_ledger.json",
-      "sha256": "5eea56cc591dff0f7a20a2e0bcf1b40669f3d3aff67381bca61563336c5a161a"
+      "sha256": "fe961b5f5e0bfc1fcbf437a7f7dcc82cddc7a5e9722d202d4102ccfd20908ae3"
     }
   ],
   "validation_policy": "No global percentage; keep failure/partial/context-required; implement real functionality, safely reject unavailable context, no simulated false success.",
   "publication": {
-    "commit": "ab3d84b40472edd6950a31f0ec53819e24c1dd9f",
+    "commit": "45886e59d444ee8f239fe9c8ba891c7c6b6518b3",
     "remote_verified": true,
-    "files": 116,
-    "check": "cargo check --workspace --all-targets --locked --offline RC0 (54.71s)",
-    "status": "fourth checkpoint, not final"
+    "files": 138,
+    "check": "cargo check --workspace --all-targets --locked --offline RC0 (69s)",
+    "status": "fifth checkpoint, not final"
   },
   "third_cycle_progress": {
     "A1": "51 Rust tests; checked BSP 12 NUMERICAL, 3 PARTIAL open inputs with explicit error. R4 real Blender mask/Dyntopo references now work after honest undo initialization.",
@@ -86,11 +94,19 @@
     "A5": "R5 DLS 4/4 QUALITY (max matrix 6.6338e-4; not numerical iTaSC exact), 5/5 Rust incl 3D convergence red corrected at fixed 1e-7; R6 Copy/Limit prepared 316 real matrices.",
     "A6": "R6 91/91 (77 retests+11 socket moves exact+3 AVI/deinterlace exact 16 PNG), 20 MCP+6 seq+2 PCM =28 unique Rust. First Movie red 1/3 preserved, RGB channel fix source-based. Actual 2499 descriptions 2207 implemented/232 unsupported/60 discovered; 299 ledger19 PARTIAL/69 UNTESTED/211 CONTEXT_REQUIRED, 2190 historical 6 PARTIAL/2184 untested. 12 pending promotions next cycle; movie add still context-required."
   },
+  "sixth_cycle_progress": {
+    "A5": "R6 Copy/Limit 316/316 Blender NUM (240 rotations, 48 scale,18 distance,8 location,2 limit scale), max 1.71953e-6 tol 3e-5; 8/8 Rust, link RC0.",
+    "A2": "R7 RNA indexed lookup: 5/5 native tests, 4012 structs/76856 rows same-native first-match/order, debug 771 queries warm median 189.5356ms linear vs 0.4064ms indexed (466.377x), cold 67.1563ms; not Blender speedup or global RNA parity.",
+    "A1": "R6 59/59 native tests; SceneProject6 NUM max5.8382e-8, DisplacementEraser2 NUM max2.3097e-8; context limited.",
+    "A4": "R6 92 Rust; PointDataGrid36/36 (18 SDK EXACT coords/offsets/masks and 18 NUM via Blender UNI bijections 644×9 profiles×2 frames). Max position error 32/16/8: 7.90885e-7 / 1.89847e-4 / 0.0064967985 voxel, velocities quantized exact, flags exact, unsupported contexts explicit.",
+    "A3": "R7 46/46 (16 exact30 numerical max5.3644e-7); R2 49/49 and R3 39/39 replay, 27 Rust; GN64 PARTIAL/193 UNTESTED/9 context required, Function55 PARTIAL.",
+    "A6": "R7 114/114 (91 replay +20 numerical max5.96e-8 +3 quality, 111 exact/num total), 22 MCP +6 seq +2 PCM =30 unique Rust. 8 real modal operators; dyntopo counts differ native1280/5120/5120 vs Blender1288/5162/7680, quality gates valid. Live audit 2499 actual descriptions 2219/220/60 static match. 299 ledger19 PARTIAL/69 UNTESTED/211 CONTEXT_REQUIRED, historical2190 15 PARTIAL/2175 UNTESTED. Vertex rail initial failure archived, corrected."
+  },
   "snapshot_validation": {
-    "files": 138,
-    "check": "cargo check --workspace --all-targets --locked --offline",
+    "files": 85,
+    "check": "cargo check --workspace --all-targets --locked --offline --features aether_cli/vulkan",
     "exit_code": 0,
-    "duration_seconds": 69,
-    "scope": "staged Codex-only snapshot; previous renderer/materials/viewport sources retained; Gemini-only Cargo.lock dependency intentionally deferred with its renderer source; no full integrated test or global parity claim"
+    "duration_seconds": 57.76,
+    "scope": "staged Codex sixth-cycle snapshot with published Gemini W200 renderer; no full integrated test or global parity claim; W201 renderer progress local only"
   }
 }

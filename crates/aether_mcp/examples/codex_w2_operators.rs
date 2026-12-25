@@ -417,9 +417,67 @@ fn socket_move_cases(fs:&[Value])->Vec<Value>{
     result
 }
 
+
+fn geom_state(e:&AetherEngine,id:aether_core::ObjectId)->Value{
+    let m=&e.scene.objects[&id].source_mesh;
+    let selection=e.scene.edit_selections.get(&id);
+    let vv=selection.map(|s|s.verts.iter().map(|&v|m.vertices[v as usize]).collect::<Vec<_>>()).unwrap_or_default();
+    let ee=selection.map(|s|s.edges.iter().map(|&i|m.edges[i as usize].map(|v|m.vertices[v as usize])).collect::<Vec<_>>()).unwrap_or_default();
+    json!({"p":m.vertices,"f":m.faces.iter().map(|f|f.vertices.clone()).collect::<Vec<_>>(),"selected_vertices":vv,"selected_edges":ee})
+}
+fn checked_geom_cases(fs:&[Value])->Vec<Value>{
+    let mut result=Vec::new();
+    for x in fs{
+        let mut e=AetherEngine::new(std::env::current_dir().unwrap());
+        let kind=x["kind"].as_str().unwrap();
+        let p:Vec<[f64;3]>=serde_json::from_value(x["source"]["p"].clone()).unwrap();
+        let raw:Vec<Vec<u32>>=serde_json::from_value(x["source"]["f"].clone()).unwrap();
+        let faces=raw.into_iter().map(|vertices|aether_geometry::Face{vertices,material_index:0,smooth:kind=="detail"}).collect();
+        let oid=e.scene.add_object("Grid",aether_geometry::Mesh::new("Grid",p,faces),Default::default());
+        let mut setup=x.get("setup").cloned().unwrap_or_else(||json!({}));setup["object"]=json!("Grid");
+        let mut mode_gate=true;
+        if kind=="mask"{
+            let r=rna_call(&mut e,"sculpt.mask_context_set",setup,1);assert!(r["isError"]==false,"mask setup {r}");
+            let r=call(&mut e,"sculpt.sculptmode_toggle",json!({"object":"Grid"}),2);assert!(r["isError"]==false,"sculpt mode {r}");mode_gate&=r["structuredContent"]["sculpt_mode"]==true;
+        }else if kind=="detail"{
+            let r=call(&mut e,"sculpt.sculptmode_toggle",json!({"object":"Grid"}),1);assert!(r["isError"]==false,"sculpt mode {r}");mode_gate&=r["structuredContent"]["sculpt_mode"]==true;
+            let r=call(&mut e,"sculpt.dynamic_topology_toggle",json!({"object":"Grid"}),2);assert!(r["isError"]==false,"native dyntopo context {r}");
+        }else{
+            let r=rna_call(&mut e,"mesh.edit_context_set",setup,1);assert!(r["isError"]==false,"mesh edit setup {r}");
+        }
+        let before=serde_json::to_value(&e.scene).unwrap();
+        let initial=geom_state(&e,oid);
+        let mut p=x["params"].clone();p["object"]=json!("Grid");
+        let start=std::time::Instant::now();
+        let response=call(&mut e,x["op"].as_str().unwrap(),p,3);
+        let sec=start.elapsed().as_secs_f64();
+        let after=serde_json::to_value(&e.scene).unwrap();
+        let final_state=geom_state(&e,oid);
+        let mask_state=if kind=="modal"{json!(null)}else{
+            rna_call(&mut e,"sculpt.mask_inspect",json!({"object":"Grid"}),4)["structuredContent"].clone()
+        };
+        let (undo,redo)=if before!=after&&response["isError"]==false{
+            let ur=rna_call(&mut e,"transaction.undo",json!({}),5);
+            let u=ur["isError"]==false&&before==serde_json::to_value(&e.scene).unwrap();
+            let rr=rna_call(&mut e,"transaction.redo",json!({}),6);
+            (u,rr["isError"]==false&&after==serde_json::to_value(&e.scene).unwrap())
+        }else{(before==after,before==after)};
+        if kind!="modal"{
+            let exit=call(&mut e,"sculpt.sculptmode_toggle",json!({"object":"Grid"}),7);
+            mode_gate&=exit["isError"]==false&&exit["structuredContent"]["sculpt_mode"]==false&&exit["structuredContent"]["dyntopo"]==false;
+        }
+        result.push(json!({"id":x["id"],"initial":initial,"final":final_state,"mask_state":mask_state,
+            "reply":response,"seconds":sec,"undo":undo,"redo":redo,"mode_gate":mode_gate}));
+    }
+    result
+}
+
 fn main(){
     let mut input=String::new();io::stdin().read_to_string(&mut input).unwrap();
     let request:Value=serde_json::from_str(&input).unwrap();
+    if let Some(fs)=request.get("checked_geom_fixtures").and_then(Value::as_array){
+        println!("{}",json!(checked_geom_cases(fs)));return
+    }
     if let Some(ids)=request.get("operator_audit").and_then(Value::as_array){
         assert!(ids.len()<=3000);let mut e=AetherEngine::new(std::env::current_dir().unwrap());
         let rows:Vec<_>=ids.iter().enumerate().map(|(i,id)|{

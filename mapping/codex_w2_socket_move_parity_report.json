@@ -719,8 +719,8 @@
             "name": "closure_input_item_move"
           },
           "routed": true,
-          "rust_native_available": false,
-          "status": "UNSUPPORTED"
+          "rust_native_available": true,
+          "status": "IMPLEMENTED"
         },
         "down": {
           "content": [
@@ -1123,7 +1123,7 @@
           }
         }
       },
-      "route_verified": false,
+      "route_verified": true,
       "max_abs_error": 0,
       "tolerance": 0,
       "limits": "Explicit editable native catalog Graph, stable typed port schema/order; no arbitrary dynamic node evaluation, UI or .blend import parity"
@@ -1833,8 +1833,8 @@
             "name": "closure_output_item_move"
           },
           "routed": true,
-          "rust_native_available": false,
-          "status": "UNSUPPORTED"
+          "rust_native_available": true,
+          "status": "IMPLEMENTED"
         },
         "down": {
           "content": [
@@ -2225,7 +2225,7 @@
           }
         }
       },
-      "route_verified": false,
+      "route_verified": true,
       "max_abs_error": 0,
       "tolerance": 0,
       "limits": "Explicit editable native catalog Graph, stable typed port schema/order; no arbitrary dynamic node evaluation, UI or .blend import parity"
@@ -2901,8 +2901,8 @@
             "name": "closure_to_list_item_move"
           },
           "routed": true,
-          "rust_native_available": false,
-          "status": "UNSUPPORTED"
+          "rust_native_available": true,
+          "status": "IMPLEMENTED"
         },
         "down": {
           "content": [
@@ -3281,7 +3281,7 @@
           }
         }
       },
-      "route_verified": false,
+      "route_verified": true,
       "max_abs_error": 0,
       "tolerance": 0,
       "limits": "Explicit editable native catalog Graph, stable typed port schema/order; no arbitrary dynamic node evaluation, UI or .blend import parity"
@@ -3947,8 +3947,8 @@
             "name": "evaluate_closure_input_item_move"
           },
           "routed": true,
-          "rust_native_available": false,
-          "status": "UNSUPPORTED"
+          "rust_native_available": true,
+          "status": "IMPLEMENTED"
         },
         "down": {
           "content": [
@@ -4315,7 +4315,7 @@
           }
         }
       },
-      "route_verified": false,
+      "route_verified": true,
       "max_abs_error": 0,
       "tolerance": 0,
       "limits": "Explicit editable native catalog Graph, stable typed port schema/order; no arbitrary dynamic node evaluation, UI or .blend import parity"
@@ -4991,8 +4991,8 @@
             "name": "evaluate_closure_output_item_move"
           },
           "routed": true,
-          "rust_native_available": false,
-          "status": "UNSUPPORTED"
+          "rust_native_available": true,
+          "status": "IMPLEMENTED"
         },
         "down": {
           "content": [
@@ -5371,7 +5371,7 @@
           }
         }
       },
-      "route_verified": false,
+      "route_verified": true,
       "max_abs_error": 0,
       "tolerance": 0,
       "limits": "Explicit editable native catalog Graph, stable typed port schema/order; no arbitrary dynamic node evaluation, UI or .blend import parity"
@@ -6147,8 +6147,8 @@
             "name": "field_to_grid_item_move"
           },
           "routed": true,
-          "rust_native_available": false,
-          "status": "UNSUPPORTED"
+          "rust_native_available": true,
+          "status": "IMPLEMENTED"
         },
         "down": {
           "content": [
@@ -6573,7 +6573,7 @@
           }
         }
       },
-      "route_verified": false,
+      "route_verified": true,
       "max_abs_error": 0,
       "tolerance": 0,
       "limits": "Explicit editable native catalog Graph, stable typed port schema/order; no arbitrary dynamic node evaluation, UI or .blend import parity"
@@ -7349,8 +7349,8 @@
             "name": "field_to_list_item_move"
           },
           "routed": true,
-          "rust_native_available": false,
-          "status": "UNSUPPORTED"
+          "rust_native_available": true,
+          "status": "IMPLEMENTED"
         },
         "down": {
           "content": [
@@ -7775,7 +7775,7 @@
           }
         }
       },
-      "route_verified": false,
+      "route_verified": true,
       "max_abs_error": 0,
       "tolerance": 0,
       "limits": "Explicit editable native catalog Graph, stable typed port schema/order; no arbitrary dynamic node evaluation, UI or .blend import parity"
@@ -8890,8 +8890,8 @@
             "name": "foreach_geometry_element_zone_generation_item_move"
           },
           "routed": true,
-          "rust_native_available": false,
-          "status": "UNSUPPORTED"
+          "rust_native_available": true,
+          "status": "IMPLEMENTED"
         },
         "down": {
           "content": [
@@ -9406,7 +9406,7 @@
           }
         }
       },
-      "route_verified": false,
+      "route_verified": true,
       "max_abs_error": 0,
       "tolerance": 0,
       "limits": "Explicit editable native catalog Graph, stable typed port schema/order; no arbitrary dynamic node evaluation, UI or .blend import parity"
@@ -10430,8 +10430,8 @@
             "name": "foreach_geometry_element_zone_input_item_move"
           },
           "routed": true,
-          "rust_native_available": false,
-          "status": "UNSUPPORTED"
+          "rust_native_available": true,
+          "status": "IMPLEMENTED"
         },
         "down": {
           "content": [
@@ -10880,7 +10880,7 @@
           }
         }
       },
-      "route_verified": false,
+      "route_verified": true,
       "max_abs_error": 0,
       "tolerance": 0,
       "limits": "Explicit editable native catalog Graph, stable typed port schema/order; no arbitrary dynamic node evaluation, UI or .blend import parity"
@@ -11904,8 +11904,8 @@
             "name": "foreach_geometry_element_zone_main_item_move"
           },
           "routed": true,
-          "rust_native_available": false,
-          "status": "UNSUPPORTED"
+          "rust_native_available": true,
+          "status": "IMPLEMENTED"
         },
         "down": {
           "content": [
@@ -12354,7 +12354,7 @@
           }
         }
       },
-      "route_verified": false,
+      "route_verified": true,
       "max_abs_error": 0,
       "tolerance": 0,
       "limits": "Explicit editable native catalog Graph, stable typed port schema/order; no arbitrary dynamic node evaluation, UI or .blend import parity"
@@ -13265,8 +13265,8 @@
             "name": "sample_attribute_items_item_move"
           },
           "routed": true,
-          "rust_native_available": false,
-          "status": "UNSUPPORTED"
+          "rust_native_available": true,
+          "status": "IMPLEMENTED"
         },
         "down": {
           "content": [
@@ -13685,11 +13685,11 @@
           }
         }
       },
-      "route_verified": false,
+      "route_verified": true,
       "max_abs_error": 0,
       "tolerance": 0,
       "limits": "Explicit editable native catalog Graph, stable typed port schema/order; no arbitrary dynamic node evaluation, UI or .blend import parity"
     }
   ],
-  "native_binary_sha256": "5f23a42080a5aa28182de35be7904b74dc5e7f9451008f03093c1c8e391f81ff"
+  "native_binary_sha256": "68ff4b68dd0969f07680148d1961b08d8378fcd8ecc59fb6a2f105d7646eb903"
 }

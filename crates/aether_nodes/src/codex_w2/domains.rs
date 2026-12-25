@@ -17,7 +17,7 @@ fn domain(p:&P,d:Domain)->R<Domain>{
 }
 fn dname(d:Domain)->&'static str{match d{Domain::Point=>"POINT",Domain::Edge=>"EDGE",Domain::Face=>"FACE",Domain::Corner=>"CORNER",_=>unreachable!()}}
 fn n(m:&Mesh,d:Domain)->usize{match d{Domain::Point=>m.vertices.len(),Domain::Face=>m.faces.len(),Domain::Edge=>m.edges.len(),Domain::Corner=>m.faces.iter().map(|f|f.vertices.len()).sum(),_=>0}}
-fn expr(v:Option<&V>,ty:Value,default:Value)->R<Expr>{
+pub(crate) fn expr(v:Option<&V>,ty:Value,default:Value)->R<Expr>{
     let constant=|v|Ok(Expr::Constant(v));
     match v{
         None=>constant(default),
@@ -29,7 +29,7 @@ fn expr(v:Option<&V>,ty:Value,default:Value)->R<Expr>{
         _=>Err("invalid field"),
     }.map(|e|Expr::Cast(Box::new(e),ty))
 }
-fn mask(m:&Mesh,d:Domain,p:&P)->R<Vec<bool>>{
+pub(crate) fn mask(m:&Mesh,d:Domain,p:&P)->R<Vec<bool>>{
     let ctx=Context::new(m).ok_or("invalid mesh")?;
     let field=expr(p.get("Selection"),Value::Bool(false),Value::Bool(true))?;
     ctx.evaluate(&field,d).ok_or("invalid selection field")?.values.into_iter().map(|v|if let Value::Bool(v)=v{Ok(v)}else{Err("selection not boolean")}).collect()
