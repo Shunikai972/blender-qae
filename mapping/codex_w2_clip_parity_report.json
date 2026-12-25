@@ -1099,8 +1099,8 @@
             "name": "track_settings_to_track"
           },
           "routed": true,
-          "rust_native_available": false,
-          "status": "UNSUPPORTED"
+          "rust_native_available": true,
+          "status": "IMPLEMENTED"
         },
         "final": [
           {
@@ -1841,7 +1841,7 @@
         },
         "undo": true
       },
-      "route_verified": false,
+      "route_verified": true,
       "max_abs_error": 0,
       "tolerance": 0,
       "limits": "Point-marker tracks and explicit active track; does not execute actual image feature tracking"
@@ -2941,8 +2941,8 @@
             "name": "track_settings_to_track"
           },
           "routed": true,
-          "rust_native_available": false,
-          "status": "UNSUPPORTED"
+          "rust_native_available": true,
+          "status": "IMPLEMENTED"
         },
         "final": [
           {
@@ -3683,7 +3683,7 @@
         },
         "undo": true
       },
-      "route_verified": false,
+      "route_verified": true,
       "max_abs_error": 0,
       "tolerance": 0,
       "limits": "Point-marker tracks and explicit active track; does not execute actual image feature tracking"
@@ -4783,8 +4783,8 @@
             "name": "track_settings_to_track"
           },
           "routed": true,
-          "rust_native_available": false,
-          "status": "UNSUPPORTED"
+          "rust_native_available": true,
+          "status": "IMPLEMENTED"
         },
         "final": [
           {
@@ -5529,7 +5529,7 @@
         },
         "undo": true
       },
-      "route_verified": false,
+      "route_verified": true,
       "max_abs_error": 0,
       "tolerance": 0,
       "limits": "Point-marker tracks and explicit active track; does not execute actual image feature tracking"
@@ -6629,8 +6629,8 @@
             "name": "track_settings_to_track"
           },
           "routed": true,
-          "rust_native_available": false,
-          "status": "UNSUPPORTED"
+          "rust_native_available": true,
+          "status": "IMPLEMENTED"
         },
         "final": [
           {
@@ -7366,11 +7366,11 @@
         },
         "undo": true
       },
-      "route_verified": false,
+      "route_verified": true,
       "max_abs_error": 0,
       "tolerance": 0,
       "limits": "Point-marker tracks and explicit active track; does not execute actual image feature tracking"
     }
   ],
-  "native_binary_sha256": "7d6805cf64de21eb7234314313988881e3c55d9b2acb8d9f992ffec8b2701f7f"
+  "native_binary_sha256": "6bde38eb7b4bd007b2105adf4d01fbc986e265b21e1b918b1e917ca8ca2d1348"
 }

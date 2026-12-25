@@ -12,11 +12,11 @@ const WORK:usize=16_000_000;
 pub const MAX_JSON:usize=8_000_000;
 
 #[derive(Clone,Copy,Debug,Serialize,Deserialize,PartialEq,Eq)]
-pub enum Kind { Float, Int, Bool, Text, Vec3, Quat, Matrix4, Color, Geometry, Grid, Instances, Bytes, Bundle }
+pub enum Kind { Float, Int, Bool, Text, Vec3, Quat, Matrix4, Color, Geometry, Grid, Instances, Bytes, Bundle, List }
 impl Kind{
     fn accepts(self,v:&V)->bool{
         matches!((self,v),(Self::Float,V::Float(_))|(Self::Int,V::Int(_))|(Self::Bool,V::Bool(_))|
-        (Self::Text,V::Text(_))|(Self::Vec3,V::Vec3(_))|(Self::Quat,V::Quat(_))|(Self::Matrix4,V::Matrix4(_))|
+        (Self::Text,V::Text(_))|(Self::List,V::List{..})|(Self::Vec3,V::Vec3(_))|(Self::Quat,V::Quat(_))|(Self::Matrix4,V::Matrix4(_))|
         (Self::Color,V::Color(_))|(Self::Geometry,V::Geometry(_))|(Self::Grid,V::Grid{..})|(Self::Instances,V::Instances{..})|
         (Self::Bytes,V::Bytes(_))|(Self::Bundle,V::Bundle(_)))
     }
@@ -60,6 +60,7 @@ impl Budget{
             V::Matrix4(x) if !finite(x)=>return Err(bad("non-finite matrix")),
             V::Color(x) if !x.iter().all(|v|v.is_finite())=>return Err(bad("non-finite color")),
             V::Geometry(m)=>mesh_cost(m)?,
+            V::List{element,values}=>crate::w2_lists::validate(*element,values).map_err(bad)?,
             V::Instances{mesh,locations,rotations,scales}=>{
                 if locations.len()!=rotations.len()||locations.len()!=scales.len()||locations.iter().chain(rotations).chain(scales).flatten().any(|v|!v.is_finite()){return Err(bad("invalid instances"))}
                 mesh_cost(mesh)?.saturating_add(locations.len().saturating_mul(9))

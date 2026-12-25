@@ -14,6 +14,10 @@ pub mod catalog_graph;
 mod w2_curve_fields;
 #[path = "codex_w2/ngon.rs"]
 mod w2_ngon;
+#[path = "codex_w2/functions.rs"]
+mod w2_functions;
+#[path = "codex_w2/lists.rs"]
+mod w2_lists;
 pub mod catalog_extra;
 mod curve_eval;
 pub use curve_eval::evaluate_spline;
@@ -28,7 +32,7 @@ mod attributes;
 mod sampling;
 pub mod wave86;
 pub mod zones;
-pub use catalog::{eval_blender_node, CatalogValue};
+pub use catalog::{eval_blender_node, CatalogValue,ListElementKind};
 pub use fields::{instance_on_points, run_simulation_zone, FieldExpr};
 
 use aether_bmesh::BMesh;
@@ -36,7 +40,7 @@ use aether_core::AetherError;
 use aether_geometry::{AttributeValues, CustomAttribute, Face, Mesh};
 use aether_math::{Mat4, Vec3};
 use aether_modifiers::{
-    apply_array, apply_bevel, apply_boolean_csg, apply_displace, apply_edge_split, apply_mirror,
+    apply_array, apply_bevel, apply_displace, apply_edge_split, apply_mirror,
     apply_simple_deform, apply_smooth, apply_solidify, apply_subsurf_limit_surface, apply_weld,
     apply_wireframe_manifold, BooleanOp, SimpleDeformMode,
 };
@@ -397,7 +401,7 @@ impl NodeTree {
                     let ins = gather_inputs(&self.links, &outputs, &nid, "Mesh");
                     if ins.len() >= 2 {
                         if let (SocketValue::Geometry(a), SocketValue::Geometry(b)) = (&ins[0], &ins[1]) {
-                            let (res, _) = apply_boolean_csg(a, b, *operation);
+                            let (res,_)=aether_modifiers::advanced::apply_boolean_csg_checked(a,b,*operation).map_err(AetherError::InvalidInput)?;
                             outputs.insert((nid.clone(), "Mesh".into()), SocketValue::Geometry(res));
                         }
                     }

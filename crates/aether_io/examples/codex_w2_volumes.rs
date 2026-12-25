@@ -44,5 +44,10 @@ fn main()->Result<(),Box<dyn std::error::Error>>{
     out.insert("instances".into(),json!({"base":points(&base),"link":points(&link)}));
     let b=write_sparse_archive(&[SparseArchiveGrid::Float("base",&base),SparseArchiveGrid::Float("link",&link)],SparseEncoding::ZipActive)?;
     fs::write(d.join("instance_roundtrip.vdb"),b)?;
+    let instances=[SparseGridInstance{name:"link",parent:"base",index_to_world:link.index_to_world,frustum:link.frustum,metadata:&link.metadata}];
+    let b=write_sparse_archive_with_instances(&[SparseArchiveGrid::Float("base",&base)],&instances,SparseEncoding::ZipActive)?;
+    let h=aether_io::parse_vdb_header(&b)?;assert_eq!(h.grids[1].block_pos,0);assert_eq!(h.grids[1].instance_parent,"base");
+    assert_eq!(read_sparse_grid::<1>(&b,"link").ok_or("native alias")?.sample([1,0,0]),link.sample([1,0,0]));
+    fs::write(d.join("instance_shared.vdb"),b)?;
     fs::write(d.join("native.json"),serde_json::to_string_pretty(&out)?)?;Ok(())
 }

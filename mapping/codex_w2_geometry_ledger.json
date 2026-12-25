@@ -140,7 +140,15 @@
     {
       "id": "bmesh.boolean.non_manifold",
       "status": "PARTIAL",
-      "criterion": "Audit BSP CSG; test exact open/non-manifold Blender behavior before algorithm revision."
+      "criterion": "Audit BSP CSG; test exact open/non-manifold Blender behavior before algorithm revision.",
+      "evidence": {
+        "report": "mapping/codex_w2_geometry_bsp.json",
+        "NUMERICAL_MATCH": 12,
+        "PARTIAL": 3,
+        "FAILED": 0,
+        "limit_negative_tests": "2 forced limits and no mutation"
+      },
+      "remaining": "Open/hole-tolerant semantics explicitly refused checked; exact arbitrary nonmanifold, complete CSG UV/attribute transfer and topology identity not claimed."
     },
     {
       "id": "bmesh.modal.other",
@@ -273,9 +281,9 @@
   "tests_current_scope": {
     "bmesh": 9,
     "geometry": 22,
-    "modifiers": 12,
+    "modifiers": 15,
     "sculpt": 5,
-    "total": 48,
+    "total": 51,
     "failed": 0
   },
   "verification_reports": [
@@ -283,6 +291,8 @@
     "mapping/codex_w2_geometry_modal_cage_detail.json",
     "mapping/codex_w2_geometry_seed_probe.json",
     "mapping/codex_w2_geometry_multires.json",
-    "mapping/codex_w2_geometry_quad_second.json"
+    "mapping/codex_w2_geometry_quad_second.json",
+    "mapping/codex_w2_geometry_bsp.json",
+    "mapping/codex_w2_geometry_bsp_reference.json"
   ]
 }

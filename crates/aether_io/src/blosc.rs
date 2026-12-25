@@ -66,7 +66,7 @@ pub fn blosc_decompress(src: &[u8], max_out: usize) -> Result<Vec<u8>, AetherErr
     let blocksize = u32::from_le_bytes(src[8..12].try_into().unwrap()) as usize;
     let cbytes = u32::from_le_bytes(src[12..16].try_into().unwrap()) as usize;
 
-    if src[0]!=2 || nbytes > max_out.min(256<<20) || cbytes != src.len() || cbytes < 16
+    if !matches!(src[0],2|3) || nbytes > max_out.min(256<<20) || cbytes != src.len() || cbytes < 16
         || typesize == 0 || blocksize == 0 || flags & 5 == 5 {
         return Err(AetherError::ParseError(
             "Blosc header dimensions out of bounds".into(),
@@ -84,7 +84,7 @@ pub fn blosc_decompress(src: &[u8], max_out: usize) -> Result<Vec<u8>, AetherErr
     use std::io::Read;
     let bad = || AetherError::ParseError("Invalid Blosc1 block layout".into());
     let codec = flags & BLOSC_CODEC_MASK;
-    if src[0] != 2 || !matches!(codec, BLOSC_DO_LZ4 | BLOSC_ZLIB | BLOSC_ZSTD) || flags & 5 == 5 {
+    if !matches!(src[0],2|3) || !matches!(codec, BLOSC_DO_LZ4 | BLOSC_ZLIB | BLOSC_ZSTD) || flags & 5 == 5 {
         return Err(bad());
     }
     let count = nbytes.div_ceil(blocksize);

@@ -15,12 +15,30 @@ pub struct DrawingKey {
     pub softness: Vec<f32>,
 }
 
+/// A structural list carries its element type even when empty. Existing
+/// externally tagged CatalogValue encodings are unchanged.
+#[derive(Debug,Clone,Copy,PartialEq,Eq,Serialize,Deserialize)]
+pub enum ListElementKind { Float, Int, Bool, Text, Vec3, Quat, Matrix4, Color, Geometry }
+impl ListElementKind {
+    pub fn accepts(self,value:&CatalogValue)->bool{
+        use CatalogValue as V;
+        matches!((self,value),(Self::Float,V::Float(_))|(Self::Int,V::Int(_))|(Self::Bool,V::Bool(_))|
+            (Self::Text,V::Text(_))|(Self::Vec3,V::Vec3(_))|(Self::Quat,V::Quat(_))|(Self::Matrix4,V::Matrix4(_))|
+            (Self::Color,V::Color(_))|(Self::Geometry,V::Geometry(_)))
+    }
+    pub fn of(value:&CatalogValue)->Option<Self>{
+        use CatalogValue as V;
+        Some(match value{V::Float(_)=>Self::Float,V::Int(_)=>Self::Int,V::Bool(_)=>Self::Bool,V::Text(_)=>Self::Text,
+            V::Vec3(_)=>Self::Vec3,V::Quat(_)=>Self::Quat,V::Matrix4(_)=>Self::Matrix4,V::Color(_)=>Self::Color,V::Geometry(_)=>Self::Geometry,_=>return None})
+    }
+}
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum CatalogValue {
     Float(f64),
     Int(i64),
     Bool(bool),
     Text(String),
+    List { element: ListElementKind, values: Vec<CatalogValue> },
     Vec3([f64; 3]),
     Quat([f64; 4]), // [w, x, y, z]
     Matrix4([f64; 16]), // row-major 4x4
@@ -136,6 +154,8 @@ fn quat_from_two_vectors(from: Vec3, to: Vec3) -> Quat {
 
 /// Real typed evaluator dispatching Blender 5.2.2 LTS `bl_idname` node classes in pure Rust.
 pub fn eval_blender_node(bl_idname: &str, inputs: &BTreeMap<String, CatalogValue>) -> Option<CatalogValue> {
+    if let Some(value) = crate::w2_functions::route(bl_idname, inputs) { return Some(value); }
+    if let Some(value) = crate::w2_lists::route(bl_idname, inputs) { return Some(value); }
     if let Some(value) = crate::w2_curve_fields::route(bl_idname, inputs) { return Some(value); }
     if let Some(value) = crate::w2_domains::route(bl_idname, inputs) { return Some(value); }
     if let Some(value) = crate::fields::mesh_fields::catalog(bl_idname, inputs) { return Some(value); }
@@ -721,16 +741,17 @@ pub fn eval_blender_node(bl_idname: &str, inputs: &BTreeMap<String, CatalogValue
             CatalogValue::Int(topo.connected_components as i64)
         }
         "GeometryNodeMeshBoolean" => {
-            let a = g_in("Mesh 1").unwrap_or_else(|| Mesh::create_box("A", [2.0; 3]));
-            let b = g_in("Mesh 2").unwrap_or_else(|| Mesh::create_box("B", [2.0; 3]));
-            let operation = match s_in("Operation","UNION").as_str() {
-                "UNION" => aether_modifiers::BooleanOp::Union,
-                "INTERSECT" => aether_modifiers::BooleanOp::Intersection,
-                "DIFFERENCE" => aether_modifiers::BooleanOp::Difference,
-                _ => return None,
+            let (Some(a),Some(b))=(g_in("Mesh 1"),g_in("Mesh 2"))else{return Some(CatalogValue::InvalidInput("Mesh Boolean requires explicit operands".into()))};
+            let operation=match s_in("Operation","UNION").as_str(){
+                "UNION"=>aether_modifiers::BooleanOp::Union,
+                "INTERSECT"=>aether_modifiers::BooleanOp::Intersection,
+                "DIFFERENCE"=>aether_modifiers::BooleanOp::Difference,
+                _=>return Some(CatalogValue::InvalidInput("Unknown Boolean operation".into())),
             };
-            let (out, _) = aether_modifiers::apply_boolean_csg(&a, &b, operation);
-            CatalogValue::Geometry(crate::catalog_geom::repair_boolean_seams(out))
+            match aether_modifiers::advanced::apply_boolean_csg_checked(&a,&b,operation){
+                Ok((out,_))=>CatalogValue::Geometry(crate::catalog_geom::repair_boolean_seams(out)),
+                Err(reason)=>CatalogValue::InvalidInput(reason),
+            }
         }
         "GeometryNodeMeshToPoints" | "GeometryNodePointsToVertices" | "GeometryNodeInstancesToPoints" => {
             let m = g_in("Mesh").or_else(|| g_in("Points")).unwrap_or_else(|| Mesh::create_box("Box", [1.0; 3]));

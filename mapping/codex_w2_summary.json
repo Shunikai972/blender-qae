@@ -1,18 +1,22 @@
 {
-  "status": "SECOND_CYCLE_CHECKPOINT_IN_PROGRESS_NOT_FULL_PARITY",
-  "updated_utc": "2026-12-25T02:21:00.766581+00:00",
+  "status": "THIRD_CYCLE_CHECKPOINT_IN_PROGRESS_NOT_FULL_PARITY",
+  "updated_utc": "2026-12-25T02:34:58.035121+00:00",
   "agent_count": 6,
   "model": "gpt-6.2-astra",
   "effort": "ultra",
   "first_wave_verified_commit": "182600aac2d125239d8029b599d26f445d6458b5",
   "plan": "docs/CODEX_GEMINI_COORDINATION_W2.md",
-  "queue": "A6 second-cycle links complete gel for snapshot; next A5→A2→A1→A4→A3→A6",
+  "queue": "A6 third-cycle completed gel for snapshot then A5→A2→A1→A4→A3→A6",
   "gemini": {
-    "existing_session": "Gemini Helium Extra High in Antigravity AETHER",
-    "coordination_document_written": true,
+    "existing_session": "Gemini Helium Extra High in Antigravity",
     "direct_message_queued": true,
-    "ack_file_pending": true,
-    "observed_render": "W191/W192 documentation reported 25 tests and W193 differential in progress; latest renderer files not copied in this Codex-only checkpoint."
+    "queued_after": "W193 then Send now after W194 finished while W195 active",
+    "ack_file_pending": false,
+    "note": "Message shown in actual Antigravity conversation as user turn; current work continued; waiting for ACK ledger.",
+    "direct_message_delivered": true,
+    "observed_working": true,
+    "ack_file": "docs/CODEX_GEMINI_ACK_W2.md",
+    "ack_observed": "post W196, exclusive boundaries accepted, VDB sparse GPU interface requested from A4; live rendering reports not rerun or copied in Codex source checkpoint"
   },
   "progress": {
     "A1": "48 Rust tests, quad 7 QUALITY+5 PARTIAL, R2 diagonal collapse rejected and restored, real Multires/stack/cage 5 NUMERICAL_MATCH. Dyntopo true crash remains CONTEXT_REQUIRED.",
@@ -25,35 +29,43 @@
   "ledgers": [
     {
       "path": "mapping/codex_w2_core_ledger.json",
-      "sha256": "79afd5ee46beff71bd8a444646a8c4c074d9d88762f83c7df69a273f86508b89"
+      "sha256": "08150cc92e50344ed0480ace113d04dfa551cec0ebdb76f62a39e3a0cc88871a"
     },
     {
       "path": "mapping/codex_w2_geometry_ledger.json",
-      "sha256": "b2961b53abb3dda6d58e6e2e7423b38ff7840f29049a4270be522caab0bd03ef"
+      "sha256": "1e3d319bcd7852b087870addcac340f3174d4f0a787480ba82f815082261d7e1"
     },
     {
       "path": "mapping/codex_w2_nodes_ledger.json",
-      "sha256": "4805a66fd7355e4cb18484b9f02bdfecd288a127d8e0d657ce0edfe8ce79a53b"
+      "sha256": "856034d95e4711ab8647648bc0a988e0697b99c0f16779dc406c04c90cc18a6d"
     },
     {
       "path": "mapping/codex_w2_operators_ledger.json",
-      "sha256": "2c0abba53e9d16b657f29fd465ff002dc68380d4647ec41f04e9dc71ab1870d6"
+      "sha256": "eb134e1ea23e7da17c86110717fb5a24ab38be387dd31facf32e80e1a3d85468"
     },
     {
       "path": "mapping/codex_w2_rigs_ledger.json",
-      "sha256": "38f9a81c3470b24a9e3703befc0eac9417438588c21cf44fcd5a60f172818d98"
+      "sha256": "dad7f10138da1c6dc70f7eeae02d8e0291bb55b4ff777c140700d55eb6d37dce"
     },
     {
       "path": "mapping/codex_w2_volumes_ledger.json",
-      "sha256": "f5aa9e14bcf2204939c0208a61175d37e6dd937bf0153d79912d304a6bfde97d"
+      "sha256": "da4d9ac47f96d54038e971912c63c136c54f5125bca0875699725235322fb504"
     }
   ],
   "validation_policy": "No global percentage; keep failure/partial/context-required; implement real functionality, safely reject unavailable context, no simulated false success.",
+  "publication": "Third-cycle checkpoint ready for public main; agents continue fourth cycle; not full parity",
+  "third_cycle_progress": {
+    "A1": "51 Rust tests; checked BSP 12 NUMERICAL, 3 PARTIAL open inputs with explicit error. R4 real Blender mask/Dyntopo references now work after honest undo initialization.",
+    "A2": "32 Rust tests; metaball 8/8 QUALITY_COMPARISON (6+2 holdout), no topology identity. R4 FrameDemand/asset query and R5 join prepared.",
+    "A5": "R3 DNA 28/28 distinct (7+18 Blender, 2+1 native), R2+R3 52/52 measurements incl 44 Blender/8 native. 18 distinct Rust including prior/historical; next TrackTo/slots.",
+    "A4": "83 Rust, 101/101 VDB refs incl actual alias share verified, 40 authentic Blosc chunks including 18 alpha v3, ABC rotation archive FAILED (constant sample clock) next fix.",
+    "A3": "R4 193/193 Function exact, 11/11 List exact, 8/8 Boolean quality; 6 native tests; earlier 39/39 R3, 17 native tests including regressions. 59 GN PARTIAL,198 UNTESTED,9 CONTEXT_REQUIRED, 18 Function PARTIAL/37 UNTESTED.",
+    "A6": "20 unique Rust tests, 64/64 differential checks including 56 retests, scene frame 4 and drop 4. 299 ledger 5 PARTIAL/72 UNTESTED/222 CONTEXT_REQUIRED; clip live promotion verified in W2 bin, drop pending promotion. 2190 earlier declared audit 5 PARTIAL/2185 UNTESTED."
+  },
   "snapshot_validation": {
     "status": "CHECK_RC0",
     "command": "cargo check --workspace --all-targets --locked --offline --target-dir target/codex_w2_snapshot",
-    "notes": "Frozen checkpoint, checking all default-feature targets; not a full test replay; lane tests and actual differential reports separate.",
-    "wall_time_seconds": 125
-  },
-  "publication": "W2 active checkpoint ready to commit; agents already working next tranches; no claim project complete"
+    "wall_time_seconds": 54.13,
+    "note": "Third-cycle frozen Codex snapshot; no full test replay, lane tests and actual differential reports separate."
+  }
 }

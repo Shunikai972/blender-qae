@@ -6145,14 +6145,32 @@
       "module": "mesh",
       "status": "UNTESTED",
       "historical_description": "IMPLEMENTED",
-      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2."
+      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
+      "finding": "FORMER_UNCHECKED_CSG_RESULT",
+      "detail": "R4 dispatch now propagates checked native CSG failure, transforms actual world geometry back to source local, rejects shared/edited targets as required. No claim Blender edit-mode equivalence.",
+      "negative_gate": {
+        "test": "checked_boolean_open_input_fails_without_object_or_scene_mutation",
+        "file": "crates/aether_mcp/tests/codex_w2_operators.rs",
+        "status": "PASS",
+        "native_binary_sha256": "6bde38eb7b4bd007b2105adf4d01fbc986e265b21e1b918b1e917ca8ca2d1348",
+        "note": "No positive Blender operator differential; retain UNTESTED for full route parity."
+      }
     },
     {
       "id": "mesh.intersect_boolean",
       "module": "mesh",
       "status": "UNTESTED",
       "historical_description": "IMPLEMENTED",
-      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2."
+      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
+      "finding": "FORMER_UNCHECKED_CSG_RESULT",
+      "detail": "R4 dispatch now propagates checked native CSG failure, transforms actual world geometry back to source local, rejects shared/edited targets as required. No claim Blender edit-mode equivalence.",
+      "negative_gate": {
+        "test": "checked_boolean_open_input_fails_without_object_or_scene_mutation",
+        "file": "crates/aether_mcp/tests/codex_w2_operators.rs",
+        "status": "PASS",
+        "native_binary_sha256": "6bde38eb7b4bd007b2105adf4d01fbc986e265b21e1b918b1e917ca8ca2d1348",
+        "note": "No positive Blender operator differential; retain UNTESTED for full route parity."
+      }
     },
     {
       "id": "mesh.knife_project",
@@ -8025,7 +8043,7 @@
       "detail": "Current dispatch returns node_count only; historical wave97 test asserts count, not actual node selection. Requires selected flags for active node tree and undo.",
       "proof": {
         "report": "mapping/codex_w2_selection_parity_report.json",
-        "report_sha256": "ff501ea42be2bf47de8bd3fa99350ad9ed63c73c665742c8eebc586343b2c238",
+        "report_sha256": "1610b8503a9005cc327eeab78bce80e91a04f015c3fc09ae30fa0173f12067a4",
         "case_ids": [
           "node_select",
           "node_deselect",
@@ -8034,7 +8052,7 @@
           "node_toggle_empty",
           "node_noop"
         ],
-        "native_binary_sha256": "7d6805cf64de21eb7234314313988881e3c55d9b2acb8d9f992ffec8b2701f7f"
+        "native_binary_sha256": "6bde38eb7b4bd007b2105adf4d01fbc986e265b21e1b918b1e917ca8ca2d1348"
       }
     },
     {
@@ -8592,13 +8610,13 @@
       "certainty": "Proven exact explicit-context mutations and native undo/reply status; untested UI contexts remain.",
       "proof": {
         "report": "mapping/codex_w2_selection_parity_report.json",
-        "report_sha256": "ff501ea42be2bf47de8bd3fa99350ad9ed63c73c665742c8eebc586343b2c238",
+        "report_sha256": "1610b8503a9005cc327eeab78bce80e91a04f015c3fc09ae30fa0173f12067a4",
         "case_ids": [
           "reveal_select",
           "reveal_without_select",
           "reveal_no_hidden"
         ],
-        "native_binary_sha256": "7d6805cf64de21eb7234314313988881e3c55d9b2acb8d9f992ffec8b2701f7f"
+        "native_binary_sha256": "6bde38eb7b4bd007b2105adf4d01fbc986e265b21e1b918b1e917ca8ca2d1348"
       }
     },
     {
@@ -8617,13 +8635,13 @@
       "detail": "Current dispatch obtains object and returns requested hidden flag without updating actual hidden state. Verify selected/unselected visibility and undo against Blender.",
       "proof": {
         "report": "mapping/codex_w2_selection_parity_report.json",
-        "report_sha256": "ff501ea42be2bf47de8bd3fa99350ad9ed63c73c665742c8eebc586343b2c238",
+        "report_sha256": "1610b8503a9005cc327eeab78bce80e91a04f015c3fc09ae30fa0173f12067a4",
         "case_ids": [
           "hide_selected",
           "hide_unselected",
           "hide_no_selection"
         ],
-        "native_binary_sha256": "7d6805cf64de21eb7234314313988881e3c55d9b2acb8d9f992ffec8b2701f7f"
+        "native_binary_sha256": "6bde38eb7b4bd007b2105adf4d01fbc986e265b21e1b918b1e917ca8ca2d1348"
       }
     },
     {
@@ -9300,7 +9318,7 @@
       "detail": "Current dispatch returns object_count; does not mutate object selection. Verify selected IDs under SELECT/DESELECT/INVERT/TOGGLE and hidden/active handling.",
       "proof": {
         "report": "mapping/codex_w2_selection_parity_report.json",
-        "report_sha256": "ff501ea42be2bf47de8bd3fa99350ad9ed63c73c665742c8eebc586343b2c238",
+        "report_sha256": "1610b8503a9005cc327eeab78bce80e91a04f015c3fc09ae30fa0173f12067a4",
         "case_ids": [
           "object_select",
           "object_deselect",
@@ -9310,7 +9328,7 @@
           "object_cancel_already_selected",
           "object_no_visible"
         ],
-        "native_binary_sha256": "7d6805cf64de21eb7234314313988881e3c55d9b2acb8d9f992ffec8b2701f7f"
+        "native_binary_sha256": "6bde38eb7b4bd007b2105adf4d01fbc986e265b21e1b918b1e917ca8ca2d1348"
       }
     },
     {
@@ -12997,7 +13015,7 @@
       "detail": "Current dispatch returns strip_count/cuts only. Correct with true sequence + handle selection flags and compare RNA actions.",
       "proof": {
         "report": "mapping/codex_w2_operators_parity_report.json",
-        "report_sha256": "0f6bf538694829b6124dbed84a38ed0dcd8c9a9d4fdf0918f7610d840468033a",
+        "report_sha256": "1696f67ddfde481efb5826e8d0060cb0eb0fa3ac6b1a14e4ef843cd208a159da",
         "case_ids": [
           "select_all_select",
           "select_all_deselect",
@@ -13005,7 +13023,7 @@
           "select_all_toggle",
           "select_all_toggle_empty"
         ],
-        "native_binary_sha256": "7d6805cf64de21eb7234314313988881e3c55d9b2acb8d9f992ffec8b2701f7f"
+        "native_binary_sha256": "6bde38eb7b4bd007b2105adf4d01fbc986e265b21e1b918b1e917ca8ca2d1348"
       }
     },
     {

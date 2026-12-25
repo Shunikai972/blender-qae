@@ -99,6 +99,7 @@ dependencies = [
  "aether_core",
  "aether_geometry",
  "aether_math",
+ "miniz_nrp",
  "ruzstd",
  "serde",
 ]

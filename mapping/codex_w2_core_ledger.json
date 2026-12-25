@@ -104,8 +104,8 @@
       "id": "scene.legacy_mcp_world_evaluation",
       "track": "P0",
       "status": "PARTIAL",
-      "evidence": "FrameRuntime and public hierarchy-aware Scene methods additive",
-      "next": "A6 route explicit; existing object-level method local transform only"
+      "evidence": "FrameRuntime and public hierarchy-aware Scene methods additive | A6 actual scene.evaluate_frame 4/4 (3 exact, 1 numerical 3.814697269e-7), request-local nonpersistent cache, no live scene mutation.",
+      "next": "FrameDemand optional selective geometry/BVH and persistent cache only if explicit integration; legacy generic SceneObject world-eval routes may still ignore parent."
     },
     {
       "id": "scene.parent_keep_world_inverse_persistence",
@@ -124,9 +124,9 @@
     {
       "id": "scene.metaball_bke_surface",
       "track": "P1",
-      "status": "FAILED",
-      "evidence": "R2 diagnostic 3/6 quality; Cube grid budget, Ellipsoid & Family residual over 0.006; staged analytic bound & true field root solver, no tolerance change. | Separate R2 holdout multi-object family PASS, mixed shapes FAIL native residual 0.0137607.",
-      "next": "Relink R3 and compare every case, preserve R2 evidence."
+      "status": "QUALITY_COMPARISON",
+      "evidence": "R3 6+2 real Blender quality checks all pass, all native watertight; max native density residual 4.3819215e-5, bbox absolute 0.005210235, volume relative .01630638; thresholds unchanged. R2 main/holdout 3+1 failures preserved. Numerical density kernel and native tetra surface, not Blender exact polygonizer topology.",
+      "next": "Arbitrary mixed transforms/deprecated MB types, resolution-limited thin structures, linking full metaball family to editable scene/MCP, Blender identical polygonizer not proven."
     },
     {
       "id": "scene.speaker_bke",
@@ -146,7 +146,7 @@
       "id": "rna.registry_76k_vs_callback",
       "track": "P0",
       "status": "PARTIAL",
-      "evidence": "RnaRuntime<T> explicit bindings, batch rollback, inherited metadata, numeric clamping | Actual native unit tests pass; Blender or MCP differential pending. | A6 concrete MCP integration 5/5 exact (separate report); generated metadata 76856 is not full callback execution coverage.",
+      "evidence": "RnaRuntime<T> explicit bindings, batch rollback, inherited metadata, numeric clamping | Actual native unit tests pass; Blender or MCP differential pending. | A6 concrete MCP integration 5/5 exact (separate report); generated metadata 76856 is not full callback execution coverage. | R3 callback panic caught, no partial batch publication.",
       "next": "Actual Blender scalar properties"
     },
     {
@@ -188,7 +188,7 @@
       "id": "python.opt_in_native_runtime",
       "track": "P0",
       "status": "PARTIAL",
-      "evidence": "Explicit per-op allowlist, compiled callbacks, clone/atomic commit | Actual native unit tests pass; Blender or MCP differential pending.",
+      "evidence": "Explicit per-op allowlist, compiled callbacks, clone/atomic commit | Actual native unit tests pass; Blender or MCP differential pending. | R3 panic callback caught, no committed state mutation on failure.",
       "next": "Native execution policy and A6 integration"
     },
     {
@@ -267,10 +267,31 @@
       "status": "UNTESTED",
       "evidence": "Additive FrameDemand and cache implementation staged outside production, no compile yet.",
       "next": "After R3, optional native matrix-only/selected world mesh/BVH demand test + 64-grid-object cold microbenchmark; no Blender performance inference."
+    },
+    {
+      "id": "scene.object_join_source_attributes",
+      "track": "P1",
+      "status": "PARTIAL",
+      "evidence": "Legacy route defect + actual Blender 10 raw/20 evaluated/10 shared linked, 8 loose/face edges, all 4 same-schema attr domains, UV/point color defaults, vertex groups, name/ID material mapping, base-relative shape key union/linear offsets tested reference-only. Staged raw join and shared data propagation; no native link yet.",
+      "next": "R5 compile and replay actual join no-shape + shape. Explicit unsupported conflicting attrs promotion, absolute/non-Basis shape keys outside IR, dangling surviving children and ID+NULL material slots (no invented sentinel)."
+    },
+    {
+      "id": "assets.metadata_filter_gallery_index",
+      "track": "P1",
+      "status": "UNTESTED",
+      "evidence": "Additive ID type/all-required-tag filter and metadata-only catalog/tree index staged; real Blender bpy metadata fixture oracle prepared, not native linked.",
+      "next": "Link R4 and verify six queries on actual bpy-created assets; UI/gallery thumbnails separate."
+    },
+    {
+      "id": "scene.object_apply_transform_shared_shape_children",
+      "track": "P1",
+      "status": "PARTIAL",
+      "evidence": "Legacy transforms coordinates without ShapeKey offsets and diverges multiuser copies. Actual Blender rejects multi-user default, actual shape+child keep-world reference generated, correction staged with exact TRS child decomposition and atomic shear/singular rejection.",
+      "next": "R5 native link and compare world child matrices and shape offsets, shared/refusal tests; persistent parent-inverse for arbitrary affine/shear remains context."
     }
   ],
-  "updated": "2026-12-25T02:13:37.904016+00:00",
-  "rust_tests": 29,
+  "updated": "2026-12-25T02:23:54.572650+00:00",
+  "rust_tests": 32,
   "differentials": {
     "frame": {
       "passed": 51,
@@ -300,6 +321,18 @@
       "passed": 1,
       "failed": 1,
       "diagnostics": "mapping/codex_w2_core_metaball_holdout_report_R2_diagnostics.json"
+    },
+    "metaball_R3": {
+      "passed": 6,
+      "failed": 0,
+      "status": "QUALITY_COMPARISON",
+      "report": "mapping/codex_w2_core_metaball_report.json"
+    },
+    "metaball_R3_holdout": {
+      "passed": 2,
+      "failed": 0,
+      "status": "QUALITY_COMPARISON",
+      "report": "mapping/codex_w2_core_metaball_holdout_report.json"
     }
   },
   "cross_lane_rna_mcp": {
@@ -308,6 +341,14 @@
     "passed": 5,
     "failed": 0,
     "native_binary_sha256": "a2957a1f4f877aeb2bbdc3bf17ab80e1a822fadc021bd0023546f581c66497f7",
+    "count_only_under_A6": true
+  },
+  "cross_lane_frame_mcp": {
+    "owner": "A6",
+    "report": "mapping/codex_w2_frame_mcp_parity_report.json",
+    "passed": 4,
+    "failed": 0,
+    "native_binary_sha256": "6bde38eb7b4bd007b2105adf4d01fbc986e265b21e1b918b1e917ca8ca2d1348",
     "count_only_under_A6": true
   }
 }

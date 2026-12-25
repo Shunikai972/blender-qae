@@ -42,3 +42,24 @@ python tests/differential/verify_codex_w2_rigs_animation.py --no-build
 python tests/differential/verify_codex_w2_rigs_gltf.py --no-build
 ```
 Prochaine tranche DNA/override : fixture liée créée/rechargée par véritable Blender (location, scale, deux opérations REPLACE ; aucune preuve Rust annoncée). Le parseur détaillé listbase/property/op est préparé séparément, production non modifiée au checkpoint R2 ; prochain créneau nécessaire.
+
+## W2 R3 : DNA sincère, opérations d'override et fichiers legacy
+
+Build avec --locked RC0, 16,29 s ; tests historiques DNA RC0, 8/8 (7 unitaires + standalone wave84, 0 échec/ignoré), 12,17 s. Le seul changement de résolution Cargo est l'ajout de la dépendance directe à aether_dna : miniz_nrp =0.4.0, déjà présent et transitivement utilisé, fonctionnalités std sans zip. Cargo.lock ajoute une seule entrée dans la liste de dépendances DNA ; SHA post-campagne 41c399dfb1520db0bba7c5441f37c1f3fa3a379df154cb03ece2d20858686fe5. Le format gzip/DEFLATE est décodé natif (checksum/CRC de chaque member, concaténation, limite cumulative 512 MiB) et ne nécessite pas Blender.
+
+### Override/library
+Vrai Blender crée le fichier library.blend, lie l'objet SourceObject, crée un override et édite location/scale. Le modifier distant ReferenceBevel change de largeur, AddedSmooth est ajouté localement après lui. Sauvegarde .blend puis réouverture complète Blender. Le lecteur Rust suit les listes d'IDOverrideLibraryProperty et d'operations selon SDNA, vérifie types, prev/next/last, chaînes null-terminées et cycles. Les noms d'ID référence/original sont lus dans leur taille SDNA.
+9/9 EXACT_MATCH, dont 7 comparaisons Blender : chemin relatif //library.blend, deux identités, location, scale, les deux noms et ordre des modifiers, les six propriétés RNA et tous leurs champs d'opération. INSERT_AFTER identifie les indices référence 0/local 1 et les deux noms. 2 gardes natives séparées : pointeur référence non nul/distinct et rejet d'une liste corrompue cyclique. Le reader inspecte les opérations, il ne prétend pas simuler tous les callbacks/versions/écrire des overrides arbitraires. Rapport SHA f6c13f87d7a89eabb1fa68b04fa9d708ed9615c0693ace14a0f11f2b38308f66.
+
+### Legacy
+Vraies archives upstream : `io_tests/blend_parsing/BHead4.blend` (2.60, 32-bit pointer), `animation/cubesphere.blend` (2.62, 64-bit), `modifier_stack/array3.blend` (2.57, 64-bit). Les sources officielles restent intactes, le script ne lit que des copies (autoexec désactivé). Natif : SDNA type/offset/membre, MVert/MEdge direct, MFace triangle/quad avec flag smooth et matériel, MPoly/MLoop direct, arêtes libres et orientées conservées, validation indices. Fixture 2.60 8 vertices / 6 faces, 2.62 386 / 384, 2.57 trois meshes 24/26, 24/18, 42/80. Les faces sont comparées indépendamment de rotations cycliques mais sans inverser le winding, et les arêtes indépendamment de leur ordre.
+19/19 EXACT_MATCH (18 Blender +1 native négative checksum), archives et tableaux complets dans mapping/codex_w2_rigs_legacy_report.json (SHA 863ea725782274cafd93042be1275a03294fec6c787076959d0859696b702915). Cas officiel 1.70 big-endian : Blender 5.2.2 refuse explicitement car support supprimé en 5.0. Ce n'est pas assimilé à une comparaison réussie; aucun ancien Blender n'a été exécuté. Les autres versions, UV/attributs/morphs/animations legacy et versioning général ne sont pas certifiés.
+
+```powershell
+cargo build --locked -j 2 --target-dir target/codex_w2_rigs -p aether_dna --example codex_w2_overrides --example codex_w2_legacy
+cargo test --locked --profile dev -j 2 --target-dir target/codex_w2_rigs -p aether_dna --lib --test wave84_scene
+python tests/differential/verify_codex_w2_rigs_dna.py --no-build
+python tests/differential/verify_codex_w2_rigs_legacy.py --no-build
+```
+
+W2 cumul distinct : 52 mesures conformes (44 Blender + 8 natives ; 37 EXACT_MATCH +15 NUMERICAL_MATCH). 18 tests Rust ciblés/historiques, dont 5 W2 et 13 de non-régression. R1/R2 réexécutions non ajoutées. Les 28 mesures DNA sont de nouvelle portée, pas des versions supplémentaires d'une mesure précédente. Pas d'annonce de parité complète. 

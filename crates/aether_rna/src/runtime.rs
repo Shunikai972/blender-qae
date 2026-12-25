@@ -53,12 +53,13 @@ impl<T:Clone> RnaRuntime<T> {
     }
     pub fn read(&self,data:&T,struct_id:&str,id:&str)->Result<RnaValue,String>{
         let b=self.binding(struct_id,id)?;
-        (b.get)(data)
+        std::panic::catch_unwind(std::panic::AssertUnwindSafe(||(b.get)(data))).map_err(|_|"RNA getter callback panicked".to_string())?
     }
     /// Validate every property, call setters and their update callbacks in order,
     /// using cloned host data. Publish data and recalc events only on complete success.
     /// Callback implementations must mutate their provided T only (no external side effects).
     pub fn write_batch(&self,data:&mut T,edits:&[(&str,&str,RnaValue)])->Result<Vec<UpdateEvent>,String>{
+        if edits.len()>4096{return Err("RNA batch exceeds operation budget".into())}
         let mut stage=data.clone();
         let mut events=Vec::new();
         for (s,id,value) in edits {
@@ -67,8 +68,13 @@ impl<T:Clone> RnaRuntime<T> {
             let b=self.binding(s,id)?;
             let set=b.set.as_ref().ok_or_else(||format!("No native setter for {s}.{id}"))?;
             let value=coerce(p,b.array_len,value.clone())?;
-            set(&mut stage,value)?;
-            let recalc=match &b.update {Some(update)=>update(&mut stage)?,None=>vec![]};
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(||set(&mut stage,value)))
+                .map_err(|_|"RNA setter callback panicked".to_string())??;
+            let recalc=match &b.update {
+                Some(update)=>std::panic::catch_unwind(std::panic::AssertUnwindSafe(||update(&mut stage)))
+                    .map_err(|_|"RNA update callback panicked".to_string())??,
+                None=>vec![],
+            };
             events.push(UpdateEvent{struct_id:(*s).into(),property_id:(*id).into(),recalc});
         }
         *data=stage;
@@ -109,6 +115,17 @@ mod tests{
     use super::*;
     #[derive(Debug,Clone,PartialEq)]
     struct State{width:f64,segments:i64,updates:usize}
+    #[test] fn panic_callback_does_not_publish(){
+        let mut rt=RnaRuntime::<f64>::default();
+        rt.register("BevelModifier","width",Binding{
+            array_len:None,get:Box::new(|s|Ok(RnaValue::Float(*s))),
+            set:Some(Box::new(|s,_|{*s=5.;panic!("test rollback")})),
+            update:None,
+        }).unwrap();
+        let mut s=1.;
+        assert!(rt.write_batch(&mut s,&[("BevelModifier","width",RnaValue::Float(2.))]).is_err());
+        assert_eq!(s,1.);
+    }
     #[test] fn callbacks_clamp_and_rollback(){
         let mut rt=RnaRuntime::<State>::default();
         rt.register("BevelModifier","width",Binding{

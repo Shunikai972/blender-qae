@@ -60,3 +60,10 @@ Reproduce the additional examples and benches with designated target:
 `python tests/differential/verify_codex_w2_core_locale.py`
 
 `python tests/differential/verify_codex_w2_core_metaball.py` (R2 red, next run after R3 link).
+
+## R3 — corrected metaball extraction and callback atomicity
+
+- `cargo test --locked ... --lib` and dedicated scene integration: **32/32 Rust tests**, 25+7. New tests cover absent/negative metaball fields, invalid radius and bounded grid rejection, and injected panic rollback for native RNA and restricted script callbacks. No arbitrary Python activation.
+- R3 real Blender surface quality replay: **6/6 main + 2/2 independent holdouts** with the same acceptance thresholds as red R2. All eight native surfaces watertight, maximum native implicit-field residual 4.3819215e-5 (limit 0.006), maximum absolute axis bound error 0.005210235 (limit 0.03), maximum relative volume error 0.01630638 (limit 0.04). Reference Blender vertex field residual max 0.001420497. Analytic positive-contributor threshold/N bound solved the Cube grid budget without increasing max grid size or changing sampling spacing; 12-step bracketed true field edge roots solved residuals. Native tetrahedral mesh topology intentionally different from Blender BKE polygonizer.
+- Evidence: `mapping/codex_w2_core_metaball_report.json`, `mapping/codex_w2_core_metaball_holdout_report.json`; prior R2 main and holdout diagnostic reports retained, not overwritten. New holdouts include distinct object family members with arbitrary nonuniform transforms and mixed positive Capsule+Plane/negative Ball.
+- Remaining data-graph work: additive `FrameDemand` for explicit matrix-only/selected local/world mesh and cached BVH (staged, not linked); A6 frame-entrypoint schema agreed. Additive asset tag/type metadata filter and gallery tree index (staged, actual bpy metadata oracle prepared). Existing scene join legacy defects now separately tracked; actual Blender linked active join changes shared source data for unselected survivors. Full scene join correction and broader shape-key/domain data are still incomplete.

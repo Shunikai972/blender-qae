@@ -26,7 +26,6 @@ pub const EXTRA: &[(&str, &str)] = &[
     ("clip.slide_marker", "UNSUPPORTED"),
     ("clip.slide_plane_marker", "UNSUPPORTED"),
     ("clip.track_markers", "UNSUPPORTED"),
-    ("clip.track_settings_to_track", "UNSUPPORTED"),
     ("clip.update_image_from_plane_marker", "UNSUPPORTED"),
     ("clip.view_ndof", "UNSUPPORTED"),
     ("graph.clickselect", "UNSUPPORTED"),

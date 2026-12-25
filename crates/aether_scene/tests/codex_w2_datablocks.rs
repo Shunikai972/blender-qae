@@ -146,3 +146,21 @@ fn transactional_scene_file_and_bounded_checked_read(){
     assert!(scene.validate_datablocks().is_err());
     std::fs::remove_file(path).unwrap();
 }
+
+#[test]
+fn metaball_bounds_and_negative_inputs(){
+    use aether_scene::metaball::{MetaElement,MetaField,MetaShape};
+    use aether_math::Mat4;
+    let mut e=MetaElement{shape:MetaShape::Ball,transform:Mat4::IDENTITY,radius:1.,stiffness:2.,negative:false,expansion:[1.;3]};
+    let field=MetaField::new(&[e.clone()],0.6).unwrap();
+    assert_eq!(field.density([0.;3]).unwrap(),2.);
+    assert_eq!(field.density([1.,0.,0.]).unwrap(),0.);
+    assert!(field.surface(1e-12).is_err());
+    let absent=MetaField::new(&[e.clone()],3.).unwrap();
+    assert!(absent.surface(0.1).unwrap().vertices.is_empty());
+    e.negative=true;
+    let negative=MetaField::new(&[e.clone()],0.6).unwrap();
+    assert_eq!(negative.density([0.;3]).unwrap(),-2.);
+    assert!(negative.surface(0.1).unwrap().vertices.is_empty());
+    e.radius=0.;assert!(MetaField::new(&[e],0.6).is_err());
+}

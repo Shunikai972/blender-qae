@@ -186,3 +186,81 @@ fn clip_copy_settings_preserves_positions_and_rejects_missing_context(){
     let after=e.w149.clip.tracks.clone();
     assert!(op(&mut e,"clip.track_settings_to_track",json!({"active_track":"Absent","frame":1})).is_err());assert_eq!(e.w149.clip.tracks,after);
 }
+
+#[test]
+fn frame_mcp_is_request_local_parent_aware_and_fail_closed(){
+    let mut e=fixture();
+    let mesh=aether_geometry::Mesh::create_box("ParentTest",[2.,2.,2.]);
+    let p=e.scene.add_object("Parent",mesh.clone(),aether_math::Transform{location:[2.,0.,0.],..Default::default()});
+    let c=e.scene.add_object("Child",mesh.clone(),aether_math::Transform{location:[1.,0.,0.],..Default::default()});
+    e.scene.set_parent(c,Some(p)).unwrap();
+    let before=serde_json::to_value(&e.scene).unwrap();
+    let mut tracks=serde_json::Map::new();tracks.insert(p.0.to_string(),json!([
+        {"frame":1.0,"transform":{"location":[2.,0.,0.],"rotation_euler":[0.,0.,0.],"scale":[1.,1.,1.]}},
+        {"frame":11.0,"transform":{"location":[6.,0.,0.],"rotation_euler":[0.,0.,0.],"scale":[1.,1.,1.]}}
+    ]));
+    let r=e.call_tool("scene.evaluate_frame",&json!({"frame":6.0,"options":{"tracks":tracks}})).unwrap();
+    assert_eq!(r["cache_scope"],"request_local");
+    let child=r["objects"].as_array().unwrap().iter().find(|o|o["name"]=="Child").unwrap();
+    assert_eq!(child["matrix"][0][3],5.0);
+    assert_eq!(child["world_bounds"]["min"][0],4.0);
+    assert_eq!(before,serde_json::to_value(&e.scene).unwrap());
+    assert!(e.call_tool("scene.evaluate_frame",&json!({"frame":6,"options":{"tracks":{"99999999":[]}}})).is_err());
+    assert_eq!(before,serde_json::to_value(&e.scene).unwrap());
+    let r=e.call_tool("scene.inspect",&json!({})).unwrap();
+    let child=r["data"]["objects"].as_array().unwrap().iter().find(|o|o["name"]=="Child").unwrap();
+    assert_eq!(child["world_location_m"][0],3.0);
+}
+#[test]
+fn parent_aware_goal_clearance_rejects_bad_range_and_uses_actual_world_geometry(){
+    let mut e=fixture();
+    let mesh=aether_geometry::Mesh::create_box("Cube",[2.,2.,2.]);
+    let p=e.scene.add_object("P",mesh.clone(),aether_math::Transform{location:[10.,0.,0.],..Default::default()});
+    let c=e.scene.add_object("Movable",mesh.clone(),Default::default());
+    e.scene.add_object("Fixed",mesh,Default::default());e.scene.set_parent(c,Some(p)).unwrap();
+    let r=e.call_tool("goal.solve_clearance",&json!({"movable":"Movable","fixed":"Fixed","min_clearance_mm":7000.0,"max_clearance_mm":9000.0})).unwrap();
+    assert_eq!(r["status"],"SATISFIED");assert_eq!(r["unintended_intersections"],0);
+    let before=serde_json::to_value(&e.scene).unwrap();
+    assert!(e.call_tool("goal.solve_clearance",&json!({"movable":"Movable","fixed":"Fixed","min_clearance_mm":10.,"max_clearance_mm":1.})).is_err());
+    assert_eq!(before,serde_json::to_value(&e.scene).unwrap());
+}
+#[test]
+fn checked_boolean_open_input_fails_without_object_or_scene_mutation(){
+    let mut e=fixture();
+    let mesh=aether_geometry::Mesh::new("Open",vec![[0.,0.,0.],[1.,0.,0.],[0.,1.,0.]],vec![
+        aether_geometry::Face{vertices:vec![0,1,2],material_index:0,smooth:false}
+    ]);
+    e.scene.add_object("Open",mesh,Default::default());
+    e.scene.add_object("Solid",aether_geometry::Mesh::create_box("Solid",[2.,2.,2.]),Default::default());
+    let before=serde_json::to_value(&e.scene).unwrap();
+    assert!(e.call_tool("modifier.boolean",&json!({"object_a":"Open","object_b":"Solid","operation":"UNION"})).is_err());
+    assert!(op(&mut e,"mesh.intersect",json!({"object":"Open","other":"Solid"})).is_err());
+    assert!(op(&mut e,"mesh.intersect_boolean",json!({"object":"Open","other":"Solid","operation":"UNION"})).is_err());
+    assert_eq!(before,serde_json::to_value(&e.scene).unwrap());
+}
+#[test]
+fn bounded_drop_import_uses_only_workspace_and_rolls_back_bad_batch(){
+    use std::{fs,time::{SystemTime,UNIX_EPOCH}};
+    let root=std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests");
+    let id=SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos();
+    let dir=root.join(format!("w2_drop_native_{}_{}",std::process::id(),id));
+    fs::create_dir(&dir).unwrap();
+    let mesh=aether_geometry::Mesh::new("Triangle",vec![[0.,0.,0.],[2.,0.,0.],[0.,1.,0.]],vec![
+        aether_geometry::Face{vertices:vec![0,1,2],material_index:0,smooth:false}
+    ]);
+    fs::write(dir.join("Triangle.stl"),aether_io::export_stl_binary(&mesh)).unwrap();
+    fs::write(dir.join("Broken.stl"),b"not an stl").unwrap();
+    let mut e=AetherEngine::new(&dir);
+    let before=serde_json::to_value(&e.scene).unwrap();
+    let drop=|files:Vec<&str>|json!({"directory":".","files":files.into_iter().map(|n|json!({"name":n})).collect::<Vec<_>>()});
+    assert!(op(&mut e,"wm.drop_import_file",drop(vec!["Triangle.stl","Broken.stl"])).is_err());
+    assert!(op(&mut e,"wm.drop_import_file",drop(vec!["../Triangle.stl"])).is_err());
+    assert!(op(&mut e,"wm.drop_import_file",json!({"directory":"..","files":[{"name":"Triangle.stl"}]})).is_err());
+    assert_eq!(before,serde_json::to_value(&e.scene).unwrap());
+    op(&mut e,"wm.drop_import_file",drop(vec!["Triangle.stl"])).unwrap();
+    let after=serde_json::to_value(&e.scene).unwrap();
+    assert_eq!(e.scene.objects.len(),1);assert_eq!(e.w152.selected_objects,BTreeSet::from(["Triangle".into()]));
+    op(&mut e,"ed.undo",json!({"editor":"DROP_IMPORT"})).unwrap();assert_eq!(before,serde_json::to_value(&e.scene).unwrap());
+    op(&mut e,"ed.redo",json!({"editor":"DROP_IMPORT"})).unwrap();assert_eq!(after,serde_json::to_value(&e.scene).unwrap());
+    fs::remove_file(dir.join("Triangle.stl")).unwrap();fs::remove_file(dir.join("Broken.stl")).unwrap();fs::remove_dir(&dir).unwrap();
+}

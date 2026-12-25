@@ -24,5 +24,5 @@ fn authentic_blosc_extended_chunks(){
         assert!(decoded==expected(p,n),"{name} contents");
         assert!(blosc_decompress(&b,n-1).is_err());assert!(blosc_decompress(&b[..b.len()-1],n).is_err());count+=1;
     }
-    assert!(count>=22,"authentic chunks {count}");
+    assert!(count>=40,"authentic chunks {count}");
 }

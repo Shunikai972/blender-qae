@@ -7,7 +7,7 @@ use crate::AetherEngine;
 use aether_core::AetherError;
 use aether_geometry::{AttributeValues, CustomAttribute, Mesh};
 use aether_math::Transform;
-use aether_modifiers::{apply_boolean_csg, BooleanOp};
+use aether_modifiers::BooleanOp;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
@@ -202,9 +202,8 @@ pub fn execute(engine: &mut AetherEngine, idname: &str, params: &Value) -> Resul
         "mesh.intersect" => {
             let other_name = opt_str(params, "other")
                 .ok_or_else(|| AetherError::InvalidInput("mesh.intersect requires 'other' object name".into()))?;
-            let other = engine.scene.find_by_name(other_name).ok_or_else(|| AetherError::NotFound(other_name.into()))?.source_mesh.clone();
+            let (out,note)=crate::ops_codex_w2_boolean::local_replacement(engine,obj_name,other_name,BooleanOp::Intersection)?;
             let obj = engine.scene.find_by_name_mut(obj_name).ok_or_else(|| AetherError::NotFound(obj_name.into()))?;
-            let (out, note) = apply_boolean_csg(&obj.source_mesh, &other, BooleanOp::Intersection);
             obj.source_mesh = out;
             let nv = obj.source_mesh.vertices.len();
             let nf = obj.source_mesh.faces.len();

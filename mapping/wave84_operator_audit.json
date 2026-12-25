@@ -1,7 +1,7 @@
 {
   "runtime": 2499,
   "routed": 2439,
-  "described_native": 2203,
+  "described_native": 2204,
   "fully_routed_modules": 65,
   "modules": 77,
   "missing": 60,
@@ -83,9 +83,9 @@
   ],
   "described_routes": 2439,
   "unverified": 0,
-  "refused": 236,
+  "refused": 235,
   "unverified_by_kind": {
-    "UNSUPPORTED": 236
+    "UNSUPPORTED": 235
   },
   "route_classification": {
     "anim.channel_view_pick": "UNSUPPORTED",
@@ -114,7 +114,6 @@
     "clip.slide_marker": "UNSUPPORTED",
     "clip.slide_plane_marker": "UNSUPPORTED",
     "clip.track_markers": "UNSUPPORTED",
-    "clip.track_settings_to_track": "UNSUPPORTED",
     "clip.update_image_from_plane_marker": "UNSUPPORTED",
     "clip.view_ndof": "UNSUPPORTED",
     "graph.clickselect": "UNSUPPORTED",

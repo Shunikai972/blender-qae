@@ -60,7 +60,8 @@ impl<T:Clone> BpyRuntime<T>{
         let mut stage=state.clone();
         let mut result=Vec::new();
         for cmd in cmds{
-            let value=(self.ops[&cmd.operator_id])(&mut stage,&cmd.kwargs)?;
+            let value=std::panic::catch_unwind(std::panic::AssertUnwindSafe(||(self.ops[&cmd.operator_id])(&mut stage,&cmd.kwargs)))
+                .map_err(|_|bad("Native script callback panicked"))??;
             result.push(value);
         }
         *state=stage;
@@ -81,6 +82,14 @@ fn bounded(v:&Value,depth:usize,budget:&mut usize)->bool{
 #[cfg(test)]
 mod tests{
     use super::*;
+    #[test]fn native_callback_panic_rolls_back(){
+        let mut rt=BpyRuntime::<i64>::default();
+        rt.register("mesh.native_test",|s,_|{*s=99;panic!("test rollback")}).unwrap();
+        let policy=ExecutionPolicy::native_only(["mesh.native_test".into()],1).unwrap();
+        let mut s=1;
+        assert!(rt.execute(&mut s,"bpy.ops.mesh.native_test()",&policy).is_err());
+        assert_eq!(s,1);
+    }
     #[test]fn opt_in_atomic_and_fail_closed(){
         let mut rt=BpyRuntime::<i64>::default();
         rt.register("mesh.native_test",|s,args|{*s+=args.get("n").and_then(Value::as_i64).ok_or_else(||bad("Expected integer"))?;Ok(Value::from(*s))}).unwrap();

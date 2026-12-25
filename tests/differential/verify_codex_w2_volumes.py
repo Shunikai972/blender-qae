@@ -54,6 +54,8 @@ out={key:read(d/(key+'.vdb')) for key in ['raw','zip','mask','zipmask']}
 out['frustum']=read(d/'frustum_roundtrip.vdb')['frustum']
 out['native_frustum']=read(d/'native_frustum.vdb')['native_frustum']
 out['instances']=read(d/'instance_roundtrip.vdb')
+out['shared']=read(d/'instance_shared.vdb')
+gs,_=v.readAll(str(d/'instance_shared.vdb'));assert len(gs)==2 and gs[0].sharesWith(gs[1]);out['shared_tags']={g.name:g['tag'] for g in gs}
 (d/'reopen.json').write_text(json.dumps(out))
 '''
 def blender(path,src):
@@ -61,6 +63,7 @@ def blender(path,src):
     subprocess.run([BLENDER,"--background","--factory-startup","--threads","2","--python-exit-code","1","--python",str(p),"--",str(path)],check=True,timeout=240)
 def compare(a,b,tol=1e-10):
     if isinstance(a,bool) or isinstance(b,bool): assert type(a)==type(b) and a==b;return 0.
+    if isinstance(a,str):assert a==b,(a,b);return 0.
     if isinstance(a,(int,float)): e=abs(a-b);assert e<=tol,(a,b,e);return e
     if isinstance(a,list):assert len(a)==len(b);return max((compare(x,y,tol) for x,y in zip(a,b)),default=0.)
     assert a.keys()==b.keys();return max((compare(a[k],b[k],tol) for k in a),default=0.)
@@ -91,6 +94,8 @@ def main():
             for k in ['samples','background','world','inverse']:
                 case('instance_import_'+name+'_'+k,ref['instances'][name][k],nat['instances'][name][k])
                 case('instance_expanded_'+name+'_'+k,ref['instances'][name][k],again['instances'][name][k])
+                case('instance_shared_'+name+'_'+k,ref['instances'][name][k],again['shared'][name][k])
+        case('shared_metadata',{'base':'base data','link':'instance data'},again['shared_tags'])
         report=dict(reference="Blender 5.2.2 d13f752e3b9c",cases=cases,passed=sum(c["status"]!="FAILED" for c in cases),failed=sum(c["status"]=="FAILED" for c in cases),fixture_sha256=hashlib.sha256((d/"half_ref.vdb").read_bytes()).hexdigest())
         (ROOT/"mapping/codex_w2_volumes_vdb_report.json").write_text(json.dumps(report,indent=2))
         print(json.dumps({k:v for k,v in report.items() if k!="cases"}));print([c for c in cases if c["status"]=="FAILED"])

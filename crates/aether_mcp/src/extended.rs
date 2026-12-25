@@ -13,7 +13,7 @@ use aether_dna::{write_action_fcurve_blend_v5, write_armature_action_blend_v5, w
 use aether_io::{export_alembic_ogawa_with_template, export_exr_multilayer_f32, export_exr_rgb_f32, export_exr_rgb_f32_rle, export_exr_rgb_f32_zip, export_exr_rgba_f16, export_fbx_ascii_string, export_fbx_binary, export_glb_binary, export_scene_glb_binary, export_scene_glb_pbr_anim, export_scene_usda_string, export_scene_usda_with_materials, export_skinned_glb, export_textured_glb, export_usda_string, import_alembic_ogawa, import_fbx_binary, import_usda_string, GlbPbrItem, GlbSkinItem};
 use aether_materials::{PrincipledBsdf, ProceduralMaterial, ShaderPattern};
 use aether_math::Vec3;
-use aether_modifiers::{apply_boolean_csg, apply_shrinkwrap_nearest, BooleanOp};
+use aether_modifiers::apply_shrinkwrap_nearest;
 use aether_physics::{ClothSimulation, ForceField};
 use aether_python::parse_safe_bpy_script;
 use aether_render::{draw_workbench_wireframe, pick_pixel, render_multipass, Camera, Light, LightKind, RenderObject};
@@ -584,22 +584,14 @@ pub fn dispatch_extended_tool(engine: &mut AetherEngine, name: &str, args: &Valu
             let (oa, ob, op_s) = (req_s(args, "object_a"), req_s(args, "object_b"), req_s(args, "operation"));
             match (oa, ob, op_s) {
                 (Ok(a), Ok(b), Ok(op_name)) => {
-                    let op = match op_name.to_ascii_uppercase().as_str() {
-                        "DIFFERENCE" => BooleanOp::Difference,
-                        "INTERSECTION" => BooleanOp::Intersection,
-                        _ => BooleanOp::Union,
-                    };
-                    match (engine.scene.find_by_name(&a), engine.scene.find_by_name(&b)) {
-                        (Some(obj_a), Some(obj_b)) => {
-                            let (ma, _) = obj_a.evaluate_world_mesh();
-                            let (mb, _) = obj_b.evaluate_world_mesh();
-                            let (out, note) = apply_boolean_csg(&ma, &mb, op);
-                            let out_name = args.get("output_name").and_then(|v| v.as_str()).unwrap_or("BooleanResult").to_string();
-                            let id = engine.scene.add_object(&out_name, out, aether_math::Transform::default());
-                            Ok(json!({ "object_id": id.to_string(), "name": out_name, "note": note, "backend": "rust_native" }))
-                        }
-                        _ => Err(AetherError::NotFound("Boolean target object missing".into())),
-                    }
+                    (|| -> Result<Value,AetherError> {
+                        let op=crate::ops_codex_w2_boolean::operation(&op_name.to_ascii_uppercase())?;
+                        let out_name=args.get("output_name").and_then(|v|v.as_str()).unwrap_or("BooleanResult");
+                        if engine.scene.find_by_name(out_name).is_some(){return Err(AetherError::InvalidInput("Boolean output name already exists".into()))}
+                        let (out,note)=crate::ops_codex_w2_boolean::world(engine,&a,&b,op)?;
+                        let id=engine.scene.add_object(out_name,out,Default::default());
+                        Ok(json!({"object_id":id.to_string(),"name":out_name,"note":note,"backend":"rust_native"}))
+                    })()
                 }
                 _ => Err(AetherError::InvalidInput("Require object_a, object_b, operation".into())),
             }
@@ -849,6 +841,9 @@ pub fn dispatch_extended_tool(engine: &mut AetherEngine, name: &str, args: &Valu
                     let min_mm = args.get("min_clearance_mm").and_then(|v| v.as_f64()).unwrap_or(3.0);
                     let max_mm = args.get("max_clearance_mm").and_then(|v| v.as_f64()).unwrap_or(12.0);
                     let axis = opt_v3(args, "axis").unwrap_or([1.0, 0.0, 0.0]);
+                    if !min_mm.is_finite() || !max_mm.is_finite() || min_mm < 0.0 || min_mm > max_mm {
+                        return Some(Err(AetherError::InvalidInput("Invalid clearance target range".into())));
+                    }
                     let snap = engine.scene.clone();
                     match engine.scene.resolve_minimum_clearance(&mov, &fix, min_mm / 1000.0, axis, 32) {
                         Ok((iters, dist_m)) => {
@@ -859,10 +854,24 @@ pub fn dispatch_extended_tool(engine: &mut AetherEngine, name: &str, args: &Valu
                                 engine.scene = snap;
                                 return Some(Ok(json!({ "status": "ROLLED_BACK_MAX_EXCEEDED", "achieved_mm": dist_mm, "target_range_mm": [min_mm, max_mm], "iterations": iters })));
                             }
-                            let m_a = engine.scene.find_by_name(&mov).unwrap().evaluate_world_mesh().0;
-                            let m_b = engine.scene.find_by_name(&fix).unwrap().evaluate_world_mesh().0;
-                            let hit = Bvh::from_mesh(&m_a).intersections_with(&Bvh::from_mesh(&m_b), 0.0, 1).intersecting;
-                            Ok(json!({ "status": "SATISFIED", "iterations": iters, "achieved_clearance_mm": dist_mm, "unintended_intersections": usize::from(hit), "target_range_mm": [min_mm, max_mm], "backend": "rust_native" }))
+                            // Verify the actual parent-aware evaluated representation,
+                            // not a detached mesh's local transform. Restore the entire scene
+                            // if any postcondition query or intersection gate fails.
+                            let check = (|| -> Result<bool, AetherError> {
+                                let a = engine.scene.find_by_name(&mov).ok_or_else(|| AetherError::NotFound(mov.clone()))?.id;
+                                let b = engine.scene.find_by_name(&fix).ok_or_else(|| AetherError::NotFound(fix.clone()))?.id;
+                                let m_a = engine.scene.evaluate_object_world_mesh(a)?.0;
+                                let m_b = engine.scene.evaluate_object_world_mesh(b)?.0;
+                                Ok(Bvh::from_mesh(&m_a).intersections_with(&Bvh::from_mesh(&m_b), 0.0, 1).intersecting)
+                            })();
+                            match check {
+                                Err(e) => { engine.scene = snap; Err(e) }
+                                Ok(true) => {
+                                    engine.scene = snap;
+                                    Ok(json!({ "status": "ROLLED_BACK_INTERSECTION", "achieved_mm": dist_mm, "target_range_mm": [min_mm, max_mm], "iterations": iters }))
+                                }
+                                Ok(false) => Ok(json!({ "status": "SATISFIED", "iterations": iters, "achieved_clearance_mm": dist_mm, "unintended_intersections": 0, "target_range_mm": [min_mm, max_mm], "backend": "rust_native" })),
+                            }
                         }
                         Err(e) => {
                             engine.scene = snap;

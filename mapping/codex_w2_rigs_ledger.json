@@ -158,16 +158,16 @@
       "feature": "Legacy .blend header / SDNA versioning incl old field layouts",
       "evidence": "Current native BlendFile parser can read schema; broad versioning not verified.",
       "acceptance": "Real legacy fixture where supplied/license available, compare current Blender interpreted mesh/data.",
-      "status": "PARTIAL",
-      "local_evidence": "Independent Blender 5.2.2 opens official little-endian 2.57 / 2.60 / 2.62 fixtures with 5 meshes (32 and 64-bit legacy headers, MFace and MPoly data), gzip. Actual 1.70 big-endian official fixture rejected by Blender 5.2.2 (support removed in 5.0). Native patch staged for gzip bounded 512 MiB/CRC and legacy direct data, no build yet."
+      "status": "EXACT_MATCH",
+      "local_evidence": "R3 native gzip + direct file SDNA read, official upstream 2.57/2.60/2.62 little endian 32/64 pointer layouts: 18 exact Blender measurements for three archives, five meshes names, positions, oriented face/smooth/material indices and all edges; CRC malformed gzip rejects. 1.70 big-endian target Blender 5.2 refuses (support removed in 5.0), not included in 18, no false claim all versions. Other legacy attribute/UV/animation versioning open."
     },
     {
       "id": "dna.library_override",
       "feature": "Linked Library path, ID reference, override properties/operations",
       "evidence": "Current reader stores pointers and property-links bool; not operation arrays or writer.",
       "acceptance": "Blender creates external library/override, reload and verify recorded relation + mutations.",
-      "status": "PARTIAL",
-      "local_evidence": "Authentic Blender oracle upgraded: linked library, local Object override, transform edit, reference modifier width edit, inserted local modifier. Blender save→reload sees 6 property paths, including INSERT_AFTER indices 0/1 and both names. Parser detail patch & negative cycle staged, no Rust/native result yet."
+      "status": "EXACT_MATCH",
+      "local_evidence": "R3 same real linked Object fixture: 7 Blender measurements exact: relative path, ID names and reference, location/scale, 2 modifier names/order, six overridden RNA property paths and operations (REPLACE/INSERT_AFTER, names and array/collection indices). Two native guards distinct: reference pointer and corrupted list cycle rejection. Authored operations read only, no full override callback replay or writer."
     },
     {
       "id": "dna.sdna",
@@ -287,6 +287,47 @@
         "FBX general layers/cubic tangent/other geometry remain open",
         "DNA extension not applied",
         "R2 does not certify complete GLSL, full GPU or all glTF required extensions"
+      ]
+    },
+    {
+      "id": "W2-R3",
+      "rust_tests": {
+        "passed": 8,
+        "failed": 0,
+        "ignored": 0,
+        "historical_DNA": 8
+      },
+      "build_attempts": [
+        0
+      ],
+      "diff_reports": [
+        {
+          "path": "mapping/codex_w2_rigs_dna_report.json",
+          "sha256": "f6c13f87d7a89eabb1fa68b04fa9d708ed9615c0693ace14a0f11f2b38308f66",
+          "passed": 9,
+          "failed": 0,
+          "statuses": {
+            "EXACT_MATCH": 9
+          },
+          "duration_s": 4.655999999959022
+        },
+        {
+          "path": "mapping/codex_w2_rigs_legacy_report.json",
+          "sha256": "863ea725782274cafd93042be1275a03294fec6c787076959d0859696b702915",
+          "passed": 19,
+          "failed": 0,
+          "statuses": {
+            "EXACT_MATCH": 19
+          },
+          "duration_s": 4.342999999993481
+        }
+      ],
+      "unique_measurements": 28,
+      "blender_differential": 25,
+      "native_guards_roundtrip": 3,
+      "limitations": [
+        "legacy source not universal (tested 2.57,2.60,2.62 LE)",
+        "override records only, no full automatic versioning/callback execution"
       ]
     }
   ]

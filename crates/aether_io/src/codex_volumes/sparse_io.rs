@@ -196,16 +196,60 @@ fn write_grid<const N:usize,T:WriteScalar>(out:&mut Vec<u8>,name:&str,g:&SparseG
         if out.len()>256<<20{return Err(bad("archive size limit"))}}
     let end=out.len();for (i,pos) in [start,block,end].into_iter().enumerate(){out[offset+8*i..offset+8*i+8].copy_from_slice(&(pos as u64).to_le_bytes());}Ok(())
 }
-/// Writes mixed float32 and Vec3s sparse grids without iterating their bounding boxes.
+/// Writes mixed sparse grids without physically shared trees.
 pub fn write_sparse_archive(grids:&[SparseArchiveGrid<'_>],enc:SparseEncoding)->Result<Vec<u8>,AetherError>{
-    if grids.len()>64{return Err(bad("grid count limit"))}
+    write_sparse_archive_with_instances(grids,&[],enc)
+}
+/// Explicit tree-sharing descriptor. Parent must appear earlier in the archive.
+/// Only metadata and transform are distinct; no user-visible values are fabricated.
+pub struct SparseGridInstance<'a>{
+    pub name:&'a str,
+    pub parent:&'a str,
+    pub index_to_world:Matrix,
+    pub frustum:Option<FrustumTransform>,
+    pub metadata:&'a BTreeMap<String,(String,Vec<u8>)>,
+}
+fn grid_type(g:&SparseArchiveGrid<'_>)->&'static [u8]{
+    match *g{
+        SparseArchiveGrid::Float(..)=>b"Tree_float_5_4_3",
+        SparseArchiveGrid::Vec3s(..)=>b"Tree_vec3s_5_4_3",
+        SparseArchiveGrid::FloatHalf(..)=>b"Tree_float_5_4_3_HalfFloat",
+        SparseArchiveGrid::Vec3sHalf(..)=>b"Tree_vec3s_5_4_3_HalfFloat",
+        SparseArchiveGrid::Int32(..)=>b"Tree_int32_5_4_3",
+        SparseArchiveGrid::Int64(..)=>b"Tree_int64_5_4_3",
+        SparseArchiveGrid::Bool(..)=>b"Tree_bool_5_4_3"
+    }
+}
+/// Mixed independent grids and physical aliases, in explicit order.
+pub fn write_sparse_archive_with_instances(grids:&[SparseArchiveGrid<'_>],instances:&[SparseGridInstance<'_>],enc:SparseEncoding)->Result<Vec<u8>,AetherError>{
+    if grids.len().checked_add(instances.len()).is_none_or(|n|n>64){return Err(bad("grid count limit"))}
     let mut out=crate::openvdb::write_vdb_header_only("ae7e0000-0000-4000-8000-000000000001","AETHER");
-    let len=out.len();out[len-4..].copy_from_slice(&(grids.len() as u32).to_le_bytes());
-    let mut names=BTreeSet::new();
+    let len=out.len();out[len-4..].copy_from_slice(&((grids.len()+instances.len()) as u32).to_le_bytes());
+    let mut names=BTreeSet::new();let mut types=BTreeMap::<&str,(&[u8],&str)>::new();
     for grid in grids{
         let name=match *grid{SparseArchiveGrid::Float(n,_)|SparseArchiveGrid::Vec3s(n,_)|SparseArchiveGrid::FloatHalf(n,_)|SparseArchiveGrid::Vec3sHalf(n,_)|SparseArchiveGrid::Int32(n,_)|SparseArchiveGrid::Int64(n,_)|SparseArchiveGrid::Bool(n,_)=>n};
         if name.is_empty()||name.len()>65536||name.contains('\0')||!names.insert(name){return Err(bad("grid name"))}
+        types.insert(name,(grid_type(grid),name));
         match *grid{SparseArchiveGrid::Float(n,g)=>write_grid(&mut out,n,g,enc.bits(),false)?,SparseArchiveGrid::Vec3s(n,g)=>write_grid(&mut out,n,g,enc.bits(),false)?,SparseArchiveGrid::FloatHalf(n,g)=>write_grid(&mut out,n,g,enc.bits(),true)?,SparseArchiveGrid::Vec3sHalf(n,g)=>write_grid(&mut out,n,g,enc.bits(),true)?,SparseArchiveGrid::Int32(n,g)=>write_grid(&mut out,n,g,enc.bits(),false)?,SparseArchiveGrid::Int64(n,g)=>write_grid(&mut out,n,g,enc.bits(),false)?,SparseArchiveGrid::Bool(n,g)=>write_grid(&mut out,n,g,enc.bits(),false)?}
+    }
+    for i in instances{
+        if i.name.is_empty()||i.name.len()>65536||i.name.contains('\0')||!names.insert(i.name)||!valid_matrix(&i.index_to_world)||i.frustum.is_some_and(|f|!f.valid()){return Err(bad("instance name or transform"))}
+        let (tag,source)=*types.get(i.parent).ok_or_else(||bad("instance requires earlier parent"))?;
+        // Half-precision status follows the shared tree, never arbitrary instance metadata.
+        let half=tag.ends_with(b"_HalfFloat");
+        field(&mut out,i.name.as_bytes());field(&mut out,tag);field(&mut out,source.as_bytes());
+        let offset=out.len();out.extend([0;24]);let start=out.len();out.extend(enc.bits().to_le_bytes());
+        let meta:Vec<_>=i.metadata.iter().filter(|(s,_)|s.as_str()!="name"&&s.as_str()!="is_saved_as_half_float"&&!s.starts_with("file_")).collect();
+        if meta.len()+1+usize::from(half)>128{return Err(bad("metadata limit"))}
+        out.extend(((meta.len()+1+usize::from(half)) as u32).to_le_bytes());if half{field(&mut out,b"is_saved_as_half_float");field(&mut out,b"bool");field(&mut out,&[1]);}
+        for (key,(ty,raw)) in meta{if key.len()>65536||ty.len()>65536||raw.len()>8*1024*1024||out.len().checked_add(12+key.len()+ty.len()+raw.len()).is_none_or(|n|n>256<<20){return Err(bad("metadata size"))}field(&mut out,key.as_bytes());field(&mut out,ty.as_bytes());field(&mut out,raw);}
+        field(&mut out,b"name");field(&mut out,b"string");field(&mut out,i.name.as_bytes());
+        if let Some(f)=i.frustum{field(&mut out,b"NonlinearFrustumMap");for x in f.min.into_iter().chain(f.max).chain([f.taper,f.depth]){out.extend(x.to_le_bytes());}}
+        field(&mut out,b"AffineMap");for v in i.index_to_world.iter().flatten(){out.extend(v.to_le_bytes());}
+        let end=out.len();out[offset..offset+8].copy_from_slice(&(start as u64).to_le_bytes());out[offset+16..offset+24].copy_from_slice(&(end as u64).to_le_bytes());
+        // Resolve aliases to their first actual tree descriptor. OpenVDB itself
+        // normally only names that descriptor, so avoid alias-of-alias in output.
+        types.insert(i.name,(tag,source));
     }
     Ok(out)
 }

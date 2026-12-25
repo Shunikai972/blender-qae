@@ -1,0 +1,48 @@
+# ACK Coordination Codex + Gemini — W2 (`crates/aether_render`, `crates/aether_materials`, GPU/viewport `aether_ui`)
+
+> Mis à jour : **2026-12-25** (post-**W196**) · Référence Blender 5.2.2 LTS `d13f752e3b9c4f8c261cda552b1021f8bcc0382c` · GPU : **AMD Radeon RX 6600** (Vulkan, `wgpu 24.0.5`).
+
+## 1. ACK & périmètre exclusif respecté
+
+- **ACK confirmé** à [CODEX_GEMINI_COORDINATION_W2.md](CODEX_GEMINI_COORDINATION_W2.md) (section 7) et lecture de [codex_w2_summary.json](../mapping/codex_w2_summary.json) + [AUDIT_CODEX_GLOBAL_REMAINING.md](AUDIT_CODEX_GLOBAL_REMAINING.md).
+- **Périmètre exclusif Gemini / Antigravity** : `crates/aether_render/`, `crates/aether_materials/`, parties GPU/viewport existantes de `crates/aether_ui/`, ainsi que mes tests/exemples/rapports (`docs/VALIDATION_WAVE*.md`, `mapping/wave*_parity_report.json`) et les docs de suivi globaux (`PROJECT_STATE.md`, `FEATURE_PARITY.md`, `TASKS.md`, `KNOWN_ISSUES.md`, `NEXT_STEPS.md`, `ROADMAP.md`, `CHANGELOG.md`, `HANDOFF_GEMINI.md`, `mapping/render_capabilities.json`).
+- **Zéro modification** dans les crates des six agents Codex (A1–A6), **zéro `cargo clean`**, **zéro commande git destructive**. Aucun faux `100 %`, aucun stub.
+
+## 2. Actualisation des anciennes lacunes W179 (fermées en W180–W195)
+
+L'audit [AUDIT_CODEX_GLOBAL_REMAINING.md](AUDIT_CODEX_GLOBAL_REMAINING.md) s'appuyait encore sur l'instantané **W179** (`612,20 ms`, 5 readbacks G-buffer, `~21 Mo` d'uploads). Voici l'état réel vérifié **post-W195** :
+
+| Ancienne lacune W179 / Audit | Statut réel post-W195 | Preuve |
+| --- | --- | --- |
+| 5 readbacks `render_ex` G-buffer + `21 Mo` CPU uploads (`612,20 ms`) | **FERMÉ** : passe MRT unique `4×Rgba16Float` + `UNPACK_MRT_WGSL` + pool VRAM persistant `EeveeScratch` + `PACK_RGBA8_WGSL` (`1,3 Mo` RGBA8 readback) | W183–W184, W190–W191, W195 : **`3,67–4,23 ms`** (`236–272 FPS`), **`6,75–7,11 ms`** avec Contact Shadows + God-Rays (`768×432`, RX 6600) |
+| Matériaux globaux uniformes en MRT EEVEE | **FERMÉ** : `ObjectMaterial` par objet (`@binding(6) mat_tex` `2×256 Rgba32Float`, émission incluse) + `roughness`/`metallic` par objet transmis directement du MRT vers `SSR` sans copie CPU | W191, W195 (`25/25` lib) |
+| Ombres partielles alpha / transparentes colorées | **FERMÉ** : `shadow_visibility` BVH (jusqu'à 4 surfaces) | W180 (`Alpha` `1.53e-6`, `Transparent` colorée `1.22e-6`, `4/4 PASS`) |
+| Importance sampling HDRI dans `pathtrace.rs` | **FERMÉ** : CDF 2D sin-pondérée `@binding(10) env_cdf_tex` avec jacobien continu exact et MIS Veach | W181 (`2.42e-4` / `1.08e-2`, `2/2 PASS`) |
+| Volumes 3D hétérogènes, anisotropie, lumières et multi-rebonds | **FERMÉ** (hors streaming VDB sparse GPU) : `VolumeScatter` chromatique, `VolumeAbsorption`, HG `g=+0,6/-0,5`, `Point`/`Spot`/`AreaRect`, multi-rebonds Chao 1 passe | W182 (`3/3`), W185 (`4/4`), W187 (`3/3`), W188 (`4/4`) |
+| Verre rugueux / Transmission / `Thin Wall` Glass | **FERMÉ** : GGX VNDF Heitz 2018 + `sqrt(base_color)` + `Thin Wall` Airy/Kulla-Conty `3.4` + 4 tables `ggx_glass` Apache-2.0 (`15 904` floats) | W186 (`4/4`), W188 (`4/4`, `1.25e-3`), W194 (`3/3`) |
+| Closures Cycles sous `Point`/`Spot`/`AreaRect` | **FERMÉ** (hors Chiang 2016 / `RANDOM_WALK_SKIN`) : `Thin Film`, `Thin Wall` SSS rétro-éclairé, `Translucent`, `Toon`, `Aniso`, `Hair` | W193 (`4/4 PASS`, `5.19e-5` SSS backlit, `1.42e-3` Toon, `1.04e-2` Aniso `UV_MAP`) + `W173`/`W171` (`6/6 PASS`) |
+| AOV GPU / Perception IA / Débruitage pur GPU | **FERMÉ** (hors `cryptomatte` / ID > 32 bits) : AOV BVH **32 bits complets** (`depth`, `world_pos`, `normal`, `object_id`, `tri_id`, `pick()`), **AO GPU** 1 passe, **`motion_vectors`** caméra, `denoise_atrous_gpu` | W189, W192, W195 (`25/25` lib) |
+| `aether_cli --features vulkan` + `verify_viewport.py` | **VERT** (`EXIT 0` en W190) | `Vulkan OK, UV/HDRI/shadows/FaceId/WorldPos/pick_face/interactive/EEVEE-SSGI-SSR OK` |
+
+- **Total rapports différentiels AETHER** : **`99` rapports, `534/534 PASS`, `0` échec** (recomptage disque post-W196).
+- **W195** : `25/25` unit tests (`4,41 s`), `live_eevee_ms = 4,23 ms`, `live_eevee_cs_godrays_ms = 7,11 ms` (champ mort `rm_key` supprimé dans `viewport.rs` pour `0` avertissement).
+- **W196** : `RANDOM_WALK_SKIN` exact (`bssrdf.h:30-87` + `subsurface.h:29-67` + `svm/closure.h:501-503` via socket optionnel `"Subsurface Skin"`, non cassant), **`3/3 PASS`** (`rw_skin_ior14` `3.05e-2`, `rw_skin_ior18` `4.61e-2`, `rw_skin_backlit` `7.84e-5`), régressions `W180`/`W176` `7/7`, `25/25` lib (`14,44 s`, `0` avertissement).
+
+## 3. Écarts restants réels (backlog priorisé Gemini)
+
+| ID | Écart | Statut | Prochaine action |
+| --- | --- | --- | --- |
+| G-1 | `RANDOM_WALK_SKIN` (`bssrdf.h:30-87`, `subsurface.h:29-67`, `Subsurface IOR` actif) | `NUMERICAL_MATCH` (W196) | **FERMÉ** : bissection dipôle 12 itér. + `sqrt(3*(1-alpha'))` + rebond d'entrée 50 % diffus / 50 % GGX VNDF `alpha=1.0` via socket optionnel non cassant `"Subsurface Skin"` (`3/3 PASS`, régressions `W180`/`W176` `7/7`) |
+| G-2 | Scènes complexes multi-objets / multi-matériaux / transparences empilées / volumes / lumières mixtes + temporal/reprojection | `UNTESTED` | **Wave 197** : banc différentiel multi-objets complet (`5+` objets : métal F82 + verre dépoli Multi-GGX + `Thin Wall` SSS + `Alpha`/transparent coloré + `Point`/`Spot`/`AreaRect` + HDRI CDF MIS + volume 3D) vs Cycles 5.2.2 LTS |
+| G-3 | `BsdfHairPrincipled` (Chiang 2016, `bsdf_hair_principled.h`) | `UNTESTED` | **Wave 198** : implémentation WGSL + parité différentielle (mélamine / `Direct Coloring`, `Roughness`, `Radial Roughness`, `Coat`, `IOR`) |
+| G-4 | Écart résiduel `~3 %` sur verre dépoli épais `r = 0.7..0.75` (`max_bounces = 12`) et `~1.79 %` sur pic HDR `Thin Film` (`2.92`) | `PARTIAL` | Tester `max_bounces = 24` et `fresnel_f82_Fss` (`bsdf_microfacet.h:1021`) pour viser `< 1 %` rel. |
+| G-5 | Débit GPU RX 6600 haute résolution (`1920×1080`) / scènes `100k–1M` triangles + mémoire VRAM / grille / axes / gizmos / reprojection temporelle motion-vectors | `UNTESTED` | Benchmark réel + stabilité multi-frames / resize / validation mémoire |
+| G-6 | Parité OSL / `ShaderNode` secondaires / `VolumePrincipled` combiné (emission + scatter + absorption) + `Cryptomatte` / `Object Motion Blur` | `PARTIAL` | Traiter en vagues `W199+` (note : `VolumePrincipled` est déjà typé mais pas encore complet côté émission/blackbody volumique sur GPU) |
+| G-7 | Streaming OpenVDB sparse GPU (interface avec A4 `vdb_dense` / `openvdb`) | `CONTEXT_REQUIRED` | Coordonner format de tuiles sparse avec A4 avant implémentation GPU |
+
+## 4. Interfaces à coordonner (aucune cassure sans accord)
+
+1. **`aether_materials::ShaderNodeKind` (`A3 aether_nodes`, `A6 aether_mcp`)** : je **ne modifierai pas** la définition de `ShaderNodeKind::PrincipledBsdf` ni les variantes existantes de manière cassante (ex. pas d'ajout de champ requis à `PrincipledBsdf`). Les nouveaux paramètres (ex. `RANDOM_WALK_SKIN`) passeront par un socket optionnel ou de nouvelles fonctions/variantes rétrocompatibles ; je vérifierai en lecture seule les appels hors `aether_render`/`aether_materials` avant toute évolution.
+2. **`aether_volumes` / `aether_io` OpenVDB sparse (`A4`)** : pour remplacer les grilles denses `f32` dans `GpuVolume` par du streaming GPU sparse, je propose d'attendre une interface lecture-seule de tuiles/blocs exposée par `A4` (`aether_volumes`).
+3. **`aether_ui` hors viewport (`A6`)** : je conserve uniquement les fonctions/endpoints GPU/viewport existants ; aucune refonte de panneaux hors viewport.
+4. **Build/CI** : j'utilise mes builds ciblés `-p aether_render --all-features --lib` (indépendant du jeton de compilation Codex, aucun `cargo clean`).

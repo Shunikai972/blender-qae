@@ -132,13 +132,20 @@ for c in json.loads((D/'cases.json').read_text(encoding='utf8')):
         compare=g.nodes.new('FunctionNodeCompare');compare.data_type='STRING';compare.operation='EQUAL'
         available=[s for s in compare.inputs if s.enabled]
         g.links.new(output,available[0]);available[1].default_value=c['candidate']
+        wrong=g.nodes.new('FunctionNodeCompare');wrong.data_type='STRING';wrong.operation='EQUAL'
+        negative=[s for s in wrong.inputs if s.enabled];g.links.new(output,negative[0]);negative[1].default_value=c['candidate']+'❌'
         output=compare.outputs[0];t='BOOLEAN'
     store=g.nodes.new('GeometryNodeStoreNamedAttribute');store.data_type=t;store.domain='POINT';store.inputs['Name'].default_value='check'
-    g.links.new(src,store.inputs['Geometry']);g.links.new(output,store.inputs['Value']);g.links.new(store.outputs[0],dst)
+    g.links.new(src,store.inputs['Geometry']);g.links.new(output,store.inputs['Value'])
+    last=store.outputs[0]
+    if string_result:
+        neg=g.nodes.new('GeometryNodeStoreNamedAttribute');neg.data_type='BOOLEAN';neg.domain='POINT';neg.inputs['Name'].default_value='check_wrong'
+        g.links.new(last,neg.inputs['Geometry']);g.links.new(wrong.outputs[0],neg.inputs['Value']);last=neg.outputs[0]
+    g.links.new(last,dst)
     ev=o.evaluated_get(bpy.context.evaluated_depsgraph_get());a=ev.to_mesh();item=a.attributes['check'].data[0]
     v=list(item.vector)if t=='FLOAT_VECTOR'else list(item.color)if t=='FLOAT_COLOR'else item.value
     if isinstance(v,bytes):v=v.decode('utf8')
-    out[c['name']]={'candidate':c['candidate'],'equals_candidate':bool(v)}if string_result else v
+    out[c['name']]={'candidate':c['candidate'],'equals_candidate':bool(v),'equals_distinct':bool(a.attributes['check_wrong'].data[0].value)}if string_result else v
     ev.to_mesh_clear();bpy.data.objects.remove(o,do_unlink=True);bpy.data.node_groups.remove(g);bpy.data.meshes.remove(m)
 """
 def main():
@@ -161,7 +168,7 @@ def main():
     assert a.keys()==o.keys()=={c['name']for c in source}
     rows={}
     for c in source:
-        k=c['name'];e=(0. if isinstance(a[k],str)and o[k]=={'candidate':a[k],'equals_candidate':True}else math.inf)if 'candidate'in c else error(a[k],o[k])
+        k=c['name'];e=(0. if isinstance(a[k],str)and o[k]=={'candidate':a[k],'equals_candidate':True,'equals_distinct':False}else math.inf)if 'candidate'in c else error(a[k],o[k])
         rows[k]=dict(bl_idname=c['node'],parameters=c,rust=a[k],blender=o[k],max_abs_error=e if math.isfinite(e)else None,tolerance=1e-6,
             status='EXACT_MATCH'if e==0 else'NUMERICAL_MATCH'if e<=1e-6 else'FAILED',passed=e<=1e-6,
             limits='Actual Blender STRING Compare tests the native candidate for exact string equality (mesh string storage unsupported). No inferred output string.'if 'candidate'in c else 'Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity.')

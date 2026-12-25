@@ -24,7 +24,7 @@ fn decode_stream(codec:u8,block:&[u8],size:usize)->Result<Vec<u8>,AetherError>{
 pub(super) fn decompress_extended(src:&[u8],max_out:usize)->Result<Vec<u8>,AetherError>{
     if src.len()<32||!matches!(src[0],3|4|5)||src[2]&5!=5||src[1]!=1{return Err(bad())}
     let flags=src[2];let ty=src[3] as usize;let n=word(src,4)? as usize;let block=(word(src,8)? as usize).min(n.max(1));let c=word(src,12)? as usize;
-    if n>max_out.min(256<<20)||c!=src.len()||ty==0||block==0||src[30]!=0||src[31]&0x8f!=0{return Err(bad())}
+    if n>max_out.min(256<<20)||c!=src.len()||ty==0||block==0||(src[0]!=3&&src[30]!=0)||src[31]&0x8f!=0||(src[0]==3&&src[31]!=0){return Err(bad())}
     // No filters on memcpy or special whole-chunk encodings. Validate exact dimensions.
     let special=(src[31]>>4)&7;
     match special {
@@ -38,7 +38,7 @@ pub(super) fn decompress_extended(src:&[u8],max_out:usize)->Result<Vec<u8>,Aethe
     let codec=flags&0xe0;if !matches!(codec,0x20|0x60|0x80){return Err(bad())}
     // Alpha formats did not initialize slot 5. Only accept standard filters.
     let slots=if src[0]==3{5}else{6};let filters=&src[16..16+slots];
-    if filters.iter().any(|&f|f>2)||src[24..24+slots].iter().any(|&f|f!=0)||src[23]!=0{return Err(bad())}
+    if filters.iter().any(|&f|f>2)||src[24..24+slots].iter().any(|&f|f!=0)||(src[0]!=3&&src[23]!=0){return Err(bad())}
     let count=n.div_ceil(block);if count==0||count>1_048_576{return Err(bad())}
     let end=count.checked_mul(4).and_then(|v|v.checked_add(32)).ok_or_else(bad)?;
     let starts:Vec<_>=src.get(32..end).ok_or_else(bad)?.chunks_exact(4).map(|p|u32::from_le_bytes(p.try_into().unwrap()) as usize).collect();
@@ -60,7 +60,7 @@ pub(super) fn decompress_extended(src:&[u8],max_out:usize)->Result<Vec<u8>,Aethe
         }
         if !data.is_empty(){return Err(bad())}
         for &f in filters.iter().rev(){
-            raw=match f{1=>super::unshuffle_bytes(&raw,ty),2=>unbit(&raw,ty),_=>raw};
+            raw=match f{1=>super::unshuffle_bytes(&raw,ty),2 if src[0]==3=>super::unshuffle_bits(&raw,ty),2=>unbit(&raw,ty),_=>raw};
         }
         out.extend(raw);
     }

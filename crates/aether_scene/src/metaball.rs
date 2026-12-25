@@ -32,12 +32,17 @@ impl Prepared{
     }
 }
 pub struct MetaField{
-    elements:Vec<Prepared>,pub threshold:f64,min:Vec3,max:Vec3,
+    elements:Vec<Prepared>,threshold:f64,bounds:Option<(Vec3,Vec3)>,
 }
 impl MetaField{
     pub fn new(elements:&[MetaElement],threshold:f64)->Result<Self,AetherError>{
         if elements.is_empty()||elements.len()>256||!threshold.is_finite()||threshold<=0.{return Err(bad("Invalid metaball field"))}
         let mut prepared=Vec::new();
+        // If density reaches threshold, at least one of N positive elements
+        // contributes threshold/N; negative elements cannot enlarge that bound.
+        let positive_count=elements.iter().filter(|e|!e.negative&&e.stiffness>0.).count();
+        let contribution=threshold/positive_count.max(1) as f64;
+        let mut has_bounds=false;
         let mut min=[f64::INFINITY;3];let mut max=[f64::NEG_INFINITY;3];
         for e in elements{
             if !e.radius.is_finite()||e.radius<=0.||!e.stiffness.is_finite()||e.stiffness<0.||
@@ -47,7 +52,14 @@ impl MetaField{
                 return Err(bad("Invalid metaball element"))
             }
             let inv=e.transform.inverse_affine().ok_or_else(||bad("Singular metaball element transform"))?;
-            let mut extent=[e.radius;3];
+            let stiffness=e.stiffness.min(10.);
+            let rad2=1./(e.radius*e.radius);
+            if !rad2.is_finite()||rad2<=0.||inv.m.iter().flatten().any(|v|!v.is_finite()){return Err(bad("Invalid metaball radius or transform range"))}
+            prepared.push(Prepared{inv,shape:e.shape,expansion:e.expansion,rad2,s:stiffness*if e.negative{-1.}else{1.}});
+            if e.negative||stiffness<contribution||stiffness==0.{continue}
+            let support=e.radius*(1.-(contribution/stiffness).cbrt()).max(0.).sqrt();
+            let mut extent=[support;3];
+            has_bounds=true;
             match e.shape{
                 MetaShape::Tube|MetaShape::Plane|MetaShape::Cube=>{
                     let n=match e.shape{MetaShape::Tube=>1,MetaShape::Plane=>2,_=>3};
@@ -60,11 +72,13 @@ impl MetaField{
                 let p=e.transform.transform_point(Vec3::from_array(std::array::from_fn(|a|extent[a]*if i&(1<<a)!=0{1.}else{-1.}))).to_array();
                 for a in 0..3{min[a]=min[a].min(p[a]);max[a]=max[a].max(p[a]);}
             }
-            prepared.push(Prepared{inv,shape:e.shape,expansion:e.expansion,rad2:1./(e.radius*e.radius),s:e.stiffness.min(10.)*if e.negative{-1.}else{1.}});
+
         }
-        if min.iter().chain(&max).any(|x|!x.is_finite()){return Err(bad("Invalid metaball bounds"))}
-        Ok(Self{elements:prepared,threshold,min:Vec3::from_array(min),max:Vec3::from_array(max)})
+        if has_bounds&&min.iter().chain(&max).any(|x|!x.is_finite()){return Err(bad("Invalid metaball bounds"))}
+        let bounds=has_bounds.then_some((Vec3::from_array(min),Vec3::from_array(max)));
+        Ok(Self{elements:prepared,threshold,bounds})
     }
+    pub fn threshold(&self)->f64{self.threshold}
     pub fn density(&self,p:[f64;3])->Result<f64,AetherError>{
         if p.iter().any(|x|!x.is_finite()){return Err(bad("Invalid density position"))}
         Ok(self.elements.iter().map(|e|e.density(Vec3::from_array(p))).sum())
@@ -74,7 +88,11 @@ impl MetaField{
     /// tetra face uses the same cube diagonal convention (consistent manifold topology).
     pub fn surface(&self,h:f64)->Result<Mesh,AetherError>{
         if !h.is_finite()||h<=0.{return Err(bad("Invalid metaball grid spacing"))}
-        let min=self.min-Vec3::new(h,h,h);let span=self.max-self.min+Vec3::new(2.*h,2.*h,2.*h);
+        let Some((lower,upper))=self.bounds else{return Ok(Mesh::new("MetaField",vec![],vec![]))};
+        if self.elements.iter().map(|e|e.s.max(0.)).sum::<f64>()<=self.threshold {
+            return Ok(Mesh::new("MetaField",vec![],vec![]))
+        }
+        let min=lower-Vec3::new(h,h,h);let span=upper-lower+Vec3::new(2.*h,2.*h,2.*h);
         let cells=span.to_array().map(|x|(x/h).ceil());
         if cells.iter().any(|v|!v.is_finite()||*v<1.||*v>2_000_000.){return Err(bad("Grid bounds exceeded"))}
         let dims=cells.map(|v|v as usize+1);
@@ -85,7 +103,8 @@ impl MetaField{
         let mut samples:Vec<_>=(0..n).map(|id|self.value(xyz(id))).collect();
         // Consistent treatment of exact grid isovalues avoids repeated zero-area
         // triangles at coincident edge intersections.
-        for value in &mut samples{if value.abs()<1e-12{*value=1e-12;}}
+        let eps=self.threshold.min(1.)*1e-12;
+        for value in &mut samples{if value.abs()<eps{*value=eps;}}
         let mut vertices:Vec<[f64;3]>=Vec::new();
         let mut faces=Vec::new();
         let mut cache=BTreeMap::<(usize,usize),u32>::new();
@@ -93,6 +112,7 @@ impl MetaField{
         for z in 0..nz-1{for y in 0..ny-1{for x in 0..nx-1{
             let c=x+nx*(y+ny*z);
             let cube=[c,c+1,c+nx,c+nx+1,c+nx*ny,c+nx*ny+1,c+nx*ny+nx,c+nx*ny+nx+1];
+            if cube.iter().all(|&i|samples[i]>0.)||cube.iter().all(|&i|samples[i]<0.){continue}
             for t in tetra{
                 let ids=t.map(|i|cube[i]);
                 let inside:Vec<_>=ids.iter().copied().filter(|&i|samples[i]>0.).collect();
@@ -101,8 +121,17 @@ impl MetaField{
                 let mut crossing=|a:usize,b:usize|{
                     let key=if a<b{(a,b)}else{(b,a)};
                     *cache.entry(key).or_insert_with(||{
-                        let (a,b)=key;let t=samples[a]/(samples[a]-samples[b]);
-                        let p=xyz(a)+(xyz(b)-xyz(a))*t;
+                        let (a,b)=key;
+                        let start=xyz(a);let delta=xyz(b)-start;
+                        let sign=samples[a]>0.;
+                        let (mut lo,mut hi)=(0.,1.);
+                        // Root refinement solves the actual nonlinear density along
+                        // the edge, rather than only interpolating endpoint samples.
+                        for _ in 0..12 {
+                            let mid=(lo+hi)*0.5;
+                            if (self.value(start+delta*mid)>0.)==sign{lo=mid}else{hi=mid}
+                        }
+                        let p=start+delta*((lo+hi)*0.5);
                         let idx=vertices.len() as u32;vertices.push(p.to_array());idx
                     })
                 };
@@ -116,6 +145,7 @@ impl MetaField{
                     _=>unreachable!(),
                 };
                 let outward=xyz(outside[0])-xyz(inside[0]);
+                if vertices.len()>1_000_000||faces.len()>2_000_000{return Err(bad("Metaball surface budget exceeded"))}
                 for mut tri in triangles{
                     let [a,b,c]=tri.map(|i|Vec3::from_array(vertices[i as usize]));
                     if (b-a).cross(c-a).dot(outward)<0.{tri.swap(1,2)}

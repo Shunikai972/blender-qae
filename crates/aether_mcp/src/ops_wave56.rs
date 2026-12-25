@@ -16,7 +16,7 @@ use crate::AetherEngine;
 use aether_animation::{Action, FCurve, Interpolation, Keyframe};
 use aether_core::AetherError;
 use aether_geometry::{AttributeValues, CustomAttribute, Face, Mesh, TopologyGraph, UvLayer};
-use aether_modifiers::{apply_boolean_csg, BooleanOp};
+
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -365,21 +365,10 @@ fn exec_mesh(engine: &mut AetherEngine, idname: &str, params: &Value) -> Result<
             let a_name = target_obj_name(engine, params)?;
             let b_name = params.get("other").and_then(|v| v.as_str())
                 .ok_or_else(|| AetherError::InvalidInput("Missing 'other' object name for mesh.intersect_boolean".into()))?;
-            let op = match params.get("operation").and_then(|v| v.as_str()).unwrap_or("DIFFERENCE") {
-                "UNION" => BooleanOp::Union,
-                "INTERSECT" => BooleanOp::Intersection,
-                _ => BooleanOp::Difference,
-            };
-            let (mb, _) = engine.scene.find_by_name(b_name)
-                .ok_or_else(|| AetherError::NotFound(b_name.into()))?
-                .evaluate_world_mesh();
-            let (ma, _) = engine.scene.find_by_name(&a_name)
-                .ok_or_else(|| AetherError::NotFound(a_name.clone()))?
-                .evaluate_world_mesh();
-            let (res, note) = apply_boolean_csg(&ma, &mb, op);
-            let obj = engine.scene.find_by_name_mut(&a_name).unwrap();
-            obj.source_mesh = res;
-            obj.transform = aether_math::Transform::default();
+            let op=crate::ops_codex_w2_boolean::operation(params.get("operation").and_then(|v|v.as_str()).unwrap_or("DIFFERENCE"))?;
+            let (res,note)=crate::ops_codex_w2_boolean::local_replacement(engine,&a_name,b_name,op)?;
+            let obj=engine.scene.find_by_name_mut(&a_name).ok_or_else(||AetherError::NotFound(a_name.clone()))?;
+            obj.source_mesh=res;
             let (vc, fc) = (obj.source_mesh.vertices.len(), obj.source_mesh.faces.len());
             engine.scene.bump_revision(format!("{idname} '{a_name}' ({note})"));
             return Ok(json!({ "object": a_name, "vertices": vc, "faces": fc, "note": note, "op": idname, "backend": "rust_native" }));

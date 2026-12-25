@@ -10,3 +10,4 @@ ruzstd.workspace = true
 aether_core.workspace = true
 aether_geometry.workspace = true
 aether_math.workspace = true
+miniz_nrp = { version = "=0.4.0", default-features = false, features = ["std"] }

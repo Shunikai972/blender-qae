@@ -392,12 +392,22 @@
       "max_abs_error": 0.0
     },
     {
+      "id": "instance_shared_base_samples",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
       "id": "instance_import_base_background",
       "status": "EXACT_MATCH",
       "max_abs_error": 0.0
     },
     {
       "id": "instance_expanded_base_background",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "instance_shared_base_background",
       "status": "EXACT_MATCH",
       "max_abs_error": 0.0
     },
@@ -412,12 +422,22 @@
       "max_abs_error": 0.0
     },
     {
+      "id": "instance_shared_base_world",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
       "id": "instance_import_base_inverse",
       "status": "EXACT_MATCH",
       "max_abs_error": 0.0
     },
     {
       "id": "instance_expanded_base_inverse",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "instance_shared_base_inverse",
       "status": "EXACT_MATCH",
       "max_abs_error": 0.0
     },
@@ -432,12 +452,22 @@
       "max_abs_error": 0.0
     },
     {
+      "id": "instance_shared_link_samples",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
       "id": "instance_import_link_background",
       "status": "EXACT_MATCH",
       "max_abs_error": 0.0
     },
     {
       "id": "instance_expanded_link_background",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "instance_shared_link_background",
       "status": "EXACT_MATCH",
       "max_abs_error": 0.0
     },
@@ -452,6 +482,11 @@
       "max_abs_error": 0.0
     },
     {
+      "id": "instance_shared_link_world",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
       "id": "instance_import_link_inverse",
       "status": "EXACT_MATCH",
       "max_abs_error": 0.0
@@ -460,9 +495,19 @@
       "id": "instance_expanded_link_inverse",
       "status": "EXACT_MATCH",
       "max_abs_error": 0.0
+    },
+    {
+      "id": "instance_shared_link_inverse",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "shared_metadata",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
     }
   ],
-  "passed": 92,
+  "passed": 101,
   "failed": 0,
-  "fixture_sha256": "0848bd45122ab781285cbcb7eec1eb2bf33fd8e699db3c689d923fb8dac6ba15"
+  "fixture_sha256": "1cff4828a4988714b106fd0aa4dd10507aa74b21ba05e47854dff986d0f4afc4"
 }

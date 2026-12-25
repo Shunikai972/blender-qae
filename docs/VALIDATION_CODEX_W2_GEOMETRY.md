@@ -82,3 +82,31 @@ Multires niveaux 1 et 2 : cube Catmull-Clark; Blender reshape sur point le plus 
 **Expérience diagonale rejetée et restaurée.** `mapping/codex_w2_geometry_quad_second.json` archive les 12 paires, le hash/module source complet expérimental et la décision : contraction par paires de sommets opposés sur quads, condition de lien commune, 712→666 quads Suzanne pour 450, mais augmentation Hausdorff source→mesh de 0,0744 et mesh→source de 0,0572, +0,205 aspect moyen, -0,111 volume. Les autres cas inchangés. Le gain de densité ne justifie pas la dégradation. Activation supprimée et 48 tests après restauration. Les 5 PARTIAL du résultat W2-1 sont toujours les limites production.
 
 À traiter : garde BSP historique (arrêt explicite plutôt que perte de fragments à profondeur>48), nonmanifold exact/repair, champ/quad qualité du tore et budget Suzanne, cages non affines, sculpt modal/PBVH et attrs plus étendues.
+
+## W2-3 — Boolean checked, profondeur et fragmentation
+
+`aether_modifiers::advanced::apply_boolean_csg_checked` et `apply_boolean_csg_with_limits` renvoient Result. Ancien BSP : `add_polys` abandonnait silencieusement les fragments quand depth>48. Nouvelle propagation Result de build, split/clip, assemblage. Limite par défaut 256 de profondeur, paramètre borné à 384 ; budget cumulatif de vertices traités 16M, borné à 32M. Tests forcés max_depth=1 puis work_vertices=1 : erreur attendue et deux entrées inchangées. Tessellation par oreilles des faces non convexes/non planes, recalcul des normales indépendamment des caches d'entrée, reconformation des T-junctions après weld, contrôle final watertight/manifold. Slots de matériaux et smooth portés par fragments ; transfert des UV/attributs CSG complet restant ouvert. La compatibilité tuple ancienne renvoie la source avec une note ERROR si la voie checked échoue ; les routes MCP et GN doivent propager l'erreur checked avant commit. A3 et A6 informés.
+
+La méthode reste BSP flottante, non l'algorithme exact Blender. Elle exige deux volumes fermés sauf les entrées vides définies ; le mode hole-tolerant sur surfaces ouvertes de Blender produit des surfaces ouvertes et exige une autre sémantique. Les trois cas correspondants restent PARTIAL, jamais notés comme succès.
+
+**51/51 Rust RC0** après ajout de trois tests Boolean, les 48 autres passent. Banc réel `tests/differential/verify_codex_w2_geometry_bsp.py` / `mapping/codex_w2_geometry_bsp.json` : 15 appels Exact Boolean sur **mêmes** coordonnées sources exportées avant modification ; 12 NUMERICAL_MATCH (volume/aire/incidences), 3 PARTIAL ouvert, 0 FAILED.
+
+| cas | statut | écart volume absolu | écart aire absolu |
+|---|---|---:|---:|
+| overlap_UNION | NUMERICAL_MATCH | 0 | 3.7313e-07 |
+| overlap_INTERSECT | NUMERICAL_MATCH | 1.7764e-15 | 3.7313e-07 |
+| overlap_DIFFERENCE | NUMERICAL_MATCH | 1.7764e-15 | 1.1921e-07 |
+| touching_UNION | NUMERICAL_MATCH | 0 | 0 |
+| touching_INTERSECT | NUMERICAL_MATCH | 0 | 0 |
+| touching_DIFFERENCE | NUMERICAL_MATCH | 8.8818e-16 | 0 |
+| disjoint_UNION | NUMERICAL_MATCH | 0 | 0 |
+| disjoint_INTERSECT | NUMERICAL_MATCH | 0 | 0 |
+| disjoint_DIFFERENCE | NUMERICAL_MATCH | 8.8818e-16 | 0 |
+| open_UNION | PARTIAL | — | — |
+| open_INTERSECT | PARTIAL | — | — |
+| open_DIFFERENCE | PARTIAL | — | — |
+| dense_closed_UNION | NUMERICAL_MATCH | 9.9263e-11 | 1.1119e-06 |
+| dense_closed_INTERSECT | NUMERICAL_MATCH | 9.1409e-10 | 1.4834e-07 |
+| dense_closed_DIFFERENCE | NUMERICAL_MATCH | 9.9265e-11 | 2.7855e-07 |
+
+Attention : les comptes/partition de polygones peuvent différer même avec le même volume, aire et manifold. Aucun statut de parité exacte topologique arbitraire.

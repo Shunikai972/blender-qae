@@ -9,8 +9,8 @@
   "limits": "This ledger tracks all R2 gaps, with initial context hypotheses. No proof until independent reference and Rust mutation tests; no route promotion from ledger alone.",
   "status_counts": {
     "UNTESTED": 72,
-    "CONTEXT_REQUIRED": 223,
-    "PARTIAL": 4
+    "CONTEXT_REQUIRED": 222,
+    "PARTIAL": 5
   },
   "category_counts": {
     "SELECTION_GESTURE": 52,
@@ -1431,23 +1431,23 @@
       "certainty": "Actual Blender and MCP/native fixture exactness; context-limited, not global operator parity.",
       "proof": {
         "report": "mapping/codex_w2_clip_parity_report.json",
-        "report_sha256": "2a6bfb035a83cc08a1fa58e2473475978074b8a5e57761bb271bafece27c3cd8",
+        "report_sha256": "1682fa325a8e6be7afa7437b06ea716647c44494e154ed85fb1750d9d43f67cd",
         "case_ids": [
           "exact_frame_copy",
           "nearest_frame_copy",
           "multiple_selected",
           "no_selected_targets"
         ],
+        "native_binary_sha256": "6bde38eb7b4bd007b2105adf4d01fbc986e265b21e1b918b1e917ca8ca2d1348",
         "statuses": [
           "EXACT_MATCH",
           "EXACT_MATCH",
           "EXACT_MATCH",
           "EXACT_MATCH"
         ],
-        "declared_route_verified": false,
-        "native_binary_sha256": "7d6805cf64de21eb7234314313988881e3c55d9b2acb8d9f992ffec8b2701f7f"
+        "declared_route_verified": true
       },
-      "next_action": "After coordinator snapshot/GO promote one explicit-context route, then revalidate describe and differential.",
+      "next_action": "Declared route revalidated on R4 MCP example. Extend tracking contexts only with actual image/video pipeline and Blender oracle.",
       "limits": "Point-marker settings transfer only; no image tracking/media playback; active marker settings must exist."
     },
     {
@@ -2263,8 +2263,9 @@
       ],
       "context_required": "explicit active data-block, editor mode and RNA parameters; relevant native model must represent the operation",
       "gate": "Read actual Blender source and defaults, run mutation on reference fixture; compare full state, reject unsupported context and restore via undo.",
-      "certainty": "SOURCE_INVENTORY_ONLY: hypothesis until exact upstream poll/exec and reference fixture inspected",
-      "proof": null
+      "certainty": "Blender 5.2.2 reference mutation isolated: 4 macro cases (selected pair/cyclic/all/none) produce FINISHED; native not implemented yet.",
+      "proof": null,
+      "next_action": "R5 bounded native POLY whole-stroke drawing context, explicit translation, material/radius/opacity/color preservation, selection and guarded undo; use actual MCP drawing setter."
     },
     {
       "id": "grease_pencil.erase_box",
@@ -7201,7 +7202,7 @@
       "certainty": "Actual Blender and MCP/native fixture exactness; context-limited, not global operator parity.",
       "proof": {
         "report": "mapping/codex_w2_operators_parity_report.json",
-        "report_sha256": "0f6bf538694829b6124dbed84a38ed0dcd8c9a9d4fdf0918f7610d840468033a",
+        "report_sha256": "1696f67ddfde481efb5826e8d0060cb0eb0fa3ac6b1a14e4ef843cd208a159da",
         "case_ids": [
           "simple_duplicate",
           "move_backward",
@@ -7209,6 +7210,7 @@
           "existing_suffix",
           "numeric_suffix_original"
         ],
+        "native_binary_sha256": "6bde38eb7b4bd007b2105adf4d01fbc986e265b21e1b918b1e917ca8ca2d1348",
         "statuses": [
           "EXACT_MATCH",
           "EXACT_MATCH",
@@ -7216,8 +7218,7 @@
           "EXACT_MATCH",
           "EXACT_MATCH"
         ],
-        "declared_route_verified": true,
-        "native_binary_sha256": "7d6805cf64de21eb7234314313988881e3c55d9b2acb8d9f992ffec8b2701f7f"
+        "declared_route_verified": true
       },
       "next_action": "Extend advanced editor/asset/media context only with actual reference; maintain native undo/refusals.",
       "limits": "COLOR only, collision-free explicit integer delta; advanced strip metadata, overlap shuffle, media/effects/linked data require more context."
@@ -7245,17 +7246,17 @@
       "certainty": "Actual Blender and MCP/native fixture exactness; context-limited, not global operator parity.",
       "proof": {
         "report": "mapping/codex_w2_operators_parity_report.json",
-        "report_sha256": "0f6bf538694829b6124dbed84a38ed0dcd8c9a9d4fdf0918f7610d840468033a",
+        "report_sha256": "1696f67ddfde481efb5826e8d0060cb0eb0fa3ac6b1a14e4ef843cd208a159da",
         "case_ids": [
           "linked_color_duplicate",
           "linked_pair"
         ],
+        "native_binary_sha256": "6bde38eb7b4bd007b2105adf4d01fbc986e265b21e1b918b1e917ca8ca2d1348",
         "statuses": [
           "EXACT_MATCH",
           "EXACT_MATCH"
         ],
-        "declared_route_verified": true,
-        "native_binary_sha256": "7d6805cf64de21eb7234314313988881e3c55d9b2acb8d9f992ffec8b2701f7f"
+        "declared_route_verified": true
       },
       "next_action": "Extend advanced editor/asset/media context only with actual reference; maintain native undo/refusals.",
       "limits": "COLOR only, collision-free explicit integer delta; advanced strip metadata, overlap shuffle, media/effects/linked data require more context."
@@ -7803,7 +7804,7 @@
       "certainty": "Actual Blender and MCP/native fixture exactness; context-limited, not global operator parity.",
       "proof": {
         "report": "mapping/codex_w2_operators_parity_report.json",
-        "report_sha256": "0f6bf538694829b6124dbed84a38ed0dcd8c9a9d4fdf0918f7610d840468033a",
+        "report_sha256": "1696f67ddfde481efb5826e8d0060cb0eb0fa3ac6b1a14e4ef843cd208a159da",
         "case_ids": [
           "handles_left",
           "handles_right",
@@ -7812,6 +7813,7 @@
           "handles_right_neighbor",
           "handles_both_neighbors"
         ],
+        "native_binary_sha256": "6bde38eb7b4bd007b2105adf4d01fbc986e265b21e1b918b1e917ca8ca2d1348",
         "statuses": [
           "EXACT_MATCH",
           "EXACT_MATCH",
@@ -7820,8 +7822,7 @@
           "EXACT_MATCH",
           "EXACT_MATCH"
         ],
-        "declared_route_verified": true,
-        "native_binary_sha256": "7d6805cf64de21eb7234314313988881e3c55d9b2acb8d9f992ffec8b2701f7f"
+        "declared_route_verified": true
       },
       "next_action": "Extend advanced editor/asset/media context only with actual reference; maintain native undo/refusals.",
       "limits": "Top-level simple timeline selection only; no retiming/preview projection."
@@ -9641,7 +9642,7 @@
       "id": "wm.drop_import_file",
       "initial_route_status": "REFUSED_EXPLICIT",
       "category": "DATA_TRANSFER",
-      "status": "CONTEXT_REQUIRED",
+      "status": "PARTIAL",
       "official_rna": "WM_OT_drop_import_file",
       "official_description": "Operator that allows file handlers to receive file drops",
       "source_candidates": [
@@ -9660,8 +9661,28 @@
       ],
       "context_required": "explicit typed source and target IDs, current dependency/ownership state, workspace-confined authorized asset if applicable",
       "gate": "Construct in-project fixture with source/target identity; verify actual linking/parenting/reordering/import, invalid/type/cycle failure and undo; never launch external app implicitly.",
-      "certainty": "SOURCE_INVENTORY_ONLY: hypothesis until exact upstream poll/exec and reference fixture inspected",
-      "proof": null
+      "certainty": "Actual Blender 5.2.2 STL file-handler and MCP/native fixture exactness; bounded context only.",
+      "proof": {
+        "report": "mapping/codex_w2_drop_import_parity_report.json",
+        "report_sha256": "dcc1eec3d9297885544127d90d7ef1c583d46b20b3827af4ce7650ea88273ce4",
+        "case_ids": [
+          "simple",
+          "weld_duplicate",
+          "batch",
+          "existing_name"
+        ],
+        "native_binary_sha256": "6bde38eb7b4bd007b2105adf4d01fbc986e265b21e1b918b1e917ca8ca2d1348",
+        "statuses": [
+          "EXACT_MATCH",
+          "EXACT_MATCH",
+          "EXACT_MATCH",
+          "EXACT_MATCH"
+        ],
+        "declared_route_verified": false,
+        "canonical_path_negative": "PASS (Windows junction into sibling synthetic fixture, outside fixture workspace)"
+      },
+      "next_action": "Coordinator-controlled one-ID promotion and new MCP describe proof; additional formats require actual native decoder and complete validation.",
+      "limits": "Only bounded regular binary STL in canonical workspace; no OS/network/add-ons/external handlers. Validates lexical and canonical paths; concurrent hostile filesystem changes outside scope."
     },
     {
       "id": "wm.grease_pencil_export_pdf",

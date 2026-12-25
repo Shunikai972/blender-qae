@@ -1,0 +1,670 @@
+{
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "passed": 4,
+  "failed": 0,
+  "cases": [
+    {
+      "id": "simple",
+      "functionality": "wm.drop_import_file",
+      "input": {
+        "id": "simple",
+        "existing": [],
+        "params": {
+          "directory": "tests/w2_drop_evjeub8l/simple",
+          "files": [
+            {
+              "name": "Triangle.stl"
+            }
+          ]
+        }
+      },
+      "seed": null,
+      "comparison": "exact imported vertices/faces/names/selection and native guarded undo/redo",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "simple",
+        "status": [
+          "FINISHED"
+        ],
+        "objects": [
+          {
+            "name": "Triangle",
+            "vertices": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                2.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "faces": [
+              [
+                0,
+                1,
+                2
+              ]
+            ],
+            "selected": true
+          }
+        ]
+      },
+      "rust": {
+        "description": {
+          "operator": {
+            "description": "Operator that allows file handlers to receive file drops",
+            "idname": "wm.drop_import_file",
+            "label": "Drop to Import File",
+            "module": "wm",
+            "name": "drop_import_file"
+          },
+          "routed": true,
+          "rust_native_available": false,
+          "status": "UNSUPPORTED"
+        },
+        "id": "simple",
+        "objects": [
+          {
+            "faces": [
+              [
+                0,
+                1,
+                2
+              ]
+            ],
+            "name": "Triangle",
+            "selected": true,
+            "vertices": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                2.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ]
+          }
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"limitations\": \"Binary STL workspace regular files only; no external file handlers\",\n  \"objects\": [\n    {\n      \"faces\": 1,\n      \"id\": 2,\n      \"name\": \"Triangle\",\n      \"vertices\": 3\n    }\n  ],\n  \"op\": \"wm.drop_import_file\",\n  \"selected\": [\n    \"Triangle\"\n  ],\n  \"status\": \"FINISHED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "limitations": "Binary STL workspace regular files only; no external file handlers",
+            "objects": [
+              {
+                "faces": 1,
+                "id": 2,
+                "name": "Triangle",
+                "vertices": 3
+              }
+            ],
+            "op": "wm.drop_import_file",
+            "selected": [
+              "Triangle"
+            ],
+            "status": "FINISHED"
+          }
+        },
+        "unchanged": false,
+        "undo": true
+      },
+      "route_verified": false,
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Binary STL only; no external handlers, no arbitrary file access or mixed formats"
+    },
+    {
+      "id": "weld_duplicate",
+      "functionality": "wm.drop_import_file",
+      "input": {
+        "id": "weld_duplicate",
+        "existing": [],
+        "params": {
+          "directory": "tests/w2_drop_evjeub8l/weld_duplicate",
+          "files": [
+            {
+              "name": "Welded.stl"
+            }
+          ]
+        }
+      },
+      "seed": null,
+      "comparison": "exact imported vertices/faces/names/selection and native guarded undo/redo",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "weld_duplicate",
+        "status": [
+          "FINISHED"
+        ],
+        "objects": [
+          {
+            "name": "Welded",
+            "vertices": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                2.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                2.0,
+                1.0,
+                0.0
+              ],
+              [
+                4.0,
+                4.0,
+                0.0
+              ]
+            ],
+            "faces": [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                1,
+                3,
+                2
+              ]
+            ],
+            "selected": true
+          }
+        ]
+      },
+      "rust": {
+        "description": {
+          "operator": {
+            "description": "Operator that allows file handlers to receive file drops",
+            "idname": "wm.drop_import_file",
+            "label": "Drop to Import File",
+            "module": "wm",
+            "name": "drop_import_file"
+          },
+          "routed": true,
+          "rust_native_available": false,
+          "status": "UNSUPPORTED"
+        },
+        "id": "weld_duplicate",
+        "objects": [
+          {
+            "faces": [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                1,
+                3,
+                2
+              ]
+            ],
+            "name": "Welded",
+            "selected": true,
+            "vertices": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                2.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                2.0,
+                1.0,
+                0.0
+              ],
+              [
+                4.0,
+                4.0,
+                0.0
+              ]
+            ]
+          }
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"limitations\": \"Binary STL workspace regular files only; no external file handlers\",\n  \"objects\": [\n    {\n      \"faces\": 2,\n      \"id\": 2,\n      \"name\": \"Welded\",\n      \"vertices\": 5\n    }\n  ],\n  \"op\": \"wm.drop_import_file\",\n  \"selected\": [\n    \"Welded\"\n  ],\n  \"status\": \"FINISHED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "limitations": "Binary STL workspace regular files only; no external file handlers",
+            "objects": [
+              {
+                "faces": 2,
+                "id": 2,
+                "name": "Welded",
+                "vertices": 5
+              }
+            ],
+            "op": "wm.drop_import_file",
+            "selected": [
+              "Welded"
+            ],
+            "status": "FINISHED"
+          }
+        },
+        "unchanged": false,
+        "undo": true
+      },
+      "route_verified": false,
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Binary STL only; no external handlers, no arbitrary file access or mixed formats"
+    },
+    {
+      "id": "batch",
+      "functionality": "wm.drop_import_file",
+      "input": {
+        "id": "batch",
+        "existing": [],
+        "params": {
+          "directory": "tests/w2_drop_evjeub8l/batch",
+          "files": [
+            {
+              "name": "Alpha.stl"
+            },
+            {
+              "name": "Beta.stl"
+            }
+          ]
+        }
+      },
+      "seed": null,
+      "comparison": "exact imported vertices/faces/names/selection and native guarded undo/redo",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "batch",
+        "status": [
+          "FINISHED"
+        ],
+        "objects": [
+          {
+            "name": "Alpha",
+            "vertices": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                2.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "faces": [
+              [
+                0,
+                1,
+                2
+              ]
+            ],
+            "selected": false
+          },
+          {
+            "name": "Beta",
+            "vertices": [
+              [
+                0.0,
+                0.0,
+                2.0
+              ],
+              [
+                1.0,
+                0.0,
+                2.0
+              ],
+              [
+                0.0,
+                1.0,
+                2.0
+              ]
+            ],
+            "faces": [
+              [
+                0,
+                1,
+                2
+              ]
+            ],
+            "selected": true
+          }
+        ]
+      },
+      "rust": {
+        "description": {
+          "operator": {
+            "description": "Operator that allows file handlers to receive file drops",
+            "idname": "wm.drop_import_file",
+            "label": "Drop to Import File",
+            "module": "wm",
+            "name": "drop_import_file"
+          },
+          "routed": true,
+          "rust_native_available": false,
+          "status": "UNSUPPORTED"
+        },
+        "id": "batch",
+        "objects": [
+          {
+            "faces": [
+              [
+                0,
+                1,
+                2
+              ]
+            ],
+            "name": "Alpha",
+            "selected": false,
+            "vertices": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                2.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ]
+          },
+          {
+            "faces": [
+              [
+                0,
+                1,
+                2
+              ]
+            ],
+            "name": "Beta",
+            "selected": true,
+            "vertices": [
+              [
+                0.0,
+                0.0,
+                2.0
+              ],
+              [
+                1.0,
+                0.0,
+                2.0
+              ],
+              [
+                0.0,
+                1.0,
+                2.0
+              ]
+            ]
+          }
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"limitations\": \"Binary STL workspace regular files only; no external file handlers\",\n  \"objects\": [\n    {\n      \"faces\": 1,\n      \"id\": 2,\n      \"name\": \"Alpha\",\n      \"vertices\": 3\n    },\n    {\n      \"faces\": 1,\n      \"id\": 4,\n      \"name\": \"Beta\",\n      \"vertices\": 3\n    }\n  ],\n  \"op\": \"wm.drop_import_file\",\n  \"selected\": [\n    \"Beta\"\n  ],\n  \"status\": \"FINISHED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "limitations": "Binary STL workspace regular files only; no external file handlers",
+            "objects": [
+              {
+                "faces": 1,
+                "id": 2,
+                "name": "Alpha",
+                "vertices": 3
+              },
+              {
+                "faces": 1,
+                "id": 4,
+                "name": "Beta",
+                "vertices": 3
+              }
+            ],
+            "op": "wm.drop_import_file",
+            "selected": [
+              "Beta"
+            ],
+            "status": "FINISHED"
+          }
+        },
+        "unchanged": false,
+        "undo": true
+      },
+      "route_verified": false,
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Binary STL only; no external handlers, no arbitrary file access or mixed formats"
+    },
+    {
+      "id": "existing_name",
+      "functionality": "wm.drop_import_file",
+      "input": {
+        "id": "existing_name",
+        "existing": [
+          "Triangle"
+        ],
+        "params": {
+          "directory": "tests/w2_drop_evjeub8l/existing_name",
+          "files": [
+            {
+              "name": "Triangle.stl"
+            }
+          ]
+        }
+      },
+      "seed": null,
+      "comparison": "exact imported vertices/faces/names/selection and native guarded undo/redo",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "existing_name",
+        "status": [
+          "FINISHED"
+        ],
+        "objects": [
+          {
+            "name": "Triangle.001",
+            "vertices": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                2.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "faces": [
+              [
+                0,
+                1,
+                2
+              ]
+            ],
+            "selected": true
+          }
+        ]
+      },
+      "rust": {
+        "description": {
+          "operator": {
+            "description": "Operator that allows file handlers to receive file drops",
+            "idname": "wm.drop_import_file",
+            "label": "Drop to Import File",
+            "module": "wm",
+            "name": "drop_import_file"
+          },
+          "routed": true,
+          "rust_native_available": false,
+          "status": "UNSUPPORTED"
+        },
+        "id": "existing_name",
+        "objects": [
+          {
+            "faces": [
+              [
+                0,
+                1,
+                2
+              ]
+            ],
+            "name": "Triangle.001",
+            "selected": true,
+            "vertices": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                2.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ]
+          }
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"limitations\": \"Binary STL workspace regular files only; no external file handlers\",\n  \"objects\": [\n    {\n      \"faces\": 1,\n      \"id\": 4,\n      \"name\": \"Triangle.001\",\n      \"vertices\": 3\n    }\n  ],\n  \"op\": \"wm.drop_import_file\",\n  \"selected\": [\n    \"Triangle.001\"\n  ],\n  \"status\": \"FINISHED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "limitations": "Binary STL workspace regular files only; no external file handlers",
+            "objects": [
+              {
+                "faces": 1,
+                "id": 4,
+                "name": "Triangle.001",
+                "vertices": 3
+              }
+            ],
+            "op": "wm.drop_import_file",
+            "selected": [
+              "Triangle.001"
+            ],
+            "status": "FINISHED"
+          }
+        },
+        "unchanged": false,
+        "undo": true
+      },
+      "route_verified": false,
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Binary STL only; no external handlers, no arbitrary file access or mixed formats"
+    }
+  ],
+  "canonical_path_negative": {
+    "passed": true,
+    "kind": "junction",
+    "response": {
+      "description": {
+        "operator": {
+          "description": "Operator that allows file handlers to receive file drops",
+          "idname": "wm.drop_import_file",
+          "label": "Drop to Import File",
+          "module": "wm",
+          "name": "drop_import_file"
+        },
+        "routed": true,
+        "rust_native_available": false,
+        "status": "UNSUPPORTED"
+      },
+      "id": "canonical_escape",
+      "objects": [],
+      "redo": false,
+      "reply": {
+        "content": [
+          {
+            "text": "ERROR: InvalidInput: Dropped directory escapes workspace or is not directory",
+            "type": "text"
+          }
+        ],
+        "isError": true
+      },
+      "unchanged": true,
+      "undo": false
+    }
+  },
+  "native_binary_sha256": "6bde38eb7b4bd007b2105adf4d01fbc986e265b21e1b918b1e917ca8ca2d1348"
+}

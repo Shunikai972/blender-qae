@@ -530,17 +530,45 @@ pub fn apply_decimate_cluster(mesh: &Mesh, ratio: f64) -> (Mesh, String) {
 }
 
 /// Pure-Rust CSG Boolean (`UNION`, `DIFFERENCE`, `INTERSECTION`) using BSP polygon splitting.
+/// Compatibility wrapper; a failed checked solve is explicitly reported and does
+/// not overwrite caller geometry. Transactional callers must use checked API.
 pub fn apply_boolean_csg(a: &Mesh, b: &Mesh, op: BooleanOp) -> (Mesh, String) {
-    let polys_a = mesh_to_bsp_polys(a);
-    let polys_b = mesh_to_bsp_polys(b);
-    let mut tree_a = BspNode::build(polys_a);
-    let mut tree_b = BspNode::build(polys_b);
+    match apply_boolean_csg_checked(a,b,op){Ok(v)=>v,Err(e)=>(a.clone(),format!("ERROR Boolean CSG: {e}"))}
+}
+#[derive(Clone, Copy, Debug)]
+pub struct BooleanLimits { pub max_depth: usize, pub work_vertices: usize }
+impl Default for BooleanLimits { fn default() -> Self { Self{max_depth:256,work_vertices:16_000_000} } }
+pub fn apply_boolean_csg_checked(a:&Mesh,b:&Mesh,op:BooleanOp)->Result<(Mesh,String),String>{
+    apply_boolean_csg_with_limits(a,b,op,BooleanLimits::default())
+}
+pub fn apply_boolean_csg_with_limits(a:&Mesh,b:&Mesh,op:BooleanOp,limits:BooleanLimits)->Result<(Mesh,String),String>{
+    if limits.max_depth==0||limits.max_depth>384||limits.work_vertices==0||limits.work_vertices>32_000_000{return Err("invalid BSP limits".into())}
+
+    let guard=|m:&Mesh| ->Result<(),String>{
+        if m.vertices.len()>250_000||m.faces.len()>250_000||m.vertices.iter().flatten().any(|v|!v.is_finite())||
+            m.faces.iter().any(|f|f.vertices.len()<3||f.vertices.iter().any(|&v|v as usize>=m.vertices.len())){return Err("invalid or oversized Boolean operand".into())}
+        if !m.faces.is_empty()&&!aether_geometry::TopologyGraph::from_mesh(m).is_watertight_manifold(){return Err("nonmanifold/open Boolean needs explicit surface semantics".into())}
+        Ok(())
+    };
+    guard(a)?;guard(b)?;
+    if a.faces.is_empty()||b.faces.is_empty(){
+        let m=match op{BooleanOp::Union=>if a.faces.is_empty(){b.clone()}else{a.clone()},BooleanOp::Difference=>a.clone(),BooleanOp::Intersection=>Mesh::new("Boolean",vec![],vec![])};
+        return Ok((m,"Boolean trivial empty operand".into()))
+    }
+    let polys_a = mesh_to_bsp_polys(a)?;
+    let mut polys_b = mesh_to_bsp_polys(b)?;
+    let mut materials=a.material_slots.clone();let mut map_b=vec![];
+    for name in &b.material_slots{let idx=if let Some(i)=materials.iter().position(|v|v==name){i}else{materials.push(name.clone());materials.len()-1};map_b.push(idx as u32)}
+    for poly in &mut polys_b{if let Some(&v)=map_b.get(poly.material_index as usize){poly.material_index=v}}
+    let mut budget=BspBudget{work:0,limits};
+    let mut tree_a = BspNode::build(polys_a,&mut budget)?;
+    let mut tree_b = BspNode::build(polys_b,&mut budget)?;
     let out_polys = match op {
         BooleanOp::Union => {
-            tree_a.clip_to(&tree_b);
-            tree_b.clip_to(&tree_a);
+            tree_a.clip_to(&tree_b,&mut budget)?;
+            tree_b.clip_to(&tree_a,&mut budget)?;
             tree_b.invert();
-            tree_b.clip_to(&tree_a);
+            tree_b.clip_to(&tree_a,&mut budget)?;
             tree_b.invert();
             let mut ps = tree_a.all_polys();
             ps.extend(tree_b.all_polys());
@@ -548,26 +576,26 @@ pub fn apply_boolean_csg(a: &Mesh, b: &Mesh, op: BooleanOp) -> (Mesh, String) {
         }
         BooleanOp::Difference => {
             tree_a.invert();
-            tree_a.clip_to(&tree_b);
-            tree_b.clip_to(&tree_a);
+            tree_a.clip_to(&tree_b,&mut budget)?;
+            tree_b.clip_to(&tree_a,&mut budget)?;
             tree_b.invert();
-            tree_b.clip_to(&tree_a);
+            tree_b.clip_to(&tree_a,&mut budget)?;
             tree_b.invert();
             let mut ps = tree_a.all_polys();
             ps.extend(tree_b.all_polys());
-            let mut merged = BspNode::build(ps);
+            let mut merged = BspNode::build(ps,&mut budget)?;
             merged.invert();
             merged.all_polys()
         }
         BooleanOp::Intersection => {
             tree_a.invert();
-            tree_b.clip_to(&tree_a);
+            tree_b.clip_to(&tree_a,&mut budget)?;
             tree_b.invert();
-            tree_a.clip_to(&tree_b);
-            tree_b.clip_to(&tree_a);
+            tree_a.clip_to(&tree_b,&mut budget)?;
+            tree_b.clip_to(&tree_a,&mut budget)?;
             let mut ps = tree_a.all_polys();
             ps.extend(tree_b.all_polys());
-            let mut merged = BspNode::build(ps);
+            let mut merged = BspNode::build(ps,&mut budget)?;
             merged.invert();
             merged.all_polys()
         }
@@ -578,30 +606,45 @@ pub fn apply_boolean_csg(a: &Mesh, b: &Mesh, op: BooleanOp) -> (Mesh, String) {
         if p.verts.len() < 3 { continue; }
         let base = verts.len() as u32;
         for v in p.verts { verts.push(v.to_array()); }
-        faces.push(Face { vertices: (base..base + (verts.len() as u32 - base)).collect(), material_index: 0, smooth: false });
+        faces.push(Face { vertices: (base..base + (verts.len() as u32 - base)).collect(), material_index: p.material_index, smooth:p.smooth });
     }
     let mut bm = BMesh::from_mesh(&Mesh::new("Boolean", verts, faces));
     bm.merge_by_distance(1e-6);
-    (bm.to_mesh(), format!("Boolean CSG {op:?} (BSP)"))
+    let mut result=bm.to_mesh();result.material_slots=materials;
+    conform_boolean_edges(&mut result)?;
+    if !result.faces.is_empty()&&!aether_geometry::TopologyGraph::from_mesh(&result).is_watertight_manifold(){return Err("BSP produced non-manifold output; no partial mesh committed".into())}
+    Ok((result, format!("Boolean CSG {op:?} (checked BSP, not exact Blender Boolean)")))
 }
 
 #[derive(Clone)]
 struct BspPoly {
     verts: Vec<Vec3>,
     plane: Plane,
+    material_index:u32,
+    smooth:bool,
 }
 
-fn mesh_to_bsp_polys(m: &Mesh) -> Vec<BspPoly> {
-    let mut out = Vec::new();
-    for (fi, f) in m.faces.iter().enumerate() {
-        if f.vertices.len() < 3 { continue; }
-        let vs: Vec<Vec3> = f.vertices.iter().map(|&vi| Vec3::from_array(m.vertices[vi as usize])).collect();
-        let n = m.face_normals.get(fi).map(|&a| Vec3::from_array(a)).unwrap_or_else(|| (vs[1] - vs[0]).cross(vs[2] - vs[0]).normalize());
-        if n.length_sq() > 1e-12 {
-            out.push(BspPoly { plane: Plane { point: vs[0], normal: n }, verts: vs });
+fn mesh_to_bsp_polys(m: &Mesh) -> Result<Vec<BspPoly>,String> {
+    let mut out=vec![];
+    for f in &m.faces{
+        let ps:Vec<Vec3>=f.vertices.iter().map(|&v|Vec3::from_array(m.vertices[v as usize])).collect();
+        let k=ps.len();if k>4096||f.vertices.iter().copied().collect::<std::collections::BTreeSet<_>>().len()!=k{return Err("invalid/oversized Boolean polygon".into())}
+        let n=(0..k).fold(Vec3::ZERO,|s,j|s+(ps[j]-ps[0]).cross(ps[(j+1)%k]-ps[0])).try_normalize().ok_or("degenerate Boolean face")?;
+        let scale=ps.iter().map(|&p|p.distance(ps[0])).fold(0.,f64::max);let eps=scale*scale*1e-12;
+        let orient=|a:usize,b:usize,c:usize|(ps[b]-ps[a]).cross(ps[c]-ps[a]).dot(n);
+        let convex=(0..k).all(|j|orient((j+k-1)%k,j,(j+1)%k)>=-eps);
+        let planar=ps.iter().all(|&p|(p-ps[0]).dot(n).abs()<=scale*1e-10);
+        if convex&&planar{let point=ps[0];out.push(BspPoly{verts:ps,plane:Plane{point,normal:n},material_index:f.material_index,smooth:f.smooth});continue}
+        let mut ring:Vec<_>=(0..k).collect();
+        let mut emit=|t:[usize;3]|->Result<(),String>{let [a,b,c]=t.map(|j|ps[j]);let normal=(b-a).cross(c-a).try_normalize().ok_or("degenerate tessellation")?;
+            out.push(BspPoly{verts:vec![a,b,c],plane:Plane{point:a,normal},material_index:f.material_index,smooth:f.smooth});Ok(())};
+        while ring.len()>3{let n=ring.len();let mut found=None;
+            for j in 0..n{let (a,b,c)=(ring[(j+n-1)%n],ring[j],ring[(j+1)%n]);if orient(a,b,c)<=eps{continue}
+                if !ring.iter().any(|&v|v!=a&&v!=b&&v!=c&&orient(a,b,v)>=-eps&&orient(b,c,v)>=-eps&&orient(c,a,v)>=-eps){found=Some((j,[a,b,c]));break}}
+            let Some((j,t))=found else{return Err("Boolean polygon has no valid ear (non-simple or degenerate)".into())};emit(t)?;ring.remove(j);
         }
-    }
-    out
+        emit([ring[0],ring[1],ring[2]])?;
+    }Ok(out)
 }
 
 fn split_poly(plane: Plane, poly: &BspPoly, co_front: &mut Vec<BspPoly>, co_back: &mut Vec<BspPoly>, front: &mut Vec<BspPoly>, back: &mut Vec<BspPoly>) {
@@ -640,12 +683,39 @@ fn split_poly(plane: Plane, poly: &BspPoly, co_front: &mut Vec<BspPoly>, co_back
                     }
                 }
             }
-            if f.len() >= 3 { front.push(BspPoly { verts: f, plane: poly.plane }); }
-            if b.len() >= 3 { back.push(BspPoly { verts: b, plane: poly.plane }); }
+            if f.len() >= 3 { front.push(BspPoly { verts: f, plane: poly.plane,material_index:poly.material_index,smooth:poly.smooth }); }
+            if b.len() >= 3 { back.push(BspPoly { verts: b, plane: poly.plane,material_index:poly.material_index,smooth:poly.smooth }); }
         }
     }
 }
 
+/// Insert any welded on-segment vertex into every adjacent polygon side.
+fn conform_boolean_edges(mesh:&mut Mesh)->Result<(),String>{
+    let p:Vec<_>=mesh.vertices.iter().copied().map(Vec3::from_array).collect();
+    let count=mesh.faces.iter().map(|f|f.vertices.len()).sum::<usize>();
+    if count.checked_mul(p.len()).is_none_or(|x|x>24_000_000){return Err("BSP conformity repair budget".into())}
+    for f in &mut mesh.faces{
+        let old=std::mem::take(&mut f.vertices);let mut ring=vec![];
+        for j in 0..old.len(){let a=old[j];let b=old[(j+1)%old.len()];ring.push(a);
+            let u=p[a as usize];let v=p[b as usize]-u;let l=v.length_sq();if l<1e-20{return Err("BSP degenerate side".into())}
+            let mut candidates=vec![];
+            for(i,&q)in p.iter().enumerate(){if i as u32==a||i as u32==b||old.contains(&(i as u32)){continue}
+                let t=(q-u).dot(v)/l;if t>1e-8&&t<1.-1e-8&&(q-u-v*t).length_sq()<1e-14{candidates.push((t,i as u32));}}
+            candidates.sort_by(|x,y|x.0.total_cmp(&y.0).then(x.1.cmp(&y.1)));ring.extend(candidates.into_iter().map(|c|c.1));
+        }
+        f.vertices=ring;
+    }
+    mesh.edges=aether_geometry::derive_edges_from_faces(&mesh.faces);mesh.recompute_normals();Ok(())
+}
+
+struct BspBudget{work:usize,limits:BooleanLimits}
+impl BspBudget{
+    fn charge(&mut self,polys:&[BspPoly])->Result<(),String>{
+        let vertices=polys.iter().try_fold(0usize,|sum,p|sum.checked_add(p.verts.len())).ok_or("BSP vertex budget overflow")?;
+        self.work=self.work.checked_add(vertices).ok_or("BSP work overflow")?;
+        if vertices>1_000_000||self.work>self.limits.work_vertices{return Err("BSP work/fragment budget exceeded".into())}Ok(())
+    }
+}
 struct BspNode {
     plane: Option<Plane>,
     front: Option<Box<BspNode>>,
@@ -654,13 +724,15 @@ struct BspNode {
 }
 
 impl BspNode {
-    fn build(polys: Vec<BspPoly>) -> Self {
+    fn build(polys: Vec<BspPoly>,budget:&mut BspBudget) -> Result<Self,String> {
         let mut node = Self { plane: None, front: None, back: None, polys: Vec::new() };
-        node.add_polys(polys, 0);
-        node
+        node.add_polys(polys, 0,budget)?;
+        Ok(node)
     }
-    fn add_polys(&mut self, polys: Vec<BspPoly>, depth: usize) {
-        if polys.is_empty() || depth > 48 { return; }
+    fn add_polys(&mut self, polys: Vec<BspPoly>, depth: usize,budget:&mut BspBudget)->Result<(),String> {
+        if polys.is_empty(){return Ok(())}
+        if depth>budget.limits.max_depth{return Err("BSP depth budget exceeded: no polygons discarded".into())}
+        budget.charge(&polys)?;
         if self.plane.is_none() { self.plane = Some(polys[0].plane); }
         let plane = self.plane.unwrap();
         let mut front = Vec::new();
@@ -674,12 +746,13 @@ impl BspNode {
         }
         if !front.is_empty() {
             if self.front.is_none() { self.front = Some(Box::new(Self { plane: None, front: None, back: None, polys: Vec::new() })); }
-            self.front.as_mut().unwrap().add_polys(front, depth + 1);
+            self.front.as_mut().unwrap().add_polys(front, depth + 1,budget)?;
         }
         if !back.is_empty() {
             if self.back.is_none() { self.back = Some(Box::new(Self { plane: None, front: None, back: None, polys: Vec::new() })); }
-            self.back.as_mut().unwrap().add_polys(back, depth + 1);
+            self.back.as_mut().unwrap().add_polys(back, depth + 1,budget)?;
         }
+        Ok(())
     }
     fn invert(&mut self) {
         for p in &mut self.polys { p.verts.reverse(); p.plane.normal = -p.plane.normal; }
@@ -688,8 +761,9 @@ impl BspNode {
         if let Some(ref mut b) = self.back { b.invert(); }
         std::mem::swap(&mut self.front, &mut self.back);
     }
-    fn clip_polys(&self, polys: &[BspPoly]) -> Vec<BspPoly> {
-        let Some(plane) = self.plane else { return polys.to_vec() };
+    fn clip_polys(&self, polys: &[BspPoly],budget:&mut BspBudget) -> Result<Vec<BspPoly>,String> {
+        budget.charge(polys)?;
+        let Some(plane) = self.plane else { return Ok(polys.to_vec()) };
         let mut front = Vec::new();
         let mut back = Vec::new();
         for p in polys {
@@ -699,15 +773,17 @@ impl BspNode {
             front.extend(co_f);
             back.extend(co_b);
         }
-        if let Some(ref f) = self.front { front = f.clip_polys(&front); }
-        if let Some(ref b) = self.back { back = b.clip_polys(&back); } else { back.clear(); }
+        if let Some(ref f) = self.front { front = f.clip_polys(&front,budget)?; }
+        if let Some(ref b) = self.back { back = b.clip_polys(&back,budget)?; } else { back.clear(); }
         front.extend(back);
-        front
+        budget.charge(&front)?;
+        Ok(front)
     }
-    fn clip_to(&mut self, other: &BspNode) {
-        self.polys = other.clip_polys(&self.polys);
-        if let Some(ref mut f) = self.front { f.clip_to(other); }
-        if let Some(ref mut b) = self.back { b.clip_to(other); }
+    fn clip_to(&mut self, other: &BspNode,budget:&mut BspBudget)->Result<(),String> {
+        self.polys = other.clip_polys(&self.polys,budget)?;
+        if let Some(ref mut f) = self.front { f.clip_to(other,budget)?; }
+        if let Some(ref mut b) = self.back { b.clip_to(other,budget)?; }
+        Ok(())
     }
     fn all_polys(&self) -> Vec<BspPoly> {
         let mut out = self.polys.clone();

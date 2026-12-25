@@ -114,6 +114,8 @@ pub struct Wave151State {
     pub ui_active_item: Option<String>,
     pub ui_view_scroll: i64,
     pub translation_reloads: usize,
+    #[serde(skip)]
+    pub w2_drop_history: crate::ops_codex_w2_drop::DropHistory,
 }
 
 impl Default for Wave151State {
@@ -169,6 +171,7 @@ impl Default for Wave151State {
             ui_active_item: None,
             ui_view_scroll: 0,
             translation_reloads: 0,
+            w2_drop_history: Default::default(),
         }
     }
 }

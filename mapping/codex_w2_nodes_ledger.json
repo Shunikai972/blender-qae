@@ -10,14 +10,15 @@
       "UNTESTED": 83
     },
     "FUNCTION": {
-      "UNTESTED": 55
+      "UNTESTED": 37,
+      "PARTIAL": 18
     },
     "GENERAL": {
       "UNTESTED": 1
     },
     "GEOMETRY": {
-      "PARTIAL": 54,
-      "UNTESTED": 203,
+      "PARTIAL": 59,
+      "UNTESTED": 198,
       "CONTEXT_REQUIRED": 9
     },
     "INTERNAL": {
@@ -973,20 +974,272 @@
     {
       "bl_idname": "FunctionNodeBitMath",
       "category": "FUNCTION",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "owner": "A3",
       "prior_geometry_scope_status": null,
-      "prior_evidence": [],
-      "next_experiment": "Create graph with real input/output connections and nondefault parameters; compare complete actual output against native API."
+      "prior_evidence": [
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bit.AND",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bit.OR",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bit.XOR",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bit.NOT",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bit.SHIFT.-31",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bit.SHIFT.-5",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bit.SHIFT.0",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bit.SHIFT.9",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bit.SHIFT.31",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bit.ROTATE.-31",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bit.ROTATE.-5",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bit.ROTATE.0",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bit.ROTATE.9",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bit.ROTATE.31",
+          "status": "EXACT_MATCH"
+        }
+      ],
+      "next_experiment": "Test additional modes, socket/domain types and degenerate cases; current tests cover cited cases only."
     },
     {
       "bl_idname": "FunctionNodeBooleanMath",
       "category": "FUNCTION",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "owner": "A3",
       "prior_geometry_scope_status": null,
-      "prior_evidence": [],
-      "next_experiment": "Create graph with real input/output connections and nondefault parameters; compare complete actual output against native API."
+      "prior_evidence": [
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bool.AND.False.False",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bool.AND.False.True",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bool.AND.True.False",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bool.AND.True.True",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bool.OR.False.False",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bool.OR.False.True",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bool.OR.True.False",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bool.OR.True.True",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bool.NOT.False.False",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bool.NOT.False.True",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bool.NOT.True.False",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bool.NOT.True.True",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bool.NAND.False.False",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bool.NAND.False.True",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bool.NAND.True.False",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bool.NAND.True.True",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bool.NOR.False.False",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bool.NOR.False.True",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bool.NOR.True.False",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bool.NOR.True.True",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bool.XNOR.False.False",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bool.XNOR.False.True",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bool.XNOR.True.False",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bool.XNOR.True.True",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bool.XOR.False.False",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bool.XOR.False.True",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bool.XOR.True.False",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bool.XOR.True.True",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bool.IMPLY.False.False",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bool.IMPLY.False.True",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bool.IMPLY.True.False",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bool.IMPLY.True.True",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bool.NIMPLY.False.False",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bool.NIMPLY.False.True",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bool.NIMPLY.True.False",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "bool.NIMPLY.True.True",
+          "status": "EXACT_MATCH"
+        }
+      ],
+      "next_experiment": "Test additional modes, socket/domain types and degenerate cases; current tests cover cited cases only."
     },
     {
       "bl_idname": "FunctionNodeCombineColor",
@@ -1018,11 +1271,232 @@
     {
       "bl_idname": "FunctionNodeCompare",
       "category": "FUNCTION",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "owner": "A3",
       "prior_geometry_scope_status": null,
-      "prior_evidence": [],
-      "next_experiment": "Create graph with real input/output connections and nondefault parameters; compare complete actual output against native API."
+      "prior_evidence": [
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.FLOAT.ELEMENT.LESS_THAN",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.FLOAT.ELEMENT.LESS_EQUAL",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.FLOAT.ELEMENT.GREATER_THAN",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.FLOAT.ELEMENT.GREATER_EQUAL",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.FLOAT.ELEMENT.EQUAL",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.FLOAT.ELEMENT.NOT_EQUAL",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.INT.ELEMENT.LESS_THAN",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.INT.ELEMENT.LESS_EQUAL",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.INT.ELEMENT.GREATER_THAN",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.INT.ELEMENT.GREATER_EQUAL",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.INT.ELEMENT.EQUAL",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.INT.ELEMENT.NOT_EQUAL",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.VECTOR.ELEMENT.LESS_THAN",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.VECTOR.LENGTH.LESS_THAN",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.VECTOR.AVERAGE.LESS_THAN",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.VECTOR.DOT_PRODUCT.LESS_THAN",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.VECTOR.DIRECTION.LESS_THAN",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.VECTOR.ELEMENT.LESS_EQUAL",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.VECTOR.LENGTH.LESS_EQUAL",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.VECTOR.AVERAGE.LESS_EQUAL",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.VECTOR.DOT_PRODUCT.LESS_EQUAL",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.VECTOR.DIRECTION.LESS_EQUAL",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.VECTOR.ELEMENT.GREATER_THAN",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.VECTOR.LENGTH.GREATER_THAN",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.VECTOR.AVERAGE.GREATER_THAN",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.VECTOR.DOT_PRODUCT.GREATER_THAN",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.VECTOR.DIRECTION.GREATER_THAN",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.VECTOR.ELEMENT.GREATER_EQUAL",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.VECTOR.LENGTH.GREATER_EQUAL",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.VECTOR.AVERAGE.GREATER_EQUAL",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.VECTOR.DOT_PRODUCT.GREATER_EQUAL",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.VECTOR.DIRECTION.GREATER_EQUAL",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.VECTOR.ELEMENT.EQUAL",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.VECTOR.LENGTH.EQUAL",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.VECTOR.AVERAGE.EQUAL",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.VECTOR.DOT_PRODUCT.EQUAL",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.VECTOR.DIRECTION.EQUAL",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.VECTOR.ELEMENT.NOT_EQUAL",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.VECTOR.LENGTH.NOT_EQUAL",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.VECTOR.AVERAGE.NOT_EQUAL",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.VECTOR.DOT_PRODUCT.NOT_EQUAL",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.VECTOR.DIRECTION.NOT_EQUAL",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.string.EQUAL",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "compare.string.NOT_EQUAL",
+          "status": "EXACT_MATCH"
+        }
+      ],
+      "next_experiment": "Test additional modes, socket/domain types and degenerate cases; current tests cover cited cases only."
     },
     {
       "bl_idname": "FunctionNodeEulerToRotation",
@@ -1036,20 +1510,102 @@
     {
       "bl_idname": "FunctionNodeFindInString",
       "category": "FUNCTION",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "owner": "A3",
       "prior_geometry_scope_status": null,
-      "prior_evidence": [],
-      "next_experiment": "Create graph with real input/output connections and nondefault parameters; compare complete actual output against native API."
+      "prior_evidence": [
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "string.find.first",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "string.find.last",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "string.find.count",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "string.find.missing",
+          "status": "EXACT_MATCH"
+        }
+      ],
+      "next_experiment": "Test additional modes, socket/domain types and degenerate cases; current tests cover cited cases only."
     },
     {
       "bl_idname": "FunctionNodeFloatToInt",
       "category": "FUNCTION",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "owner": "A3",
       "prior_geometry_scope_status": null,
-      "prior_evidence": [],
-      "next_experiment": "Create graph with real input/output connections and nondefault parameters; compare complete actual output against native API."
+      "prior_evidence": [
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "float_to_int.ROUND.-1.5",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "float_to_int.ROUND.-0.75",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "float_to_int.ROUND.1.5",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "float_to_int.FLOOR.-1.5",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "float_to_int.FLOOR.-0.75",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "float_to_int.FLOOR.1.5",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "float_to_int.CEILING.-1.5",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "float_to_int.CEILING.-0.75",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "float_to_int.CEILING.1.5",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "float_to_int.TRUNCATE.-1.5",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "float_to_int.TRUNCATE.-0.75",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "float_to_int.TRUNCATE.1.5",
+          "status": "EXACT_MATCH"
+        }
+      ],
+      "next_experiment": "Test additional modes, socket/domain types and degenerate cases; current tests cover cited cases only."
     },
     {
       "bl_idname": "FunctionNodeFormatString",
@@ -1063,11 +1619,52 @@
     {
       "bl_idname": "FunctionNodeHashValue",
       "category": "FUNCTION",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "owner": "A3",
       "prior_geometry_scope_status": null,
-      "prior_evidence": [],
-      "next_experiment": "Create graph with real input/output connections and nondefault parameters; compare complete actual output against native API."
+      "prior_evidence": [
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "hash.FLOAT.0",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "hash.FLOAT.-21",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "hash.INT.0",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "hash.INT.-21",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "hash.VECTOR.0",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "hash.VECTOR.-21",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "hash.STRING.0",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "hash.STRING.-21",
+          "status": "EXACT_MATCH"
+        }
+      ],
+      "next_experiment": "Test additional modes, socket/domain types and degenerate cases; current tests cover cited cases only."
     },
     {
       "bl_idname": "FunctionNodeInputBool",
@@ -1153,11 +1750,222 @@
     {
       "bl_idname": "FunctionNodeIntegerMath",
       "category": "FUNCTION",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "owner": "A3",
       "prior_geometry_scope_status": null,
-      "prior_evidence": [],
-      "next_experiment": "Create graph with real input/output connections and nondefault parameters; compare complete actual output against native API."
+      "prior_evidence": [
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.ADD.0",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.ADD.1",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.SUBTRACT.0",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.SUBTRACT.1",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.MULTIPLY.0",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.MULTIPLY.1",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.DIVIDE.0",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.DIVIDE.1",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.MULTIPLY_ADD.0",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.MULTIPLY_ADD.1",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.ABSOLUTE.0",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.ABSOLUTE.1",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.NEGATE.0",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.NEGATE.1",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.POWER.0",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.POWER.1",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.MINIMUM.0",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.MINIMUM.1",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.MAXIMUM.0",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.MAXIMUM.1",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.SIGN.0",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.SIGN.1",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.DIVIDE_ROUND.0",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.DIVIDE_ROUND.1",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.DIVIDE_FLOOR.0",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.DIVIDE_FLOOR.1",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.DIVIDE_CEIL.0",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.DIVIDE_CEIL.1",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.FLOORED_MODULO.0",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.FLOORED_MODULO.1",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.MODULO.0",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.MODULO.1",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.GCD.0",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.GCD.1",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.LCM.0",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.LCM.1",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.zero.DIVIDE",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.zero.DIVIDE_ROUND",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.zero.DIVIDE_FLOOR",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.zero.DIVIDE_CEIL",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.zero.FLOORED_MODULO",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "int.zero.MODULO",
+          "status": "EXACT_MATCH"
+        }
+      ],
+      "next_experiment": "Test additional modes, socket/domain types and degenerate cases; current tests cover cited cases only."
     },
     {
       "bl_idname": "FunctionNodeInvertMatrix",
@@ -1180,11 +1988,27 @@
     {
       "bl_idname": "FunctionNodeMatchString",
       "category": "FUNCTION",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "owner": "A3",
       "prior_geometry_scope_status": null,
-      "prior_evidence": [],
-      "next_experiment": "Create graph with real input/output connections and nondefault parameters; compare complete actual output against native API."
+      "prior_evidence": [
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "string.match.start",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "string.match.end",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "string.match.contains",
+          "status": "EXACT_MATCH"
+        }
+      ],
+      "next_experiment": "Test additional modes, socket/domain types and degenerate cases; current tests cover cited cases only."
     },
     {
       "bl_idname": "FunctionNodeMatrixDeterminant",
@@ -1234,29 +2058,107 @@
     {
       "bl_idname": "FunctionNodeRandomValue",
       "category": "FUNCTION",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "owner": "A3",
       "prior_geometry_scope_status": null,
-      "prior_evidence": [],
-      "next_experiment": "Create graph with real input/output connections and nondefault parameters; compare complete actual output against native API."
+      "prior_evidence": [
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "random.FLOAT.0.0",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "random.FLOAT.-19.1234",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "random.FLOAT.140.-6",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "random.INT.0.0",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "random.INT.-19.1234",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "random.INT.140.-6",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "random.BOOLEAN.0.0",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "random.BOOLEAN.-19.1234",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "random.BOOLEAN.140.-6",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "random.FLOAT_VECTOR.0.0",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "random.FLOAT_VECTOR.-19.1234",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "random.FLOAT_VECTOR.140.-6",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "random.int.full",
+          "status": "EXACT_MATCH"
+        }
+      ],
+      "next_experiment": "Test additional modes, socket/domain types and degenerate cases; current tests cover cited cases only."
     },
     {
       "bl_idname": "FunctionNodeReplaceString",
       "category": "FUNCTION",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "owner": "A3",
       "prior_geometry_scope_status": null,
-      "prior_evidence": [],
-      "next_experiment": "Create graph with real input/output connections and nondefault parameters; compare complete actual output against native API."
+      "prior_evidence": [
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "string.replace",
+          "status": "EXACT_MATCH"
+        }
+      ],
+      "next_experiment": "Test additional modes, socket/domain types and degenerate cases; current tests cover cited cases only."
     },
     {
       "bl_idname": "FunctionNodeReverseString",
       "category": "FUNCTION",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "owner": "A3",
       "prior_geometry_scope_status": null,
-      "prior_evidence": [],
-      "next_experiment": "Create graph with real input/output connections and nondefault parameters; compare complete actual output against native API."
+      "prior_evidence": [
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "string.reverse.unicode",
+          "status": "EXACT_MATCH"
+        }
+      ],
+      "next_experiment": "Test additional modes, socket/domain types and degenerate cases; current tests cover cited cases only."
     },
     {
       "bl_idname": "FunctionNodeRotateEuler",
@@ -1342,47 +2244,147 @@
     {
       "bl_idname": "FunctionNodeSetStringCase",
       "category": "FUNCTION",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "owner": "A3",
       "prior_geometry_scope_status": null,
-      "prior_evidence": [],
-      "next_experiment": "Create graph with real input/output connections and nondefault parameters; compare complete actual output against native API."
+      "prior_evidence": [
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "string.case.lower",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "string.case.upper",
+          "status": "EXACT_MATCH"
+        }
+      ],
+      "next_experiment": "Test additional modes, socket/domain types and degenerate cases; current tests cover cited cases only."
     },
     {
       "bl_idname": "FunctionNodeSliceString",
       "category": "FUNCTION",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "owner": "A3",
       "prior_geometry_scope_status": null,
-      "prior_evidence": [],
-      "next_experiment": "Create graph with real input/output connections and nondefault parameters; compare complete actual output against native API."
+      "prior_evidence": [
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "string.slice",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "string.slice.negative",
+          "status": "EXACT_MATCH"
+        }
+      ],
+      "next_experiment": "Test additional modes, socket/domain types and degenerate cases; current tests cover cited cases only."
     },
     {
       "bl_idname": "FunctionNodeSplitString",
       "category": "FUNCTION",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "owner": "A3",
       "prior_geometry_scope_status": null,
-      "prior_evidence": [],
-      "next_experiment": "Create graph with real input/output connections and nondefault parameters; compare complete actual output against native API."
+      "prior_evidence": [
+        {
+          "report": "codex_w2_lists_parity_report.json",
+          "case": "split.empty_items",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_lists_parity_report.json",
+          "case": "split.empty_input",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_lists_parity_report.json",
+          "case": "split.empty_separator",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_lists_parity_report.json",
+          "case": "split.multichar",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_lists_parity_report.json",
+          "case": "filter.False",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_lists_parity_report.json",
+          "case": "filter.True",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_lists_parity_report.json",
+          "case": "sort.False.False",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_lists_parity_report.json",
+          "case": "sort.True.False",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_lists_parity_report.json",
+          "case": "sort.True.True",
+          "status": "EXACT_MATCH"
+        }
+      ],
+      "next_experiment": "Test additional modes, socket/domain types and degenerate cases; current tests cover cited cases only."
     },
     {
       "bl_idname": "FunctionNodeStringLength",
       "category": "FUNCTION",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "owner": "A3",
       "prior_geometry_scope_status": null,
-      "prior_evidence": [],
-      "next_experiment": "Create graph with real input/output connections and nondefault parameters; compare complete actual output against native API."
+      "prior_evidence": [
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "string.length.unicode",
+          "status": "EXACT_MATCH"
+        }
+      ],
+      "next_experiment": "Test additional modes, socket/domain types and degenerate cases; current tests cover cited cases only."
     },
     {
       "bl_idname": "FunctionNodeStringToValue",
       "category": "FUNCTION",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "owner": "A3",
       "prior_geometry_scope_status": null,
-      "prior_evidence": [],
-      "next_experiment": "Create graph with real input/output connections and nondefault parameters; compare complete actual output against native API."
+      "prior_evidence": [
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "string.parse.int",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "string.parse.int.len",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "string.parse.float",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "string.parse.float.len",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "string.parse.invalid",
+          "status": "EXACT_MATCH"
+        }
+      ],
+      "next_experiment": "Test additional modes, socket/domain types and degenerate cases; current tests cover cited cases only."
     },
     {
       "bl_idname": "FunctionNodeTransformDirection",
@@ -1414,20 +2416,47 @@
     {
       "bl_idname": "FunctionNodeTrimString",
       "category": "FUNCTION",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "owner": "A3",
       "prior_geometry_scope_status": null,
-      "prior_evidence": [],
-      "next_experiment": "Create graph with real input/output connections and nondefault parameters; compare complete actual output against native API."
+      "prior_evidence": [
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "string.trim.both",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "string.trim.end",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "string.trim.all",
+          "status": "EXACT_MATCH"
+        }
+      ],
+      "next_experiment": "Test additional modes, socket/domain types and degenerate cases; current tests cover cited cases only."
     },
     {
       "bl_idname": "FunctionNodeValueToString",
       "category": "FUNCTION",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "owner": "A3",
       "prior_geometry_scope_status": null,
-      "prior_evidence": [],
-      "next_experiment": "Create graph with real input/output connections and nondefault parameters; compare complete actual output against native API."
+      "prior_evidence": [
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "string.to.int.hex",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r4_parity_report.json",
+          "case": "string.to.float",
+          "status": "EXACT_MATCH"
+        }
+      ],
+      "next_experiment": "Test additional modes, socket/domain types and degenerate cases; current tests cover cited cases only."
     },
     {
       "bl_idname": "GeometryNodeAccumulateField",
@@ -3780,11 +4809,22 @@
     {
       "bl_idname": "GeometryNodeFieldToList",
       "category": "GEOMETRY",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "owner": "A3",
       "prior_geometry_scope_status": null,
-      "prior_evidence": [],
-      "next_experiment": "Create graph with real input/output connections and nondefault parameters; compare complete actual output against native API."
+      "prior_evidence": [
+        {
+          "report": "codex_w2_lists_parity_report.json",
+          "case": "field.index",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_lists_parity_report.json",
+          "case": "field.constant",
+          "status": "EXACT_MATCH"
+        }
+      ],
+      "next_experiment": "Test additional modes, socket/domain types and degenerate cases; current tests cover cited cases only."
     },
     {
       "bl_idname": "GeometryNodeFieldVariance",
@@ -3816,11 +4856,22 @@
     {
       "bl_idname": "GeometryNodeFilterList",
       "category": "GEOMETRY",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "owner": "A3",
       "prior_geometry_scope_status": null,
-      "prior_evidence": [],
-      "next_experiment": "Create graph with real input/output connections and nondefault parameters; compare complete actual output against native API."
+      "prior_evidence": [
+        {
+          "report": "codex_w2_lists_parity_report.json",
+          "case": "filter.False",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_lists_parity_report.json",
+          "case": "filter.True",
+          "status": "EXACT_MATCH"
+        }
+      ],
+      "next_experiment": "Test additional modes, socket/domain types and degenerate cases; current tests cover cited cases only."
     },
     {
       "bl_idname": "GeometryNodeFlipFaces",
@@ -4824,20 +5875,132 @@
     {
       "bl_idname": "GeometryNodeListGetItem",
       "category": "GEOMETRY",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "owner": "A3",
       "prior_geometry_scope_status": null,
-      "prior_evidence": [],
-      "next_experiment": "Create graph with real input/output connections and nondefault parameters; compare complete actual output against native API."
+      "prior_evidence": [
+        {
+          "report": "codex_w2_lists_parity_report.json",
+          "case": "split.empty_items",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_lists_parity_report.json",
+          "case": "split.empty_input",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_lists_parity_report.json",
+          "case": "split.empty_separator",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_lists_parity_report.json",
+          "case": "split.multichar",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_lists_parity_report.json",
+          "case": "filter.False",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_lists_parity_report.json",
+          "case": "filter.True",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_lists_parity_report.json",
+          "case": "sort.False.False",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_lists_parity_report.json",
+          "case": "sort.True.False",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_lists_parity_report.json",
+          "case": "sort.True.True",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_lists_parity_report.json",
+          "case": "field.index",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_lists_parity_report.json",
+          "case": "field.constant",
+          "status": "EXACT_MATCH"
+        }
+      ],
+      "next_experiment": "Test additional modes, socket/domain types and degenerate cases; current tests cover cited cases only."
     },
     {
       "bl_idname": "GeometryNodeListLength",
       "category": "GEOMETRY",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "owner": "A3",
       "prior_geometry_scope_status": null,
-      "prior_evidence": [],
-      "next_experiment": "Create graph with real input/output connections and nondefault parameters; compare complete actual output against native API."
+      "prior_evidence": [
+        {
+          "report": "codex_w2_lists_parity_report.json",
+          "case": "split.empty_items",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_lists_parity_report.json",
+          "case": "split.empty_input",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_lists_parity_report.json",
+          "case": "split.empty_separator",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_lists_parity_report.json",
+          "case": "split.multichar",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_lists_parity_report.json",
+          "case": "filter.False",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_lists_parity_report.json",
+          "case": "filter.True",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_lists_parity_report.json",
+          "case": "sort.False.False",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_lists_parity_report.json",
+          "case": "sort.True.False",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_lists_parity_report.json",
+          "case": "sort.True.True",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_lists_parity_report.json",
+          "case": "field.index",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_lists_parity_report.json",
+          "case": "field.constant",
+          "status": "EXACT_MATCH"
+        }
+      ],
+      "next_experiment": "Test additional modes, socket/domain types and degenerate cases; current tests cover cited cases only."
     },
     {
       "bl_idname": "GeometryNodeMaterialSelection",
@@ -4944,6 +6107,46 @@
           "report": "codex_nodes_parity_report.json",
           "case": "MeshBoolean",
           "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_boolean_regression_report.json",
+          "case": "boolean_union_disjoint_exact",
+          "status": "QUALITY_COMPARISON"
+        },
+        {
+          "report": "codex_w2_boolean_regression_report.json",
+          "case": "boolean_intersect_disjoint_exact",
+          "status": "QUALITY_COMPARISON"
+        },
+        {
+          "report": "codex_w2_boolean_regression_report.json",
+          "case": "boolean_difference_coplanar_exact",
+          "status": "QUALITY_COMPARISON"
+        },
+        {
+          "report": "codex_w2_boolean_regression_report.json",
+          "case": "boolean_intersect_offset_exact",
+          "status": "QUALITY_COMPARISON"
+        },
+        {
+          "report": "codex_w2_boolean_regression_report.json",
+          "case": "boolean_union_touching_exact",
+          "status": "QUALITY_COMPARISON"
+        },
+        {
+          "report": "codex_w2_boolean_regression_report.json",
+          "case": "boolean_intersect_concave_exact",
+          "status": "QUALITY_COMPARISON"
+        },
+        {
+          "report": "codex_w2_boolean_regression_report.json",
+          "case": "boolean_intersect_offset_float",
+          "status": "QUALITY_COMPARISON"
+        },
+        {
+          "report": "codex_w2_boolean_regression_report.json",
+          "case": "boolean_intersect_offset_manifold",
+          "status": "QUALITY_COMPARISON"
         }
       ],
       "next_experiment": "Test additional modes, socket/domain types and degenerate cases; current tests cover cited cases only."
@@ -6778,11 +7981,27 @@
     {
       "bl_idname": "GeometryNodeSortList",
       "category": "GEOMETRY",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "owner": "A3",
       "prior_geometry_scope_status": null,
-      "prior_evidence": [],
-      "next_experiment": "Create graph with real input/output connections and nondefault parameters; compare complete actual output against native API."
+      "prior_evidence": [
+        {
+          "report": "codex_w2_lists_parity_report.json",
+          "case": "sort.False.False",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_lists_parity_report.json",
+          "case": "sort.True.False",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_lists_parity_report.json",
+          "case": "sort.True.True",
+          "status": "EXACT_MATCH"
+        }
+      ],
+      "next_experiment": "Test additional modes, socket/domain types and degenerate cases; current tests cover cited cases only."
     },
     {
       "bl_idname": "GeometryNodeSplineLength",

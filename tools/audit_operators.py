@@ -205,9 +205,9 @@ def main():
         labels.pop(name, None)
     # No writable non-local brush asset and restore provenance in the native scene IR.
     unsupported.add("brush.asset_revert")
-    # W2 VSE exact explicit-context fixtures; promotion does not imply full UI parity.
+    # W2 editor exact explicit-context fixtures; promotion does not imply full UI parity.
     w2_timeline_verified = {"sequencer.duplicate_move", "sequencer.duplicate_move_linked",
-                            "sequencer.select_handles"}
+                            "sequencer.select_handles", "clip.track_settings_to_track"}
     routed |= w2_timeline_verified
     described |= w2_timeline_verified
     unsupported -= w2_timeline_verified

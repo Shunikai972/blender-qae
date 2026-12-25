@@ -55,6 +55,9 @@ pub mod ops_codex_w2_timeline;
 pub mod ops_codex_w2_rna;
 pub mod ops_codex_w2_selection;
 pub mod ops_codex_w2_clip;
+pub mod ops_codex_w2_frame;
+pub mod ops_codex_w2_drop;
+mod ops_codex_w2_boolean;
 mod ops_wave98_uv;
 mod route_index;
 
@@ -237,27 +240,30 @@ impl AetherEngine {
                     json!({ "scene_name": self.scene.name, "object_count": objs.len(), "objects": objs }),
                 )).unwrap())
             }
+            "scene.evaluate_frame" => ops_codex_w2_frame::execute(self, args),
             "scene.inspect" => {
-                self.scene.refresh_spatial_semantics(1e-4);
+                self.scene.refresh_spatial_semantics_checked(1e-4)?;
                 let objs: Vec<Value> = self
                     .scene
                     .objects
                     .values()
                     .map(|o| {
-                        let (eval_w, notes) = o.evaluate_world_mesh();
+                        let (eval_w, notes) = self.scene.evaluate_object_world_mesh(o.id)?;
+                        let matrix = self.scene.object_world_matrix(o.id)?;
                         let b = eval_w.bounds();
-                        json!({
+                        Ok(json!({
                             "id": o.id.to_string(),
                             "name": o.name,
                             "location": o.transform.location,
+                            "world_location_m": [matrix.m[0][3], matrix.m[1][3], matrix.m[2][3]],
                             "modifiers": o.modifiers.iter().map(|m| &m.name).collect::<Vec<_>>(),
                             "source_counts": { "v": o.source_mesh.vertices.len(), "e": o.source_mesh.edges.len(), "f": o.source_mesh.faces.len() },
                             "evaluated_counts": { "v": eval_w.vertices.len(), "e": eval_w.edges.len(), "f": eval_w.faces.len() },
                             "dimensions_m": b.size().to_array(),
                             "evaluation_notes": notes,
-                        })
+                        }))
                     })
-                    .collect();
+                    .collect::<Result<_,AetherError>>()?;
                 Ok(serde_json::to_value(ResponseEnvelope::new(
                     self.meta(None, RepresentationStage::Evaluated, "scene_inspect", Certainty::Exact, 0.0, "rust_native"),
                     json!({
@@ -1415,7 +1421,7 @@ impl AetherEngine {
                         | "mesh.knife_bisect"
                         | "render.opengl"
                         | "render.render"
-                ) || ops_wave56::supports_operator(op.idname.as_str()) || ops_wave58::supports_operator(op.idname.as_str()) || ops_wave59::supports_operator(op.idname.as_str()) || ops_wave61::supports_operator(op.idname.as_str()) || ops_wave62::supports_operator(op.idname.as_str()) || ops_wave82::supports_operator(&idname) || ops_wave84::supports_operator(&idname) || ops_wave85::supports_operator(&idname) || ops_wave85::is_verified_wave96(&idname) || ops_wave85::is_verified_wave97(&idname) || ops_wave98::supports_operator(&idname) || ops_wave134::supports_operator(&idname) || ops_wave136::supports_operator(&idname) || ops_wave139::supports_operator(&idname) || ops_wave140::supports_operator(&idname) || ops_wave142::supports_operator(&idname) || ops_wave143::supports_operator(&idname) || ops_wave145::supports_operator(&idname) || ops_wave147::supports_operator(&idname) || ops_wave148::supports_operator(&idname) || ops_wave149::supports_operator(&idname) || ops_wave150::supports_operator(&idname) || ops_wave151::supports_operator(&idname) || ops_wave152::supports_operator(&idname) || ops_wave153::supports_operator(&idname) || ops_wave162::supports_operator(&idname) || ops_wave163::supports_operator(&idname) || ops_codex_advanced::supports_operator(&idname) || ops_codex_w2_timeline::supports_operator(&idname);
+                ) || ops_wave56::supports_operator(op.idname.as_str()) || ops_wave58::supports_operator(op.idname.as_str()) || ops_wave59::supports_operator(op.idname.as_str()) || ops_wave61::supports_operator(op.idname.as_str()) || ops_wave62::supports_operator(op.idname.as_str()) || ops_wave82::supports_operator(&idname) || ops_wave84::supports_operator(&idname) || ops_wave85::supports_operator(&idname) || ops_wave85::is_verified_wave96(&idname) || ops_wave85::is_verified_wave97(&idname) || ops_wave98::supports_operator(&idname) || ops_wave134::supports_operator(&idname) || ops_wave136::supports_operator(&idname) || ops_wave139::supports_operator(&idname) || ops_wave140::supports_operator(&idname) || ops_wave142::supports_operator(&idname) || ops_wave143::supports_operator(&idname) || ops_wave145::supports_operator(&idname) || ops_wave147::supports_operator(&idname) || ops_wave148::supports_operator(&idname) || ops_wave149::supports_operator(&idname) || ops_wave150::supports_operator(&idname) || ops_wave151::supports_operator(&idname) || ops_wave152::supports_operator(&idname) || ops_wave153::supports_operator(&idname) || ops_wave162::supports_operator(&idname) || ops_wave163::supports_operator(&idname) || ops_codex_advanced::supports_operator(&idname) || ops_codex_w2_timeline::supports_operator(&idname) || ops_codex_w2_clip::supports_operator(&idname);
                 let extra = route_index::EXTRA;
                 let label = extra.binary_search_by_key(&idname.as_str(), |&(name, _)| name)
                     .ok().map(|i| extra[i].1);
@@ -1433,6 +1439,9 @@ impl AetherEngine {
             "operator.execute" => {
                 let idname = req_str(args, "idname")?;
                 let params = args.get("params").cloned().unwrap_or_else(|| json!({}));
+                if ops_codex_w2_drop::supports_operator(&idname) || ops_codex_w2_drop::explicit_history(&idname, &params) {
+                    return ops_codex_w2_drop::execute(self, &idname, &params);
+                }
                 if ops_codex_w2_clip::supports_operator(&idname) || ops_codex_w2_clip::explicit_history(&idname, &params) {
                     return ops_codex_w2_clip::execute(self, &idname, &params);
                 }
@@ -3730,6 +3739,7 @@ fn build_tool_specs() -> Vec<ToolSpec> {
     };
     let mut specs = vec![
         t("scene.list", "SCENE", "rust_native", "List objects in the current scene with IDs and counts.", json!({"type":"object","properties":{}})),
+        t("scene.evaluate_frame", "SCENE", "rust_native", "Evaluate a request-local frame graph from explicit native transform, constraint and instance options; source scene unchanged.", json!({"type":"object","required":["frame"],"properties":{"frame":{"type":"number"},"workers":{"type":"integer","minimum":1,"maximum":4},"options":{"type":"object","properties":{"parent_inverse":{"type":"object"},"tracks":{"type":"object"},"copy_location":{"type":"object"},"collections":{"type":"object"},"root_instancers":{"type":"array","items":{"type":"integer"}}}}}})),
         t("scene.inspect", "SCENE", "rust_native", "Inspect scene objects, modifiers, evaluated bounds, and mathematically inferred semantic relations.", json!({"type":"object","properties":{}})),
         t("scene.snapshot", "SCENE", "rust_native", "Save a named in-memory scene snapshot for diff/restore.", json!({"type":"object","required":["label"],"properties":{"label":{"type":"string"}}})),
         t("scene.diff", "SCENE", "rust_native", "Compare two scene snapshots or a snapshot against current state.", json!({"type":"object","required":["from_snapshot"],"properties":{"from_snapshot":{"type":"string"},"to_snapshot":{"type":"string"}}})),

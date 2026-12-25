@@ -138,9 +138,65 @@ fn clip_cases(fs:&[Value])->Vec<Value>{
     }
     cases
 }
+fn frame_cases(fs:&[Value])->Vec<Value>{
+    use aether_scene::frame::{FrameOptions,TransformKey,CopyLocation,CollectionInstance};
+    use aether_math::{Transform,Mat4,Vec3};
+    let mut e=AetherEngine::new(std::env::current_dir().unwrap());
+    let empty=aether_geometry::Mesh::new("Empty",vec![],vec![]);
+    let mesh=aether_geometry::Mesh::new("FixtureMesh",vec![[-1.,-1.,-1.],[1.,-1.,-1.],[-1.,1.,1.]],vec![
+        aether_geometry::Face{vertices:vec![0,1,2],smooth:false,material_index:0}
+    ]);
+    let at=|x|Transform{location:[x,0.,0.],..Default::default()};
+    let p=e.scene.add_object("Parent",empty.clone(),at(2.));
+    let c=e.scene.add_object("Child",mesh.clone(),at(1.));
+    let copy=e.scene.add_object("Copy",mesh,at(0.));
+    let root=e.scene.add_object("Instancer",empty,at(10.));
+    e.scene.set_parent(c,Some(p)).unwrap();
+    let mut fo=FrameOptions::default();
+    fo.parent_inverse.insert(c,Mat4::from_trs(Vec3::new(-0.5,0.,0.),Vec3::new(0.,0.,0.),Vec3::new(1.,1.,1.)));
+    fo.tracks.insert(p,vec![TransformKey{frame:1.,transform:at(2.)},TransformKey{frame:11.,transform:at(6.)}]);
+    fo.copy_location.insert(copy,vec![CopyLocation{target:c,axes:[true,false,false],invert:[false;3],use_offset:false,influence:0.5}]);
+    fo.collections.insert(root,CollectionInstance{members:vec![copy],offset:[0.25,0.,0.]});fo.root_instancers.push(root);
+    let initial=serde_json::to_value(&e.scene).unwrap();
+    fs.iter().map(|f|{
+        let response=rna_call(&mut e,"scene.evaluate_frame",json!({"frame":f,"options":fo}),1);
+        json!({"frame":f,"reply":response,"source_unchanged":serde_json::to_value(&e.scene).unwrap()==initial})
+    }).collect()
+}
+fn drop_cases(fs:&[Value])->Vec<Value>{
+    let mut result=Vec::new();
+    for x in fs{
+        let fixture_root=x.get("fixture_root").and_then(Value::as_str).map(std::path::PathBuf::from).unwrap_or_else(||std::env::current_dir().unwrap());
+        let mut e=AetherEngine::new(fixture_root);
+        for n in x["existing"].as_array().unwrap().iter().map(|v|v.as_str().unwrap()){
+            e.scene.add_object(n,aether_geometry::Mesh::new(n,vec![],vec![]),Default::default());
+        }
+        let before=serde_json::to_value(&e.scene).unwrap();
+        let reply=call(&mut e,"wm.drop_import_file",x["params"].clone(),2);
+        let mut objects:Vec<_>=e.scene.objects.values().filter(|o|!o.source_mesh.faces.is_empty()).map(|o|json!({
+            "name":o.name,"vertices":o.source_mesh.vertices,"faces":o.source_mesh.faces.iter().map(|f|&f.vertices).collect::<Vec<_>>(),
+            "selected":e.w152.selected_objects.contains(&o.name)
+        })).collect();
+        objects.sort_by(|a,b|a["name"].as_str().cmp(&b["name"].as_str()));
+        let after=serde_json::to_value(&e.scene).unwrap();
+        let undo=call(&mut e,"ed.undo",json!({"editor":"DROP_IMPORT"}),3);
+        let u=undo["isError"]==false && serde_json::to_value(&e.scene).unwrap()==before;
+        let redo=call(&mut e,"ed.redo",json!({"editor":"DROP_IMPORT"}),4);
+        let r=redo["isError"]==false && serde_json::to_value(&e.scene).unwrap()==after;
+        let describe=e.call_tool("operator.describe",&json!({"idname":"wm.drop_import_file"})).unwrap();
+        result.push(json!({"id":x["id"],"objects":objects,"reply":reply,"undo":u,"redo":r,"description":describe,"unchanged":before==after}));
+    }
+    result
+}
 fn main(){
     let mut input=String::new();io::stdin().read_to_string(&mut input).unwrap();
     let request:Value=serde_json::from_str(&input).unwrap();
+    if let Some(fs)=request.get("frame_mcp").and_then(Value::as_array){
+        println!("{}",json!(frame_cases(fs)));return
+    }
+    if let Some(fs)=request.get("drop_fixtures").and_then(Value::as_array){
+        println!("{}",json!(drop_cases(fs)));return
+    }
     if let Some(fs)=request.get("selection_fixtures").and_then(Value::as_array){
         println!("{}",json!(selection_cases(fs)));return
     }

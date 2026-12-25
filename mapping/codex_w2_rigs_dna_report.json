@@ -1,0 +1,286 @@
+{
+  "generated_at": "2026-12-25T02:22:05.641934+00:00",
+  "cases": [
+    {
+      "id": "override.library_filepath",
+      "type": "Blender differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": "//library.blend",
+      "reference_values": "//library.blend",
+      "max_abs_error": 0.0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "override.reference_pointer_distinct",
+      "type": "native pointer integrity",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": 1,
+      "reference_values": 1,
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "override.id_name",
+      "type": "Blender differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": "OBSourceObject",
+      "reference_values": "OBSourceObject",
+      "max_abs_error": 0.0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "override.reference_name",
+      "type": "Blender differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": "OBSourceObject",
+      "reference_values": "OBSourceObject",
+      "max_abs_error": 0.0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "override.location",
+      "type": "Blender differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": [
+        1.25,
+        -2.5,
+        3.75
+      ],
+      "reference_values": [
+        1.25,
+        -2.5,
+        3.75
+      ],
+      "max_abs_error": 0.0,
+      "tolerance": 3e-05,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "override.scale",
+      "type": "Blender differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": [
+        1.100000023841858,
+        1.2000000476837158,
+        0.8999999761581421
+      ],
+      "reference_values": [
+        1.100000023841858,
+        1.2000000476837158,
+        0.8999999761581421
+      ],
+      "max_abs_error": 0.0,
+      "tolerance": 3e-05,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "override.modifiers",
+      "type": "Blender differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": [
+        "ReferenceBevel",
+        "AddedSmooth"
+      ],
+      "reference_values": [
+        "ReferenceBevel",
+        "AddedSmooth"
+      ],
+      "max_abs_error": 0.0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "override.properties",
+      "type": "Blender differential",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": [
+        {
+          "path": "location",
+          "operations": [
+            {
+              "operation": "REPLACE",
+              "reference_index": -1,
+              "local_index": -1,
+              "reference_name": "",
+              "local_name": ""
+            }
+          ]
+        },
+        {
+          "path": "scale",
+          "operations": [
+            {
+              "operation": "REPLACE",
+              "reference_index": -1,
+              "local_index": -1,
+              "reference_name": "",
+              "local_name": ""
+            }
+          ]
+        },
+        {
+          "path": "modifiers[\"ReferenceBevel\"].is_active",
+          "operations": [
+            {
+              "operation": "REPLACE",
+              "reference_index": -1,
+              "local_index": -1,
+              "reference_name": "",
+              "local_name": ""
+            }
+          ]
+        },
+        {
+          "path": "modifiers[\"ReferenceBevel\"].width",
+          "operations": [
+            {
+              "operation": "REPLACE",
+              "reference_index": -1,
+              "local_index": -1,
+              "reference_name": "",
+              "local_name": ""
+            }
+          ]
+        },
+        {
+          "path": "modifiers[\"ReferenceBevel\"].width_pct",
+          "operations": [
+            {
+              "operation": "REPLACE",
+              "reference_index": -1,
+              "local_index": -1,
+              "reference_name": "",
+              "local_name": ""
+            }
+          ]
+        },
+        {
+          "path": "modifiers",
+          "operations": [
+            {
+              "operation": "INSERT_AFTER",
+              "reference_index": 0,
+              "local_index": 1,
+              "reference_name": "ReferenceBevel",
+              "local_name": "AddedSmooth"
+            }
+          ]
+        }
+      ],
+      "reference_values": [
+        {
+          "path": "location",
+          "operations": [
+            {
+              "operation": "REPLACE",
+              "reference_index": -1,
+              "local_index": -1,
+              "reference_name": "",
+              "local_name": ""
+            }
+          ]
+        },
+        {
+          "path": "scale",
+          "operations": [
+            {
+              "operation": "REPLACE",
+              "reference_index": -1,
+              "local_index": -1,
+              "reference_name": "",
+              "local_name": ""
+            }
+          ]
+        },
+        {
+          "path": "modifiers[\"ReferenceBevel\"].is_active",
+          "operations": [
+            {
+              "operation": "REPLACE",
+              "reference_index": -1,
+              "local_index": -1,
+              "reference_name": "",
+              "local_name": ""
+            }
+          ]
+        },
+        {
+          "path": "modifiers[\"ReferenceBevel\"].width",
+          "operations": [
+            {
+              "operation": "REPLACE",
+              "reference_index": -1,
+              "local_index": -1,
+              "reference_name": "",
+              "local_name": ""
+            }
+          ]
+        },
+        {
+          "path": "modifiers[\"ReferenceBevel\"].width_pct",
+          "operations": [
+            {
+              "operation": "REPLACE",
+              "reference_index": -1,
+              "local_index": -1,
+              "reference_name": "",
+              "local_name": ""
+            }
+          ]
+        },
+        {
+          "path": "modifiers",
+          "operations": [
+            {
+              "operation": "INSERT_AFTER",
+              "reference_index": 0,
+              "local_index": 1,
+              "reference_name": "ReferenceBevel",
+              "local_name": "AddedSmooth"
+            }
+          ]
+        }
+      ],
+      "max_abs_error": 0.0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "override.cycle_rejected",
+      "type": "native negative guard",
+      "inputs": {
+        "seed": null
+      },
+      "rust_values": "REJECTED_CYCLE",
+      "reference_values": "REJECTED_CYCLE",
+      "max_abs_error": 0.0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH"
+    }
+  ],
+  "blender_version": "5.2.2 LTS",
+  "blender_hash": "d13f752e3b9c",
+  "duration_s": 4.655999999959022,
+  "passed": 9,
+  "failed": 0
+}

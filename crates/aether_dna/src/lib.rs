@@ -11,6 +11,7 @@
 
 pub mod blend_thumb;
 pub mod override_lib;
+mod codex_w2_legacy;
 pub mod thumb;
 pub mod writer;
 pub mod writer_anim;
@@ -446,6 +447,13 @@ impl BlendFile {
             let totloop = me_s.field_offset("totloop").or_else(|| me_s.field_offset("corners_num")).and_then(|o| read_i32(d, o, le)).unwrap_or(0);
 
             let (mesh, storage_source) = self.extract_mesh_geometry_v5(&name, d, me_s, totvert, totedge, totpoly, totloop);
+            let (mesh, storage_source,totedge,totpoly,totloop)=if mesh.is_none(){
+                if let Some(m)=self.legacy_mesh_direct(&name,d,me_s,totvert.max(0) as usize){
+                    let ne=m.edges.len() as i32;let nf=m.faces.len() as i32;
+                    let nl=m.faces.iter().map(|f|f.vertices.len()).sum::<usize>() as i32;
+                    (Some(m),"Direct legacy MVert + MFace or MPoly/MLoop".to_string(),ne,nf,nl)
+                }else{(mesh,storage_source,totedge,totpoly,totloop)}
+            }else{(mesh,storage_source,totedge,totpoly,totloop)};
             out.push(BlendMeshRecord {
                 name,
                 old_ptr: b.old_ptr,
@@ -661,6 +669,20 @@ impl BlendFile {
 fn decompress_if_needed(bytes: &[u8]) -> Result<(Vec<u8>, String), AetherError> {
     if bytes.starts_with(b"BLENDER") {
         return Ok((bytes.to_vec(), "none".to_string()));
+    }
+    // Older compressed .blend files use gzip/DEFLATE. Decode concatenated members
+    // natively with CRC/trailer validation and a cumulative allocation limit.
+    if bytes.starts_with(&[0x1f,0x8b]){
+        const MAX_LEGACY_BYTES:usize=512*1024*1024;
+        let mut out=Vec::new();let mut offset=0;
+        while offset<bytes.len(){
+            let decoded=miniz_nrp::decompress_with(&bytes[offset..],miniz_nrp::Format::Gzip,MAX_LEGACY_BYTES-out.len())
+                .map_err(|e|AetherError::ParseError(format!("Invalid or oversized legacy gzip stream: {e}")))?;
+            if decoded.bytes_read==0||decoded.bytes_read>bytes.len()-offset{return Err(AetherError::ParseError("Invalid gzip member boundary".into()));}
+            offset+=decoded.bytes_read;out.extend(decoded.data);
+        }
+        if !out.starts_with(b"BLENDER"){return Err(AetherError::ParseError("Gzip payload is not a .blend file".into()));}
+        return Ok((out,"gzip".to_string()));
     }
     // Zstandard frame magic: 0xFD2FB528 (little-endian: 28 B5 2F FD).
     // Blender 5.x writes multiple concatenated Zstd frames (seekable Zstd) + optional skippable index frame.

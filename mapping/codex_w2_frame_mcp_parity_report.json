@@ -1,0 +1,1741 @@
+{
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "passed": 4,
+  "failed": 0,
+  "cases": [
+    {
+      "id": "frame_1.0",
+      "input": {
+        "frame": 1.0,
+        "fixture": "static parent inverse, linear keys, x-only 0.5 copy location, collection offset 0.25"
+      },
+      "seed": null,
+      "functionality": "scene.evaluate_frame explicit MCP",
+      "comparison": "world matrices/bounds and collection instance world matrix within binary32 tolerance, source scene unchanged",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "frame": 1.0,
+        "objects": [
+          {
+            "name": "Parent",
+            "matrix": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                2.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "world_bounds": null
+          },
+          {
+            "name": "Child",
+            "matrix": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                2.5
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "world_bounds": {
+              "min": [
+                1.5,
+                -1.0,
+                -1.0
+              ],
+              "max": [
+                3.5,
+                1.0,
+                1.0
+              ]
+            }
+          },
+          {
+            "name": "Copy",
+            "matrix": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                1.25
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "world_bounds": {
+              "min": [
+                0.25,
+                -1.0,
+                -1.0
+              ],
+              "max": [
+                2.25,
+                1.0,
+                1.0
+              ]
+            }
+          },
+          {
+            "name": "Instancer",
+            "matrix": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                10.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "world_bounds": null
+          }
+        ],
+        "instances": [
+          {
+            "name": "Copy",
+            "matrix": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                11.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        ]
+      },
+      "rust": {
+        "frame": 1.0,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"cache_scope\": \"request_local\",\n  \"evaluated_keys\": 16,\n  \"frame\": 1.0,\n  \"instances\": [\n    {\n      \"matrix\": [\n        [\n          1.0,\n          0.0,\n          0.0,\n          11.0\n        ],\n        [\n          0.0,\n          1.0,\n          0.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          1.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          0.0,\n          1.0\n        ]\n      ],\n      \"object\": 6,\n      \"path\": [\n        8,\n        6\n      ]\n    }\n  ],\n  \"limits\": \"Explicit options only; does not evaluate arbitrary Blender dependency callbacks\",\n  \"objects\": [\n    {\n      \"id\": 2,\n      \"local_counts\": {\n        \"faces\": 0,\n        \"vertices\": 0\n      },\n      \"matrix\": [\n        [\n          1.0,\n          0.0,\n          0.0,\n          2.0\n        ],\n        [\n          0.0,\n          1.0,\n          0.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          1.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          0.0,\n          1.0\n        ]\n      ],\n      \"name\": \"Parent\",\n      \"version\": 1,\n      \"world_bounds\": null,\n      \"world_counts\": {\n        \"faces\": 0,\n        \"vertices\": 0\n      }\n    },\n    {\n      \"id\": 4,\n      \"local_counts\": {\n        \"faces\": 1,\n        \"vertices\": 3\n      },\n      \"matrix\": [\n        [\n          1.0,\n          0.0,\n          0.0,\n          2.5\n        ],\n        [\n          0.0,\n          1.0,\n          0.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          1.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          0.0,\n          1.0\n        ]\n      ],\n      \"name\": \"Child\",\n      \"version\": 1,\n      \"world_bounds\": {\n        \"max\": [\n          3.5,\n          1.0,\n          1.0\n        ],\n        \"min\": [\n          1.5,\n          -1.0,\n          -1.0\n        ]\n      },\n      \"world_counts\": {\n        \"faces\": 1,\n        \"vertices\": 3\n      }\n    },\n    {\n      \"id\": 6,\n      \"local_counts\": {\n        \"faces\": 1,\n        \"vertices\": 3\n      },\n      \"matrix\": [\n        [\n          1.0,\n          0.0,\n          0.0,\n          1.25\n        ],\n        [\n          0.0,\n          1.0,\n          0.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          1.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          0.0,\n          1.0\n        ]\n      ],\n      \"name\": \"Copy\",\n      \"version\": 1,\n      \"world_bounds\": {\n        \"max\": [\n          2.25,\n          1.0,\n          1.0\n        ],\n        \"min\": [\n          0.25,\n          -1.0,\n          -1.0\n        ]\n      },\n      \"world_counts\": {\n        \"faces\": 1,\n        \"vertices\": 3\n      }\n    },\n    {\n      \"id\": 8,\n      \"local_counts\": {\n        \"faces\": 0,\n        \"vertices\": 0\n      },\n      \"matrix\": [\n        [\n          1.0,\n          0.0,\n          0.0,\n          10.0\n        ],\n        [\n          0.0,\n          1.0,\n          0.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          1.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          0.0,\n          1.0\n        ]\n      ],\n      \"name\": \"Instancer\",\n      \"version\": 1,\n      \"world_bounds\": null,\n      \"world_counts\": {\n        \"faces\": 0,\n        \"vertices\": 0\n      }\n    }\n  ],\n  \"source_revision\": 5,\n  \"workers\": 2\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "cache_scope": "request_local",
+            "evaluated_keys": 16,
+            "frame": 1.0,
+            "instances": [
+              {
+                "matrix": [
+                  [
+                    1.0,
+                    0.0,
+                    0.0,
+                    11.0
+                  ],
+                  [
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ],
+                "object": 6,
+                "path": [
+                  8,
+                  6
+                ]
+              }
+            ],
+            "limits": "Explicit options only; does not evaluate arbitrary Blender dependency callbacks",
+            "objects": [
+              {
+                "id": 2,
+                "local_counts": {
+                  "faces": 0,
+                  "vertices": 0
+                },
+                "matrix": [
+                  [
+                    1.0,
+                    0.0,
+                    0.0,
+                    2.0
+                  ],
+                  [
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ],
+                "name": "Parent",
+                "version": 1,
+                "world_bounds": null,
+                "world_counts": {
+                  "faces": 0,
+                  "vertices": 0
+                }
+              },
+              {
+                "id": 4,
+                "local_counts": {
+                  "faces": 1,
+                  "vertices": 3
+                },
+                "matrix": [
+                  [
+                    1.0,
+                    0.0,
+                    0.0,
+                    2.5
+                  ],
+                  [
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ],
+                "name": "Child",
+                "version": 1,
+                "world_bounds": {
+                  "max": [
+                    3.5,
+                    1.0,
+                    1.0
+                  ],
+                  "min": [
+                    1.5,
+                    -1.0,
+                    -1.0
+                  ]
+                },
+                "world_counts": {
+                  "faces": 1,
+                  "vertices": 3
+                }
+              },
+              {
+                "id": 6,
+                "local_counts": {
+                  "faces": 1,
+                  "vertices": 3
+                },
+                "matrix": [
+                  [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.25
+                  ],
+                  [
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ],
+                "name": "Copy",
+                "version": 1,
+                "world_bounds": {
+                  "max": [
+                    2.25,
+                    1.0,
+                    1.0
+                  ],
+                  "min": [
+                    0.25,
+                    -1.0,
+                    -1.0
+                  ]
+                },
+                "world_counts": {
+                  "faces": 1,
+                  "vertices": 3
+                }
+              },
+              {
+                "id": 8,
+                "local_counts": {
+                  "faces": 0,
+                  "vertices": 0
+                },
+                "matrix": [
+                  [
+                    1.0,
+                    0.0,
+                    0.0,
+                    10.0
+                  ],
+                  [
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ],
+                "name": "Instancer",
+                "version": 1,
+                "world_bounds": null,
+                "world_counts": {
+                  "faces": 0,
+                  "vertices": 0
+                }
+              }
+            ],
+            "source_revision": 5,
+            "workers": 2
+          }
+        },
+        "source_unchanged": true
+      },
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "limits": "Only this explicit simple frame/constraint fixture, request-local not persisted cache"
+    },
+    {
+      "id": "frame_6.0",
+      "input": {
+        "frame": 6.0,
+        "fixture": "static parent inverse, linear keys, x-only 0.5 copy location, collection offset 0.25"
+      },
+      "seed": null,
+      "functionality": "scene.evaluate_frame explicit MCP",
+      "comparison": "world matrices/bounds and collection instance world matrix within binary32 tolerance, source scene unchanged",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "frame": 6.0,
+        "objects": [
+          {
+            "name": "Parent",
+            "matrix": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                4.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "world_bounds": null
+          },
+          {
+            "name": "Child",
+            "matrix": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                4.5
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "world_bounds": {
+              "min": [
+                3.5,
+                -1.0,
+                -1.0
+              ],
+              "max": [
+                5.5,
+                1.0,
+                1.0
+              ]
+            }
+          },
+          {
+            "name": "Copy",
+            "matrix": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                2.25
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "world_bounds": {
+              "min": [
+                1.25,
+                -1.0,
+                -1.0
+              ],
+              "max": [
+                3.25,
+                1.0,
+                1.0
+              ]
+            }
+          },
+          {
+            "name": "Instancer",
+            "matrix": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                10.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "world_bounds": null
+          }
+        ],
+        "instances": [
+          {
+            "name": "Copy",
+            "matrix": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                12.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        ]
+      },
+      "rust": {
+        "frame": 6.0,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"cache_scope\": \"request_local\",\n  \"evaluated_keys\": 16,\n  \"frame\": 6.0,\n  \"instances\": [\n    {\n      \"matrix\": [\n        [\n          1.0,\n          0.0,\n          0.0,\n          12.0\n        ],\n        [\n          0.0,\n          1.0,\n          0.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          1.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          0.0,\n          1.0\n        ]\n      ],\n      \"object\": 6,\n      \"path\": [\n        8,\n        6\n      ]\n    }\n  ],\n  \"limits\": \"Explicit options only; does not evaluate arbitrary Blender dependency callbacks\",\n  \"objects\": [\n    {\n      \"id\": 2,\n      \"local_counts\": {\n        \"faces\": 0,\n        \"vertices\": 0\n      },\n      \"matrix\": [\n        [\n          1.0,\n          0.0,\n          0.0,\n          4.0\n        ],\n        [\n          0.0,\n          1.0,\n          0.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          1.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          0.0,\n          1.0\n        ]\n      ],\n      \"name\": \"Parent\",\n      \"version\": 1,\n      \"world_bounds\": null,\n      \"world_counts\": {\n        \"faces\": 0,\n        \"vertices\": 0\n      }\n    },\n    {\n      \"id\": 4,\n      \"local_counts\": {\n        \"faces\": 1,\n        \"vertices\": 3\n      },\n      \"matrix\": [\n        [\n          1.0,\n          0.0,\n          0.0,\n          4.5\n        ],\n        [\n          0.0,\n          1.0,\n          0.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          1.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          0.0,\n          1.0\n        ]\n      ],\n      \"name\": \"Child\",\n      \"version\": 1,\n      \"world_bounds\": {\n        \"max\": [\n          5.5,\n          1.0,\n          1.0\n        ],\n        \"min\": [\n          3.5,\n          -1.0,\n          -1.0\n        ]\n      },\n      \"world_counts\": {\n        \"faces\": 1,\n        \"vertices\": 3\n      }\n    },\n    {\n      \"id\": 6,\n      \"local_counts\": {\n        \"faces\": 1,\n        \"vertices\": 3\n      },\n      \"matrix\": [\n        [\n          1.0,\n          0.0,\n          0.0,\n          2.25\n        ],\n        [\n          0.0,\n          1.0,\n          0.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          1.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          0.0,\n          1.0\n        ]\n      ],\n      \"name\": \"Copy\",\n      \"version\": 1,\n      \"world_bounds\": {\n        \"max\": [\n          3.25,\n          1.0,\n          1.0\n        ],\n        \"min\": [\n          1.25,\n          -1.0,\n          -1.0\n        ]\n      },\n      \"world_counts\": {\n        \"faces\": 1,\n        \"vertices\": 3\n      }\n    },\n    {\n      \"id\": 8,\n      \"local_counts\": {\n        \"faces\": 0,\n        \"vertices\": 0\n      },\n      \"matrix\": [\n        [\n          1.0,\n          0.0,\n          0.0,\n          10.0\n        ],\n        [\n          0.0,\n          1.0,\n          0.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          1.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          0.0,\n          1.0\n        ]\n      ],\n      \"name\": \"Instancer\",\n      \"version\": 1,\n      \"world_bounds\": null,\n      \"world_counts\": {\n        \"faces\": 0,\n        \"vertices\": 0\n      }\n    }\n  ],\n  \"source_revision\": 5,\n  \"workers\": 2\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "cache_scope": "request_local",
+            "evaluated_keys": 16,
+            "frame": 6.0,
+            "instances": [
+              {
+                "matrix": [
+                  [
+                    1.0,
+                    0.0,
+                    0.0,
+                    12.0
+                  ],
+                  [
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ],
+                "object": 6,
+                "path": [
+                  8,
+                  6
+                ]
+              }
+            ],
+            "limits": "Explicit options only; does not evaluate arbitrary Blender dependency callbacks",
+            "objects": [
+              {
+                "id": 2,
+                "local_counts": {
+                  "faces": 0,
+                  "vertices": 0
+                },
+                "matrix": [
+                  [
+                    1.0,
+                    0.0,
+                    0.0,
+                    4.0
+                  ],
+                  [
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ],
+                "name": "Parent",
+                "version": 1,
+                "world_bounds": null,
+                "world_counts": {
+                  "faces": 0,
+                  "vertices": 0
+                }
+              },
+              {
+                "id": 4,
+                "local_counts": {
+                  "faces": 1,
+                  "vertices": 3
+                },
+                "matrix": [
+                  [
+                    1.0,
+                    0.0,
+                    0.0,
+                    4.5
+                  ],
+                  [
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ],
+                "name": "Child",
+                "version": 1,
+                "world_bounds": {
+                  "max": [
+                    5.5,
+                    1.0,
+                    1.0
+                  ],
+                  "min": [
+                    3.5,
+                    -1.0,
+                    -1.0
+                  ]
+                },
+                "world_counts": {
+                  "faces": 1,
+                  "vertices": 3
+                }
+              },
+              {
+                "id": 6,
+                "local_counts": {
+                  "faces": 1,
+                  "vertices": 3
+                },
+                "matrix": [
+                  [
+                    1.0,
+                    0.0,
+                    0.0,
+                    2.25
+                  ],
+                  [
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ],
+                "name": "Copy",
+                "version": 1,
+                "world_bounds": {
+                  "max": [
+                    3.25,
+                    1.0,
+                    1.0
+                  ],
+                  "min": [
+                    1.25,
+                    -1.0,
+                    -1.0
+                  ]
+                },
+                "world_counts": {
+                  "faces": 1,
+                  "vertices": 3
+                }
+              },
+              {
+                "id": 8,
+                "local_counts": {
+                  "faces": 0,
+                  "vertices": 0
+                },
+                "matrix": [
+                  [
+                    1.0,
+                    0.0,
+                    0.0,
+                    10.0
+                  ],
+                  [
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ],
+                "name": "Instancer",
+                "version": 1,
+                "world_bounds": null,
+                "world_counts": {
+                  "faces": 0,
+                  "vertices": 0
+                }
+              }
+            ],
+            "source_revision": 5,
+            "workers": 2
+          }
+        },
+        "source_unchanged": true
+      },
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "limits": "Only this explicit simple frame/constraint fixture, request-local not persisted cache"
+    },
+    {
+      "id": "frame_6.5",
+      "input": {
+        "frame": 6.5,
+        "fixture": "static parent inverse, linear keys, x-only 0.5 copy location, collection offset 0.25"
+      },
+      "seed": null,
+      "functionality": "scene.evaluate_frame explicit MCP",
+      "comparison": "world matrices/bounds and collection instance world matrix within binary32 tolerance, source scene unchanged",
+      "status": "NUMERICAL_MATCH",
+      "blender": {
+        "frame": 6.5,
+        "objects": [
+          {
+            "name": "Parent",
+            "matrix": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                4.199999809265137
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "world_bounds": null
+          },
+          {
+            "name": "Child",
+            "matrix": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                4.699999809265137
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "world_bounds": {
+              "min": [
+                3.6999998092651367,
+                -1.0,
+                -1.0
+              ],
+              "max": [
+                5.699999809265137,
+                1.0,
+                1.0
+              ]
+            }
+          },
+          {
+            "name": "Copy",
+            "matrix": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                2.3499999046325684
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "world_bounds": {
+              "min": [
+                1.3499999046325684,
+                -1.0,
+                -1.0
+              ],
+              "max": [
+                3.3499999046325684,
+                1.0,
+                1.0
+              ]
+            }
+          },
+          {
+            "name": "Instancer",
+            "matrix": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                10.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "world_bounds": null
+          }
+        ],
+        "instances": [
+          {
+            "name": "Copy",
+            "matrix": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                12.100000381469727
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        ]
+      },
+      "rust": {
+        "frame": 6.5,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"cache_scope\": \"request_local\",\n  \"evaluated_keys\": 16,\n  \"frame\": 6.5,\n  \"instances\": [\n    {\n      \"matrix\": [\n        [\n          1.0,\n          0.0,\n          0.0,\n          12.1\n        ],\n        [\n          0.0,\n          1.0,\n          0.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          1.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          0.0,\n          1.0\n        ]\n      ],\n      \"object\": 6,\n      \"path\": [\n        8,\n        6\n      ]\n    }\n  ],\n  \"limits\": \"Explicit options only; does not evaluate arbitrary Blender dependency callbacks\",\n  \"objects\": [\n    {\n      \"id\": 2,\n      \"local_counts\": {\n        \"faces\": 0,\n        \"vertices\": 0\n      },\n      \"matrix\": [\n        [\n          1.0,\n          0.0,\n          0.0,\n          4.2\n        ],\n        [\n          0.0,\n          1.0,\n          0.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          1.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          0.0,\n          1.0\n        ]\n      ],\n      \"name\": \"Parent\",\n      \"version\": 1,\n      \"world_bounds\": null,\n      \"world_counts\": {\n        \"faces\": 0,\n        \"vertices\": 0\n      }\n    },\n    {\n      \"id\": 4,\n      \"local_counts\": {\n        \"faces\": 1,\n        \"vertices\": 3\n      },\n      \"matrix\": [\n        [\n          1.0,\n          0.0,\n          0.0,\n          4.7\n        ],\n        [\n          0.0,\n          1.0,\n          0.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          1.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          0.0,\n          1.0\n        ]\n      ],\n      \"name\": \"Child\",\n      \"version\": 1,\n      \"world_bounds\": {\n        \"max\": [\n          5.7,\n          1.0,\n          1.0\n        ],\n        \"min\": [\n          3.7,\n          -1.0,\n          -1.0\n        ]\n      },\n      \"world_counts\": {\n        \"faces\": 1,\n        \"vertices\": 3\n      }\n    },\n    {\n      \"id\": 6,\n      \"local_counts\": {\n        \"faces\": 1,\n        \"vertices\": 3\n      },\n      \"matrix\": [\n        [\n          1.0,\n          0.0,\n          0.0,\n          2.35\n        ],\n        [\n          0.0,\n          1.0,\n          0.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          1.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          0.0,\n          1.0\n        ]\n      ],\n      \"name\": \"Copy\",\n      \"version\": 1,\n      \"world_bounds\": {\n        \"max\": [\n          3.35,\n          1.0,\n          1.0\n        ],\n        \"min\": [\n          1.35,\n          -1.0,\n          -1.0\n        ]\n      },\n      \"world_counts\": {\n        \"faces\": 1,\n        \"vertices\": 3\n      }\n    },\n    {\n      \"id\": 8,\n      \"local_counts\": {\n        \"faces\": 0,\n        \"vertices\": 0\n      },\n      \"matrix\": [\n        [\n          1.0,\n          0.0,\n          0.0,\n          10.0\n        ],\n        [\n          0.0,\n          1.0,\n          0.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          1.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          0.0,\n          1.0\n        ]\n      ],\n      \"name\": \"Instancer\",\n      \"version\": 1,\n      \"world_bounds\": null,\n      \"world_counts\": {\n        \"faces\": 0,\n        \"vertices\": 0\n      }\n    }\n  ],\n  \"source_revision\": 5,\n  \"workers\": 2\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "cache_scope": "request_local",
+            "evaluated_keys": 16,
+            "frame": 6.5,
+            "instances": [
+              {
+                "matrix": [
+                  [
+                    1.0,
+                    0.0,
+                    0.0,
+                    12.1
+                  ],
+                  [
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ],
+                "object": 6,
+                "path": [
+                  8,
+                  6
+                ]
+              }
+            ],
+            "limits": "Explicit options only; does not evaluate arbitrary Blender dependency callbacks",
+            "objects": [
+              {
+                "id": 2,
+                "local_counts": {
+                  "faces": 0,
+                  "vertices": 0
+                },
+                "matrix": [
+                  [
+                    1.0,
+                    0.0,
+                    0.0,
+                    4.2
+                  ],
+                  [
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ],
+                "name": "Parent",
+                "version": 1,
+                "world_bounds": null,
+                "world_counts": {
+                  "faces": 0,
+                  "vertices": 0
+                }
+              },
+              {
+                "id": 4,
+                "local_counts": {
+                  "faces": 1,
+                  "vertices": 3
+                },
+                "matrix": [
+                  [
+                    1.0,
+                    0.0,
+                    0.0,
+                    4.7
+                  ],
+                  [
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ],
+                "name": "Child",
+                "version": 1,
+                "world_bounds": {
+                  "max": [
+                    5.7,
+                    1.0,
+                    1.0
+                  ],
+                  "min": [
+                    3.7,
+                    -1.0,
+                    -1.0
+                  ]
+                },
+                "world_counts": {
+                  "faces": 1,
+                  "vertices": 3
+                }
+              },
+              {
+                "id": 6,
+                "local_counts": {
+                  "faces": 1,
+                  "vertices": 3
+                },
+                "matrix": [
+                  [
+                    1.0,
+                    0.0,
+                    0.0,
+                    2.35
+                  ],
+                  [
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ],
+                "name": "Copy",
+                "version": 1,
+                "world_bounds": {
+                  "max": [
+                    3.35,
+                    1.0,
+                    1.0
+                  ],
+                  "min": [
+                    1.35,
+                    -1.0,
+                    -1.0
+                  ]
+                },
+                "world_counts": {
+                  "faces": 1,
+                  "vertices": 3
+                }
+              },
+              {
+                "id": 8,
+                "local_counts": {
+                  "faces": 0,
+                  "vertices": 0
+                },
+                "matrix": [
+                  [
+                    1.0,
+                    0.0,
+                    0.0,
+                    10.0
+                  ],
+                  [
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ],
+                "name": "Instancer",
+                "version": 1,
+                "world_bounds": null,
+                "world_counts": {
+                  "faces": 0,
+                  "vertices": 0
+                }
+              }
+            ],
+            "source_revision": 5,
+            "workers": 2
+          }
+        },
+        "source_unchanged": true
+      },
+      "max_abs_error": 3.8146972691777137e-07,
+      "tolerance": 1e-06,
+      "limits": "Only this explicit simple frame/constraint fixture, request-local not persisted cache"
+    },
+    {
+      "id": "frame_11.0",
+      "input": {
+        "frame": 11.0,
+        "fixture": "static parent inverse, linear keys, x-only 0.5 copy location, collection offset 0.25"
+      },
+      "seed": null,
+      "functionality": "scene.evaluate_frame explicit MCP",
+      "comparison": "world matrices/bounds and collection instance world matrix within binary32 tolerance, source scene unchanged",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "frame": 11.0,
+        "objects": [
+          {
+            "name": "Parent",
+            "matrix": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                6.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "world_bounds": null
+          },
+          {
+            "name": "Child",
+            "matrix": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                6.5
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "world_bounds": {
+              "min": [
+                5.5,
+                -1.0,
+                -1.0
+              ],
+              "max": [
+                7.5,
+                1.0,
+                1.0
+              ]
+            }
+          },
+          {
+            "name": "Copy",
+            "matrix": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                3.25
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "world_bounds": {
+              "min": [
+                2.25,
+                -1.0,
+                -1.0
+              ],
+              "max": [
+                4.25,
+                1.0,
+                1.0
+              ]
+            }
+          },
+          {
+            "name": "Instancer",
+            "matrix": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                10.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "world_bounds": null
+          }
+        ],
+        "instances": [
+          {
+            "name": "Copy",
+            "matrix": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                13.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        ]
+      },
+      "rust": {
+        "frame": 11.0,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"cache_scope\": \"request_local\",\n  \"evaluated_keys\": 16,\n  \"frame\": 11.0,\n  \"instances\": [\n    {\n      \"matrix\": [\n        [\n          1.0,\n          0.0,\n          0.0,\n          13.0\n        ],\n        [\n          0.0,\n          1.0,\n          0.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          1.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          0.0,\n          1.0\n        ]\n      ],\n      \"object\": 6,\n      \"path\": [\n        8,\n        6\n      ]\n    }\n  ],\n  \"limits\": \"Explicit options only; does not evaluate arbitrary Blender dependency callbacks\",\n  \"objects\": [\n    {\n      \"id\": 2,\n      \"local_counts\": {\n        \"faces\": 0,\n        \"vertices\": 0\n      },\n      \"matrix\": [\n        [\n          1.0,\n          0.0,\n          0.0,\n          6.0\n        ],\n        [\n          0.0,\n          1.0,\n          0.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          1.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          0.0,\n          1.0\n        ]\n      ],\n      \"name\": \"Parent\",\n      \"version\": 1,\n      \"world_bounds\": null,\n      \"world_counts\": {\n        \"faces\": 0,\n        \"vertices\": 0\n      }\n    },\n    {\n      \"id\": 4,\n      \"local_counts\": {\n        \"faces\": 1,\n        \"vertices\": 3\n      },\n      \"matrix\": [\n        [\n          1.0,\n          0.0,\n          0.0,\n          6.5\n        ],\n        [\n          0.0,\n          1.0,\n          0.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          1.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          0.0,\n          1.0\n        ]\n      ],\n      \"name\": \"Child\",\n      \"version\": 1,\n      \"world_bounds\": {\n        \"max\": [\n          7.5,\n          1.0,\n          1.0\n        ],\n        \"min\": [\n          5.5,\n          -1.0,\n          -1.0\n        ]\n      },\n      \"world_counts\": {\n        \"faces\": 1,\n        \"vertices\": 3\n      }\n    },\n    {\n      \"id\": 6,\n      \"local_counts\": {\n        \"faces\": 1,\n        \"vertices\": 3\n      },\n      \"matrix\": [\n        [\n          1.0,\n          0.0,\n          0.0,\n          3.25\n        ],\n        [\n          0.0,\n          1.0,\n          0.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          1.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          0.0,\n          1.0\n        ]\n      ],\n      \"name\": \"Copy\",\n      \"version\": 1,\n      \"world_bounds\": {\n        \"max\": [\n          4.25,\n          1.0,\n          1.0\n        ],\n        \"min\": [\n          2.25,\n          -1.0,\n          -1.0\n        ]\n      },\n      \"world_counts\": {\n        \"faces\": 1,\n        \"vertices\": 3\n      }\n    },\n    {\n      \"id\": 8,\n      \"local_counts\": {\n        \"faces\": 0,\n        \"vertices\": 0\n      },\n      \"matrix\": [\n        [\n          1.0,\n          0.0,\n          0.0,\n          10.0\n        ],\n        [\n          0.0,\n          1.0,\n          0.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          1.0,\n          0.0\n        ],\n        [\n          0.0,\n          0.0,\n          0.0,\n          1.0\n        ]\n      ],\n      \"name\": \"Instancer\",\n      \"version\": 1,\n      \"world_bounds\": null,\n      \"world_counts\": {\n        \"faces\": 0,\n        \"vertices\": 0\n      }\n    }\n  ],\n  \"source_revision\": 5,\n  \"workers\": 2\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "cache_scope": "request_local",
+            "evaluated_keys": 16,
+            "frame": 11.0,
+            "instances": [
+              {
+                "matrix": [
+                  [
+                    1.0,
+                    0.0,
+                    0.0,
+                    13.0
+                  ],
+                  [
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ],
+                "object": 6,
+                "path": [
+                  8,
+                  6
+                ]
+              }
+            ],
+            "limits": "Explicit options only; does not evaluate arbitrary Blender dependency callbacks",
+            "objects": [
+              {
+                "id": 2,
+                "local_counts": {
+                  "faces": 0,
+                  "vertices": 0
+                },
+                "matrix": [
+                  [
+                    1.0,
+                    0.0,
+                    0.0,
+                    6.0
+                  ],
+                  [
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ],
+                "name": "Parent",
+                "version": 1,
+                "world_bounds": null,
+                "world_counts": {
+                  "faces": 0,
+                  "vertices": 0
+                }
+              },
+              {
+                "id": 4,
+                "local_counts": {
+                  "faces": 1,
+                  "vertices": 3
+                },
+                "matrix": [
+                  [
+                    1.0,
+                    0.0,
+                    0.0,
+                    6.5
+                  ],
+                  [
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ],
+                "name": "Child",
+                "version": 1,
+                "world_bounds": {
+                  "max": [
+                    7.5,
+                    1.0,
+                    1.0
+                  ],
+                  "min": [
+                    5.5,
+                    -1.0,
+                    -1.0
+                  ]
+                },
+                "world_counts": {
+                  "faces": 1,
+                  "vertices": 3
+                }
+              },
+              {
+                "id": 6,
+                "local_counts": {
+                  "faces": 1,
+                  "vertices": 3
+                },
+                "matrix": [
+                  [
+                    1.0,
+                    0.0,
+                    0.0,
+                    3.25
+                  ],
+                  [
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ],
+                "name": "Copy",
+                "version": 1,
+                "world_bounds": {
+                  "max": [
+                    4.25,
+                    1.0,
+                    1.0
+                  ],
+                  "min": [
+                    2.25,
+                    -1.0,
+                    -1.0
+                  ]
+                },
+                "world_counts": {
+                  "faces": 1,
+                  "vertices": 3
+                }
+              },
+              {
+                "id": 8,
+                "local_counts": {
+                  "faces": 0,
+                  "vertices": 0
+                },
+                "matrix": [
+                  [
+                    1.0,
+                    0.0,
+                    0.0,
+                    10.0
+                  ],
+                  [
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ],
+                "name": "Instancer",
+                "version": 1,
+                "world_bounds": null,
+                "world_counts": {
+                  "faces": 0,
+                  "vertices": 0
+                }
+              }
+            ],
+            "source_revision": 5,
+            "workers": 2
+          }
+        },
+        "source_unchanged": true
+      },
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "limits": "Only this explicit simple frame/constraint fixture, request-local not persisted cache"
+    }
+  ],
+  "native_binary_sha256": "6bde38eb7b4bd007b2105adf4d01fbc986e265b21e1b918b1e917ca8ca2d1348"
+}

@@ -1,0 +1,392 @@
+{
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "duration_seconds": 474.905999999959,
+  "cases": {
+    "overlap_UNION": {
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 0.0,
+      "area_error": 3.731250757255111e-07,
+      "tolerance": 1e-05,
+      "native": {
+        "faces": 24,
+        "vertices": 30,
+        "euler": 2,
+        "boundary": 0,
+        "non_manifold": 0,
+        "area": 32.01500023961067,
+        "volume": 11.660000140368938
+      },
+      "blender": {
+        "vertices": 20,
+        "edges": 30,
+        "faces": 12,
+        "euler": 2,
+        "edge_incidences": {
+          "2": 30
+        },
+        "volume": 11.660000140368938,
+        "area": 32.014999866485596
+      },
+      "limitations": "Volume/area/incidence comparison only, not topology identity."
+    },
+    "overlap_INTERSECT": {
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 1.7763568394002505e-15,
+      "area_error": 3.731250757255111e-07,
+      "tolerance": 1e-05,
+      "native": {
+        "faces": 6,
+        "vertices": 8,
+        "euler": 2,
+        "boundary": 0,
+        "non_manifold": 0,
+        "area": 15.985000237226487,
+        "volume": 4.340000098049643
+      },
+      "blender": {
+        "vertices": 8,
+        "edges": 12,
+        "faces": 6,
+        "euler": 2,
+        "edge_incidences": {
+          "2": 12
+        },
+        "volume": 4.340000098049641,
+        "area": 15.985000610351562
+      },
+      "limitations": "Volume/area/incidence comparison only, not topology identity."
+    },
+    "overlap_DIFFERENCE": {
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 1.7763568394002505e-15,
+      "area_error": 1.1920928955078125e-07,
+      "tolerance": 1e-05,
+      "native": {
+        "faces": 15,
+        "vertices": 19,
+        "euler": 2,
+        "boundary": 0,
+        "non_manifold": 0,
+        "area": 24,
+        "volume": 3.659999901950357
+      },
+      "blender": {
+        "vertices": 14,
+        "edges": 21,
+        "faces": 9,
+        "euler": 2,
+        "edge_incidences": {
+          "2": 21
+        },
+        "volume": 3.659999901950359,
+        "area": 24.00000011920929
+      },
+      "limitations": "Volume/area/incidence comparison only, not topology identity."
+    },
+    "touching_UNION": {
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 0.0,
+      "area_error": 0.0,
+      "tolerance": 1e-05,
+      "native": {
+        "faces": 10,
+        "vertices": 12,
+        "euler": 2,
+        "boundary": 0,
+        "non_manifold": 0,
+        "area": 40,
+        "volume": 16
+      },
+      "blender": {
+        "vertices": 12,
+        "edges": 20,
+        "faces": 10,
+        "euler": 2,
+        "edge_incidences": {
+          "2": 20
+        },
+        "volume": 16.0,
+        "area": 40.0
+      },
+      "limitations": "Volume/area/incidence comparison only, not topology identity."
+    },
+    "touching_INTERSECT": {
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 0.0,
+      "area_error": 0,
+      "tolerance": 1e-05,
+      "native": {
+        "faces": 0,
+        "vertices": 0,
+        "euler": 0,
+        "boundary": 0,
+        "non_manifold": 0,
+        "area": 0,
+        "volume": 0
+      },
+      "blender": {
+        "vertices": 0,
+        "edges": 0,
+        "faces": 0,
+        "euler": 0,
+        "edge_incidences": {},
+        "volume": 0.0,
+        "area": 0
+      },
+      "limitations": "Volume/area/incidence comparison only, not topology identity."
+    },
+    "touching_DIFFERENCE": {
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 8.881784197001252e-16,
+      "area_error": 0.0,
+      "tolerance": 1e-05,
+      "native": {
+        "faces": 6,
+        "vertices": 8,
+        "euler": 2,
+        "boundary": 0,
+        "non_manifold": 0,
+        "area": 24,
+        "volume": 8
+      },
+      "blender": {
+        "vertices": 9,
+        "edges": 14,
+        "faces": 7,
+        "euler": 2,
+        "edge_incidences": {
+          "2": 14
+        },
+        "volume": 7.999999999999999,
+        "area": 24.0
+      },
+      "limitations": "Volume/area/incidence comparison only, not topology identity."
+    },
+    "disjoint_UNION": {
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 0.0,
+      "area_error": 0.0,
+      "tolerance": 1e-05,
+      "native": {
+        "faces": 12,
+        "vertices": 16,
+        "euler": 4,
+        "boundary": 0,
+        "non_manifold": 0,
+        "area": 48,
+        "volume": 16
+      },
+      "blender": {
+        "vertices": 16,
+        "edges": 24,
+        "faces": 12,
+        "euler": 4,
+        "edge_incidences": {
+          "2": 24
+        },
+        "volume": 16.0,
+        "area": 48.0
+      },
+      "limitations": "Volume/area/incidence comparison only, not topology identity."
+    },
+    "disjoint_INTERSECT": {
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 0.0,
+      "area_error": 0,
+      "tolerance": 1e-05,
+      "native": {
+        "faces": 0,
+        "vertices": 0,
+        "euler": 0,
+        "boundary": 0,
+        "non_manifold": 0,
+        "area": 0,
+        "volume": 0
+      },
+      "blender": {
+        "vertices": 0,
+        "edges": 0,
+        "faces": 0,
+        "euler": 0,
+        "edge_incidences": {},
+        "volume": 0.0,
+        "area": 0
+      },
+      "limitations": "Volume/area/incidence comparison only, not topology identity."
+    },
+    "disjoint_DIFFERENCE": {
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 8.881784197001252e-16,
+      "area_error": 0.0,
+      "tolerance": 1e-05,
+      "native": {
+        "faces": 6,
+        "vertices": 8,
+        "euler": 2,
+        "boundary": 0,
+        "non_manifold": 0,
+        "area": 24,
+        "volume": 8
+      },
+      "blender": {
+        "vertices": 8,
+        "edges": 12,
+        "faces": 6,
+        "euler": 2,
+        "edge_incidences": {
+          "2": 12
+        },
+        "volume": 7.999999999999999,
+        "area": 24.0
+      },
+      "limitations": "Volume/area/incidence comparison only, not topology identity."
+    },
+    "open_UNION": {
+      "status": "PARTIAL",
+      "max_abs_error": null,
+      "area_error": null,
+      "tolerance": 1e-05,
+      "native": {
+        "error": "nonmanifold/open Boolean needs explicit surface semantics"
+      },
+      "blender": {
+        "vertices": 12,
+        "edges": 18,
+        "faces": 7,
+        "euler": 1,
+        "edge_incidences": {
+          "2": 14,
+          "1": 4
+        },
+        "volume": 3.99999988079071,
+        "area": 17.00000011920929
+      },
+      "limitations": "Volume/area/incidence comparison only, not topology identity."
+    },
+    "open_INTERSECT": {
+      "status": "PARTIAL",
+      "max_abs_error": null,
+      "area_error": null,
+      "tolerance": 1e-05,
+      "native": {
+        "error": "nonmanifold/open Boolean needs explicit surface semantics"
+      },
+      "blender": {
+        "vertices": 4,
+        "edges": 4,
+        "faces": 1,
+        "euler": 1,
+        "edge_incidences": {
+          "1": 4
+        },
+        "volume": 0.0,
+        "area": 4.0
+      },
+      "limitations": "Volume/area/incidence comparison only, not topology identity."
+    },
+    "open_DIFFERENCE": {
+      "status": "PARTIAL",
+      "max_abs_error": null,
+      "area_error": null,
+      "tolerance": 1e-05,
+      "native": {
+        "error": "nonmanifold/open Boolean needs explicit surface semantics"
+      },
+      "blender": {
+        "vertices": 8,
+        "edges": 10,
+        "faces": 2,
+        "euler": 0,
+        "edge_incidences": {
+          "1": 8,
+          "2": 2
+        },
+        "volume": 0.0,
+        "area": 5.0000001192092896
+      },
+      "limitations": "Volume/area/incidence comparison only, not topology identity."
+    },
+    "dense_closed_UNION": {
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 9.9262820185686e-11,
+      "area_error": 1.1118654050790155e-06,
+      "tolerance": 1e-05,
+      "native": {
+        "faces": 229,
+        "vertices": 302,
+        "euler": 2,
+        "boundary": 0,
+        "non_manifold": 0,
+        "area": 24.605252772435907,
+        "volume": 8.478522068295456
+      },
+      "blender": {
+        "vertices": 53,
+        "edges": 94,
+        "faces": 43,
+        "euler": 2,
+        "edge_incidences": {
+          "2": 94
+        },
+        "volume": 8.47852206839472,
+        "area": 24.605251660570502
+      },
+      "limitations": "Volume/area/incidence comparison only, not topology identity."
+    },
+    "dense_closed_INTERSECT": {
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 9.140905810056665e-10,
+      "area_error": 1.4834406947272782e-07,
+      "tolerance": 1e-05,
+      "native": {
+        "faces": 199,
+        "vertices": 127,
+        "euler": 2,
+        "boundary": 0,
+        "non_manifold": 0,
+        "area": 11.561435791400045,
+        "volume": 3.4480738803519
+      },
+      "blender": {
+        "vertices": 113,
+        "edges": 228,
+        "faces": 117,
+        "euler": 2,
+        "edge_incidences": {
+          "2": 228
+        },
+        "volume": 3.448073881265991,
+        "area": 11.561435939744115
+      },
+      "limitations": "Volume/area/incidence comparison only, not topology identity."
+    },
+    "dense_closed_DIFFERENCE": {
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 9.926481858713032e-11,
+      "area_error": 2.7854995554577044e-07,
+      "tolerance": 1e-05,
+      "native": {
+        "faces": 61,
+        "vertices": 55,
+        "euler": 2,
+        "boundary": 0,
+        "non_manifold": 0,
+        "area": 4.701936612752511,
+        "volume": 0.47852182987687514
+      },
+      "blender": {
+        "vertices": 41,
+        "edges": 72,
+        "faces": 33,
+        "euler": 2,
+        "edge_incidences": {
+          "2": 72
+        },
+        "volume": 0.47852182997613996,
+        "area": 4.701936891302466
+      },
+      "limitations": "Volume/area/incidence comparison only, not topology identity."
+    }
+  }
+}

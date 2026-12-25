@@ -31,13 +31,13 @@
       "id": "vdb.blosc2.v3",
       "status": "PARTIAL",
       "criterion": "Find authentic codec fixture and header of supported exact format; investigate current OpenVDB bundled version; no substitution for genuine sample",
-      "evidence": "21 genuine version 5 regular extended chunks generated and independently decoded using official C-Blosc2 2.15.2.dev (Python wheel 2.7.1); plus 1 official Blosc1 v2 Zlib fixture. Native exact, 22 chunks; LZ4/Zlib/Zstd/no/byte/bitshuffle, split streams, zero/repeated bytes, memcpy. Tag C-Blosc2 v2.0.0a5 version3 verified, source ZIP authentic, no reference DLL built/tested yet. v3 unverified, advanced filters/dictionaries/VL/lazy/BloscLZ unsupported. Blender pinned c-blosc 1.21.1 does not generate Blosc2 chunks."
+      "evidence": "40 authentic chunks exact Rust: 21 v5 extended C-Blosc2 2.15.2.dev, 18 alpha v3 C-Blosc2 official tag v2.0.0a5 compiled isolated (LZ4 bundled, external Zstd solely for old unguarded dictionary compile, no source modification), 1 official Blosc1 v2 Zlib. Alpha extended/context, plain header, byte/no/bitshuffle, partial groups verified; alpha bitshuffle skips whole incomplete group-block. Version4/other codecs/delta/dictionary/VL/lazy/BloscLZ unsupported/unverified; no Blender-produced Blosc2 VDB because pinned Blender uses c-blosc 1.21.1."
     },
     {
       "id": "vdb.instanced_grid",
       "status": "EXACT_MATCH",
       "criterion": "Preserve independent grid metadata/transform while resolving shared tree ancestors; cycle rejection; authentic source if executable supports",
-      "evidence": "Official Blender grid.copy() shares tree; block_pos=0 and instance_parent chain resolved, independent transform/background/value/activation verified for base and link; injected self-cycle rejected. Re-export expanded trees independently, not preserved physical alias writer."
+      "evidence": "R3 native physical alias writer `write_sparse_archive_with_instances` writes real block_pos=0 and instance_parent; independent Blender reopens two grids and confirms sharesWith, separate user metadata tags and transforms; original import and expanded roundtrip also pass. Earlier parent alias canonicalized; cycle negative reader."
     },
     {
       "id": "vdb.tree.legacy",
@@ -52,12 +52,14 @@
     {
       "id": "abc.clock",
       "status": "PARTIAL",
-      "criterion": "W1 uniform 255 limit; variable and cyclic clocks with actual independent samples"
+      "criterion": "W1 uniform 255 limit; variable and cyclic clocks with actual independent samples",
+      "evidence": "Acyclic sentinel corrected to SDK f64::MAX/32, explicit native uniform/cyclic/acyclic writer time sampler rebind; Rust tests cyclic/acyclic schedule and negative bounds pass. Actual SDK/Blender differential pending: example fails earlier reading matrix rotation op due constant logical clock mismatch."
     },
     {
       "id": "abc.xform",
-      "status": "PARTIAL",
-      "criterion": "W1 hierarchy/translations; matrix rotations/scales, inheritance flags, arbitrary op-stack coverage"
+      "status": "FAILED",
+      "criterion": "W1 hierarchy/translations; matrix rotations/scales, inheritance flags, arbitrary op-stack coverage",
+      "evidence": "New xform reader preserves op/hint+channels and inherits/parent world. Official T52022 translation inherits=false native test passes exact raw f64=1.9999999552965164 (Blender f32 rounds2). But actual cube-rotating1 differential native failed before Blender due `.ops` logical10/physical1/clock0(max1), sampling clock erroneously required sample>0. Correct fix constant physical sample0 prepared, next link. No false successful rotation claim."
     },
     {
       "id": "abc.subd",
@@ -167,7 +169,7 @@
       "id": "rigid.constraints",
       "status": "PARTIAL",
       "criterion": "Constraints/joints, stacks/resting contacts/kinematic and sleep",
-      "evidence": "Ball-joint compatible fixture anchor -0.25m outside static sphere radius .2 passes native tolerance .03m. Original incompatible anchor -0.1m inside sphere preserved as failed case (joint error .0791293m, penetration .050491m; 11.608J, no convergence claim). Negative diagnostic test prepared .pending not yet executed."
+      "evidence": "Compatible anchor -0.25m outside fixed sphere passes. Original conflicting -0.1m inside sphere now preserved as separately executed Rust negative test asserting diagnostic residual>0.03m and penetration>0.02m; original actual error .0791293m/pene .050491m. No convergence claim for conflict."
     },
     {
       "id": "particle.emitter",
@@ -228,11 +230,11 @@
   },
   "independent_reports": {
     "vdb": {
-      "count": 92,
-      "exact": 81,
+      "count": 101,
+      "exact": 90,
       "numerical": 11,
       "max_abs": 3.552713678800501e-15,
-      "sha256": "79bc29f8e1ff37dde85955899d2d808afb737ddcaf60386e44562b62b625328f"
+      "sha256": "d844db82126eb292cdfa9e5709b8bede200ce2e3e6df1f93a6cd67f9325cd260"
     },
     "mantaflow": {
       "count": 50,
@@ -245,6 +247,18 @@
       "numerical": 1,
       "quality": 2,
       "sha256": "4999997475c1deac291ec7ebd93cafc0ef8eb64d87c2b1e787bc1e65ba33e28a"
+    },
+    "alembic_w3": {
+      "status": "FAILED",
+      "reason": "example aborts `Invalid/unsupported Ogawa transform operation`; cube-rotating1 physical .ops constant with logical count10/clock0 max1, choose erroneously uses clock. Correct fix prepared, queued next link"
     }
+  },
+  "rust_third_link": {
+    "historical": 62,
+    "new": 21,
+    "passed": 83,
+    "failed_final": 0,
+    "negative_history": "83 tests include test which intentionally verifies residual report for incompatible internal anchor. Initial Alembic raw test erroneously expected rounded 2.0; actual fixture stores 1.9999999552965164. Test now checks exact raw and world inheritance; production unchanged for that correction.",
+    "notes": "First and second 70/80 are contained, not cumulative. 40 codec chunks exercised by one Rust test."
   }
 }

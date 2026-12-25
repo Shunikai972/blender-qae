@@ -214,6 +214,10 @@ def ledger(new_rows):
             cite(c['bl_idname'],f,k,c['status'])
             setter=c['parameters'].get('set_node')
             if setter:cite(setter,f,k,c['status'])
+    for f in ('codex_w2_nodes_r4_parity_report.json','codex_w2_lists_parity_report.json','codex_w2_boolean_regression_report.json'):
+        if (mp/f).exists():
+            for k,c in json.loads((mp/f).read_bytes())['cases'].items():
+                for classname in c.get('observed_classes',[c['bl_idname']]):cite(classname,f,k,c['status'])
     f='codex_w2_compositor_parity_report.json'
     if (mp/f).exists():
         for k,c in json.loads((mp/f).read_bytes())['cases'].items():cite(c['bl_idname'],f,k,c['status'])

@@ -1,5 +1,9 @@
 //! Object and property index. Samples borrow the archive; equal sample references are not expanded.
 use super::{read_group,read_data};
+#[path = "ogawa_xform.rs"]
+mod xform;
+pub use xform::{OgawaXformFrame, OgawaTimeSelect, XformMatrix};
+const ACYCLIC_TIME:f64=f64::MAX/32.;
 use aether_core::AetherError;
 use std::collections::BTreeMap;
 fn err()->AetherError{AetherError::ParseError("Invalid/unsupported Ogawa names, property header or sample table".into())}
@@ -13,7 +17,7 @@ fn meta(s:&mut &[u8],i:usize,table:&[String])->Res<String>{if i==255{string(s,4)
 pub struct OgawaClock{pub max_samples:usize,pub period:f64,pub times:Vec<f64>}
 impl OgawaClock{
     /// Uniform, cyclic or acyclic time, as absolute seconds from the file's origin.
-    pub fn seconds(&self,i:usize)->Option<f64>{if i>=self.max_samples{return None}let n=self.times.len();if self.period>1.0e307 {self.times.get(i).copied()}else{Some(self.times[i%n]+((i/n)as f64)*self.period)}}
+    pub fn seconds(&self,i:usize)->Option<f64>{if i>=self.max_samples{return None}let n=self.times.len();if self.period==ACYCLIC_TIME {self.times.get(i).copied()}else if n==0{None}else{let v=self.times[i%n]+((i/n)as f64)*self.period;v.is_finite().then_some(v)}}
 }
 #[derive(Debug)]
 pub struct OgawaProperty<'a>{pub metadata:String,pub pod:u8,pub extent:u8,pub is_array:bool,pub clock:usize,pub count:usize,pub(super) group:u64,first:usize,last:usize,samples:Vec<&'a[u8]>}
@@ -35,7 +39,7 @@ pub fn inspect_ogawa(data:&[u8])->Res<OgawaIndex<'_>>{
         let max_samples=u(&mut time,4)?;let period=number(&mut time)?;let count=u(&mut time,4)?;
         if count==0||count>65536||clocks.len()>=65536||count>time.len()/8{return Err(err())}
         let mut times=Vec::with_capacity(count);for _ in 0..count{times.push(number(&mut time)?);}
-        if times.windows(2).any(|p|p[0]>=p[1]){return Err(err())}clocks.push(OgawaClock{max_samples,period,times});
+        if period<=0.||period>ACYCLIC_TIME||times.windows(2).any(|p|p[0]>=p[1])||(period==ACYCLIC_TIME&&max_samples>count)||(period<ACYCLIC_TIME&&times[count-1]-times[0]>=period){return Err(err())}clocks.push(OgawaClock{max_samples,period,times});
     }
     fn props<'a>(d:&'a[u8],e:u64,table:&[String],path:&str,out:&mut OgawaObject<'a>,nt:usize)->Res<()>{
         if e==0{return Ok(())}let group=read_group(d,e)?;let (&end,entries)=group.split_last().ok_or_else(err)?;let mut h=read_data(d,end)?;
