@@ -1,0 +1,121 @@
+{
+  "wave": 130,
+  "blender": "5.2.2 LTS d13f752e3b9c",
+  "passed": 5,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "scene_a_oidn_reduces_mse_vs_aether_ref",
+      "passed": true,
+      "observed": {
+        "raw": 0.00304437,
+        "modes": [
+          {
+            "mode": "none",
+            "ms": 341.291,
+            "mse_vs_aether_ref": 0.00043002,
+            "border_grad": 1.465986,
+            "alpha_preserved": true,
+            "peak": 1.268211
+          },
+          {
+            "mode": "albedo",
+            "ms": 65.162,
+            "mse_vs_aether_ref": 0.00044966,
+            "border_grad": 1.476057,
+            "alpha_preserved": true,
+            "peak": 1.22102
+          },
+          {
+            "mode": "albedo_normal",
+            "ms": 66.687,
+            "mse_vs_aether_ref": 0.00052701,
+            "border_grad": 1.491953,
+            "alpha_preserved": true,
+            "peak": 1.313726
+          }
+        ],
+        "render_ms": 573.992,
+        "hdr_planes_bytes": 491520
+      }
+    },
+    {
+      "name": "scene_a_border_sharpness_and_cycles_chroma",
+      "passed": true,
+      "observed": {
+        "mse_vs_cycles": {
+          "raw": 0.03188344195958802,
+          "none": 0.029261738960032438,
+          "albedo": 0.029047381653293358,
+          "albedo_normal": 0.029355006178506702
+        },
+        "red_chroma_err": 0.06677250705065896,
+        "blue_chroma_err": 0.033281887144337774,
+        "border_grad_raw": 1.448793,
+        "border_grad_oidn_an": 1.491953
+      }
+    },
+    {
+      "name": "scene_b_hdr_intensity_gt1_preserved",
+      "passed": true,
+      "observed": {
+        "cycles_peak": 8.0,
+        "aether_raw_peak": 8.0,
+        "aether_oidn_an_peak": 8.085763931274414,
+        "modes": [
+          {
+            "mode": "none",
+            "ms": 39.605,
+            "mse_vs_aether_ref": 0.01184605,
+            "alpha_preserved": true,
+            "peak": 8.944134
+          },
+          {
+            "mode": "albedo",
+            "ms": 34.937,
+            "mse_vs_aether_ref": 0.01421119,
+            "alpha_preserved": true,
+            "peak": 8.948314
+          },
+          {
+            "mode": "albedo_normal",
+            "ms": 37.493,
+            "mse_vs_aether_ref": 0.01451196,
+            "alpha_preserved": true,
+            "peak": 9.523311
+          }
+        ],
+        "render_ms": 569.006
+      }
+    },
+    {
+      "name": "scene_b_alpha_holdout_preserved_vs_cycles",
+      "passed": true,
+      "observed": {
+        "holdout_min": 0.0,
+        "solid_max": 1.0,
+        "interior_exterior_mismatch_px": 0,
+        "cycles_ref_alpha_mismatch_px": 8,
+        "ref_alpha_max_err": 0.171875,
+        "mse_vs_cycles": {
+          "raw": 0.07753094028177339,
+          "none": 0.03274432307209788,
+          "albedo": 0.035137187794482945,
+          "albedo_normal": 0.035402233952670524
+        }
+      }
+    },
+    {
+      "name": "negative_cases_missing_helper_and_bad_planes",
+      "passed": true,
+      "observed": {
+        "missing_helper": true,
+        "normal_without_albedo": true,
+        "mismatch_dims": true,
+        "mismatch_alpha": true,
+        "mismatch_albedo": true,
+        "mismatch_normal": true
+      }
+    }
+  ]
+}

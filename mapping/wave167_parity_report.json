@@ -1,0 +1,72 @@
+{
+  "wave": 167,
+  "blender": "5.2.2 LTS d13f752e3b9c",
+  "passed": 4,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "cycles_vulkan_principled_sheen_grazing",
+      "passed": true,
+      "max_err": 0.00012667608606338476,
+      "tol": 0.002,
+      "blender": [
+        0.09783544391393661,
+        0.060844749212265015,
+        0.04604847729206085
+      ],
+      "aether": [
+        0.09796212,
+        0.060897585,
+        0.04607176
+      ]
+    },
+    {
+      "name": "cycles_vulkan_principled_sheen_layering",
+      "passed": true,
+      "max_err": 0.0001989569702911531,
+      "tol": 0.002,
+      "blender": [
+        0.24778687953948975,
+        0.35699042677879333,
+        0.46619412302970886
+      ],
+      "aether": [
+        0.24778044,
+        0.35708675,
+        0.46639308
+      ]
+    },
+    {
+      "name": "cycles_vulkan_principled_oren_nayar_grazing",
+      "passed": true,
+      "max_err": 3.5342101898150347e-05,
+      "tol": 0.001,
+      "blender": [
+        0.6747789978981018,
+        0.48007678985595703,
+        0.28732359409332275
+      ],
+      "aether": [
+        0.67481434,
+        0.48010305,
+        0.2873397
+      ]
+    },
+    {
+      "name": "cycles_vulkan_bsdf_diffuse_oren_nayar",
+      "passed": true,
+      "max_err": 3.218790115355752e-05,
+      "tol": 0.001,
+      "blender": [
+        0.6920029520988464,
+        0.3434222638607025,
+        0.17141090333461761
+      ],
+      "aether": [
+        0.69203514,
+        0.34344018,
+        0.17142004
+      ]
+    }
+  ]
+}

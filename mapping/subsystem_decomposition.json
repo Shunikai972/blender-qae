@@ -1,0 +1,617 @@
+{
+  "blender_version": "5.2.2 LTS",
+  "blender_commit": "d13f752e3b9c4f8c261cda552b1021f8bcc0382c",
+  "total_tested_subsystems_decomposed": 34,
+  "with_linked_differential_reports": 34,
+  "subsystems": [
+    {
+      "id": "subsystem.CMakeLists.txt",
+      "status_in_features_json": "TESTED",
+      "blender_source_dir": "upstream/blender/source/blender/CMakeLists.txt",
+      "blender_source_files": 1,
+      "rust_crates": [],
+      "linked_parity_reports": [
+        "wave128_parity_report.json"
+      ],
+      "atomic_coverage_level": "PARTIALLY_PORTED_VERIFIED",
+      "covered_atomic_capabilities": "Pinned upstream MSVC/Ninja Release build, generated DNA/RNA and executable version smoke test",
+      "uncovered_gaps": "Clang AST analysis and upstream test suite",
+      "next_action": "Expand differential coverage for: Clang AST analysis and upstream test suite"
+    },
+    {
+      "id": "subsystem.animrig",
+      "status_in_features_json": "TESTED",
+      "blender_source_dir": "upstream/blender/source/blender/animrig",
+      "blender_source_files": 52,
+      "rust_crates": [
+        "aether_animation",
+        "aether_rigging"
+      ],
+      "linked_parity_reports": [
+        "wave99_parity_report.json",
+        "wave101_parity_report.json",
+        "wave110_parity_report.json",
+        "wave139_parity_report.json"
+      ],
+      "atomic_coverage_level": "PARTIALLY_PORTED_VERIFIED",
+      "covered_atomic_capabilities": "Layered Actions, slots, FCurves, Bezier/Cycle/Extrapolation, NLA, Drivers(SUM), Pose, autoside_names, rotation_mode_set",
+      "uncovered_gaps": "Full action layers blending, arbitrary python drivers disabled by default",
+      "next_action": "Expand differential coverage for: Full action layers blending, arbitrary python drivers disabled by default"
+    },
+    {
+      "id": "subsystem.asset_system",
+      "status_in_features_json": "TESTED",
+      "blender_source_dir": "upstream/blender/source/blender/asset_system",
+      "blender_source_files": 47,
+      "rust_crates": [
+        "aether_scene"
+      ],
+      "linked_parity_reports": [
+        "wave138_parity_report.json"
+      ],
+      "atomic_coverage_level": "PARTIALLY_PORTED_VERIFIED",
+      "covered_atomic_capabilities": "Asset metadata + real blender_assets.cats.txt catalog index parser/writer verified vs Blender 5.2.2",
+      "uncovered_gaps": "Preview thumbnail gallery UI",
+      "next_action": "Expand differential coverage for: Preview thumbnail gallery UI"
+    },
+    {
+      "id": "subsystem.blendthumb",
+      "status_in_features_json": "TESTED",
+      "blender_source_dir": "upstream/blender/source/blender/blendthumb",
+      "blender_source_files": 11,
+      "rust_crates": [
+        "aether_dna"
+      ],
+      "linked_parity_reports": [
+        "wave138_parity_report.json"
+      ],
+      "atomic_coverage_level": "PARTIALLY_PORTED_VERIFIED",
+      "covered_atomic_capabilities": "DNA header/preview TEST block parser & encoder roundtrip verified",
+      "uncovered_gaps": "PNG-compressed preview encoding inside .blend save",
+      "next_action": "Expand differential coverage for: PNG-compressed preview encoding inside .blend save"
+    },
+    {
+      "id": "subsystem.blenfont",
+      "status_in_features_json": "TESTED",
+      "blender_source_dir": "upstream/blender/source/blender/blenfont",
+      "blender_source_files": 15,
+      "rust_crates": [
+        "aether_ui"
+      ],
+      "linked_parity_reports": [
+        "wave138_parity_report.json"
+      ],
+      "atomic_coverage_level": "PARTIALLY_PORTED_VERIFIED",
+      "covered_atomic_capabilities": "Minimal bitmap/HUD text + SFNT head/hhea/hmtx metrics parser & line wrapping verified on real TTF",
+      "uncovered_gaps": "Full FreeType/OpenType glyph shaping & kerning",
+      "next_action": "Expand differential coverage for: Full FreeType/OpenType glyph shaping & kerning"
+    },
+    {
+      "id": "subsystem.blenkernel",
+      "status_in_features_json": "TESTED",
+      "blender_source_dir": "upstream/blender/source/blender/blenkernel",
+      "blender_source_files": 569,
+      "rust_crates": [
+        "aether_core",
+        "aether_scene",
+        "aether_geometry",
+        "aether_modifiers",
+        "aether_physics"
+      ],
+      "linked_parity_reports": [
+        "wave84_parity_report.json",
+        "wave87_parity_report.json",
+        "wave99_parity_report.json",
+        "wave101_parity_report.json",
+        "wave110_parity_report.json",
+        "wave116_parity_report.json",
+        "wave129_parity_report.json"
+      ],
+      "atomic_coverage_level": "PARTIALLY_PORTED_VERIFIED",
+      "covered_atomic_capabilities": "Scene/Object/Mesh/Collection/Modifier/Curve/GPencil-v3 kernels",
+      "uncovered_gaps": "Full Metaball/Lattice/Speaker/MovieClip kernels",
+      "next_action": "Expand differential coverage for: Full Metaball/Lattice/Speaker/MovieClip kernels"
+    },
+    {
+      "id": "subsystem.blenlib",
+      "status_in_features_json": "TESTED",
+      "blender_source_dir": "upstream/blender/source/blender/blenlib",
+      "blender_source_files": 502,
+      "rust_crates": [
+        "aether_math",
+        "aether_core"
+      ],
+      "linked_parity_reports": [
+        "wave84_parity_report.json"
+      ],
+      "atomic_coverage_level": "PARTIALLY_PORTED_VERIFIED",
+      "covered_atomic_capabilities": "Vectors, matrices, quaternions, BVH, spatial hash, deterministic seeds",
+      "uncovered_gaps": "BLI full container/task-pool surface",
+      "next_action": "Expand differential coverage for: BLI full container/task-pool surface"
+    },
+    {
+      "id": "subsystem.blenloader",
+      "status_in_features_json": "TESTED",
+      "blender_source_dir": "upstream/blender/source/blender/blenloader",
+      "blender_source_files": 40,
+      "rust_crates": [
+        "aether_dna"
+      ],
+      "linked_parity_reports": [
+        "wave87_parity_report.json",
+        "wave99_parity_report.json",
+        "wave101_parity_report.json",
+        "wave110_parity_report.json",
+        "wave116_parity_report.json",
+        "wave141_parity_report.json"
+      ],
+      "atomic_coverage_level": "PARTIALLY_PORTED_VERIFIED",
+      "covered_atomic_capabilities": "Standalone template-free .blend v5 writer (raw & Zstd) incl. World, Curve, MetaBall + reader",
+      "uncovered_gaps": "Library override roundtrip",
+      "next_action": "Expand differential coverage for: Library override roundtrip"
+    },
+    {
+      "id": "subsystem.blenloader_core",
+      "status_in_features_json": "TESTED",
+      "blender_source_dir": "upstream/blender/source/blender/blenloader_core",
+      "blender_source_files": 7,
+      "rust_crates": [
+        "aether_dna"
+      ],
+      "linked_parity_reports": [
+        "wave87_parity_report.json",
+        "wave99_parity_report.json"
+      ],
+      "atomic_coverage_level": "PARTIALLY_PORTED_VERIFIED",
+      "covered_atomic_capabilities": "SDNA1 schema parser & block/pointer relocation",
+      "uncovered_gaps": "Older pre-5.0 legacy version patching",
+      "next_action": "Expand differential coverage for: Older pre-5.0 legacy version patching"
+    },
+    {
+      "id": "subsystem.blentranslation",
+      "status_in_features_json": "TESTED",
+      "blender_source_dir": "upstream/blender/source/blender/blentranslation",
+      "blender_source_files": 12,
+      "rust_crates": [
+        "aether_core"
+      ],
+      "linked_parity_reports": [
+        "wave135_parity_report.json"
+      ],
+      "atomic_coverage_level": "PARTIALLY_PORTED_VERIFIED",
+      "covered_atomic_capabilities": "UTF-8 strings + pure-Rust GNU Gettext .mo binary catalog parser verified on Blender 5.2.2 fr/blender.mo",
+      "uncovered_gaps": "Runtime plural-form expressions & full UI string binding",
+      "next_action": "Expand differential coverage for: Runtime plural-form expressions & full UI string binding"
+    },
+    {
+      "id": "subsystem.bmesh",
+      "status_in_features_json": "TESTED",
+      "blender_source_dir": "upstream/blender/source/blender/bmesh",
+      "blender_source_files": 146,
+      "rust_crates": [
+        "aether_bmesh"
+      ],
+      "linked_parity_reports": [
+        "wave85_parity_report.json"
+      ],
+      "atomic_coverage_level": "PARTIALLY_PORTED_VERIFIED",
+      "covered_atomic_capabilities": "BMesh edit ops, selection, extrude, inset, bevel, bridge, dissolve, cleanup",
+      "uncovered_gaps": "Exact arbitrary non-manifold boolean edge cases",
+      "next_action": "Expand differential coverage for: Exact arbitrary non-manifold boolean edge cases"
+    },
+    {
+      "id": "subsystem.compositor",
+      "status_in_features_json": "TESTED",
+      "blender_source_dir": "upstream/blender/source/blender/compositor",
+      "blender_source_files": 350,
+      "rust_crates": [
+        "aether_compositor",
+        "aether_render"
+      ],
+      "linked_parity_reports": [
+        "wave86_parity_report.json",
+        "wave131_parity_report.json"
+      ],
+      "atomic_coverage_level": "PARTIALLY_PORTED_VERIFIED",
+      "covered_atomic_capabilities": "90 real_compute compositor nodes + Vulkan GPU compute compositor verified vs Blender 5.2.2",
+      "uncovered_gaps": "Full multi-pass realtime compositor graph scheduler",
+      "next_action": "Expand differential coverage for: Full multi-pass realtime compositor graph scheduler"
+    },
+    {
+      "id": "subsystem.cpucheck",
+      "status_in_features_json": "TESTED",
+      "blender_source_dir": "upstream/blender/source/blender/cpucheck",
+      "blender_source_files": 2,
+      "rust_crates": [
+        "aether_core"
+      ],
+      "linked_parity_reports": [
+        "wave138_parity_report.json"
+      ],
+      "atomic_coverage_level": "PARTIALLY_PORTED_VERIFIED",
+      "covered_atomic_capabilities": "Safe portable Rust target feature detection (SSE2/SSE4.1/AVX/AVX2/FMA/AVX-512F) verified on host CPU",
+      "uncovered_gaps": "AVX-512 runtime dispatch kernels",
+      "next_action": "Expand differential coverage for: AVX-512 runtime dispatch kernels"
+    },
+    {
+      "id": "subsystem.datatoc",
+      "status_in_features_json": "TESTED",
+      "blender_source_dir": "upstream/blender/source/blender/datatoc",
+      "blender_source_files": 2,
+      "rust_crates": [
+        "aether_dna",
+        "aether_core"
+      ],
+      "linked_parity_reports": [
+        "wave135_parity_report.json"
+      ],
+      "atomic_coverage_level": "PARTIALLY_PORTED_VERIFIED",
+      "covered_atomic_capabilities": "Embedded blender522.sdna + pure-Rust OCIO .cube 3D LUT trilinear parser verified on filmic_desat_33.cube",
+      "uncovered_gaps": "Icons/fonts embedded bundles",
+      "next_action": "Expand differential coverage for: Icons/fonts embedded bundles"
+    },
+    {
+      "id": "subsystem.depsgraph",
+      "status_in_features_json": "TESTED",
+      "blender_source_dir": "upstream/blender/source/blender/depsgraph",
+      "blender_source_files": 128,
+      "rust_crates": [
+        "aether_depsgraph"
+      ],
+      "linked_parity_reports": [
+        "wave110_parity_report.json"
+      ],
+      "atomic_coverage_level": "PARTIALLY_PORTED_VERIFIED",
+      "covered_atomic_capabilities": "Topological evaluation, dirty flags, driver propagation",
+      "uncovered_gaps": "Full COW multi-threaded frame evaluation graph",
+      "next_action": "Expand differential coverage for: Full COW multi-threaded frame evaluation graph"
+    },
+    {
+      "id": "subsystem.draw",
+      "status_in_features_json": "TESTED",
+      "blender_source_dir": "upstream/blender/source/blender/draw",
+      "blender_source_files": 698,
+      "rust_crates": [
+        "aether_render"
+      ],
+      "linked_parity_reports": [
+        "wave117_parity_report.json",
+        "wave123_parity_report.json",
+        "wave130_parity_report.json",
+        "wave131_parity_report.json"
+      ],
+      "atomic_coverage_level": "PARTIALLY_PORTED_VERIFIED",
+      "covered_atomic_capabilities": "Vulkan PBR viewport, PCF 3x3 shadows, UV, HDRI, FaceId/WorldPos, BVH path tracer, NormalMap/Bump/Displacement",
+      "uncovered_gaps": "Full EEVEE Next screen-space GI & probe cache",
+      "next_action": "Expand differential coverage for: Full EEVEE Next screen-space GI & probe cache"
+    },
+    {
+      "id": "subsystem.editors",
+      "status_in_features_json": "TESTED",
+      "blender_source_dir": "upstream/blender/source/blender/editors",
+      "blender_source_files": 1198,
+      "rust_crates": [
+        "aether_mcp",
+        "aether_ui"
+      ],
+      "linked_parity_reports": [
+        "wave85_parity_report.json",
+        "wave98_parity_report.json",
+        "wave136_parity_report.json",
+        "wave139_parity_report.json"
+      ],
+      "atomic_coverage_level": "PARTIALLY_PORTED_VERIFIED",
+      "covered_atomic_capabilities": "1242 declared native operators across 61/77 modules (0 unverified, 16/77 modules with refusals)",
+      "uncovered_gaps": "975 refused routes and 257 unrouted operators",
+      "next_action": "Expand differential coverage for: 975 refused routes and 257 unrouted operators"
+    },
+    {
+      "id": "subsystem.freestyle",
+      "status_in_features_json": "TESTED",
+      "blender_source_dir": "upstream/blender/source/blender/freestyle",
+      "blender_source_files": 526,
+      "rust_crates": [
+        "aether_io"
+      ],
+      "linked_parity_reports": [
+        "wave138_parity_report.json"
+      ],
+      "atomic_coverage_level": "PARTIALLY_PORTED_VERIFIED",
+      "covered_atomic_capabilities": "SVG freestyle exporter + 3D silhouette/boundary/crease edge extractor verified on cube projection",
+      "uncovered_gaps": "Full Python style-module viewmap chaining",
+      "next_action": "Expand differential coverage for: Full Python style-module viewmap chaining"
+    },
+    {
+      "id": "subsystem.functions",
+      "status_in_features_json": "TESTED",
+      "blender_source_dir": "upstream/blender/source/blender/functions",
+      "blender_source_files": 44,
+      "rust_crates": [
+        "aether_nodes"
+      ],
+      "linked_parity_reports": [
+        "wave86_parity_report.json"
+      ],
+      "atomic_coverage_level": "PARTIALLY_PORTED_VERIFIED",
+      "covered_atomic_capabilities": "55 real_compute FunctionNode evaluators & field math",
+      "uncovered_gaps": "JIT/multi-function SIMD batch evaluation",
+      "next_action": "Expand differential coverage for: JIT/multi-function SIMD batch evaluation"
+    },
+    {
+      "id": "subsystem.geometry",
+      "status_in_features_json": "TESTED",
+      "blender_source_dir": "upstream/blender/source/blender/geometry",
+      "blender_source_files": 117,
+      "rust_crates": [
+        "aether_geometry",
+        "aether_nodes"
+      ],
+      "linked_parity_reports": [
+        "wave84_parity_report.json",
+        "wave119_parity_report.json",
+        "wave129_parity_report.json"
+      ],
+      "atomic_coverage_level": "PARTIALLY_PORTED_VERIFIED",
+      "covered_atomic_capabilities": "Mesh, topology graph, SDF, BVH, manifold Surface Nets",
+      "uncovered_gaps": "Full curves/hair/volume attribute domain transfer",
+      "next_action": "Expand differential coverage for: Full curves/hair/volume attribute domain transfer"
+    },
+    {
+      "id": "subsystem.gpu",
+      "status_in_features_json": "TESTED",
+      "blender_source_dir": "upstream/blender/source/blender/gpu",
+      "blender_source_files": 703,
+      "rust_crates": [
+        "aether_render"
+      ],
+      "linked_parity_reports": [
+        "wave117_parity_report.json",
+        "wave123_parity_report.json",
+        "wave127_parity_report.json",
+        "wave129_parity_report.json",
+        "wave130_parity_report.json",
+        "wave131_parity_report.json"
+      ],
+      "atomic_coverage_level": "PARTIALLY_PORTED_VERIFIED",
+      "covered_atomic_capabilities": "wgpu 24.0.5 Vulkan compute & render pipelines, HDR+guide OIDN, GPU compositor (AMD Radeon RX 6600)",
+      "uncovered_gaps": "Bindless descriptors & GPU-driven indirect culling",
+      "next_action": "Expand differential coverage for: Bindless descriptors & GPU-driven indirect culling"
+    },
+    {
+      "id": "subsystem.ikplugin",
+      "status_in_features_json": "TESTED",
+      "blender_source_dir": "upstream/blender/source/blender/ikplugin",
+      "blender_source_files": 8,
+      "rust_crates": [
+        "aether_rigging"
+      ],
+      "linked_parity_reports": [
+        "wave138_parity_report.json"
+      ],
+      "atomic_coverage_level": "PARTIALLY_PORTED_VERIFIED",
+      "covered_atomic_capabilities": "FABRIK/CCD IK solver & bone constraints verified vs Blender 5.2.2 2-bone IK",
+      "uncovered_gaps": "Full iTaSC solver",
+      "next_action": "Expand differential coverage for: Full iTaSC solver"
+    },
+    {
+      "id": "subsystem.imbuf",
+      "status_in_features_json": "TESTED",
+      "blender_source_dir": "upstream/blender/source/blender/imbuf",
+      "blender_source_files": 160,
+      "rust_crates": [
+        "aether_io",
+        "aether_materials"
+      ],
+      "linked_parity_reports": [
+        "wave122_parity_report.json",
+        "wave132_parity_report.json"
+      ],
+      "atomic_coverage_level": "PARTIALLY_PORTED_VERIFIED",
+      "covered_atomic_capabilities": "PNG/EXR(f32,f16,RLE,ZIP,PIZ,DWAA,DWAB,MultiPart,tiled mipmaps/ripmaps,deep NONE/RLE/ZIPS UINT/HALF/FLOAT,subsampled) codecs",
+      "uncovered_gaps": "AVIF/JPEG2000/WEBP/DPX",
+      "next_action": "Expand differential coverage for: AVIF/JPEG2000/WEBP/DPX"
+    },
+    {
+      "id": "subsystem.io",
+      "status_in_features_json": "TESTED",
+      "blender_source_dir": "upstream/blender/source/blender/io",
+      "blender_source_files": 310,
+      "rust_crates": [
+        "aether_io"
+      ],
+      "linked_parity_reports": [
+        "wave129_parity_report.json",
+        "wave126_parity_report.json",
+        "wave132_parity_report.json",
+        "wave103_parity_report.json",
+        "wave109_parity_report.json",
+        "wave114_parity_report.json",
+        "wave115_parity_report.json",
+        "wave118_parity_report.json",
+        "wave121_parity_report.json",
+        "wave122_parity_report.json"
+      ],
+      "atomic_coverage_level": "PARTIALLY_PORTED_VERIFIED",
+      "covered_atomic_capabilities": "OBJ/STL/PLY/GLB/FBX(pivots+constraints)/USDC(recursive subLayers/refs/payloads)/USDA/ABC/OpenVDB(ZIP,BLOSC LZ4/Zlib/Zstd/bitshuffle)/EXR/MDD/PC2",
+      "uncovered_gaps": "Full custom dict USD & multi-prim animation import",
+      "next_action": "Expand differential coverage for: Full custom dict USD & multi-prim animation import"
+    },
+    {
+      "id": "subsystem.makesdna",
+      "status_in_features_json": "TESTED",
+      "blender_source_dir": "upstream/blender/source/blender/makesdna",
+      "blender_source_files": 113,
+      "rust_crates": [
+        "aether_dna"
+      ],
+      "linked_parity_reports": [
+        "wave87_parity_report.json",
+        "wave99_parity_report.json",
+        "wave101_parity_report.json",
+        "wave110_parity_report.json",
+        "wave116_parity_report.json"
+      ],
+      "atomic_coverage_level": "PARTIALLY_PORTED_VERIFIED",
+      "covered_atomic_capabilities": "blender522.sdna parser & struct layout generator",
+      "uncovered_gaps": "Automated C-header struct regen",
+      "next_action": "Expand differential coverage for: Automated C-header struct regen"
+    },
+    {
+      "id": "subsystem.makesrna",
+      "status_in_features_json": "TESTED",
+      "blender_source_dir": "upstream/blender/source/blender/makesrna",
+      "blender_source_files": 132,
+      "rust_crates": [
+        "aether_rna"
+      ],
+      "linked_parity_reports": [
+        "wave60_parity_report.json"
+      ],
+      "atomic_coverage_level": "PARTIALLY_PORTED_VERIFIED",
+      "covered_atomic_capabilities": "4,012 structs / 76,856 typed RNA properties generated from Blender 5.2.2",
+      "uncovered_gaps": "Full runtime RNA callback hooks",
+      "next_action": "Expand differential coverage for: Full runtime RNA callback hooks"
+    },
+    {
+      "id": "subsystem.modifiers",
+      "status_in_features_json": "TESTED",
+      "blender_source_dir": "upstream/blender/source/blender/modifiers",
+      "blender_source_files": 109,
+      "rust_crates": [
+        "aether_modifiers"
+      ],
+      "linked_parity_reports": [
+        "wave84_parity_report.json"
+      ],
+      "atomic_coverage_level": "PARTIALLY_PORTED_VERIFIED",
+      "covered_atomic_capabilities": "83/83 modifier types PARITY_VERIFIED in differential suites",
+      "uncovered_gaps": "Deep multi-modifier interactive cage editing",
+      "next_action": "Expand differential coverage for: Deep multi-modifier interactive cage editing"
+    },
+    {
+      "id": "subsystem.nodes",
+      "status_in_features_json": "TESTED",
+      "blender_source_dir": "upstream/blender/source/blender/nodes",
+      "blender_source_files": 698,
+      "rust_crates": [
+        "aether_nodes"
+      ],
+      "linked_parity_reports": [
+        "wave86_parity_report.json"
+      ],
+      "atomic_coverage_level": "PARTIALLY_PORTED_VERIFIED",
+      "covered_atomic_capabilities": "564 classes (544 real_compute, 20 explicit_context_compute, 0 blind relays)",
+      "uncovered_gaps": "Full numerical shader equivalence across all BSDF/volume variants",
+      "next_action": "Expand differential coverage for: Full numerical shader equivalence across all BSDF/volume variants"
+    },
+    {
+      "id": "subsystem.python",
+      "status_in_features_json": "TESTED",
+      "blender_source_dir": "upstream/blender/source/blender/python",
+      "blender_source_files": 207,
+      "rust_crates": [
+        "aether_python"
+      ],
+      "linked_parity_reports": [
+        "wave129_parity_report.json"
+      ],
+      "atomic_coverage_level": "PARTIALLY_PORTED_VERIFIED",
+      "covered_atomic_capabilities": "Safe non-exec bpy parser & operator registry (arbitrary Python disabled)",
+      "uncovered_gaps": "Sandboxed optional scripting runtime",
+      "next_action": "Expand differential coverage for: Sandboxed optional scripting runtime"
+    },
+    {
+      "id": "subsystem.render",
+      "status_in_features_json": "TESTED",
+      "blender_source_dir": "upstream/blender/source/blender/render",
+      "blender_source_files": 44,
+      "rust_crates": [
+        "aether_render"
+      ],
+      "linked_parity_reports": [
+        "wave117_parity_report.json",
+        "wave123_parity_report.json",
+        "wave127_parity_report.json",
+        "wave129_parity_report.json",
+        "wave130_parity_report.json",
+        "wave131_parity_report.json",
+        "wave137_parity_report.json"
+      ],
+      "atomic_coverage_level": "PARTIALLY_PORTED_VERIFIED",
+      "covered_atomic_capabilities": "CPU BVH raytracer + Vulkan BVH path tracer (exact Cycles HSV/Fresnel/LayerWeight/Blackbody/Wavelength, HDR+guides OIDN, NormalMap/Bump/Displacement, bump_shadowing_term, VolumeAbsorption, multi-texture, linked WGSL graphs)",
+      "uncovered_gaps": "Full Cycles MIS/SVM/OSL/spectral parity",
+      "next_action": "Expand differential coverage for: Full Cycles MIS/SVM/OSL/spectral parity"
+    },
+    {
+      "id": "subsystem.sequencer",
+      "status_in_features_json": "TESTED",
+      "blender_source_dir": "upstream/blender/source/blender/sequencer",
+      "blender_source_files": 92,
+      "rust_crates": [
+        "aether_sequencer"
+      ],
+      "linked_parity_reports": [
+        "wave98_parity_report.json"
+      ],
+      "atomic_coverage_level": "PARTIALLY_PORTED_VERIFIED",
+      "covered_atomic_capabilities": "Headless strip/timeline evaluation & edits",
+      "uncovered_gaps": "Full FFmpeg video encode/decode & waveforms",
+      "next_action": "Expand differential coverage for: Full FFmpeg video encode/decode & waveforms"
+    },
+    {
+      "id": "subsystem.shader_fx",
+      "status_in_features_json": "TESTED",
+      "blender_source_dir": "upstream/blender/source/blender/shader_fx",
+      "blender_source_files": 15,
+      "rust_crates": [
+        "aether_compositor"
+      ],
+      "linked_parity_reports": [
+        "wave138_parity_report.json"
+      ],
+      "atomic_coverage_level": "PARTIALLY_PORTED_VERIFIED",
+      "covered_atomic_capabilities": "GPencil/ShaderFX stack (Blur/Colorize/Pixelate/Rim/Shadow/Glow/WaveDistort) numerically verified",
+      "uncovered_gaps": "Full realtime viewport GPencil FX stack",
+      "next_action": "Expand differential coverage for: Full realtime viewport GPencil FX stack"
+    },
+    {
+      "id": "subsystem.simulation",
+      "status_in_features_json": "TESTED",
+      "blender_source_dir": "upstream/blender/source/blender/simulation",
+      "blender_source_files": 9,
+      "rust_crates": [
+        "aether_physics",
+        "aether_volumes"
+      ],
+      "linked_parity_reports": [
+        "wave111_parity_report.json",
+        "wave119_parity_report.json",
+        "wave121_parity_report.json",
+        "wave122_parity_report.json"
+      ],
+      "atomic_coverage_level": "PARTIALLY_PORTED_VERIFIED",
+      "covered_atomic_capabilities": "XPBD Cloth bending/self-collision, Rigid CCD/Coulomb/2-body, OpenVDB ZIP/BLOSC",
+      "uncovered_gaps": "Full FLIP/Mantaflow solver parity",
+      "next_action": "Expand differential coverage for: Full FLIP/Mantaflow solver parity"
+    },
+    {
+      "id": "subsystem.windowmanager",
+      "status_in_features_json": "TESTED",
+      "blender_source_dir": "upstream/blender/source/blender/windowmanager",
+      "blender_source_files": 80,
+      "rust_crates": [
+        "aether_ui",
+        "aether_mcp"
+      ],
+      "linked_parity_reports": [
+        "wave85_parity_report.json",
+        "wave98_parity_report.json",
+        "wave129_parity_report.json"
+      ],
+      "atomic_coverage_level": "PARTIALLY_PORTED_VERIFIED",
+      "covered_atomic_capabilities": "Headless MCP server + local HTTP Vulkan supervision UI + Undo/Redo",
+      "uncovered_gaps": "Native multi-window OS desktop shell",
+      "next_action": "Expand differential coverage for: Native multi-window OS desktop shell"
+    }
+  ]
+}

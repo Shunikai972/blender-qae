@@ -1,0 +1,31 @@
+{
+  "wave": 72,
+  "passed": 2,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "usdc_binary_standalone_export_blender",
+      "passed": true,
+      "bytes": 2584,
+      "objs": [
+        {
+          "name": "AetherUsdcCube",
+          "verts": 24,
+          "faces": 26,
+          "dims": [
+            2.0,
+            3.0,
+            4.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "catalog_function_matrix_and_rotation_parity",
+      "passed": true,
+      "d_det": 0.0,
+      "d_inv": 1.9868214962137642e-08,
+      "d_rot": 1.2615238764723813e-07
+    }
+  ]
+}

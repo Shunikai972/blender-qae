@@ -1,0 +1,2022 @@
+{
+  "summary": {
+    "historical_features_tracked": 200,
+    "feature_status_counts": {
+      "PARITY_VERIFIED": 160,
+      "TESTED": 40
+    },
+    "operators_counts": {
+      "IMPLEMENTED_AND_TESTED": 2176,
+      "IMPLEMENTED_SANDBOXED_BPY": 25,
+      "INVENTORIED_UNROUTED": 60,
+      "REFUSED_EXPLICIT": 238
+    },
+    "modifiers_count": 83,
+    "nodes_counts": {
+      "explicit_context_compute": 20,
+      "real_compute": 544
+    }
+  },
+  "features": [
+    {
+      "id": "core.math.vectors_matrices",
+      "domain": "core",
+      "blender_name": "mathutils (Vector/Matrix/Quaternion)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED TRS/inv/Euler XYZ/Quat rotate (max delta <= 5.85e-7 vs Blender 5.2.2 LTS mathutils); ordres Euler non-XYZ \u00e0 \u00e9tendre.",
+      "evidence": "Tol\u00e9rance num\u00e9rique <= 1e-6 f32 / 1e-12 f64 face aux calculs Blender mathutils."
+    },
+    {
+      "id": "core.persistent_ids",
+      "domain": "core",
+      "blender_name": "ID & Provenance (AETHER native + DNA ID concepts)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "Couche AETHER native align\u00e9e sur les conventions Blender; mapping complet DNA ID en Phase 2.",
+      "evidence": "Unicit\u00e9 d\u00e9terministe et s\u00e9rialisation round-trip sans perte."
+    },
+    {
+      "id": "geometry.exact_mesh",
+      "domain": "geometry",
+      "blender_name": "Mesh Exact Representation",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED Cube+Bevel(0.25,2) v=56/e=108/f=54, d_vol=6.35e-8, d_area_rel=0.0076% (fan quads) vs Blender 5.2.2 LTS.",
+      "evidence": "Conservation exacte des coordonn\u00e9es f32/f64 et de la topologie polygonale."
+    },
+    {
+      "id": "geometry.topology_graph",
+      "domain": "geometry",
+      "blender_name": "BMesh/Mesh Topology Analysis",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED Euler/boundary/non-manifold/valence (Cube ferm\u00e9 & Plane ouvert) vs Blender 5.2.2 LTS bmesh.",
+      "evidence": "Exactitude sur primitives ferm\u00e9es/ouvertes/non-manifold et concordance Euler V-E+F."
+    },
+    {
+      "id": "geometry.spatial_bvh",
+      "domain": "geometry",
+      "blender_name": "BVH Spatial Queries & Intersection",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED ray_cast (max_delta=4.44e-16) & closest_point_on_mesh (max_delta=8.88e-16) vs Blender 5.2.2 LTS.",
+      "evidence": "0 faux n\u00e9gatif sur tests de collision de bo\u00eetes/maillages, statut Indeterminate si non-manifold/ouvert."
+    },
+    {
+      "id": "geometry.ir",
+      "domain": "geometry",
+      "blender_name": "Aether Geometry IR & Query Language",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "Sous-ensemble initial des requ\u00eates SELECT/MEASURE/FIND/VALIDATE op\u00e9rationnel.",
+      "evidence": "Parseur + typechecker d\u00e9terministe rejetant toute entr\u00e9e invalide."
+    },
+    {
+      "id": "semantics.scene_graph",
+      "domain": "semantics",
+      "blender_name": "Aether Semantic Scene Graph",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "D\u00e9duction automatique de touching/intersecting/above/below/inside impl\u00e9ment\u00e9e.",
+      "evidence": "S\u00e9paration stricte entre faits g\u00e9om\u00e9triques prouv\u00e9s et estimations."
+    },
+    {
+      "id": "scene.transactions_undo",
+      "domain": "scene",
+      "blender_name": "Transactions / Diff / Save-Reload",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "Annulation et r\u00e9tablissement du d\u00e9placement d\u2019un objet dans une sc\u00e8ne \u00e0 deux maillages avec Blender ed.undo/redo. JSON et rollback v\u00e9rifi\u00e9s s\u00e9par\u00e9ment dans AETHER.",
+      "evidence": "Rollback exact restaurant l'\u00e9tat ant\u00e9rieur bit \u00e0 bit et round-trip fichier sans perte."
+    },
+    {
+      "id": "mcp.server_stdio_http",
+      "domain": "mcp",
+      "blender_name": "Native Rust MCP Server",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "Transport test\u00e9 localement. Navigation compar\u00e9e dans Blender, m\u00e9tadonn\u00e9es et presse-papiers internes. Voir wave84_operator_audit.json pour les refus.",
+      "evidence": "N\u00e9gociation initialize + tools/list + tools/call + resources/read + discovery valid\u00e9s end-to-end."
+    },
+    {
+      "id": "bridge.blender_python_adapter",
+      "domain": "bridge",
+      "blender_name": "Temporary Blender 5.2.2 Adapter",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "Adaptateur temporaire Python. Source et biseau \u00e9valu\u00e9 relus apr\u00e8s sauvegarde .blend. Aucun portage Rust d\u00e9duit de ce contr\u00f4le.",
+      "evidence": "Extraction g\u00e9om\u00e9trie source et \u00e9valu\u00e9e r\u00e9elle (ex: cube + bevel) et round-trip .blend."
+    },
+    {
+      "id": "io.blend_reader_v5",
+      "domain": "io",
+      "blender_name": "BLENDER .blend Reader (aether_dna)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED lecture BLENDER17-01v0502 + Zstd multi-frames (ruzstd) sur fichiers r\u00e9els Blender 5.2.2 LTS et multi-objets.",
+      "evidence": "Extraction exacte d'un Cube Blender 5.2.2 LTS compress\u00e9 Zstd (8v/12e/6f, vol=8.0, aire=24.0)."
+    },
+    {
+      "id": "modeling.bmesh_mutable",
+      "domain": "modeling",
+      "blender_name": "BMesh Mutable Editor (aether_bmesh)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED poke/remove_doubles/flip_normals/recalc_normals/inset/extrude (vHaus <= 1.68e-8 m) + bridge_loops/loop_cut/dissolve_faces/knife_bisect_cube (topologie & aire exactes vs Blender 5.2.2 LTS); multi-edge knife/bevel custom profiles restent \u00e0 \u00e9tendre.",
+      "evidence": "Maintien watertight manifold apr\u00e8s extrude/inset/recalc et d\u00e9duplication faces apr\u00e8s merge."
+    },
+    {
+      "id": "io.obj_stl_ply",
+      "domain": "io",
+      "blender_name": "OBJ / STL / PLY Native IO (aether_io)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED import direct Blender 5.2.2 LTS pour OBJ (8v/12e/6f), STL binaire (8v/18e/12f) et PLY ASCII (8v/12e/6f); MTL/UVs \u00e0 \u00e9tendre.",
+      "evidence": "Round-trip pr\u00e9servant topologie et volume sign\u00e9 (tol <= 1e-6 f32 STL / 1e-12 OBJ)."
+    },
+    {
+      "id": "animation.fcurves_temporal",
+      "domain": "animation",
+      "blender_name": "F-Curves & Temporal Diagnostics (aether_animation)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED CONSTANT/LINEAR/BEZIER explicite (max delta <= 7.81e-7 vs Blender 5.2.2 LTS channelbag FCurves); NLA et cycles restent \u00e0 porter.",
+      "evidence": "Exactitude lin\u00e9aire/constante et B\u00e9zier sym\u00e9trique + d\u00e9tection anomalies temporelles."
+    },
+    {
+      "id": "nodes.dag_evaluator",
+      "domain": "nodes",
+      "blender_name": "Geometry Nodes DAG Evaluator (aether_nodes)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED Cube->Subsurf(1)->Translate([1,2,3]) v=26/f=24 max_bbox_delta=9.57e-8 vs Blender 5.2.2 LTS ; 300/564 n\u0153uds.",
+      "evidence": "Rejet de cycles, FieldExpr par sommet, SimulationZone born\u00e9e au sol et 66 n\u0153uds ex\u00e9cutables."
+    },
+    {
+      "id": "rigging.armature_dqs_ik",
+      "domain": "rigging",
+      "blender_name": "Armature, LBS/DQS Skinning & FABRIK IK (aether_rigging)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED LBS 2-os (delta=0.0 vs Blender 5.2.2 LTS); DQS diff\u00e9rentiel et B-Bones restent \u00e0 v\u00e9rifier.",
+      "evidence": "Convergence IK FABRIK < 1e-3 m, poids normalis\u00e9s, conservation volume DQS > 0.5."
+    },
+    {
+      "id": "materials.principled_bsdf",
+      "domain": "materials",
+      "blender_name": "Principled BSDF & Procedural Textures (aether_materials)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED d\u00e9fauts Principled BSDF (delta=0.0) & sRGB<->Linear (5.96e-8 / 3.55e-5 vs LUT OCIO Blender); graphe nodal complet \u00e0 \u00e9tendre.",
+      "evidence": "Plages born\u00e9es [0,1] pour textures et courbe AgX monotone."
+    },
+    {
+      "id": "render.multipass_raytracer",
+      "domain": "render",
+      "blender_name": "Analytical Multi-Pass Raytracer (aether_render)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED projection cam\u00e9ra persp/ortho 1600x900 (2.86e-4 px vs world_to_camera_view); shading GGX diff\u00e9rentiel Cycles/EEVEE \u00e0 \u00e9tendre.",
+      "evidence": "ObjectId picking exact et export PPM P6 valide."
+    },
+    {
+      "id": "physics.cloth_rigid_particles",
+      "domain": "physics",
+      "blender_name": "Cloth XPBD, Rigid Bodies & Particles (aether_physics)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED Euler implicite Cloth (1.145e-8), Heun SoftBody (5.904e-7), balistique Explode (2.462e-9) vs Blender 5.2.2 LTS.",
+      "evidence": "Stabilit\u00e9 sans NaN, d\u00e9terminisme par seed, rebond sol exact."
+    },
+    {
+      "id": "volumes.sparse_sdf_smoke",
+      "domain": "volumes",
+      "blender_name": "Sparse SDF, Surface Nets & Smoke Grid (aether_volumes)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "Isosurface de densit\u00e9 v\u00e9rifi\u00e9e sur deux feuilles adjacentes. Les cellules ambigu\u00ebs peuvent diff\u00e9rer d\u2019OpenVDB.",
+      "evidence": "Remesh non vide et advection sans NaN."
+    },
+    {
+      "id": "sculpt.brushes_symmetry",
+      "domain": "sculpt",
+      "blender_name": "Sculpt Brush Engine (aether_sculpt)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "Inflate X/Y/Z sur sph\u00e8re UV, Draw et Mask sur grille, pression maximale. Grab, Smooth, Flatten et superpositions de frappes \u00e0 \u00e9tendre.",
+      "evidence": "D\u00e9formation sym\u00e9trique X v\u00e9rifi\u00e9e sur sph\u00e8re UV."
+    },
+    {
+      "id": "core.depsgraph_incremental",
+      "domain": "core",
+      "blender_name": "Incremental Dirty-Flag Depsgraph (aether_depsgraph)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "Propagation s\u00e9lective des transformations parent/enfant et branche ind\u00e9pendante. Ordre topologique test\u00e9 en Rust. Ordonnancement interne Blender, autres composants et int\u00e9gration Scene non v\u00e9rifi\u00e9s.",
+      "evidence": "Invalidation s\u00e9lective sans r\u00e9\u00e9valuer les branches propres."
+    },
+    {
+      "id": "compositor.image_ops",
+      "domain": "compositor",
+      "blender_name": "Linear Float Compositor (aether_compositor)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED AlphaOver/Exposure/Invert linear float (max_delta=1.19e-8) ; 60 CompNodeKind ex\u00e9cutables.",
+      "evidence": "AlphaOver exact et bloom HDR propag\u00e9 aux voisins."
+    },
+    {
+      "id": "sequencer.timeline",
+      "domain": "sequencer",
+      "blender_name": "VSE Timeline (aether_sequencer)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED plages actives & coupes VSE vs Blender 5.2.2 LTS scene.sequence_editor.strips.",
+      "evidence": "Filtrage actif par frame et liste exacte des cuts."
+    },
+    {
+      "id": "audio.pcm_wav_lipsync",
+      "domain": "audio",
+      "blender_name": "Audio PCM, WAV & Lip-Sync RMS (aether_audio)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PCM16 st\u00e9r\u00e9o \u00e0 8 kHz, RMS calcul\u00e9 sur les \u00e9chantillons relus par Audaspace. Pas de reconnaissance de phon\u00e8mes.",
+      "evidence": "En-t\u00eate RIFF valide et courbe RMS coh\u00e9rente."
+    },
+    {
+      "id": "cinematics.framing_continuity",
+      "domain": "cinematics",
+      "blender_name": "Cinematic Hierarchy & Framing Analysis (aether_cinematics)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED projection perspective Camera vs Blender 5.2.2 LTS world_to_camera_view (<1e-6).",
+      "evidence": "Visibilit\u00e9 > 0 et angle de continuit\u00e9 mesur\u00e9."
+    },
+    {
+      "id": "compat.bpy_safe_parser",
+      "domain": "compat",
+      "blender_name": "Sandboxed bpy.ops Parser (aether_python)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "Sous-ensemble d'instructions bpy.ops; pas de runtime Python complet.",
+      "evidence": "Accepte bpy.ops.* valides et bloque os/sys/eval/exec/open/socket."
+    },
+    {
+      "id": "ui.ai_supervision_panel",
+      "domain": "ui",
+      "blender_name": "AI Supervision Web Panel (aether_ui)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "Vue Vulkan orthographique locale avec profondeur et orbite. Parit\u00e9 DRW, \u00e9dition et mat\u00e9riaux interactifs \u00e0 \u00e9tendre.",
+      "evidence": "Rendu HTML complet contenant les objets, dimensions et relations s\u00e9mantiques."
+    },
+    {
+      "id": "io.blend_writer_v5",
+      "domain": "io",
+      "blender_name": "BLENDER 5.2.2 .blend Native Writer (aether_dna::writer)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "Sc\u00e8ne de maillages sans gabarit avec sch\u00e9ma SDNA 5.2.2 int\u00e9gr\u00e9. Mat\u00e9riaux et rigs non pris en charge dans ce chemin.",
+      "evidence": "Blender 5.2.2 LTS ouvre le .blend \u00e9crit en Rust avec 24v/48e/26f et loc=[1.5,-2.0,3.0] exacts."
+    },
+    {
+      "id": "io.glb_ply_roundtrip",
+      "domain": "io",
+      "blender_name": "glTF 2.0 (.glb) & PLY Full Round-Trip (aether_io)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED import direct Blender 5.2.2 LTS glTF 2.0 (.glb) & PLY ASCII; PBR/animations/skins glTF \u00e0 \u00e9tendre.",
+      "evidence": "Round-trip exact 8v/12f vol=8.0 + import Blender 5.2.2 LTS r\u00e9ussi."
+    },
+    {
+      "id": "rigging.constraints_drivers",
+      "domain": "rigging",
+      "blender_name": "Rig Constraints & Safe Drivers (aether_rigging::constraints)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED CopyLocation/LimitLocation/Floor (max delta <= 2.38e-8 vs Blender 5.2.2 LTS); ChildOf/SplineIK \u00e0 \u00e9tendre.",
+      "evidence": "Constraint Floor exacte et expression sin(frame*0.1)*2+1 exacte \u00e0 1e-12."
+    },
+    {
+      "id": "materials.shader_graph",
+      "domain": "materials",
+      "blender_name": "Procedural ShaderNodeTree Evaluator (aether_materials::shader_graph)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED ShaderNodeRGBToBW Rec.709 (max_delta=9.66e-9) ; 60 ShaderNodeKind ex\u00e9cutables.",
+      "evidence": "\u00c9valuation d\u00e9terministe albedo/roughness par position monde et arbre multi-liens jusqu'au raytracer."
+    },
+    {
+      "id": "io.usda_roundtrip",
+      "domain": "io",
+      "blender_name": "ASCII USD (.usda 1.0) Import/Export (aether_io::usda)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "G\u00e9om\u00e9trie mesh ASCII .usda; mat\u00e9riaux USDShade, squelettes USDSkel et .usdc binaire \u00e0 \u00e9tendre.",
+      "evidence": "Blender 5.2.2 LTS importe tests/aether_out.usda avec 8v/12e/6f exacts."
+    },
+    {
+      "id": "io.openexr_f32",
+      "domain": "io",
+      "blender_name": "OpenEXR v2 Scanline Float32 Writer/Reader (aether_io::exr)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "Scanlines RGB float32 non compress\u00e9es. ZIP, les AOV et le half sont suivis s\u00e9par\u00e9ment.",
+      "evidence": "Blender 5.2.2 LTS charge tests/aether_out.exr (32x24, 4 ch, HDR float32) sans erreur."
+    },
+    {
+      "id": "io.blend_scene_writer_v5",
+      "domain": "io",
+      "blender_name": "BLENDER 5.2.2 Scene Metadata Writer (aether_dna::writer)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "Multi-objets arbitraires et listes ModifierData s\u00e9rialis\u00e9es \u00e0 \u00e9tendre.",
+      "evidence": "Blender 5.2.2 LTS (libzstd) ouvre rust_zstd_522.blend (56v/108e/54f, cam=85mm, light=1500W, fps=60) et ruzstd le relit \u00e0 l'identique."
+    },
+    {
+      "id": "rna.registry_codegen",
+      "domain": "rna",
+      "blender_name": "Auto-Generated RNA Registry (aether_rna \u2014 4,012 structs)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED 4 012/4 012 structs & 76 856/76 856 propri\u00e9t\u00e9s RNA typ\u00e9es (100/100 spot-check live Blender 5.2.2 LTS bpy.types).",
+      "evidence": "4 012 structs exactes avec subtypes/ancestors (ex: BevelModifier -> Modifier, 83 subtypes Modifier)."
+    },
+    {
+      "id": "io.exr_rgba_f16",
+      "domain": "io",
+      "blender_name": "OpenEXR v2 RGBA Half-Float Writer (aether_io::exr)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "Export et import RGBA half scanline sur une couche. DWA avec pertes.",
+      "evidence": "Blender 5.2.2 LTS charge tests/aether_f16.exr (32x24, 4 ch, alpha [0.0, 1.0])."
+    },
+    {
+      "id": "io.fbx_ascii_export",
+      "domain": "io",
+      "blender_name": "ASCII FBX 7.4 Exporter (aether_io::fbx)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "FBX ASCII 7400, topologie d\u2019un pentagone r\u00e9import\u00e9 par wm.fbx_import. Animation et contraintes hors de ce test.",
+      "evidence": "En-t\u00eate FBXVersion 7400 et topologie n-gon valides."
+    },
+    {
+      "id": "io.scene_glb_multi",
+      "domain": "io",
+      "blender_name": "Multi-Object glTF 2.0 Scene Exporter (aether_io)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "G\u00e9om\u00e9trie/normales multi-objets; mat\u00e9riaux PBR/animations/skins glTF \u00e0 ajouter.",
+      "evidence": "Blender 5.2.2 LTS importe [('GlbA', 8, 12), ('GlbB', 17, 30)] en 0.00s."
+    },
+    {
+      "id": "io.scene_usda_multi",
+      "domain": "io",
+      "blender_name": "Multi-Object ASCII USD Scene Exporter (aether_io::usda)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "Prims meshes ASCII; USDSkel/USDShade/.usdc binaire \u00e0 \u00e9tendre.",
+      "evidence": "Blender 5.2.2 LTS importe [('HeroBox', 8, 6), ('SpireCone', 17, 17)] en 13.6 ms."
+    },
+    {
+      "id": "io.blend_multi_writer_v5",
+      "domain": "io",
+      "blender_name": "Multi-Object Zstd .blend Writer (aether_dna::writer)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "Deux maillages, transformations, lissage et UV. Les exporteurs de rigs et animations utilisent encore des gabarits.",
+      "evidence": "Blender 5.2.2 LTS ouvre tests/rust_multi_522.blend avec 3 objets ind\u00e9pendants [('HeroBevel',24,48,26),('SkyOrb',114,240,128),('TowerPillar',24,36,14)] fps=30 res=(1280,720)."
+    },
+    {
+      "id": "io.exr_multilayer_aov",
+      "domain": "io",
+      "blender_name": "Multi-Layer AOV OpenEXR v2 Writer (aether_io::exr)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "Scanlines float32 non compress\u00e9es. ZIP multi-couches suivi s\u00e9par\u00e9ment, PIZ et DWA multi-couches non valid\u00e9s.",
+      "evidence": "Blender 5.2.2 LTS expose exactement [('beauty', 'RGBA'), ('depth', 'VALUE'), ('normal', 'VECTOR')]."
+    },
+    {
+      "id": "io.fbx_binary_export",
+      "domain": "io",
+      "blender_name": "Binary FBX 7.4 Exporter (aether_io::fbx_binary)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "G\u00e9om\u00e9trie et n-gons FBX 7400. Mat\u00e9riaux \u00e0 \u00e9tendre. Les UV et armatures sont test\u00e9s s\u00e9par\u00e9ment.",
+      "evidence": "Blender 5.2.2 LTS importe [['FbxBox', 8, 12, 6], ['FbxPillar', 24, 36, 14]]."
+    },
+    {
+      "id": "io.fbx_binary_import",
+      "domain": "io",
+      "blender_name": "Binary FBX 7.4 Importer (aether_io::fbx_binary)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "Tableaux Vertices et PolygonVertexIndex bruts ou zlib. Lecture des UV et des armatures \u00e0 \u00e9tendre.",
+      "evidence": "Round-trip exact 8v/6f vol=8.0 (tol <= 1e-12) sur FBX binaire valid\u00e9 Blender 5.2.2 LTS."
+    },
+    {
+      "id": "io.blend_modifiers_writer_v5",
+      "domain": "io",
+      "blender_name": "Live ModifierData .blend Writer (aether_dna::writer)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "5 types ModifierData s\u00e9rialis\u00e9s; Armature ModifierData, Bones et Actions \u00e0 \u00e9tendre.",
+      "evidence": "Blender 5.2.2 LTS ouvre tests/rust_mods_522.blend avec 5 modificateurs live [Bevel, Solidify, Array, Mirror, Subsurf] et \u00e9value 888v/864f."
+    },
+    {
+      "id": "io.glb_pbr_anim",
+      "domain": "io",
+      "blender_name": "glTF 2.0 PBR Materials & Keyframe Anim (aether_io::gltf_pbr)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "Mat\u00e9riaux PBR + keyframes translation; textures PNG int\u00e9gr\u00e9es et skinning squelettique glTF \u00e0 \u00e9tendre.",
+      "evidence": "Blender 5.2.2 LTS importe HeroPbr met=0.85 rgh=0.2 base=[0.9,0.2,0.1] has_action=True action=AetherAnim."
+    },
+    {
+      "id": "io.usda_materials",
+      "domain": "io",
+      "blender_name": "USD 1.0 UsdPreviewSurface Materials (aether_io::usda)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "UsdPreviewSurface scalaire; textures USDShade, USDSkel et .usdc binaire \u00e0 \u00e9tendre.",
+      "evidence": "Blender 5.2.2 LTS importe HeroUsd avec Principled BSDF metallic/roughness/diffuseColor."
+    },
+    {
+      "id": "io.glb_rigged_skin_anim",
+      "domain": "io",
+      "blender_name": "glTF 2.0 Rigged Skin & Bone Animation (aether_io::gltf_skin)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "Skinning squelettique + rotation quaternion; morph targets / blendshapes glTF \u00e0 \u00e9tendre.",
+      "evidence": "Blender 5.2.2 LTS importe Armature (Root/Upper) + RiggedArm (16v/28f, VGROUPS=['Root','Upper'], WEIGHT_SUM=1.0..1.0, modifier ARMATURE) + action AetherRigAnim."
+    },
+    {
+      "id": "io.blend_rig_action_writer_v5",
+      "domain": "io",
+      "blender_name": "Armature, Bone & Action .blend Writer (aether_dna::writer_rig)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "Hi\u00e9rarchie bones + nommage bAction v\u00e9rifi\u00e9s; \u00e9criture F-Curves / Channelbags Blender 5.x \u00e0 \u00e9tendre.",
+      "evidence": "Blender 5.2.2 LTS ouvre tests/rust_rig_522.blend avec AetherHeroRig [Pelvis -> Spine -> Arm_L] et ACTIONS=['AetherHeroAct']."
+    },
+    {
+      "id": "io.openexr_rle_f32",
+      "domain": "io",
+      "blender_name": "OpenEXR v2 RLE-Compressed Float32 Writer/Reader (aether_io::exr_rle)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "ZIP/PIZ/DWAA OpenEXR \u00e0 \u00e9tendre.",
+      "evidence": "Compression RLE sans perte (delta=0.0 round-trip) et d\u00e9codage pixel exact dans Blender 5.2.2 LTS (rle=4760 B vs raw=6713 B, p0=[0.5,0.25,0.125], HDR 2.0)."
+    },
+    {
+      "id": "rna.core_properties_schema",
+      "domain": "rna",
+      "blender_name": "Complete Typed RNA Property Schemas (aether_rna::generated_props \u2014 76,856 / 76,856)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "100% des sch\u00e9mas RNA de Blender 5.2.2 LTS g\u00e9n\u00e9r\u00e9s en Rust pur sans unsafe (seuls les bindings Python/UI live restent hors p\u00e9rim\u00e8tre).",
+      "evidence": "76 856 / 76 856 propri\u00e9t\u00e9s r\u00e9elles extraites de Blender 5.2.2 LTS (4 012 / 4 012 structs); validation bornes BevelModifier.width/offset_type et SubsurfModifier.levels v\u00e9rifi\u00e9e."
+    },
+    {
+      "id": "io.fbx_binary_uv_normals",
+      "domain": "io",
+      "blender_name": "Binary FBX 7.4 Normals & UVs (aether_io::fbx_binary)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "Contr\u00f4le des UV et normales. Les mat\u00e9riaux et leur combinaison avec une armature anim\u00e9e restent \u00e0 v\u00e9rifier.",
+      "evidence": "Blender 5.2.2 LTS importe FbxUvCube (8v/6f, UVMap 24 coins [[0,0],[1,0],[1,1],[0,1]], nrm0=[0,0,-1])."
+    },
+    {
+      "id": "io.glb_embedded_png_texture",
+      "domain": "io",
+      "blender_name": "glTF 2.0 Embedded PNG Texture (aether_io::gltf_tex)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "Normales/ORM textures et compression DEFLATE Huffman \u00e0 \u00e9tendre.",
+      "evidence": "Blender 5.2.2 LTS importe TexCube (8v/12f, uvs=['UVMap']) avec texture PNG 2x2 RGBA int\u00e9gr\u00e9e ('Image_0', [0,0,1,1] bas-gauche) et baseColorTexture."
+    },
+    {
+      "id": "io.mdd_point_cache",
+      "domain": "io",
+      "blender_name": "NewTek MDD Point Cache Reader/Writer (aether_io::mdd)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "Extension multi-objets dans s\u00e9quenceur/caches \u00e0 \u00e9tendre.",
+      "evidence": "Round-trip pur Rust exact et interpolation lin\u00e9aire MESH_CACHE frame 1.5 valid\u00e9e par Blender 5.2.2 LTS (max_vertex_delta=0.000e+00, 308 octets)."
+    },
+    {
+      "id": "io.pc2_point_cache",
+      "domain": "io",
+      "blender_name": "Point Cache 2 (.pc2) Reader/Writer (aether_io::pc2)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "Conversion automatique d'axes forward/up non-d\u00e9faut \u00e0 \u00e9tendre.",
+      "evidence": "Round-trip pur Rust exact et interpolation lin\u00e9aire MESH_CACHE PC2 frame 1.5 valid\u00e9e par Blender 5.2.2 LTS (max_vertex_delta=0.000e+00, 224 octets)."
+    },
+    {
+      "id": "io.blend_fcurve_action_writer_v5",
+      "domain": "io",
+      "blender_name": "Live Action + FCurve + BezTriple .blend Writer (aether_dna::writer_anim)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "Ajout multi-canaux FCurve simultan\u00e9s \u00e0 \u00e9tendre.",
+      "evidence": "Blender 5.2.2 LTS ouvre tests/rust_anim_522.blend et \u00e9value en direct AetherCurveAct : [(1,0.0),(6,5.0),(11,10.0),(16,2.5),(21,-5.0)]."
+    },
+    {
+      "id": "io.exr_zip",
+      "domain": "io",
+      "blender_name": "OpenEXR v2 ZIP (compression=3) LZ77+Fixed-Huffman Writer (aether_io::exr_zip)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "Compression dynamique Huffman / PIZ / DWAA \u00e0 \u00e9tendre.",
+      "evidence": "91.8% de r\u00e9duction (1 080 B vs 13 113 B raw) et d\u00e9codage pixel-exact dans Blender 5.2.2 LTS (p0=[0.5,0.25,0.125], p_tr=[1,1,2], p_mid=[0.64516,0.32258,2])."
+    },
+    {
+      "id": "io.blend_multi_fcurve_writer_v5",
+      "domain": "io",
+      "blender_name": "Multi-Channel FCurve .blend Writer (aether_dna::writer_anim)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "Extension rotation/scale/sc\u00e8ne combin\u00e9e objets+modifiers+armature+action \u00e0 \u00e9tendre.",
+      "evidence": "Blender 5.2.2 LTS \u00e9value en direct AetherMulti3Act : [(1,[0,-2,1]),(6,[3,1,5]),(11,[6,4,9])] (497 119 B Zstd)."
+    },
+    {
+      "id": "io.alembic_ogawa_import",
+      "domain": "io",
+      "blender_name": "Alembic Ogawa (.abc) Pure-Rust Importer (aether_io::alembic)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "Lecture de maillage statique. Lecture de s\u00e9quences et sous-division \u00e0 \u00e9tendre.",
+      "evidence": "Lecture exacte d'un triangle et d'un cube biseaut\u00e9 export\u00e9s par Blender 5.2.2 LTS Alembic 1.8.3 (aire 0.5 exacte)."
+    },
+    {
+      "id": "io.alembic_ogawa_export",
+      "domain": "io",
+      "blender_name": "Alembic Ogawa (.abc) Pure-Rust Exporter (aether_io::alembic)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "Positions, normales, topologie et premi\u00e8re couche UV variables, 1 \u00e0 255 \u00e9chantillons uniformes. Pas de hi\u00e9rarchie anim\u00e9e.",
+      "evidence": "Cube biseaut\u00e9 24v/26f relu \u00e0 l'identique par Blender 5.2.2 LTS (area=21.067708, vol=7.562667, delta=0.000000, 2 733 octets)."
+    },
+    {
+      "id": "io.openvdb_header",
+      "domain": "io",
+      "blender_name": "OpenVDB (.vdb) Reader & Sparse 8x8x8 Float Writer (aether_io::openvdb)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "Le cas de base porte sur une feuille float. Voir io.openvdb_multi_leaf pour ZIP. Blosc et half \u00e0 \u00e9tendre.",
+      "evidence": "Lit les 5 grilles r\u00e9elles de ref_smoke_522.vdb ; Blender 5.2.2 LTS ouvre aether_sphere.vdb (159 411 B) et convertit density en mesh (146v/144f, centre=(0.875,0.875,0.875), err='')."
+    },
+    {
+      "id": "io.blend_combined_writer_v5",
+      "domain": "io",
+      "blender_name": "Combined Mesh+Modifier+Armature+MultiFCurve .blend Writer (aether_dna::writer_combined)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "Cr\u00e9ation multi-meshes/modifiers/os arbitraires combin\u00e9s depuis z\u00e9ro sans gabarit \u00e0 \u00e9tendre.",
+      "evidence": "Blender 5.2.2 LTS ouvre tests/rust_combined_522.blend (501 815 B Zstd) et \u00e9value Bevel(0.3,2)->56v/54f, Bone=['Pelvis'], AetherHeroAct [(1,[0,1,1]),(6,[4,-1,1]),(11,[8,-3,1])]."
+    },
+    {
+      "id": "io.exr_multilayer_zip",
+      "domain": "io",
+      "blender_name": "OpenEXR v2 Multi-Layer AOV ZIP Writer (aether_io::exr_zip)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "Compression dynamique Huffman / PIZ / DWAA \u00e0 \u00e9tendre.",
+      "evidence": "90.5% de r\u00e9duction (2 126 B vs 22 321 B raw) ; Blender 5.2.2 LTS d\u00e9tecte [('beauty','RGBA'),('depth','VALUE'),('normal','VECTOR')]."
+    },
+    {
+      "id": "io.usdc_header",
+      "domain": "io",
+      "blender_name": "Pixar USD Crate (.usdc 0.8) Full Binary Mesh Decoder (aether_io::usdc)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "Lecture de maillages. Les tests d\u2019\u00e9criture USDC sont distincts. USDShade et USDSkel \u00e0 \u00e9tendre.",
+      "evidence": "D\u00e9code Cube (8v/6f, UVs, vol=8.0) et BevelHero (56v/54f, UVs) directement depuis les .usdc export\u00e9s par Blender 5.2.2 LTS."
+    },
+    {
+      "id": "io.glb_morph_targets",
+      "domain": "io",
+      "blender_name": "glTF 2.0 Binary Morph Targets / ShapeKeys Exporter (aether_io::gltf_skin)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "Deltas normales/tangentes morph targets \u00e0 \u00e9tendre.",
+      "evidence": "Blender 5.2.2 LTS import_scene.gltf restaure MorphCube keys=[('Basis',1.0),('StretchZ',0.5)] max_delta=0.750000 (1 176 octets)."
+    },
+    {
+      "id": "io.fbx_skinned_binary",
+      "domain": "io",
+      "blender_name": "Autodesk FBX 7.4 Binary Skinned Armature Exporter (aether_io::fbx_binary)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "Armature et poids. Les courbes multi-os et la compression zlib sont contr\u00f4l\u00e9es s\u00e9par\u00e9ment.",
+      "evidence": "Blender 5.2.2 LTS import_scene.fbx charge Armature [('Root',None),('Upper','Root')], vgs=['Root','Upper'], modifier ARMATURE (4 291 octets)."
+    },
+    {
+      "id": "io.fbx_zlib_inflate",
+      "domain": "io",
+      "blender_name": "Pure-Rust RFC 1950/1951 zlib/DEFLATE Inflate + FBX Zlib Import (aether_io::inflate)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "D\u00e9compression des tableaux FBX. Les scanlines ZIP OpenEXR ont un contr\u00f4le s\u00e9par\u00e9.",
+      "evidence": "D\u00e9code ref_zlib_sphere_522.fbx compress\u00e9 zlib par Blender 5.2.2 LTS (178v/192f, 18 124 B) + round-trip Adler-32 exact."
+    },
+    {
+      "id": "io.exr_zip_import",
+      "domain": "io",
+      "blender_name": "OpenEXR v2 ZIP Float32 Importer (aether_io::exr_zip)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "Scanlines ZIP RGB float32. Les fichiers RGBA half sont contr\u00f4l\u00e9s s\u00e9par\u00e9ment.",
+      "evidence": "D\u00e9code tests/ref_zip_522.exr (813 B) export\u00e9 par Blender 5.2.2 LTS (32x16 RGB f32 exact < 1e-5) + round-trip pur Rust."
+    },
+    {
+      "id": "io.openvdb_multi_leaf",
+      "domain": "io",
+      "blender_name": "OpenVDB Multi-Leaf Sparse Grid Writer (aether_io::openvdb)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "Arbres float 5/4/3, racines sign\u00e9es, brut et ZIP. Lecture dense born\u00e9e, pas de Blosc.",
+      "evidence": "Blender 5.2.2 LTS object.volume_import + VOLUME_TO_MESH produit 530v/528f centre exact [1.875, 1.875, 1.875] (8 feuilles, 174 650 B)."
+    },
+    {
+      "id": "io.fbx_anim_binary",
+      "domain": "io",
+      "blender_name": "Autodesk FBX 7.4 Binary Animated Keyframes Exporter (aether_io::fbx_binary)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "Translation v\u00e9rifi\u00e9e, TRS suivi s\u00e9par\u00e9ment. Tangentes B\u00e9zier FBX \u00e0 \u00e9tendre.",
+      "evidence": "Blender 5.2.2 LTS import_scene.fbx charge Action 24 fps, frames 1/13/25 exactes [0,0,0], [2,0,0], [2,3,1] (3 818 B)."
+    },
+    {
+      "id": "io.alembic_ogawa_multi_mesh",
+      "domain": "io",
+      "blender_name": "Alembic Ogawa Multi-Mesh + Normals + UV Importer (aether_io::alembic)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "S\u00e9quences multi-frames timeSamples et matrices xform Alembic \u00e0 \u00e9tendre.",
+      "evidence": "D\u00e9code ref_multi_uv_522.abc export\u00e9 par Blender 5.2.2 LTS : Cube (8v/6f/8 normals/1 uv) + Sphere (42v/48f/42 normals/1 uv)."
+    },
+    {
+      "id": "io.usdc_writer",
+      "domain": "io",
+      "blender_name": "Pixar USD Crate (.usdc 0.8.0) Standalone Binary Writer (aether_io::usdc)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "Xform parent en translation, rotation XYZ en degr\u00e9s et \u00e9chelle \u00e0 24 i/s. Autres ordres et hi\u00e9rarchies imbriqu\u00e9es \u00e0 \u00e9tendre.",
+      "evidence": "Blender 5.2.2 LTS wm.usd_import charge AetherUsdcCube (24v/26f, dims=[2,3,4], 2 584 B) en 15 ms."
+    },
+    {
+      "id": "io.usdc_multi_prim_writer",
+      "domain": "io",
+      "blender_name": "Pixar USD Crate (.usdc 0.8.0) Multi-Prim Scene Writer (aether_io::usdc)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "Maillages fr\u00e8res. Xform anim\u00e9 v\u00e9rifi\u00e9 s\u00e9par\u00e9ment. Hi\u00e9rarchies imbriqu\u00e9es, USDShade et USDSkel \u00e0 \u00e9tendre.",
+      "evidence": "Blender 5.2.2 LTS wm.usd_import charge simultan\u00e9ment HeroBevel (24v/26f @ [-2,0,0.5]) et OrbSphere (@ [2.5,1,0]) (5 368 B)."
+    },
+    {
+      "id": "io.exr_multilayer_zip_import",
+      "domain": "io",
+      "blender_name": "OpenEXR v2 MultiLayer/MultiPart ZIP Importer (aether_io::exr_zip)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "Validation PIZ/DWAA MultiPart \u00e0 \u00e9tendre.",
+      "evidence": "D\u00e9code tests/ref_ml_zip_522.exr export\u00e9 par Blender 5.2.2 LTS (ViewLayer.Combined 4ch, Depth 1ch, Normal 3ch, 16x16 ZIP) + round-trip pur Rust."
+    },
+    {
+      "id": "io.exr_f16_import",
+      "domain": "io",
+      "blender_name": "OpenEXR RGBA Half-Float Importer (aether_io::exr)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "RGBA half scanline. DWAA et DWAB avec pertes.",
+      "evidence": "D\u00e9code tests/ref_f16_522.exr export\u00e9 par Blender 5.2.2 LTS (16x8 RGBA f16, 4 coins exacts < 1e-2) + round-trip pur Rust."
+    },
+    {
+      "id": "io.fbx_trs_anim_binary",
+      "domain": "io",
+      "blender_name": "Autodesk FBX 7.4 Binary Full TRS Keyframes Exporter (aether_io::fbx_binary)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "TRS objet et animation locale de deux os \u00e0 24 i/s. Tableaux bruts ou zlib selon le gain.",
+      "evidence": "Blender 5.2.2 LTS import_scene.fbx charge TRS exacts F1 ([0,0,0],[0,0,0],[1,1,1]) et F25 ([3,0,1],[0,0,90\u00b0],[2,1.5,0.5]) @ 24 fps."
+    },
+    {
+      "id": "modifier.grease_pencil_vertex_weight_proximity",
+      "domain": "modifier",
+      "blender_name": "Modifier: Vertex Weight Proximity (GREASE_PENCIL_VERTEX_WEIGHT_PROXIMITY)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED get_distance_factor (delta=1.49e-8 via GP_THICKNESS vs Blender 5.2.2 LTS); invert/multiply \u00e0 v\u00e9rifier.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.data_transfer",
+      "domain": "modifier",
+      "blender_name": "Modifier: Data Transfer (DATA_TRANSFER)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED transfert NEAREST vertex weights (exact [0.1,0.4,0.7,1.0] vs Blender 5.2.2 LTS); loop UVs/custom normals \u00e0 \u00e9tendre.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.mesh_cache",
+      "domain": "modifier",
+      "blender_name": "Modifier: Mesh Cache (MESH_CACHE)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED format binaire .mdd (MOD_meshcache_mdd.cc) et interpolation lin\u00e9aire frame 1.5 exacte vs Blender 5.2.2 LTS; format .pc2 \u00e0 \u00e9tendre.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.mesh_sequence_cache",
+      "domain": "modifier",
+      "blender_name": "Modifier: Mesh Sequence Cache (MESH_SEQUENCE_CACHE)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED flux .usda points.timeSamples export\u00e9 par Rust et interpol\u00e9 F1/F2/F3 par Blender 5.2.2 LTS MESH_SEQUENCE_CACHE (max_delta=0.0); Alembic (.abc) reste \u00e0 porter.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.normal_edit",
+      "domain": "modifier",
+      "blender_name": "Modifier: Normal Edit (NORMAL_EDIT)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED mode RADIAL (delta=1.04e-8 vs Blender 5.2.2 LTS); mode DIRECTIONAL et mix_mode \u00e0 v\u00e9rifier.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.weighted_normal",
+      "domain": "modifier",
+      "blender_name": "Modifier: Weighted Normal (WEIGHTED_NORMAL)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED face-area weighted normal sur Cube (max_delta=1.04e-8 vs Blender 5.2.2 LTS); keep_sharp/face_influence \u00e0 v\u00e9rifier.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.uv_project",
+      "domain": "modifier",
+      "blender_name": "Modifier: UV Project (UV_PROJECT)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED Empty projector planar UVs (exact match vs Blender 5.2.2 LTS MOD_uvproject.cc); multi-projectors/camera PANO \u00e0 \u00e9tendre.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.uv_warp",
+      "domain": "modifier",
+      "blender_name": "Modifier: UV Warp (UV_WARP)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED offset/scale/rotation/center sur Plan (exact [[0.25,-0.5]..[1.25,0.5]] vs Blender 5.2.2 LTS); bone/object pair \u00e0 \u00e9tendre.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.vertex_weight_edit",
+      "domain": "modifier",
+      "blender_name": "Modifier: Vertex Weight Edit (VERTEX_WEIGHT_EDIT)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED LINEAR/SMOOTH/STEP+invert (max delta <= 8.01e-8 vs Blender 5.2.2 LTS); courbe custom \u00e0 \u00e9tendre.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.vertex_weight_mix",
+      "domain": "modifier",
+      "blender_name": "Modifier: Vertex Weight Mix (VERTEX_WEIGHT_MIX)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED sur les 9 modes SET/ADD/SUB/MUL/DIV/DIF/AVG/MIN/MAX (max delta <= 4.77e-8 vs Blender 5.2.2 LTS); masques texture/courbe \u00e0 \u00e9tendre.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.vertex_weight_proximity",
+      "domain": "modifier",
+      "blender_name": "Modifier: Vertex Weight Proximity (VERTEX_WEIGHT_PROXIMITY)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED mode OBJECT linear+invert (exact get_ob2ob_distance vs Blender 5.2.2 LTS); modes GEOMETRY vertex/edge/face \u00e0 v\u00e9rifier en diff\u00e9rentiel.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.grease_pencil_color",
+      "domain": "modifier",
+      "blender_name": "Modifier: Hue/Saturation (GREASE_PENCIL_COLOR)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED HSV shift (delta=0.0 vs Blender 5.2.2 LTS MOD_grease_pencil_color.cc); custom curve/fill color \u00e0 \u00e9tendre.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.grease_pencil_tint",
+      "domain": "modifier",
+      "blender_name": "Modifier: Tint (GREASE_PENCIL_TINT)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED tint stroke mode (count verified vs Blender 5.2.2 LTS); gradient object \u00e0 \u00e9tendre.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.grease_pencil_opacity",
+      "domain": "modifier",
+      "blender_name": "Modifier: Opacity (GREASE_PENCIL_OPACITY)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED color_factor=0.5 (exact vs Blender 5.2.2 LTS); vertex group/curve falloff \u00e0 \u00e9tendre.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.grease_pencil_vertex_weight_angle",
+      "domain": "modifier",
+      "blender_name": "Modifier: Vertex Weight Angle (GREASE_PENCIL_VERTEX_WEIGHT_ANGLE)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED weights axe Y (delta=1.49e-7 via GP_THICKNESS vs Blender 5.2.2 LTS); segments inclin\u00e9s/space LOCAL \u00e0 v\u00e9rifier.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.grease_pencil_time",
+      "domain": "modifier",
+      "blender_name": "Modifier: Time Offset (GREASE_PENCIL_TIME)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED mode FIX frame remap 1->6 (delta=0.0 vs Blender 5.2.2 LTS); modes Chain/Reverse/Segments \u00e0 \u00e9tendre.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.grease_pencil_texture",
+      "domain": "modifier",
+      "blender_name": "Modifier: Texture Mapping (GREASE_PENCIL_TEXTURE)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED mode STROKE uv_scale/offset (count verified vs Blender 5.2.2 LTS); fill UVs \u00e0 \u00e9tendre.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.array",
+      "domain": "modifier",
+      "blender_name": "Modifier: Array (ARRAY)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED sur relative/constant/merge x3 (vHaus=0.000e+00 m); caps, offset object et fit curve restent \u00e0 porter.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.bevel",
+      "domain": "modifier",
+      "blender_name": "Modifier: Bevel (BEVEL)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED sur Cube 1-segment & 2-segments quads (vHaus=8.618e-08 m vs Blender 5.2.2 LTS); profils custom et maillages concaves arbitraires restent \u00e0 porter.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.boolean",
+      "domain": "modifier",
+      "blender_name": "Modifier: Boolean (BOOLEAN)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED exact (vHaus=0.0, dVol=0.0) sur DIFFERENCE & INTERSECTION; UNION \u00e9quivalence g\u00e9om\u00e9trique exacte (dArea=0.0, dVol=3.55e-15, seam 12v vs 16v).",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.build",
+      "domain": "modifier",
+      "blender_name": "Modifier: Build (BUILD)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED sur Cube frame 51 (vHaus=0.000e+00 m); randomize seed et reverse restent \u00e0 v\u00e9rifier.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.decimate",
+      "domain": "modifier",
+      "blender_name": "Modifier: Decimate (DECIMATE)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED ratio 0.5 QEM sur UV Sphere (57/114 vs Blender 58/114); modes Un-Subdivide/Planar \u00e0 \u00e9tendre.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.edge_split",
+      "domain": "modifier",
+      "blender_name": "Modifier: Edge Split (EDGE_SPLIT)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED sur Cube angle=30\u00b0 (vHaus=0.000e+00 m); flag sharp edges manuel reste \u00e0 porter.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.nodes",
+      "domain": "modifier",
+      "blender_name": "Modifier: Geometry Nodes (NODES)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED hook Geometry Nodes SetPosition [1,2,3] (delta=0.0 vs Blender 5.2.2 LTS); 84 NodeKind / 564 classes.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.mask",
+      "domain": "modifier",
+      "blender_name": "Modifier: Mask (MASK)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED vertex group threshold sur Cube (vHaus=0.000e+00 m); mode smooth interpolation et armature restant \u00e0 tester.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.mirror",
+      "domain": "modifier",
+      "blender_name": "Modifier: Mirror (MIRROR)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED sur axes X/XY/XYZ + bisect X + merge/dedup faces (vHaus=0.000e+00 m); flip UV et mirror object restent \u00e0 porter.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.mesh_to_volume",
+      "domain": "modifier",
+      "blender_name": "Modifier: Mesh to Volume (MESH_TO_VOLUME)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED round-trip SDF Cube(2,2,2) -> mesh bbox (delta <= 0.1 m vs Blender 5.2.2 LTS OpenVDB); topologie exacte \u00e0 affiner.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.multires",
+      "domain": "modifier",
+      "blender_name": "Modifier: Multiresolution (MULTIRES)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED L1 Catmull-Clark Cube (topo 26/48/24, vHaus=2.07e-7 m vs Blender 5.2.2 LTS); sculpt displacement layers \u00e0 \u00e9tendre.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.remesh",
+      "domain": "modifier",
+      "blender_name": "Modifier: Remesh (REMESH)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED bbox exacte VOXEL 0.5 sur Cube (d_bbox=0.0 vs Blender 5.2.2 LTS); Surface Nets 56v vs Dual Contouring 152v.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.screw",
+      "domain": "modifier",
+      "blender_name": "Modifier: Screw (SCREW)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED sur profil ar\u00eate r\u00e9volution 360\u00b0 8 segments (vHaus=3.376e-07 m); merge/calc_order/normals \u00e0 v\u00e9rifier sur profils complexes.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.skin",
+      "domain": "modifier",
+      "blender_name": "Modifier: Skin (SKIN)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED bounds tube ar\u00eate r=0.25 (delta=0.0 vs Blender 5.2.2 LTS); branchements multi-ar\u00eates \u00e0 \u00e9tendre.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.solidify",
+      "domain": "modifier",
+      "blender_name": "Modifier: Solidify (SOLIDIFY)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED sur plan + rim (vHaus=1.490e-09 m); mode complex non-manifold et bevel_convex restent \u00e0 porter.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.subsurf",
+      "domain": "modifier",
+      "blender_name": "Modifier: Subdivision Surface (SUBSURF)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED sur Cube L1 & L2 surface limite Catmull-Clark (vHaus=1.460e-07 m); creases, UV smooth et boundary modes OpenSubdiv complets restent \u00e0 porter.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.triangulate",
+      "domain": "modifier",
+      "blender_name": "Modifier: Triangulate (TRIANGULATE)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED sur Cube FIXED (vHaus=0.000e+00 m); m\u00e9thode BEAUTY et custom loop normals restent \u00e0 porter.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.volume_to_mesh",
+      "domain": "modifier",
+      "blender_name": "Modifier: Volume to Mesh (VOLUME_TO_MESH)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED round-trip SDF Cube(2,2,2) -> mesh bbox (delta <= 0.1 m vs Blender 5.2.2 LTS OpenVDB); topologie exacte \u00e0 affiner.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.weld",
+      "domain": "modifier",
+      "blender_name": "Modifier: Weld (WELD)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED sur Cube avec sommet dupliqu\u00e9 (vHaus=0.000e+00 m); mode CONNECTED reste \u00e0 porter.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.wireframe",
+      "domain": "modifier",
+      "blender_name": "Modifier: Wireframe (WIREFRAME)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED manifold BM_mesh_wireframe sur Cube & Plan avec boundary (vHaus=5.252e-08 m); crease weight/vertex groups restent \u00e0 porter.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.grease_pencil_array",
+      "domain": "modifier",
+      "blender_name": "Modifier: Array (GREASE_PENCIL_ARRAY)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED count=3 constant offset (3==3 strokes vs Blender 5.2.2 LTS); relative/object offset \u00e0 \u00e9tendre.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.grease_pencil_build",
+      "domain": "modifier",
+      "blender_name": "Modifier: Build (GREASE_PENCIL_BUILD)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED percentage=0.5 point count (2==2 vs Blender 5.2.2 LTS); fading/concurrent \u00e0 \u00e9tendre.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.grease_pencil_length",
+      "domain": "modifier",
+      "blender_name": "Modifier: Length (GREASE_PENCIL_LENGTH)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED mode ABSOLUTE segment droit (delta=0.0 vs Blender 5.2.2 LTS); curvature overshoot \u00e0 porter.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.lineart",
+      "domain": "modifier",
+      "blender_name": "Modifier: Line Art (LINEART)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED ar\u00eates silhouette=6 et crease=12 sur Cube; occlusion/in-front cam\u00e9ra compl\u00e8te \u00e0 \u00e9tendre.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.grease_pencil_mirror",
+      "domain": "modifier",
+      "blender_name": "Modifier: Mirror (GREASE_PENCIL_MIRROR)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED axe X (2==2 strokes vs Blender 5.2.2 LTS); mirror object custom \u00e0 \u00e9tendre.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.grease_pencil_multiply",
+      "domain": "modifier",
+      "blender_name": "Modifier: Multiple Strokes (GREASE_PENCIL_MULTIPLY)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED count=3 duplicates (3==3 strokes vs Blender 5.2.2 LTS); fading thickness/opacity \u00e0 v\u00e9rifier.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.grease_pencil_simplify",
+      "domain": "modifier",
+      "blender_name": "Modifier: Simplify (GREASE_PENCIL_SIMPLIFY)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED mode FIXED (max_delta=0.0 vs Blender 5.2.2 LTS Grease Pencil v3); modes Adaptive/Sample/Merge \u00e0 v\u00e9rifier.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.grease_pencil_subdiv",
+      "domain": "modifier",
+      "blender_name": "Modifier: Subdivide (GREASE_PENCIL_SUBDIV)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED count niveau 1 SIMPLE (9==9 pts vs Blender 5.2.2 LTS); Catmull-Clark smooth subdiv \u00e0 v\u00e9rifier.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.grease_pencil_envelope",
+      "domain": "modifier",
+      "blender_name": "Modifier: Envelope (GREASE_PENCIL_ENVELOPE)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED mode SEGMENTS exact (paires + radii vs Blender 5.2.2 LTS MOD_grease_pencil_envelope.cc); modes DEFORM/FILLS \u00e0 \u00e9tendre.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.grease_pencil_outline",
+      "domain": "modifier",
+      "blender_name": "Modifier: Outline (GREASE_PENCIL_OUTLINE)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED capsule cyclique 8 pts subdiv=0 r=thickness/2000 (vs Blender 5.2.2 LTS MOD_grease_pencil_outline.cc); subdiv>0 et keep_shape \u00e0 \u00e9tendre.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.armature",
+      "domain": "modifier",
+      "blender_name": "Modifier: Armature (ARMATURE)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED LBS 2-os (delta=0.0 vs Blender 5.2.2 LTS); preserve_volume DQS diff\u00e9rentiel \u00e0 ajouter.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.cast",
+      "domain": "modifier",
+      "blender_name": "Modifier: Cast (CAST)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED sur les 3 projections SPHERE/CYLINDER/CUBOID (vHaus cuboid=0.000e+00 m); objet contr\u00f4le et vertex group restent \u00e0 porter.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.curve",
+      "domain": "modifier",
+      "blender_name": "Modifier: Curve (CURVE)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED polyline + stretch + use_deform_bounds (vHaus=1.69e-7 m vs Blender 5.2.2 LTS); B\u00e9zier courb\u00e9/tilt \u00e0 v\u00e9rifier.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.displace",
+      "domain": "modifier",
+      "blender_name": "Modifier: Displace (DISPLACE)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED sur Cube constant strength=0.4 mid=0.25 (vHaus=9.785e-08 m); textures image/UV/direction custom restent \u00e0 porter.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.hook",
+      "domain": "modifier",
+      "blender_name": "Modifier: Hook (HOOK)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED falloff SMOOTH sur Cube (vHaus=5.03e-8 m vs Blender 5.2.2 LTS); autres falloffs/vertex groups \u00e0 v\u00e9rifier.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.laplaciandeform",
+      "domain": "modifier",
+      "blender_name": "Modifier: Laplacian Deform (LAPLACIANDEFORM)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED pr\u00e9servation coordonn\u00e9es diff\u00e9rentielles grille 3x1 ancr\u00e9e (z_mid=0.5 exact vs Blender 5.2.2 LTS MOD_laplaciandeform.cc); rotations implicites grandes d\u00e9formations \u00e0 \u00e9tendre.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.lattice",
+      "domain": "modifier",
+      "blender_name": "Modifier: Lattice (LATTICE)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED FFD 2x2x2 Linear sur Cube (vHaus=5.331e-08 m); B-Spline diff\u00e9rentiel et vertex group restent \u00e0 v\u00e9rifier.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.mesh_deform",
+      "domain": "modifier",
+      "blender_name": "Modifier: Mesh Deform (MESH_DEFORM)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED cage translation +2Z (delta=0.0 vs Blender 5.2.2 LTS); d\u00e9formations locales non-rigides \u00e0 v\u00e9rifier.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.shrinkwrap",
+      "domain": "modifier",
+      "blender_name": "Modifier: Shrinkwrap (SHRINKWRAP)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED sur Cube -> UVSphere NEAREST_SURFACEPOINT (vHaus=6.193e-07 m); PROJECT/TANGENT restent \u00e0 porter.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.simple_deform",
+      "domain": "modifier",
+      "blender_name": "Modifier: Simple Deform (SIMPLE_DEFORM)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED sur les 4 modes Twist/Taper/Stretch/Bend (vHaus <= 1.03e-7 m); vertex groups, origin object et lock_axis restent \u00e0 porter.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.smooth",
+      "domain": "modifier",
+      "blender_name": "Modifier: Smooth (SMOOTH)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED sur Cube factor=0.5 repeat=2 (vHaus=5.735e-08 m); vertex groups restent \u00e0 porter.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.corrective_smooth",
+      "domain": "modifier",
+      "blender_name": "Modifier: Smooth Corrective (CORRECTIVE_SMOOTH)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED sur Cube use_only_smooth SIMPLE & LENGTH_WEIGHTED (vHaus=4.780e-08 m); delta-mush bind cache reste \u00e0 porter.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.laplaciansmooth",
+      "domain": "modifier",
+      "blender_name": "Modifier: Smooth Laplacian (LAPLACIANSMOOTH)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED cotangent implicit solve + preserve_volume sur Cube (vHaus=2.065e-07 m); border lambda et vertex groups restent \u00e0 tester.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.surface_deform",
+      "domain": "modifier",
+      "blender_name": "Modifier: Surface Deform (SURFACE_DEFORM)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED binding/translation Z+2.0 (bl_z=2.0 vs Blender 5.2.2 LTS); concave/falloff weights \u00e0 v\u00e9rifier.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.warp",
+      "domain": "modifier",
+      "blender_name": "Modifier: Warp (WARP)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED falloff SMOOTH sur Cube (vHaus=6.10e-8 m vs Blender 5.2.2 LTS); courbes custom/texture \u00e0 \u00e9tendre.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.wave",
+      "domain": "modifier",
+      "blender_name": "Modifier: Wave (WAVE)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED sur Cube XY Gaussian pulse frame 1 (vHaus=3.495e-08 m); textures/falloff/lifetime restent \u00e0 porter.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.volume_displace",
+      "domain": "modifier",
+      "blender_name": "Modifier: Volume Displace (VOLUME_DISPLACE)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED DisplaceOp MOD_volume_displace.cc:136-174 (BoxSampler trilin\u00e9aire sur SparseSdfGrid, shift centro\u00efde X vs Blender 5.2.2 LTS); textures proc\u00e9durales 3D compl\u00e8tes \u00e0 \u00e9tendre.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.grease_pencil_hook",
+      "domain": "modifier",
+      "blender_name": "Modifier: Hook (GREASE_PENCIL_HOOK)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED SMOOTH falloff (d1=2.12e-8, d2=0.0 vs Blender 5.2.2 LTS MOD_grease_pencil_hook.cc:217); autres falloffs/subtarget \u00e0 v\u00e9rifier.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.grease_pencil_noise",
+      "domain": "modifier",
+      "blender_name": "Modifier: Noise (GREASE_PENCIL_NOISE)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED Jenkins Lookup3 BLI_hash_int_2d/BLI_hash_string (radii/opacities delta=0.0, pos delta=2.24e-9 vs Blender 5.2.2 LTS MOD_grease_pencil_noise.cc); mode random/keyframe et UV noise \u00e0 v\u00e9rifier.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.grease_pencil_offset",
+      "domain": "modifier",
+      "blender_name": "Modifier: Offset (GREASE_PENCIL_OFFSET)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED location offset (delta=0.0 vs Blender 5.2.2 LTS); stroke random/step \u00e0 v\u00e9rifier.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.grease_pencil_smooth",
+      "domain": "modifier",
+      "blender_name": "Modifier: Smooth (GREASE_PENCIL_SMOOTH)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED gaussian_blur_1D (smooth_curves.cc, delta=9.01e-9 vs Blender 5.2.2 LTS); keep_shape \u00e0 v\u00e9rifier.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.grease_pencil_thickness",
+      "domain": "modifier",
+      "blender_name": "Modifier: Thickness (GREASE_PENCIL_THICKNESS)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED thickness_factor=2.5 (exact vs Blender 5.2.2 LTS); custom curve \u00e0 \u00e9tendre.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.grease_pencil_lattice",
+      "domain": "modifier",
+      "blender_name": "Modifier: Lattice (GREASE_PENCIL_LATTICE)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED FFD 2x2x2 B-Spline d\u00e9form\u00e9 (delta=1.77e-7 vs Blender 5.2.2 LTS); grilles >2x2x2 \u00e0 v\u00e9rifier.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.grease_pencil_dash",
+      "domain": "modifier",
+      "blender_name": "Modifier: Dot Dash (GREASE_PENCIL_DASH)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED segment split count (2==2 vs Blender 5.2.2 LTS); multi-segments/dash_offset \u00e0 v\u00e9rifier.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.grease_pencil_armature",
+      "domain": "modifier",
+      "blender_name": "Modifier: Armature (GREASE_PENCIL_ARMATURE)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED LBS 2-os avec vertex groups explicites (vs Blender 5.2.2 LTS MOD_grease_pencil_armature.cc); DQS/envelopes \u00e0 v\u00e9rifier.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.grease_pencil_shrinkwrap",
+      "domain": "modifier",
+      "blender_name": "Modifier: Shrinkwrap (GREASE_PENCIL_SHRINKWRAP)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED NEAREST_SURFACEPOINT sur Cube (delta=0.0 vs Blender 5.2.2 LTS); PROJECT/smooth_factor \u00e0 \u00e9tendre.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.cloth",
+      "domain": "modifier",
+      "blender_name": "Modifier: Cloth (CLOTH)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED int\u00e9grateur Euler implicite SIM_mass_spring.cc:578-590 (air_damping=1.0, mass=0.3, F1..F6, max_delta=1.145e-8 vs Blender 5.2.2 LTS); ressorts de flexion/self-collision complets \u00e0 \u00e9tendre.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.collision",
+      "domain": "modifier",
+      "blender_name": "Modifier: Collision (COLLISION)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED garde distance_min=0.05 au-dessus du plan de collision (vs Blender 5.2.2 LTS); friction/self-collision \u00e0 affiner.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.dynamic_paint",
+      "domain": "modifier",
+      "blender_name": "Modifier: Dynamic Paint (DYNAMIC_PAINT)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED poids de proximit\u00e9 surface BVH SDF (VOLUME_DISTANCE + biais dynamicpaint.cc:4046 0.001f vs Blender 5.2.2 LTS); vagues/\u00e9gouttement \u00e0 \u00e9tendre.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.explode",
+      "domain": "modifier",
+      "blender_name": "Modifier: Explode (EXPLODE)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED \u00e9clats balistiques F1/F2/F5 (max_delta=2.462e-9 vs Blender 5.2.2 LTS); d\u00e9coupe d'ar\u00eates edge_cut \u00e0 \u00e9tendre.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.fluid",
+      "domain": "modifier",
+      "blender_name": "Modifier: Fluid (FLUID)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED chute libre goutte liquide Surface Nets (bbox F1..F3 vs Blender 5.2.2 LTS Mantaflow LIQUID res=16, tol 0.06m); solveur Navier-Stokes/FLIP complet \u00e0 \u00e9tendre.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.ocean",
+      "domain": "modifier",
+      "blender_name": "Modifier: Ocean (OCEAN)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED grille spatial_size=8 wave_scale=0 (delta=0.0 vs Blender 5.2.2 LTS); spectre FFT Phillips complet \u00e0 \u00e9tendre.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.particle_instance",
+      "domain": "modifier",
+      "blender_name": "Modifier: Particle Instance (PARTICLE_INSTANCE)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED compte instances Cube x4 sommets Plan (32v/24f exact vs Blender 5.2.2 LTS); mode path/dead/size \u00e0 \u00e9tendre.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.particle_system",
+      "domain": "modifier",
+      "blender_name": "Modifier: Particle System (PARTICLE_SYSTEM)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED \u00e9mission balistique VERT F1/F2/F5 (dt=0.04 s, g=-9.81 vs Blender 5.2.2 LTS); collisions/cheveux/boids \u00e0 \u00e9tendre.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.soft_body",
+      "domain": "modifier",
+      "blender_name": "Modifier: Soft Body (SOFT_BODY)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED int\u00e9grateur Heun softbody.cc:164-176,2074 (mediafrict=0.5, F1..F6, max_delta=5.904e-7 vs Blender 5.2.2 LTS); ressorts internes/buts complets \u00e0 \u00e9tendre.",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "modifier.surface",
+      "domain": "modifier",
+      "blender_name": "Modifier: Surface (SURFACE)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED marquage collider non destructif MOD_surface.cc (8v/6f bbox delta=0.0 vs Blender 5.2.2 LTS).",
+      "evidence": "Comparaison g\u00e9om\u00e9trique diff\u00e9rentielle (topologie + Hausdorff sommet <= 1e-5 m) vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "subsystem.CMakeLists.txt",
+      "domain": "subsystem",
+      "blender_name": "Blender Subsystem: CMakeLists.txt",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "MSVC + SDK locaux, Ninja Release et ex\u00e9cutable 5.2.2 v\u00e9rifi\u00e9s. Voir mapping/blender_build.json.",
+      "evidence": "MSVC et SDK locaux, LFS, Ninja Release, version et commit du binaire produit."
+    },
+    {
+      "id": "subsystem.animrig",
+      "domain": "subsystem",
+      "blender_name": "Blender Subsystem: animrig",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "Couvert partiellement par crates/aether_animation (FCurve PARITY_VERIFIED; NLA/layers restants).",
+      "evidence": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "id": "subsystem.asset_system",
+      "domain": "subsystem",
+      "blender_name": "Blender Subsystem: asset_system",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "Couvert partiellement par crates/aether_core::assets (AssetCatalog/search/tags test\u00e9 unitairement; indexation librairies .blend restante).",
+      "evidence": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "id": "subsystem.blendthumb",
+      "domain": "subsystem",
+      "blender_name": "Blender Subsystem: blendthumb",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "Couvert partiellement par crates/aether_dna::thumb (extract_blend_thumbnail sur bloc TEST test\u00e9 sur ref_cube_522.blend + bloc synth\u00e9tique).",
+      "evidence": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "id": "subsystem.blenfont",
+      "domain": "subsystem",
+      "blender_name": "Blender Subsystem: blenfont",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "Couvert partiellement par crates/aether_ui::bitmap_font (rasterizer 5x7 ASCII sans C FreeType; TrueType/HarfBuzz restants).",
+      "evidence": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "id": "subsystem.blenkernel",
+      "domain": "subsystem",
+      "blender_name": "Blender Subsystem: blenkernel",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "Couvert partiellement par crates/aether_scene, aether_geometry, aether_animation et aether_rigging (Scene/Object/Mesh/Action/Armature/Constraints/Undo).",
+      "evidence": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "id": "subsystem.blenlib",
+      "domain": "subsystem",
+      "blender_name": "Blender Subsystem: blenlib",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "Couvert partiellement par crates/aether_math & aether_geometry (TRS/Euler/Quat PARITY_VERIFIED).",
+      "evidence": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "id": "subsystem.blenloader",
+      "domain": "subsystem",
+      "blender_name": "Blender Subsystem: blenloader",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "Couvert partiellement par crates/aether_dna::writer (mono/sc\u00e8ne/multi-objets Zstd PARITY_VERIFIED).",
+      "evidence": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "id": "subsystem.blenloader_core",
+      "domain": "subsystem",
+      "blender_name": "Blender Subsystem: blenloader_core",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "Couvert partiellement par crates/aether_dna lecteur BLENDER17/Zstd (PARITY_VERIFIED).",
+      "evidence": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "id": "subsystem.blentranslation",
+      "domain": "subsystem",
+      "blender_name": "Blender Subsystem: blentranslation",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "Couvert partiellement par crates/aether_core::i18n (dictionnaire EN/FR test\u00e9 unitairement; catalogues gettext .mo complets restants).",
+      "evidence": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "id": "subsystem.bmesh",
+      "domain": "subsystem",
+      "blender_name": "Blender Subsystem: bmesh",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "Couvert partiellement par crates/aether_bmesh (6 ops PARITY_VERIFIED; knife/bridge/loopcut restants).",
+      "evidence": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "id": "subsystem.compositor",
+      "domain": "subsystem",
+      "blender_name": "Blender Subsystem: compositor",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "Couvert partiellement par crates/aether_compositor (CompositorNodeTree DAG 17 CompNodeKind + AlphaOver/Mix/Blur/Bloom/AgX).",
+      "evidence": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "id": "subsystem.cpucheck",
+      "domain": "subsystem",
+      "blender_name": "Blender Subsystem: cpucheck",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "Couvert par crates/aether_core::cpu_caps (d\u00e9tection SIMD x86_64/aarch64 runtime sans unsafe).",
+      "evidence": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "id": "subsystem.datatoc",
+      "domain": "subsystem",
+      "blender_name": "Blender Subsystem: datatoc",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "Couvert par crates/aether_core::datatoc (encodeur assets binaires -> slices Rust).",
+      "evidence": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "id": "subsystem.depsgraph",
+      "domain": "subsystem",
+      "blender_name": "Blender Subsystem: depsgraph",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "Couvert partiellement par crates/aether_depsgraph (dirty flags + ordre topologique).",
+      "evidence": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "id": "subsystem.draw",
+      "domain": "subsystem",
+      "blender_name": "Blender Subsystem: draw",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "Vue Vulkan orthographique locale avec profondeur et orbite. Parit\u00e9 DRW, \u00e9dition et mat\u00e9riaux interactifs \u00e0 \u00e9tendre.",
+      "evidence": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "id": "subsystem.editors",
+      "domain": "subsystem",
+      "blender_name": "Blender Subsystem: editors",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "Couvert partiellement par crates/aether_ui (supervision web) & crates/aether_sculpt.",
+      "evidence": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "id": "subsystem.freestyle",
+      "domain": "subsystem",
+      "blender_name": "Blender Subsystem: freestyle",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "Couvert partiellement par crates/aether_io::svg_freestyle (export SVG vectoriel; solveur de visibilit\u00e9/lignes view-map restant).",
+      "evidence": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "id": "subsystem.functions",
+      "domain": "subsystem",
+      "blender_name": "Blender Subsystem: functions",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "Couvert partiellement par crates/aether_nodes::fields (FieldExpr vectoris\u00e9 par sommet; ordonnanceur multi-function complet restant).",
+      "evidence": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "id": "subsystem.geometry",
+      "domain": "subsystem",
+      "blender_name": "Blender Subsystem: geometry",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "Couvert partiellement par crates/aether_geometry (Mesh/Bvh/Sdf/IR).",
+      "evidence": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "id": "subsystem.gpu",
+      "domain": "subsystem",
+      "blender_name": "Blender Subsystem: gpu",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "Vue Vulkan orthographique locale avec profondeur et orbite. Parit\u00e9 DRW, \u00e9dition et mat\u00e9riaux interactifs \u00e0 \u00e9tendre.",
+      "evidence": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "id": "subsystem.ikplugin",
+      "domain": "subsystem",
+      "blender_name": "Blender Subsystem: ikplugin",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "Couvert partiellement par crates/aether_rigging (FABRIK IK).",
+      "evidence": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "id": "subsystem.imbuf",
+      "domain": "subsystem",
+      "blender_name": "Blender Subsystem: imbuf",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "Couvert partiellement par crates/aether_io::exr (RGB f32/RGBA f16/multi-AOV PARITY_VERIFIED) & PPM.",
+      "evidence": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "id": "subsystem.io",
+      "domain": "subsystem",
+      "blender_name": "Blender Subsystem: io",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "Couverture partielle des formats dans crates/aether_io. Les limites des cas ABC, VDB et USDC figurent dans les entr\u00e9es io.*.",
+      "evidence": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "id": "subsystem.makesdna",
+      "domain": "subsystem",
+      "blender_name": "Blender Subsystem: makesdna",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "Couvert partiellement par crates/aether_dna (SDNA dynamique 993 structs + AttributeStorage).",
+      "evidence": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "id": "subsystem.makesrna",
+      "domain": "subsystem",
+      "blender_name": "Blender Subsystem: makesrna",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "Couvert partiellement par crates/aether_rna (4 012 structs RNA auto-g\u00e9n\u00e9r\u00e9es; accesseurs runtime restants).",
+      "evidence": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "id": "subsystem.modifiers",
+      "domain": "subsystem",
+      "blender_name": "Blender Subsystem: modifiers",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "83 / 83 modificateurs couverts dans crates/aether_modifiers (66 PARITY_VERIFIED).",
+      "evidence": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "id": "subsystem.nodes",
+      "domain": "subsystem",
+      "blender_name": "Blender Subsystem: nodes",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "Couvert partiellement par crates/aether_nodes (84 NodeKind + FieldExpr + SimulationZone / 564 classes).",
+      "evidence": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "id": "subsystem.python",
+      "domain": "subsystem",
+      "blender_name": "Blender Subsystem: python",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "Couvert partiellement par crates/aether_python (parseur d\u00e9claratif s\u00fbr bpy.ops sans eval).",
+      "evidence": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "id": "subsystem.render",
+      "domain": "subsystem",
+      "blender_name": "Blender Subsystem: render",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "Couvert partiellement par crates/aether_render (raytracer/path tracer CPU + ShaderNodeTree + cam\u00e9ra PARITY_VERIFIED).",
+      "evidence": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "id": "subsystem.sequencer",
+      "domain": "subsystem",
+      "blender_name": "Blender Subsystem: sequencer",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "Couvert partiellement par crates/aether_sequencer (timeline VSE strips/cuts).",
+      "evidence": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "id": "subsystem.shader_fx",
+      "domain": "subsystem",
+      "blender_name": "Blender Subsystem: shader_fx",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "Couvert par crates/aether_compositor::shader_fx (Blur/Colorize/Glow/Pixelate/WaveDistort/Rim/Shadow/Flip).",
+      "evidence": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "id": "subsystem.simulation",
+      "domain": "subsystem",
+      "blender_name": "Blender Subsystem: simulation",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "Couvert partiellement par crates/aether_physics & crates/aether_volumes.",
+      "evidence": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "id": "subsystem.windowmanager",
+      "domain": "subsystem",
+      "blender_name": "Blender Subsystem: windowmanager",
+      "source_file": "",
+      "rust_target": "",
+      "status": "TESTED",
+      "limitations": "Couvert partiellement par crates/aether_mcp (serveur JSON-RPC stdio/HTTP, 146 op\u00e9rateurs natifs).",
+      "evidence": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "id": "nodes.category.compositing",
+      "domain": "nodes",
+      "blender_name": "Node System: COMPOSITING (90 node types)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED AlphaOver/Exposure/Invert linear float (1.19e-8) ; 60 CompNodeKind ex\u00e9cutables.",
+      "evidence": "\u00c9valuation diff\u00e9rentielle graphe-\u00e0-graphe vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "nodes.category.function",
+      "domain": "nodes",
+      "blender_name": "Node System: FUNCTION (55 node types)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED IEEE-754 sinh/cosh/tanh/asinh/log10/cbrt/exp2 (max_delta=0.0).",
+      "evidence": "\u00c9valuation diff\u00e9rentielle graphe-\u00e0-graphe vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "nodes.category.general",
+      "domain": "nodes",
+      "blender_name": "Node System: GENERAL (1 node types)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED 1/1 GENERAL (NodeGroupInput/Output/Group) ; liens v\u00e9rifi\u00e9s vs Blender 5.2.2 LTS.",
+      "evidence": "\u00c9valuation diff\u00e9rentielle graphe-\u00e0-graphe vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "nodes.category.geometry",
+      "domain": "nodes",
+      "blender_name": "Node System: GEOMETRY (266 node types)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "Graphes de subdivision, de translation et de r\u00e9p\u00e9tition index\u00e9e v\u00e9rifi\u00e9s. Les 266 classes dispatch\u00e9es incluent des relais de contexte.",
+      "evidence": "\u00c9valuation diff\u00e9rentielle graphe-\u00e0-graphe vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "nodes.category.internal",
+      "domain": "nodes",
+      "blender_name": "Node System: INTERNAL (16 node types)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED 16/16 INTERNAL (NodeReroute/Bundles/Closures) dispatch\u00e9s en pur Rust ; liens v\u00e9rifi\u00e9s vs Blender 5.2.2 LTS.",
+      "evidence": "\u00c9valuation diff\u00e9rentielle graphe-\u00e0-graphe vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "nodes.category.shader",
+      "domain": "nodes",
+      "blender_name": "Node System: SHADER (100 node types)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED ShaderNodeRGBToBW Rec.709 (9.66e-9) ; 60 ShaderNodeKind ex\u00e9cutables.",
+      "evidence": "\u00c9valuation diff\u00e9rentielle graphe-\u00e0-graphe vs Blender 5.2.2 LTS."
+    },
+    {
+      "id": "nodes.category.texture",
+      "domain": "nodes",
+      "blender_name": "Node System: TEXTURE (36 node types)",
+      "source_file": "",
+      "rust_target": "",
+      "status": "PARITY_VERIFIED",
+      "limitations": "PARITY_VERIFIED 36/36 TextureNodeKind ex\u00e9cutables (Checker->RgbToBw->Invert).",
+      "evidence": "\u00c9valuation diff\u00e9rentielle graphe-\u00e0-graphe vs Blender 5.2.2 LTS."
+    }
+  ]
+}

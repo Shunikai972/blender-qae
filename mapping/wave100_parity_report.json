@@ -1,0 +1,66 @@
+{
+  "wave": 100,
+  "blender_version": "5.2.2 LTS",
+  "blender_commit": "d13f752e3b9c4f8c261cda552b1021f8bcc0382c",
+  "passed": 8,
+  "failed": 0,
+  "total": 8,
+  "checks": [
+    {
+      "name": "draw_sharp",
+      "passed": true,
+      "changed_vertices": 25,
+      "max_position_error": 3.725290298461914e-09,
+      "tolerance": 1e-06
+    },
+    {
+      "name": "draw_sharp_masked",
+      "passed": true,
+      "changed_vertices": 20,
+      "max_position_error": 3.725290298461914e-09,
+      "tolerance": 1e-06
+    },
+    {
+      "name": "blob",
+      "passed": true,
+      "changed_vertices": 25,
+      "max_position_error": 9.934107481068821e-09,
+      "tolerance": 1e-06
+    },
+    {
+      "name": "blob_masked",
+      "passed": true,
+      "changed_vertices": 20,
+      "max_position_error": 1.3911514773479183e-08,
+      "tolerance": 1e-06
+    },
+    {
+      "name": "crease_sharp",
+      "passed": true,
+      "changed_vertices": 25,
+      "max_position_error": 7.1525573519526375e-09,
+      "tolerance": 1e-06
+    },
+    {
+      "name": "crease_sharp_masked",
+      "passed": true,
+      "changed_vertices": 20,
+      "max_position_error": 9.536743172944284e-09,
+      "tolerance": 1e-06
+    },
+    {
+      "name": "clay",
+      "passed": true,
+      "changed_vertices": 25,
+      "max_position_error": 9.945039071770911e-10,
+      "tolerance": 1e-06
+    },
+    {
+      "name": "clay_masked",
+      "passed": true,
+      "changed_vertices": 20,
+      "max_position_error": 9.945039071770911e-10,
+      "tolerance": 1e-06
+    }
+  ]
+}

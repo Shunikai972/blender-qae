@@ -1,0 +1,17 @@
+{
+  "status": "IN_PROGRESS",
+  "updated_utc": "2026-12-25T01:30:49.858986+00:00",
+  "gates": [
+    "complete and validate each agent scope",
+    "SubdivideMesh and repair_boolean_seams dispatched; final nodes R2/R3 builds pending; verify brush.asset_revert refusal and audit runtime",
+    "re-run whole test selection and all nine differential scripts serially, record all exit codes and comparison kinds",
+    "review public source snapshot for private paths and secrets; push only requested project source/tests/reports; do not upload upstream or target",
+    "document remaining divergences and unsupported cases"
+  ],
+  "protected": [
+    "crates/aether_render",
+    "upstream/blender",
+    "shared progress docs and mappings",
+    "Gemini concurrent edits"
+  ]
+}

@@ -1,0 +1,2853 @@
+{
+  "total_nodes": 564,
+  "behavior_counts": {
+    "explicit_context_compute": 20,
+    "real_compute": 544
+  },
+  "by_category": {
+    "COMPOSITING": {
+      "real_compute": 90
+    },
+    "FUNCTION": {
+      "real_compute": 55
+    },
+    "GENERAL": {
+      "real_compute": 1
+    },
+    "GEOMETRY": {
+      "explicit_context_compute": 20,
+      "real_compute": 246
+    },
+    "INTERNAL": {
+      "real_compute": 16
+    },
+    "SHADER": {
+      "real_compute": 100
+    },
+    "TEXTURE": {
+      "real_compute": 36
+    }
+  },
+  "nodes": [
+    {
+      "bl_idname": "CompositorNodeAlphaOver",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeAntiAliasing",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeBilateralblur",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeBlankImage",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeBlur",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeBokehBlur",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeBokehImage",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeBoxMask",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeBrightContrast",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeChannelMatte",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeChromaMatte",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeColorBalance",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeColorCorrection",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeColorMatte",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeColorSpill",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeCombineColor",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeConvertColorSpace",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeConvertToDisplay",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeConvolve",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeCornerPin",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeCrop",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeCryptomatte",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeCryptomatteV2",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeCurveRGB",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeCustomGroup",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeDBlur",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeDefocus",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeDenoise",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeDespeckle",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeDiffMatte",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeDilateErode",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeDisplace",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeDistanceMatte",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeDoubleEdgeMask",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeEllipseMask",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeExposure",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeFilter",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeFlip",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeGamma",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeGlare",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeGroup",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeHueCorrect",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeHueSat",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeIDMask",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeImage",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeImageCoordinates",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeImageInfo",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeInpaint",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeInvert",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeKeying",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeKeyingScreen",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeKuwahara",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeLensdist",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeLevels",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeLumaMatte",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeMapUV",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeMask",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeMaskToSDF",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeMovieClip",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeMovieDistortion",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeNormal",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeNormalize",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeOutputFile",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodePixelate",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodePlaneTrackDeform",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodePosterize",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodePremulKey",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeRGB",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeRGBToBW",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeRLayers",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeRelativeToPixel",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeRotate",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeScale",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeSceneTime",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeSeparateColor",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeSequencerStripInfo",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeSetAlpha",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeSplit",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeStabilize",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeStringToImage",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeSwitch",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeSwitchView",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeTime",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeTonemap",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeTrackPos",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeTransform",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeTranslate",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeVecBlur",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeViewer",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "CompositorNodeZcombine",
+      "category": "COMPOSITING",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeAlignEulerToVector",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeAlignRotationToVector",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeAxesToRotation",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeAxisAngleToRotation",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeBitMath",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeBooleanMath",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeCombineColor",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeCombineMatrix",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeCombineTransform",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeCompare",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeEulerToRotation",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeFindInString",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeFloatToInt",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeFormatString",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeHashValue",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeInputBool",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeInputColor",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeInputInt",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeInputIntVector",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeInputMenu",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeInputRotation",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeInputSpecialCharacters",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeInputString",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeInputVector",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeInvertMatrix",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeInvertRotation",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeMatchString",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeMatrixDeterminant",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeMatrixMultiply",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeMatrixSVD",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeProjectPoint",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeQuaternionToRotation",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeRandomValue",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeReplaceString",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeReverseString",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeRotateEuler",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeRotateRotation",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeRotateVector",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeRotationToAxisAngle",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeRotationToEuler",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeRotationToQuaternion",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeSeparateColor",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeSeparateMatrix",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeSeparateTransform",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeSetStringCase",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeSliceString",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeSplitString",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeStringLength",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeStringToValue",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeTransformDirection",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeTransformPoint",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeTransposeMatrix",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeTrimString",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "FunctionNodeValueToString",
+      "category": "FUNCTION",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeAccumulateField",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeApplySimulatedData",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeAttributeDomainSize",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeAttributeStatistic",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeBake",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeBlurAttribute",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeBoneInfo",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeBoundBox",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeCameraInfo",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeCaptureAttribute",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeClosureToList",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeClusterByConnected",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeClusterByDistance",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeCollectionChildren",
+      "category": "GEOMETRY",
+      "behavior": "explicit_context_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeCollectionInfo",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeConvexHull",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeCornersOfEdge",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeCornersOfFace",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeCornersOfVertex",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeCubeGridTopology",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeCurveArc",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeCurveEndpointSelection",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeCurveHandleTypeSelection",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeCurveLength",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeCurveOfPoint",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeCurvePrimitiveBezierSegment",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeCurvePrimitiveCircle",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeCurvePrimitiveLine",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeCurvePrimitiveQuadrilateral",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeCurveQuadraticBezier",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeCurveSetHandles",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeCurveSpiral",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeCurveSplineType",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeCurveStar",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeCurveToMesh",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeCurveToPoints",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeCurvesToGreasePencil",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeCustomGroup",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeDeformCurvesOnSurface",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeDeleteGeometry",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeDistributePointsInGrid",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeDistributePointsInVolume",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeDistributePointsOnFaces",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeDualMesh",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeDuplicateElements",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeEdgePathsToCurves",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeEdgePathsToSelection",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeEdgesOfCorner",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeEdgesOfVertex",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeEdgesToFaceGroups",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeExtrudeMesh",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeFaceOfCorner",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeFieldAtIndex",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeFieldAverage",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeFieldMinAndMax",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeFieldOnDomain",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeFieldToGrid",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeFieldToList",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeFieldVariance",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeFillCurve",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeFilletCurve",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeFilterList",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeFlipFaces",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeForeachGeometryElementInput",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeForeachGeometryElementOutput",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeGeometryToInstance",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeGetAttributeNames",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeGetGeometryBundle",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeGetGeometryComponent",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeGetNamedGrid",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeGizmoDial",
+      "category": "GEOMETRY",
+      "behavior": "explicit_context_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeGizmoLinear",
+      "category": "GEOMETRY",
+      "behavior": "explicit_context_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeGizmoTransform",
+      "category": "GEOMETRY",
+      "behavior": "explicit_context_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeGreasePencilToCurves",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeGridAdvect",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeGridClip",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeGridCurl",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeGridDilateAndErode",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeGridDivergence",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeGridGradient",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeGridInfo",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeGridLaplacian",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeGridMean",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeGridMedian",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeGridPrune",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeGridToMesh",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeGridToPoints",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeGridVoxelize",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeGroup",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeImageInfo",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeImageTexture",
+      "category": "GEOMETRY",
+      "behavior": "explicit_context_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeImportCSV",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeImportOBJ",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeImportPLY",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeImportSTL",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeImportText",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeImportVDB",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeIndexOfNearest",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeIndexSwitch",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInputActiveCamera",
+      "category": "GEOMETRY",
+      "behavior": "explicit_context_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInputCollection",
+      "category": "GEOMETRY",
+      "behavior": "explicit_context_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInputCurveHandlePositions",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInputCurveTilt",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInputEdgeSmooth",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInputFont",
+      "category": "GEOMETRY",
+      "behavior": "explicit_context_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInputID",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInputImage",
+      "category": "GEOMETRY",
+      "behavior": "explicit_context_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInputIndex",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInputInstanceBounds",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInputInstanceReference",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInputInstanceRotation",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInputInstanceScale",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInputMaterial",
+      "category": "GEOMETRY",
+      "behavior": "explicit_context_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInputMaterialIndex",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInputMeshEdgeAngle",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInputMeshEdgeNeighbors",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInputMeshEdgeVertices",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInputMeshFaceArea",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInputMeshFaceIsPlanar",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInputMeshFaceNeighbors",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInputMeshIsland",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInputMeshVertexNeighbors",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInputNamedAttribute",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInputNamedLayerSelection",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInputNormal",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInputObject",
+      "category": "GEOMETRY",
+      "behavior": "explicit_context_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInputPosition",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInputRadius",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInputSceneTime",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInputShadeSmooth",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInputShortestEdgePaths",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInputSplineCyclic",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInputSplineResolution",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInputTangent",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInputVoxelIndex",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInstanceOnPoints",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInstanceTransform",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInstancesToPoints",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeInterpolateCurves",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeIsViewport",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeJoinGeometry",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeListGetItem",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeListLength",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeMaterialSelection",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeMenuSwitch",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeMergeByDistance",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeMergeLayers",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeMergePoints",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeMeshBevel",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeMeshBoolean",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeMeshCircle",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeMeshCone",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeMeshCube",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeMeshCylinder",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeMeshFaceSetBoundaries",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeMeshGrid",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeMeshIcoSphere",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeMeshLine",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeMeshToCurve",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeMeshToDensityGrid",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeMeshToPoints",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeMeshToSDFGrid",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeMeshToVolume",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeMeshUVSphere",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeObjectInfo",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeOffsetCornerInFace",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeOffsetPointInCurve",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodePoints",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodePointsOfCurve",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodePointsToCurves",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodePointsToSDFGrid",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodePointsToVertices",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodePointsToVolume",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeProximity",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeRaycast",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeRealizeInstances",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeRemoveAttribute",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeRenameAttribute",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeRepeatInput",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeRepeatOutput",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeReplaceMaterial",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeResampleCurve",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeReverseCurve",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeRotateInstances",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSDFGridBoolean",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSDFGridFillet",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSDFGridLaplacian",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSDFGridMean",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSDFGridMeanCurvature",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSDFGridMedian",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSDFGridOffset",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSampleCurve",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSampleGrid",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSampleGridIndex",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSampleIndex",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSampleNearest",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSampleNearestSurface",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSampleSoundFrequencies",
+      "category": "GEOMETRY",
+      "behavior": "explicit_context_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSampleUVSurface",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeScaleElements",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeScaleInstances",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSelfObject",
+      "category": "GEOMETRY",
+      "behavior": "explicit_context_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSeparateComponents",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSeparateGeometry",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSetCurveHandlePositions",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSetCurveNormal",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSetCurveRadius",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSetCurveTilt",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSetGeometryBundle",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSetGeometryName",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSetGreasePencilColor",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSetGreasePencilDepth",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSetGreasePencilSoftness",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSetGridBackground",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSetGridTransform",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSetID",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSetInstanceTransform",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSetMaterial",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSetMaterialIndex",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSetMeshNormal",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSetNURBSOrder",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSetNURBSWeight",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSetPointRadius",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSetPosition",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSetShadeSmooth",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSetSplineCyclic",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSetSplineResolution",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSimulationInput",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSimulationOutput",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSortElements",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSortList",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSplineLength",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSplineParameter",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSplitEdges",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSplitToInstances",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeStoreNamedAttribute",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeStoreNamedGrid",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeStringJoin",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeStringToCurves",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSubdivideCurve",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSubdivideMesh",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSubdivisionSurface",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeSwitch",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeTagFilter",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeTool3DCursor",
+      "category": "GEOMETRY",
+      "behavior": "explicit_context_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeToolActiveElement",
+      "category": "GEOMETRY",
+      "behavior": "explicit_context_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeToolFaceSet",
+      "category": "GEOMETRY",
+      "behavior": "explicit_context_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeToolMousePosition",
+      "category": "GEOMETRY",
+      "behavior": "explicit_context_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeToolSelection",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeToolSetFaceSet",
+      "category": "GEOMETRY",
+      "behavior": "explicit_context_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeToolSetSelection",
+      "category": "GEOMETRY",
+      "behavior": "explicit_context_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeTransferAttributes",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeTransform",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeTranslateInstances",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeTriangulate",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeTrimCurve",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeUVPackIslands",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeUVTangent",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeUVUnwrap",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeVertexOfCorner",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeViewer",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeViewportTransform",
+      "category": "GEOMETRY",
+      "behavior": "explicit_context_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeVolumeCube",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeVolumeToMesh",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeWarning",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "GeometryNodeXPBDSolver",
+      "category": "GEOMETRY",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "NodeClosureInput",
+      "category": "INTERNAL",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "NodeClosureOutput",
+      "category": "INTERNAL",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "NodeCombineBundle",
+      "category": "INTERNAL",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "NodeCustomGroup",
+      "category": "GENERAL",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "NodeEnableOutput",
+      "category": "INTERNAL",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "NodeEvaluateClosure",
+      "category": "INTERNAL",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "NodeFrame",
+      "category": "INTERNAL",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "NodeGetBundleItem",
+      "category": "INTERNAL",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "NodeGetNestedBundlePaths",
+      "category": "INTERNAL",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "NodeGroup",
+      "category": "INTERNAL",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "NodeGroupInput",
+      "category": "INTERNAL",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "NodeGroupOutput",
+      "category": "INTERNAL",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "NodeImplicitConversion",
+      "category": "INTERNAL",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "NodeJoinBundle",
+      "category": "INTERNAL",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "NodeReroute",
+      "category": "INTERNAL",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "NodeSeparateBundle",
+      "category": "INTERNAL",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "NodeStoreBundleItem",
+      "category": "INTERNAL",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeAddShader",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeAmbientOcclusion",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeAttribute",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeBackground",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeBevel",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeBlackbody",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeBrightContrast",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeBsdfAnisotropic",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeBsdfDiffuse",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeBsdfGlass",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeBsdfHair",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeBsdfHairPrincipled",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeBsdfMetallic",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeBsdfPrincipled",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeBsdfRayPortal",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeBsdfRefraction",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeBsdfSheen",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeBsdfToon",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeBsdfTranslucent",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeBsdfTransparent",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeBump",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeCameraData",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeClamp",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeCombineColor",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeCombineXYZ",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeCustomGroup",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeDisplacement",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeEeveeSpecular",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeEmission",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeFloatCurve",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeFresnel",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeGamma",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeGroup",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeHairInfo",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeHoldout",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeHueSaturation",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeInvert",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeLayerWeight",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeLightFalloff",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeLightPath",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeMapRange",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeMapping",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeMath",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeMix",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeMixRGB",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeMixShader",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeNewGeometry",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeNormal",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeNormalMap",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeObjectInfo",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeOutputAOV",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeOutputLight",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeOutputLineStyle",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeOutputMaterial",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeOutputWorld",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeParticleInfo",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodePointInfo",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeRGB",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeRGBCurve",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeRGBToBW",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeRadialTiling",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeRaycast",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeScript",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeSeparateColor",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeSeparateXYZ",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeShaderToRGB",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeSqueeze",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeSubsurfaceScattering",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeTangent",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeTexBrick",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeTexChecker",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeTexCoord",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeTexEnvironment",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeTexGabor",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeTexGradient",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeTexIES",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeTexImage",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeTexMagic",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeTexNoise",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeTexSky",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeTexVoronoi",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeTexWave",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeTexWhiteNoise",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeUVAlongStroke",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeUVMap",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeValToRGB",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeValue",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeVectorCurve",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeVectorDisplacement",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeVectorMath",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeVectorRotate",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeVectorTransform",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeVertexColor",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeVolumeAbsorption",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeVolumeCoefficients",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeVolumeInfo",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeVolumePrincipled",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeVolumeScatter",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeWavelength",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "ShaderNodeWireframe",
+      "category": "SHADER",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "TextureNodeAt",
+      "category": "TEXTURE",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "TextureNodeBricks",
+      "category": "TEXTURE",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "TextureNodeChecker",
+      "category": "TEXTURE",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "TextureNodeCombineColor",
+      "category": "TEXTURE",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "TextureNodeCompose",
+      "category": "TEXTURE",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "TextureNodeCoordinates",
+      "category": "TEXTURE",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "TextureNodeCurveRGB",
+      "category": "TEXTURE",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "TextureNodeCurveTime",
+      "category": "TEXTURE",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "TextureNodeDecompose",
+      "category": "TEXTURE",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "TextureNodeDistance",
+      "category": "TEXTURE",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "TextureNodeGroup",
+      "category": "TEXTURE",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "TextureNodeHueSaturation",
+      "category": "TEXTURE",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "TextureNodeImage",
+      "category": "TEXTURE",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "TextureNodeInvert",
+      "category": "TEXTURE",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "TextureNodeMath",
+      "category": "TEXTURE",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "TextureNodeMixRGB",
+      "category": "TEXTURE",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "TextureNodeOutput",
+      "category": "TEXTURE",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "TextureNodeRGBToBW",
+      "category": "TEXTURE",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "TextureNodeRotate",
+      "category": "TEXTURE",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "TextureNodeScale",
+      "category": "TEXTURE",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "TextureNodeSeparateColor",
+      "category": "TEXTURE",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "TextureNodeTexBlend",
+      "category": "TEXTURE",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "TextureNodeTexClouds",
+      "category": "TEXTURE",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "TextureNodeTexDistNoise",
+      "category": "TEXTURE",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "TextureNodeTexMagic",
+      "category": "TEXTURE",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "TextureNodeTexMarble",
+      "category": "TEXTURE",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "TextureNodeTexMusgrave",
+      "category": "TEXTURE",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "TextureNodeTexNoise",
+      "category": "TEXTURE",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "TextureNodeTexStucci",
+      "category": "TEXTURE",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "TextureNodeTexVoronoi",
+      "category": "TEXTURE",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "TextureNodeTexWood",
+      "category": "TEXTURE",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "TextureNodeTexture",
+      "category": "TEXTURE",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "TextureNodeTranslate",
+      "category": "TEXTURE",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "TextureNodeValToNor",
+      "category": "TEXTURE",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "TextureNodeValToRGB",
+      "category": "TEXTURE",
+      "behavior": "real_compute"
+    },
+    {
+      "bl_idname": "TextureNodeViewer",
+      "category": "TEXTURE",
+      "behavior": "real_compute"
+    }
+  ]
+}

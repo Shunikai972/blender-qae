@@ -1,0 +1,67 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/aether_core",
+    "crates/aether_math",
+    "crates/aether_geometry",
+    "crates/aether_semantics",
+    "crates/aether_dna",
+    "crates/aether_rna",
+    "crates/aether_bmesh",
+    "crates/aether_volumes",
+    "crates/aether_modifiers",
+    "crates/aether_rigging",
+    "crates/aether_materials",
+    "crates/aether_render",
+    "crates/aether_physics",
+    "crates/aether_sculpt",
+    "crates/aether_depsgraph",
+    "crates/aether_compositor",
+    "crates/aether_audio",
+    "crates/aether_sequencer",
+    "crates/aether_cinematics",
+    "crates/aether_python",
+    "crates/aether_io",
+    "crates/aether_animation",
+    "crates/aether_nodes",
+    "crates/aether_scene",
+    "crates/aether_mcp",
+    "crates/aether_ui",
+    "crates/aether_cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "GPL-2.0-or-later"
+
+[workspace.dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = { version = "1.0", features = ["float_roundtrip"] }
+ruzstd = "0.8"
+aether_core = { path = "crates/aether_core" }
+aether_math = { path = "crates/aether_math" }
+aether_geometry = { path = "crates/aether_geometry" }
+aether_semantics = { path = "crates/aether_semantics" }
+aether_dna = { path = "crates/aether_dna" }
+aether_rna = { path = "crates/aether_rna" }
+aether_bmesh = { path = "crates/aether_bmesh" }
+aether_volumes = { path = "crates/aether_volumes" }
+aether_modifiers = { path = "crates/aether_modifiers" }
+aether_rigging = { path = "crates/aether_rigging" }
+aether_materials = { path = "crates/aether_materials" }
+aether_render = { path = "crates/aether_render" }
+aether_physics = { path = "crates/aether_physics" }
+aether_sculpt = { path = "crates/aether_sculpt" }
+aether_depsgraph = { path = "crates/aether_depsgraph" }
+aether_compositor = { path = "crates/aether_compositor" }
+aether_audio = { path = "crates/aether_audio" }
+aether_sequencer = { path = "crates/aether_sequencer" }
+aether_cinematics = { path = "crates/aether_cinematics" }
+aether_python = { path = "crates/aether_python" }
+aether_io = { path = "crates/aether_io" }
+aether_animation = { path = "crates/aether_animation" }
+aether_nodes = { path = "crates/aether_nodes" }
+aether_scene = { path = "crates/aether_scene" }
+aether_mcp = { path = "crates/aether_mcp" }
+aether_ui = { path = "crates/aether_ui" }

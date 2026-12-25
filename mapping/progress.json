@@ -1,0 +1,53 @@
+{
+  "generated_at": "2026-12-24T22:42:24.029895+00:00",
+  "blender_reference": {
+    "repository": "https://projects.blender.org/blender/blender.git",
+    "commit": "d13f752e3b9c4f8c261cda552b1021f8bcc0382c",
+    "describe": "v5.2.2",
+    "branch": "",
+    "commit_date": "2026-09-14 17:14:06 +0200"
+  },
+  "blender_runtime_version": "5.2.2 LTS",
+  "totals": {
+    "files": 18503,
+    "functions_extracted": 64099,
+    "data_types_extracted": 12310,
+    "operators_runtime": 2499,
+    "operators_static_ot_idname": 2023,
+    "modifiers": 83,
+    "nodes": 564,
+    "rna_structs": 4012,
+    "test_files": 2312,
+    "features_tracked": 200
+  },
+  "feature_status_counts": {
+    "PARITY_VERIFIED": 160,
+    "TESTED": 40,
+    "IMPLEMENTED": 0,
+    "BLOCKED": 0,
+    "DISCOVERED": 0
+  },
+  "parity_verified_ratio": 0.8,
+  "implemented_or_beyond_ratio": 1.0,
+  "languages": {
+    "other": 7167,
+    "cpp": 4658,
+    "cpp_header": 2219,
+    "c_header": 2034,
+    "python": 1190,
+    "glsl": 615,
+    "cmake": 417,
+    "osl": 113,
+    "objcpp": 39,
+    "c": 25,
+    "msl": 15,
+    "cuda": 11
+  },
+  "limitations": [
+    "Regex C/C++ structural scanner may miss templated return types, multi-line attribute-decorated signatures, and macro-expanded functions (e.g., BKE_*, RNA_def_*, BM_* macros).",
+    "extern/ third-party libraries are inventoried at file/SPDX/module level; internal symbols inside extern/ are excluded from functions.json to keep the database focused on Blender application code.",
+    "Dynamic Python/RNA registrations and compile-time #ifdef variants (WITH_CYCLES, WITH_OPENVDB, WITH_USD, WITH_AUDASPACE, etc.) cannot be resolved purely statically; runtime bpy introspection from Blender 5.2.2 LTS is merged to compensate.",
+    "Per-file function extraction caps at 400 matches per file to prevent runaway regex matches on generated tables.",
+    "Clang AST and tree-sitter passes remain separate from the MSVC compilation database. See mapping/blender_build.json."
+  ]
+}

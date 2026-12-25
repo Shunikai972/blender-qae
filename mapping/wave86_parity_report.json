@@ -1,0 +1,74 @@
+{
+  "wave": 86,
+  "blender": "5.2.2 LTS d13f752e3b9c",
+  "passed": 7,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "bezier_open_eval",
+      "passed": true,
+      "observed": {
+        "n": 9,
+        "max_err": 0.0
+      }
+    },
+    {
+      "name": "nurbs_rational_order4",
+      "passed": true,
+      "observed": {
+        "n": 9,
+        "max_err": 1.061169396798789e-07
+      }
+    },
+    {
+      "name": "camera_info_fov_x",
+      "passed": true,
+      "observed": {
+        "blender": 0.9500215649604797,
+        "rust": 0.9500215125301936,
+        "err": 5.24302861126813e-08
+      }
+    },
+    {
+      "name": "bone_info_length",
+      "passed": true,
+      "observed": {
+        "blender": 5.0,
+        "rust": 5.0,
+        "err": 0.0
+      }
+    },
+    {
+      "name": "timeline_cache_seek",
+      "passed": true,
+      "observed": {
+        "f6": [
+          3.0,
+          -1.5,
+          6.0
+        ],
+        "f3": [
+          1.5,
+          -0.75,
+          3.0
+        ],
+        "cached": 7
+      }
+    },
+    {
+      "name": "bishop_frame_orthonormal",
+      "passed": true,
+      "observed": {
+        "max_ortho_err": 1.7763568394002505e-15
+      }
+    },
+    {
+      "name": "gp_multilayer_hold_merge",
+      "passed": true,
+      "observed": {
+        "blender": 2,
+        "rust": 2
+      }
+    }
+  ]
+}

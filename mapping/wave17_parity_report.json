@@ -1,0 +1,67 @@
+{
+  "blender_version": "5.2.2 LTS",
+  "passed": 15,
+  "failed": 0,
+  "cases": {
+    "io_obj_import": {
+      "status": "PASS",
+      "detail": "{'v': 8, 'e': 12, 'f': 6}"
+    },
+    "io_stl_import": {
+      "status": "PASS",
+      "detail": "{'v': 8, 'e': 18, 'f': 12}"
+    },
+    "io_ply_import": {
+      "status": "PASS",
+      "detail": "{'v': 8, 'e': 12, 'f': 6}"
+    },
+    "io_glb_import": {
+      "status": "PASS",
+      "detail": "{'v': 8, 'e': 18, 'f': 12}"
+    },
+    "io_fbx_bin_import": {
+      "status": "PASS",
+      "detail": "[['FbxBox', 8, 12, 6], ['FbxPillar', 24, 36, 14]]"
+    },
+    "weighted_normal_cube": {
+      "status": "PASS",
+      "detail": "max_delta=1.036e-08"
+    },
+    "multires_l1_cube": {
+      "status": "PASS",
+      "detail": "topo=(26,48,24) vHaus=2.065e-07"
+    },
+    "curve_deform_straight": {
+      "status": "PASS",
+      "detail": "vHaus=1.686e-07"
+    },
+    "data_transfer_weights": {
+      "status": "PASS",
+      "detail": "bl=[0.10000000149011612, 0.4000000059604645, 0.699999988079071, 1.0] ru=[0.1, 0.4, 0.7, 1.0]"
+    },
+    "gp_simplify_fixed": {
+      "status": "PASS",
+      "detail": "max_delta=0.000e+00"
+    },
+    "gp_subdiv_count": {
+      "status": "PASS",
+      "detail": "bl=9 ru=9"
+    },
+    "gp_mirror_count": {
+      "status": "PASS",
+      "detail": "bl=2 ru=2"
+    },
+    "gp_array_count": {
+      "status": "PASS",
+      "detail": "bl=3 ru=3"
+    },
+    "gp_opacity": {
+      "status": "PASS",
+      "detail": "bl=0.5 ru=0.5"
+    },
+    "gp_thickness": {
+      "status": "PASS",
+      "detail": "bl=0.04999999701976776 ru=0.04999999701976776"
+    }
+  }
+}

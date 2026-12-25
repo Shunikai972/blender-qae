@@ -1,0 +1,56 @@
+{
+  "wave": 159,
+  "blender": "5.2.2 LTS d13f752e3b9c",
+  "passed": 3,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "cycles_vulkan_transparent",
+      "passed": true,
+      "max_err": 4.9162292015125786e-09,
+      "tol": 0.0001,
+      "blender": [
+        0.25,
+        0.5,
+        0.7999995350837708
+      ],
+      "aether": [
+        0.25,
+        0.5,
+        0.79999954
+      ]
+    },
+    {
+      "name": "cycles_vulkan_mix_em_trans",
+      "passed": true,
+      "max_err": 0.040624767541885376,
+      "tol": 0.08,
+      "blender": [
+        1.0,
+        0.3999997675418854,
+        0.3999997675418854
+      ],
+      "aether": [
+        1,
+        0.359375,
+        0.359375
+      ]
+    },
+    {
+      "name": "cycles_vulkan_metal_mirror",
+      "passed": true,
+      "max_err": 5.956390380923438e-07,
+      "tol": 0.05,
+      "blender": [
+        1.440000295639038,
+        0.5600000023841858,
+        0.1999998837709427
+      ],
+      "aether": [
+        1.4399997,
+        0.5600001,
+        0.19999994
+      ]
+    }
+  ]
+}

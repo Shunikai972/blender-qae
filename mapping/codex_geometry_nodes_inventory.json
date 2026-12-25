@@ -1,0 +1,1028 @@
+{
+  "scope": "Agent 3: 5 requested families and adjacent curve/topology/instance nodes, as named in SCOPE.",
+  "source": "mapping/nodes.json",
+  "source_sha256": "757e314337cfa67adfae0d24d85ab69862f6f64a43d73810590ec23c57630b58",
+  "entries": [
+    {
+      "bl_idname": "GeometryNodeCornersOfEdge",
+      "name": "Corners of Edge",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeCornersOfFace",
+      "name": "Corners of Face",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeCornersOfVertex",
+      "name": "Corners of Vertex",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeCurveArc",
+      "name": "Arc",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeCurveEndpointSelection",
+      "name": "Endpoint Selection",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeCurveHandleTypeSelection",
+      "name": "Handle Type Selection",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeCurveLength",
+      "name": "Curve Length",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeCurveOfPoint",
+      "name": "Curve of Point",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeCurvePrimitiveBezierSegment",
+      "name": "Bézier Segment",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeCurvePrimitiveCircle",
+      "name": "Curve Circle",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeCurvePrimitiveLine",
+      "name": "Curve Line",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeCurvePrimitiveQuadrilateral",
+      "name": "Quadrilateral",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeCurveQuadraticBezier",
+      "name": "Quadratic Bézier",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeCurveSetHandles",
+      "name": "Set Handle Type",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeCurveSpiral",
+      "name": "Spiral",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeCurveSplineType",
+      "name": "Set Spline Type",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeCurveStar",
+      "name": "Star",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeCurveToMesh",
+      "name": "Curve to Mesh",
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "sweep_wire",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "sweep_ribbon",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "sweep_capped",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "sweep_tilted",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "sweep_cyclic_seam",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_nodes_parity_report.json",
+          "case": "CurveToMesh",
+          "previous_pass": true
+        }
+      ],
+      "coverage_note": "Only the cases cited have measurements; not blanket class parity."
+    },
+    {
+      "bl_idname": "GeometryNodeCurveToPoints",
+      "name": "Curve to Points",
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "bezier_free_open",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "bezier_auto_open",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "bezier_vector_open",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "bezier_aligned_open",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "bezier_auto_cyclic",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "nurbs_0_open",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "nurbs_1_open",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "nurbs_0_cyclic",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "nurbs_1_cyclic",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "nurbs_3_open_custom_repeated",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "catmull_open",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "catmull_cyclic",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "points_count_open",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "points_length_open",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_nodes_parity_report.json",
+          "case": "CurveToPoints",
+          "previous_pass": true
+        }
+      ],
+      "coverage_note": "Only the cases cited have measurements; not blanket class parity."
+    },
+    {
+      "bl_idname": "GeometryNodeDeformCurvesOnSurface",
+      "name": "Deform Curves on Surface",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeDeleteGeometry",
+      "name": "Delete Geometry",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeDistributePointsInGrid",
+      "name": "Distribute Points in Grid",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeDistributePointsInVolume",
+      "name": "Distribute Points in Volume",
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "vdb_random_one",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "vdb_random_sparse_neg",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "vdb_random_tile",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "vdb_grid_sparse",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "vdb_grid_active_tile",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_nodes_parity_report.json",
+          "case": "DistributePointsInVolume",
+          "previous_pass": true
+        }
+      ],
+      "coverage_note": "Only the cases cited have measurements; not blanket class parity."
+    },
+    {
+      "bl_idname": "GeometryNodeDistributePointsOnFaces",
+      "name": "Distribute Points on Faces",
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "random_tilted_seed0",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "random_negative_seed",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "random_named_point_mask",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "random_named_density",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "random_zero_density",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "poisson_dist0",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "poisson_neighbor_triangles",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "poisson_density_factor",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "poisson_named_factor_mask",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "poisson_zero_factor",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "poisson_large_distance",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "normal_tilt",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "rotation_tilt",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "rotation_pole",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_nodes_parity_report.json",
+          "case": "DistributePointsOnFaces",
+          "previous_pass": true
+        }
+      ],
+      "coverage_note": "Only the cases cited have measurements; not blanket class parity."
+    },
+    {
+      "bl_idname": "GeometryNodeDualMesh",
+      "name": "Dual Mesh",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeDuplicateElements",
+      "name": "Duplicate Elements",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeEdgePathsToCurves",
+      "name": "Edge Paths to Curves",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeEdgesOfCorner",
+      "name": "Edges of Corner",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeEdgesOfVertex",
+      "name": "Edges of Vertex",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeExtrudeMesh",
+      "name": "Extrude Mesh",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeFaceOfCorner",
+      "name": "Face of Corner",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeFillCurve",
+      "name": "Fill Curve",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeFilletCurve",
+      "name": "Fillet Curve",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeGeometryToInstance",
+      "name": "Geometry to Instance",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeInputCurveHandlePositions",
+      "name": "Curve Handle Positions",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeInputCurveTilt",
+      "name": "Curve Tilt",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeInputInstanceBounds",
+      "name": "Instance Bounds",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeInputInstanceReference",
+      "name": "Instance Reference",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeInputInstanceRotation",
+      "name": "Instance Rotation",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeInputInstanceScale",
+      "name": "Instance Scale",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeInputMeshEdgeAngle",
+      "name": "Edge Angle",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeInputMeshEdgeNeighbors",
+      "name": "Edge Neighbors",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeInputMeshEdgeVertices",
+      "name": "Edge Vertices",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeInputMeshFaceArea",
+      "name": "Face Area",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeInputMeshFaceIsPlanar",
+      "name": "Is Face Planar",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeInputMeshFaceNeighbors",
+      "name": "Face Neighbors",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeInputMeshIsland",
+      "name": "Mesh Island",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeInputMeshVertexNeighbors",
+      "name": "Vertex Neighbors",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeInputRadius",
+      "name": "Radius",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeInputSplineCyclic",
+      "name": "Is Spline Cyclic",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeInputSplineResolution",
+      "name": "Spline Resolution",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeInputTangent",
+      "name": "Curve Tangent",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeInstanceOnPoints",
+      "name": "Instance on Points",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeInstanceTransform",
+      "name": "Instance Transform",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeInstancesToPoints",
+      "name": "Instances to Points",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeInterpolateCurves",
+      "name": "Interpolate Curves",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeJoinGeometry",
+      "name": "Join Geometry",
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "report": "codex_nodes_parity_report.json",
+          "case": "JoinGeometry",
+          "previous_pass": true
+        }
+      ],
+      "coverage_note": "Only the cases cited have measurements; not blanket class parity."
+    },
+    {
+      "bl_idname": "GeometryNodeMergeByDistance",
+      "name": "Merge by Distance",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeMeshBoolean",
+      "name": "Mesh Boolean",
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "boolean_union_disjoint_exact",
+          "status": "QUALITY_COMPARISON"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "boolean_intersect_disjoint_exact",
+          "status": "QUALITY_COMPARISON"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "boolean_difference_coplanar_exact",
+          "status": "QUALITY_COMPARISON"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "boolean_intersect_offset_exact",
+          "status": "QUALITY_COMPARISON"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "boolean_union_touching_exact",
+          "status": "QUALITY_COMPARISON"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "boolean_intersect_concave_exact",
+          "status": "QUALITY_COMPARISON"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "boolean_intersect_offset_float",
+          "status": "QUALITY_COMPARISON"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "boolean_intersect_offset_manifold",
+          "status": "QUALITY_COMPARISON"
+        },
+        {
+          "report": "codex_nodes_parity_report.json",
+          "case": "MeshBoolean",
+          "previous_pass": true
+        }
+      ],
+      "coverage_note": "Only the cases cited have measurements; not blanket class parity."
+    },
+    {
+      "bl_idname": "GeometryNodeMeshToCurve",
+      "name": "Mesh to Curve",
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "report": "codex_nodes_parity_report.json",
+          "case": "MeshToCurve",
+          "previous_pass": true
+        }
+      ],
+      "coverage_note": "Only the cases cited have measurements; not blanket class parity."
+    },
+    {
+      "bl_idname": "GeometryNodeOffsetCornerInFace",
+      "name": "Offset Corner in Face",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeOffsetPointInCurve",
+      "name": "Offset Point in Curve",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodePointsOfCurve",
+      "name": "Points of Curve",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodePointsToCurves",
+      "name": "Points to Curves",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeRealizeInstances",
+      "name": "Realize Instances",
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "inst_prototype_ids",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "inst_nested_trs",
+          "status": "NUMERICAL_MATCH"
+        }
+      ],
+      "coverage_note": "Only the cases cited have measurements; not blanket class parity."
+    },
+    {
+      "bl_idname": "GeometryNodeResampleCurve",
+      "name": "Resample Curve",
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "resample_one",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "resample_length",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "resample_count_cyclic",
+          "status": "NUMERICAL_MATCH"
+        }
+      ],
+      "coverage_note": "Only the cases cited have measurements; not blanket class parity."
+    },
+    {
+      "bl_idname": "GeometryNodeReverseCurve",
+      "name": "Reverse Curve",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeRotateInstances",
+      "name": "Rotate Instances",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeSampleCurve",
+      "name": "Sample Curve",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeScaleInstances",
+      "name": "Scale Instances",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeSetCurveHandlePositions",
+      "name": "Set Handle Positions",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeSetCurveNormal",
+      "name": "Set Curve Normal",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeSetCurveRadius",
+      "name": "Set Curve Radius",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeSetCurveTilt",
+      "name": "Set Curve Tilt",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeSetInstanceTransform",
+      "name": "Set Instance Transform",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeSetNURBSOrder",
+      "name": "Set NURBS Order",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeSetNURBSWeight",
+      "name": "Set NURBS Weight",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeSetSplineCyclic",
+      "name": "Set Spline Cyclic",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeSetSplineResolution",
+      "name": "Set Spline Resolution",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeSplineLength",
+      "name": "Spline Length",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeSplineParameter",
+      "name": "Spline Parameter",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeSplitEdges",
+      "name": "Split Edges",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeSplitToInstances",
+      "name": "Split to Instances",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeSubdivideCurve",
+      "name": "Subdivide Curve",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeSubdivideMesh",
+      "name": "Subdivide Mesh",
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "subdivide_fold1",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "subdivide_fold2",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "subdivide_triangle1",
+          "status": "EXACT_MATCH"
+        }
+      ],
+      "coverage_note": "Only the cases cited have measurements; not blanket class parity."
+    },
+    {
+      "bl_idname": "GeometryNodeSubdivisionSurface",
+      "name": "Subdivision Surface",
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "report": "codex_nodes_parity_report.json",
+          "case": "SubdivisionSurface",
+          "previous_pass": true
+        }
+      ],
+      "coverage_note": "Only the cases cited have measurements; not blanket class parity."
+    },
+    {
+      "bl_idname": "GeometryNodeTranslateInstances",
+      "name": "Translate Instances",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    },
+    {
+      "bl_idname": "GeometryNodeTriangulate",
+      "name": "Triangulate",
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "quad_fixed",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "quad_fixed_alternate",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "quad_shortest_diagonal",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "quad_longest_diagonal",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "quad_beauty",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "quad_shortest_diagonal_tie",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "quad_fixed_mask",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_nodes_parity_report.json",
+          "case": "Triangulate",
+          "previous_pass": true
+        }
+      ],
+      "coverage_note": "Only the cases cited have measurements; not blanket class parity."
+    },
+    {
+      "bl_idname": "GeometryNodeTrimCurve",
+      "name": "Trim Curve",
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "trim_between_controls",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "trim_exact_length",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "trim_reversed_open",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_geometry_nodes_parity_report.json",
+          "case": "trim_wrapped_cycle",
+          "status": "NUMERICAL_MATCH"
+        }
+      ],
+      "coverage_note": "Only the cases cited have measurements; not blanket class parity."
+    },
+    {
+      "bl_idname": "GeometryNodeVertexOfCorner",
+      "name": "Vertex of Corner",
+      "status": "UNTESTED",
+      "evidence": [],
+      "coverage_note": "No differential case for this class in these two reports; dispatch or unit tests do not suffice."
+    }
+  ],
+  "counts": {
+    "DIFF_PASS": 0,
+    "DIFF_FAIL": 0,
+    "PARTIAL": 13,
+    "CONTEXT_REQUIRED": 0,
+    "UNTESTED": 77,
+    "UNSUPPORTED": 0
+  }
+}

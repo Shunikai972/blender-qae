@@ -1,0 +1,74 @@
+{
+  "wave": 103,
+  "blender_version": "5.2.2 LTS",
+  "blender_commit": "d13f752e3b9c4f8c261cda552b1021f8bcc0382c",
+  "passed": 3,
+  "failed": 0,
+  "total": 3,
+  "checks": [
+    {
+      "name": "glb_crate_mesh_uv_transform",
+      "passed": true,
+      "observed": {
+        "faces": 12,
+        "material_slots": [
+          "Copper"
+        ],
+        "name": "Crate",
+        "tx": [
+          3.0,
+          0.0,
+          0.0
+        ],
+        "uv_corners": 36,
+        "vertices": 24
+      }
+    },
+    {
+      "name": "glb_orb_mesh_uv_transform",
+      "passed": true,
+      "observed": {
+        "faces": 168,
+        "material_slots": [
+          "GlassMat"
+        ],
+        "name": "Orb",
+        "tx": [
+          0.0,
+          2.0,
+          1.0
+        ],
+        "uv_corners": 504,
+        "vertices": 360
+      }
+    },
+    {
+      "name": "glb_pbr_materials",
+      "passed": true,
+      "observed": {
+        "Copper": {
+          "base_color": [
+            0.800000011920929,
+            0.4000000059604645,
+            0.20000000298023224,
+            1.0
+          ],
+          "metallic": 0.8999999761581421,
+          "name": "Copper",
+          "roughness": 0.20000000298023224
+        },
+        "GlassMat": {
+          "base_color": [
+            0.20000000298023224,
+            0.6000000238418579,
+            0.8999999761581421,
+            1.0
+          ],
+          "metallic": 0.0,
+          "name": "GlassMat",
+          "roughness": 0.10000000149011612
+        }
+      }
+    }
+  ]
+}

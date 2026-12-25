@@ -1,0 +1,109 @@
+{
+  "wave": 89,
+  "blender": "5.2.2 LTS d13f752e3b9c",
+  "passed": 5,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "fcurve_linear_extrap_pre",
+      "passed": true,
+      "observed": {
+        "blender": -3.0,
+        "rust": -3.0
+      }
+    },
+    {
+      "name": "fcurve_linear_extrap_post",
+      "passed": true,
+      "observed": {
+        "blender": 22.0,
+        "rust": 22.0
+      }
+    },
+    {
+      "name": "fcurve_cycles_repeat",
+      "passed": true,
+      "observed": {
+        "blender": 7.0,
+        "rust": 7.0
+      }
+    },
+    {
+      "name": "nla_strip_influence_blend",
+      "passed": true,
+      "observed": {
+        "blender": [
+          7.0,
+          0.0,
+          0.0
+        ],
+        "rust": [
+          7.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "name": "sculpt_11_brushes_active",
+      "passed": true,
+      "observed": {
+        "blob": {
+          "affected": 66,
+          "top_z": 2.0,
+          "vol": 4.693948655779957
+        },
+        "clay": {
+          "affected": 66,
+          "top_z": 0.99108427330804,
+          "vol": 3.963697915180262
+        },
+        "crease": {
+          "affected": 66,
+          "top_z": 0.6960695981499881,
+          "vol": 3.6384254121942825
+        },
+        "draw_sharp": {
+          "affected": 66,
+          "top_z": 0.7063357537813869,
+          "vol": 3.5285270280246976
+        },
+        "elastic_deform": {
+          "affected": 66,
+          "top_z": 1.2000000000000002,
+          "vol": 4.027333538321831
+        },
+        "fill": {
+          "affected": 66,
+          "top_z": 1.0,
+          "vol": 3.930116086294792
+        },
+        "flatten": {
+          "affected": 66,
+          "top_z": 0.8661796855589823,
+          "vol": 3.85800322938784
+        },
+        "grab": {
+          "affected": 66,
+          "top_z": 1.2999999999999998,
+          "vol": 4.113116422862606
+        },
+        "pinch": {
+          "affected": 66,
+          "top_z": 1.0,
+          "vol": 3.89734855114275
+        },
+        "scrape": {
+          "affected": 66,
+          "top_z": 0.8661796855589823,
+          "vol": 3.8544835322043234
+        },
+        "smooth": {
+          "affected": 66,
+          "top_z": 0.9238795325112865,
+          "vol": 3.892125790769023
+        }
+      }
+    }
+  ]
+}

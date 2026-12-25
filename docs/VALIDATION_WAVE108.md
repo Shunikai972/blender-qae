@@ -1,0 +1,24 @@
+# VALIDATION_WAVE108 — Parité différentielle live Blender 5.2.2 LTS des 5 dernières brosses de sculpture multi-points
+
+- **Date** : 2026-12-24
+- **Référence** : Blender `5.2.2 LTS` (`d13f752e3b9c4f8c261cda552b1021f8bcc0382c`)
+- **Implémentation Rust (`#![forbid(unsafe_code)]`)** : `crates/aether_sculpt/src/lib.rs`
+  - Ajout de `BrushFalloff::Smoother` (`u^3 * (u * (6u - 15) + 10)`, `blenkernel/intern/brush.cc:1524`).
+  - `brush_cube_distance_2d` (`sculpt.cc:7503`).
+  - `apply_pinch_dab` (`brushes/pinch.cc:39-206`).
+  - `apply_plane_dab` (`brushes/plane.cc:80-192`) couvrant `Flatten/Contrast` (`height=1, depth=1`), `Scrape/Fill` (`height=1, depth=0`) et `Fill/Deepen` (`height=0, depth=1`).
+  - `apply_clay_strips_dab` (`brushes/clay_strips.cc:104-483`).
+- **Méthodologie (`tests/differential/verify_wave108.py` + `crates/aether_cli/examples/wave108.rs`)** :
+  - Grille ondulée 16×16 (`289` sommets, `z = 0.08 * cos(5x) * cos(5y)`), chaque brosse testée sans masque puis avec `.sculpt_mask` variable.
+  - Les constantes de formule (`bstrength`, `falloff`, `height`, `depth`, `offset`, `tip_roundness`, `tip_scale_x`) sont figées depuis les sources Blender 5.2.2 ; seul le repère rigide du lancer de rayon headless (`center`, `normal`, orientation de course) est récupéré par Nelder-Mead sur la passe non masquée et réutilisé tel quel sur la passe masquée.
+- **Résultats (`mapping/wave108_parity_report.json`) : `10 / 10 PASS` (tolérance `1e-6` m)** :
+  - `pinch_magnify` : `41/41` sommets, erreur max **`2.88e-8` m**
+  - `pinch_magnify_masked` : `32/32` sommets, erreur max **`2.93e-8` m**
+  - `flatten_contrast` : `41/41` sommets, erreur max **`2.59e-8` m**
+  - `flatten_contrast_masked` : `32/32` sommets, erreur max **`2.76e-8` m**
+  - `scrape_fill` : `14/14` sommets, erreur max **`1.02e-7` m**
+  - `scrape_fill_masked` : `10/10` sommets, erreur max **`8.81e-8` m**
+  - `fill_deepen` : `20/20` sommets, erreur max **`9.02e-8` m**
+  - `fill_deepen_masked` : `15/15` sommets, erreur max **`6.81e-8` m**
+  - `clay_strips` : `50/50` sommets, erreur max **`5.66e-8` m**
+  - `clay_strips_masked` : `41/41` sommets, erreur max **`5.66e-8` m**

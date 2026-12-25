@@ -1,0 +1,59 @@
+{
+  "wave": 172,
+  "blender": "5.2.2 LTS d13f752e3b9c",
+  "passed": 3,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "cycles_vulkan_principled_metal_multiggx_rough08",
+      "passed": true,
+      "max_err": 0.0048101550920105485,
+      "max_rel_err": 0.015844265209625164,
+      "tol": 0.05,
+      "blender": [
+        0.7735263705253601,
+        0.5303913950920105,
+        0.2558767795562744
+      ],
+      "aether": [
+        0.7708776,
+        0.52558124,
+        0.2518226
+      ]
+    },
+    {
+      "name": "cycles_vulkan_principled_metal_aniso_rot",
+      "passed": true,
+      "max_err": 0.002077346188354312,
+      "max_rel_err": 0.0007615343526662984,
+      "tol": 0.08,
+      "blender": [
+        2.7278430461883545,
+        2.7278430461883545,
+        2.7278430461883545
+      ],
+      "aether": [
+        2.7257657,
+        2.7257657,
+        2.7257657
+      ]
+    },
+    {
+      "name": "cycles_vulkan_principled_dielectric_multiggx_rough08",
+      "passed": true,
+      "max_err": 0.0011696331673412344,
+      "max_rel_err": 0.02669913484503238,
+      "tol": 0.03,
+      "blender": [
+        0.04380790516734123,
+        0.04380790516734123,
+        0.04380790516734123
+      ],
+      "aether": [
+        0.042638272,
+        0.042638272,
+        0.042638272
+      ]
+    }
+  ]
+}

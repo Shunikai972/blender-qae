@@ -1,0 +1,36 @@
+{
+  "wave": 82,
+  "blender": "5.2.2 LTS d13f752e3b9c",
+  "passed": 1,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "text_buffer_edits",
+      "passed": true,
+      "observed": {
+        "rust": [
+          "",
+          "alpha\nbeta",
+          "alpha\nbeta\nbeta",
+          "alpha\nbeta\nbeta",
+          "alpha\nbeta\nbeta",
+          "caf\u00e9\nbeta\nbeta",
+          "caf\nbeta\nbeta",
+          "caf\nbeta\nbeta",
+          "fin"
+        ],
+        "blender": [
+          "",
+          "alpha\nbeta",
+          "alpha\nbeta\nbeta",
+          "alpha\nbeta\nbeta",
+          "alpha\nbeta\nbeta",
+          "caf\u00e9\nbeta\nbeta",
+          "caf\nbeta\nbeta",
+          "caf\nbeta\nbeta",
+          "fin"
+        ]
+      }
+    }
+  ]
+}

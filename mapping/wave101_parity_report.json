@@ -1,0 +1,110 @@
+{
+  "wave": 101,
+  "blender_version": "5.2.2 LTS",
+  "blender_commit": "d13f752e3b9c4f8c261cda552b1021f8bcc0382c",
+  "passed": 2,
+  "failed": 0,
+  "total": 2,
+  "checks": [
+    {
+      "name": "standalone_ext101_ext101_raw.blend",
+      "passed": true,
+      "flags": {
+        "nodetree": true,
+        "constraint": true,
+        "pose": true,
+        "nla": true,
+        "rust_reread": true
+      },
+      "observed": {
+        "mat_nodes": [
+          "ShaderNodeBsdfPrincipled",
+          "ShaderNodeOutputMaterial"
+        ],
+        "mat_links": [
+          [
+            "ShaderNodeBsdfPrincipled",
+            "ShaderNodeOutputMaterial"
+          ]
+        ],
+        "bsdf_metallic": 0.85,
+        "bsdf_roughness": 0.3,
+        "hero_eval_z": 0.5,
+        "constraints": [
+          [
+            "KeepAboveZero",
+            "LIMIT_LOCATION",
+            true,
+            0.5,
+            true,
+            4.0
+          ]
+        ],
+        "pose_root_loc_y": 0.5,
+        "pose_arm_rot_x": 0.25,
+        "nla": [
+          {
+            "track": "BaseTrack",
+            "strips": [
+              [
+                "SlideStrip",
+                "SlideX",
+                0.5
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "standalone_ext101_ext101_zstd.blend",
+      "passed": true,
+      "flags": {
+        "nodetree": true,
+        "constraint": true,
+        "pose": true,
+        "nla": true,
+        "rust_reread": true
+      },
+      "observed": {
+        "mat_nodes": [
+          "ShaderNodeBsdfPrincipled",
+          "ShaderNodeOutputMaterial"
+        ],
+        "mat_links": [
+          [
+            "ShaderNodeBsdfPrincipled",
+            "ShaderNodeOutputMaterial"
+          ]
+        ],
+        "bsdf_metallic": 0.85,
+        "bsdf_roughness": 0.3,
+        "hero_eval_z": 0.5,
+        "constraints": [
+          [
+            "KeepAboveZero",
+            "LIMIT_LOCATION",
+            true,
+            0.5,
+            true,
+            4.0
+          ]
+        ],
+        "pose_root_loc_y": 0.5,
+        "pose_arm_rot_x": 0.25,
+        "nla": [
+          {
+            "track": "BaseTrack",
+            "strips": [
+              [
+                "SlideStrip",
+                "SlideX",
+                0.5
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

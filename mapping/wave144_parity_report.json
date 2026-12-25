@@ -1,0 +1,55 @@
+{
+  "wave": 144,
+  "blender": "5.2.2 LTS d13f752e3b9c",
+  "passed": 2,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "openexr_sdk_multipart_deep_rle_zips",
+      "passed": true,
+      "max_error": 0.0,
+      "tolerance": {
+        "Z": 1e-06,
+        "A_half": 0.001
+      },
+      "observed": {
+        "parts": 2,
+        "p0_name": "deep_rle",
+        "p1_name": "deep_zips",
+        "offsets": [
+          0,
+          1,
+          1,
+          4,
+          5,
+          7,
+          10,
+          11,
+          13
+        ],
+        "err_z0": 0.0,
+        "err_a0": 0.0,
+        "err_z1": 0.0,
+        "id_exact": true
+      }
+    },
+    {
+      "name": "live_blender_blend_test_thumbnail_decode",
+      "passed": true,
+      "observed": {
+        "file": "geometry_nodes_essentials.blend",
+        "has_test": true,
+        "width": 128,
+        "height": 67,
+        "bytes": 34304,
+        "checksum": 2186880,
+        "first_px": [
+          0,
+          0,
+          0,
+          255
+        ]
+      }
+    }
+  ]
+}

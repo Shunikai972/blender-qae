@@ -1,0 +1,43 @@
+{
+  "blender_version": "5.2.2 LTS",
+  "passed": 9,
+  "failed": 0,
+  "cases": {
+    "gp_offset_p0": {
+      "status": "PASS",
+      "detail": "bl=[1.0, -1.0, 0.5] ru=[1.0, -1.0, 0.5]"
+    },
+    "gp_length_p0": {
+      "status": "PASS",
+      "detail": "bl=[-0.5, 0.0, 0.0] ru=[-0.5, 0.0, 0.0]"
+    },
+    "gp_smooth_p2": {
+      "status": "PASS",
+      "detail": "bl=[2.0, 0.41860464215278625, 0.0] ru=[2.0, 0.41860465116279066, 0.0]"
+    },
+    "gp_multiply_count": {
+      "status": "PASS",
+      "detail": "bl=3"
+    },
+    "gp_build_pts": {
+      "status": "PASS",
+      "detail": "bl=2"
+    },
+    "gp_texture_count": {
+      "status": "PASS",
+      "detail": "bl=1"
+    },
+    "gp_tint_count": {
+      "status": "PASS",
+      "detail": "bl=1"
+    },
+    "uv_warp_plane": {
+      "status": "PASS",
+      "detail": "bl=[[0.25, -0.5], [0.25, 0.5], [1.25, -0.5], [1.25, 0.5]] ru=[[0.25, -0.5], [0.25, 0.5], [1.25, -0.5], [1.25, 0.5]]"
+    },
+    "surface_deform_center_z": {
+      "status": "PASS",
+      "detail": "bl_z=2.0"
+    }
+  }
+}

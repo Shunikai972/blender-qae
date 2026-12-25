@@ -1,0 +1,38 @@
+{
+  "wave": 122,
+  "blender_version": "5.2.2 LTS",
+  "blender_commit": "d13f752e3b9c4f8c261cda552b1021f8bcc0382c",
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "cases": [
+    {
+      "name": "openvdb_v225_scalar_density_blosc_matches_zip",
+      "blosc": {
+        "decoded": true,
+        "version": 225,
+        "grid": "density",
+        "dims": [
+          16,
+          16,
+          16
+        ],
+        "nonzero": 524,
+        "max": 0.99682
+      },
+      "zip": {
+        "decoded": true,
+        "version": 225,
+        "grid": "density",
+        "dims": [
+          16,
+          16,
+          16
+        ],
+        "nonzero": 524,
+        "max": 0.99682
+      },
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "wave": 98,
+  "blender_version": "5.2.2 LTS",
+  "blender_commit": "d13f752e3b9c4f8c261cda552b1021f8bcc0382c",
+  "passed": 6,
+  "failed": 0,
+  "total": 6,
+  "checks": [
+    {
+      "name": "uv_smart_project_islands",
+      "passed": true,
+      "expected": 6,
+      "observed": 6
+    },
+    {
+      "name": "uv_seams_from_islands",
+      "passed": true,
+      "expected": 12,
+      "observed": 12
+    },
+    {
+      "name": "curve_cyclic_toggle",
+      "passed": true,
+      "expected": [
+        true,
+        false
+      ],
+      "observed": [
+        true,
+        false
+      ]
+    },
+    {
+      "name": "graph_euler_filter_unwrap",
+      "passed": true,
+      "expected": [
+        0.1,
+        0.09999999999999964,
+        0.20000000000000018
+      ],
+      "observed": [
+        0.1,
+        0.09999999999999964,
+        0.20000000000000018
+      ]
+    },
+    {
+      "name": "graph_mirror_value",
+      "passed": true,
+      "expected": [
+        -0.1,
+        -0.09999999999999964,
+        -0.20000000000000018
+      ],
+      "observed": [
+        -0.1,
+        -0.09999999999999964,
+        -0.20000000000000018
+      ]
+    },
+    {
+      "name": "armature_flip_names",
+      "passed": true,
+      "expected": "Hand.R",
+      "observed": "Hand.R"
+    }
+  ]
+}

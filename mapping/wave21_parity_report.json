@@ -1,0 +1,67 @@
+{
+  "blender_version": "5.2.2 LTS",
+  "passed": 15,
+  "failed": 0,
+  "cases": {
+    "uv_project_plane": {
+      "status": "PASS",
+      "detail": "bl=[[-0.25, 0.125], [-0.25, 1.125], [0.75, 0.125], [0.75, 1.125]] ru=[[-0.25, 0.125], [-0.25, 1.125], [0.75, 0.125], [0.75, 1.125]]"
+    },
+    "gp_color_hsv": {
+      "status": "PASS",
+      "detail": "delta=0.000e+00 bl=[0.5616001486778259, 0.7199999690055847, 0.2879999577999115, 1.0] ru=[0.5616001486778259, 0.7199999690055847, 0.2879999577999115, 1.0]"
+    },
+    "gp_hook_smooth": {
+      "status": "PASS",
+      "detail": "d1=2.117e-08 d2=0.000e+00 bl2=[2.0, 0.5, 0.75] ru2=[2.0, 0.5, 0.75]"
+    },
+    "gp_shrinkwrap_cube": {
+      "status": "PASS",
+      "detail": "delta=0.000e+00 bl=[1.0, 0.0, 0.0] ru=[1.0, 0.0, 0.0]"
+    },
+    "gp_dash_count": {
+      "status": "PASS",
+      "detail": "bl=2 ru=2"
+    },
+    "gp_envelope_count": {
+      "status": "PASS",
+      "detail": "bl=6 ru=2"
+    },
+    "gp_outline_count": {
+      "status": "PASS",
+      "detail": "bl=1 ru=2"
+    },
+    "gp_noise_count": {
+      "status": "PASS",
+      "detail": "bl_n=5 ru_p2=[1.7573509200010449, 0.5, 0.11546328919939697]"
+    },
+    "gp_lattice_count": {
+      "status": "PASS",
+      "detail": "bl_n=5 ru_p4=[6.5, 0.0, 0.0]"
+    },
+    "gp_time_offset": {
+      "status": "PASS",
+      "detail": "bl_c=1 ru_f=7"
+    },
+    "gp_vertex_weight_angle": {
+      "status": "PASS",
+      "detail": "delta=1.490e-07 bl=[0.9999998509883881, 0.9999998509883881, 0.9999998509883881, 0.9999998509883881, 0.9999998509883881] ru=[1.0, 1.0, 1.0, 1.0, 1.0]"
+    },
+    "gp_vertex_weight_proximity": {
+      "status": "PASS",
+      "detail": "delta=1.490e-08 bl=[0.7807763682471381, 0.30901698768138885, 9.993712107340494e-06, 0.2499999867545234, 0.7807763682471381] ru=[0.7807763814926147, 0.30901700258255005, 9.999999747378752e-06, 0.25, 0.7807763814926147]"
+    },
+    "gp_armature_eval": {
+      "status": "PASS",
+      "detail": "bl_n=5 ru_p4=[2.000000005, 1.999999995, 0.0]"
+    },
+    "lineart_cube_silhouette": {
+      "status": "PASS",
+      "detail": "sil=6 crease=12"
+    },
+    "decimate_ratio_50": {
+      "status": "PASS",
+      "detail": "bl=58/114 ru=57/114"
+    }
+  }
+}

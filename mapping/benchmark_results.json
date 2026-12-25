@@ -1,0 +1,34 @@
+﻿{
+  "benchmark": "wave95_aether_cpu_core",
+  "profile": "dev",
+  "results": [
+    {
+      "blend_zstd_bytes": 785611,
+      "blend_zstd_ms": 73.62,
+      "bmesh_roundtrip_ms": 45.89,
+      "bvh_build_ms": 33.15,
+      "create_ms": 44.74,
+      "faces": 10000,
+      "label": "S_10k",
+      "ray_hits": 1000,
+      "raycast_1000_ms": 4.66,
+      "topo_ms": 77.58,
+      "verts": 9902,
+      "watertight": true
+    },
+    {
+      "blend_zstd_bytes": 6568546,
+      "blend_zstd_ms": 749.41,
+      "bmesh_roundtrip_ms": 536.5,
+      "bvh_build_ms": 391.6,
+      "create_ms": 516.72,
+      "faces": 100480,
+      "label": "S_100k",
+      "ray_hits": 1000,
+      "raycast_1000_ms": 5.64,
+      "topo_ms": 929.59,
+      "verts": 100162,
+      "watertight": true
+    }
+  ]
+}

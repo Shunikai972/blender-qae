@@ -1,0 +1,685 @@
+{
+  "wave": 129,
+  "blender": "5.2.2 LTS d13f752e3b9c",
+  "passed": 35,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "core.persistent_ids",
+      "passed": true,
+      "observed": {
+        "ids": [
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "next": 6,
+        "blender_custom_properties": [
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "name": "geometry.ir",
+      "passed": true,
+      "observed": {
+        "counts": [
+          8,
+          2,
+          2,
+          4,
+          1,
+          2,
+          0,
+          4
+        ],
+        "blender": [
+          8,
+          2,
+          2,
+          4,
+          1,
+          2,
+          0,
+          4
+        ],
+        "area": 88.0,
+        "volume": 48.0
+      }
+    },
+    {
+      "name": "semantics.scene_graph",
+      "passed": true,
+      "observed": {
+        "before": "below",
+        "after": "intersecting",
+        "roles": {
+          "2": [
+            "base",
+            "user_declared",
+            1.0
+          ],
+          "4": [
+            "cover",
+            "model_estimated",
+            0.9999999
+          ]
+        }
+      }
+    },
+    {
+      "name": "scene.transactions_undo",
+      "passed": true,
+      "observed": {
+        "undo_redo": [
+          [
+            0.0,
+            0.0,
+            6.0
+          ],
+          [
+            0.0,
+            0.0,
+            2.5
+          ]
+        ],
+        "restored": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            6.0
+          ]
+        ],
+        "canonical_bytes": 4086,
+        "blender": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            6.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "compat.bpy_safe_parser",
+      "passed": true,
+      "observed": {
+        "center": [
+          1.0,
+          -2.0,
+          3.0
+        ],
+        "dimensions": [
+          2.5,
+          2.5,
+          2.5
+        ]
+      }
+    },
+    {
+      "name": "ui.ai_supervision_panel",
+      "passed": true,
+      "observed": {
+        "rows": [
+          true,
+          true
+        ],
+        "relation": "below"
+      }
+    },
+    {
+      "name": "io.fbx_ascii_export",
+      "passed": true,
+      "observed": {
+        "imported": [
+          5,
+          5,
+          [
+            [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "audio.pcm_wav_lipsync",
+      "passed": true,
+      "observed": {
+        "specs": [
+          8000.0,
+          2
+        ],
+        "rms": [
+          0.0,
+          1.0,
+          0.3535533845424652,
+          0.25,
+          0.0
+        ],
+        "blender": [
+          0.0,
+          1.0,
+          0.35356417298316956,
+          0.25000762939453125,
+          0.0
+        ],
+        "max_error": 1.0788440704345703e-05
+      }
+    },
+    {
+      "name": "bridge.blender_python_adapter",
+      "passed": true,
+      "observed": {
+        "topology": [
+          [
+            8,
+            12,
+            6
+          ],
+          [
+            24,
+            48,
+            26
+          ]
+        ],
+        "backend": "blender_bridge_temporary"
+      }
+    },
+    {
+      "name": "mcp.server_stdio_http",
+      "passed": true,
+      "observed": {
+        "stdio": {
+          "tools": 128,
+          "dimensions": [
+            2.5,
+            2.5,
+            2.5
+          ],
+          "center": [
+            1.0,
+            -2.0,
+            3.0
+          ]
+        },
+        "http": {
+          "tools": 128,
+          "dimensions": [
+            2.5,
+            2.5,
+            2.5
+          ],
+          "center": [
+            1.0,
+            -2.0,
+            3.0
+          ]
+        },
+        "blender": {
+          "center": [
+            1.0,
+            -2.0,
+            3.0
+          ],
+          "dimensions": [
+            2.5,
+            2.5,
+            2.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "shader_0_ADD",
+      "passed": true,
+      "observed": {
+        "rgb8": [
+          145,
+          145,
+          145
+        ],
+        "cycles": [
+          0.5699999928474426,
+          0.5699999928474426,
+          0.5699999928474426
+        ],
+        "max_error": 0.0013725418670504919
+      }
+    },
+    {
+      "name": "shader_1_SUBTRACT",
+      "passed": true,
+      "observed": {
+        "rgb8": [
+          43,
+          43,
+          43
+        ],
+        "cycles": [
+          0.17000000178813934,
+          0.17000000178813934,
+          0.17000000178813934
+        ],
+        "max_error": 0.0013725508077471749
+      }
+    },
+    {
+      "name": "shader_2_MULTIPLY",
+      "passed": true,
+      "observed": {
+        "rgb8": [
+          19,
+          19,
+          19
+        ],
+        "cycles": [
+          0.07400000095367432,
+          0.07400000095367432,
+          0.07400000095367432
+        ],
+        "max_error": 0.00050980296789431
+      }
+    },
+    {
+      "name": "shader_3_DIVIDE",
+      "passed": true,
+      "observed": {
+        "rgb8": [
+          135,
+          135,
+          135
+        ],
+        "cycles": [
+          0.5285714268684387,
+          0.5285714268684387,
+          0.5285714268684387
+        ],
+        "max_error": 0.0008403378374436388
+      }
+    },
+    {
+      "name": "shader_4_POWER",
+      "passed": true,
+      "observed": {
+        "rgb8": [
+          35,
+          35,
+          35
+        ],
+        "cycles": [
+          0.13690000772476196,
+          0.13690000772476196,
+          0.13690000772476196
+        ],
+        "max_error": 0.0003548942360223628
+      }
+    },
+    {
+      "name": "shader_5_MINIMUM",
+      "passed": true,
+      "observed": {
+        "rgb8": [
+          51,
+          51,
+          51
+        ],
+        "cycles": [
+          0.20000000298023224,
+          0.20000000298023224,
+          0.20000000298023224
+        ],
+        "max_error": 2.980232227667301e-09
+      }
+    },
+    {
+      "name": "shader_6_MAXIMUM",
+      "passed": true,
+      "observed": {
+        "rgb8": [
+          179,
+          179,
+          179
+        ],
+        "cycles": [
+          0.699999988079071,
+          0.699999988079071,
+          0.699999988079071
+        ],
+        "max_error": 0.001960796234654394
+      }
+    },
+    {
+      "name": "shader_7_ARCTAN2",
+      "passed": true,
+      "observed": {
+        "rgb8": [
+          124,
+          124,
+          124
+        ],
+        "cycles": [
+          0.4862426519393921,
+          0.4862426519393921,
+          0.4862426519393921
+        ],
+        "max_error": 3.1857864529472035e-05
+      }
+    },
+    {
+      "name": "shader_8_MODULO",
+      "passed": true,
+      "observed": {
+        "rgb8": [
+          43,
+          43,
+          43
+        ],
+        "cycles": [
+          0.17000000178813934,
+          0.17000000178813934,
+          0.17000000178813934
+        ],
+        "max_error": 0.0013725508077471749
+      }
+    },
+    {
+      "name": "shader_9_SNAP",
+      "passed": true,
+      "observed": {
+        "rgb8": [
+          51,
+          51,
+          51
+        ],
+        "cycles": [
+          0.20000000298023224,
+          0.20000000298023224,
+          0.20000000298023224
+        ],
+        "max_error": 2.980232227667301e-09
+      }
+    },
+    {
+      "name": "shader_10_PINGPONG",
+      "passed": true,
+      "observed": {
+        "rgb8": [
+          33,
+          33,
+          33
+        ],
+        "cycles": [
+          0.12999999523162842,
+          0.12999999523162842,
+          0.12999999523162842
+        ],
+        "max_error": 0.0005882305257460529
+      }
+    },
+    {
+      "name": "shader_11_SINE",
+      "passed": true,
+      "observed": {
+        "rgb8": [
+          92,
+          92,
+          92
+        ],
+        "cycles": [
+          0.36161544919013977,
+          0.36161544919013977,
+          0.36161544919013977
+        ],
+        "max_error": 0.0008311354646495794
+      }
+    },
+    {
+      "name": "shader_12_COSINE",
+      "passed": true,
+      "observed": {
+        "rgb8": [
+          238,
+          238,
+          238
+        ],
+        "cycles": [
+          0.9323273301124573,
+          0.9323273301124573,
+          0.9323273301124573
+        ],
+        "max_error": 0.0010060032208760727
+      }
+    },
+    {
+      "name": "shader_13_TANGENT",
+      "passed": true,
+      "observed": {
+        "rgb8": [
+          99,
+          99,
+          99
+        ],
+        "cycles": [
+          0.3878631591796875,
+          0.3878631591796875,
+          0.3878631591796875
+        ],
+        "max_error": 0.0003721349379595673
+      }
+    },
+    {
+      "name": "shader_14_SQRT",
+      "passed": true,
+      "observed": {
+        "rgb8": [
+          155,
+          155,
+          155
+        ],
+        "cycles": [
+          0.6082762479782104,
+          0.6082762479782104,
+          0.6082762479782104
+        ],
+        "max_error": 0.0004331107233085385
+      }
+    },
+    {
+      "name": "shader_15_ABSOLUTE",
+      "passed": true,
+      "observed": {
+        "rgb8": [
+          94,
+          94,
+          94
+        ],
+        "cycles": [
+          0.3700000047683716,
+          0.3700000047683716,
+          0.3700000047683716
+        ],
+        "max_error": 0.0013725537879794025
+      }
+    },
+    {
+      "name": "shader_16_FRACT",
+      "passed": true,
+      "observed": {
+        "rgb8": [
+          94,
+          94,
+          94
+        ],
+        "cycles": [
+          0.3700000047683716,
+          0.3700000047683716,
+          0.3700000047683716
+        ],
+        "max_error": 0.0013725537879794025
+      }
+    },
+    {
+      "name": "shader_17_RADIANS",
+      "passed": true,
+      "observed": {
+        "rgb8": [
+          165,
+          165,
+          165
+        ],
+        "cycles": [
+          0.6457718014717102,
+          0.6457718014717102,
+          0.6457718014717102
+        ],
+        "max_error": 0.0012870220577015923
+      }
+    },
+    {
+      "name": "shader_18_DEGREES",
+      "passed": true,
+      "observed": {
+        "rgb8": [
+          146,
+          146,
+          146
+        ],
+        "cycles": [
+          0.5729577541351318,
+          0.5729577541351318,
+          0.5729577541351318
+        ],
+        "max_error": 0.0004087345272887344
+      }
+    },
+    {
+      "name": "shader_19_EXPONENT",
+      "passed": true,
+      "observed": {
+        "rgb8": [
+          94,
+          94,
+          94
+        ],
+        "cycles": [
+          0.3678794503211975,
+          0.3678794503211975,
+          0.3678794503211975
+        ],
+        "max_error": 0.0007480006591946697
+      }
+    },
+    {
+      "name": "shader_20_DIVIDE",
+      "passed": true,
+      "observed": {
+        "rgb8": [
+          0,
+          0,
+          0
+        ],
+        "cycles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_error": 0.0
+      }
+    },
+    {
+      "name": "shader_21_ShaderNodeInvert",
+      "passed": true,
+      "observed": {
+        "rgb8": [
+          204,
+          153,
+          77
+        ],
+        "cycles": [
+          0.800000011920929,
+          0.6000000238418579,
+          0.30000001192092896
+        ],
+        "max_error": 0.001960772392796517
+      }
+    },
+    {
+      "name": "shader_22_ShaderNodeGamma",
+      "passed": true,
+      "observed": {
+        "rgb8": [
+          10,
+          41,
+          125
+        ],
+        "cycles": [
+          0.04000000283122063,
+          0.1600000113248825,
+          0.4899999797344208
+        ],
+        "max_error": 0.0007843165567108235
+      }
+    },
+    {
+      "name": "shader_23_ShaderNodeRGBToBW",
+      "passed": true,
+      "observed": {
+        "rgb8": [
+          97,
+          97,
+          97
+        ],
+        "cycles": [
+          0.37913042306900024,
+          0.37913042306900024,
+          0.37913042306900024
+        ],
+        "max_error": 0.0012617337937448347
+      }
+    },
+    {
+      "name": "shader_24_ShaderNodeBrightContrast",
+      "passed": true,
+      "observed": {
+        "rgb8": [
+          61,
+          122,
+          214
+        ],
+        "cycles": [
+          0.24000000953674316,
+          0.48000001907348633,
+          0.8400000333786011
+        ],
+        "max_error": 0.0015686465244666992
+      }
+    }
+  ]
+}

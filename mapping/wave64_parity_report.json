@@ -1,0 +1,61 @@
+{
+  "wave": 64,
+  "passed": 3,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "cinematics_world_to_camera_view",
+      "passed": true,
+      "max_delta": 8.940696716308594e-08,
+      "bl": [
+        [
+          0.5,
+          0.5000000894069672
+        ],
+        [
+          0.7777777910232544,
+          0.31481486558914185
+        ],
+        [
+          0.4007936716079712,
+          0.6058201789855957
+        ]
+      ],
+      "ru": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.7777777777777778,
+          0.3148148148148148
+        ],
+        [
+          0.4007936507936508,
+          0.6058201058201058
+        ]
+      ]
+    },
+    {
+      "name": "sequencer_vse_timeline_cuts",
+      "passed": true,
+      "bl_vse": {
+        "active_10": [
+          "Shot1"
+        ],
+        "active_40": [
+          "Shot1",
+          "Shot2"
+        ],
+        "active_60": [
+          "Shot2"
+        ],
+        "total_end": 73
+      }
+    },
+    {
+      "name": "nodes_category_texture_eval",
+      "passed": true
+    }
+  ]
+}

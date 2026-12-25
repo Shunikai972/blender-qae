@@ -1,0 +1,66 @@
+{
+  "wave": 145,
+  "blender": "5.2.2 LTS d13f752e3b9c",
+  "passed": 3,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "view3d_snap_selected_to_grid_and_cursor",
+      "passed": true,
+      "max_error": 0.0,
+      "observed": {
+        "aether": [
+          1.0,
+          -3.0,
+          1.0
+        ],
+        "blender": [
+          1,
+          -3,
+          1
+        ]
+      }
+    },
+    {
+      "name": "gp_interpolate_midpoint_frame3",
+      "passed": true,
+      "max_error": 0.0,
+      "observed": {
+        "aether": [
+          0.0,
+          2.0,
+          0.0
+        ],
+        "blender": [
+          0.0,
+          2.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "name": "data_transfer_and_surfacedeform_bind_counts",
+      "passed": true,
+      "observed": {
+        "bone_groups": 1,
+        "cursor": [
+          1.0,
+          -3.0,
+          1.0
+        ],
+        "dt_verts": 8,
+        "gp_mid": [
+          0.0,
+          2.0,
+          0.0
+        ],
+        "sd_bound": 8,
+        "snapped_loc": [
+          1.0,
+          -3.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

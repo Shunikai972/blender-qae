@@ -1,0 +1,9 @@
+[package]
+name = "aether_depsgraph"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+aether_core.workspace = true

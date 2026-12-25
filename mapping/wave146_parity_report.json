@@ -1,0 +1,116 @@
+{
+  "wave": 146,
+  "blender": "5.2.2 LTS d13f752e3b9c",
+  "passed": 3,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "openexr_sdk_deeptile_multipart_none_zips",
+      "passed": true,
+      "max_error": 0.0,
+      "observed": {
+        "parts": 2,
+        "err_z0": 0.0,
+        "err_a0": 0.0,
+        "err_z1": 0.0,
+        "id_exact": true
+      }
+    },
+    {
+      "name": "live_blender_library_override_decode",
+      "passed": true,
+      "observed": {
+        "libraries": [
+          {
+            "name": "lib.blend",
+            "filepath": "//lib.blend"
+          }
+        ],
+        "overrides": [
+          {
+            "id_code": "OB",
+            "id_name": "LibCube",
+            "ref": 9181895082973955184,
+            "props": true
+          }
+        ],
+        "objects": [
+          {
+            "name": "LibCube",
+            "location": [
+              3.5,
+              -1.25,
+              2.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "usdc_multi_prim_animation_import_vs_blender",
+      "passed": true,
+      "max_error": 0.0,
+      "observed": {
+        "track_count": 6,
+        "tracks": [
+          {
+            "prim_path": "/root/BoxA",
+            "property": "xformOp:rotateXYZ",
+            "samples": [
+              [
+                1.0,
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            ]
+          },
+          {
+            "prim_path": "/root/BoxB",
+            "property": "xformOp:rotateXYZ",
+            "samples": [
+              [
+                1.0,
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            ]
+          },
+          {
+            "prim_path": "/root/BoxA",
+            "property": "xformOp:scale",
+            "samples": [
+              [
+                1.0,
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ]
+            ]
+          },
+          {
+            "prim_path": "/root/BoxB",
+            "property": "xformOp:scale",
+            "samples": [
+              [
+                1.0,
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

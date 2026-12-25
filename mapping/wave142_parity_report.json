@@ -1,0 +1,224 @@
+{
+  "wave": 142,
+  "blender": "5.2.2 LTS d13f752e3b9c",
+  "passed": 5,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "object_transforms_to_deltas_loc",
+      "passed": true,
+      "max_error": 0.0,
+      "tolerance": 1e-06,
+      "observed": {
+        "aether_loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "aether_delta": [
+          1.5,
+          -2.0,
+          3.25
+        ],
+        "blender_loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "blender_delta": [
+          1.5,
+          -2.0,
+          3.25
+        ]
+      }
+    },
+    {
+      "name": "object_vertex_group_limit_total",
+      "passed": true,
+      "max_error": 2.384185793236071e-08,
+      "tolerance": 1e-05,
+      "mismatch": null,
+      "observed": {
+        "aether": [
+          [
+            "G0",
+            [
+              [
+                1,
+                0.30000001192092896
+              ],
+              [
+                2,
+                0.6000000238418579
+              ],
+              [
+                3,
+                0.8999999761581421
+              ]
+            ]
+          ],
+          [
+            "G1",
+            [
+              [
+                0,
+                0.8999999761581421
+              ]
+            ]
+          ],
+          [
+            "G2",
+            [
+              [
+                0,
+                0.5
+              ]
+            ]
+          ]
+        ],
+        "blender": {
+          "G0": [
+            [
+              1,
+              0.3
+            ],
+            [
+              2,
+              0.6
+            ],
+            [
+              3,
+              0.9
+            ]
+          ],
+          "G1": [
+            [
+              0,
+              0.9
+            ]
+          ],
+          "G2": [
+            [
+              0,
+              0.5
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "object_vertex_group_levels",
+      "passed": true,
+      "max_error": 9.298324588069562e-08,
+      "tolerance": 1e-05,
+      "mismatch": null,
+      "observed": {
+        "aether": [
+          [
+            "G0",
+            [
+              [
+                1,
+                0.48000001907348633
+              ],
+              [
+                2,
+                0.8400000929832458
+              ],
+              [
+                3,
+                1.0
+              ]
+            ]
+          ],
+          [
+            "G1",
+            [
+              [
+                0,
+                1.0
+              ]
+            ]
+          ],
+          [
+            "G2",
+            [
+              [
+                0,
+                0.7200000286102295
+              ]
+            ]
+          ]
+        ],
+        "blender": {
+          "G0": [
+            [
+              1,
+              0.48
+            ],
+            [
+              2,
+              0.84
+            ],
+            [
+              3,
+              1.0
+            ]
+          ],
+          "G1": [
+            [
+              0,
+              1.0
+            ]
+          ],
+          "G2": [
+            [
+              0,
+              0.72
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "image_invert_rgba",
+      "passed": true,
+      "max_error": 2.9802322387695312e-08,
+      "tolerance": 1e-06,
+      "observed": {
+        "aether": [
+          0.800000011920929,
+          0.699999988079071,
+          0.6000000238418579,
+          1.0
+        ],
+        "blender": [
+          0.7999999970197678,
+          0.699999988079071,
+          0.5999999940395355,
+          1.0
+        ]
+      }
+    },
+    {
+      "name": "object_voxel_remesh_2m_cube_bounds",
+      "passed": true,
+      "max_error": 0.0,
+      "tolerance": 0.5,
+      "observed": {
+        "aether_size": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "aether_verts": 56,
+        "blender_size": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "blender_verts": 152
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+[package]
+name = "aether_io"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde_json.workspace = true
+murmur3 = "0.6.1"
+tinyexr_nrp = { version = "0.5.0", default-features = false, features = ["std", "dwa"] }
+aether_core.workspace = true
+aether_geometry.workspace = true
+aether_math.workspace = true
+aether_dna.workspace = true
+aether_rigging.workspace = true
+ruzstd = "0.8"

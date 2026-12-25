@@ -1,0 +1,72 @@
+{
+  "wave": 168,
+  "blender": "5.2.2 LTS d13f752e3b9c",
+  "passed": 4,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "cycles_vulkan_principled_alpha_blend",
+      "passed": true,
+      "max_err": 0.01933523242797852,
+      "tol": 0.08,
+      "blender": [
+        0.399999737739563,
+        1.1999993324279785,
+        0.0
+      ],
+      "aether": [
+        0.40966797,
+        1.1806641,
+        0
+      ]
+    },
+    {
+      "name": "cycles_vulkan_principled_emission_coat_tint",
+      "passed": true,
+      "max_err": 5.396459197948289e-06,
+      "tol": 0.01,
+      "blender": [
+        0.6143566966056824,
+        0.3838389813899994,
+        0.959797203540802
+      ],
+      "aether": [
+        0.6143606,
+        0.3838423,
+        0.9598026
+      ]
+    },
+    {
+      "name": "cycles_vulkan_principled_metallic_f82",
+      "passed": true,
+      "max_err": 8.554751048231099e-05,
+      "tol": 0.03,
+      "blender": [
+        0.014010441489517689,
+        0.010331216268241405,
+        0.003321676282212138
+      ],
+      "aether": [
+        0.014095989,
+        0.010347747,
+        0.0033032899
+      ]
+    },
+    {
+      "name": "cycles_vulkan_principled_dielectric_spec_tint",
+      "passed": true,
+      "max_err": 0.0022156340667724983,
+      "tol": 0.03,
+      "blender": [
+        2.0154359340667725,
+        0.9227942824363708,
+        1.1145974397659302
+      ],
+      "aether": [
+        2.0132203,
+        0.922183,
+        1.1142912
+      ]
+    }
+  ]
+}

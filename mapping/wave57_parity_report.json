@@ -1,0 +1,36 @@
+{
+  "wave": 57,
+  "passed": 3,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "openvdb_sparse_8x8x8_blender_import",
+      "passed": true,
+      "bytes": 159411,
+      "blender_result": {
+        "grids": [
+          [
+            "density",
+            "FLOAT"
+          ]
+        ],
+        "verts": 146,
+        "polys": 144,
+        "center": [
+          0.8749999813735485,
+          0.8749999813735485,
+          0.8749999813735485
+        ],
+        "err": ""
+      }
+    },
+    {
+      "name": "usdc_binary_cube_and_bevel_import",
+      "passed": true
+    },
+    {
+      "name": "openvdb_225_blender_descriptors_read",
+      "passed": true
+    }
+  ]
+}

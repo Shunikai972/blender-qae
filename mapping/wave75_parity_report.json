@@ -1,0 +1,32 @@
+{
+  "wave": 75,
+  "passed": 1,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "usdc_binary_multi_prim_scene_blender",
+      "passed": true,
+      "bytes": 4984,
+      "objs": {
+        "HeroBevel": {
+          "verts": 24,
+          "faces": 26,
+          "center": [
+            -2.0,
+            0.0,
+            0.5
+          ]
+        },
+        "OrbSphere": {
+          "verts": 86,
+          "faces": 96,
+          "center": [
+            2.5,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    }
+  ]
+}

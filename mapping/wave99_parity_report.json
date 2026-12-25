@@ -1,0 +1,234 @@
+{
+  "wave": 99,
+  "blender_version": "5.2.2 LTS",
+  "blender_commit": "d13f752e3b9c4f8c261cda552b1021f8bcc0382c",
+  "passed": 2,
+  "failed": 0,
+  "total": 2,
+  "checks": [
+    {
+      "name": "standalone_rig_anim_shapekey_rig_anim_raw.blend",
+      "passed": true,
+      "expected": {
+        "bones": 3,
+        "spike_max_z": 2.5,
+        "f6": [
+          5.0,
+          0.0,
+          3.0
+        ],
+        "f11": [
+          10.0,
+          0.0,
+          5.0
+        ],
+        "f16_x": 6.0,
+        "rust_reread": true
+      },
+      "observed": {
+        "bones": [
+          {
+            "name": "Pelvis",
+            "parent": null,
+            "head": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tail": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "name": "Spine",
+            "parent": "Pelvis",
+            "head": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "tail": [
+              0.0,
+              0.0,
+              2.2
+            ]
+          },
+          {
+            "name": "Head",
+            "parent": "Spine",
+            "head": [
+              0.0,
+              0.0,
+              2.2
+            ],
+            "tail": [
+              0.0,
+              0.0,
+              2.9
+            ]
+          }
+        ],
+        "shape_keys": [
+          {
+            "name": "Basis",
+            "value": 0.0,
+            "max_z": 1.0
+          },
+          {
+            "name": "Spike",
+            "value": 0.5,
+            "max_z": 2.5
+          }
+        ],
+        "action": "HeroMove",
+        "frames": {
+          "1": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "6": [
+            5.0,
+            0.0,
+            3.0
+          ],
+          "11": [
+            10.0,
+            0.0,
+            5.0
+          ],
+          "16": [
+            6.0,
+            0.0,
+            5.0
+          ],
+          "21": [
+            2.0,
+            0.0,
+            5.0
+          ]
+        }
+      },
+      "flags": {
+        "rig": true,
+        "shape_keys": true,
+        "anim": true,
+        "rust_reread": true
+      }
+    },
+    {
+      "name": "standalone_rig_anim_shapekey_rig_anim_zstd.blend",
+      "passed": true,
+      "expected": {
+        "bones": 3,
+        "spike_max_z": 2.5,
+        "f6": [
+          5.0,
+          0.0,
+          3.0
+        ],
+        "f11": [
+          10.0,
+          0.0,
+          5.0
+        ],
+        "f16_x": 6.0,
+        "rust_reread": true
+      },
+      "observed": {
+        "bones": [
+          {
+            "name": "Pelvis",
+            "parent": null,
+            "head": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tail": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "name": "Spine",
+            "parent": "Pelvis",
+            "head": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "tail": [
+              0.0,
+              0.0,
+              2.2
+            ]
+          },
+          {
+            "name": "Head",
+            "parent": "Spine",
+            "head": [
+              0.0,
+              0.0,
+              2.2
+            ],
+            "tail": [
+              0.0,
+              0.0,
+              2.9
+            ]
+          }
+        ],
+        "shape_keys": [
+          {
+            "name": "Basis",
+            "value": 0.0,
+            "max_z": 1.0
+          },
+          {
+            "name": "Spike",
+            "value": 0.5,
+            "max_z": 2.5
+          }
+        ],
+        "action": "HeroMove",
+        "frames": {
+          "1": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "6": [
+            5.0,
+            0.0,
+            3.0
+          ],
+          "11": [
+            10.0,
+            0.0,
+            5.0
+          ],
+          "16": [
+            6.0,
+            0.0,
+            5.0
+          ],
+          "21": [
+            2.0,
+            0.0,
+            5.0
+          ]
+        }
+      },
+      "flags": {
+        "rig": true,
+        "shape_keys": true,
+        "anim": true,
+        "rust_reread": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "wave": 63,
+  "passed": 2,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "glb_morph_targets_blender",
+      "passed": true,
+      "bytes": 1176,
+      "keys": [
+        [
+          "Basis",
+          1.0
+        ],
+        [
+          "StretchZ",
+          0.5
+        ]
+      ],
+      "max_delta": 0.75
+    },
+    {
+      "name": "fbx_binary_skinned_armature_blender",
+      "passed": true,
+      "bytes": 4291,
+      "bones": [
+        [
+          "Root",
+          null
+        ],
+        [
+          "Upper",
+          "Root"
+        ]
+      ],
+      "vgs": [
+        "Root",
+        "Upper"
+      ],
+      "mods": [
+        "ARMATURE"
+      ]
+    }
+  ]
+}

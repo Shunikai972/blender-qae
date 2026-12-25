@@ -1,0 +1,41 @@
+{
+  "wave": 111,
+  "blender_version": "5.2.2 LTS",
+  "blender_commit": "d13f752e3b9c4f8c261cda552b1021f8bcc0382c",
+  "passed": 3,
+  "failed": 0,
+  "total": 3,
+  "checks": [
+    {
+      "name": "rigid_freefall_parabola_40_frames",
+      "passed": true,
+      "max_z_error_m": 1.654434144127137e-07,
+      "tolerance_m": 0.02,
+      "note": "Bullet symplectic vs AETHER sub-stepped semi-implicit Euler over 40 frames (0.67s)"
+    },
+    {
+      "name": "rigid_bounce_contact_apex_and_energy",
+      "passed": true,
+      "contact_frame_blender": 43,
+      "contact_frame_rust": 43,
+      "apex_blender_m": 0.5,
+      "apex_theory_m": 1.4,
+      "apex_rust_m": 1.3947701000000032,
+      "min_z_rust_m": 0.51391385,
+      "energy_start_j": 24.5236633875,
+      "energy_end_j": 8.751368761200064,
+      "contacts": 1,
+      "ccd_clamps": 0
+    },
+    {
+      "name": "cloth_bending_drape_stability_and_pins",
+      "passed": true,
+      "sag_min_z_blender_m": 1.9983081817626953,
+      "sag_min_z_rust_m": 1.8624469792557652,
+      "pin_drift_m": 0.0,
+      "max_edge_err_m": 0.08186052345891398,
+      "bend_constraints": 40,
+      "note": "Different solvers (Blender implicit mass-spring vs AETHER XPBD Verlet + bending); verifies physical sag, pins, and stretch stability"
+    }
+  ]
+}

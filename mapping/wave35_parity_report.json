@@ -1,0 +1,31 @@
+{
+  "blender_version": "5.2.2 LTS",
+  "passed": 6,
+  "failed": 0,
+  "cases": {
+    "gp_outline_exact": {
+      "status": "PASS",
+      "detail": "pts_delta=9.313e-09 r_delta=0.000e+00 n=8/8"
+    },
+    "gp_envelope_segments_exact": {
+      "status": "PASS",
+      "detail": "seg_delta=0.000e+00 rad_delta=0.000e+00 strokes=7/7"
+    },
+    "particle_instance_counts": {
+      "status": "PASS",
+      "detail": "bl=(32v,24f) ru=(32v,24f)"
+    },
+    "cloth_gravity_step": {
+      "status": "PASS",
+      "detail": "bl_z=-0.005796 ru_z=-0.017031"
+    },
+    "soft_body_gravity_step": {
+      "status": "PASS",
+      "detail": "bl_z=-0.005386 ru_z=-0.017031"
+    },
+    "collision_floor_clearance": {
+      "status": "PASS",
+      "detail": "bl_z_min=0.11964 ru_z_min=0.05000 pushed=4"
+    }
+  }
+}

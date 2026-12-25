@@ -1,0 +1,247 @@
+{
+  "wave": 83,
+  "blender": "5.2.2 LTS d13f752e3b9c",
+  "passed": 13,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "exr_PIZ",
+      "passed": true,
+      "observed": {
+        "blender_read": 0.0,
+        "rust_read": 0.0,
+        "tolerance": 1e-05
+      }
+    },
+    {
+      "name": "exr_DWAA",
+      "passed": true,
+      "observed": {
+        "blender_read": 0.00341796875,
+        "rust_read": 0.00341796875,
+        "tolerance": 0.025
+      }
+    },
+    {
+      "name": "exr_DWAB",
+      "passed": true,
+      "observed": {
+        "blender_read": 0.00341796875,
+        "rust_read": 0.00341796875,
+        "tolerance": 0.025
+      }
+    },
+    {
+      "name": "sculpt_inflate_sphere_x",
+      "passed": true,
+      "observed": {
+        "vertices": 482,
+        "changed": 30,
+        "max_error": 5.7631438621363884e-08
+      }
+    },
+    {
+      "name": "fbx_zlib_export",
+      "passed": true,
+      "observed": {
+        "counts": [
+          482,
+          512
+        ],
+        "raw": 11568,
+        "compressed": 3895
+      }
+    },
+    {
+      "name": "vdb_zip",
+      "passed": true,
+      "observed": [
+        12780,
+        [
+          772,
+          768,
+          -0.5,
+          135.5
+        ]
+      ]
+    },
+    {
+      "name": "repeat_indexed_body",
+      "passed": true,
+      "observed": {
+        "rust": [
+          [
+            6.0,
+            0.0,
+            0.0
+          ],
+          [
+            7.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "blender": [
+          [
+            6.0,
+            0.0,
+            0.0
+          ],
+          [
+            7.0,
+            0.0,
+            0.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "ogawa_static",
+      "passed": true,
+      "observed": [
+        8,
+        6,
+        -1.0
+      ]
+    },
+    {
+      "name": "ogawa_standalone",
+      "passed": true,
+      "observed": [
+        [
+          "Left",
+          [
+            -1.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.25,
+            0.5
+          ],
+          [
+            0.6000317335128784,
+            -7.575750350952148e-05,
+            0.799976110458374
+          ]
+        ],
+        [
+          "Right",
+          [
+            -1.0,
+            3.0,
+            7.0
+          ],
+          [
+            0.25,
+            0.5
+          ],
+          [
+            0.6000317335128784,
+            -7.575750350952148e-05,
+            0.799976110458374
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "vulkan_affine",
+      "passed": true,
+      "observed": {
+        "device": "AMD Radeon RX 6600 (DiscreteGpu)",
+        "count": 129
+      }
+    },
+    {
+      "name": "usdc_xform_samples",
+      "passed": true,
+      "observed": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.5,
+          1.0,
+          1.5
+        ],
+        [
+          1.0,
+          2.0,
+          3.0
+        ],
+        [
+          3.0,
+          4.0,
+          5.0
+        ]
+      ]
+    },
+    {
+      "name": "fbx_multibone",
+      "passed": true,
+      "observed": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          2.0,
+          3.0,
+          30.000007665015225,
+          -15.000000417413029
+        ],
+        [
+          3.0,
+          4.0,
+          5.0,
+          60.000001669652114,
+          -30.000007665015225
+        ]
+      ]
+    },
+    {
+      "name": "text_multiline",
+      "passed": true,
+      "observed": {
+        "rust": [
+          "",
+          "alpha\ncaf\u00e9",
+          "alpha\ncaf\u00e9",
+          "alpha\nb\u00e9ta",
+          "alpha\nb\u00e9ta\n",
+          "alpha\nb\u00e9ta\ngamma",
+          "alpha\ngamma\nb\u00e9ta",
+          "alpha\ngamma\nb\u00e9ta",
+          "    alpha\n    gamma\n    b\u00e9ta",
+          "\talpha\n\tgamma\n\tb\u00e9ta",
+          "    alpha\n    gamma\n    b\u00e9ta",
+          "alpha\ngamma\nb\u00e9ta",
+          "#alpha\n#gamma\n#b\u00e9ta",
+          "alpha\ngamma\nb\u00e9ta"
+        ],
+        "blender": [
+          "",
+          "alpha\ncaf\u00e9",
+          "alpha\ncaf\u00e9",
+          "alpha\nb\u00e9ta",
+          "alpha\nb\u00e9ta\n",
+          "alpha\nb\u00e9ta\ngamma",
+          "alpha\ngamma\nb\u00e9ta",
+          "alpha\ngamma\nb\u00e9ta",
+          "    alpha\n    gamma\n    b\u00e9ta",
+          "\talpha\n\tgamma\n\tb\u00e9ta",
+          "    alpha\n    gamma\n    b\u00e9ta",
+          "alpha\ngamma\nb\u00e9ta",
+          "#alpha\n#gamma\n#b\u00e9ta",
+          "alpha\ngamma\nb\u00e9ta"
+        ]
+      }
+    }
+  ]
+}

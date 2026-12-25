@@ -1,0 +1,39 @@
+{
+  "blender_version": "5.2.2 LTS",
+  "passed": 8,
+  "failed": 0,
+  "cases": {
+    "gp_noise_radii_exact": {
+      "status": "PASS",
+      "detail": "max_delta=0.000e+00 bl=[0.025414709001779556, 0.02385835535824299, 0.022301997989416122, 0.01759800687432289, 0.012894014827907085] ru=[0.025414709001779556, 0.02385835535824299, 0.022301997989416122, 0.01759800687432289, 0.012894014827907085]"
+    },
+    "gp_noise_opacities_exact": {
+      "status": "PASS",
+      "detail": "max_delta=0.000e+00 bl=[0.8742627501487732, 0.9204935431480408, 0.9667243361473083, 0.7555070519447327, 0.544289767742157] ru=[0.8742627501487732, 0.9204935431480408, 0.9667243361473083, 0.7555070519447327, 0.544289767742157]"
+    },
+    "gp_noise_positions_exact": {
+      "status": "PASS",
+      "detail": "max_delta=2.235e-09"
+    },
+    "gp_armature_weighted": {
+      "status": "PASS",
+      "detail": "max_delta=9.537e-08 bl_p4=[2.0, 2.0, 0.0] ru_p4=[2.0, 2.0, 0.0] err=None"
+    },
+    "bmesh_bridge_loops": {
+      "status": "PASS",
+      "detail": "bl=(8v,4f,area=16.0000) ru=(8v,4f,area=16.0000)"
+    },
+    "bmesh_loop_cut_quad": {
+      "status": "PASS",
+      "detail": "bl=(6v,2f,area=4.0000) ru=(6v,2f,area=4.0000)"
+    },
+    "bmesh_dissolve_faces": {
+      "status": "PASS",
+      "detail": "bl=(6v,1f,area=4.0000) ru=(6v,1f,area=4.0000)"
+    },
+    "bmesh_knife_bisect_cube": {
+      "status": "PASS",
+      "detail": "bl=(12v,10f) ru=(12v,10f)"
+    }
+  }
+}

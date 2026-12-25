@@ -1,0 +1,43 @@
+[package]
+name = "aether_cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "aether"
+path = "src/main.rs"
+
+[dependencies]
+serde_json.workspace = true
+aether_core.workspace = true
+aether_geometry.workspace = true
+aether_modifiers.workspace = true
+aether_math.workspace = true
+aether_bmesh.workspace = true
+aether_dna.workspace = true
+aether_mcp.workspace = true
+aether_ui.workspace = true
+aether_animation.workspace = true
+aether_materials.workspace = true
+aether_render.workspace = true
+aether_rigging.workspace = true
+aether_io.workspace = true
+aether_volumes.workspace = true
+aether_compositor.workspace = true
+aether_nodes.workspace = true
+
+[features]
+vulkan = ["aether_render/vulkan", "aether_ui/vulkan"]
+
+[dev-dependencies]
+aether_audio.workspace = true
+aether_python.workspace = true
+aether_scene.workspace = true
+aether_semantics.workspace = true
+aether_depsgraph.workspace = true
+aether_sculpt.workspace = true
+
+[[example]]
+name="wave83"
+required-features=["vulkan"]

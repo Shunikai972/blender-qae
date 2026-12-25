@@ -1,0 +1,12 @@
+[package]
+name = "aether_dna"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+ruzstd.workspace = true
+aether_core.workspace = true
+aether_geometry.workspace = true
+aether_math.workspace = true

@@ -1,0 +1,33 @@
+# État du projet — AETHER
+
+> Vague 166 · Cargo **`193/193`** défaut (`W165` / rebuild `W166`) et **`208/208`** `--all-features` propre (`target/clean_verify`, `0` avertissement) · **`471/471`** contrôles cumulés dans **`80`** rapports (`0` échec) · **`160/200`** critères `PARITY_VERIFIED` (`80 %`) · `40` `TESTED` · `0` `BLOCKED` · `0` `DISCOVERED`.
+
+[W150](docs/VALIDATION_WAVE150.md)–[W160](docs/VALIDATION_WAVE160.md) · [W161](docs/VALIDATION_WAVE161.md) · [W162](docs/VALIDATION_WAVE162.md) · [W163](docs/VALIDATION_WAVE163.md) · [W164](docs/VALIDATION_WAVE164.md) · [W165](docs/VALIDATION_WAVE165.md) · [W166](docs/VALIDATION_WAVE166.md)
+
+- **Référence Blender verrouillée** : `v5.2.2` LTS (`d13f752e3b9c4f8c261cda552b1021f8bcc0382c`, `upstream/blender` propre) · Exécutable installé `C:\Program Files\Blender Foundation\Blender 5.2\blender.exe` + build MSVC/Ninja local `target/blender522/install/blender.exe` (`check_blender_build.py` `executable_verified = true`).
+- **Workspace Cargo** : **27 crates réels**, `#![forbid(unsafe_code)]`, 0 crate vide, 0 erreur, 0 avertissement.
+- **Validation complète + recompilation propre (`task-6707`, EXIT `0`)** :
+  - `cargo test --workspace --quiet` : **`193/193`** (`65` blocs, `0` échec, `0` avertissement).
+  - `cargo test --workspace --all-features --target-dir target/clean_verify --quiet` : **`208/208`** (`65` blocs, `0` échec, `0` avertissement).
+  - `demo` EXIT `0` (`volume_delta_m3 = 4.96e-8`, `area_delta_m2 = 1.82e-7`).
+  - `cargo build -p aether_cli --features vulkan --bin aether` EXIT `0` + `verify_viewport.py` `Vulkan OK, UV/HDRI/shadows/FaceId/WorldPos/pick_face/interactive/EEVEE-SSGI-SSR OK, deterministic reset, rejected requests`.
+  - `inspect-blend tests/ref_cube_522.blend` EXIT `0` (`993` structs SDNA, `5 271` noms, `1 137` types).
+- **Opérateurs (`mapping/wave84_operator_audit.json`, `mapping/operator_behavior_matrix.json`)** : **`2 439 / 2 499` routés (`97,6 %`)**, **`2 201` natifs déclarés (`88,1 %` : `2 176 IMPLEMENTED_AND_TESTED` + `25 IMPLEMENTED_SANDBOXED_BPY`)**, **`65/77` modules entièrement routés**, **`0` non vérifié**, **`238` refus explicites**, **`60` non routés**.
+- **Nœuds** : **`544`** `real_compute` + **`20`** `explicit_context_compute` (`564/564`) · **Modificateurs** : **`83/83` (`100 %`) `PARITY_VERIFIED`** · **RNA** : **`4 012`** structs / **`76 856`** propriétés typées.
+- **Sous-systèmes `TESTED`** : **`34/34`** décomposés et liés à des rapports différentiels réels + `6` contrats propres à AETHER (`core.persistent_ids`, `geometry.ir`, `semantics.scene_graph`, `mcp.server_stdio_http`, `compat.bpy_safe_parser`, `ui.ai_supervision_panel`).
+- **Bridge Phase 9** : `blender_adapter/aether_bridge.py` conservé uniquement pour comparaison opt-in (`blender.compare_cube_bevel`, `blender.inspect_blend` avec `use_blender_bridge=true`).
+
+## Nouveautés des vagues 161 → 163
+
+- **W161** ([cycles_tables.rs](crates/aether_render/src/gpu/pathtrace/cycles_tables.rs), [pathtrace.rs](crates/aether_render/src/gpu/pathtrace.rs), [tree.rs](crates/aether_render/src/gpu/pathtrace/tree.rs), `verify_wave161.py` **`6/6 PASS`**) : tables exactes Apache-2.0 extraites de `upstream/blender/intern/cycles/scene/shader.tables` (`table_sheen_ltc`, `table_ggx_E`, `table_ggx_Eavg`) et closures WGSL alignées sur Cycles (`Sheen` **`2.90e-6`**, `Toon` **`4.77e-8`**, `Toon grazing` **`0.0`**, `Anisotropic` GGX+Kulla-Conty MS `UV_MAP` **`0.0585`**, `Hair` **`0.0107`**, `Burley SSS` **`2.93e-7`** ; non-régression `W117 4/4`, `W155 3/3`, `W156 4/4`, `W159 3/3`, `W160 3/3`).
+- **W162** ([ops_wave162.rs](crates/aether_mcp/src/ops_wave162.rs), [alembic_seq.rs](crates/aether_io/src/alembic_seq.rs), [vdb_dense.rs](crates/aether_io/src/vdb_dense.rs)) : `48` opérateurs pur Rust non modaux (`file.*` confinés à `repo_root`, `text.to_3d_object`, `object.*`, `node.*`, `view3d.*`, `nla.bake`, `paint.*`, `outliner.*`, `wm.*`, `grease_pencil.bake_grease_pencil_animation`, `WAVE98_REFUSED_OPERATORS` vidé `4 → 0`) ; test synthétique `.knots` Alembic ; support `Tree_float_5_4_3_HalfFloat` Blosc1 décodant le vrai `tests/ref_smoke_522.vdb` (`density` + `velocity`, `aether_io` **`50/50 PASS`**).
+- **W163** ([ops_wave163.rs](crates/aether_mcp/src/ops_wave163.rs), [audit_operators.py](tools/audit_operators.py)) : `42` opérateurs non modaux supplémentaires (`info.report_replay`, `ui.copy_*_to_selected_button`, `screen.area_move`, `scene.freestyle_*`, `anim.*`, `nla.select_leftright`, `object.*`, `node.*`, `particle.*`, `paint.*`, `clip.*` dont `constraint_to_fcurve` complet X/Y, `sequencer.*`, `outliner.*`, `image.*`/`wm.link` confinés) ; correction `w98_refused - extra_waves` dans `audit_operators.py` (`routed = 2 439`, `described_native = 2 201`, `refused = 238`, `missing = 60`, `unverified = 0`).
+- **W164** ([pathtrace.rs](crates/aether_render/src/gpu/pathtrace.rs), [tree.rs](crates/aether_render/src/gpu/pathtrace/tree.rs), `verify_wave164.py` **`2/2 PASS`**) : transport Monte Carlo **Cycles `RANDOM_WALK` SSS** (mapping d'Eon 2016 + marche libre Henyey-Greenstein 3D `256` rebonds + Fresnel `IOR=1.4` : `g=0.0` **`0.0228`**, `g=0.5` **`0.0460`**).
+- **W165** ([pathtrace.rs](crates/aether_render/src/gpu/pathtrace.rs), [tree.rs](crates/aether_render/src/gpu/pathtrace/tree.rs), `verify_wave165.py` **`3/3 PASS`**) : traçage 3D des faces opposées (`trace_scene`) sur paroi fine rétro-éclairée `0.15 m` (**`0.0250`**), sous-lobe Clearcoat GGX `PrincipledBsdf` (**`0.000311`**, filtre `BOX`), sous-lobe Transmission `IOR=1.5` (**`0.0125`**).
+- **W166** ([pathtrace.rs](crates/aether_render/src/gpu/pathtrace.rs), [tree.rs](crates/aether_render/src/gpu/pathtrace/tree.rs), `verify_wave166.py` **`3/3 PASS`**) : loi de Beer `Coat Tint` (**`0.0186`**), `Specular IOR Level = 0.0` (**`1.22e-6`**), et mélange `Subsurface Weight = 0.5` (`trace_rw_sss`, **`0.0103`** ; non-régression `W165`/`W164`/`W161`/`W155`/`W156`/`W159`/`W160`/`W117`).
+
+## Périmètre restant honnête (non déclaré à 100 % absolu)
+
+1. **`238` opérateurs refusés (`UNSUPPORTED`)** : interactions modales/souris/drag/box/circle/lasso/XR/menus/décodeurs vidéo/éditeur externe.
+2. **`60` identifiants non routés (`INVENTORIED_UNROUTED`)** : téléchargements réseau/marketplace, installeurs/associations OS, eyedroppers, glisser-déposer et barres de défilement.
+3. **Écarts techniques ciblés** : transport Fresnel interne du `RANDOM_WALK` SSS par défaut, MIS multi-rebonds / sous-lobes complets Principled BSDF dans Cycles, volumétrie multi-passes et débruitage temporel EEVEE Next dans l'UI live, Blosc2 / OpenVDB v3 (Blender 5.2.2 LTS utilise Blosc1 déjà décodé).

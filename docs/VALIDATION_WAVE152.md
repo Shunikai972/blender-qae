@@ -1,0 +1,11 @@
+# Validation Wave 152 — `105` nouveaux opérateurs natifs moteur (`object.*`, `node.*`, `wm.*`, `image.*`, `sequencer.*`, `graph.*`, `nla.*`, `scene.*`, `paint.*`)
+
+- **Référence Blender** : `Blender 5.2.2 LTS` (`d13f752e3b9c4f8c261cda552b1021f8bcc0382c`)
+- **Date** : 2026-12-24
+- **Périmètre** : [ops_wave152.rs](../crates/aether_mcp/src/ops_wave152.rs), [ops_wave152_obj_node.rs](../crates/aether_mcp/src/ops_wave152_obj_node.rs), [ops_wave152_wm_media.rs](../crates/aether_mcp/src/ops_wave152_wm_media.rs) (`105` entrées dans `WAVE152_OPERATORS`, toutes les **`105`** converties en natifs pur Rust `#![forbid(unsafe_code)]`, toute E/S disque confinée à `repo_root`, après correction de l'auto-découverte `ops_wave151+` dans [audit_operators.py](../tools/audit_operators.py)) :
+  - `object.*` (`24`) : light linking (`receivers`/`blockers`), overrides de bibliothèque (`make`/`reset`/`clear`), bakes Geometry Nodes & simulation, `geometry_nodes_input_attribute_toggle`, `geometry_node_tree_copy_assign`, `shape_key_retime`, segments de temps Grease Pencil, `select_more`/`select_less` hiérarchique.
+  - `node.*` (`19`) : pile d'édition de groupes (`group_edit`, `group_enter_exit`, `tree_path_parent`), `group_insert`/`separate`/`ungroup`, presets couleur, `parent_set`, `resize`, `view_all`/`selected`, `viewer_border`/`clear_viewer_border`, `shader_script_update`, `sockets_sync`, `read_viewlayers`, `render_changed`, `link_viewer`.
+  - `wm.*` (`18`) : persistance confinée (`save_userpref`, `read_userpref`, `read_factory_userpref`, `save_auto_save`, `recover_auto_save`, `save_homefile`, `revert_mainfile`, `read_history`), presets opérateurs/thèmes/keyconfigs, `operator_cheat_sheet`, export réel `wm.grease_pencil_export_svg` et `wm.collection_export_all` (`.obj`).
+  - `image.*` (`10`), `sequencer.*` (`11` dont export SRT réel `sequencer.export_subtitles`), `graph.*` (`9`), `nla.*` (`4`), `scene.*` (`5`), `paint.*` (`5`).
+- **Audit opérateurs (`tools/audit_operators.py`)** : `routed = 2 431 / 2 499` (`97,3 %`), `described_native = 2 052` (`82,1 %`), `fully_routed_modules = 65 / 77`, `missing = 68`, `refused = 379`, `unverified = 0`.
+- **Tests Cargo** : `aether_mcp --lib` **`21/21 PASS`** (`0` avertissement).

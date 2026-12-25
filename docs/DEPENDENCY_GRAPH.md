@@ -1,0 +1,109 @@
+# Graphe de dépendances (CMake & includes)
+
+Source complète : `/mapping/dependencies.json`
+
+## Extraits des dépendances CMake (100 premières entrées)
+
+- `CMakeLists.txt` → `bf_blenkernel`, `extern_bullet`, `extern_gflags`, `extern_glog`, `subdir:extern`, `subdir:extern/cuew`, `subdir:extern/hipew`, `subdir:intern`, `subdir:intern/atomic`, `subdir:intern/cycles`, `subdir:intern/guardedalloc`, `subdir:intern/libc_compat` …
+- `bf_asset_system` → `bf_editor_asset`, `bf_rna`
+- `bf_blenkernel` → `bf_ikplugin`, `bf_intern_ghost`, `bf_intern_libmv`, `bf_intern_mantaflow`, `bf_intern_mikktspace`, `bf_intern_opensubdiv`, `bf_intern_quadriflow`, `bf_intern_rigidbody`, `bf_modifiers`, `bf_python`, `bf_python_bmesh`, `bf_rna` …
+- `bf_blenlib` → `bf_intern_eigen`, `bf_intern_libc_compat`, `bf_intern_uriconvert`, `bf_intern_utfconv`
+- `bf_blenloader` → `bf_blenloader_test_util`, `bf_rna`
+- `bf_bmesh` → `extern_rangetree`
+- `bf_compositor_shaders` → `bf_compositor`
+- `bf_depsgraph` → `bf_rna`
+- `bf_dna` → `bf_dna_blenlib`, `bf_dna_defaults`
+- `bf_draw_shaders` → `bf_compositor`, `bf_draw`
+- `bf_editor_animation` → `bf_rna`
+- `bf_editor_armature` → `bf_rna`
+- `bf_editor_asset` → `bf_rna`
+- `bf_editor_curve` → `bf_rna`
+- `bf_editor_curves` → `bf_rna`
+- `bf_editor_geometry` → `bf_editor_object`, `bf_rna`
+- `bf_editor_gizmo_library` → `bf_rna`
+- `bf_editor_gpencil_legacy` → `bf_rna`
+- `bf_editor_grease_pencil` → `bf_rna`
+- `bf_editor_interface` → `bf_editor_datafiles`, `bf_editor_id_management`, `bf_rna`
+- `bf_editor_io` → `bf_io_alembic`, `bf_io_fbx`, `bf_io_grease_pencil`, `bf_io_ply`, `bf_io_stl`, `bf_io_usd`, `bf_io_wavefront_obj`
+- `bf_editor_mesh` → `bf_rna`
+- `bf_editor_object` → `bf_editor_grease_pencil`, `bf_editor_mesh`, `bf_editor_metaball`, `bf_rna`
+- `bf_editor_physics` → `bf_intern_mantaflow`, `bf_rna`
+- `bf_editor_pointcloud` → `bf_rna`
+- `bf_editor_render` → `bf_editor_datafiles`, `bf_rna`
+- `bf_editor_screen` → `bf_editor_datafiles`, `bf_editor_space_sequencer`, `bf_rna`
+- `bf_editor_sculpt_paint` → `bf_rna`
+- `bf_editor_sound` → `bf_rna`
+- `bf_editor_space_action` → `bf_rna`
+- `bf_editor_space_api` → `bf_editor_geometry`, `bf_editor_space_action`, `bf_editor_space_buttons`, `bf_editor_space_clip`, `bf_editor_space_console`, `bf_editor_space_file`, `bf_editor_space_graph`, `bf_editor_space_image`, `bf_editor_space_info`, `bf_editor_space_nla`, `bf_editor_space_node`, `bf_editor_space_outliner` …
+- `bf_editor_space_buttons` → `bf_rna`
+- `bf_editor_space_clip` → `bf_rna`
+- `bf_editor_space_file` → `bf_editor_datafiles`, `bf_rna`
+- `bf_editor_space_graph` → `bf_rna`
+- `bf_editor_space_image` → `bf_editor_uvedit`, `bf_rna`
+- `bf_editor_space_info` → `bf_rna`
+- `bf_editor_space_nla` → `bf_rna`
+- `bf_editor_space_node` → `bf_compositor`, `bf_editor_screen`, `bf_rna`
+- `bf_editor_space_outliner` → `bf_editor_id_management`, `bf_editor_undo`, `bf_rna`
+- `bf_editor_space_sequencer` → `bf_editor_interface`, `bf_editor_util`, `bf_rna`
+- `bf_editor_space_spreadsheet` → `bf_rna`
+- `bf_editor_space_statusbar` → `bf_rna`
+- `bf_editor_space_topbar` → `bf_rna`
+- `bf_editor_space_userpref` → `bf_rna`
+- `bf_editor_space_view3d` → `bf_editor_curves`, `bf_editor_lattice`, `bf_editor_mesh`, `bf_rna`
+- `bf_editor_transform` → `bf_editor_mask`, `bf_rna`
+- `bf_editor_util` → `bf_rna`
+- `bf_editor_uvedit` → `bf_intern_slim`, `bf_rna`
+- `bf_freestyle` → `bf_python_mathutils`, `bf_rna`
+- `bf_geometry` → `bf_geometry_tests`
+- `bf_gpu_shaders` → `bf_compositor_shaders`, `bf_draw_shaders`, `bf_gpu`, `bf_imbuf`, `bf_imbuf_opencolorio_shaders`, `bf_intern_ghost`, `bf_intern_renderdoc_dynload`, `bf_osd_shaders`, `bf_windowmanager`
+- `bf_ikplugin` → `bf_intern_iksolver`, `bf_intern_itasc`
+- `bf_imbuf` → `bf_imbuf_cineon`, `bf_imbuf_openexr`, `bf_imbuf_openimageio`, `bf_intern_memutil`
+- `bf_imbuf_opencolorio` → `bf_imbuf_opencolorio_shaders`
+- `bf_intern_cycles` → `bf_rna`
+- `bf_intern_ghost` → `bf_intern_wayland_dynload`, `extern_xdnd`
+- `bf_intern_guardedalloc` → `bf_blenlib`
+- `bf_intern_mantaflow` → `extern_mantaflow`
+- `bf_intern_quadriflow` → `extern_quadriflow`
+- `bf_io_alembic` → `bf_io_common`
+- `bf_io_common` → `bf_blenloader_test_util`
+- `bf_io_csv` → `bf_blenkernel`, `bf_io_common`
+- `bf_io_fbx` → `bf_io_common`
+- `bf_io_grease_pencil` → `bf_io_common`
+- `bf_io_ply` → `bf_blenloader_test_util`, `bf_io_common`
+- `bf_io_stl` → `bf_blenloader_test_util`, `bf_io_common`
+- `bf_io_usd` → `bf_blenloader_test_util`, `bf_io_common`, `bf_rna`
+- `bf_io_wavefront_obj` → `bf_blenloader_test_util`, `bf_io_common`
+- `bf_modifiers` → `bf_intern_dualcon`, `bf_io_alembic`, `bf_io_usd`, `bf_rna`
+- `bf_nodes` → `bf_nodes_composite`, `bf_nodes_function`, `bf_nodes_geometry`, `bf_nodes_shader`, `bf_nodes_texture`, `bf_rna`
+- `bf_nodes_composite` → `bf_compositor`, `bf_nodes_compositor_generated`, `bf_rna`
+- `bf_nodes_function` → `bf_nodes_functions_generated`
+- `bf_nodes_geometry` → `bf_compositor`, `bf_io_common`, `bf_io_csv`, `bf_io_ply`, `bf_io_stl`, `bf_io_wavefront_obj`, `bf_nodes`, `bf_nodes_geometry_generated`, `bf_rna`
+- `bf_nodes_shader` → `bf_intern_sky`, `bf_nodes`, `bf_rna`
+- `bf_nodes_texture` → `bf_nodes`, `bf_rna`
+- `bf_osd_shaders` → `bf_intern_opensubdiv`, `intern_opensubdiv`
+- `bf_python` → `bf_editor_animation`, `bf_editor_interface`, `bf_editor_space_api`, `bf_intern_cycles`, `bf_python_gpu`, `bf_render_hydra`, `bf_rna`
+- `bf_python_bmesh` → `bf_python_mathutils`
+- `bf_python_mathutils` → `bf_python_ext`
+- `bf_render_hydra` → `bf_io_usd`, `bf_rna`
+- `bf_rna` → `bf_dna`, `bf_dna_blenlib`, `bf_dna_defaults`, `bf_editor_animation`, `bf_editor_armature`, `bf_editor_asset`, `bf_editor_curve`, `bf_editor_curves`, `bf_editor_gizmo_library`, `bf_editor_gpencil_legacy`, `bf_editor_io`, `bf_editor_mesh` …
+- `bf_sequencer` → `bf_compositor`, `bf_rna`
+- `bf_shader_fx` → `bf_rna`
+- `build_files/cmake` → `bf_deps_eigen`, `bf_deps_epoxy`, `bf_deps_freetype`, `bf_deps_gflags`, `bf_deps_glog`, `bf_deps_jpeg`, `bf_deps_optional_alembic`, `bf_deps_optional_audaspace`, `bf_deps_optional_bullet`, `bf_deps_optional_ceres`, `bf_deps_optional_draco`, `bf_deps_optional_embree` …
+- `extern/CMakeLists.txt` → `subdir:audaspace`, `subdir:binreloc`, `subdir:bullet2`, `subdir:cuew`, `subdir:curve_fit_nd`, `subdir:fast_float`, `subdir:gflags`, `subdir:glog`, `subdir:gmock`, `subdir:gtest`, `subdir:hipew`, `subdir:json` …
+- `extern/fast_float` → `extern_fast_float`
+- `extern/gmock` → `extern_gmock`
+- `extern/json` → `extern_json`
+- `extern/tracy_profiler` → `extern_tracy_profiler`
+- `extern_glog` → `extern_gflags`
+- `intern/CMakeLists.txt` → `subdir:atomic`, `subdir:clog`, `subdir:cycles`, `subdir:draco_bridge`, `subdir:dualcon`, `subdir:eigen`, `subdir:ghost`, `subdir:guardedalloc`, `subdir:iksolver`, `subdir:itasc`, `subdir:libc_compat`, `subdir:libmv` …
+- `intern/atomic` → `bf_intern_atomic`
+- `intern/cycles` → `bf_intern_guardedalloc`, `bf_intern_libc_compat`, `bf_intern_sky`, `extern_cuew`, `extern_hipew`, `extern_libc_compat`, `extern_sky`, `subdir:app`, `subdir:blender`, `subdir:bvh`, `subdir:device`, `subdir:device/cpu` …
+- `intern/draco_bridge` → `bf_intern_draco_bridge`
+- `intern/meshoptimizer_bridge` → `bf_intern_meshopt_bridge`
+- `intern/mikktspace` → `bf_intern_mikktspace`
+- `intern/profile` → `bf_intern_profile`
+- `libmv_test_dataset` → `bf_intern_libmv`
+- `source/blender/CMakeLists.txt` → `subdir:animrig`, `subdir:asset_system`, `subdir:blendthumb`, `subdir:blenfont`, `subdir:blenkernel`, `subdir:blenlib`, `subdir:blenloader`, `subdir:blenloader_core`, `subdir:blentranslation`, `subdir:bmesh`, `subdir:compositor`, `subdir:compositor/shaders` …
+
+## Dépendances d'en-têtes `source/blender/` (modules)
+

@@ -1,0 +1,57 @@
+{
+  "wave": 139,
+  "blender": "5.2.2 LTS d13f752e3b9c",
+  "passed": 3,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "armature_autoside_names_xaxis_vs_blender",
+      "passed": true,
+      "observed": {
+        "aether": [
+          "Arm.L",
+          "Leg.R"
+        ],
+        "blender": [
+          "Arm.L",
+          "Leg.R"
+        ]
+      }
+    },
+    {
+      "name": "pose_rotation_mode_set_quaternion",
+      "passed": true,
+      "observed": {
+        "aether": {
+          "Arm.L": "QUATERNION",
+          "Leg.R": "QUATERNION"
+        },
+        "blender": {
+          "Arm.L": "QUATERNION",
+          "Leg.R": "QUATERNION"
+        }
+      }
+    },
+    {
+      "name": "action_font_brush_curves_state",
+      "passed": true,
+      "observed": {
+        "bones": [
+          "Arm.L",
+          "Leg.R"
+        ],
+        "brush_size": 45.0,
+        "cyclic": true,
+        "font_text": "AETHER",
+        "preview_range": [
+          10,
+          120
+        ],
+        "rot_modes": {
+          "Arm.L": "QUATERNION",
+          "Leg.R": "QUATERNION"
+        }
+      }
+    }
+  ]
+}

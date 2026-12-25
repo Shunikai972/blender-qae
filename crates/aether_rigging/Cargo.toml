@@ -1,0 +1,11 @@
+[package]
+name = "aether_rigging"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+aether_core.workspace = true
+aether_math.workspace = true
+aether_geometry.workspace = true

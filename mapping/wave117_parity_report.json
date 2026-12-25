@@ -1,0 +1,94 @@
+{
+  "wave": 117,
+  "blender_version": "5.2.2 LTS",
+  "blender_commit": "d13f752e3b9c4f8c261cda552b1021f8bcc0382c",
+  "aether_raw": {
+    "ms32": 769.48,
+    "cube_rgb": [
+      0.32659,
+      0.10871,
+      0.13459
+    ],
+    "floor_lit": [
+      0.44114,
+      0.53445,
+      0.72069
+    ],
+    "floor_shadow": [
+      0.26839,
+      0.36471,
+      0.55373
+    ],
+    "noise1": 0.06729,
+    "noise_denoised1": 0.04099,
+    "noise32": 0.01607,
+    "diff_dof": 0.01391,
+    "diff_mb": 0.00565,
+    "diff_fog": 0.06117
+  },
+  "cycles_raw": {
+    "cube_px": [
+      60,
+      52
+    ],
+    "lit_px": [
+      74,
+      83
+    ],
+    "shadow_px": [
+      41,
+      51
+    ],
+    "cube_rgb": [
+      0.2303515625,
+      0.0609375,
+      0.0649609375
+    ],
+    "floor_lit": [
+      0.43455038265306123,
+      0.44973692602040816,
+      0.505859375
+    ],
+    "floor_shadow": [
+      0.0903515625,
+      0.1097265625,
+      0.163828125
+    ]
+  },
+  "total": 4,
+  "passed": 4,
+  "failed": 0,
+  "cases": [
+    {
+      "name": "gpu_pathtrace_cube_red_chromaticity_vs_cycles",
+      "aether": 0.57308,
+      "blender": 0.6466,
+      "error": 0.07353,
+      "tolerance": 0.15,
+      "passed": true
+    },
+    {
+      "name": "gpu_pathtrace_shadow_attenuation_vs_cycles",
+      "aether_shadow_ratio": 0.67773,
+      "blender_shadow_ratio": 0.24306,
+      "aether_floor_chroma_shift": 0.00579,
+      "blender_floor_chroma_shift": 0.00217,
+      "passed": true
+    },
+    {
+      "name": "gpu_pathtrace_bilateral_denoise_and_spp_convergence",
+      "noise1": 0.06729,
+      "noise_denoised1": 0.04099,
+      "noise32": 0.01607,
+      "ms32_128x96": 769.48,
+      "passed": true
+    },
+    {
+      "name": "gpu_pathtrace_dof_motion_blur_volumetric_fog",
+      "diff_dof": 0.01391,
+      "diff_mb": 0.00565,
+      "diff_fog": 0.06117,
+      "passed": true
+    }
+  ]
+}

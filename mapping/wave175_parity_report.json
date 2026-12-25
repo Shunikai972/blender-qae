@@ -1,0 +1,62 @@
+{
+  "wave": 175,
+  "blender": "5.2.2 LTS d13f752e3b9c",
+  "passed": 3,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "cycles_vulkan_point_hard_shadow",
+      "passed": true,
+      "max_err": 0.0014348132655376195,
+      "max_rel_err": 0.4794880666997951,
+      "tol": 0.005,
+      "tol_kind": "absolute",
+      "blender": [
+        0.0029923857655376196,
+        0.0026931471657007933,
+        0.0023939087986946106
+      ],
+      "aether": [
+        0.0015575725,
+        0.0014018153,
+        0.0012460581
+      ]
+    },
+    {
+      "name": "cycles_vulkan_point_metal_ggx_highlight",
+      "passed": true,
+      "max_err": 0.041287874163818294,
+      "max_rel_err": 0.00901123127672489,
+      "tol": 0.02,
+      "tol_kind": "relative",
+      "blender": [
+        4.581823825836182,
+        3.5564630031585693,
+        1.5509593486785889
+      ],
+      "aether": [
+        4.6231117,
+        3.5876477,
+        1.5638312
+      ]
+    },
+    {
+      "name": "cycles_vulkan_cornell_red_color_bleed",
+      "passed": true,
+      "max_err": 0.009652912511123657,
+      "max_rel_err": 0.07273760212722265,
+      "tol": 0.04,
+      "tol_kind": "absolute",
+      "blender": [
+        0.13270869851112366,
+        0.007252014707773924,
+        0.007252014707773924
+      ],
+      "aether": [
+        0.123055786,
+        0.006843904,
+        0.006843904
+      ]
+    }
+  ]
+}

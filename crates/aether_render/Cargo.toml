@@ -1,0 +1,121 @@
+[package]
+name = "aether_render"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+wgpu = { optional = true, version = "24.0.5", default-features = false, features = ["wgsl"] }
+pollster = { optional = true, version = "0.4" }
+aether_core.workspace = true
+aether_math.workspace = true
+aether_geometry.workspace = true
+aether_materials.workspace = true
+
+[features]
+vulkan = ["dep:wgpu", "dep:pollster"]
+
+[[example]]
+name = "wave117_pt"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave120_bvh"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave123_uv"
+required-features = ["vulkan"]
+
+[[example]]
+name = "shader129"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave127_materials"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave130_oidn"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave131_render"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave137_shaders"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave155_cycles_cmp"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave156_cycles_bsdf"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave159_cycles_ext"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave160_cycles_add"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave161_cycles_closures"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave164_cycles_rw_sss"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave165_cycles_coat_sss"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave166_cycles_principled"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave167_cycles_sheen"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave168_cycles_principled_full"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave169_cycles_mis"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave171_cycles_thinfilm_sss"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave172_cycles_multiggx_aniso"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave173_cycles_lights"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave175_cycles_gi"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave176_cycles_thinwall"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave177_eevee_perf"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave178_cycles_env_32"
+required-features = ["vulkan"]

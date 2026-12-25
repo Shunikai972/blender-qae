@@ -1,0 +1,192 @@
+{
+  "wave": 131,
+  "blender": "5.2.2 LTS d13f752e3b9c",
+  "passed": 8,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "tangent_normal_map_ratio_vs_cycles",
+      "passed": true,
+      "observed": {
+        "aether_ratios": [
+          1.4140375617969647,
+          0.0
+        ],
+        "cycles_ratios": [
+          1.4143396335065166,
+          0.0
+        ],
+        "aether": {
+          "flat": [
+            0.39637667,
+            0.39637667,
+            0.39637667
+          ],
+          "toward": [
+            0.5604915,
+            0.5604915,
+            0.5604915
+          ],
+          "away": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "cycles": {
+          "flat": [
+            0.5045730978664424,
+            0.5045730978664424,
+            0.5045730978664424
+          ],
+          "toward": [
+            0.713637730313672,
+            0.713637730313672,
+            0.713637730313672
+          ],
+          "away": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "procedural_bump_tilts_shading_normal",
+      "passed": true,
+      "observed": {
+        "bump_var": 0.04774236,
+        "flat_var": 0.0
+      }
+    },
+    {
+      "name": "geometric_displacement_exact_vs_blender",
+      "passed": true,
+      "observed": {
+        "max_err": 1.4002764170406579e-08,
+        "sample_z": [
+          -0.6707354784011841,
+          -0.48971277475357056,
+          -0.25,
+          -0.010287225246429443,
+          0.17073547840118408
+        ]
+      }
+    },
+    {
+      "name": "volume_absorption_beer_lambert_vs_cycles",
+      "passed": true,
+      "observed": {
+        "aether": [
+          0.28577417,
+          0.7311455,
+          1.0
+        ],
+        "cycles": [
+          0.2857327900826931,
+          0.7311190344393254,
+          1.0
+        ],
+        "beer_lambert": [
+          0.301194211912202,
+          0.7408182206817179,
+          1.0
+        ],
+        "err_cycles": 4.1379917306905156e-05,
+        "err_bl": 0.015420041912202032
+      }
+    },
+    {
+      "name": "bsdf_transparent_mix_add_vs_cycles",
+      "passed": true,
+      "observed": {
+        "trans_err": 7.622604369927899e-07,
+        "mix_err": 0.00520834675117493,
+        "add_err": 0.012500002655792208,
+        "aether": {
+          "vol": [
+            0.28577417,
+            0.7311455,
+            1.0
+          ],
+          "trans": [
+            0.39999977,
+            0.9000005,
+            0.5
+          ],
+          "mix": [
+            0.40520823,
+            0.0,
+            0.39479154
+          ],
+          "add": [
+            0.5875002,
+            0.4083332,
+            0.2041666
+          ]
+        },
+        "cycles": {
+          "vol": [
+            0.2857327900826931,
+            0.7311190344393254,
+            1.0
+          ],
+          "trans": [
+            0.3999998867511749,
+            0.899999737739563,
+            0.5
+          ],
+          "mix": [
+            0.3999998867511749,
+            0.0,
+            0.3999998867511749
+          ],
+          "add": [
+            0.6000002026557922,
+            0.3999998867511749,
+            0.19999994337558746
+          ]
+        }
+      }
+    },
+    {
+      "name": "indirect_red_color_bleeding",
+      "passed": true,
+      "observed": {
+        "near": [
+          1.1873662,
+          0.71572787,
+          0.8576912
+        ],
+        "far": [
+          0.88370794,
+          0.8976282,
+          1.1226457
+        ]
+      }
+    },
+    {
+      "name": "gpu_compositor_vs_blender_522",
+      "passed": true,
+      "observed": {
+        "inv_err": 2.384185793236071e-08,
+        "bw_err": 1.516414641078434e-08,
+        "gam_err": 3.072349546995312e-08,
+        "bc_err": 4.0166091896942646e-08,
+        "ao_err": 1.1920928966180355e-08,
+        "blur_center": 0.162103,
+        "blur_adj": 0.09832
+      }
+    },
+    {
+      "name": "multi_res_multi_seed_determinism",
+      "passed": true,
+      "observed": {
+        "seed_repeat_exact": true,
+        "different_seed_differs": true,
+        "hi_res_len": 12288
+      }
+    }
+  ]
+}

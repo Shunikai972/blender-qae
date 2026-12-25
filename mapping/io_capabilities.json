@@ -1,0 +1,58 @@
+{
+  "formats": [
+    {
+      "format": ".blend",
+      "read": "pure_rust_v5_zstd_plus_test_thumbnail",
+      "write": "standalone_no_template_full_scene_nodetree_constraints_pose_nla_armatures_layered_actions_shapekeys_drivers_geonodes_gpencil_v3_world_curve_metaball_plus_test_thumbnail",
+      "remaining": "arbitrary python drivers disabled by default; live TEST thumbnail (W144) and library override read/inspect (W146) verified"
+    },
+    {
+      "format": ".usdc",
+      "read": "pure_rust_0_8_mesh_uv_normals_usdshade_usdskel_variant_selection_recursive_sublayers_references_payloads_custom_dicts_vt_dictionary_tid31_cycle_safe_multi_prim_anim_tid48_inline_vec3",
+      "write": "standalone_multi_prim_trs_lz4",
+      "remaining": "live VtDictionary nested decode verified against pxr.Usd in W150 (author/version/weight/nested flag)"
+    },
+    {
+      "format": ".usda",
+      "read": "basic_mesh",
+      "write": "materials_and_time_samples",
+      "remaining": "full scene graph"
+    },
+    {
+      "format": ".abc",
+      "read": "ogawa_multi_mesh_normals_uv_plus_multi_frame_polymesh_curves_nurbs_weights_orders_knots_points_and_xform_tracks",
+      "write": "ogawa_variable_topo_uv_samples",
+      "remaining": "verified live in W154-W156 (max_err 0.0) plus synthetic non-empty .knots unit test in W162 (Blender 5.2.2 LTS exports empty .knots groups)"
+    },
+    {
+      "format": ".fbx",
+      "read": "binary_7_4_7_5_zlib_scene_skeleton_clusters_anim_curves_materials_blendshapes_pivots_prerot_postrot_rotorder_constraint_eval",
+      "write": "binary_7_4_uv_normals_armature_trs_bones_zlib_and_ascii_7_4_mesh_ngons",
+      "remaining": "full non-uniform axis conversion edge cases and advanced constraint types"
+    },
+    {
+      "format": ".vdb",
+      "read": "v224_v225_signed_roots_raw_zip_blosc_lz4_zstd_zlib_shuffle_bitshuffle_active_values_float_half_float_halffloat_vec3_f32_f16_nonzero_bg",
+      "write": "multi_leaf_sparse_float_zip",
+      "remaining": "decoded real Blender 5.2.2 LTS ref_smoke_522.vdb density (Tree_float_5_4_3_HalfFloat Blosc1) and velocity in W162; Blosc2 / OpenVDB v3 still absent (Blender 5.2.2 LTS uses Blosc1)"
+    },
+    {
+      "format": ".exr",
+      "read": "f32_rle_zip_multipart_f16_piz_dwaa_dwab_tiled_raw_zip_mipmap_ripmap_round_down_up_deep_multipart_none_rle_zips_uint_half_float_subsampled_scanline",
+      "write": "f32_rle_zip_multilayer_piz_dwaa_dwab",
+      "remaining": "verified against real OpenEXR SDK multipart deep scanline (RLE+ZIPS, W144) and tiled (NONE+ZIPS partial edge tiles, W146) at 0.0 error"
+    },
+    {
+      "format": ".glb",
+      "read": "full_scene_gltf_glb_trs_uv_pbr_skins_animations_embedded_png_morphs",
+      "write": "pbr_anim_skin_morph_png_lz77",
+      "remaining": "multi-UV / sparse accessors / KHR extensions"
+    },
+    {
+      "format": ".obj/.stl/.ply/.svg/.mdd/.pc2",
+      "read": "obj_stl_ply_mdd_pc2",
+      "write": "all",
+      "remaining": "mtl/vertex colors full roundtrip; 3D freestyle silhouette/crease SVG extraction"
+    }
+  ]
+}

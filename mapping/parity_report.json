@@ -1,0 +1,1267 @@
+{
+  "blender_version": "5.2.2 LTS",
+  "cases": {
+    "cube_base": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 0.0,
+      "area_delta": 0.0,
+      "volume_delta": 0.0,
+      "bbox_max_delta": 0.0,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      },
+      "rust_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      }
+    },
+    "bevel_cube_s1": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 1.6858739341553915e-08,
+      "area_delta": 1.0474139955363171e-07,
+      "volume_delta": 4.959105748270076e-08,
+      "bbox_max_delta": 0.0,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 24,
+        "e": 48,
+        "f": 26
+      },
+      "rust_counts": {
+        "v": 24,
+        "e": 48,
+        "f": 26
+      }
+    },
+    "triangulate_cube": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 0.0,
+      "area_delta": 0.0,
+      "volume_delta": 0.0,
+      "bbox_max_delta": 0.0,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 8,
+        "e": 18,
+        "f": 12
+      },
+      "rust_counts": {
+        "v": 8,
+        "e": 18,
+        "f": 12
+      }
+    },
+    "mirror_x_cube_off": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 0.0,
+      "area_delta": 0.0,
+      "volume_delta": 4.440892098500626e-16,
+      "bbox_max_delta": 0.0,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 12,
+        "e": 20,
+        "f": 11
+      },
+      "rust_counts": {
+        "v": 12,
+        "e": 20,
+        "f": 11
+      }
+    },
+    "array_x_3": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 0.0,
+      "area_delta": 0.0,
+      "volume_delta": 0.0,
+      "bbox_max_delta": 0.0,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 24,
+        "e": 36,
+        "f": 18
+      },
+      "rust_counts": {
+        "v": 24,
+        "e": 36,
+        "f": 18
+      }
+    },
+    "solidify_plane": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 1.4901161138336505e-09,
+      "area_delta": 2.3841863594498136e-08,
+      "volume_delta": 1.1920929132713809e-08,
+      "bbox_max_delta": 1.4901161138336505e-09,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      },
+      "rust_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      }
+    },
+    "subsurf_cube_l1": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": false,
+      "vertex_hausdorff_m": 1.4600096599955427e-07,
+      "area_delta": 0.0013323824264386275,
+      "volume_delta": 0.028022985722571114,
+      "bbox_max_delta": 9.56617756120437e-08,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 26,
+        "e": 48,
+        "f": 24
+      },
+      "rust_counts": {
+        "v": 26,
+        "e": 48,
+        "f": 24
+      }
+    },
+    "subsurf_cube_l2": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": false,
+      "vertex_hausdorff_m": 1.460009660902036e-07,
+      "area_delta": 0.00017434071187061306,
+      "volume_delta": 0.0014367036706675052,
+      "bbox_max_delta": 9.56617756120437e-08,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 98,
+        "e": 192,
+        "f": 96
+      },
+      "rust_counts": {
+        "v": 98,
+        "e": 192,
+        "f": 96
+      }
+    },
+    "simple_deform_twist": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": false,
+      "vertex_hausdorff_m": 8.264962714505467e-08,
+      "area_delta": 1.549001907919461,
+      "volume_delta": 3.77123514537755,
+      "bbox_max_delta": 6.433316368514852e-08,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      },
+      "rust_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      }
+    },
+    "simple_deform_taper": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 0.0,
+      "area_delta": 7.824835179803813e-08,
+      "volume_delta": 0.0,
+      "bbox_max_delta": 0.0,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      },
+      "rust_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      }
+    },
+    "simple_deform_stretch": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 0.0,
+      "area_delta": 0.0,
+      "volume_delta": 0.0,
+      "bbox_max_delta": 0.0,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      },
+      "rust_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      }
+    },
+    "simple_deform_bend": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 1.0289169972421226e-07,
+      "area_delta": 3.650634994301072e-08,
+      "volume_delta": 5.054235572288235e-07,
+      "bbox_max_delta": 1.0156186291965241e-07,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      },
+      "rust_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      }
+    },
+    "wave_cube": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 3.495388489760387e-08,
+      "area_delta": 0.0,
+      "volume_delta": 2.3841858176609776e-07,
+      "bbox_max_delta": 3.495388489760387e-08,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      },
+      "rust_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      }
+    },
+    "cast_sphere_cube": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 2.6922347557689215e-08,
+      "area_delta": 3.552713678800501e-15,
+      "volume_delta": 2.797852385327815e-07,
+      "bbox_max_delta": 1.5543624609648532e-08,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      },
+      "rust_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      }
+    },
+    "smooth_cube": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 5.735459621943883e-08,
+      "area_delta": 1.147941306456346e-06,
+      "volume_delta": 3.832603385767186e-07,
+      "bbox_max_delta": 3.3113691566555303e-08,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      },
+      "rust_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      }
+    },
+    "edge_split_cube": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 0.0,
+      "area_delta": 0.0,
+      "volume_delta": 0.0,
+      "bbox_max_delta": 0.0,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 24,
+        "e": 24,
+        "f": 6
+      },
+      "rust_counts": {
+        "v": 24,
+        "e": 24,
+        "f": 6
+      }
+    },
+    "screw_cyl_8": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 3.3760885082173755e-07,
+      "area_delta": 9.957361246648588e-08,
+      "volume_delta": 3.227097455926753e-08,
+      "bbox_max_delta": 0.0,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 16,
+        "e": 24,
+        "f": 8
+      },
+      "rust_counts": {
+        "v": 16,
+        "e": 24,
+        "f": 8
+      }
+    },
+    "cast_cyl_cube": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 7.797924063678419e-08,
+      "area_delta": 1.58663537774828e-06,
+      "volume_delta": 7.753274715582847e-07,
+      "bbox_max_delta": 5.513964984604769e-08,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      },
+      "rust_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      }
+    },
+    "displace_cube": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 9.785380376037057e-08,
+      "area_delta": 2.0251586576591762e-06,
+      "volume_delta": 1.8662774916577973e-06,
+      "bbox_max_delta": 5.649591994227876e-08,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      },
+      "rust_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      }
+    },
+    "array_const_3": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 0.0,
+      "area_delta": 0.0,
+      "volume_delta": 3.552713678800501e-15,
+      "bbox_max_delta": 0.0,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 24,
+        "e": 36,
+        "f": 18
+      },
+      "rust_counts": {
+        "v": 24,
+        "e": 36,
+        "f": 18
+      }
+    },
+    "weld_cube": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 0.0,
+      "area_delta": 0.0,
+      "volume_delta": 0.0,
+      "bbox_max_delta": 0.0,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      },
+      "rust_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      }
+    },
+    "wave_cube_f10": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 4.4192549619737065e-09,
+      "area_delta": 0.0,
+      "volume_delta": 0.0,
+      "bbox_max_delta": 4.4192549619737065e-09,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      },
+      "rust_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      }
+    },
+    "build_cube_half": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 0.0,
+      "area_delta": 0.0,
+      "volume_delta": 4.440892098500626e-16,
+      "bbox_max_delta": 0.0,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 3
+      },
+      "rust_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 3
+      }
+    },
+    "solidify_plane_pos": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 5.960464455334602e-09,
+      "area_delta": 4.768371297814156e-08,
+      "volume_delta": 2.3841858265427618e-08,
+      "bbox_max_delta": 5.960464455334602e-09,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      },
+      "rust_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      }
+    },
+    "mirror_xy_cube_off": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 0.0,
+      "area_delta": 0.0,
+      "volume_delta": 8.881784197001252e-16,
+      "bbox_max_delta": 0.0,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 24,
+        "e": 40,
+        "f": 22
+      },
+      "rust_counts": {
+        "v": 24,
+        "e": 40,
+        "f": 22
+      }
+    },
+    "triangulate_short": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 0.0,
+      "area_delta": 0.0,
+      "volume_delta": 0.0,
+      "bbox_max_delta": 0.0,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 8,
+        "e": 18,
+        "f": 12
+      },
+      "rust_counts": {
+        "v": 8,
+        "e": 18,
+        "f": 12
+      }
+    },
+    "shrinkwrap_cube_sph": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 6.193267420957746e-07,
+      "area_delta": 5.3694047643659815e-06,
+      "volume_delta": 2.194640797981151e-06,
+      "bbox_max_delta": 1.8878512553222038e-07,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      },
+      "rust_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      }
+    },
+    "bevel_cube_s2": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": false,
+      "vertex_hausdorff_m": 8.618026493804035e-08,
+      "area_delta": 0.0002170821419262836,
+      "volume_delta": 0.0008901818930509009,
+      "bbox_max_delta": 0.0,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 56,
+        "e": 108,
+        "f": 54
+      },
+      "rust_counts": {
+        "v": 56,
+        "e": 108,
+        "f": 54
+      }
+    },
+    "triangulate_fixed_alt": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 0.0,
+      "area_delta": 0.0,
+      "volume_delta": 0.0,
+      "bbox_max_delta": 0.0,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 8,
+        "e": 18,
+        "f": 12
+      },
+      "rust_counts": {
+        "v": 8,
+        "e": 18,
+        "f": 12
+      }
+    },
+    "triangulate_long": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 0.0,
+      "area_delta": 0.0,
+      "volume_delta": 0.0,
+      "bbox_max_delta": 0.0,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 8,
+        "e": 18,
+        "f": 12
+      },
+      "rust_counts": {
+        "v": 8,
+        "e": 18,
+        "f": 12
+      }
+    },
+    "cast_cuboid_cube": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 0.0,
+      "area_delta": 0.0,
+      "volume_delta": 0.0,
+      "bbox_max_delta": 0.0,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      },
+      "rust_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      }
+    },
+    "corrective_smooth_simple": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 4.779549697772987e-08,
+      "area_delta": 3.617977428760355e-07,
+      "volume_delta": 5.814200465525943e-08,
+      "bbox_max_delta": 2.7594743046144288e-08,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      },
+      "rust_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      }
+    },
+    "corrective_smooth_len": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 3.044750160177802e-08,
+      "area_delta": 5.57603407003171e-07,
+      "volume_delta": 9.33975480288396e-08,
+      "bbox_max_delta": 1.7578873245938098e-08,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      },
+      "rust_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      }
+    },
+    "displace_x_cube": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 4.768371586472142e-08,
+      "area_delta": 0.0,
+      "volume_delta": 2.3841858176609776e-07,
+      "bbox_max_delta": 4.768371586472142e-08,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      },
+      "rust_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      }
+    },
+    "displace_z_cube": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 4.768371586472142e-08,
+      "area_delta": 0.0,
+      "volume_delta": 2.3841858087791934e-07,
+      "bbox_max_delta": 4.768371586472142e-08,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      },
+      "rust_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      }
+    },
+    "simple_deform_twist_lim": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": false,
+      "vertex_hausdorff_m": 8.264962721475316e-08,
+      "area_delta": 1.549001907919461,
+      "volume_delta": 3.77123514537755,
+      "bbox_max_delta": 6.433316368514852e-08,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      },
+      "rust_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      }
+    },
+    "simple_deform_bend_y": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 8.558647736945364e-08,
+      "area_delta": 9.987935207789178e-07,
+      "volume_delta": 3.856454604544979e-07,
+      "bbox_max_delta": 6.832615229157568e-08,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      },
+      "rust_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      }
+    },
+    "mirror_xyz_cube_off": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 0.0,
+      "area_delta": 0.0,
+      "volume_delta": 6.217248937900877e-15,
+      "bbox_max_delta": 0.0,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 48,
+        "e": 80,
+        "f": 44
+      },
+      "rust_counts": {
+        "v": 48,
+        "e": 80,
+        "f": 44
+      }
+    },
+    "mirror_bisect_x": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 0.0,
+      "area_delta": 0.0,
+      "volume_delta": 1.7763568394002505e-15,
+      "bbox_max_delta": 0.0,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 12,
+        "e": 20,
+        "f": 10
+      },
+      "rust_counts": {
+        "v": 12,
+        "e": 20,
+        "f": 10
+      }
+    },
+    "array_rel_const_merge": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 0.0,
+      "area_delta": 0.0,
+      "volume_delta": 7.105427357601002e-15,
+      "bbox_max_delta": 0.0,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 16,
+        "e": 28,
+        "f": 16
+      },
+      "rust_counts": {
+        "v": 16,
+        "e": 28,
+        "f": 16
+      }
+    },
+    "smooth_x_only": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 5.73970653228173e-08,
+      "area_delta": 9.183530451650768e-07,
+      "volume_delta": 4.5917652169435996e-07,
+      "bbox_max_delta": 5.73970653228173e-08,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      },
+      "rust_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      }
+    },
+    "boolean_diff_cubes": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 0.0,
+      "area_delta": 0.0,
+      "volume_delta": 0.0,
+      "bbox_max_delta": 0.0,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      },
+      "rust_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      }
+    },
+    "boolean_union_cubes": {
+      "status": "PASS",
+      "topo_match": false,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 1.0,
+      "area_delta": 0.0,
+      "volume_delta": 3.552713678800501e-15,
+      "bbox_max_delta": 0.0,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 16,
+        "e": 28,
+        "f": 14
+      },
+      "rust_counts": {
+        "v": 12,
+        "e": 20,
+        "f": 10
+      }
+    },
+    "boolean_inter_cubes": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 0.0,
+      "area_delta": 0.0,
+      "volume_delta": 0.0,
+      "bbox_max_delta": 0.0,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      },
+      "rust_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      }
+    },
+    "bmesh_poke_cube": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 0.0,
+      "area_delta": 0.0,
+      "volume_delta": 3.552713678800501e-15,
+      "bbox_max_delta": 0.0,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 14,
+        "e": 36,
+        "f": 24
+      },
+      "rust_counts": {
+        "v": 14,
+        "e": 36,
+        "f": 24
+      }
+    },
+    "bmesh_remove_doubles": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 0.0,
+      "area_delta": 0.0,
+      "volume_delta": 0.0,
+      "bbox_max_delta": 0.0,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      },
+      "rust_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      }
+    },
+    "bmesh_flip_normals": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 0.0,
+      "area_delta": 0.0,
+      "volume_delta": 0.0,
+      "bbox_max_delta": 0.0,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      },
+      "rust_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      }
+    },
+    "bmesh_recalc_normals": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 0.0,
+      "area_delta": 0.0,
+      "volume_delta": 0.0,
+      "bbox_max_delta": 0.0,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      },
+      "rust_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      }
+    },
+    "bmesh_inset_plane": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 1.679485651865971e-08,
+      "area_delta": 1.1920928955078125e-07,
+      "volume_delta": 0.0,
+      "bbox_max_delta": 0.0,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 5
+      },
+      "rust_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 5
+      }
+    },
+    "bmesh_extrude_plane": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 0.0,
+      "area_delta": 0.0,
+      "volume_delta": 0.0,
+      "bbox_max_delta": 0.0,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      },
+      "rust_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      }
+    },
+    "wireframe_cube": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 5.251654824685001e-08,
+      "area_delta": 6.170198773247648e-06,
+      "volume_delta": 6.37643296774737e-08,
+      "bbox_max_delta": 3.0320443267228825e-08,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 40,
+        "e": 96,
+        "f": 48
+      },
+      "rust_counts": {
+        "v": 40,
+        "e": 96,
+        "f": 48
+      }
+    },
+    "wireframe_plane_bnd": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 1.349976816342937e-08,
+      "area_delta": 1.1601649241299583e-07,
+      "volume_delta": 7.215153686318532e-09,
+      "bbox_max_delta": 9.545777501784869e-09,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 16,
+        "e": 32,
+        "f": 16
+      },
+      "rust_counts": {
+        "v": 16,
+        "e": 32,
+        "f": 16
+      }
+    },
+    "laplacian_smooth_cube": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 2.0647654623614278e-07,
+      "area_delta": 5.7220458984375e-06,
+      "volume_delta": 2.8610226072700584e-06,
+      "bbox_max_delta": 1.1920928955078125e-07,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      },
+      "rust_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      }
+    },
+    "lattice_cube": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": false,
+      "vertex_hausdorff_m": 5.331201499700045e-08,
+      "area_delta": 0.002427351694514357,
+      "volume_delta": 0.13333328564961633,
+      "bbox_max_delta": 4.768371586472142e-08,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      },
+      "rust_counts": {
+        "v": 8,
+        "e": 12,
+        "f": 6
+      }
+    },
+    "subsurf_plane_l1": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 1.6858739404357614e-07,
+      "area_delta": 1.0132789611816406e-06,
+      "volume_delta": 0.0,
+      "bbox_max_delta": 1.1920928955078125e-07,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 9,
+        "e": 12,
+        "f": 4
+      },
+      "rust_counts": {
+        "v": 9,
+        "e": 12,
+        "f": 4
+      }
+    },
+    "bevel_cyl_s1": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 8.000888888576323e-08,
+      "area_delta": 7.04299829124011e-07,
+      "volume_delta": 1.8429053305624166e-07,
+      "bbox_max_delta": 0.0,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 64,
+        "e": 112,
+        "f": 50
+      },
+      "rust_counts": {
+        "v": 64,
+        "e": 112,
+        "f": 50
+      }
+    },
+    "mask_cube_top": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 0.0,
+      "area_delta": 0.0,
+      "volume_delta": 0.0,
+      "bbox_max_delta": 0.0,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 4,
+        "e": 4,
+        "f": 1
+      },
+      "rust_counts": {
+        "v": 4,
+        "e": 4,
+        "f": 1
+      }
+    },
+    "solidify_plane_norim": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 1.4901161138336505e-09,
+      "area_delta": 0.0,
+      "volume_delta": 3.973642970223068e-09,
+      "bbox_max_delta": 1.4901161138336505e-09,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 8,
+        "e": 8,
+        "f": 2
+      },
+      "rust_counts": {
+        "v": 8,
+        "e": 8,
+        "f": 2
+      }
+    },
+    "subsurf_cube_l3": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": false,
+      "vertex_hausdorff_m": 2.4903661686664776e-07,
+      "area_delta": 1.1107272760213505e-05,
+      "volume_delta": 4.351298504223777e-05,
+      "bbox_max_delta": 9.56617756120437e-08,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 386,
+        "e": 768,
+        "f": 384
+      },
+      "rust_counts": {
+        "v": 386,
+        "e": 768,
+        "f": 384
+      }
+    },
+    "screw_helix_8": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 3.3760885082173755e-07,
+      "area_delta": 7.924032185968599e-08,
+      "volume_delta": 8.940530760170873e-09,
+      "bbox_max_delta": 0.0,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 18,
+        "e": 25,
+        "f": 8
+      },
+      "rust_counts": {
+        "v": 18,
+        "e": 25,
+        "f": 8
+      }
+    },
+    "mirror_bisect_flip_x": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 0.0,
+      "area_delta": 0.0,
+      "volume_delta": 1.7763568394002505e-15,
+      "bbox_max_delta": 0.0,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 12,
+        "e": 20,
+        "f": 10
+      },
+      "rust_counts": {
+        "v": 12,
+        "e": 20,
+        "f": 10
+      }
+    },
+    "corrective_smooth_pin": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 0.0,
+      "area_delta": 0.0,
+      "volume_delta": 0.0,
+      "bbox_max_delta": 0.0,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 4,
+        "e": 4,
+        "f": 1
+      },
+      "rust_counts": {
+        "v": 4,
+        "e": 4,
+        "f": 1
+      }
+    },
+    "triangulate_plane_alt": {
+      "status": "PASS",
+      "topo_match": true,
+      "geom_equiv": true,
+      "vertex_hausdorff_m": 0.0,
+      "area_delta": 0.0,
+      "volume_delta": 0.0,
+      "bbox_max_delta": 0.0,
+      "tolerance_m": 1e-05,
+      "blender_counts": {
+        "v": 4,
+        "e": 5,
+        "f": 2
+      },
+      "rust_counts": {
+        "v": 4,
+        "e": 5,
+        "f": 2
+      }
+    }
+  },
+  "passed": 63,
+  "failed": 0
+}

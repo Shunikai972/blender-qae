@@ -1,0 +1,33 @@
+[package]
+name = "aether_mcp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+aether_core.workspace = true
+aether_math.workspace = true
+aether_geometry.workspace = true
+aether_semantics.workspace = true
+aether_dna.workspace = true
+aether_rna.workspace = true
+aether_bmesh.workspace = true
+aether_volumes.workspace = true
+aether_modifiers.workspace = true
+aether_rigging.workspace = true
+aether_materials.workspace = true
+aether_render.workspace = true
+aether_physics.workspace = true
+aether_sculpt.workspace = true
+aether_depsgraph.workspace = true
+aether_compositor.workspace = true
+aether_audio.workspace = true
+aether_sequencer.workspace = true
+aether_cinematics.workspace = true
+aether_python.workspace = true
+aether_io.workspace = true
+aether_animation.workspace = true
+aether_nodes.workspace = true
+aether_scene.workspace = true

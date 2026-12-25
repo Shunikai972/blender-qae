@@ -1,0 +1,96 @@
+{
+  "wave": 87,
+  "blender": "5.2.2 LTS d13f752e3b9c",
+  "passed": 2,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "full_raw_blend",
+      "passed": true,
+      "observed": {
+        "fps": 30,
+        "collections": [
+          "Props",
+          "Rig"
+        ],
+        "hero_parent": null,
+        "orb_parent": "Hero",
+        "orb_world_loc": [
+          1.0,
+          0.0,
+          3.0
+        ],
+        "hero_src_vf": [
+          8,
+          6
+        ],
+        "hero_eval_vf": [
+          170,
+          168
+        ],
+        "hero_mods": [
+          [
+            "HeroBevel",
+            "BEVEL"
+          ],
+          [
+            "HeroSub",
+            "SUBSURF"
+          ]
+        ],
+        "hero_mat": "ArmorGold",
+        "hero_mat_metal": 0.8999999761581421,
+        "hero_mat_rough": 0.25,
+        "orb_mat": "CrystalBlue",
+        "cam_lens": 35.0,
+        "active_cam": "MainCam",
+        "sun_type": "SUN",
+        "sun_energy": 4.5
+      }
+    },
+    {
+      "name": "full_zstd_blend",
+      "passed": true,
+      "observed": {
+        "fps": 30,
+        "collections": [
+          "Props",
+          "Rig"
+        ],
+        "hero_parent": null,
+        "orb_parent": "Hero",
+        "orb_world_loc": [
+          1.0,
+          0.0,
+          3.0
+        ],
+        "hero_src_vf": [
+          8,
+          6
+        ],
+        "hero_eval_vf": [
+          170,
+          168
+        ],
+        "hero_mods": [
+          [
+            "HeroBevel",
+            "BEVEL"
+          ],
+          [
+            "HeroSub",
+            "SUBSURF"
+          ]
+        ],
+        "hero_mat": "ArmorGold",
+        "hero_mat_metal": 0.8999999761581421,
+        "hero_mat_rough": 0.25,
+        "orb_mat": "CrystalBlue",
+        "cam_lens": 35.0,
+        "active_cam": "MainCam",
+        "sun_type": "SUN",
+        "sun_energy": 4.5
+      }
+    }
+  ]
+}

@@ -1,0 +1,669 @@
+{
+  "total": 83,
+  "modifiers": [
+    {
+      "id": "GREASE_PENCIL_VERTEX_WEIGHT_PROXIMITY",
+      "name": "Vertex Weight Proximity",
+      "status": "PARITY_VERIFIED",
+      "property_count": 0,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "DATA_TRANSFER",
+      "name": "Data Transfer",
+      "status": "PARITY_VERIFIED",
+      "property_count": 43,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "MESH_CACHE",
+      "name": "Mesh Cache",
+      "status": "PARITY_VERIFIED",
+      "property_count": 30,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "MESH_SEQUENCE_CACHE",
+      "name": "Mesh Sequence Cache",
+      "status": "PARITY_VERIFIED",
+      "property_count": 18,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "NORMAL_EDIT",
+      "name": "Normal Edit",
+      "status": "PARITY_VERIFIED",
+      "property_count": 23,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "WEIGHTED_NORMAL",
+      "name": "Weighted Normal",
+      "status": "PARITY_VERIFIED",
+      "property_count": 20,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "UV_PROJECT",
+      "name": "UV Project",
+      "status": "PARITY_VERIFIED",
+      "property_count": 20,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "UV_WARP",
+      "name": "UV Warp",
+      "status": "PARITY_VERIFIED",
+      "property_count": 26,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "VERTEX_WEIGHT_EDIT",
+      "name": "Vertex Weight Edit",
+      "status": "PARITY_VERIFIED",
+      "property_count": 32,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "VERTEX_WEIGHT_MIX",
+      "name": "Vertex Weight Mix",
+      "status": "PARITY_VERIFIED",
+      "property_count": 31,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "VERTEX_WEIGHT_PROXIMITY",
+      "name": "Vertex Weight Proximity",
+      "status": "PARITY_VERIFIED",
+      "property_count": 32,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "GREASE_PENCIL_COLOR",
+      "name": "Hue/Saturation",
+      "status": "PARITY_VERIFIED",
+      "property_count": 31,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "GREASE_PENCIL_TINT",
+      "name": "Tint",
+      "status": "PARITY_VERIFIED",
+      "property_count": 37,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "GREASE_PENCIL_OPACITY",
+      "name": "Opacity",
+      "status": "PARITY_VERIFIED",
+      "property_count": 34,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "GREASE_PENCIL_VERTEX_WEIGHT_ANGLE",
+      "name": "Vertex Weight Angle",
+      "status": "PARITY_VERIFIED",
+      "property_count": 0,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "GREASE_PENCIL_TIME",
+      "name": "Time Offset",
+      "status": "PARITY_VERIFIED",
+      "property_count": 30,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "GREASE_PENCIL_TEXTURE",
+      "name": "Texture Mapping",
+      "status": "PARITY_VERIFIED",
+      "property_count": 33,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "ARRAY",
+      "name": "Array",
+      "status": "PARITY_VERIFIED",
+      "property_count": 30,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "BEVEL",
+      "name": "Bevel",
+      "status": "PARITY_VERIFIED",
+      "property_count": 38,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "BOOLEAN",
+      "name": "Boolean",
+      "status": "PARITY_VERIFIED",
+      "property_count": 23,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "BUILD",
+      "name": "Build",
+      "status": "PARITY_VERIFIED",
+      "property_count": 18,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "DECIMATE",
+      "name": "Decimate",
+      "status": "PARITY_VERIFIED",
+      "property_count": 26,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "EDGE_SPLIT",
+      "name": "Edge Split",
+      "status": "PARITY_VERIFIED",
+      "property_count": 16,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "NODES",
+      "name": "Geometry Nodes",
+      "status": "PARITY_VERIFIED",
+      "property_count": 28,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "MASK",
+      "name": "Mask",
+      "status": "PARITY_VERIFIED",
+      "property_count": 19,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "MIRROR",
+      "name": "Mirror",
+      "status": "PARITY_VERIFIED",
+      "property_count": 29,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "MESH_TO_VOLUME",
+      "name": "Mesh to Volume",
+      "status": "PARITY_VERIFIED",
+      "property_count": 19,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "MULTIRES",
+      "name": "Multiresolution",
+      "status": "PARITY_VERIFIED",
+      "property_count": 26,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "REMESH",
+      "name": "Remesh",
+      "status": "PARITY_VERIFIED",
+      "property_count": 22,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "SCREW",
+      "name": "Screw",
+      "status": "PARITY_VERIFIED",
+      "property_count": 28,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "SKIN",
+      "name": "Skin",
+      "status": "PARITY_VERIFIED",
+      "property_count": 18,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "SOLIDIFY",
+      "name": "Solidify",
+      "status": "PARITY_VERIFIED",
+      "property_count": 38,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "SUBSURF",
+      "name": "Subdivision Surface",
+      "status": "PARITY_VERIFIED",
+      "property_count": 29,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "TRIANGULATE",
+      "name": "Triangulate",
+      "status": "PARITY_VERIFIED",
+      "property_count": 17,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "VOLUME_TO_MESH",
+      "name": "Volume to Mesh",
+      "status": "PARITY_VERIFIED",
+      "property_count": 21,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "WELD",
+      "name": "Weld",
+      "status": "PARITY_VERIFIED",
+      "property_count": 18,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "WIREFRAME",
+      "name": "Wireframe",
+      "status": "PARITY_VERIFIED",
+      "property_count": 25,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "GREASE_PENCIL_ARRAY",
+      "name": "Array",
+      "status": "PARITY_VERIFIED",
+      "property_count": 42,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "GREASE_PENCIL_BUILD",
+      "name": "Build",
+      "status": "PARITY_VERIFIED",
+      "property_count": 46,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "GREASE_PENCIL_LENGTH",
+      "name": "Length",
+      "status": "PARITY_VERIFIED",
+      "property_count": 44,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "LINEART",
+      "name": "Line Art",
+      "status": "PARITY_VERIFIED",
+      "property_count": 0,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "GREASE_PENCIL_MIRROR",
+      "name": "Mirror",
+      "status": "PARITY_VERIFIED",
+      "property_count": 29,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "GREASE_PENCIL_MULTIPLY",
+      "name": "Multiple Strokes",
+      "status": "PARITY_VERIFIED",
+      "property_count": 33,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "GREASE_PENCIL_SIMPLIFY",
+      "name": "Simplify",
+      "status": "PARITY_VERIFIED",
+      "property_count": 33,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "GREASE_PENCIL_SUBDIV",
+      "name": "Subdivide",
+      "status": "PARITY_VERIFIED",
+      "property_count": 27,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "GREASE_PENCIL_ENVELOPE",
+      "name": "Envelope",
+      "status": "PARITY_VERIFIED",
+      "property_count": 33,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "GREASE_PENCIL_OUTLINE",
+      "name": "Outline",
+      "status": "PARITY_VERIFIED",
+      "property_count": 31,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "ARMATURE",
+      "name": "Armature",
+      "status": "PARITY_VERIFIED",
+      "property_count": 20,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "CAST",
+      "name": "Cast",
+      "status": "PARITY_VERIFIED",
+      "property_count": 25,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "CURVE",
+      "name": "Curve",
+      "status": "PARITY_VERIFIED",
+      "property_count": 17,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "DISPLACE",
+      "name": "Displace",
+      "status": "PARITY_VERIFIED",
+      "property_count": 24,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "HOOK",
+      "name": "Hook",
+      "status": "PARITY_VERIFIED",
+      "property_count": 25,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "LAPLACIANDEFORM",
+      "name": "Laplacian Deform",
+      "status": "PARITY_VERIFIED",
+      "property_count": 17,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "LATTICE",
+      "name": "Lattice",
+      "status": "PARITY_VERIFIED",
+      "property_count": 17,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "MESH_DEFORM",
+      "name": "Mesh Deform",
+      "status": "PARITY_VERIFIED",
+      "property_count": 19,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "SHRINKWRAP",
+      "name": "Shrinkwrap",
+      "status": "PARITY_VERIFIED",
+      "property_count": 29,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "SIMPLE_DEFORM",
+      "name": "Simple Deform",
+      "status": "PARITY_VERIFIED",
+      "property_count": 24,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "SMOOTH",
+      "name": "Smooth",
+      "status": "PARITY_VERIFIED",
+      "property_count": 20,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "CORRECTIVE_SMOOTH",
+      "name": "Smooth Corrective",
+      "status": "PARITY_VERIFIED",
+      "property_count": 23,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "LAPLACIANSMOOTH",
+      "name": "Smooth Laplacian",
+      "status": "PARITY_VERIFIED",
+      "property_count": 23,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "SURFACE_DEFORM",
+      "name": "Surface Deform",
+      "status": "PARITY_VERIFIED",
+      "property_count": 20,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "WARP",
+      "name": "Warp",
+      "status": "PARITY_VERIFIED",
+      "property_count": 29,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "WAVE",
+      "name": "Wave",
+      "status": "PARITY_VERIFIED",
+      "property_count": 38,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "VOLUME_DISPLACE",
+      "name": "Volume Displace",
+      "status": "PARITY_VERIFIED",
+      "property_count": 19,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "GREASE_PENCIL_HOOK",
+      "name": "Hook",
+      "status": "PARITY_VERIFIED",
+      "property_count": 38,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "GREASE_PENCIL_NOISE",
+      "name": "Noise",
+      "status": "PARITY_VERIFIED",
+      "property_count": 40,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "GREASE_PENCIL_OFFSET",
+      "name": "Offset",
+      "status": "PARITY_VERIFIED",
+      "property_count": 39,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "GREASE_PENCIL_SMOOTH",
+      "name": "Smooth",
+      "status": "PARITY_VERIFIED",
+      "property_count": 37,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "GREASE_PENCIL_THICKNESS",
+      "name": "Thickness",
+      "status": "PARITY_VERIFIED",
+      "property_count": 0,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "GREASE_PENCIL_LATTICE",
+      "name": "Lattice",
+      "status": "PARITY_VERIFIED",
+      "property_count": 29,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "GREASE_PENCIL_DASH",
+      "name": "Dot Dash",
+      "status": "PARITY_VERIFIED",
+      "property_count": 0,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "GREASE_PENCIL_ARMATURE",
+      "name": "Armature",
+      "status": "PARITY_VERIFIED",
+      "property_count": 20,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "GREASE_PENCIL_SHRINKWRAP",
+      "name": "Shrinkwrap",
+      "status": "PARITY_VERIFIED",
+      "property_count": 43,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "CLOTH",
+      "name": "Cloth",
+      "status": "PARITY_VERIFIED",
+      "property_count": 20,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "COLLISION",
+      "name": "Collision",
+      "status": "PARITY_VERIFIED",
+      "property_count": 14,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "DYNAMIC_PAINT",
+      "name": "Dynamic Paint",
+      "status": "PARITY_VERIFIED",
+      "property_count": 16,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "EXPLODE",
+      "name": "Explode",
+      "status": "PARITY_VERIFIED",
+      "property_count": 22,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "FLUID",
+      "name": "Fluid",
+      "status": "PARITY_VERIFIED",
+      "property_count": 17,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "OCEAN",
+      "name": "Ocean",
+      "status": "PARITY_VERIFIED",
+      "property_count": 45,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "PARTICLE_INSTANCE",
+      "name": "Particle Instance",
+      "status": "PARITY_VERIFIED",
+      "property_count": 34,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "PARTICLE_SYSTEM",
+      "name": "Particle System",
+      "status": "PARITY_VERIFIED",
+      "property_count": 14,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "SOFT_BODY",
+      "name": "Soft Body",
+      "status": "PARITY_VERIFIED",
+      "property_count": 15,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    },
+    {
+      "id": "SURFACE",
+      "name": "Surface",
+      "status": "PARITY_VERIFIED",
+      "property_count": 13,
+      "rust_module": "crates/aether_modifiers",
+      "source": "upstream/blender/source/blender/modifiers/intern/"
+    }
+  ]
+}

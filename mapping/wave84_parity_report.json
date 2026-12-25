@@ -1,0 +1,323 @@
+{
+  "wave": 84,
+  "blender": "5.2.2 LTS d13f752e3b9c",
+  "passed": 13,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "mcp_saved_scene",
+      "passed": true,
+      "observed": [
+        [
+          "Block",
+          [
+            1.0,
+            2.0,
+            3.0
+          ],
+          8
+        ],
+        [
+          "Other",
+          [
+            -2.0,
+            0.0,
+            0.0
+          ],
+          8
+        ]
+      ]
+    },
+    {
+      "name": "inflate_y",
+      "passed": true,
+      "observed": {
+        "vertices": 482,
+        "changed": 30,
+        "max_position_error": 5.5900545969933546e-08,
+        "max_mask_error": 0.0
+      }
+    },
+    {
+      "name": "inflate_z_masked",
+      "passed": true,
+      "observed": {
+        "vertices": 482,
+        "changed": 25,
+        "max_position_error": 5.18851372977025e-08,
+        "max_mask_error": 0.0
+      }
+    },
+    {
+      "name": "draw_masked",
+      "passed": true,
+      "observed": {
+        "vertices": 289,
+        "changed": 20,
+        "max_position_error": 3.725290298461914e-09,
+        "max_mask_error": 0.0
+      }
+    },
+    {
+      "name": "mask_partial",
+      "passed": true,
+      "observed": {
+        "vertices": 289,
+        "changed": 20,
+        "max_position_error": 0.0,
+        "max_mask_error": 1.4901161193847656e-08
+      }
+    },
+    {
+      "name": "usdc_trs",
+      "passed": true,
+      "observed": {
+        "matrix_errors": [
+          0.0,
+          1.1920928955078125e-07,
+          1.1920928955078125e-07,
+          2.384185791015625e-07,
+          1.1920928955078125e-07
+        ]
+      }
+    },
+    {
+      "name": "ogawa_topology",
+      "passed": true,
+      "observed": [
+        [
+          8,
+          6
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          8,
+          6
+        ]
+      ]
+    },
+    {
+      "name": "ogawa_uv",
+      "passed": true,
+      "observed": [
+        [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.25
+          ],
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.75
+          ]
+        ],
+        [
+          [
+            0.25,
+            0.0
+          ],
+          [
+            0.25,
+            0.25
+          ],
+          [
+            0.25,
+            0.5
+          ]
+        ],
+        [
+          [
+            0.5,
+            0.0
+          ],
+          [
+            0.5,
+            0.25
+          ],
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.75
+          ]
+        ],
+        [
+          [
+            0.25,
+            0.0
+          ],
+          [
+            0.25,
+            0.25
+          ],
+          [
+            0.25,
+            0.5
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.25
+          ],
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.75
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "volume_surface",
+      "passed": true,
+      "observed": {
+        "blender": [
+          [
+            642,
+            640
+          ],
+          [
+            -8.5,
+            -0.5,
+            -0.5
+          ],
+          [
+            7.5,
+            7.5,
+            7.5
+          ],
+          585.1663621068001,
+          993.8749998975514
+        ],
+        "rust": [
+          [
+            642,
+            640
+          ],
+          [
+            -8.5,
+            -0.5,
+            -0.5
+          ],
+          [
+            7.5,
+            7.5,
+            7.5
+          ],
+          585.1663603901152,
+          993.875
+        ]
+      }
+    },
+    {
+      "name": "openvdb_signed_roots",
+      "passed": true,
+      "observed": [
+        [
+          -8.5,
+          7.5
+        ],
+        [
+          -0.5,
+          7.5
+        ],
+        [
+          -0.5,
+          7.5
+        ]
+      ]
+    },
+    {
+      "name": "blend_scene",
+      "passed": true,
+      "observed": [
+        [
+          "Balle",
+          114,
+          128
+        ],
+        [
+          "Bloc",
+          8,
+          6
+        ]
+      ]
+    },
+    {
+      "name": "blend_packed",
+      "passed": true,
+      "observed": [
+        [
+          "Balle",
+          114,
+          128
+        ],
+        [
+          "Bloc",
+          8,
+          6
+        ]
+      ]
+    },
+    {
+      "name": "text_navigation",
+      "passed": true,
+      "observed": {
+        "rust": [
+          "",
+          "\u00e9t\u00e9\nMonde",
+          "\u00e9t\u00e9\nMonde",
+          "\u00e9t\u00e9\nMonde",
+          "\u00e9t\u00e9\nMonde",
+          "\u00e9t\u00e9\nMonde",
+          "\u00e9toile\nMonde",
+          "\u00e9toile\nMonde",
+          "\u00e9toile\nMonde",
+          "\u00e9toile\nMonde",
+          "\u00e9toile\nRonde"
+        ],
+        "blender": [
+          "",
+          "\u00e9t\u00e9\nMonde",
+          "\u00e9t\u00e9\nMonde",
+          "\u00e9t\u00e9\nMonde",
+          "\u00e9t\u00e9\nMonde",
+          "\u00e9t\u00e9\nMonde",
+          "\u00e9toile\nMonde",
+          "\u00e9toile\nMonde",
+          "\u00e9toile\nMonde",
+          "\u00e9toile\nMonde",
+          "\u00e9toile\nRonde"
+        ]
+      }
+    }
+  ]
+}

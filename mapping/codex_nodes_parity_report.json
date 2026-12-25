@@ -1,0 +1,108 @@
+{
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "passed": 20,
+  "failed": 0,
+  "cases": {
+    "Proximity": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06
+    },
+    "SampleNearestSurface": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06
+    },
+    "Raycast": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06
+    },
+    "AttributeStatistic": {
+      "pass": true,
+      "max_abs_error": 6.181994338660957e-08,
+      "tolerance": 1e-06
+    },
+    "CaptureAttribute": {
+      "pass": true,
+      "max_abs_error": 0,
+      "tolerance": 1e-06
+    },
+    "SeparateGeometry": {
+      "pass": true,
+      "max_abs_error": 0,
+      "tolerance": 1e-06
+    },
+    "JoinGeometry": {
+      "pass": true,
+      "max_abs_error": 0,
+      "tolerance": 1e-06
+    },
+    "Triangulate": {
+      "pass": true,
+      "max_abs_error": 0,
+      "tolerance": 1e-06
+    },
+    "SubdivisionSurface": {
+      "pass": true,
+      "max_abs_error": 3.3113691455533e-08,
+      "tolerance": 1e-06
+    },
+    "MeshBoolean": {
+      "pass": true,
+      "max_abs_error": 0,
+      "tolerance": 1e-06
+    },
+    "MeshToCurve": {
+      "pass": true,
+      "max_abs_error": 0,
+      "tolerance": 1e-06
+    },
+    "CurveToMesh": {
+      "pass": true,
+      "max_abs_error": 2.185569415867705e-08,
+      "tolerance": 1e-06
+    },
+    "CurveToPoints": {
+      "pass": true,
+      "max_abs_error": 0,
+      "tolerance": 1e-06
+    },
+    "Bezier": {
+      "pass": true,
+      "max_abs_error": 3.3996723303175713e-07,
+      "tolerance": 1e-06
+    },
+    "NURBS": {
+      "pass": true,
+      "max_abs_error": 1.4771585876705018e-07,
+      "tolerance": 1e-06
+    },
+    "DistributePointsOnFaces": {
+      "pass": true,
+      "max_abs_error": 1.4901161193847656e-08,
+      "tolerance": 1e-06
+    },
+    "DistributePointsInVolume": {
+      "pass": true,
+      "max_abs_error": 0,
+      "tolerance": 1e-06
+    },
+    "Repeat": {
+      "pass": true,
+      "max_abs_error": 0,
+      "tolerance": 1e-06
+    },
+    "Simulation": {
+      "pass": true,
+      "max_abs_error": 0,
+      "tolerance": 1e-06
+    },
+    "ForeachGeometryElementOutput": {
+      "pass": true,
+      "max_abs_error": 0,
+      "tolerance": 1e-06
+    }
+  }
+}

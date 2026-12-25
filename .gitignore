@@ -1,0 +1,6 @@
+target/
+upstream/blender/
+tests/*.aether.json
+tests/*.blend
+*.tmp
+mapping/blender_runtime_introspection.json

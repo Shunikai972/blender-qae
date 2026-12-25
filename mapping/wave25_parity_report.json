@@ -1,0 +1,47 @@
+{
+  "blender_version": "5.2.2 LTS",
+  "passed": 10,
+  "failed": 0,
+  "cases": {
+    "gp_lattice_bspline": {
+      "status": "PASS",
+      "detail": "delta=1.766e-07 bl=[1.0787038803100586, 0.5, 0.5] ru=[1.0787037037037037, 0.5, 0.5]"
+    },
+    "gp_time_shift": {
+      "status": "PASS",
+      "detail": "delta=0.000e+00 bl=[0.0, 0.0, 5.0] ru=[0.0, 0.0, 5.0]"
+    },
+    "nodes_set_position": {
+      "status": "PASS",
+      "detail": "delta=0.000e+00 bl=[1.0, 2.0, 3.0] ru=[1.0, 2.0, 3.0]"
+    },
+    "remesh_voxel_bbox": {
+      "status": "PASS",
+      "detail": "d_bbox=0.0000 bl_v=152 ru_v=56 ru_min=[-1.0, -1.0, -1.0] ru_max=[1.0, 1.0, 1.0]"
+    },
+    "mesh_deform_cage": {
+      "status": "PASS",
+      "detail": "delta=0.000e+00 bl=2.0 ru=2.0"
+    },
+    "mesh_cache_interp": {
+      "status": "PASS",
+      "detail": "ru_cx=1.0"
+    },
+    "mesh_seq_cache_sel": {
+      "status": "PASS",
+      "detail": "ru_c=[1.0, 2.0, 3.0]"
+    },
+    "particle_instance_geom": {
+      "status": "PASS",
+      "detail": "v=32 f=24"
+    },
+    "surface_collision_push": {
+      "status": "PASS",
+      "detail": "pt=[1.05, 0.0, 0.0]"
+    },
+    "collision_push_cube": {
+      "status": "PASS",
+      "detail": "pt=[1.05, 0.0, 0.0]"
+    }
+  }
+}

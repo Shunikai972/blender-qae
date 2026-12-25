@@ -1,0 +1,117 @@
+{
+  "wave": 60,
+  "passed": 8,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "geometry_exact_mesh_bevel",
+      "passed": true,
+      "d_area": 0.0015982937111402862,
+      "d_area_rel": 7.582810580910079e-05,
+      "d_vol": 6.346523129252546e-08,
+      "bl": {
+        "v": 56,
+        "e": 108,
+        "f": 54,
+        "area": 21.077853575348854,
+        "vol": 7.594787388212256,
+        "min": [
+          -1.0,
+          -1.0,
+          -1.0
+        ],
+        "max": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "boundary": 0,
+        "non_manifold": 0,
+        "euler": 2,
+        "vmin": 3,
+        "vmax": 4
+      },
+      "ru": {
+        "area": 21.079451869059994,
+        "e": 108,
+        "f": 54,
+        "max": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "min": [
+          -1.0,
+          -1.0,
+          -1.0
+        ],
+        "v": 56,
+        "vol": 7.594787324747025
+      }
+    },
+    {
+      "name": "geometry_topology_graph",
+      "passed": true
+    },
+    {
+      "name": "geometry_spatial_bvh",
+      "passed": true,
+      "max_ray_delta": 4.440892098500626e-16,
+      "max_nearest_delta": 8.881784197001252e-16
+    },
+    {
+      "name": "compositor_image_ops",
+      "passed": true,
+      "max_delta": 1.1920928910669204e-08
+    },
+    {
+      "name": "materials_shader_graph",
+      "passed": true,
+      "max_delta": 9.660720778903453e-09
+    },
+    {
+      "name": "nodes_dag_geometry_subdiv_move",
+      "passed": true,
+      "max_bbox_delta": 9.56617756120437e-08,
+      "bl": {
+        "v": 26,
+        "f": 24,
+        "min": [
+          0.16049373149871826,
+          1.1604937314987183,
+          2.160493850708008
+        ],
+        "max": [
+          1.8395062685012817,
+          2.839506149291992,
+          3.839506149291992
+        ]
+      },
+      "ru": {
+        "f": 24,
+        "max": [
+          1.8395061728395061,
+          2.8395061728395063,
+          3.8395061728395063
+        ],
+        "min": [
+          0.16049382716049387,
+          1.1604938271604939,
+          2.1604938271604937
+        ],
+        "v": 26
+      }
+    },
+    {
+      "name": "nodes_category_function_math",
+      "passed": true,
+      "max_delta": 0.0
+    },
+    {
+      "name": "rna_registry_codegen_live",
+      "passed": true,
+      "matched": 100,
+      "checked": 100
+    }
+  ]
+}

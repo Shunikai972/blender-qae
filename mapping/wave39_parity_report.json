@@ -1,0 +1,11 @@
+{
+  "blender_version": "5.2.2 LTS",
+  "passed": 1,
+  "failed": 0,
+  "cases": {
+    "mdd_mesh_cache_interp": {
+      "status": "PASS",
+      "detail": "max_vertex_delta=0.000e+00 bytes=308 bl_v0=[0.0, -1.5, -1.25]"
+    }
+  }
+}

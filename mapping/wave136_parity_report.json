@@ -1,0 +1,50 @@
+{
+  "wave": 136,
+  "blender": "5.2.2 LTS d13f752e3b9c",
+  "passed": 4,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "bvh_blender_to_aether_to_blender_roundtrip",
+      "passed": true,
+      "observed": {
+        "aether_bones": 2,
+        "aether_frames": 5,
+        "blender_reimport": {
+          "bones": 2,
+          "names": [
+            "Hips",
+            "Spine"
+          ],
+          "has_action": true
+        }
+      }
+    },
+    {
+      "name": "svg_path_curve_import_geometry",
+      "passed": true,
+      "observed": {
+        "svg_verts": 6,
+        "svg_edges": 6
+      }
+    },
+    {
+      "name": "uv_mark_seam_and_pack_islands",
+      "passed": true,
+      "observed": {
+        "uv_islands": 1
+      }
+    },
+    {
+      "name": "rigidbody_bake_to_keyframes_ballistic",
+      "passed": true,
+      "observed": {
+        "z_f13": 3.7737499999999997,
+        "exp_f13": 3.7737499999999997,
+        "z_f25": 0.09499999999999975,
+        "exp_f25": 0.09499999999999975,
+        "max_err": 0.0
+      }
+    }
+  ]
+}

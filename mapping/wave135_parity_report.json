@@ -1,0 +1,54 @@
+{
+  "wave": 135,
+  "blender": "5.2.2 LTS d13f752e3b9c",
+  "passed": 3,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "blentranslation_real_blender_522_mo_fr",
+      "passed": true,
+      "observed": {
+        "mo_count": 39341,
+        "rust": {
+          "Mesh": "Maillage",
+          "Render": "Rendu",
+          "Scene": "Sc\u00e8ne",
+          "Save": "Enregistrer"
+        },
+        "gettext": {
+          "Mesh": "Maillage",
+          "Render": "Rendu",
+          "Scene": "Sc\u00e8ne",
+          "Save": "Enregistrer"
+        }
+      }
+    },
+    {
+      "name": "datatoc_ocio_real_filmic_desat_33_cube",
+      "passed": true,
+      "observed": {
+        "lut_size": 33,
+        "mid_err": 0.0,
+        "hi_err": 6.000000007944095e-08,
+        "mid": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "hi": [
+          0.9,
+          0.78946817,
+          0.78940034
+        ]
+      }
+    },
+    {
+      "name": "wave134_rigidbody_volume_mass_reference",
+      "passed": true,
+      "observed": {
+        "cube_vol": 7.999999999999999,
+        "mass_500": 3999.9999999999995
+      }
+    }
+  ]
+}

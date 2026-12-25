@@ -1,0 +1,104 @@
+{
+  "wave": 138,
+  "blender": "5.2.2 LTS d13f752e3b9c",
+  "passed": 7,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "asset_system_real_blender_cats_txt",
+      "passed": true,
+      "observed": {
+        "entries": 63,
+        "ref": 63,
+        "brushes": 31
+      }
+    },
+    {
+      "name": "blendthumb_test_block_roundtrip",
+      "passed": true,
+      "observed": {
+        "w": 4,
+        "h": 4,
+        "exact": true
+      }
+    },
+    {
+      "name": "blenfont_real_sfnt_ttf_metrics",
+      "passed": true,
+      "observed": {
+        "rust": {
+          "advances_len": 2638,
+          "ascender": 1521,
+          "descender": -527,
+          "line_gap": 350,
+          "line_height_16": 18.734375,
+          "units_per_em": 2048,
+          "wrapped": [
+            "aether blender",
+            "parity engine",
+            "test"
+          ]
+        },
+        "py_ref": {
+          "units_per_em": 2048,
+          "ascender": 1521,
+          "descender": -527,
+          "line_gap": 350,
+          "advances_len": 2638
+        }
+      }
+    },
+    {
+      "name": "cpucheck_host_simd_detection",
+      "passed": true,
+      "observed": {
+        "arch": "x86_64",
+        "avx2": true,
+        "cores": 12,
+        "simd_w": 8
+      }
+    },
+    {
+      "name": "freestyle_3d_cube_silhouette_crease_edges",
+      "passed": true,
+      "observed": {
+        "visible": 9,
+        "all": 12,
+        "sample": [
+          [
+            170.1746344460159,
+            335.2803784848305
+          ],
+          [
+            320.0,
+            449.508559509258
+          ]
+        ]
+      }
+    },
+    {
+      "name": "ikplugin_2bone_fabrik_vs_blender_ik",
+      "passed": true,
+      "observed": {
+        "aether_tip": [
+          1.0,
+          0.0,
+          1.0
+        ],
+        "blender_tail": [
+          1.0000383853912354,
+          4.791030107907136e-21,
+          1.000020980834961
+        ],
+        "max_err": 3.838539123535156e-05
+      }
+    },
+    {
+      "name": "shader_fx_blur_glow_colorize_exact",
+      "passed": true,
+      "observed": {
+        "max_err": 4.9591064366083515e-08
+      }
+    }
+  ]
+}

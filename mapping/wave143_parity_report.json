@@ -1,0 +1,77 @@
+{
+  "wave": 143,
+  "blender": "5.2.2 LTS d13f752e3b9c",
+  "passed": 4,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "gp_layers_and_simplify_fixed_step1",
+      "passed": true,
+      "max_error": 0.0,
+      "tolerance": 1e-06,
+      "observed": {
+        "aether": {
+          "layers": 2,
+          "pts": 3,
+          "col": [
+            0.75,
+            0.5,
+            0.25,
+            1.0
+          ]
+        },
+        "blender": {
+          "layers": 2,
+          "pts": 3,
+          "col": [
+            0.75,
+            0.5,
+            0.25,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "sequencer_strip_range_and_modifier",
+      "passed": true,
+      "observed": {
+        "aether": {
+          "range": [
+            5,
+            25
+          ],
+          "mods": [
+            "COLOR_BALANCE"
+          ],
+          "text": "AETHER"
+        },
+        "blender": {
+          "range": [
+            5,
+            25
+          ],
+          "mods": [
+            "COLOR_BALANCE"
+          ]
+        }
+      }
+    },
+    {
+      "name": "object_lineart_cube_all_creases",
+      "passed": true,
+      "observed": {
+        "aether_edges": 12,
+        "blender_cube_edges": 12
+      }
+    },
+    {
+      "name": "paint_vert_select_linked_cube",
+      "passed": true,
+      "observed": {
+        "aether_verts": 8,
+        "blender_cube_verts": 8
+      }
+    }
+  ]
+}

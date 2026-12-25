@@ -1,0 +1,82 @@
+{
+  "wave": 71,
+  "passed": 4,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "openvdb_multi_leaf_16x16x16_blender",
+      "passed": true,
+      "bytes": 174650,
+      "verts": 530,
+      "faces": 528,
+      "center": [
+        1.875,
+        1.875,
+        1.875
+      ]
+    },
+    {
+      "name": "fbx_binary_animated_keyframes_blender",
+      "passed": true,
+      "bytes": 3818,
+      "fps": 24,
+      "locs": {
+        "1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "13": [
+          2.0,
+          0.0,
+          0.0
+        ],
+        "25": [
+          2.0,
+          3.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "name": "alembic_ogawa_multi_mesh_uv_normals",
+      "passed": true,
+      "meshes": [
+        {
+          "faces": 6,
+          "name": "Cube",
+          "normals": 8,
+          "uv_layers": 1,
+          "verts": 8
+        },
+        {
+          "faces": 48,
+          "name": "Sphere",
+          "normals": 42,
+          "uv_layers": 1,
+          "verts": 42
+        }
+      ]
+    },
+    {
+      "name": "exr_zip_and_multilayer_type_blender",
+      "passed": true,
+      "exr_zip": {
+        "size": [
+          32,
+          32
+        ],
+        "channels": 4,
+        "is_float": true,
+        "format": "OPEN_EXR"
+      },
+      "exr_multilayer": {
+        "type": "MULTILAYER",
+        "size": [
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

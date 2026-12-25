@@ -1,0 +1,65 @@
+{
+  "operators": {
+    "total": 2499,
+    "routed": 2439,
+    "described_native": 2201,
+    "implemented_and_tested": 2176,
+    "implemented_sandboxed_bpy": 25,
+    "unverified": 0,
+    "refused": 238,
+    "missing": 60,
+    "fully_routed_modules": 65,
+    "modules": 77
+  },
+  "nodes": {
+    "total": 564,
+    "behavior_counts": {
+      "explicit_context_compute": 20,
+      "real_compute": 544
+    }
+  },
+  "features": {
+    "PARITY_VERIFIED": 160,
+    "TESTED": 40,
+    "IMPLEMENTED": 0,
+    "BLOCKED": 0,
+    "DISCOVERED": 0
+  },
+  "subsystems_decomposed": "34/34 in mapping/subsystem_decomposition.json (34/34 linked to differential reports)",
+  "environment_blocked": [],
+  "bridge_status": "blender.inspect_blend defaults to pure-Rust aether_dna; blender_adapter/aether_bridge.py retained ONLY for explicit opt-in comparison (blender.compare_cube_bevel, or blender.inspect_blend with use_blender_bridge=true)",
+  "clean_rebuild": {
+    "target_dir": "target/clean_verify",
+    "cargo_default_passed": 193,
+    "cargo_all_features_passed": 208,
+    "blocks": 65,
+    "warnings": 0,
+    "failed": 0,
+    "demo_volume_delta_m3": 4.959106014723602e-8,
+    "demo_area_delta_m2": 1.8196156403860186e-7,
+    "viewport_check": "Vulkan OK, UV/HDRI/shadows/FaceId/WorldPos/pick_face/interactive/EEVEE-SSGI-SSR OK, deterministic reset, rejected requests",
+    "inspect_blend_sdna_structs": 993,
+    "blender_build_verified": true
+  },
+  "highest_priority_next": [
+    "238 refused modal/GUI/viewport/drag/box/circle/lasso/XR/movie/external-edit operators + 60 unrouted OS/network/marketplace/installer/eyedropper/drag-and-drop/scroll IDs",
+    "Cycles multi-bounce MIS and Sheen Tint sub-lobe",
+    "EEVEE Next multi-pass volumetrics and temporal denoise in live UI",
+    "Blosc2 / OpenVDB v3 codec support (Blender 5.2.2 LTS itself uses Blosc1, verified on ref_smoke_522.vdb in W162)"
+  ],
+  "build_report": "mapping/blender_build.json",
+  "aether_specific_tested": [
+    "core.persistent_ids",
+    "geometry.ir",
+    "semantics.scene_graph",
+    "mcp.server_stdio_http",
+    "compat.bpy_safe_parser",
+    "ui.ai_supervision_panel"
+  ],
+  "validation": "docs/VALIDATION_WAVE166.md",
+  "cumulative_reports": {
+    "reports": 80,
+    "passed": 471,
+    "failed": 0
+  }
+}

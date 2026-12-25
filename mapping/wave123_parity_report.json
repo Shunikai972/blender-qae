@@ -1,0 +1,74 @@
+{
+  "wave": 123,
+  "blender_version": "5.2.2 LTS",
+  "blender_commit": "d13f752e3b9c4f8c261cda552b1021f8bcc0382c",
+  "total": 4,
+  "passed": 4,
+  "failed": 0,
+  "cases": [
+    {
+      "name": "gpu_pathtrace_uv_quadrant_tl_vs_cycles",
+      "aether_chroma": [
+        0.6892,
+        0.1378,
+        0.173
+      ],
+      "blender_chroma": [
+        0.75,
+        0.117,
+        0.133
+      ],
+      "max_chroma_err": 0.0608,
+      "tolerance": 0.15,
+      "passed": true
+    },
+    {
+      "name": "gpu_pathtrace_uv_quadrant_tr_vs_cycles",
+      "aether_chroma": [
+        0.1205,
+        0.6986,
+        0.1808
+      ],
+      "blender_chroma": [
+        0.1047,
+        0.7644,
+        0.1309
+      ],
+      "max_chroma_err": 0.0658,
+      "tolerance": 0.15,
+      "passed": true
+    },
+    {
+      "name": "gpu_pathtrace_uv_quadrant_bl_vs_cycles",
+      "aether_chroma": [
+        0.1226,
+        0.1826,
+        0.6948
+      ],
+      "blender_chroma": [
+        0.0889,
+        0.1244,
+        0.7867
+      ],
+      "max_chroma_err": 0.0918,
+      "tolerance": 0.15,
+      "passed": true
+    },
+    {
+      "name": "gpu_pathtrace_uv_quadrant_br_vs_cycles",
+      "aether_chroma": [
+        0.4545,
+        0.4545,
+        0.0909
+      ],
+      "blender_chroma": [
+        0.4548,
+        0.4645,
+        0.0806
+      ],
+      "max_chroma_err": 0.0103,
+      "tolerance": 0.15,
+      "passed": true
+    }
+  ]
+}

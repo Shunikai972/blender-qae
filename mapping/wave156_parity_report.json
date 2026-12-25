@@ -1,0 +1,98 @@
+{
+  "wave": 156,
+  "blender": "5.2.2 LTS d13f752e3b9c",
+  "passed": 4,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "cycles_vulkan_volume_scatter_transmittance",
+      "passed": true,
+      "max_err": 0.023029384775695827,
+      "blender": [
+        0.4712141752243042,
+        0.4712141752243042,
+        0.4712141752243042
+      ],
+      "aether": [
+        0.49424356,
+        0.49424356,
+        0.49424356
+      ]
+    },
+    {
+      "name": "cycles_vulkan_bsdf_refraction_ior15",
+      "passed": true,
+      "max_err": 0.0,
+      "blender": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "aether": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "cycles_vulkan_bsdf_glass_ior15",
+      "passed": true,
+      "max_err": 0.015625,
+      "blender": [
+        0.921875,
+        0.921875,
+        0.921875
+      ],
+      "aether": [
+        0.90625,
+        0.90625,
+        0.90625
+      ]
+    },
+    {
+      "name": "alembic_ogawa_nurbs_curve_weights",
+      "passed": true,
+      "observed": {
+        "mesh_seqs": 0,
+        "mesh_frames": 0,
+        "mesh_max_xs": [],
+        "curve_seqs": 1,
+        "curve_nverts": [
+          4
+        ],
+        "curve_pts": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            2.0,
+            0.0
+          ],
+          [
+            2.0,
+            1.0,
+            1.0
+          ],
+          [
+            3.0,
+            0.0,
+            2.0
+          ]
+        ],
+        "curve_orders": [
+          3
+        ],
+        "curve_knots": [],
+        "curve_weights": [
+          1.0,
+          2.5,
+          0.5,
+          1.0
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "wave": 78,
+  "passed": 3,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "geometry_convex_hull_3d_blender",
+      "passed": true,
+      "d_vol": 0.0,
+      "d_area": 0.0,
+      "hull_v": 8
+    },
+    {
+      "name": "nodes_category_internal_reroute_parity",
+      "passed": true,
+      "value": 42.5,
+      "blender": 42.5
+    },
+    {
+      "name": "nodes_category_general_group_parity",
+      "passed": true,
+      "value": 42.5,
+      "blender": 42.5
+    }
+  ]
+}

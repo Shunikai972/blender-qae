@@ -1,0 +1,13 @@
+{
+  "wave": 150,
+  "blender": "5.2.2 LTS d13f752e3b9c",
+  "passed": 1,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "usdc_vt_dictionary_nested_decode",
+      "passed": true,
+      "observed": "{\"/World:customData\": {\"author\": String(\"AETHER\"), \"nested\": Dict({\"flag\": Bool(true)}), \"version\": Int(5), \"weight\": Double(0.75)}}"
+    }
+  ]
+}

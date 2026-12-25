@@ -1,0 +1,15 @@
+{
+  "blender_version": "5.2.2 LTS",
+  "passed": 2,
+  "failed": 0,
+  "cases": {
+    "laplaciandeform_mid_z": {
+      "status": "PASS",
+      "detail": "max_delta=0.000e+00 bl=[0.5, 0.5] ru=[0.5, 0.5]"
+    },
+    "particle_system_ballistic": {
+      "status": "PASS",
+      "detail": "max_delta=2.462e-09 bl=(0.00000,-0.00785,-0.12557) ru=(0.00000,-0.00785,-0.12557)"
+    }
+  }
+}

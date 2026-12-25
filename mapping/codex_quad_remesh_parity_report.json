@@ -1,0 +1,176 @@
+{
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "passed": 3,
+  "failed": 0,
+  "cases": {
+    "cube": {
+      "target": 216,
+      "source": {
+        "vertices": 8,
+        "faces": 6,
+        "edges": 12,
+        "quads": 6,
+        "area": 24.0,
+        "volume": 8.0,
+        "non_manifold": 0,
+        "euler": 2,
+        "mean_aspect": 1.0,
+        "max_aspect": 1.0,
+        "samples": 32
+      },
+      "rust": {
+        "vertices": 218,
+        "faces": 216,
+        "edges": 432,
+        "quads": 216,
+        "area": 23.999999787658407,
+        "volume": 8.000000000000005,
+        "non_manifold": 0,
+        "euler": 2,
+        "mean_aspect": 1.000000044703487,
+        "max_aspect": 1.0000001005828458,
+        "samples": 1082,
+        "sampled_hausdorff_to_source": 2.327635826304686e-07,
+        "target_delta": 0
+      },
+      "blender": {
+        "vertices": 218,
+        "faces": 216,
+        "edges": 432,
+        "quads": 216,
+        "area": 23.996435736565424,
+        "volume": 7.99946488437793,
+        "non_manifold": 0,
+        "euler": 2,
+        "mean_aspect": 1.0037797479140922,
+        "max_aspect": 1.0196655717004943,
+        "samples": 1082,
+        "sampled_hausdorff_to_source": 0.0021410733461380005,
+        "target_delta": 0
+      },
+      "absolute_delta": {
+        "area": 0.003564051092983078,
+        "volume": 0.0005351156220756437,
+        "faces": 0,
+        "mean_aspect": 0.0037797032106052786,
+        "max_aspect": 0.019665471117648492,
+        "non_manifold": 0
+      },
+      "sampled_hausdorff_between_results": 0.0021410733461380005,
+      "pass": true
+    },
+    "icosphere": {
+      "target": 960,
+      "source": {
+        "vertices": 42,
+        "faces": 80,
+        "edges": 120,
+        "quads": 0,
+        "area": 11.665931100423764,
+        "volume": 3.658712076770266,
+        "non_manifold": 0,
+        "euler": 2,
+        "mean_aspect": null,
+        "max_aspect": null,
+        "samples": 242
+      },
+      "rust": {
+        "vertices": 962,
+        "faces": 960,
+        "edges": 1920,
+        "quads": 960,
+        "area": 11.653661940589316,
+        "volume": 3.655356178455523,
+        "non_manifold": 0,
+        "euler": 2,
+        "mean_aspect": 1.442190659035609,
+        "max_aspect": 1.75854813178426,
+        "samples": 4802,
+        "sampled_hausdorff_to_source": 0.002485713455826044,
+        "target_delta": 0
+      },
+      "blender": {
+        "vertices": 963,
+        "faces": 961,
+        "edges": 1922,
+        "quads": 961,
+        "area": 11.587242892836985,
+        "volume": 3.637485740024205,
+        "non_manifold": 0,
+        "euler": 2,
+        "mean_aspect": 1.1661032202421875,
+        "max_aspect": 1.8370491663941542,
+        "samples": 4807,
+        "sampled_hausdorff_to_source": 0.02924426458775997,
+        "target_delta": 1
+      },
+      "absolute_delta": {
+        "area": 0.06641904775233165,
+        "volume": 0.017870438431318192,
+        "faces": 1,
+        "mean_aspect": 0.27608743879342157,
+        "max_aspect": 0.07850103460989422,
+        "non_manifold": 0
+      },
+      "sampled_hausdorff_between_results": 0.02924426458775997,
+      "pass": true
+    },
+    "torus": {
+      "target": 768,
+      "source": {
+        "vertices": 192,
+        "faces": 192,
+        "edges": 384,
+        "quads": 192,
+        "area": 28.805277111017613,
+        "volume": 6.888301719751003,
+        "non_manifold": 0,
+        "euler": 0,
+        "mean_aspect": 2.386941981915953,
+        "max_aspect": 3.01508764156274,
+        "samples": 960
+      },
+      "rust": {
+        "vertices": 768,
+        "faces": 768,
+        "edges": 1536,
+        "quads": 768,
+        "area": 28.763689465456057,
+        "volume": 6.871332099763159,
+        "non_manifold": 0,
+        "euler": 0,
+        "mean_aspect": 1.9842146531407812,
+        "max_aspect": 2.7257100460620545,
+        "samples": 3840,
+        "sampled_hausdorff_to_source": 0.006041339598596096,
+        "target_delta": 0
+      },
+      "blender": {
+        "vertices": 774,
+        "faces": 774,
+        "edges": 1548,
+        "quads": 774,
+        "area": 28.358887245376405,
+        "volume": 6.736009370632917,
+        "non_manifold": 0,
+        "euler": 0,
+        "mean_aspect": 1.2416817319416524,
+        "max_aspect": 2.252284100858347,
+        "samples": 3870,
+        "sampled_hausdorff_to_source": 0.0502072349190712,
+        "target_delta": 6
+      },
+      "absolute_delta": {
+        "area": 0.4048022200796524,
+        "volume": 0.1353227291302419,
+        "faces": 6,
+        "mean_aspect": 0.7425329211991287,
+        "max_aspect": 0.4734259452037075,
+        "non_manifold": 0
+      },
+      "sampled_hausdorff_between_results": 0.0502072349190712,
+      "pass": true
+    }
+  }
+}

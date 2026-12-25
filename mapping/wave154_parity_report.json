@@ -1,0 +1,63 @@
+{
+  "wave": 154,
+  "blender": "5.2.2 LTS d13f752e3b9c",
+  "passed": 2,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "alembic_ogawa_polymesh_5frame_shapekey_sequence",
+      "passed": true,
+      "observed": {
+        "mesh_seqs": 1,
+        "mesh_frames": 5,
+        "mesh_max_xs": [
+          1.0,
+          1.3125,
+          2.0,
+          2.6875,
+          3.0
+        ],
+        "curve_seqs": 0,
+        "curve_nverts": [],
+        "curve_pts": [],
+        "curve_orders": [],
+        "curve_knots": [],
+        "curve_weights": []
+      }
+    },
+    {
+      "name": "alembic_ogawa_3d_poly_curve_decode",
+      "passed": true,
+      "max_err": 0.0,
+      "observed": {
+        "mesh_seqs": 0,
+        "mesh_frames": 0,
+        "mesh_max_xs": [],
+        "curve_seqs": 1,
+        "curve_nverts": [
+          3
+        ],
+        "curve_pts": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            2.0,
+            3.0
+          ],
+          [
+            4.0,
+            5.0,
+            6.0
+          ]
+        ],
+        "curve_orders": [],
+        "curve_knots": [],
+        "curve_weights": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "wave": 115,
+  "blender_version": "5.2.2 LTS",
+  "blender_commit": "d13f752e3b9c4f8c261cda552b1021f8bcc0382c",
+  "passed": 2,
+  "failed": 0,
+  "total": 2,
+  "checks": [
+    {
+      "name": "glb_embedded_png_texture_import",
+      "passed": true,
+      "images": [
+        {
+          "is_png": true,
+          "len": 260,
+          "mime": "image/png",
+          "name": "CheckerTex"
+        }
+      ],
+      "materials": [
+        {
+          "base_color_image_index": 0,
+          "name": "TexMat"
+        }
+      ]
+    },
+    {
+      "name": "glb_morph_target_shapekey_import",
+      "passed": true,
+      "shape_keys": [
+        {
+          "max_delta": 0.0,
+          "name": "Basis",
+          "value": 1.0
+        },
+        {
+          "max_delta": 0.75,
+          "name": "StretchZ",
+          "value": 0.4000000059604645
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+[package]
+name = "aether_cinematics"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+aether_core.workspace = true
+aether_math.workspace = true
+aether_render.workspace = true
+
+[dev-dependencies]
+aether_geometry.workspace = true
+aether_materials.workspace = true

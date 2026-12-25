@@ -1,0 +1,49 @@
+{
+  "wave": 119,
+  "blender_version": "5.2.2 LTS",
+  "blender_commit": "d13f752e3b9c4f8c261cda552b1021f8bcc0382c",
+  "total": 3,
+  "passed": 3,
+  "failed": 0,
+  "cases": [
+    {
+      "name": "surface_nets_ambiguous_diagonal_cell_volume_and_topology",
+      "aether": {
+        "verts": 16,
+        "faces": 12,
+        "vol": 0.074074,
+        "theory_vol": 0.074074,
+        "non_manifold": 0
+      },
+      "blender_v2m": {
+        "verts": 544,
+        "faces": 540
+      },
+      "passed": true
+    },
+    {
+      "name": "rigid_two_body_elastic_collision_momentum_and_velocity",
+      "aether": {
+        "va": -2.333333,
+        "vb": 1.666667,
+        "p_err": 0.0
+      },
+      "blender": {
+        "va": 0.0,
+        "vb": 0.0
+      },
+      "theory": {
+        "va": -2.333333,
+        "vb": 1.666667
+      },
+      "passed": true
+    },
+    {
+      "name": "rigid_coulomb_sliding_friction_deceleration",
+      "aether_vx": 1.5475,
+      "theory_vx": 1.5474999999999999,
+      "error": 0.0,
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "wave": 126,
+  "blender": "5.2.2 LTS d13f752e3b9c",
+  "passed": 2,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "usd_variant_round",
+      "passed": true,
+      "observed": {
+        "native": [
+          "round",
+          "Sphere",
+          "/Copy",
+          "/Asset",
+          "prepend",
+          0.0,
+          1.0
+        ],
+        "blender": [
+          "round",
+          "Sphere",
+          "/Copy",
+          "/Asset",
+          "prepend",
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "name": "usd_variant_box",
+      "passed": true,
+      "observed": {
+        "native": [
+          "box",
+          "Cube",
+          "/Copy",
+          "/Asset",
+          "prepend",
+          0.0,
+          1.0
+        ],
+        "blender": [
+          "box",
+          "Cube",
+          "/Copy",
+          "/Asset",
+          "prepend",
+          0.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

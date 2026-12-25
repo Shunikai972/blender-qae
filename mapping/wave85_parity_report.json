@@ -1,0 +1,456 @@
+{
+  "wave": 85,
+  "blender": "5.2.2 LTS d13f752e3b9c",
+  "passed": 12,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "delete_face",
+      "passed": true,
+      "observed": {
+        "blender": {
+          "verts": 8,
+          "edges": 12,
+          "faces": 5,
+          "area": 20.0,
+          "volume": 6.666666666666666,
+          "boundary_edges": 4,
+          "components": 1,
+          "watertight": false
+        },
+        "rust": {
+          "area": 20.0,
+          "boundary_edges": 4,
+          "bounds_max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounds_min": [
+            -1.0,
+            -1.0,
+            -1.0
+          ],
+          "components": 1,
+          "edges": 12,
+          "faces": 5,
+          "verts": 8,
+          "volume": 6.666666666666667,
+          "watertight": false
+        },
+        "d_area": 0.0,
+        "d_vol": 8.881784197001252e-16
+      }
+    },
+    {
+      "name": "delete_only_face",
+      "passed": true,
+      "observed": {
+        "blender": {
+          "verts": 8,
+          "edges": 12,
+          "faces": 5,
+          "area": 20.0,
+          "volume": 6.666666666666666,
+          "boundary_edges": 4,
+          "components": 1,
+          "watertight": false
+        },
+        "rust": {
+          "area": 20.0,
+          "boundary_edges": 4,
+          "bounds_max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounds_min": [
+            -1.0,
+            -1.0,
+            -1.0
+          ],
+          "components": 1,
+          "edges": 12,
+          "faces": 5,
+          "verts": 8,
+          "volume": 6.666666666666667,
+          "watertight": false
+        },
+        "d_area": 0.0,
+        "d_vol": 8.881784197001252e-16
+      }
+    },
+    {
+      "name": "delete_vert",
+      "passed": true,
+      "observed": {
+        "blender": {
+          "verts": 7,
+          "edges": 9,
+          "faces": 3,
+          "area": 12.0,
+          "volume": 4.0,
+          "boundary_edges": 6,
+          "components": 1,
+          "watertight": false
+        },
+        "rust": {
+          "area": 12.0,
+          "boundary_edges": 6,
+          "bounds_max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounds_min": [
+            -1.0,
+            -1.0,
+            -1.0
+          ],
+          "components": 1,
+          "edges": 9,
+          "faces": 3,
+          "verts": 7,
+          "volume": 4.0,
+          "watertight": false
+        },
+        "d_area": 0.0,
+        "d_vol": 0.0
+      }
+    },
+    {
+      "name": "duplicate_move",
+      "passed": true,
+      "observed": {
+        "blender": {
+          "verts": 12,
+          "edges": 16,
+          "faces": 7,
+          "area": 28.0,
+          "volume": 12.0,
+          "boundary_edges": 4,
+          "components": 2,
+          "watertight": false
+        },
+        "rust": {
+          "area": 28.0,
+          "boundary_edges": 4,
+          "bounds_max": [
+            1.0,
+            1.0,
+            3.0
+          ],
+          "bounds_min": [
+            -1.0,
+            -1.0,
+            -1.0
+          ],
+          "components": 2,
+          "edges": 16,
+          "faces": 7,
+          "verts": 12,
+          "volume": 12.0,
+          "watertight": false
+        },
+        "d_area": 0.0,
+        "d_vol": 0.0
+      }
+    },
+    {
+      "name": "split_face",
+      "passed": true,
+      "observed": {
+        "blender": {
+          "verts": 12,
+          "edges": 16,
+          "faces": 6,
+          "area": 24.0,
+          "volume": 7.999999999999999,
+          "boundary_edges": 8,
+          "components": 2,
+          "watertight": false
+        },
+        "rust": {
+          "area": 24.0,
+          "boundary_edges": 8,
+          "bounds_max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounds_min": [
+            -1.0,
+            -1.0,
+            -1.0
+          ],
+          "components": 2,
+          "edges": 16,
+          "faces": 6,
+          "verts": 12,
+          "volume": 8.0,
+          "watertight": false
+        },
+        "d_area": 0.0,
+        "d_vol": 8.881784197001252e-16
+      }
+    },
+    {
+      "name": "extrude_repeat",
+      "passed": true,
+      "observed": {
+        "blender": {
+          "verts": 16,
+          "edges": 28,
+          "faces": 14,
+          "area": 40.0,
+          "volume": 15.999999999999996,
+          "boundary_edges": 0,
+          "components": 1,
+          "watertight": true
+        },
+        "rust": {
+          "area": 40.0,
+          "boundary_edges": 0,
+          "bounds_max": [
+            1.0,
+            1.0,
+            3.0
+          ],
+          "bounds_min": [
+            -1.0,
+            -1.0,
+            -1.0
+          ],
+          "components": 1,
+          "edges": 28,
+          "faces": 14,
+          "verts": 16,
+          "volume": 16.0,
+          "watertight": true
+        },
+        "d_area": 0.0,
+        "d_vol": 3.552713678800501e-15
+      }
+    },
+    {
+      "name": "extrude_faces_indiv",
+      "passed": true,
+      "observed": {
+        "blender": {
+          "verts": 16,
+          "edges": 28,
+          "faces": 14,
+          "area": 32.0,
+          "volume": 12.000000000000004,
+          "boundary_edges": 0,
+          "components": 1,
+          "watertight": true
+        },
+        "rust": {
+          "area": 32.0,
+          "boundary_edges": 0,
+          "bounds_max": [
+            1.5,
+            1.0,
+            1.5
+          ],
+          "bounds_min": [
+            -1.0,
+            -1.0,
+            -1.0
+          ],
+          "components": 1,
+          "edges": 28,
+          "faces": 14,
+          "verts": 16,
+          "volume": 12.0,
+          "watertight": true
+        },
+        "d_area": 0.0,
+        "d_vol": 3.552713678800501e-15
+      }
+    },
+    {
+      "name": "fill_holes",
+      "passed": true,
+      "observed": {
+        "blender": {
+          "verts": 8,
+          "edges": 12,
+          "faces": 6,
+          "area": 24.0,
+          "volume": 7.999999999999999,
+          "boundary_edges": 0,
+          "components": 1,
+          "watertight": true
+        },
+        "rust": {
+          "area": 24.0,
+          "boundary_edges": 0,
+          "bounds_max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "bounds_min": [
+            -1.0,
+            -1.0,
+            -1.0
+          ],
+          "components": 1,
+          "edges": 12,
+          "faces": 6,
+          "verts": 8,
+          "volume": 8.0,
+          "watertight": true
+        },
+        "d_area": 0.0,
+        "d_vol": 8.881784197001252e-16
+      }
+    },
+    {
+      "name": "fill_grid",
+      "passed": true,
+      "observed": {
+        "blender": {
+          "verts": 9,
+          "edges": 12,
+          "faces": 4,
+          "area": 4.0,
+          "volume": 0.0,
+          "boundary_edges": 8,
+          "components": 1,
+          "watertight": false
+        },
+        "rust": {
+          "area": 4.0,
+          "boundary_edges": 8,
+          "bounds_max": [
+            2.0,
+            2.0,
+            0.0
+          ],
+          "bounds_min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "components": 1,
+          "edges": 12,
+          "faces": 4,
+          "verts": 9,
+          "volume": 0.0,
+          "watertight": false
+        },
+        "d_area": 0.0,
+        "d_vol": 0.0
+      }
+    },
+    {
+      "name": "separate_selected",
+      "passed": true,
+      "observed": {
+        "remaining": {
+          "blender": {
+            "verts": 8,
+            "edges": 12,
+            "faces": 5,
+            "area": 20.0,
+            "volume": 6.666666666666666,
+            "boundary_edges": 4,
+            "components": 1,
+            "watertight": false
+          },
+          "rust": {
+            "area": 20.0,
+            "boundary_edges": 4,
+            "bounds_max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "bounds_min": [
+              -1.0,
+              -1.0,
+              -1.0
+            ],
+            "components": 1,
+            "edges": 12,
+            "faces": 5,
+            "verts": 8,
+            "volume": 6.666666666666667,
+            "watertight": false
+          },
+          "d_area": 0.0,
+          "d_vol": 8.881784197001252e-16
+        },
+        "separated": {
+          "blender": {
+            "verts": 4,
+            "edges": 4,
+            "faces": 1,
+            "area": 4.0,
+            "volume": 1.3333333333333333,
+            "boundary_edges": 4,
+            "components": 1,
+            "watertight": false
+          },
+          "rust": {
+            "area": 4.0,
+            "boundary_edges": 4,
+            "bounds_max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "bounds_min": [
+              -1.0,
+              -1.0,
+              1.0
+            ],
+            "components": 1,
+            "edges": 4,
+            "faces": 1,
+            "verts": 4,
+            "volume": 1.3333333333333333,
+            "watertight": false
+          },
+          "d_area": 0.0,
+          "d_vol": 0.0
+        }
+      }
+    },
+    {
+      "name": "convex_hull",
+      "passed": true,
+      "observed": {
+        "blender": {
+          "hull_verts": 8,
+          "area": 40.0,
+          "volume": 16.0
+        },
+        "rust": {
+          "area": 40.0,
+          "hull_verts": 8,
+          "volume": 16.0
+        }
+      }
+    },
+    {
+      "name": "selections",
+      "passed": true,
+      "observed": {
+        "blender": {
+          "sharp_edges": 12,
+          "linked_flat": 1,
+          "edge_ring": 4
+        },
+        "rust": {
+          "edge_ring": 4,
+          "linked_flat": 1,
+          "sharp_edges": 12
+        }
+      }
+    }
+  ]
+}

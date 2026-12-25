@@ -1,0 +1,62 @@
+{
+  "wave": 127,
+  "blender": "5.2.2 LTS d13f752e3b9c",
+  "passed": 3,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "atlas_pixel_16",
+      "passed": true,
+      "observed": {
+        "x": 16,
+        "native": [
+          0.7490196,
+          0.0,
+          0.2509804
+        ],
+        "cycles": [
+          0.75,
+          0.0,
+          0.25
+        ],
+        "error": 0.0009803999999999924
+      }
+    },
+    {
+      "name": "atlas_pixel_39",
+      "passed": true,
+      "observed": {
+        "x": 39,
+        "native": [
+          0.0,
+          0.7490196,
+          0.2509804
+        ],
+        "cycles": [
+          0.0,
+          0.75,
+          0.25
+        ],
+        "error": 0.0009803999999999924
+      }
+    },
+    {
+      "name": "atlas_pixel_54",
+      "passed": true,
+      "observed": {
+        "x": 54,
+        "native": [
+          0.7490196,
+          0.7490196,
+          0.2509804
+        ],
+        "cycles": [
+          0.75,
+          0.75,
+          0.25
+        ],
+        "error": 0.0009803999999999924
+      }
+    }
+  ]
+}

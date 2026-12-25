@@ -1,0 +1,58 @@
+{
+  "wave": 110,
+  "blender_version": "5.2.2 LTS",
+  "blender_commit": "d13f752e3b9c4f8c261cda552b1021f8bcc0382c",
+  "passed": 2,
+  "failed": 0,
+  "total": 2,
+  "checks": [
+    {
+      "name": "ext110_raw.blend",
+      "passed": true,
+      "driver_type": "SUM",
+      "drv_eval1": 2.25,
+      "drv_eval2": 4.0,
+      "drv_valid": true,
+      "drv_src_eval": 4.0,
+      "drv_obj_loc": [
+        0.0,
+        0.0,
+        4.0
+      ],
+      "drv_mat_z": 4.0,
+      "ng_type": "GeometryNodeTree",
+      "ng_nodes": [
+        "NodeGroupInput",
+        "GeometryNodeTransform",
+        "NodeGroupOutput"
+      ],
+      "ng_links": 2,
+      "geo_z_min": 1.0,
+      "geo_z_max": 2.0
+    },
+    {
+      "name": "ext110_zstd.blend",
+      "passed": true,
+      "driver_type": "SUM",
+      "drv_eval1": 2.25,
+      "drv_eval2": 4.0,
+      "drv_valid": true,
+      "drv_src_eval": 4.0,
+      "drv_obj_loc": [
+        0.0,
+        0.0,
+        4.0
+      ],
+      "drv_mat_z": 4.0,
+      "ng_type": "GeometryNodeTree",
+      "ng_nodes": [
+        "NodeGroupInput",
+        "GeometryNodeTransform",
+        "NodeGroupOutput"
+      ],
+      "ng_links": 2,
+      "geo_z_min": 1.0,
+      "geo_z_max": 2.0
+    }
+  ]
+}

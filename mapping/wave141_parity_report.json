@@ -1,0 +1,140 @@
+{
+  "wave": 141,
+  "blender": "5.2.2 LTS d13f752e3b9c",
+  "passed": 2,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "standalone_world_curve_metaball_ext141_raw.blend",
+      "passed": true,
+      "observed": {
+        "world_name": "AetherWorld",
+        "world_color": [
+          0.15000000596046448,
+          0.3499999940395355,
+          0.75
+        ],
+        "curve_cyclic": true,
+        "curve_points": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.5,
+            0.25
+          ],
+          [
+            2.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "curve_radii": [
+          1.0,
+          0.5,
+          0.25
+        ],
+        "curve_loc": [
+          0.0,
+          1.0,
+          2.0
+        ],
+        "meta_thresh": 0.44999998807907104,
+        "meta_elems": [
+          {
+            "co": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "radius": 1.5,
+            "stiffness": 2.0
+          },
+          {
+            "co": [
+              1.0,
+              0.0,
+              0.5
+            ],
+            "radius": 0.800000011920929,
+            "stiffness": 1.5
+          }
+        ],
+        "meta_loc": [
+          -2.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "name": "standalone_world_curve_metaball_ext141_zstd.blend",
+      "passed": true,
+      "observed": {
+        "world_name": "AetherWorld",
+        "world_color": [
+          0.15000000596046448,
+          0.3499999940395355,
+          0.75
+        ],
+        "curve_cyclic": true,
+        "curve_points": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.5,
+            0.25
+          ],
+          [
+            2.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "curve_radii": [
+          1.0,
+          0.5,
+          0.25
+        ],
+        "curve_loc": [
+          0.0,
+          1.0,
+          2.0
+        ],
+        "meta_thresh": 0.44999998807907104,
+        "meta_elems": [
+          {
+            "co": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "radius": 1.5,
+            "stiffness": 2.0
+          },
+          {
+            "co": [
+              1.0,
+              0.0,
+              0.5
+            ],
+            "radius": 0.800000011920929,
+            "stiffness": 1.5
+          }
+        ],
+        "meta_loc": [
+          -2.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ]
+}

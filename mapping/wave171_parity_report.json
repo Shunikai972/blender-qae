@@ -1,0 +1,62 @@
+{
+  "wave": 171,
+  "blender": "5.2.2 LTS d13f752e3b9c",
+  "passed": 3,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "cycles_vulkan_thinfilm_dielectric_450nm",
+      "passed": true,
+      "max_err": 0.012977347918701199,
+      "max_rel_err": 0.005489151592368791,
+      "tol": 0.06,
+      "tol_kind": "absolute",
+      "blender": [
+        2.438258647918701,
+        1.4298465251922607,
+        0.8001642227172852
+      ],
+      "aether": [
+        2.4252813,
+        1.4221684,
+        0.795772
+      ]
+    },
+    {
+      "name": "cycles_vulkan_thinfilm_metal_300nm",
+      "passed": true,
+      "max_err": 0.19817325366211236,
+      "max_rel_err": 0.006073123476295764,
+      "tol": 0.02,
+      "tol_kind": "relative",
+      "blender": [
+        32.63119125366211,
+        29.335315704345703,
+        10.63982105255127
+      ],
+      "aether": [
+        32.433018,
+        29.173967,
+        10.583484
+      ]
+    },
+    {
+      "name": "cycles_vulkan_sss_rgb_radius",
+      "passed": true,
+      "max_err": 0.07029793150711061,
+      "max_rel_err": 0.09935999026521053,
+      "tol": 0.08,
+      "tol_kind": "absolute",
+      "blender": [
+        0.7075074315071106,
+        0.543951153755188,
+        0.43117135763168335
+      ],
+      "aether": [
+        0.6372095,
+        0.52945584,
+        0.45632002
+      ]
+    }
+  ]
+}

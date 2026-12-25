@@ -1,0 +1,205 @@
+{
+  "blender_version": "5.2.2 LTS",
+  "passed": 33,
+  "failed": 0,
+  "cases": {
+    "math_trs_point": {
+      "status": "PASS",
+      "max_delta": 5.849199293805896e-07,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    "math_inv_roundtrip": {
+      "status": "PASS",
+      "max_delta": 2.384185791015625e-07,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    "math_euler_matrix": {
+      "status": "PASS",
+      "max_delta": 8.398121531527636e-08,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    "math_quat_rotate": {
+      "status": "PASS",
+      "max_delta": 2.585455654013913e-07,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    "fcurve_constant": {
+      "status": "PASS",
+      "max_delta": 0.0,
+      "tolerance": 1e-05,
+      "note": ""
+    },
+    "fcurve_linear": {
+      "status": "PASS",
+      "max_delta": 3.8146972691777137e-07,
+      "tolerance": 1e-05,
+      "note": ""
+    },
+    "fcurve_bezier_explicit": {
+      "status": "PASS",
+      "max_delta": 7.811288114112358e-07,
+      "tolerance": 1e-05,
+      "note": ""
+    },
+    "camera_proj_persp": {
+      "status": "PASS",
+      "max_delta": 0.000286102294921875,
+      "tolerance": 0.05,
+      "note": "pixel tolerance (f32 matrix in Blender)"
+    },
+    "camera_proj_ortho": {
+      "status": "PASS",
+      "max_delta": 0.000286102294921875,
+      "tolerance": 0.05,
+      "note": "pixel tolerance (f32 matrix in Blender)"
+    },
+    "color_srgb_to_linear": {
+      "status": "PASS",
+      "max_delta": 5.960464477539063e-08,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    "color_linear_to_srgb": {
+      "status": "PASS",
+      "max_delta": 3.552436828613281e-05,
+      "tolerance": 5e-05,
+      "note": "Blender OCIO LUT approx (~3.5e-5) vs exact IEC 61966-2-1 in Rust"
+    },
+    "principled_bsdf_defaults": {
+      "status": "PASS",
+      "max_delta": 0.0,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    "vwm_set": {
+      "status": "PASS",
+      "max_delta": 2.384185793236071e-08,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    "vwm_add": {
+      "status": "PASS",
+      "max_delta": 2.3841857821338408e-08,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    "vwm_sub": {
+      "status": "PASS",
+      "max_delta": 3.5762786843029915e-08,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    "vwm_mul": {
+      "status": "PASS",
+      "max_delta": 2.2649764952475948e-08,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    "vwm_div": {
+      "status": "PASS",
+      "max_delta": 9.934107481068821e-09,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    "vwm_dif": {
+      "status": "PASS",
+      "max_delta": 3.576278695405222e-08,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    "vwm_avg": {
+      "status": "PASS",
+      "max_delta": 4.768371586472142e-08,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    "vwm_min": {
+      "status": "PASS",
+      "max_delta": 2.384185793236071e-08,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    "vwm_max": {
+      "status": "PASS",
+      "max_delta": 2.384185793236071e-08,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    "vwe_linear": {
+      "status": "PASS",
+      "max_delta": 2.384185793236071e-08,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    "vwe_smoothstep": {
+      "status": "PASS",
+      "max_delta": 8.010864249730076e-08,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    "vwe_step_inv": {
+      "status": "PASS",
+      "max_delta": 0.0,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    "hook_smooth_cube": {
+      "status": "PASS",
+      "max_delta": 5.027847005401043e-08,
+      "tolerance": 1e-05,
+      "note": ""
+    },
+    "warp_smooth_cube": {
+      "status": "PASS",
+      "max_delta": 6.095727202264932e-08,
+      "tolerance": 1e-05,
+      "note": ""
+    },
+    "normal_edit_radial": {
+      "status": "PASS",
+      "max_delta": 1.036241636942492e-08,
+      "tolerance": 1e-05,
+      "note": ""
+    },
+    "weight_vg_prox_obj": {
+      "status": "PASS",
+      "max_delta": 5.960464455334602e-09,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    "weight_vg_prox_inv": {
+      "status": "PASS",
+      "max_delta": 2.384185793236071e-08,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    "constraint_copy_loc": {
+      "status": "PASS",
+      "max_delta": 2.3841857821338408e-08,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    "constraint_limit_loc": {
+      "status": "PASS",
+      "max_delta": 0.0,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    "constraint_floor": {
+      "status": "PASS",
+      "max_delta": 2.980232227667301e-09,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    "armature_lbs_2bone": {
+      "status": "PASS",
+      "max_delta": 0.0,
+      "tolerance": 1e-05,
+      "note": ""
+    }
+  }
+}

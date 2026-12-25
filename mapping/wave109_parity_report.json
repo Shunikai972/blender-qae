@@ -1,0 +1,85 @@
+{
+  "wave": 109,
+  "blender_version": "5.2.2 LTS",
+  "blender_commit": "d13f752e3b9c4f8c261cda552b1021f8bcc0382c",
+  "passed": 5,
+  "failed": 0,
+  "total": 5,
+  "checks": [
+    {
+      "name": "glb_skin_hierarchy_and_weights",
+      "passed": true,
+      "joint_names": [
+        "Root",
+        "Tip"
+      ],
+      "joint_parents": [
+        null,
+        0
+      ],
+      "weight_sum_range": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "glb_animation_rotation_channel",
+      "passed": true,
+      "keys": 25,
+      "duration_sec": 0.9999999590218067,
+      "quat_err": 2.9802322387695312e-08
+    },
+    {
+      "name": "fbx_mesh_and_limbnode_hierarchy",
+      "passed": true,
+      "bones": {
+        "Root": null,
+        "Tip": "Root"
+      },
+      "mesh_verts": 8
+    },
+    {
+      "name": "fbx_skin_clusters_and_weights",
+      "passed": true,
+      "clusters": {
+        "Root": {
+          "bone_name": "Root",
+          "indexes": 8,
+          "tl_diag": [
+            100.0,
+            100.0,
+            100.0,
+            1.0
+          ],
+          "weights_sum": 7.0
+        },
+        "Tip": {
+          "bone_name": "Tip",
+          "indexes": 4,
+          "tl_diag": [
+            100.0,
+            100.0,
+            100.0,
+            1.0
+          ],
+          "weights_sum": 1.0
+        }
+      }
+    },
+    {
+      "name": "fbx_animation_curve_tip_rot_x",
+      "passed": true,
+      "rx_curve": {
+        "axis": "d|X",
+        "bone": "Tip",
+        "keys": 25,
+        "property": "Lcl Rotation",
+        "t_first": 0.041666666666666664,
+        "t_last": 1.0416666666666667,
+        "v_first": 0.0,
+        "v_last": 60.0
+      },
+      "deg_error": 0.0
+    }
+  ]
+}

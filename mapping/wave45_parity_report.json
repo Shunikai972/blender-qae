@@ -1,0 +1,39 @@
+{
+  "blender_version": "5.2.2 LTS",
+  "passed": 8,
+  "failed": 0,
+  "cases": {
+    "cloth_implicit_air_damping": {
+      "status": "PASS",
+      "detail": "max_delta=1.145e-08 bl_f6=-0.1202219 ru_f6=-0.1202219"
+    },
+    "soft_body_heun_mediafrict": {
+      "status": "PASS",
+      "detail": "max_delta=5.904e-07 bl_f6=-0.1240320 ru_f6=-0.1240314"
+    },
+    "explode_ballistic_f1_f5": {
+      "status": "PASS",
+      "detail": "max_delta=2.462e-09 bl=[0.0, -0.007848000153899193, -0.12556800246238708] ru=[0.0, -0.007848, -0.125568]"
+    },
+    "surface_passthrough_exact": {
+      "status": "PASS",
+      "detail": "v=8/8 f=6/6 d_bbox=0.000e+00"
+    },
+    "mesh_sequence_cache_usda": {
+      "status": "PASS",
+      "detail": "max_delta=0.000e+00 f1=[-1.0, 1.0] f2=[0.0, 2.0] f3=[1.0, 3.0]"
+    },
+    "volume_displace_shift_x": {
+      "status": "PASS",
+      "detail": "d_shift=0.0000 bl_shift=1.0000 ru_shift=1.0000"
+    },
+    "dynamic_paint_surface_weights": {
+      "status": "PASS",
+      "detail": "n=16/16 max_delta=3.815e-08"
+    },
+    "fluid_liquid_droplet_bbox": {
+      "status": "PASS",
+      "detail": "center_delta=0.0180 bl=[[-0.2232, 0.6236], [-0.232, 0.604], [-0.2783, 0.5741]] ru=[[-0.1941, 0.5941], [-0.2026, 0.5855], [-0.2281, 0.56]]"
+    }
+  }
+}

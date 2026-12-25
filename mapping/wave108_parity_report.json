@@ -1,0 +1,100 @@
+{
+  "wave": 108,
+  "blender_version": "5.2.2 LTS",
+  "blender_commit": "d13f752e3b9c4f8c261cda552b1021f8bcc0382c",
+  "passed": 10,
+  "failed": 0,
+  "total": 10,
+  "checks": [
+    {
+      "name": "pinch_magnify",
+      "passed": true,
+      "vertices": 289,
+      "moved_blender": 41,
+      "touched_rust": 41,
+      "max_position_error": 2.8784688077543308e-08,
+      "tolerance": 1e-06
+    },
+    {
+      "name": "pinch_magnify_masked",
+      "passed": true,
+      "vertices": 289,
+      "moved_blender": 32,
+      "touched_rust": 32,
+      "max_position_error": 2.9349245145304792e-08,
+      "tolerance": 1e-06
+    },
+    {
+      "name": "flatten_contrast",
+      "passed": true,
+      "vertices": 289,
+      "moved_blender": 41,
+      "touched_rust": 41,
+      "max_position_error": 2.5914741574872835e-08,
+      "tolerance": 1e-06
+    },
+    {
+      "name": "flatten_contrast_masked",
+      "passed": true,
+      "vertices": 289,
+      "moved_blender": 32,
+      "touched_rust": 32,
+      "max_position_error": 2.7618949016705585e-08,
+      "tolerance": 1e-06
+    },
+    {
+      "name": "scrape_fill",
+      "passed": true,
+      "vertices": 289,
+      "moved_blender": 14,
+      "touched_rust": 14,
+      "max_position_error": 1.017798608293069e-07,
+      "tolerance": 1e-06
+    },
+    {
+      "name": "scrape_fill_masked",
+      "passed": true,
+      "vertices": 289,
+      "moved_blender": 10,
+      "touched_rust": 10,
+      "max_position_error": 8.812179377783863e-08,
+      "tolerance": 1e-06
+    },
+    {
+      "name": "fill_deepen",
+      "passed": true,
+      "vertices": 289,
+      "moved_blender": 20,
+      "touched_rust": 20,
+      "max_position_error": 9.020932808037618e-08,
+      "tolerance": 1e-06
+    },
+    {
+      "name": "fill_deepen_masked",
+      "passed": true,
+      "vertices": 289,
+      "moved_blender": 15,
+      "touched_rust": 15,
+      "max_position_error": 6.812265734845724e-08,
+      "tolerance": 1e-06
+    },
+    {
+      "name": "clay_strips",
+      "passed": true,
+      "vertices": 289,
+      "moved_blender": 50,
+      "touched_rust": 50,
+      "max_position_error": 5.662273374479332e-08,
+      "tolerance": 1e-06
+    },
+    {
+      "name": "clay_strips_masked",
+      "passed": true,
+      "vertices": 289,
+      "moved_blender": 41,
+      "touched_rust": 41,
+      "max_position_error": 5.662273374479332e-08,
+      "tolerance": 1e-06
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+//! OpenVDB file versions 224/225, Tree4<float|Vec3s,5,4,3>, sparse and bounded.
+use super::{bit, Reader, SparseGrid};
+use aether_core::AetherError;
+use std::collections::{BTreeMap,BTreeSet};
+
+type P = [i32;3];
+type Matrix = [[f64;4];4];
+fn bad(msg:&str)->AetherError {AetherError::InvalidInput(format!("OpenVDB: {msg}"))}
+fn valid_matrix(m:&Matrix)->bool{
+    let [a,b,c,_]=m;
+    let det=a[0]*(b[1]*c[2]-b[2]*c[1])-a[1]*(b[0]*c[2]-b[2]*c[0])+a[2]*(b[0]*c[1]-b[1]*c[0]);
+    m.iter().flatten().all(|x|x.is_finite()) && det.is_finite() && det!=0. && [m[0][3],m[1][3],m[2][3],m[3][3]]==[0.,0.,0.,1.]
+}
+pub(super) fn decode_transform(r:&mut Reader<'_>)->Option<Matrix>{
+    let tag=r.field()?;
+    let read=|r:&mut Reader<'_>| Some(f64::from_le_bytes(r.take(8)?.try_into().ok()?));
+    let mut m=[[0.;4];4];m[3][3]=1.;
+    match tag {
+        b"AffineMap"=>for row in &mut m {for v in row {*v=read(r)?;}},
+        b"TranslationMap"|b"ScaleMap"|b"UniformScaleMap"|b"ScaleTranslateMap"|b"UniformScaleTranslateMap"=>{
+            if matches!(tag,b"TranslationMap"|b"ScaleTranslateMap"|b"UniformScaleTranslateMap"){for j in 0..3{m[3][j]=read(r)?;}}
+            if tag==b"TranslationMap"{for (j,row) in m.iter_mut().enumerate().take(3){row[j]=1.;}}
+            else {for (j,row) in m.iter_mut().enumerate().take(3){row[j]=read(r)?;}r.take(12*8)?;}
+        },
+        _=>return None,
+    }
+    valid_matrix(&m).then_some(m)
+}
+fn base(p:P,side:i32)->P {p.map(|i|i.div_euclid(side)*side)}
+fn child_index(p:P,bits:u32,shift:u32)->usize {let a=p.map(|i|((i>>shift) as usize)&((1<<bits)-1)); (a[0]<<(2*bits))|(a[1]<<bits)|a[2]}
+impl<const N:usize> SparseGrid<N>{
+    pub fn from_background(background:[f32;N],index_to_world:Matrix)->Result<Self,AetherError>{
+        if !matches!(N,1|3)||!valid_matrix(&index_to_world)||background.iter().any(|x|!x.is_finite()){return Err(bad("grid type, background or affine matrix"))}
+        Ok(Self{background,index_to_world,voxel_size:index_to_world[0][..3].iter().map(|x|x*x).sum::<f64>().sqrt(),metadata:BTreeMap::new(),compression:0,tiles:BTreeMap::new(),leaves:BTreeMap::new()})
+    }
+    /// Insert independent tiles. Reject overlaps rather than silently erase children.
+    pub fn insert_tile(&mut self,origin:P,side:i32,value:[f32;N],active:bool)->Result<(),AetherError>{
+        if !matches!(side,8|128|4096)||origin!=base(origin,side)||!value.iter().all(|v|v.is_finite())||self.tiles.len()>=262144 {return Err(bad("tile alignment, limit or value"))}
+        if self.tiles.keys().any(|&(s,p)|if s>=side{base(origin,s)==p}else{base(p,side)==origin})||self.leaves.keys().any(|&p|base(p,side)==origin){return Err(bad("overlapping sparse tiles"))}
+        self.tiles.insert((side,origin),(value,active));Ok(())
+    }
+    /// Voxel write with independent value and activation bit. Tile overlaps require prior explicit subdivision.
+    pub fn set_voxel(&mut self,p:P,value:[f32;N],active:bool)->Result<(),AetherError>{
+        if !value.iter().all(|v|v.is_finite())||[8,128,4096].iter().any(|&s|self.tiles.contains_key(&(s,base(p,s)))){return Err(bad("voxel overlaps tile or invalid value"))}
+        let origin=base(p,8);
+        if self.leaves.len()>=8192&&!self.leaves.contains_key(&origin){return Err(bad("leaf limit"))}
+        let (mask,vals)=self.leaves.entry(origin).or_insert_with(||([0;64],vec![self.background;512]));
+        let i=child_index(p,3,0);vals[i]=value;let b=1<<(i%8);
+        if active{mask[i/8]|=b}else{mask[i/8]&=!b};Ok(())
+    }
+}
+pub enum SparseArchiveGrid<'a>{
+    Float(&'a str,&'a SparseGrid<1>), Vec3s(&'a str,&'a SparseGrid<3>),
+    Int32(&'a str,&'a SparseGrid<1,i32>), Int64(&'a str,&'a SparseGrid<1,i64>), Bool(&'a str,&'a SparseGrid<1,bool>),
+}
+#[derive(Clone,Copy,Debug)]pub enum SparseEncoding{Raw, Zip, Active, ZipActive}
+impl SparseEncoding{fn bits(self)->u32{match self{Self::Raw=>0,Self::Zip=>1,Self::Active=>2,Self::ZipActive=>3}}}
+fn field(out:&mut Vec<u8>,v:&[u8]) {out.extend((v.len() as u32).to_le_bytes());out.extend(v)}
+fn triple(out:&mut Vec<u8>,p:P){for c in p{out.extend(c.to_le_bytes())}}
+trait WriteScalar: super::Scalar{
+    fn put(self,o:&mut Vec<u8>);fn tag(n:usize)->&'static [u8];
+    fn finite(self)->bool{true}fn bool_value(self)->bool{false}
+}
+impl WriteScalar for f32{
+    fn put(self,o:&mut Vec<u8>){o.extend(self.to_le_bytes());}
+    fn tag(n:usize)->&'static [u8]{if n==1{b"Tree_float_5_4_3"}else{b"Tree_vec3s_5_4_3"}}
+    fn finite(self)->bool{self.is_finite()}
+}
+macro_rules! wi{($t:ty,$tag:expr)=>{impl WriteScalar for $t{
+    fn put(self,o:&mut Vec<u8>){o.extend(self.to_le_bytes());}fn tag(_:usize)->&'static [u8]{$tag}
+}}}
+wi!(i32,b"Tree_int32_5_4_3");wi!(i64,b"Tree_int64_5_4_3");
+impl WriteScalar for bool{fn put(self,o:&mut Vec<u8>){o.push(self.into());}fn tag(_:usize)->&'static[u8]{b"Tree_bool_5_4_3"}fn bool_value(self)->bool{self}}
+fn payload<const N:usize,T:WriteScalar>(out:&mut Vec<u8>,mask:&[u8],vals:&[[T;N]],bg:[T;N],flags:u32){
+    let pack=flags&2!=0 && vals.iter().enumerate().all(|(i,&v)|bit(mask,i)||v==bg);
+    out.push(if pack{0}else{6});
+    let mut raw=Vec::new();for (i,v) in vals.iter().enumerate(){if !pack||bit(mask,i){for x in v{x.put(&mut raw)}}}
+    if flags&1!=0{
+        let zip=crate::zlib_compress_fixed_lz77(&raw);
+        if zip.len()<raw.len(){out.extend((zip.len() as i64).to_le_bytes());out.extend(zip);return}
+        out.extend((-(raw.len() as i64)).to_le_bytes());
+    }out.extend(raw);
+}
+type Tiles<const N:usize,T>=BTreeMap<usize,([T;N],bool)>;
+fn internal<const N:usize,T:WriteScalar>(o:&mut Vec<u8>,n:usize,child:&BTreeSet<usize>,tiles:Option<&Tiles<N,T>>,bg:[T;N],flags:u32){
+    let mut cm=vec![0;n/8];for &i in child{cm[i/8]|=1<<(i%8);}
+    let mut am=vec![0;n/8];let mut vals=vec![bg;n];
+    if let Some(t)=tiles{for (&i,&(val,on)) in t{vals[i]=val;if on{am[i/8]|=1<<(i%8);}}}
+    o.extend(cm);o.extend(&am);payload(o,&am,&vals,bg,flags);
+}
+fn write_grid<const N:usize,T:WriteScalar>(out:&mut Vec<u8>,name:&str,g:&SparseGrid<N,T>,flags:u32)->Result<(),AetherError>{
+    if !valid_matrix(&g.index_to_world)||g.background.iter().any(|x|!x.finite()){return Err(bad("invalid transform or background"))}
+    field(out,name.as_bytes());field(out,T::tag(N));field(out,b"");
+    let offset=out.len();out.extend([0;24]);let start=out.len();out.extend(flags.to_le_bytes());
+    let meta:Vec<_>=g.metadata.iter().filter(|(s,_)|s.as_str()!="name"&&!s.starts_with("file_")).collect();
+    if meta.len()>=128{return Err(bad("metadata limit"))}
+    out.extend(((meta.len()+1) as u32).to_le_bytes());
+    for (key,(ty,raw)) in meta{if key.len()>65536||ty.len()>65536||raw.len()>8*1024*1024||out.len().checked_add(12+key.len()+ty.len()+raw.len()).is_none_or(|n|n>256<<20){return Err(bad("metadata size"))}field(out,key.as_bytes());field(out,ty.as_bytes());field(out,raw);}
+    field(out,b"name");field(out,b"string");field(out,name.as_bytes());
+    field(out,b"AffineMap");for v in g.index_to_world.iter().flatten(){out.extend(v.to_le_bytes())}
+    out.extend(1u32.to_le_bytes());for x in g.background{x.put(out);}
+    let mut root_tiles=vec![];let mut roots:BTreeMap<P,BTreeSet<usize>>=BTreeMap::new();let mut mids:BTreeMap<P,BTreeSet<usize>>=BTreeMap::new();
+    let mut rt:BTreeMap<P,Tiles<N,T>>=BTreeMap::new();let mut mt:BTreeMap<P,Tiles<N,T>>=BTreeMap::new();
+    for (&(s,p),&x) in &g.tiles{
+        match s{4096=>{root_tiles.push((p,x));},128=>{roots.entry(base(p,4096)).or_default();rt.entry(base(p,4096)).or_default().insert(child_index(p,5,7),x);},8=>{roots.entry(base(p,4096)).or_default().insert(child_index(p,5,7));mids.entry(base(p,128)).or_default();mt.entry(base(p,128)).or_default().insert(child_index(p,4,3),x);},_=>return Err(bad("tile level"))}
+    }
+    for &p in g.leaves.keys(){roots.entry(base(p,4096)).or_default().insert(child_index(p,5,7));mids.entry(base(p,128)).or_default().insert(child_index(p,4,3));}
+    if roots.len()>1024||roots.len()+mids.len()>2048||root_tiles.len()>65536{return Err(bad("internal node limit"))}
+    out.extend((root_tiles.len() as u32).to_le_bytes());out.extend((roots.len() as u32).to_le_bytes());
+    for (p,(val,on)) in root_tiles{triple(out,p);for v in val{v.put(out);}out.push(u8::from(on));}
+    fn coord(p:P,i:usize,bits:u32,side:i32)->P{std::array::from_fn(|j|p[j]+side*(((i>>(bits*(2-j) as u32))&((1<<bits)-1))as i32))}
+    let mut order=vec![];
+    for (p,child) in roots{
+        triple(out,p);internal(out,32768,&child,rt.get(&p),g.background,flags);
+        for i in child{let mid=coord(p,i,5,128);let slots=&mids[&mid];internal(out,4096,slots,mt.get(&mid),g.background,flags);
+            for &j in slots{let leaf=coord(mid,j,4,8);out.extend(g.leaves[&leaf].0);order.push(leaf);}
+            if out.len()>256<<20{return Err(bad("archive size limit"))}
+        }if out.len()>256<<20{return Err(bad("archive size limit"))}
+    }
+    let block=out.len();
+    for leaf in order{let (mask,vals)=&g.leaves[&leaf];out.extend(mask);if T::BOOL{triple(out,leaf);let mut values=[0;64];for (i,v) in vals.iter().enumerate(){if v[0].bool_value(){values[i/8]|=1<<(i%8);}}out.extend(values);}else{payload(out,mask,vals,g.background,flags);}
+        if out.len()>256<<20{return Err(bad("archive size limit"))}}
+    let end=out.len();for (i,pos) in [start,block,end].into_iter().enumerate(){out[offset+8*i..offset+8*i+8].copy_from_slice(&(pos as u64).to_le_bytes());}Ok(())
+}
+/// Writes mixed float32 and Vec3s sparse grids without iterating their bounding boxes.
+pub fn write_sparse_archive(grids:&[SparseArchiveGrid<'_>],enc:SparseEncoding)->Result<Vec<u8>,AetherError>{
+    if grids.len()>64{return Err(bad("grid count limit"))}
+    let mut out=crate::openvdb::write_vdb_header_only("ae7e0000-0000-4000-8000-000000000001","AETHER");
+    let len=out.len();out[len-4..].copy_from_slice(&(grids.len() as u32).to_le_bytes());
+    let mut names=BTreeSet::new();
+    for grid in grids{
+        let name=match *grid{SparseArchiveGrid::Float(n,_)|SparseArchiveGrid::Vec3s(n,_)|SparseArchiveGrid::Int32(n,_)|SparseArchiveGrid::Int64(n,_)|SparseArchiveGrid::Bool(n,_)=>n};
+        if name.is_empty()||name.len()>65536||name.contains('\0')||!names.insert(name){return Err(bad("grid name"))}
+        match *grid{SparseArchiveGrid::Float(n,g)=>write_grid(&mut out,n,g,enc.bits())?,SparseArchiveGrid::Vec3s(n,g)=>write_grid(&mut out,n,g,enc.bits())?,SparseArchiveGrid::Int32(n,g)=>write_grid(&mut out,n,g,enc.bits())?,SparseArchiveGrid::Int64(n,g)=>write_grid(&mut out,n,g,enc.bits())?,SparseArchiveGrid::Bool(n,g)=>write_grid(&mut out,n,g,enc.bits())?}
+    }
+    Ok(out)
+}

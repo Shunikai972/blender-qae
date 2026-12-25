@@ -1,0 +1,625 @@
+#![forbid(unsafe_code)]
+//! Scene graph, revisions, modifier stack evaluation (source vs evaluated),
+//! atomic transactions (begin/preview/commit/rollback/diff), lossless `.aether.json`
+//! persistence, and constraint-driven clearance correction.
+
+pub mod asset_catalog;
+use aether_core::{
+    AetherError, CorrespondenceStatus, ElementMappingRecord, IdAllocator, MaterialId, MeshId,
+    ModifierId, ObjectId, OperationId, ProjectMemory, RevisionId, SceneId,
+};
+use aether_bmesh::{BMesh, QuadSplitMethod};
+use aether_geometry::{Bvh, Mesh, MeshSelection};
+use aether_math::{Transform, Vec3};
+pub use aether_modifiers::{apply_bevel, ModifierSpec, SimpleDeformMode};
+use aether_semantics::SemanticGraph;
+use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
+use std::fs;
+use std::path::Path;
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ModifierEntry {
+    pub id: ModifierId,
+    pub name: String,
+    pub enabled: bool,
+    pub spec: ModifierSpec,
+}
+
+fn default_object_type() -> String {
+    "MESH".to_string()
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SceneObject {
+    pub id: ObjectId,
+    pub mesh_id: MeshId,
+    pub name: String,
+    #[serde(default = "default_object_type")]
+    pub object_type: String,
+    pub parent: Option<ObjectId>,
+    pub collection: String,
+    pub transform: Transform,
+    pub source_mesh: Mesh,
+    pub modifiers: Vec<ModifierEntry>,
+    pub semantic_role: Option<String>,
+    pub materials: Vec<MaterialId>,
+}
+
+impl SceneObject {
+    /// Evaluate local-space modifier stack (source -> procedural/evaluated).
+    pub fn evaluate_local_mesh(&self) -> (Mesh, Vec<String>) {
+        let mut current = self.source_mesh.clone();
+        let mut notes = Vec::new();
+        for m in &self.modifiers {
+            if !m.enabled {
+                continue;
+            }
+            let (next, note) = m.spec.evaluate(&current);
+            current = next;
+            notes.push(format!("{}: {note}", m.name));
+        }
+        (current, notes)
+    }
+
+    /// Evaluated world-space mesh (source -> modifiers -> object world transform).
+    pub fn evaluate_world_mesh(&self) -> (Mesh, Vec<String>) {
+        let (local, notes) = self.evaluate_local_mesh();
+        (local.transformed(self.transform.to_matrix()), notes)
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SceneDiffEntry {
+    pub object_name: String,
+    pub change: String, // "added", "removed", "modified"
+    pub details: Vec<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SceneDiff {
+    pub from_revision: RevisionId,
+    pub to_revision: RevisionId,
+    pub entries: Vec<SceneDiffEntry>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Scene {
+    pub schema_version: String,
+    pub id: SceneId,
+    pub name: String,
+    pub revision: RevisionId,
+    pub frame: f64,
+    pub fps: f64,
+    pub allocator: IdAllocator,
+    pub objects: BTreeMap<ObjectId, SceneObject>,
+    #[serde(default)]
+    pub edit_selections: BTreeMap<ObjectId, MeshSelection>,
+    pub semantics: SemanticGraph,
+    pub memory: ProjectMemory,
+}
+
+impl Scene {
+    pub fn new(name: impl Into<String>) -> Self {
+        let mut allocator = IdAllocator::default();
+        let id = SceneId(allocator.next_raw());
+        Self {
+            schema_version: "aether.scene/0.1".to_string(),
+            id,
+            name: name.into(),
+            revision: RevisionId(0),
+            frame: 1.0,
+            fps: 24.0,
+            allocator,
+            objects: BTreeMap::new(),
+            edit_selections: BTreeMap::new(),
+            semantics: SemanticGraph::default(),
+            memory: ProjectMemory::default(),
+        }
+    }
+
+    pub fn selection(&self, object_name: &str) -> Result<MeshSelection, AetherError> {
+        let obj = self
+            .find_by_name(object_name)
+            .ok_or_else(|| AetherError::NotFound(format!("Object '{object_name}'")))?;
+        let mut sel = self
+            .edit_selections
+            .get(&obj.id)
+            .cloned()
+            .unwrap_or_default();
+        sel.prune_to_mesh(&obj.source_mesh);
+        Ok(sel)
+    }
+
+    pub fn set_selection(
+        &mut self,
+        object_name: &str,
+        mut sel: MeshSelection,
+    ) -> Result<(), AetherError> {
+        let obj = self
+            .find_by_name(object_name)
+            .ok_or_else(|| AetherError::NotFound(format!("Object '{object_name}'")))?;
+        let id = obj.id;
+        sel.prune_to_mesh(&obj.source_mesh);
+        self.edit_selections.insert(id, sel);
+        Ok(())
+    }
+
+    pub fn bump_revision(&mut self, note: impl Into<String>) -> RevisionId {
+        self.revision = RevisionId(self.revision.0 + 1);
+        self.memory.record_modification(format!("rev:{}: {}", self.revision.0, note.into()));
+        self.revision
+    }
+
+    pub fn add_object(
+        &mut self,
+        name: impl Into<String>,
+        mesh: Mesh,
+        transform: Transform,
+    ) -> ObjectId {
+        let id = ObjectId(self.allocator.next_raw());
+        let mesh_id = MeshId(self.allocator.next_raw());
+        let n = name.into();
+        let obj = SceneObject {
+            id,
+            mesh_id,
+            name: n.clone(),
+            object_type: default_object_type(),
+            parent: None,
+            collection: "Collection".to_string(),
+            transform,
+            source_mesh: mesh,
+            modifiers: Vec::new(),
+            semantic_role: None,
+            materials: Vec::new(),
+        };
+        self.objects.insert(id, obj);
+        self.memory.geometry_refs.insert(
+            n.clone(),
+            format!("aether://mesh/{}/revision/{}", mesh_id.0, self.revision.0 + 1),
+        );
+        self.bump_revision(format!("add_object '{n}'"));
+        id
+    }
+
+    pub fn find_by_name(&self, name: &str) -> Option<&SceneObject> {
+        self.objects.values().find(|o| o.name == name)
+    }
+
+    pub fn find_by_name_mut(&mut self, name: &str) -> Option<&mut SceneObject> {
+        self.objects.values_mut().find(|o| o.name == name)
+    }
+
+    pub fn add_modifier(&mut self, object_name: &str, name: impl Into<String>, spec: ModifierSpec) -> Result<ModifierId, AetherError> {
+        let mod_id = ModifierId(self.allocator.next_raw());
+        let op_id = OperationId(self.allocator.next_raw());
+        let src_rev = self.revision;
+        let mod_type = spec.blender_type_name();
+        let mname = name.into();
+        let obj = self
+            .find_by_name_mut(object_name)
+            .ok_or_else(|| AetherError::NotFound(format!("Object '{object_name}'")))?;
+        let orig_v = obj.source_mesh.vertices.len();
+        obj.modifiers.push(ModifierEntry {
+            id: mod_id,
+            name: mname.clone(),
+            enabled: true,
+            spec,
+        });
+        let dst_rev = self.bump_revision(format!("add_modifier '{object_name}' type={mod_type}"));
+        self.memory.provenance_history.push(ElementMappingRecord {
+            operation_id: op_id,
+            operation_name: format!("modifier.{}", mod_type.to_ascii_lowercase()),
+            source_revision: src_rev,
+            target_revision: dst_rev,
+            element_kind: "vertex".to_string(),
+            source_indices: (0..orig_v.min(256) as u32).collect(),
+            target_indices: Vec::new(),
+            status: CorrespondenceStatus::Split,
+            notes: format!("Modifier {mod_type} attached to modifier stack."),
+        });
+        Ok(mod_id)
+    }
+
+    pub fn apply_modifiers(&mut self, object_name: &str) -> Result<usize, AetherError> {
+        let obj = self
+            .find_by_name_mut(object_name)
+            .ok_or_else(|| AetherError::NotFound(format!("Object '{object_name}'")))?;
+        let count = obj.modifiers.len();
+        let (eval_m, _) = obj.evaluate_local_mesh();
+        obj.source_mesh = eval_m;
+        obj.modifiers.clear();
+        self.bump_revision(format!("apply_modifiers '{object_name}' count={count}"));
+        Ok(count)
+    }
+
+    pub fn apply_transform(&mut self, object_name: &str) -> Result<(), AetherError> {
+        let obj = self
+            .find_by_name_mut(object_name)
+            .ok_or_else(|| AetherError::NotFound(format!("Object '{object_name}'")))?;
+        let m = obj.transform.to_matrix();
+        obj.source_mesh = obj.source_mesh.transformed(m);
+        obj.transform = Transform::default();
+        self.bump_revision(format!("apply_transform '{object_name}'"));
+        Ok(())
+    }
+
+    pub fn join_objects(&mut self, target_name: &str, other_names: &[String]) -> Result<(), AetherError> {
+        let target_id = self
+            .find_by_name(target_name)
+            .ok_or_else(|| AetherError::NotFound(format!("Object '{target_name}'")))?
+            .id;
+        let target_inv = self.objects[&target_id]
+            .transform
+            .to_matrix()
+            .inverse_affine()
+            .ok_or_else(|| AetherError::InvalidInput("Target transform matrix is singular".into()))?;
+        let mut combined_verts = self.objects[&target_id].source_mesh.vertices.clone();
+        let mut combined_faces = self.objects[&target_id].source_mesh.faces.clone();
+        let mut to_remove = Vec::new();
+        for on in other_names {
+            let Some(other_id) = self.find_by_name(on).map(|o| o.id) else {
+                return Err(AetherError::NotFound(format!("Object '{on}'")));
+            };
+            if other_id == target_id {
+                continue;
+            }
+            let (world_m, _) = self.objects[&other_id].evaluate_world_mesh();
+            let local_m = world_m.transformed(target_inv);
+            let off = combined_verts.len() as u32;
+            combined_verts.extend(local_m.vertices);
+            for mut f in local_m.faces {
+                for v in &mut f.vertices {
+                    *v += off;
+                }
+                combined_faces.push(f);
+            }
+            to_remove.push(other_id);
+        }
+        for rid in to_remove {
+            self.objects.remove(&rid);
+        }
+        if let Some(t) = self.objects.get_mut(&target_id) {
+            t.source_mesh = Mesh::new(&t.name, combined_verts, combined_faces);
+        }
+        self.bump_revision(format!("join_objects into '{target_name}'"));
+        Ok(())
+    }
+
+    pub fn edit_bmesh<F>(&mut self, object_name: &str, op_label: &str, f: F) -> Result<(), AetherError>
+    where
+        F: FnOnce(&mut BMesh),
+    {
+        let obj = self
+            .find_by_name_mut(object_name)
+            .ok_or_else(|| AetherError::NotFound(format!("Object '{object_name}'")))?;
+        let mut bm = BMesh::from_mesh(&obj.source_mesh);
+        f(&mut bm);
+        obj.source_mesh = bm.to_mesh();
+        self.bump_revision(format!("bmesh.{op_label} '{object_name}'"));
+        Ok(())
+    }
+
+    pub fn add_bevel_modifier(
+        &mut self,
+        object_name: &str,
+        width: f64,
+        segments: u32,
+    ) -> Result<ModifierId, AetherError> {
+        if width <= 0.0 || !width.is_finite() {
+            return Err(AetherError::InvalidInput("Bevel width must be positive and finite".into()));
+        }
+        self.add_modifier(
+            object_name,
+            "Bevel",
+            ModifierSpec::Bevel {
+                width,
+                segments: segments.max(1),
+                affect: "EDGES".to_string(),
+            },
+        )
+    }
+
+    pub fn triangulate_object(&mut self, object_name: &str, method: QuadSplitMethod) -> Result<(), AetherError> {
+        self.edit_bmesh(object_name, "triangulate", |bm| bm.triangulate(method, 4))
+    }
+
+    pub fn translate_object(&mut self, object_name: &str, delta: [f64; 3]) -> Result<(), AetherError> {
+        let obj = self
+            .find_by_name_mut(object_name)
+            .ok_or_else(|| AetherError::NotFound(format!("Object '{object_name}'")))?;
+        obj.transform.location[0] += delta[0];
+        obj.transform.location[1] += delta[1];
+        obj.transform.location[2] += delta[2];
+        self.bump_revision(format!("translate '{object_name}' delta={delta:?}"));
+        Ok(())
+    }
+
+    pub fn set_location(&mut self, object_name: &str, loc: [f64; 3]) -> Result<(), AetherError> {
+        let obj = self
+            .find_by_name_mut(object_name)
+            .ok_or_else(|| AetherError::NotFound(format!("Object '{object_name}'")))?;
+        obj.transform.location = loc;
+        self.bump_revision(format!("set_location '{object_name}' loc={loc:?}"));
+        Ok(())
+    }
+
+    pub fn refresh_spatial_semantics(&mut self, touch_tol_m: f64) {
+        self.semantics.clear_inferred();
+        let evals: Vec<(ObjectId, String, Mesh)> = self
+            .objects
+            .values()
+            .map(|o| (o.id, o.name.clone(), o.evaluate_world_mesh().0))
+            .collect();
+        for i in 0..evals.len() {
+            for j in (i + 1)..evals.len() {
+                self.semantics.infer_spatial_pair(
+                    evals[i].0,
+                    &evals[i].1,
+                    &evals[i].2,
+                    evals[j].0,
+                    &evals[j].1,
+                    &evals[j].2,
+                    touch_tol_m,
+                );
+            }
+        }
+    }
+
+    pub fn diff(&self, other: &Scene) -> SceneDiff {
+        let mut entries = Vec::new();
+        let by_name_a: BTreeMap<&str, &SceneObject> = self.objects.values().map(|o| (o.name.as_str(), o)).collect();
+        let by_name_b: BTreeMap<&str, &SceneObject> = other.objects.values().map(|o| (o.name.as_str(), o)).collect();
+
+        for (name, ob) in &by_name_b {
+            if !by_name_a.contains_key(name) {
+                entries.push(SceneDiffEntry {
+                    object_name: (*name).to_string(),
+                    change: "added".to_string(),
+                    details: vec![format!("verts={}", ob.source_mesh.vertices.len())],
+                });
+            }
+        }
+        for (name, oa) in &by_name_a {
+            match by_name_b.get(name) {
+                None => entries.push(SceneDiffEntry {
+                    object_name: (*name).to_string(),
+                    change: "removed".to_string(),
+                    details: vec![],
+                }),
+                Some(ob) => {
+                    let mut details = Vec::new();
+                    if oa.transform != ob.transform {
+                        details.push(format!("location: {:?} -> {:?}", oa.transform.location, ob.transform.location));
+                    }
+                    if oa.modifiers.len() != ob.modifiers.len() {
+                        details.push(format!("modifiers: {} -> {}", oa.modifiers.len(), ob.modifiers.len()));
+                    }
+                    if oa.source_mesh.vertices.len() != ob.source_mesh.vertices.len()
+                        || oa.source_mesh.faces.len() != ob.source_mesh.faces.len()
+                    {
+                        details.push(format!(
+                            "source mesh: ({}v/{}f) -> ({}v/{}f)",
+                            oa.source_mesh.vertices.len(),
+                            oa.source_mesh.faces.len(),
+                            ob.source_mesh.vertices.len(),
+                            ob.source_mesh.faces.len()
+                        ));
+                    }
+                    if !details.is_empty() {
+                        entries.push(SceneDiffEntry {
+                            object_name: (*name).to_string(),
+                            change: "modified".to_string(),
+                            details,
+                        });
+                    }
+                }
+            }
+        }
+
+        SceneDiff {
+            from_revision: self.revision,
+            to_revision: other.revision,
+            entries,
+        }
+    }
+
+    /// Resolve minimum clearance between movable object `movable` and fixed object `fixed`
+    /// along the dominant separation axis or provided direction vector (bounded iterations).
+    pub fn resolve_minimum_clearance(
+        &mut self,
+        movable: &str,
+        fixed: &str,
+        min_clearance_m: f64,
+        preferred_axis: [f64; 3],
+        max_iters: usize,
+    ) -> Result<(usize, f64), AetherError> {
+        let dir = Vec3::from_array(preferred_axis)
+            .try_normalize()
+            .unwrap_or(Vec3::X);
+
+        let fixed_mesh = self
+            .find_by_name(fixed)
+            .ok_or_else(|| AetherError::NotFound(format!("Fixed object '{fixed}'")))?
+            .evaluate_world_mesh()
+            .0;
+        let fixed_bvh = Bvh::from_mesh(&fixed_mesh);
+        let fixed_bounds = fixed_mesh.bounds();
+
+        for iter in 1..=max_iters {
+            let mov_mesh = self
+                .find_by_name(movable)
+                .ok_or_else(|| AetherError::NotFound(format!("Movable object '{movable}'")))?
+                .evaluate_world_mesh()
+                .0;
+            let mov_bvh = Bvh::from_mesh(&mov_mesh);
+            let mov_bounds = mov_mesh.bounds();
+            let irep = mov_bvh.intersections_with(&fixed_bvh, 0.0, 4);
+            if irep.intersecting {
+                // Compute exact overlap depth along `dir` using projected AABB extent for guaranteed escape
+                let step = compute_escape_step(mov_bounds, fixed_bounds, dir, min_clearance_m);
+                self.translate_object(movable, (dir * step).to_array())?;
+                continue;
+            }
+            if let Some(clr) = mov_bvh.clearance_to(&fixed_bvh) {
+                if clr.minimum_distance_m + 1e-9 >= min_clearance_m {
+                    return Ok((iter, clr.minimum_distance_m));
+                }
+                let need = min_clearance_m - clr.minimum_distance_m;
+                self.translate_object(movable, (dir * need).to_array())?;
+            } else {
+                return Err(AetherError::ConstraintError("Empty mesh during clearance check".into()));
+            }
+        }
+        Err(AetherError::ConstraintError(format!(
+            "Failed to satisfy minimum clearance {min_clearance_m} m within {max_iters} iterations"
+        )))
+    }
+
+    pub fn save_json(&self, path: &Path) -> Result<(), AetherError> {
+        if let Some(parent) = path.parent() {
+            fs::create_dir_all(parent).map_err(|e| AetherError::IoError(e.to_string()))?;
+        }
+        let content =
+            serde_json::to_string_pretty(self).map_err(|e| AetherError::IoError(e.to_string()))?;
+        fs::write(path, content).map_err(|e| AetherError::IoError(e.to_string()))
+    }
+
+    pub fn load_json(path: &Path) -> Result<Self, AetherError> {
+        let content = fs::read_to_string(path).map_err(|e| AetherError::IoError(e.to_string()))?;
+        serde_json::from_str(&content).map_err(|e| AetherError::IoError(e.to_string()))
+    }
+}
+
+fn compute_escape_step(
+    mov: aether_math::Aabb,
+    fixed: aether_math::Aabb,
+    dir: Vec3,
+    clearance: f64,
+) -> f64 {
+    let ax = dir.x.abs();
+    let ay = dir.y.abs();
+    let az = dir.z.abs();
+    let target_max = if ax >= ay && ax >= az {
+        if dir.x >= 0.0 {
+            (fixed.max.x + clearance) - mov.min.x
+        } else {
+            mov.max.x - (fixed.min.x - clearance)
+        }
+    } else if ay >= az {
+        if dir.y >= 0.0 {
+            (fixed.max.y + clearance) - mov.min.y
+        } else {
+            mov.max.y - (fixed.min.y - clearance)
+        }
+    } else if dir.z >= 0.0 {
+        (fixed.max.z + clearance) - mov.min.z
+    } else {
+        mov.max.z - (fixed.min.z - clearance)
+    };
+    target_max.max(0.01)
+}
+
+/// Re-export for compatibility with callers referencing `aether_scene::apply_bevel_chamfer`.
+pub fn apply_bevel_chamfer(mesh: &Mesh, width: f64, segments: u32) -> (Mesh, String) {
+    apply_bevel(mesh, width, segments)
+}
+
+#[derive(Debug, Default)]
+pub struct TransactionManager {
+    active_snapshot: Option<(String, Scene)>,
+    undo_stack: Vec<Scene>,
+    redo_stack: Vec<Scene>,
+}
+
+impl TransactionManager {
+    pub fn begin(&mut self, label: impl Into<String>, scene: &Scene) -> Result<(), AetherError> {
+        if self.active_snapshot.is_some() {
+            return Err(AetherError::TransactionError("A transaction is already active".into()));
+        }
+        self.active_snapshot = Some((label.into(), scene.clone()));
+        Ok(())
+    }
+
+    pub fn preview(&self, current: &Scene) -> Result<SceneDiff, AetherError> {
+        let (_, snap) = self
+            .active_snapshot
+            .as_ref()
+            .ok_or_else(|| AetherError::TransactionError("No active transaction".into()))?;
+        Ok(snap.diff(current))
+    }
+
+    pub fn commit(&mut self, current: &Scene) -> Result<SceneDiff, AetherError> {
+        let (_, snap) = self
+            .active_snapshot
+            .take()
+            .ok_or_else(|| AetherError::TransactionError("No active transaction".into()))?;
+        let d = snap.diff(current);
+        self.undo_stack.push(snap);
+        self.redo_stack.clear();
+        Ok(d)
+    }
+
+    pub fn rollback(&mut self) -> Result<Scene, AetherError> {
+        let (_, snap) = self
+            .active_snapshot
+            .take()
+            .ok_or_else(|| AetherError::TransactionError("No active transaction".into()))?;
+        Ok(snap)
+    }
+
+    pub fn undo(&mut self, current: &Scene) -> Option<Scene> {
+        let prev = self.undo_stack.pop()?;
+        self.redo_stack.push(current.clone());
+        Some(prev)
+    }
+
+    pub fn redo(&mut self, current: &Scene) -> Option<Scene> {
+        let next = self.redo_stack.pop()?;
+        self.undo_stack.push(current.clone());
+        Some(next)
+    }
+
+    pub fn is_active(&self) -> bool {
+        self.active_snapshot.is_some()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use aether_geometry::TopologyGraph;
+
+    #[test]
+    fn beveled_cube_is_closed_watertight_manifold() {
+        let cube = Mesh::create_box("Cube", [2.0, 2.0, 2.0]);
+        let (bev, _) = apply_bevel_chamfer(&cube, 0.2, 1);
+        assert_eq!(bev.vertices.len(), 24);
+        assert_eq!(bev.faces.len(), 26); // 6 main + 12 edge quads + 8 corner tris
+        let topo = TopologyGraph::from_mesh(&bev);
+        assert!(topo.is_watertight_manifold(), "summary={:?}", topo.summary());
+        assert_eq!(topo.euler_characteristic, 2);
+        // Volume must be strictly less than original 8.0 m^3
+        assert!(bev.signed_volume() > 6.5 && bev.signed_volume() < 8.0, "vol={}", bev.signed_volume());
+    }
+
+    #[test]
+    fn transaction_rollback_and_save_reload_round_trip() {
+        let mut scene = Scene::new("Test");
+        scene.add_object("Cube", Mesh::create_box("Cube", [2.0, 2.0, 2.0]), Transform::default());
+        let mut tx = TransactionManager::default();
+        tx.begin("move", &scene).unwrap();
+        scene.translate_object("Cube", [1.0, 0.0, 0.0]).unwrap();
+        let diff = tx.preview(&scene).unwrap();
+        assert_eq!(diff.entries.len(), 1);
+        scene = tx.rollback().unwrap();
+        assert_eq!(scene.find_by_name("Cube").unwrap().transform.location, [0.0, 0.0, 0.0]);
+
+        let tmp = std::env::temp_dir().join("aether_roundtrip_test.aether.json");
+        scene.save_json(&tmp).unwrap();
+        let loaded = Scene::load_json(&tmp).unwrap();
+        assert_eq!(loaded.objects.len(), 1);
+        assert_eq!(loaded.find_by_name("Cube").unwrap().source_mesh.vertices.len(), 8);
+        let _ = std::fs::remove_file(tmp);
+    }
+}

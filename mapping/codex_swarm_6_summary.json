@@ -1,0 +1,96 @@
+{
+  "status": "SIX_AGENT_LANES_FROZEN_GLOBAL_REVALIDATION_RUNNING",
+  "updated_utc": "2026-12-25T01:34:30.216307+00:00",
+  "agent_count_launched": 6,
+  "model": "gpt-6.2-astra",
+  "reasoning_effort": "ultra",
+  "agents": {
+    "quad": "aether_geometry quad_remesh",
+    "fields": "aether_nodes fields/zones",
+    "geomnodes": "aether_nodes geometry/curves/distribution",
+    "volumes": "aether_io Alembic/VDB",
+    "rigs": "aether_io FBX/USD",
+    "operators": "aether_mcp native operators"
+  },
+  "reference": {
+    "blender": "5.2.2 LTS",
+    "commit": "d13f752e3b9c4f8c261cda552b1021f8bcc0382c"
+  },
+  "common_hashes": {
+    "crates/aether_nodes/src/catalog.rs": "53a8fa537c31299e92d578b22cbbf4f28aefa414dd72e0a3d6522bf579ee4c9c",
+    "crates/aether_mcp/src/lib.rs": "3d439617f3c491b1abfdb00e9671a41fec0c5824acab49edd1ff8ef3718c51a2",
+    "tests/differential/verify_codex_swarm_6.py": "98b30f58616428d093cbf2b01862823487742bb7b30416f8e3bd9f3a041dc562",
+    "crates/aether_mcp/src/ops_wave162.rs": "dfd78a7df0106421ad2a50ae1ddebe70f281e73161ad3c1ea9816cb9efff9966",
+    "crates/aether_mcp/src/route_index.rs": "3de8199389808c359819041ae13a5e9c70068d7a0f1ba37f3892fcc2171937ea"
+  },
+  "baseline": {
+    "cargo_exit": 101,
+    "reason": "Concurrent intermediate syntax edit in vdb_dense.rs; corrected, full rerun pending",
+    "old_differential_runs": {
+      "nodes": "RC1 legacy SampleNearestSurface, corrected by A2, rerun pending",
+      "io": "RC0 21 cases",
+      "quad": "RC0 3 cases"
+    }
+  },
+  "remote_requested": "Shunikai972/blender-qae",
+  "publication": "source snapshot prepared for public GitHub; agent lane reports frozen; initial checkout checkpoint not yet pushed. Follow-up integration evidence will be committed separately.",
+  "limits": "No parity percentage; independent work ongoing; reports not yet consolidated.",
+  "interim_agent_status": {
+    "quad": "22 Rust tests R3; 6 quality comparisons, 6 partial, 0 failed on 12 Blender cases; Suzanne 1734→712/450, zero reversed normals, XYZ 600→248/255; tradeoffs aspect P95 and Hausdorff explicitly recorded",
+    "fields": "Final 522/522 comparisons, 485 exact 37 numerical, max abs 9.5367431640625e-7; 12 Rust tests RC0 and legacy test verified, remaining documented",
+    "geomnodes": "Final 65/65: 27 exact, 30 numerical, 8 quality comparisons; 6 Rust tests RC0. Prior 3 failed resolved at same thresholds. Inventory only 13 PARTIAL 77 UNTESTED; not class-level parity",
+    "volumes": "Final 98/98 assertions: 74 Blender/OpenVDB, 11 SDK Alembic, 13 Rust controls, 50+5 Rust unit tests RC0; no full format parity",
+    "rigs": "Final 77/77 unique metrics 41 exact 36 numerical with Blender, max 1.41019e-5; 5/5 Rust. Previous 8 failures fixed under original thresholds.",
+    "operators": "42/42 R1 EXACT_MATCH across nine IDs, 10 Rust tests, six MCP stdio exchanges. R2 explicit brush.asset_revert refusal implemented and audit/tests pending; no claim actives/2190 others."
+  },
+  "report_snapshots": {
+    "codex_alembic_vdb": {
+      "sha256": "220e576c76617f2dc2f21dae6b6906f4bdd170389ae096cce189ccde23db38de",
+      "count": 98,
+      "statuses": {
+        "EXACT_MATCH": 98
+      }
+    },
+    "codex_fbx_usd_advanced": {
+      "sha256": "9a38e43ec8ffd62a13bcd0bb2cd9783a9547c0e21745d55fbc033c75241820eb",
+      "count": 77,
+      "statuses": {
+        "EXACT_MATCH": 41,
+        "NUMERICAL_MATCH": 36
+      }
+    },
+    "codex_fields_zones": {
+      "sha256": "565b4f9a2a700e99179056ac7f559b6ae8666a219a849c74783b578364408a86",
+      "count": 522,
+      "statuses": {
+        "EXACT_MATCH": 485,
+        "NUMERICAL_MATCH": 37
+      }
+    },
+    "codex_geometry_nodes": {
+      "sha256": "3e11ba903e3a7ba40cd965e0b247987acb3f9b5a384895130ce3aeaaba9c4510",
+      "count": 65,
+      "statuses": {
+        "EXACT_MATCH": 27,
+        "NUMERICAL_MATCH": 30,
+        "QUALITY_COMPARISON": 8
+      }
+    },
+    "codex_operators": {
+      "sha256": "71c7648726d3362ccc42d6ef67f4df2d695f42b1172af272ca1cfd26b43b9cf8",
+      "count": 42,
+      "statuses": {
+        "EXACT_MATCH": 42
+      }
+    },
+    "codex_quad_advanced": {
+      "sha256": "94fcb2c03cff920731209f6f3cff4a5b20bc4261562a8ebaae37953d47d5b99c",
+      "count": 12,
+      "statuses": {
+        "QUALITY_COMPARISON": 6,
+        "PARTIAL": 6
+      }
+    }
+  },
+  "global_revalidation": "running: five selected Rust crates, nine differential suites, operator audit; do not infer success"
+}

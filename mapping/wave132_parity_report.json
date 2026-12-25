@@ -1,0 +1,50 @@
+{
+  "wave": 132,
+  "blender": "5.2.2 LTS d13f752e3b9c",
+  "passed": 4,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "usdc_external_reference_composition",
+      "passed": true,
+      "observed": {
+        "has_pxr": true,
+        "prims": {
+          "/ComposedProp": "Xform",
+          "/ComposedProp/Cube": "Mesh"
+        },
+        "unresolved": []
+      }
+    },
+    {
+      "name": "fbx_pivot_prerot_postrot_vs_mathutils",
+      "passed": true,
+      "observed": {
+        "max_err": 9.70327853622166e-08,
+        "tol": 1e-06
+      }
+    },
+    {
+      "name": "fbx_constraint_solver_position_scale_50pct",
+      "passed": true,
+      "observed": {
+        "pos_err": 4.85163926811083e-08,
+        "scl_err": 0.0,
+        "solved_col_lens": [
+          1.5,
+          1.5,
+          1.5
+        ],
+        "tol_pos": 1e-06
+      }
+    },
+    {
+      "name": "blosc_zlib_codec_and_corrupt_rejections",
+      "passed": true,
+      "observed": {
+        "blosc_zlib_ok": true,
+        "corrupt_rejected": true
+      }
+    }
+  ]
+}
