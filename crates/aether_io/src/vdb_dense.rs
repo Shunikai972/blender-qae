@@ -598,6 +598,9 @@ mod tests {
     }
 }
 
+#[path = "codex_volumes/gpu_stream.rs"]
+mod gpu_stream;
+pub use gpu_stream::{SparseAffineStream,SparseStreamBudget,SparseStreamStats,SparseTileRef,SparseLeafRef};
 #[path = "codex_volumes/manta_cache.rs"]
 pub mod manta_cache;
 #[path = "codex_volumes/sparse_io.rs"]

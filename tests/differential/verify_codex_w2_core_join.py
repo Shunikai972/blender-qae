@@ -39,11 +39,11 @@ def reference():
             if key=="Accent" and not other:continue
             col=m.color_attributes.new(name=key,type="FLOAT_COLOR",domain="POINT")
             for i,d in enumerate(col.data):d.color=(.05*i,.1+offset*.01,.2,.6)
-        no_material=("--null-other" in sys.argv and other) or ("--null-active" in sys.argv and not other)
+        no_material=(("--null-other" in sys.argv or "--null-other-implicit" in sys.argv) and other) or ("--null-active" in sys.argv and not other)
         if not no_material:
             m.materials.append(blue if other else red)
             if other:m.materials.append(red)
-        m.polygons[0].material_index=0
+        if not (other and "--null-other-implicit" in sys.argv):m.polygons[0].material_index=0
         m.polygons[0].use_smooth=other
         return m
     a=ob("Active",mesh("AData",1),(1,.2,.3),(.1,.25,-.3),(1,.8,1.2));a.parent=p
@@ -92,7 +92,7 @@ def reference():
             vertex_groups=[dict(name=k,weights=v) for k,v in groups.items()],custom_attributes=attrs,
             shape_keys=shape_keys,material_slots=[mat.name if mat else "" for mat in m.materials],regions=[],analytical_source=None)
     # Force raw edge order/attribute alignment from Blender, and actual local TRS.
-    job=dict(parent_a=transform(p),parent_b=transform(q),active=transform(a),other=transform(b),active_mesh=raw(a),other_mesh=raw(b),id_mode=("--null-other" not in sys.argv and "--null-active" not in sys.argv))
+    job=dict(parent_a=transform(p),parent_b=transform(q),active=transform(a),other=transform(b),active_mesh=raw(a),other_mesh=raw(b),id_mode=("--null-other" not in sys.argv and "--null-other-implicit" not in sys.argv and "--null-active" not in sys.argv),active_material_index_present=a.data.attributes.get("material_index") is not None,other_material_index_present=b.data.attributes.get("material_index") is not None)
     bpy.ops.object.select_all(action="DESELECT");a.select_set(True);b.select_set(True);bpy.context.view_layer.objects.active=a
     result=bpy.ops.object.join();assert result=={"FINISHED"}
     bpy.context.view_layer.update()
@@ -120,10 +120,10 @@ def canonical(mesh):
     return result
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument("--reference-only",action="store_true");parser.add_argument("--shape-keys",action="store_true");parser.add_argument("--null-other",action="store_true");parser.add_argument("--null-active",action="store_true");args=parser.parse_args()
-    assert sum([args.shape_keys,args.null_other,args.null_active])<=1
-    variant="_shapes" if args.shape_keys else "_null_other" if args.null_other else "_null_active" if args.null_active else ""
-    p=subprocess.run([str(BLENDER),"--background","--factory-startup","--python-exit-code","1","--python",__file__,"--","--reference"]+(["--shape-keys"] if args.shape_keys else ["--null-other"] if args.null_other else ["--null-active"] if args.null_active else []),cwd=ROOT,capture_output=True,text=True,encoding="utf-8",check=True)
+    parser=argparse.ArgumentParser();parser.add_argument("--reference-only",action="store_true");parser.add_argument("--shape-keys",action="store_true");parser.add_argument("--null-other",action="store_true");parser.add_argument("--null-active",action="store_true");parser.add_argument("--null-other-implicit",action="store_true");args=parser.parse_args()
+    assert sum([args.shape_keys,args.null_other,args.null_active,args.null_other_implicit])<=1
+    variant="_shapes" if args.shape_keys else "_null_other" if args.null_other else "_null_other_implicit" if args.null_other_implicit else "_null_active" if args.null_active else ""
+    p=subprocess.run([str(BLENDER),"--background","--factory-startup","--python-exit-code","1","--python",__file__,"--","--reference"]+(["--shape-keys"] if args.shape_keys else ["--null-other"] if args.null_other else ["--null-other-implicit"] if args.null_other_implicit else ["--null-active"] if args.null_active else []),cwd=ROOT,capture_output=True,text=True,encoding="utf-8",check=True)
     ref=json.loads(next(l.split("=",1)[1] for l in p.stdout.splitlines() if l.startswith("CODEX_W2_JOIN_JSON=")))
     if args.reference_only:
         print("Blender join raw vertices",len(ref["expected"]["mesh"]["vertices"]),"evaluated",ref["expected"]["evaluated_vertices"],"linked",ref["expected"]["linked_vertices"])
@@ -144,7 +144,7 @@ def main():
             ok=(abs(a-b)<=3e-6 if type(a) is float and type(b) in (float,int) else a==b)
             checks.append(dict(id=k,status=("EXACT_MATCH" if a==b else "NUMERICAL_MATCH") if ok else "FAILED",expected=a,actual=b))
     walk("join",expected,actual)
-    report=dict(reference="Blender 5.2.2 d13f752e3b9c actual bpy.ops.object.join, raw source and shared active users",atol=3e-6,checks=checks,passed=sum(c["status"]!="FAILED" for c in checks),failed=sum(c["status"]=="FAILED" for c in checks))
+    report=dict(material_index_presence={"active":ref["job"]["active_material_index_present"],"other":ref["job"]["other_material_index_present"]},reference="Blender 5.2.2 d13f752e3b9c actual bpy.ops.object.join, raw source and shared active users",atol=3e-6,checks=checks,passed=sum(c["status"]!="FAILED" for c in checks),failed=sum(c["status"]=="FAILED" for c in checks))
     (ROOT/f"mapping/codex_w2_core_join{variant}_report.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
     print(report["passed"],"/",len(checks),"join scalar checks")
     for item in checks:

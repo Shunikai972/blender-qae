@@ -1,0 +1,374 @@
+{
+  "reference": "Blender 5.2.2 d13f752e3b9c actual bpy.ops.object.transform_apply; local child representation may differ; world preserved",
+  "atol": 3e-06,
+  "checks": [
+    {
+      "id": "apply.vertices.0.0",
+      "status": "EXACT_MATCH",
+      "expected": 2.0,
+      "actual": 2.0
+    },
+    {
+      "id": "apply.vertices.0.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.30000001192092896,
+      "actual": 0.30000001192092896
+    },
+    {
+      "id": "apply.vertices.0.2",
+      "status": "EXACT_MATCH",
+      "expected": -1.0,
+      "actual": -1.0
+    },
+    {
+      "id": "apply.vertices.1.0",
+      "status": "NUMERICAL_MATCH",
+      "expected": 3.009401559829712,
+      "actual": 3.0094015900508237
+    },
+    {
+      "id": "apply.vertices.1.1",
+      "status": "NUMERICAL_MATCH",
+      "expected": 0.8719779849052429,
+      "actual": 0.8719779937488285
+    },
+    {
+      "id": "apply.vertices.1.2",
+      "status": "NUMERICAL_MATCH",
+      "expected": -0.6630285978317261,
+      "actual": -0.6630285877638487
+    },
+    {
+      "id": "apply.vertices.2.0",
+      "status": "NUMERICAL_MATCH",
+      "expected": 1.7461743354797363,
+      "actual": 1.7461743751886711
+    },
+    {
+      "id": "apply.vertices.2.1",
+      "status": "NUMERICAL_MATCH",
+      "expected": 0.751892626285553,
+      "actual": 0.7518926301190721
+    },
+    {
+      "id": "apply.vertices.2.2",
+      "status": "NUMERICAL_MATCH",
+      "expected": -0.2885468602180481,
+      "actual": -0.28854684840563816
+    },
+    {
+      "id": "apply.shape_keys.0.name",
+      "status": "EXACT_MATCH",
+      "expected": "Morph",
+      "actual": "Morph"
+    },
+    {
+      "id": "apply.shape_keys.0.value",
+      "status": "EXACT_MATCH",
+      "expected": 0.3499999940395355,
+      "actual": 0.3499999940395355
+    },
+    {
+      "id": "apply.shape_keys.0.offsets.0.0",
+      "status": "NUMERICAL_MATCH",
+      "expected": 0.06855559349060059,
+      "actual": 0.06855548141978479
+    },
+    {
+      "id": "apply.shape_keys.0.offsets.0.1",
+      "status": "NUMERICAL_MATCH",
+      "expected": 0.07995879650115967,
+      "actual": 0.07995878607924398
+    },
+    {
+      "id": "apply.shape_keys.0.offsets.0.2",
+      "status": "NUMERICAL_MATCH",
+      "expected": 0.600838303565979,
+      "actual": 0.6008383601395004
+    },
+    {
+      "id": "apply.shape_keys.0.offsets.1.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "apply.shape_keys.0.offsets.1.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "apply.shape_keys.0.offsets.1.2",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "apply.shape_keys.0.offsets.2.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "apply.shape_keys.0.offsets.2.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "apply.shape_keys.0.offsets.2.2",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "apply.transform.location.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "apply.transform.location.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "apply.transform.location.2",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "apply.transform.rotation_euler.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "apply.transform.rotation_euler.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "apply.transform.rotation_euler.2",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "apply.transform.scale.0",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0
+    },
+    {
+      "id": "apply.transform.scale.1",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0
+    },
+    {
+      "id": "apply.transform.scale.2",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0
+    },
+    {
+      "id": "apply.child_world_before.0.0",
+      "status": "NUMERICAL_MATCH",
+      "expected": 0.8567304015159607,
+      "actual": 0.8567303853635314
+    },
+    {
+      "id": "apply.child_world_before.0.1",
+      "status": "NUMERICAL_MATCH",
+      "expected": -0.338312566280365,
+      "actual": -0.33831256861806946
+    },
+    {
+      "id": "apply.child_world_before.0.2",
+      "status": "NUMERICAL_MATCH",
+      "expected": -0.12006010860204697,
+      "actual": -0.12006010547396888
+    },
+    {
+      "id": "apply.child_world_before.0.3",
+      "status": "NUMERICAL_MATCH",
+      "expected": 1.639825463294983,
+      "actual": 1.639825480990727
+    },
+    {
+      "id": "apply.child_world_before.1.0",
+      "status": "NUMERICAL_MATCH",
+      "expected": 0.36221978068351746,
+      "actual": 0.36221980323795394
+    },
+    {
+      "id": "apply.child_world_before.1.1",
+      "status": "NUMERICAL_MATCH",
+      "expected": 0.6556177735328674,
+      "actual": 0.6556177943409623
+    },
+    {
+      "id": "apply.child_world_before.1.2",
+      "status": "NUMERICAL_MATCH",
+      "expected": -0.4261522889137268,
+      "actual": -0.4261522795249323
+    },
+    {
+      "id": "apply.child_world_before.1.3",
+      "status": "NUMERICAL_MATCH",
+      "expected": 0.0395660400390625,
+      "actual": 0.039566035787688913
+    },
+    {
+      "id": "apply.child_world_before.2.0",
+      "status": "NUMERICAL_MATCH",
+      "expected": 0.23750782012939453,
+      "actual": 0.23750781386119624
+    },
+    {
+      "id": "apply.child_world_before.2.1",
+      "status": "NUMERICAL_MATCH",
+      "expected": 0.22047656774520874,
+      "actual": 0.22047657282805452
+    },
+    {
+      "id": "apply.child_world_before.2.2",
+      "status": "NUMERICAL_MATCH",
+      "expected": 1.0829956531524658,
+      "actual": 1.0829956753286019
+    },
+    {
+      "id": "apply.child_world_before.2.3",
+      "status": "NUMERICAL_MATCH",
+      "expected": 1.6664671897888184,
+      "actual": 1.6664673171869526
+    },
+    {
+      "id": "apply.child_world_before.3.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "apply.child_world_before.3.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "apply.child_world_before.3.2",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "apply.child_world_before.3.3",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0
+    },
+    {
+      "id": "apply.child_world_after.0.0",
+      "status": "NUMERICAL_MATCH",
+      "expected": 0.8567304015159607,
+      "actual": 0.8567303853635315
+    },
+    {
+      "id": "apply.child_world_after.0.1",
+      "status": "NUMERICAL_MATCH",
+      "expected": -0.338312566280365,
+      "actual": -0.33831256861806946
+    },
+    {
+      "id": "apply.child_world_after.0.2",
+      "status": "NUMERICAL_MATCH",
+      "expected": -0.12006013840436935,
+      "actual": -0.12006010547396881
+    },
+    {
+      "id": "apply.child_world_after.0.3",
+      "status": "NUMERICAL_MATCH",
+      "expected": 1.639825463294983,
+      "actual": 1.639825480990727
+    },
+    {
+      "id": "apply.child_world_after.1.0",
+      "status": "NUMERICAL_MATCH",
+      "expected": 0.36221981048583984,
+      "actual": 0.362219803237954
+    },
+    {
+      "id": "apply.child_world_after.1.1",
+      "status": "NUMERICAL_MATCH",
+      "expected": 0.6556177735328674,
+      "actual": 0.6556177943409622
+    },
+    {
+      "id": "apply.child_world_after.1.2",
+      "status": "NUMERICAL_MATCH",
+      "expected": -0.4261522889137268,
+      "actual": -0.42615227952493223
+    },
+    {
+      "id": "apply.child_world_after.1.3",
+      "status": "NUMERICAL_MATCH",
+      "expected": 0.0395660400390625,
+      "actual": 0.039566035787688913
+    },
+    {
+      "id": "apply.child_world_after.2.0",
+      "status": "NUMERICAL_MATCH",
+      "expected": 0.23750784993171692,
+      "actual": 0.23750781386119624
+    },
+    {
+      "id": "apply.child_world_after.2.1",
+      "status": "NUMERICAL_MATCH",
+      "expected": 0.22047656774520874,
+      "actual": 0.22047657282805452
+    },
+    {
+      "id": "apply.child_world_after.2.2",
+      "status": "NUMERICAL_MATCH",
+      "expected": 1.0829956531524658,
+      "actual": 1.0829956753286019
+    },
+    {
+      "id": "apply.child_world_after.2.3",
+      "status": "NUMERICAL_MATCH",
+      "expected": 1.6664671897888184,
+      "actual": 1.6664673171869526
+    },
+    {
+      "id": "apply.child_world_after.3.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "apply.child_world_after.3.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "apply.child_world_after.3.2",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "apply.child_world_after.3.3",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0
+    }
+  ],
+  "passed": 61,
+  "failed": 0
+}

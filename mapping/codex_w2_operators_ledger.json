@@ -8,9 +8,9 @@
   "r2_route_inventory_sha256": "d3b0d9ac61359c92913bf0083158959681a5646c2c5061cff697e71441eae9d4",
   "limits": "This ledger tracks all R2 gaps, with initial context hypotheses. No proof until independent reference and Rust mutation tests; no route promotion from ledger alone.",
   "status_counts": {
-    "UNTESTED": 72,
-    "CONTEXT_REQUIRED": 222,
-    "PARTIAL": 5
+    "UNTESTED": 70,
+    "PARTIAL": 7,
+    "CONTEXT_REQUIRED": 222
   },
   "category_counts": {
     "SELECTION_GESTURE": 52,
@@ -142,15 +142,34 @@
       "id": "anim.version_bone_hide_property",
       "initial_route_status": "REFUSED_EXPLICIT",
       "category": "EDITOR_DATA",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "official_rna": "ANIM_OT_version_bone_hide_property",
       "official_description": "Moves any F-Curves for the `hide` property of selected armatures into the action of the object. This will only operate on the first layer and strip of the action",
       "source_candidates": [],
       "rna_parameters": [],
       "context_required": "explicit active data-block, editor mode and RNA parameters; relevant native model must represent the operation",
       "gate": "Read actual Blender source and defaults, run mutation on reference fixture; compare full state, reject unsupported context and restore via undo.",
-      "certainty": "SOURCE_INVENTORY_ONLY: hypothesis until exact upstream poll/exec and reference fixture inspected",
-      "proof": null
+      "certainty": "Actual Blender operator and native MCP setup/selection/versioning on stable object and genuine typed SlottedAction assignments exact in four cases.",
+      "proof": {
+        "report": "mapping/codex_w2_slots_mcp_parity_report.json",
+        "report_sha256": "c715bec9a9056a5e5fb1bf80210ffb6b0e5da828240944280e03f5ee60e9490e",
+        "case_ids": [
+          "separate_empty_destination",
+          "existing_preserved",
+          "shared_action_distinct_slots",
+          "no_hide_curves"
+        ],
+        "native_binary_sha256": "59495d0a63bbec5799ec0972eb1a323b0b1cd9e1e3ae619c95dd5b6ce1052e03",
+        "statuses": [
+          "EXACT_MATCH",
+          "EXACT_MATCH",
+          "EXACT_MATCH",
+          "EXACT_MATCH"
+        ],
+        "declared_route_verified": false
+      },
+      "limits": "Bound native session slotted registry (first layer/KEYFRAME strip, scalar actual bone names, ActionSlots), no flat action name collisions, no automatic general animation playback/.blend persistence.",
+      "next_action": "Coordinator-controlled unique ID promotion then rerun describe and compare."
     },
     {
       "id": "anim.view_curve_in_graph_editor",
@@ -1431,14 +1450,14 @@
       "certainty": "Actual Blender and MCP/native fixture exactness; context-limited, not global operator parity.",
       "proof": {
         "report": "mapping/codex_w2_clip_parity_report.json",
-        "report_sha256": "1682fa325a8e6be7afa7437b06ea716647c44494e154ed85fb1750d9d43f67cd",
+        "report_sha256": "d1fa70a1bc77a84565f462f27230bd1878f94d9b225e7f9ba53506b1eade04c4",
         "case_ids": [
           "exact_frame_copy",
           "nearest_frame_copy",
           "multiple_selected",
           "no_selected_targets"
         ],
-        "native_binary_sha256": "6bde38eb7b4bd007b2105adf4d01fbc986e265b21e1b918b1e917ca8ca2d1348",
+        "native_binary_sha256": "59495d0a63bbec5799ec0972eb1a323b0b1cd9e1e3ae619c95dd5b6ce1052e03",
         "statuses": [
           "EXACT_MATCH",
           "EXACT_MATCH",
@@ -2247,7 +2266,7 @@
       "id": "grease_pencil.duplicate_move",
       "initial_route_status": "REFUSED_EXPLICIT",
       "category": "EDITOR_DATA",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "official_rna": "GREASE_PENCIL_OT_duplicate_move",
       "official_description": "Make copies of the selected Grease Pencil strokes and move them",
       "source_candidates": [],
@@ -2263,9 +2282,27 @@
       ],
       "context_required": "explicit active data-block, editor mode and RNA parameters; relevant native model must represent the operation",
       "gate": "Read actual Blender source and defaults, run mutation on reference fixture; compare full state, reject unsupported context and restore via undo.",
-      "certainty": "Blender 5.2.2 reference mutation isolated: 4 macro cases (selected pair/cyclic/all/none) produce FINISHED; native not implemented yet.",
-      "proof": null,
-      "next_action": "R5 bounded native POLY whole-stroke drawing context, explicit translation, material/radius/opacity/color preservation, selection and guarded undo; use actual MCP drawing setter."
+      "certainty": "Five actual GP reference/MCP fixtures include four macro cases exact. Bounded one-layer POLY whole-stroke setup via actual native MCP setter.",
+      "proof": {
+        "report": "mapping/codex_w2_gp_parity_report.json",
+        "report_sha256": "7a188f94166071ef8869343813c454a9c701f13ff03f67408bfde095efecd676",
+        "case_ids": [
+          "separated",
+          "cyclic_material",
+          "all",
+          "none"
+        ],
+        "native_binary_sha256": "59495d0a63bbec5799ec0972eb1a323b0b1cd9e1e3ae619c95dd5b6ce1052e03",
+        "statuses": [
+          "EXACT_MATCH",
+          "EXACT_MATCH",
+          "EXACT_MATCH",
+          "EXACT_MATCH"
+        ],
+        "declared_route_verified": false
+      },
+      "next_action": "Coordinator-controlled unique ID promotion then rerun native describe and compare; add other editing contexts only after actual reference.",
+      "limits": "Explicit native one-layer drawing store, whole strokes, identity transform, no mouse/other datatypes. Preserve all native stroke attrs; Blender comparison represented positions/radii/opacity/RGBA/cyclic/material/selection."
     },
     {
       "id": "grease_pencil.erase_box",
@@ -7176,8 +7213,9 @@
       "rna_parameters": [],
       "context_required": "active SequenceTimeline, exact strip bounds, channel/handle visibility; explicit gesture/selection mode and hit-test policy",
       "gate": "Exercise bpy.ops with real region/visible fixture; compare selected element IDs, hidden/locked/visible behavior, modes, unchanged geometry, invalid context and undo/cancel.",
-      "certainty": "SOURCE_INVENTORY_ONLY: hypothesis until exact upstream poll/exec and reference fixture inspected",
-      "proof": null
+      "certainty": "Blender 5.2 actual Python operator FINISHED on synthetic BGR24 AVI selected movie (other movie unselected, color selected); actual rendered PNG changed as expected via byte vertical filter. Native not yet implemented.",
+      "proof": null,
+      "next_action": "R6 shared AVI decoded source and guarded editor selection/property state; verify actual Blender pixels and flags."
     },
     {
       "id": "sequencer.duplicate_move",
@@ -7202,7 +7240,7 @@
       "certainty": "Actual Blender and MCP/native fixture exactness; context-limited, not global operator parity.",
       "proof": {
         "report": "mapping/codex_w2_operators_parity_report.json",
-        "report_sha256": "1696f67ddfde481efb5826e8d0060cb0eb0fa3ac6b1a14e4ef843cd208a159da",
+        "report_sha256": "6661dee3198c49c21f0f93a6da53a95c5c149f49bbc073412693fdf0e683d882",
         "case_ids": [
           "simple_duplicate",
           "move_backward",
@@ -7210,7 +7248,7 @@
           "existing_suffix",
           "numeric_suffix_original"
         ],
-        "native_binary_sha256": "6bde38eb7b4bd007b2105adf4d01fbc986e265b21e1b918b1e917ca8ca2d1348",
+        "native_binary_sha256": "59495d0a63bbec5799ec0972eb1a323b0b1cd9e1e3ae619c95dd5b6ce1052e03",
         "statuses": [
           "EXACT_MATCH",
           "EXACT_MATCH",
@@ -7246,12 +7284,12 @@
       "certainty": "Actual Blender and MCP/native fixture exactness; context-limited, not global operator parity.",
       "proof": {
         "report": "mapping/codex_w2_operators_parity_report.json",
-        "report_sha256": "1696f67ddfde481efb5826e8d0060cb0eb0fa3ac6b1a14e4ef843cd208a159da",
+        "report_sha256": "6661dee3198c49c21f0f93a6da53a95c5c149f49bbc073412693fdf0e683d882",
         "case_ids": [
           "linked_color_duplicate",
           "linked_pair"
         ],
-        "native_binary_sha256": "6bde38eb7b4bd007b2105adf4d01fbc986e265b21e1b918b1e917ca8ca2d1348",
+        "native_binary_sha256": "59495d0a63bbec5799ec0972eb1a323b0b1cd9e1e3ae619c95dd5b6ce1052e03",
         "statuses": [
           "EXACT_MATCH",
           "EXACT_MATCH"
@@ -7484,8 +7522,9 @@
       ],
       "context_required": "loaded authorized/synthetic silent or still file, native decoder/pixel/clip/timeline state, declared color/time/rate",
       "gate": "Compare real media/track mutations and frame/sample state, exact relevant metadata and undo; no protected music retrieval and no external action.",
-      "certainty": "SOURCE_INVENTORY_ONLY: hypothesis until exact upstream poll/exec and reference fixture inspected",
-      "proof": null
+      "certainty": "Blender headless movie_strip_add context crashed sequencer_add_generic_exec (not retried); separate actual RNA new_movie decoded synthetic AVI with correct dimensions/fps/duration.",
+      "proof": null,
+      "next_action": "Implement bounded native AVI decoder/source registry and compare actual RNA decoded pixels/strip metadata. Do not equate RNA setup with interactive operator parity."
     },
     {
       "id": "sequencer.movieclip_strip_add",
@@ -7804,7 +7843,7 @@
       "certainty": "Actual Blender and MCP/native fixture exactness; context-limited, not global operator parity.",
       "proof": {
         "report": "mapping/codex_w2_operators_parity_report.json",
-        "report_sha256": "1696f67ddfde481efb5826e8d0060cb0eb0fa3ac6b1a14e4ef843cd208a159da",
+        "report_sha256": "6661dee3198c49c21f0f93a6da53a95c5c149f49bbc073412693fdf0e683d882",
         "case_ids": [
           "handles_left",
           "handles_right",
@@ -7813,7 +7852,7 @@
           "handles_right_neighbor",
           "handles_both_neighbors"
         ],
-        "native_binary_sha256": "6bde38eb7b4bd007b2105adf4d01fbc986e265b21e1b918b1e917ca8ca2d1348",
+        "native_binary_sha256": "59495d0a63bbec5799ec0972eb1a323b0b1cd9e1e3ae619c95dd5b6ce1052e03",
         "statuses": [
           "EXACT_MATCH",
           "EXACT_MATCH",
@@ -9664,24 +9703,24 @@
       "certainty": "Actual Blender 5.2.2 STL file-handler and MCP/native fixture exactness; bounded context only.",
       "proof": {
         "report": "mapping/codex_w2_drop_import_parity_report.json",
-        "report_sha256": "dcc1eec3d9297885544127d90d7ef1c583d46b20b3827af4ce7650ea88273ce4",
+        "report_sha256": "08f836974d0c656c4f8a94c4cfdf1e03228d60809a2e53e82a0dcbe25874db02",
         "case_ids": [
           "simple",
           "weld_duplicate",
           "batch",
           "existing_name"
         ],
-        "native_binary_sha256": "6bde38eb7b4bd007b2105adf4d01fbc986e265b21e1b918b1e917ca8ca2d1348",
+        "native_binary_sha256": "59495d0a63bbec5799ec0972eb1a323b0b1cd9e1e3ae619c95dd5b6ce1052e03",
         "statuses": [
           "EXACT_MATCH",
           "EXACT_MATCH",
           "EXACT_MATCH",
           "EXACT_MATCH"
         ],
-        "declared_route_verified": false,
-        "canonical_path_negative": "PASS (Windows junction into sibling synthetic fixture, outside fixture workspace)"
+        "declared_route_verified": true,
+        "canonical_path_negative": "PASS (Windows junction into sibling synthetic fixture outside fixture workspace)"
       },
-      "next_action": "Coordinator-controlled one-ID promotion and new MCP describe proof; additional formats require actual native decoder and complete validation.",
+      "next_action": "Route declaration/mutation revalidated on R5 executable. Additional formats require proven native decoders.",
       "limits": "Only bounded regular binary STL in canonical workspace; no OS/network/add-ons/external handlers. Validates lexical and canonical paths; concurrent hostile filesystem changes outside scope."
     },
     {

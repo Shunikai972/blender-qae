@@ -34,3 +34,21 @@ fn frustum_inverse_and_non_affine_opt_in(){
     assert!(read_sparse_grid::<3>(&b,"flow").is_none());
     let r=read_sparse_mapped_grid::<3>(&b,"flow").unwrap();assert_eq!(r.frustum,Some(f));assert_eq!(r.index_to_world,mat());assert_eq!(r.sample([1,2,3]),([2.5,-4.,1.],true));
 }
+
+#[test]
+fn sparse_stream_contract_preserves_signed_regions_values_and_masks(){
+    let mut g=SparseGrid::from_background([0.125,-0.25,0.5],mat()).unwrap();
+    let p=[i32::MIN+1,i32::MAX,-12345];let off=[i32::MIN+2,i32::MAX,-12345];
+    g.set_voxel(p,[0.125,-0.25,0.5],true).unwrap();
+    g.set_voxel(off,[1.,2.,3.],false).unwrap();
+    g.insert_tile([4096;3],4096,[4.,5.,6.],true).unwrap();
+    g.insert_tile([256;3],128,[7.,8.,9.],false).unwrap();
+    let b=SparseStreamBudget{max_tiles:2,max_leaf_blocks:1,max_source_bytes:1<<20};
+    let v=g.affine_stream_view(b).unwrap();let s=v.stats();assert_eq!(s.active_tiles,1);assert_eq!(s.active_voxels_in_tiles,4096u64.pow(3));assert_eq!(s.active_leaf_voxels,1);
+    assert_eq!(s.active_bounds,Some(([p[0] as i64,4096,p[2] as i64],[8191,p[1] as i64,8191])));
+    let leaf=v.leaf_blocks().next().unwrap();let idx=((p[0]-leaf.origin[0])*64+(p[1]-leaf.origin[1])*8+p[2]-leaf.origin[2]) as usize;
+    assert_eq!(leaf.values[idx],*v.background());assert_ne!(leaf.active_mask[idx/8]&(1<<(idx%8)),0);
+    assert_eq!(v.sample(off),([1.,2.,3.],false));assert!(v.tiles().any(|t|!t.active&&t.value==&[7.,8.,9.]));
+    assert!(g.affine_stream_view(SparseStreamBudget{max_tiles:1,..b}).is_err());
+    assert!(g.affine_stream_view(SparseStreamBudget{max_source_bytes:s.source_bytes-1,..b}).is_err());
+}

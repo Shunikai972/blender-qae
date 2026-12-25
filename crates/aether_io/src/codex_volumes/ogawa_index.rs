@@ -158,3 +158,21 @@ impl<'a> OgawaObject<'a>{
         Ok(Some(frame))
     }
 }
+
+impl<'a> OgawaObject<'a>{
+    /// Read native SubD tags without modifying the control cage topology or
+    /// pretending a crease's OpenSubdiv sharpness is the normalized Blender weight.
+    pub fn subd_tag_sample(&self,index:usize)->Res<Option<crate::ogawa_scene::OgawaSubdTags>>{
+        if !self.metadata.contains("schema=AbcGeom_SubD_v1"){return Ok(None)}
+        let ints=|name:&str|->Res<Vec<i32>>{match self.geom_param(name,index)?{
+            None=>Ok(vec![]),Some(OgawaParam{values:OgawaValues::I32(v),extent:1,indices:None,..})=>Ok(v),_=>Err(err())
+        }};
+        let floats=|name:&str|->Res<Vec<f32>>{match self.geom_param(name,index)?{
+            None=>Ok(vec![]),Some(OgawaParam{values:OgawaValues::F32(v),extent:1,indices:None,..}) if v.iter().all(|x|x.is_finite()&&*x>=0.)=>Ok(v),_=>Err(err())
+        }};
+        Ok(Some(crate::ogawa_scene::OgawaSubdTags{
+            crease_indices:ints("/.geom/.creaseIndices")?,crease_lengths:ints("/.geom/.creaseLengths")?,crease_sharpnesses:floats("/.geom/.creaseSharpnesses")?,
+            corner_indices:ints("/.geom/.cornerIndices")?,corner_sharpnesses:floats("/.geom/.cornerSharpnesses")?,holes:ints("/.geom/.holes")?
+        }))
+    }
+}

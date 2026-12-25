@@ -188,9 +188,138 @@ fn drop_cases(fs:&[Value])->Vec<Value>{
     }
     result
 }
+
+fn gp_snap(v:&Value)->Value{
+    let data=&v["structuredContent"];let sel=data["selected"].as_array().unwrap();
+    json!(data["drawing"]["strokes"].as_array().unwrap().iter().enumerate().map(|(i,s)|json!({
+        "points":s["points"],"radii":s["radii"],"opacities":s["opacities"],"colors":s["colors"],
+        "cyclic":s["cyclic"],"material_index":s["material_index"],"selected":sel.iter().any(|x|x.as_u64()==Some(i as u64))
+    })).collect::<Vec<_>>())
+}
+fn gp_cases(fs:&[Value])->Vec<Value>{
+    let mut result=Vec::new();
+    for x in fs{
+        let mut e=AetherEngine::new(std::env::current_dir().unwrap());
+        let frame=x["frame"].clone();let args=json!({"frame":frame});
+        let setup=rna_call(&mut e,"gp.drawing_set",json!({"frame":frame,"layer":"Layer","materials":["A","B"],
+            "drawing":{"frame":frame,"strokes":x["strokes"]},"selected":x["selected"]}),1);
+        assert!(setup["isError"]==false,"GP setup: {setup}");
+        let before=rna_call(&mut e,"gp.drawing_inspect",args.clone(),2);
+        let mut p=x["params"].clone();p["frame"]=frame;
+        let op=x["op"].as_str().unwrap();
+        let reply=call(&mut e,op,p,3);
+        let after=rna_call(&mut e,"gp.drawing_inspect",args.clone(),4);
+        let initial=gp_snap(&before);let end=gp_snap(&after);
+        let h1=&before["structuredContent"]["undo_depth"];let h2=&after["structuredContent"]["undo_depth"];
+        let (undo,redo)=if initial!=end && reply["isError"]==false {
+            let ur=call(&mut e,"ed.undo",json!({"editor":"GREASE_PENCIL"}),5);
+            let u=rna_call(&mut e,"gp.drawing_inspect",args.clone(),6);
+            let rr=call(&mut e,"ed.redo",json!({"editor":"GREASE_PENCIL"}),7);
+            let r=rna_call(&mut e,"gp.drawing_inspect",args.clone(),8);
+            (ur["isError"]==false&&u["structuredContent"]["drawing"]==before["structuredContent"]["drawing"]
+             &&u["structuredContent"]["selected"]==before["structuredContent"]["selected"],
+             rr["isError"]==false&&r["structuredContent"]["drawing"]==after["structuredContent"]["drawing"]
+             &&r["structuredContent"]["selected"]==after["structuredContent"]["selected"])
+        }else{
+            // A no-op FINISHED leaves the previous drawing_set history intact;
+            // it must not create another history step or erase a prior redo.
+            (h1==h2&&before["structuredContent"]["drawing"]==after["structuredContent"]["drawing"]&&initial==end,
+             before["structuredContent"]["redo_depth"]==after["structuredContent"]["redo_depth"])
+        };
+        let draw=&after["structuredContent"]["drawing"]["strokes"];
+        let originals=x["strokes"].as_array().unwrap();
+        let mut attrs_ok=true;
+        for (i,s) in originals.iter().enumerate(){
+            attrs_ok&=draw[i]==*s;
+        }
+        let mut k=originals.len();
+        for j in x["selected"].as_array().unwrap(){
+            let src=&originals[j.as_u64().unwrap() as usize];let dst=&draw[k];
+            attrs_ok&=["radii","opacities","colors","uvs","weights","cyclic","material_index"].iter().all(|v|src[*v]==dst[*v]);k+=1;
+        }
+        let description=e.call_tool("operator.describe",&json!({"idname":op})).unwrap();
+        result.push(json!({"id":x["id"],"initial":initial,"final":end,"reply":reply,"undo":undo,"redo":redo,
+            "attributes_preserved":attrs_ok,"description":description}));
+    }
+    result
+}
+
+
+fn track_cases(fs:&[Value])->Vec<Value>{
+    let mut result=Vec::new();
+    for x in fs{
+        let mut e=AetherEngine::new(std::env::current_dir().unwrap());
+        let owner: aether_math::Transform=serde_json::from_value(x["owner"].clone()).unwrap();
+        let target: aether_math::Transform=serde_json::from_value(x["target"].clone()).unwrap();
+        let m=aether_geometry::Mesh::new("Track",vec![],vec![]);
+        let oid=e.scene.add_object("Owner",m.clone(),owner);e.scene.add_object("Target",m,target);
+        let before=serde_json::to_value(&e.scene).unwrap();
+        let mut p=x["params"].clone();p["object"]=json!("Owner");p["kind"]=json!("TRACK_TO");
+        let reply=rna_call(&mut e,"rig.apply_constraint",p,1);
+        let matrix=e.scene.objects[&oid].transform.to_matrix().m;
+        let after=serde_json::to_value(&e.scene).unwrap();
+        let (undo,redo)=if before!=after {
+            let ur=rna_call(&mut e,"transaction.undo",json!({}),2);
+            let u=ur["isError"]==false&&before==serde_json::to_value(&e.scene).unwrap();
+            let rr=rna_call(&mut e,"transaction.redo",json!({}),3);
+            (u,rr["isError"]==false&&after==serde_json::to_value(&e.scene).unwrap())
+        }else{
+            let ur=rna_call(&mut e,"transaction.undo",json!({}),2);
+            let rr=rna_call(&mut e,"transaction.redo",json!({}),3);
+            (ur["isError"]==true&&before==serde_json::to_value(&e.scene).unwrap(),
+             rr["isError"]==true&&after==serde_json::to_value(&e.scene).unwrap())
+        };
+        result.push(json!({"id":x["id"],"matrix":matrix,"reply":reply,"undo":undo,"redo":redo}));
+    }
+    result
+}
+fn slotted_cases(fs:&[Value])->Vec<Value>{
+    let mut result=Vec::new();
+    for x in fs{
+        let mut e=AetherEngine::new(std::env::current_dir().unwrap());
+        let create=call(&mut e,"object.armature_add",json!({"name":"Rig"}),1);
+        assert!(create["isError"]==false,"armature fixture actual MCP creation failed: {create}");
+        let oid=e.scene.find_by_name("Rig").unwrap().id.0;
+        let sel=call(&mut e,"object.select_all",json!({"action":"SELECT"}),2);
+        assert!(sel["isError"]==false,"armature actual MCP selection failed: {sel}");
+        let mut binding=x["binding"].clone();binding["object_id"]=json!(oid);binding["armature"]=json!("Rig");
+        let setup=rna_call(&mut e,"animation.slotted_configure",json!({"actions":x["actions"],"bindings":[binding]}),3);
+        assert!(setup["isError"]==false,"typed slotted setup failed: {setup}");
+        let initial=rna_call(&mut e,"animation.slotted_inspect",json!({}),4);
+        let reply=call(&mut e,"anim.version_bone_hide_property",json!({}),5);
+        let final_state=rna_call(&mut e,"animation.slotted_inspect",json!({}),6);
+        let before=&initial["structuredContent"];let after=&final_state["structuredContent"];
+        let (undo,redo)=if before["store"]!=after["store"]{
+            let ur=call(&mut e,"ed.undo",json!({"editor":"SLOTTED_ACTION"}),7);
+            let u=rna_call(&mut e,"animation.slotted_inspect",json!({}),8);
+            let rr=call(&mut e,"ed.redo",json!({"editor":"SLOTTED_ACTION"}),9);
+            let r=rna_call(&mut e,"animation.slotted_inspect",json!({}),10);
+            (ur["isError"]==false&&u["structuredContent"]["store"]==before["store"],
+             rr["isError"]==false&&r["structuredContent"]["store"]==after["store"])
+        }else{(before["undo_depth"]==after["undo_depth"],before["redo_depth"]==after["redo_depth"])};
+        let second=call(&mut e,"anim.version_bone_hide_property",json!({}),11);
+        let second_read=rna_call(&mut e,"animation.slotted_inspect",json!({}),12);
+        let descriptor=e.call_tool("operator.describe",&json!({"idname":"anim.version_bone_hide_property"})).unwrap();
+        result.push(json!({"id":x["id"],"reply":reply,"initial":before["store"]["actions"],"final":after["store"]["actions"],
+            "second":second,"second_store":second_read["structuredContent"]["store"]["actions"],
+            "second_unchanged":second_read["structuredContent"]["store"]==after["store"]&&second_read["structuredContent"]["undo_depth"]==after["undo_depth"],
+            "undo":undo,"redo":redo,"description":descriptor}));
+    }
+    result
+}
+
 fn main(){
     let mut input=String::new();io::stdin().read_to_string(&mut input).unwrap();
     let request:Value=serde_json::from_str(&input).unwrap();
+    if let Some(fs)=request.get("track_mcp").and_then(Value::as_array){
+        println!("{}",json!(track_cases(fs)));return
+    }
+    if let Some(fs)=request.get("slot_fixtures").and_then(Value::as_array){
+        println!("{}",json!(slotted_cases(fs)));return
+    }
+    if let Some(fs)=request.get("gp_fixtures").and_then(Value::as_array){
+        println!("{}",json!(gp_cases(fs)));return
+    }
     if let Some(fs)=request.get("frame_mcp").and_then(Value::as_array){
         println!("{}",json!(frame_cases(fs)));return
     }

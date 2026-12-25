@@ -10,6 +10,7 @@ pub mod lattice;
 pub mod metaball;
 pub mod media_data;
 pub mod persistence;
+pub mod join;
 use aether_core::{
     AetherError, CorrespondenceStatus, ElementMappingRecord, IdAllocator, MaterialId, MeshId,
     ModifierId, ObjectId, OperationId, ProjectMemory, RevisionId, SceneId,
@@ -243,56 +244,40 @@ impl Scene {
     }
 
     pub fn apply_transform(&mut self, object_name: &str) -> Result<(), AetherError> {
-        let obj = self
-            .find_by_name_mut(object_name)
-            .ok_or_else(|| AetherError::NotFound(format!("Object '{object_name}'")))?;
-        let m = obj.transform.to_matrix();
-        obj.source_mesh = obj.source_mesh.transformed(m);
-        obj.transform = Transform::default();
-        self.bump_revision(format!("apply_transform '{object_name}'"));
-        Ok(())
+        let obj=self.find_by_name(object_name).ok_or_else(||AetherError::NotFound(format!("Object '{object_name}'")))?;
+        let id=obj.id;
+        let is_empty=obj.object_type=="EMPTY"&&obj.source_mesh.vertices.is_empty()&&obj.source_mesh.edges.is_empty()&&obj.source_mesh.faces.is_empty();
+        if obj.object_type!="MESH"&&!is_empty{return Err(AetherError::InvalidInput("Apply transform requires mesh or empty context; object data transform not modeled".into()))}
+        if !is_empty&&self.mesh_users(obj.mesh_id)>1 {
+            return Err(AetherError::InvalidInput("Cannot apply to multi-user mesh; make data single user explicitly".into()))
+        }
+        self.object_world_matrix(id)?;
+        let mat=obj.transform.to_matrix();
+        let children=self.objects.values().filter(|o|o.parent==Some(id)).map(|o|
+            Ok((o.id,crate::join::exact_trs(mat.mul_mat(o.transform.to_matrix()))?)))
+            .collect::<Result<Vec<_>,AetherError>>()?;
+        if mat.m.iter().flatten().any(|v|!v.is_finite())||obj.source_mesh.vertices.iter().flatten().any(|v|!v.is_finite())||
+            obj.source_mesh.faces.iter().flat_map(|f|&f.vertices).any(|&v|v as usize>=obj.source_mesh.vertices.len())||
+            obj.source_mesh.shape_keys.iter().any(|k|k.offsets.len()!=obj.source_mesh.vertices.len()||k.offsets.iter().flatten().any(|v|!v.is_finite())) {
+            return Err(AetherError::InvalidInput("Invalid apply transform source".into()))
+        }
+        let mut mesh=obj.source_mesh.transformed(mat);
+        for key in &mut mesh.shape_keys {
+            for offset in &mut key.offsets{*offset=mat.transform_vector(Vec3::from_array(*offset)).to_array();}
+        }
+        if mesh.vertices.iter().flatten().any(|v|!v.is_finite())||mesh.shape_keys.iter().flat_map(|k|k.offsets.iter().flatten()).any(|v|!v.is_finite()) {
+            return Err(AetherError::InvalidInput("Invalid applied geometry".into()))
+        }
+        if obj.transform!=Transform::default(){mesh.analytical_source=None;}
+        let obj=self.objects.get_mut(&id).unwrap();obj.source_mesh=mesh;obj.transform=Transform::default();
+        self.memory.geometry_refs.insert(obj.name.clone(),format!("aether://mesh/{}/revision/{}",obj.mesh_id.0,self.revision.0+1));
+        for (child,local) in children{self.objects.get_mut(&child).unwrap().transform=local;}
+        self.semantics.clear_inferred();
+        self.bump_revision(format!("apply_transform '{object_name}'"));Ok(())
     }
 
-    pub fn join_objects(&mut self, target_name: &str, other_names: &[String]) -> Result<(), AetherError> {
-        let target_id = self
-            .find_by_name(target_name)
-            .ok_or_else(|| AetherError::NotFound(format!("Object '{target_name}'")))?
-            .id;
-        let target_inv = self.objects[&target_id]
-            .transform
-            .to_matrix()
-            .inverse_affine()
-            .ok_or_else(|| AetherError::InvalidInput("Target transform matrix is singular".into()))?;
-        let mut combined_verts = self.objects[&target_id].source_mesh.vertices.clone();
-        let mut combined_faces = self.objects[&target_id].source_mesh.faces.clone();
-        let mut to_remove = Vec::new();
-        for on in other_names {
-            let Some(other_id) = self.find_by_name(on).map(|o| o.id) else {
-                return Err(AetherError::NotFound(format!("Object '{on}'")));
-            };
-            if other_id == target_id {
-                continue;
-            }
-            let (world_m, _) = self.objects[&other_id].evaluate_world_mesh();
-            let local_m = world_m.transformed(target_inv);
-            let off = combined_verts.len() as u32;
-            combined_verts.extend(local_m.vertices);
-            for mut f in local_m.faces {
-                for v in &mut f.vertices {
-                    *v += off;
-                }
-                combined_faces.push(f);
-            }
-            to_remove.push(other_id);
-        }
-        for rid in to_remove {
-            self.objects.remove(&rid);
-        }
-        if let Some(t) = self.objects.get_mut(&target_id) {
-            t.source_mesh = Mesh::new(&t.name, combined_verts, combined_faces);
-        }
-        self.bump_revision(format!("join_objects into '{target_name}'"));
-        Ok(())
+    pub fn join_objects(&mut self, target_name:&str,other_names:&[String])->Result<(),AetherError>{
+        self.join_source_meshes(target_name,other_names)
     }
 
     pub fn edit_bmesh<F>(&mut self, object_name: &str, op_label: &str, f: F) -> Result<(), AetherError>

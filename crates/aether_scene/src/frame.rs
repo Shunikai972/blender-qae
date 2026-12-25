@@ -4,7 +4,7 @@
 use crate::Scene;
 use aether_core::{AetherError,MeshId,ObjectId};
 use aether_depsgraph::evaluation::EvaluationGraph;
-use aether_geometry::Mesh;
+use aether_geometry::{Mesh,Bvh};
 use aether_math::{Mat4,Transform,Vec3};
 use serde::{Deserialize,Serialize};
 use std::collections::{BTreeMap,BTreeSet};
@@ -34,12 +34,30 @@ pub struct CollectionInstance {
 }
 
 #[derive(Debug,Clone,Default,Serialize,Deserialize)]
+#[serde(default,deny_unknown_fields)]
 pub struct FrameOptions {
     pub parent_inverse:BTreeMap<ObjectId,Mat4>,
     pub tracks:BTreeMap<ObjectId,Vec<TransformKey>>,
     pub copy_location:BTreeMap<ObjectId,Vec<CopyLocation>>,
     pub collections:BTreeMap<ObjectId,CollectionInstance>,
     pub root_instancers:Vec<ObjectId>,
+}
+
+/// Additive AI-first demand: every object's transform is evaluated, but only
+/// explicitly requested geometry is copied/modified/transformed or indexed.
+#[derive(Debug,Clone,Default,Serialize,Deserialize)]
+#[serde(default,deny_unknown_fields)]
+pub struct FrameDemand {
+    pub local_meshes:BTreeSet<ObjectId>,
+    pub world_meshes:BTreeSet<ObjectId>,
+    pub spatial_indexes:BTreeSet<ObjectId>,
+    pub include_instances:bool,
+}
+impl FrameDemand {
+    pub fn all(scene:&Scene)->Self{
+        Self{local_meshes:BTreeSet::new(),world_meshes:scene.objects.keys().copied().collect(),
+            spatial_indexes:BTreeSet::new(),include_instances:true}
+    }
 }
 
 #[derive(Debug,Clone)]
@@ -54,6 +72,7 @@ pub struct FrameRuntime {
     graph:EvaluationGraph<FrameKey,Value>,
     signatures:BTreeMap<FrameKey,Vec<u8>>,
     instances:Vec<EvaluatedInstance>,
+    spatial:BTreeMap<ObjectId,(Arc<Mesh>,Arc<Bvh>)>,
     frame:Option<f64>,
 }
 
@@ -92,12 +111,22 @@ impl FrameRuntime {
     pub fn world_mesh(&self,id:ObjectId)->Option<&Arc<Mesh>> {mesh(self.graph.get(&FrameKey::World(id))?)}
     pub fn matrix(&self,id:ObjectId)->Option<Mat4> {matrix(self.graph.get(&FrameKey::Matrix(id))?)}
     pub fn instances(&self)->&[EvaluatedInstance] {&self.instances}
+    /// BVH built only for a demanded world mesh and shared while the mesh snapshot is clean.
+    pub fn spatial_index(&self,id:ObjectId)->Option<&Arc<Bvh>>{self.spatial.get(&id).map(|(_,b)|b)}
 
     /// Reconcile public editable scene inputs, including direct field mutations that
     /// did not bump revision. COW clean branches keep pointer identity. A failed
     /// topology, evaluation or instance expansion publishes nothing.
     pub fn evaluate(&mut self, scene:&Scene, options:&FrameOptions,workers:usize)->Result<Vec<FrameKey>,AetherError> {
+        self.evaluate_demand(scene,options,&FrameDemand::all(scene),workers)
+    }
+
+    pub fn evaluate_demand(&mut self,scene:&Scene,options:&FrameOptions,demand:&FrameDemand,workers:usize)->Result<Vec<FrameKey>,AetherError>{
         if !scene.frame.is_finite() {return Err(bad("Non-finite scene frame"))}
+        let world:BTreeSet<_>=demand.world_meshes.union(&demand.spatial_indexes).copied().collect();
+        let locals:BTreeSet<_>=world.union(&demand.local_meshes).copied().collect();
+        if locals.iter().any(|id|!scene.objects.contains_key(id)){return Err(bad("Demand includes nonexistent object"))}
+        let source_ids:BTreeSet<_>=locals.iter().map(|id|scene.objects[id].mesh_id).collect();
         for id in options.parent_inverse.keys().chain(options.tracks.keys()).chain(options.copy_location.keys())
             .chain(options.collections.keys()).chain(options.root_instancers.iter()) {
             if !scene.objects.contains_key(id) {return Err(bad(format!("Missing option object {}",id.0)))}
@@ -107,23 +136,34 @@ impl FrameRuntime {
         let mut sources=BTreeMap::new();
         let mut transforms=BTreeMap::new();
         for (&id,obj) in &scene.objects {
-            if id!=obj.id || obj.source_mesh.vertices.iter().flatten().any(|v|!v.is_finite()) || !finite_transform(&obj.transform) {
+            if id!=obj.id || !finite_transform(&obj.transform) {
                 return Err(bad("Invalid source object"));
             }
-            let source_key=FrameKey::Source(obj.mesh_id);
-            let sig=encode(&obj.source_mesh)?;
-            if let Some(old)=signatures.insert(source_key,sig.clone()) {
-                if old!=sig {return Err(bad("Shared mesh ID has conflicting editable data"))}
+            // Validate every editable user of demanded source data, even if its own
+            // object geometry was not requested. No false cache hit on divergent copies.
+            if source_ids.contains(&obj.mesh_id){
+                if obj.source_mesh.vertices.iter().flatten().any(|v|!v.is_finite()) ||
+                    obj.source_mesh.faces.iter().flat_map(|f|&f.vertices).any(|&v|v as usize>=obj.source_mesh.vertices.len()) ||
+                    obj.source_mesh.edges.iter().flatten().any(|&v|v as usize>=obj.source_mesh.vertices.len()){
+                    return Err(bad("Invalid demanded source geometry"))
+                }
+                let source_key=FrameKey::Source(obj.mesh_id);
+                let sig=encode(&obj.source_mesh)?;
+                if let Some(old)=signatures.insert(source_key,sig.clone()){
+                    if old!=sig{return Err(bad("Shared mesh ID has conflicting editable data"))}
+                }
+                sources.insert(obj.mesh_id,&obj.source_mesh);
+                topology.insert(source_key,BTreeSet::new());
+                if locals.contains(&id){
+                    topology.insert(FrameKey::Local(id),BTreeSet::from([source_key]));
+                    signatures.insert(FrameKey::Local(id),encode(&obj.modifiers)?);
+                }
             }
-            sources.insert(obj.mesh_id,&obj.source_mesh);
-            topology.insert(source_key,BTreeSet::new());
-            topology.insert(FrameKey::Local(id),BTreeSet::from([source_key]));
-            signatures.insert(FrameKey::Local(id),encode(&obj.modifiers)?);
             let t=sample_track(options.tracks.get(&id).map(Vec::as_slice).unwrap_or_default(),scene.frame)?.unwrap_or(obj.transform);
             if !finite_transform(&t) {return Err(bad("Non-finite sampled transform"))}
             transforms.insert(id,t.to_matrix());
             let pinv=options.parent_inverse.get(&id).copied().unwrap_or(Mat4::IDENTITY);
-            if !finite_mat(&pinv) {return Err(bad("Invalid parent inverse matrix"))}
+            if !finite_mat(&pinv)||pinv.m[3]!=[0.,0.,0.,1.] {return Err(bad("Invalid parent inverse matrix"))}
             let constraints=options.copy_location.get(&id).map(Vec::as_slice).unwrap_or_default();
             if constraints.iter().any(|c|!c.influence.is_finite() || !(0.0..=1.0).contains(&c.influence)) {
                 return Err(bad("Invalid Copy Location influence"))
@@ -133,7 +173,7 @@ impl FrameRuntime {
             ds.extend(constraints.iter().map(|c|FrameKey::Matrix(c.target)));
             topology.insert(FrameKey::Matrix(id),ds);
             signatures.insert(FrameKey::Matrix(id),encode(&(t,pinv,obj.parent,constraints))?);
-            topology.insert(FrameKey::World(id), BTreeSet::from([FrameKey::Matrix(id),FrameKey::Local(id)]));
+            if world.contains(&id){topology.insert(FrameKey::World(id), BTreeSet::from([FrameKey::Matrix(id),FrameKey::Local(id)]));}
         }
         let mut stage=self.graph.clone();
         stage.replace_topology(topology)?;
@@ -150,6 +190,11 @@ impl FrameRuntime {
                     let mut current=get_mesh(FrameKey::Source(obj.mesh_id))?.clone();
                     for entry in obj.modifiers.iter().filter(|m|m.enabled) {
                         current=Arc::new(entry.spec.evaluate(&current).0);
+                    }
+                    if current.vertices.iter().flatten().any(|v|!v.is_finite())||
+                        current.faces.iter().flat_map(|f|&f.vertices).any(|&v|v as usize>=current.vertices.len())||
+                        current.edges.iter().flatten().any(|&v|v as usize>=current.vertices.len()){
+                        return Err(bad("Invalid evaluated local geometry"))
                     }
                     Value::Mesh(current)
                 }
@@ -183,12 +228,22 @@ impl FrameRuntime {
         })?;
         let mut instances=Vec::new();
         let mut roots=BTreeSet::new();
-        for &root in &options.root_instancers {
+        for &root in options.root_instancers.iter().filter(|_|demand.include_instances) {
             if !roots.insert(root) {return Err(bad("Duplicate root instancer"))}
             let m=stage.get(&FrameKey::Matrix(root)).and_then(|v|matrix(v)).ok_or_else(||bad("Undefined instancer transform"))?;
             expand(root,m,&stage,options,&mut vec![root],&mut instances)?;
         }
+        let mut spatial=BTreeMap::new();
+        for &id in &demand.spatial_indexes {
+            let m=stage.get(&FrameKey::World(id)).and_then(|v|mesh(v)).ok_or_else(||bad("Missing demanded world mesh"))?.clone();
+            let index=match self.spatial.get(&id) {
+                Some((old,b)) if Arc::ptr_eq(&m,old)=>b.clone(),
+                _=>Arc::new(std::panic::catch_unwind(std::panic::AssertUnwindSafe(||Bvh::from_mesh(&m))).map_err(|_|bad("Spatial index build panicked"))?),
+            };
+            spatial.insert(id,(m,index));
+        }
         self.graph=stage;
+        self.spatial=spatial;
         self.signatures=signatures;
         self.instances=instances;
         self.frame=Some(scene.frame);

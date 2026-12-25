@@ -264,3 +264,115 @@ fn bounded_drop_import_uses_only_workspace_and_rolls_back_bad_batch(){
     op(&mut e,"ed.redo",json!({"editor":"DROP_IMPORT"})).unwrap();assert_eq!(after,serde_json::to_value(&e.scene).unwrap());
     fs::remove_file(dir.join("Triangle.stl")).unwrap();fs::remove_file(dir.join("Broken.stl")).unwrap();fs::remove_dir(&dir).unwrap();
 }
+
+#[test]
+fn gp_native_setup_duplicate_and_undo_preserve_actual_strokes_and_noop(){
+    let mut e=fixture();
+    let mk=|points:Vec<[f64;3]>,mat:u32|{
+        let mut s=aether_modifiers::GpStroke::line(points);s.material_index=mat;
+        s.radii.fill(0.125);s.opacities.fill(0.5);s.colors.fill([0.25,0.5,0.75,1.]);s.uvs.fill(0.125);s.weights.fill(0.5);
+        s
+    };
+    let a=mk(vec![[0.,0.,0.],[0.,1.,0.]],0);
+    let b=mk(vec![[2.,0.,0.],[2.,1.,0.]],1);
+    let drawing=json!({"frame":1,"strokes":[&a,&b]});
+    let setup=json!({"frame":1,"layer":"Layer","materials":["A","B"],"selected":[0],"drawing":drawing});
+    let bad=json!({"frame":1,"layer":"Layer","materials":["A"],"selected":[0],"drawing":drawing});
+    let old=serde_json::to_value(&e.w143.gp).unwrap();
+    assert!(e.call_tool("gp.drawing_set",&bad).is_err());
+    assert_eq!(old,serde_json::to_value(&e.w143.gp).unwrap());
+    assert!(op(&mut e,"grease_pencil.duplicate_move",json!({})).is_err());
+    e.call_tool("gp.drawing_set",&setup).unwrap();
+    let read=|e:&mut AetherEngine| e.call_tool("gp.drawing_inspect",&json!({"frame":1})).unwrap();
+    let before=read(&mut e);
+    assert_eq!(before["drawing"]["strokes"].as_array().unwrap().len(),2);
+    assert!(e.call_tool("gp.drawing_set",&setup).is_err()); // replace:true required
+    assert!(op(&mut e,"grease_pencil.duplicate_move",json!({"frame":1,"TRANSFORM_OT_translate":{"value":[1.,2.,3.],"constraint_axis":[true,false,false]}})).is_err());
+    assert_eq!(read(&mut e),before);
+    op(&mut e,"grease_pencil.duplicate_move",json!({"frame":1,"TRANSFORM_OT_translate":{"value":[1.,2.,3.]}})).unwrap();
+    let after=read(&mut e);
+    assert_eq!(after["selected"],json!([2]));
+    assert_eq!(after["drawing"]["strokes"].as_array().unwrap().len(),3);
+    assert_eq!(after["drawing"]["strokes"][2]["points"],json!([[1.,2.,3.],[1.,3.,3.]]));
+    for f in ["radii","opacities","colors","uvs","weights","material_index","cyclic"]{
+        assert_eq!(after["drawing"]["strokes"][2][f],before["drawing"]["strokes"][0][f]);
+    }
+    op(&mut e,"ed.undo",json!({"editor":"GREASE_PENCIL"})).unwrap();
+    assert_eq!(read(&mut e)["drawing"],before["drawing"]);
+    op(&mut e,"ed.redo",json!({"editor":"GREASE_PENCIL"})).unwrap();
+    assert_eq!(read(&mut e)["drawing"],after["drawing"]);
+    e.call_tool("gp.drawing_set",&json!({"frame":1,"layer":"Layer","materials":["A","B"],"selected":[],"drawing":drawing,"replace":true})).unwrap();
+    let none_before=read(&mut e);
+    let no_change=op(&mut e,"grease_pencil.duplicate_move",json!({"frame":1,"TRANSFORM_OT_translate":{"value":[1.,2.,3.]}})).unwrap();
+    assert_eq!(no_change["changed"],false);assert_eq!(read(&mut e),none_before);
+    op(&mut e,"grease_pencil.select_all",json!({"action":"SELECT","frame":1})).unwrap();
+    let stale=read(&mut e);
+    assert!(op(&mut e,"ed.undo",json!({"editor":"GREASE_PENCIL"})).is_err());
+    assert_eq!(read(&mut e),stale);
+}
+
+#[test]
+fn checked_track_to_mcp_atomic_with_explicit_target_and_invalid_context(){
+    let mut e=fixture();
+    let m=aether_geometry::Mesh::new("Track",vec![],vec![]);
+    let own=e.scene.add_object("Owner",m.clone(),aether_math::Transform{location:[2.,0.,0.],..Default::default()});
+    let target=e.scene.add_object("Target",m.clone(),aether_math::Transform{location:[0.,3.,1.],..Default::default()});
+    let old=serde_json::to_value(&e.scene).unwrap();
+    for p in [
+        json!({"object":"Owner","kind":"TRACK_TO"}),
+        json!({"object":"Owner","kind":"TRACK_TO","target_object":"Absent"}),
+        json!({"object":"Owner","kind":"TRACK_TO","target_object":"Owner"}),
+        json!({"object":"Owner","kind":"TRACK_TO","target_object":"Target","influence":1.5}),
+        json!({"object":"Owner","kind":"TRACK_TO","target_location":[0.,1.],"track_axis":"TRACK_X"}),
+        json!({"object":"Owner","kind":"TRACK_TO","target_location":[0.,1.,2.],"use_target_z":true})] {
+        assert!(e.call_tool("rig.apply_constraint",&p).is_err());
+        assert_eq!(old,serde_json::to_value(&e.scene).unwrap());
+    }
+    let p=json!({"object":"Owner","kind":"TRACK_TO","target_object":"Target","track_axis":"TRACK_NEGATIVE_Z","up_axis":"UP_Y"});
+    let r=e.call_tool("rig.apply_constraint",&p).unwrap();assert_eq!(r["changed"],true);
+    let after=serde_json::to_value(&e.scene).unwrap();
+    assert_ne!(after,old);
+    e.call_tool("transaction.undo",&json!({})).unwrap();assert_eq!(old,serde_json::to_value(&e.scene).unwrap());
+    e.call_tool("transaction.redo",&json!({})).unwrap();assert_eq!(after,serde_json::to_value(&e.scene).unwrap());
+    e.scene.set_parent(own,Some(target)).unwrap();
+    let parented=serde_json::to_value(&e.scene).unwrap();
+    assert!(e.call_tool("rig.apply_constraint",&p).is_err());assert_eq!(parented,serde_json::to_value(&e.scene).unwrap());
+}
+#[test]
+fn slotted_action_mcp_setup_copy_source_retained_and_checked_undo(){
+    let mut e=fixture();
+    op(&mut e,"object.armature_add",json!({"name":"Rig"})).unwrap();
+    let oid=e.scene.find_by_name("Rig").unwrap().id.0;
+    op(&mut e,"object.select_all",json!({"action":"SELECT"})).unwrap();
+    assert!(op(&mut e,"anim.version_bone_hide_property",json!({})).is_err());
+    let keys=json!([{"frame":1.0,"value":0.0,"interpolation":"CONSTANT","handle_left":[0.5,-0.125],"handle_right":[1.75,0.25]},
+        {"frame":4.0,"value":1.0,"interpolation":"LINEAR","handle_left":[3.5,0.875],"handle_right":[4.75,1.25]}]);
+    let setup=json!({"actions":[
+        {"name":"Data","layer_name":"Layer","keyframe_strip":true,"slots":[{"handle":1,"kind":"ARMATURE","name":"Data","curves":[{"data_path":"bones[\"Bone\"].hide","array_index":0,"keyframes":keys}]}]},
+        {"name":"Object","layer_name":null,"keyframe_strip":false,"slots":[{"handle":1,"kind":"OBJECT","name":"Object","curves":[]}]}
+    ],"bindings":[{"object_id":oid,"armature":"Rig","data_action":{"action":"Data","slot":1},"object_action":{"action":"Object","slot":1}}]});
+    let empty=e.call_tool("animation.slotted_inspect",&json!({})).unwrap();
+    let mut invalid=setup.clone();invalid["bindings"][0]["object_action"]["slot"]=json!(99);
+    assert!(e.call_tool("animation.slotted_configure",&invalid).is_err());
+    assert_eq!(empty,e.call_tool("animation.slotted_inspect",&json!({})).unwrap());
+    e.actions.insert("Data".into(),aether_animation::Action::new("Data"));
+    assert!(e.call_tool("animation.slotted_configure",&setup).is_err());
+    e.actions.remove("Data");
+    assert_eq!(empty,e.call_tool("animation.slotted_inspect",&json!({})).unwrap());
+    e.call_tool("animation.slotted_configure",&setup).unwrap();
+    let before=e.call_tool("animation.slotted_inspect",&json!({})).unwrap();
+    let r=op(&mut e,"anim.version_bone_hide_property",json!({})).unwrap();
+    assert_eq!(r["copied_curves"],1);
+    let after=e.call_tool("animation.slotted_inspect",&json!({})).unwrap();
+    let a=&after["store"]["actions"];assert_eq!(a[0],before["store"]["actions"][0]);
+    let dest=&a[1]["slots"][0]["curves"][0];assert_eq!(dest["data_path"],"pose.bones[\"Bone\"].hide");
+    assert_eq!(dest["keyframes"],keys);
+    assert_eq!(a[1]["layer_name"],"Layer");assert_eq!(a[1]["keyframe_strip"],true);
+    let again=op(&mut e,"anim.version_bone_hide_property",json!({})).unwrap();
+    assert_eq!(again["changed"],false);assert_eq!(again["copied_curves"],0);
+    assert_eq!(after,e.call_tool("animation.slotted_inspect",&json!({})).unwrap());
+    op(&mut e,"ed.undo",json!({"editor":"SLOTTED_ACTION"})).unwrap();
+    assert_eq!(before["store"],e.call_tool("animation.slotted_inspect",&json!({})).unwrap()["store"]);
+    op(&mut e,"ed.redo",json!({"editor":"SLOTTED_ACTION"})).unwrap();
+    assert_eq!(after,e.call_tool("animation.slotted_inspect",&json!({})).unwrap());
+}

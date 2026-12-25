@@ -25,10 +25,10 @@ fn triangulate(m:&Mesh,mask:&[f32])->Result<(Mesh,Vec<f32>),String>{
     let inc=build_edge_to_faces(m);for &e in &m.edges{if !inc.contains_key(&e){return Err("dyntopo requires a surface, not wire edges".into())}}
     apply(m,mask,&a)
 }
-fn split(m:&Mesh,mask:&[f32],o:DetailOptions)->Result<(Mesh,Vec<f32>,usize),String>{
+fn split(m:&Mesh,mask:&[f32],o:DetailOptions,max_edge:f64)->Result<(Mesh,Vec<f32>,usize),String>{
     let mut a=identity(m);let mut edges=BTreeMap::new();let co=|i:u32|Vec3::from_array(m.vertices[i as usize]);
     for &[v,w]in &m.edges{let p=co(v);let q=co(w);if mask[v as usize]>=0.999&&mask[w as usize]>=0.999{continue}
-        if p.distance(q)>o.edge_length*1.3333333333 && inside((p+q)*0.5,o){
+        if p.distance(q)>max_edge && inside((p+q)*0.5,o){
             let id=a.point.len()as u32;a.point.push(Blend::pair(v as usize,w as usize,0.5));edges.insert(canon_edge(v,w),id);
         }}
     if edges.is_empty(){return Ok((m.clone(),mask.to_vec(),0))}
@@ -47,7 +47,7 @@ fn split(m:&Mesh,mask:&[f32],o:DetailOptions)->Result<(Mesh,Vec<f32>,usize),Stri
     }
     let(m,mask)=apply(m,mask,&a)?;Ok((m,mask,edges.len()))
 }
-fn collapse(m:&Mesh,mask:&[f32],o:DetailOptions)->Result<(Mesh,Vec<f32>,usize),String>{
+fn collapse(m:&Mesh,mask:&[f32],o:DetailOptions,min_edge:f64)->Result<(Mesh,Vec<f32>,usize),String>{
     // Avoid asymmetric contractions by default when explicit brush symmetry is used.
     // Split phase itself applies the same deterministic detail test to all mirrored regions.
     if o.symmetry.contains(&true){return Ok((m.clone(),mask.to_vec(),0))}
@@ -58,7 +58,7 @@ fn collapse(m:&Mesh,mask:&[f32],o:DetailOptions)->Result<(Mesh,Vec<f32>,usize),S
     for(fi,f)in m.faces.iter().enumerate(){for &v in &f.vertices{fs[v as usize].push(fi)}}
     let co=|i:u32|Vec3::from_array(m.vertices[i as usize]);let mut choices=vec![];for &[v,w]in inc.keys(){
         if boundary[v as usize]||boundary[w as usize]||mask[v as usize]>=0.999||mask[w as usize]>=0.999||!inside((co(v)+co(w))*0.5,o){continue}
-        let d=co(v).distance(co(w));if d<o.edge_length*0.65{choices.push((d,v,w))}}
+        let d=co(v).distance(co(w));if d<min_edge{choices.push((d,v,w))}}
     choices.sort_by(|x,y|x.0.total_cmp(&y.0).then(x.1.cmp(&y.1)).then(x.2.cmp(&y.2)));
     let mut claimed=vec![false;m.vertices.len()];let mut mapped:Vec<_>=(0..m.vertices.len()as u32).collect();let mut selected=BTreeMap::new();
     for(_,v,w)in choices{let(a,b)=(v as usize,w as usize);if claimed[a]||claimed[b]||adj[a].iter().chain(&adj[b]).any(|&v|claimed[v as usize]){continue}
@@ -79,13 +79,26 @@ fn collapse(m:&Mesh,mask:&[f32],o:DetailOptions)->Result<(Mesh,Vec<f32>,usize),S
     let(mesh,mask)=apply(m,mask,&r)?;Ok((mesh,mask,selected.len()))
 }
 pub fn adaptive_detail(mesh:&Mesh,mask:&[f32],o:DetailOptions)->Result<DetailResult,String>{
+    adaptive_thresholds(mesh,mask,o,o.edge_length*1.3333333333,o.edge_length*0.65)
+}
+/// Blender constant-detail operator converts resolution and uniform object scale to
+/// max edge length, with min length 0.4*max (sculpt_detail.cc, sculpt_dyntopo.hh).
+/// This uses AETHER's independent conforming split/collapse scheduler, not PBVH.
+pub fn adaptive_detail_constant(mesh:&Mesh,mask:&[f32],resolution:f64,object_scale:f64,passes:usize)->Result<DetailResult,String>{
+    if !resolution.is_finite()||resolution<=0.||!object_scale.is_finite()||object_scale<=0.{return Err("invalid constant detail resolution/scale".into())}
+    let maximum=1./(resolution*object_scale);
+    let radius=mesh.vertices.iter().map(|&v|Vec3::from_array(v).length()).fold(0.,f64::max)+maximum;
+    let o=DetailOptions{center:[0.;3],radius,edge_length:maximum,passes,collapse:true,symmetry:[false;3]};
+    adaptive_thresholds(mesh,mask,o,maximum,maximum*0.4)
+}
+fn adaptive_thresholds(mesh:&Mesh,mask:&[f32],o:DetailOptions,max_edge:f64,min_edge:f64)->Result<DetailResult,String>{
     if mesh.faces.is_empty()||mesh.vertices.len()>250_000||mesh.faces.len()>250_000||mesh.vertices.iter().flatten().any(|v|!v.is_finite())||
         mesh.faces.iter().any(|f|f.vertices.len()<3||f.vertices.iter().any(|&v|v as usize>=mesh.vertices.len()))||
         mask.len()!=mesh.vertices.len()||mask.iter().any(|w|!w.is_finite()||*w<0.||*w>1.)||o.center.iter().any(|x|!x.is_finite())||
         !o.radius.is_finite()||o.radius<=0.||!o.edge_length.is_finite()||o.edge_length<=1e-12||o.passes==0||o.passes>12{return Err("invalid detail inputs".into())}
     let(mut mesh,mut mask)=triangulate(mesh,mask)?;let mut splits=0;let mut collapses=0;
-    for _ in 0..o.passes{let(m,w,s)=split(&mesh,&mask,o)?;mesh=m;mask=w;splits+=s;
-        let mut c=0;if o.collapse{let(m,w,n)=collapse(&mesh,&mask,o)?;mesh=m;mask=w;c=n;collapses+=c}
+    for _ in 0..o.passes{let(m,w,s)=split(&mesh,&mask,o,max_edge)?;mesh=m;mask=w;splits+=s;
+        let mut c=0;if o.collapse{let(m,w,n)=collapse(&mesh,&mask,o,min_edge)?;mesh=m;mask=w;c=n;collapses+=c}
         if s==0 && c==0{break}}
     Ok(DetailResult{mesh,mask,splits,collapses})
 }

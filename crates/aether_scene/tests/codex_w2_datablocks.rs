@@ -164,3 +164,125 @@ fn metaball_bounds_and_negative_inputs(){
     assert!(negative.surface(0.1).unwrap().vertices.is_empty());
     e.radius=0.;assert!(MetaField::new(&[e],0.6).is_err());
 }
+
+#[test]
+fn frame_demand_matrix_dependencies_and_spatial_cow(){
+    use aether_scene::frame::{FrameRuntime,FrameDemand,FrameOptions,FrameKey,CopyLocation};
+    use aether_math::{Ray,Vec3};
+    use std::{sync::Arc,collections::BTreeSet};
+    let mut scene=Scene::new("Demand");
+    let p=scene.add_object("Parent",Mesh::new("empty",vec![],vec![]),Transform{location:[2.,0.,0.],..Default::default()});
+    let b=scene.add_object("Child",Mesh::create_box("b",[2.;3]),Transform{location:[1.,0.,0.],..Default::default()});
+    let c=scene.add_object("Targeted",Mesh::create_box("c",[2.;3]),Transform::default());
+    scene.set_parent(b,Some(p)).unwrap();
+    let options_from_json:FrameOptions=serde_json::from_value(serde_json::json!({"copy_location":{(c.0.to_string()):[{"target":b.0,"axes":[true,false,false],"invert":[false,false,false],"use_offset":false,"influence":1.0}]}})).unwrap();
+    assert!(options_from_json.copy_location.contains_key(&c));
+    assert!(serde_json::from_value::<FrameOptions>(serde_json::json!({"unknown":true})).is_err());
+    let mut options=FrameOptions::default();
+    options.copy_location.insert(c,vec![CopyLocation{target:b,axes:[true,false,false],invert:[false;3],use_offset:false,influence:1.}]);
+    let mut rt=FrameRuntime::default();
+    let empty=FrameDemand::default();
+    assert_eq!(rt.evaluate_demand(&scene,&options,&empty,2).unwrap().len(),3);
+    assert_eq!(rt.matrix(c).unwrap().m[0][3],3.);
+    assert!(rt.world_mesh(b).is_none());
+    let mut demand=FrameDemand{spatial_indexes:BTreeSet::from([b]),..Default::default()};
+    let done=rt.evaluate_demand(&scene,&options,&demand,2).unwrap();
+    assert_eq!(done.len(),3);
+    let old=rt.world_mesh(b).unwrap().clone();
+    let index=rt.spatial_index(b).unwrap().clone();
+    let hit=index.raycast(Ray{origin:Vec3::new(3.,0.,5.),direction:Vec3::new(0.,0.,-1.)}).unwrap();
+    assert!((hit.distance-4.).abs()<1e-10);
+    assert!(rt.evaluate_demand(&scene,&options,&demand,2).unwrap().is_empty());
+    assert!(Arc::ptr_eq(&index,rt.spatial_index(b).unwrap()));
+    scene.objects.get_mut(&c).unwrap().source_mesh.vertices[0][0]=42.;
+    assert!(rt.evaluate_demand(&scene,&options,&demand,2).unwrap().is_empty());
+    scene.set_location("Parent",[4.,0.,0.]).unwrap();
+    let changed=rt.evaluate_demand(&scene,&options,&demand,2).unwrap();
+    assert!(changed.contains(&FrameKey::Matrix(c)));
+    assert!(changed.contains(&FrameKey::World(b)));
+    assert_eq!(rt.matrix(c).unwrap().m[0][3],5.);
+    assert!(!Arc::ptr_eq(&index,rt.spatial_index(b).unwrap()));
+    let updated=rt.spatial_index(b).unwrap().clone();
+    demand.world_meshes.insert(c);
+    rt.evaluate_demand(&scene,&options,&demand,2).unwrap();
+    assert!(Arc::ptr_eq(&updated,rt.spatial_index(b).unwrap()));
+    assert_eq!(rt.local_mesh(c).unwrap().vertices[0][0],42.);
+    rt.evaluate_demand(&scene,&options,&empty,2).unwrap();
+    assert!(rt.world_mesh(b).is_none());assert!(rt.spatial_index(b).is_none());assert!(!old.vertices.is_empty());
+    let prev=rt.matrix(c).unwrap();
+    let shared_id=scene.objects[&b].mesh_id;scene.objects.get_mut(&c).unwrap().mesh_id=shared_id;
+    assert!(rt.evaluate_demand(&scene,&options,&demand,2).is_err());
+    assert_eq!(rt.matrix(c).unwrap(),prev);
+}
+
+#[test]
+fn join_checked_preserves_null_name_slot_and_rejects_unrepresentable_id_slot(){
+    use aether_core::MaterialId;
+    let mut s=Scene::new("join material");
+    let a=s.add_object("A",Mesh::create_box("A",[1.;3]),Transform::default());
+    let b=s.add_object("B",Mesh::create_box("B",[1.;3]),Transform::default());
+    s.objects.get_mut(&a).unwrap().source_mesh.material_slots.push("Red".into());
+    let name_only=s.clone();
+    s.objects.get_mut(&a).unwrap().materials.push(MaterialId(100));
+    let before=serde_json::to_vec(&s).unwrap();
+    assert!(s.join_objects("A",&["B".into()]).is_err());
+    assert_eq!(before,serde_json::to_vec(&s).unwrap());
+    s=name_only;
+    s.join_objects("A",&["B".into()]).unwrap();
+    assert_eq!(s.objects[&a].source_mesh.material_slots,vec!["Red".to_string(),String::new()]);
+    assert_eq!(s.objects[&a].source_mesh.faces[0].material_index,0);
+    assert_eq!(s.objects[&a].source_mesh.faces[6].material_index,1);
+    assert!(!s.objects.contains_key(&b));
+}
+#[test]
+fn join_rejects_hierarchy_attr_conflict_and_invalid_shape_keys_atomically(){
+    use aether_geometry::{CustomAttribute,AttributeValues,ShapeKey};
+    let mut s=Scene::new("join checks");
+    let a=s.add_object("A",Mesh::create_box("A",[1.;3]),Transform::default());
+    let b=s.add_object("B",Mesh::create_box("B",[1.;3]),Transform::default());
+    let c=s.add_object("C",Mesh::create_box("C",[1.;3]),Transform::default());
+    s.set_parent(c,Some(b)).unwrap();
+    let before=serde_json::to_vec(&s).unwrap();
+    assert!(s.join_objects("A",&["B".into()]).is_err());assert_eq!(before,serde_json::to_vec(&s).unwrap());
+    s.set_parent(c,None).unwrap();
+    s.objects.get_mut(&a).unwrap().source_mesh.custom_attributes.push(CustomAttribute{name:"collision".into(),domain:"POINT".into(),values:AttributeValues::Float(vec![0.;8])});
+    s.objects.get_mut(&b).unwrap().source_mesh.custom_attributes.push(CustomAttribute{name:"collision".into(),domain:"FACE".into(),values:AttributeValues::Int(vec![0;6])});
+    let before=serde_json::to_vec(&s).unwrap();
+    assert!(s.join_objects("A",&["B".into()]).is_err());assert_eq!(before,serde_json::to_vec(&s).unwrap());
+    s.objects.get_mut(&b).unwrap().source_mesh.custom_attributes.clear();
+    s.objects.get_mut(&b).unwrap().source_mesh.shape_keys.push(ShapeKey{name:"Morph".into(),value:1.,offsets:vec![[0.;3];7]});
+    let before=serde_json::to_vec(&s).unwrap();
+    assert!(s.join_objects("A",&["B".into()]).is_err());assert_eq!(before,serde_json::to_vec(&s).unwrap());
+}
+#[test]
+fn apply_transform_multi_user_and_child_shear_fail_closed(){
+    let mut s=Scene::new("apply");
+    let a=s.add_object("A",Mesh::create_box("A",[1.;3]),Transform{location:[2.,1.,0.],scale:[2.,1.,1.],..Default::default()});
+    let linked=s.duplicate_object(a,"Linked",true).unwrap();
+    let before=serde_json::to_vec(&s).unwrap();
+    assert!(s.apply_transform("A").is_err());assert_eq!(before,serde_json::to_vec(&s).unwrap());
+    s.make_mesh_single_user(a).unwrap();
+    let child=s.add_object("Child",Mesh::create_box("Child",[1.;3]),Transform{rotation_euler:[0.,0.,0.5],..Default::default()});
+    s.set_parent(child,Some(a)).unwrap();
+    let before=serde_json::to_vec(&s).unwrap();
+    assert!(s.apply_transform("A").is_err());assert_eq!(before,serde_json::to_vec(&s).unwrap());
+    s.objects.get_mut(&child).unwrap().transform.rotation_euler=[0.;3];
+    let child_world=s.object_world_matrix(child).unwrap();
+    let linked_before=s.objects[&linked].source_mesh.vertices.clone();
+    s.apply_transform("A").unwrap();
+    assert_eq!(s.objects[&a].transform,Transform::default());
+    assert_eq!(s.object_world_matrix(child).unwrap(),child_world);
+    assert_eq!(s.objects[&linked].source_mesh.vertices,linked_before);
+    assert!(s.objects[&a].source_mesh.analytical_source.is_none());
+}
+
+#[test]
+fn apply_transform_empty_supported_nonmesh_data_context_refused(){
+    let mut scene=Scene::new("empty apply");
+    let e=scene.add_object("Empty",Mesh::new("empty",vec![],vec![]),Transform{location:[2.,1.,3.],rotation_euler:[0.3,0.2,0.1],scale:[2.;3]});
+    scene.objects.get_mut(&e).unwrap().object_type="EMPTY".into();
+    scene.apply_transform("Empty").unwrap();assert_eq!(scene.objects[&e].transform,Transform::default());
+    scene.objects.get_mut(&e).unwrap().object_type="CAMERA".into();
+    scene.set_location("Empty",[1.,2.,3.]).unwrap();let before=serde_json::to_vec(&scene).unwrap();
+    assert!(scene.apply_transform("Empty").is_err());assert_eq!(before,serde_json::to_vec(&scene).unwrap());
+}

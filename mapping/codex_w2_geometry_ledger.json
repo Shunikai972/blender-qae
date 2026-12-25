@@ -118,12 +118,14 @@
       "status": "NUMERICAL_MATCH",
       "criterion": "Existing knife plane edge splits; implement actual cut faces and independent UV/provenance.",
       "evidence": {
-        "report": "mapping/codex_w2_geometry_modal_cage_detail.json",
-        "case": "knife",
-        "comparison": "NUMERICAL_MATCH",
-        "max_abs_error": 1.19209286886246e-09
+        "reports": [
+          "mapping/codex_w2_geometry_modal_cage_detail.json",
+          "mapping/codex_w2_geometry_knife_concave.json"
+        ],
+        "positive_concave_faces": 3,
+        "area": 10
       },
-      "remaining": "Straight plane, not arbitrary 2D screen knife; nonconvex multiple cuts not covered."
+      "remaining": "Simple planar straight cut multi-chords; coplanar runs/non-simple/nonplanar and viewport gesture remain."
     },
     {
       "id": "bmesh.modal.loopcut",
@@ -208,12 +210,11 @@
       "status": "PARTIAL",
       "criterion": "Native region-constrained edge split/collapse with attributes/mask and symmetry, Blender differential topology quality.",
       "evidence": {
-        "report": "mapping/codex_w2_geometry_modal_cage_detail.json",
-        "case": "detail_split",
-        "comparison": "NUMERICAL_MATCH",
-        "max_abs_error": 0.0
+        "report": "mapping/codex_w2_geometry_dyntopo.json",
+        "quality_comparison": 3,
+        "previous_split_report": "mapping/codex_w2_geometry_modal_cage_detail.json"
       },
-      "remaining": "Raw BMesh gives mixed tri/quad; triangulated reference exact; collapse native tested but Blender Dyntopo headless process crashes."
+      "remaining": "Different topology; resolution12 native5120 vs Blender7680; PBVH scheduler/interaction, local strokes and masks, symmetry collapse need targeted trials."
     },
     {
       "id": "sculpt.multires",
@@ -247,13 +248,13 @@
     },
     {
       "id": "sculpt.dyntopo.context",
-      "status": "CONTEXT_REQUIRED",
+      "status": "PARTIAL",
       "evidence": {
-        "report": "mapping/codex_w2_geometry_modal_cage_detail.json",
-        "case": "dyntopo_context",
-        "Blender_exit": 3221225477
+        "prior_failure": 3221225477,
+        "actual_context_positive": "undo_push then SCULPT, toggle FINISHED, flood FINISHED (res4/8/12)",
+        "report": "mapping/codex_w2_geometry_dyntopo.json"
       },
-      "remaining": "Live authorized sculpt/viewport context; do not loop headless crash."
+      "remaining": "Real operator now executable headless; production interactive brush PBVH not exact."
     },
     {
       "id": "sculpt.dyntopo.raw_bmesh",
@@ -276,14 +277,344 @@
         "Suzanne_candidate": 666
       },
       "remaining": "Quality delta degraded; production kept W2-1. Future chart-aware simplification with error constraints instead."
+    },
+    {
+      "id": "sculpt.brush.draw",
+      "status": "PARTIAL",
+      "criterion": "Actual Blender sculpt brush type DRAW with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
+      "evidence": {
+        "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
+        "historical_scoped_report": "wave84"
+      },
+      "remaining": "General stroke parameters, multi-dab, pressure/texture, symmetry and BMesh/PBVH variants not exhausted."
+    },
+    {
+      "id": "sculpt.brush.draw_sharp",
+      "status": "PARTIAL",
+      "criterion": "Actual Blender sculpt brush type DRAW_SHARP with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
+      "evidence": {
+        "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
+        "historical_scoped_report": "wave100"
+      },
+      "remaining": "General stroke parameters, multi-dab, pressure/texture, symmetry and BMesh/PBVH variants not exhausted."
+    },
+    {
+      "id": "sculpt.brush.clay",
+      "status": "PARTIAL",
+      "criterion": "Actual Blender sculpt brush type CLAY with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
+      "evidence": {
+        "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
+        "historical_scoped_report": "wave100"
+      },
+      "remaining": "General stroke parameters, multi-dab, pressure/texture, symmetry and BMesh/PBVH variants not exhausted."
+    },
+    {
+      "id": "sculpt.brush.clay_strips",
+      "status": "PARTIAL",
+      "criterion": "Actual Blender sculpt brush type CLAY_STRIPS with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
+      "evidence": {
+        "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
+        "historical_scoped_report": "wave108"
+      },
+      "remaining": "General stroke parameters, multi-dab, pressure/texture, symmetry and BMesh/PBVH variants not exhausted."
+    },
+    {
+      "id": "sculpt.brush.clay_thumb",
+      "status": "UNTESTED",
+      "criterion": "Actual Blender sculpt brush type CLAY_THUMB with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
+      "evidence": {
+        "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
+        "historical_scoped_report": null
+      },
+      "remaining": "Dedicated native brush implementation and direct positive Blender fixture; or explicit context required."
+    },
+    {
+      "id": "sculpt.brush.layer",
+      "status": "UNTESTED",
+      "criterion": "Actual Blender sculpt brush type LAYER with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
+      "evidence": {
+        "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
+        "historical_scoped_report": null
+      },
+      "remaining": "Dedicated native brush implementation and direct positive Blender fixture; or explicit context required."
+    },
+    {
+      "id": "sculpt.brush.inflate",
+      "status": "PARTIAL",
+      "criterion": "Actual Blender sculpt brush type INFLATE with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
+      "evidence": {
+        "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
+        "historical_scoped_report": "wave83/wave84"
+      },
+      "remaining": "General stroke parameters, multi-dab, pressure/texture, symmetry and BMesh/PBVH variants not exhausted."
+    },
+    {
+      "id": "sculpt.brush.blob",
+      "status": "PARTIAL",
+      "criterion": "Actual Blender sculpt brush type BLOB with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
+      "evidence": {
+        "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
+        "historical_scoped_report": "wave100"
+      },
+      "remaining": "General stroke parameters, multi-dab, pressure/texture, symmetry and BMesh/PBVH variants not exhausted."
+    },
+    {
+      "id": "sculpt.brush.crease",
+      "status": "PARTIAL",
+      "criterion": "Actual Blender sculpt brush type CREASE with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
+      "evidence": {
+        "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
+        "historical_scoped_report": "wave100"
+      },
+      "remaining": "General stroke parameters, multi-dab, pressure/texture, symmetry and BMesh/PBVH variants not exhausted."
+    },
+    {
+      "id": "sculpt.brush.smooth",
+      "status": "PARTIAL",
+      "criterion": "Actual Blender sculpt brush type SMOOTH with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
+      "evidence": {
+        "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
+        "historical_scoped_report": "wave89"
+      },
+      "remaining": "General stroke parameters, multi-dab, pressure/texture, symmetry and BMesh/PBVH variants not exhausted."
+    },
+    {
+      "id": "sculpt.brush.plane",
+      "status": "PARTIAL",
+      "criterion": "Actual Blender sculpt brush type PLANE with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
+      "evidence": {
+        "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
+        "historical_scoped_report": "wave108"
+      },
+      "remaining": "General stroke parameters, multi-dab, pressure/texture, symmetry and BMesh/PBVH variants not exhausted."
+    },
+    {
+      "id": "sculpt.brush.multiplane_scrape",
+      "status": "UNTESTED",
+      "criterion": "Actual Blender sculpt brush type MULTIPLANE_SCRAPE with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
+      "evidence": {
+        "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
+        "historical_scoped_report": null
+      },
+      "remaining": "Dedicated native brush implementation and direct positive Blender fixture; or explicit context required."
+    },
+    {
+      "id": "sculpt.brush.pinch",
+      "status": "PARTIAL",
+      "criterion": "Actual Blender sculpt brush type PINCH with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
+      "evidence": {
+        "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
+        "historical_scoped_report": "wave108"
+      },
+      "remaining": "General stroke parameters, multi-dab, pressure/texture, symmetry and BMesh/PBVH variants not exhausted."
+    },
+    {
+      "id": "sculpt.brush.grab",
+      "status": "PARTIAL",
+      "criterion": "Actual Blender sculpt brush type GRAB with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
+      "evidence": {
+        "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
+        "historical_scoped_report": "wave81"
+      },
+      "remaining": "General stroke parameters, multi-dab, pressure/texture, symmetry and BMesh/PBVH variants not exhausted."
+    },
+    {
+      "id": "sculpt.brush.elastic_deform",
+      "status": "PARTIAL",
+      "criterion": "Actual Blender sculpt brush type ELASTIC_DEFORM with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
+      "evidence": {
+        "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
+        "historical_scoped_report": "wave105"
+      },
+      "remaining": "General stroke parameters, multi-dab, pressure/texture, symmetry and BMesh/PBVH variants not exhausted."
+    },
+    {
+      "id": "sculpt.brush.snake_hook",
+      "status": "UNTESTED",
+      "criterion": "Actual Blender sculpt brush type SNAKE_HOOK with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
+      "evidence": {
+        "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
+        "historical_scoped_report": null
+      },
+      "remaining": "Dedicated native brush implementation and direct positive Blender fixture; or explicit context required."
+    },
+    {
+      "id": "sculpt.brush.thumb",
+      "status": "UNTESTED",
+      "criterion": "Actual Blender sculpt brush type THUMB with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
+      "evidence": {
+        "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
+        "historical_scoped_report": null
+      },
+      "remaining": "Dedicated native brush implementation and direct positive Blender fixture; or explicit context required."
+    },
+    {
+      "id": "sculpt.brush.pose",
+      "status": "UNTESTED",
+      "criterion": "Actual Blender sculpt brush type POSE with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
+      "evidence": {
+        "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
+        "historical_scoped_report": null
+      },
+      "remaining": "Dedicated native brush implementation and direct positive Blender fixture; or explicit context required."
+    },
+    {
+      "id": "sculpt.brush.nudge",
+      "status": "UNTESTED",
+      "criterion": "Actual Blender sculpt brush type NUDGE with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
+      "evidence": {
+        "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
+        "historical_scoped_report": null
+      },
+      "remaining": "Dedicated native brush implementation and direct positive Blender fixture; or explicit context required."
+    },
+    {
+      "id": "sculpt.brush.rotate",
+      "status": "UNTESTED",
+      "criterion": "Actual Blender sculpt brush type ROTATE with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
+      "evidence": {
+        "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
+        "historical_scoped_report": null
+      },
+      "remaining": "Dedicated native brush implementation and direct positive Blender fixture; or explicit context required."
+    },
+    {
+      "id": "sculpt.brush.topology",
+      "status": "UNTESTED",
+      "criterion": "Actual Blender sculpt brush type TOPOLOGY with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
+      "evidence": {
+        "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
+        "historical_scoped_report": null
+      },
+      "remaining": "Dedicated native brush implementation and direct positive Blender fixture; or explicit context required."
+    },
+    {
+      "id": "sculpt.brush.boundary",
+      "status": "UNTESTED",
+      "criterion": "Actual Blender sculpt brush type BOUNDARY with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
+      "evidence": {
+        "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
+        "historical_scoped_report": null
+      },
+      "remaining": "Dedicated native brush implementation and direct positive Blender fixture; or explicit context required."
+    },
+    {
+      "id": "sculpt.brush.scene_project",
+      "status": "UNTESTED",
+      "criterion": "Actual Blender sculpt brush type SCENE_PROJECT with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
+      "evidence": {
+        "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
+        "historical_scoped_report": null
+      },
+      "remaining": "Dedicated native brush implementation and direct positive Blender fixture; or explicit context required."
+    },
+    {
+      "id": "sculpt.brush.cloth",
+      "status": "UNTESTED",
+      "criterion": "Actual Blender sculpt brush type CLOTH with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
+      "evidence": {
+        "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
+        "historical_scoped_report": null
+      },
+      "remaining": "Dedicated native brush implementation and direct positive Blender fixture; or explicit context required."
+    },
+    {
+      "id": "sculpt.brush.simplify",
+      "status": "UNTESTED",
+      "criterion": "Actual Blender sculpt brush type SIMPLIFY with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
+      "evidence": {
+        "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
+        "historical_scoped_report": null
+      },
+      "remaining": "Dedicated native brush implementation and direct positive Blender fixture; or explicit context required."
+    },
+    {
+      "id": "sculpt.brush.mask",
+      "status": "PARTIAL",
+      "criterion": "Actual Blender sculpt brush type MASK with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
+      "evidence": {
+        "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
+        "historical_scoped_report": "wave84"
+      },
+      "remaining": "General stroke parameters, multi-dab, pressure/texture, symmetry and BMesh/PBVH variants not exhausted."
+    },
+    {
+      "id": "sculpt.brush.draw_face_sets",
+      "status": "UNTESTED",
+      "criterion": "Actual Blender sculpt brush type DRAW_FACE_SETS with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
+      "evidence": {
+        "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
+        "historical_scoped_report": null
+      },
+      "remaining": "Dedicated native brush implementation and direct positive Blender fixture; or explicit context required."
+    },
+    {
+      "id": "sculpt.brush.displacement_eraser",
+      "status": "UNTESTED",
+      "criterion": "Actual Blender sculpt brush type DISPLACEMENT_ERASER with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
+      "evidence": {
+        "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
+        "historical_scoped_report": null
+      },
+      "remaining": "Dedicated native brush implementation and direct positive Blender fixture; or explicit context required."
+    },
+    {
+      "id": "sculpt.brush.displacement_smear",
+      "status": "UNTESTED",
+      "criterion": "Actual Blender sculpt brush type DISPLACEMENT_SMEAR with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
+      "evidence": {
+        "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
+        "historical_scoped_report": null
+      },
+      "remaining": "Dedicated native brush implementation and direct positive Blender fixture; or explicit context required."
+    },
+    {
+      "id": "sculpt.brush.paint",
+      "status": "UNTESTED",
+      "criterion": "Actual Blender sculpt brush type PAINT with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
+      "evidence": {
+        "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
+        "historical_scoped_report": null
+      },
+      "remaining": "Dedicated native brush implementation and direct positive Blender fixture; or explicit context required."
+    },
+    {
+      "id": "sculpt.brush.smear",
+      "status": "UNTESTED",
+      "criterion": "Actual Blender sculpt brush type SMEAR with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
+      "evidence": {
+        "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
+        "historical_scoped_report": null
+      },
+      "remaining": "Dedicated native brush implementation and direct positive Blender fixture; or explicit context required."
+    },
+    {
+      "id": "sculpt.brush.blur",
+      "status": "UNTESTED",
+      "criterion": "Actual Blender sculpt brush type BLUR with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
+      "evidence": {
+        "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
+        "historical_scoped_report": null
+      },
+      "remaining": "Dedicated native brush implementation and direct positive Blender fixture; or explicit context required."
+    },
+    {
+      "id": "sculpt.mask_filter.mesh",
+      "status": "NUMERICAL_MATCH",
+      "evidence": {
+        "report": "mapping/codex_w2_geometry_mask.json",
+        "cases": 12,
+        "max_abs_error": 8.499069215073263e-08
+      },
+      "remaining": "Native mesh filter explicit iterations vis masks; grid/BMesh PBVH backends and all auto contexts remain; route A6 pending."
     }
   ],
   "tests_current_scope": {
-    "bmesh": 9,
+    "bmesh": 10,
     "geometry": 22,
     "modifiers": 15,
-    "sculpt": 5,
-    "total": 51,
+    "sculpt": 6,
+    "total": 53,
     "failed": 0
   },
   "verification_reports": [
@@ -293,6 +624,10 @@
     "mapping/codex_w2_geometry_multires.json",
     "mapping/codex_w2_geometry_quad_second.json",
     "mapping/codex_w2_geometry_bsp.json",
-    "mapping/codex_w2_geometry_bsp_reference.json"
+    "mapping/codex_w2_geometry_bsp_reference.json",
+    "mapping/codex_w2_geometry_dyntopo.json",
+    "mapping/codex_w2_geometry_mask.json",
+    "mapping/codex_w2_geometry_knife_concave.json",
+    "mapping/codex_w2_geometry_brush_inventory.json"
   ]
 }

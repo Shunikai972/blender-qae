@@ -3011,8 +3011,8 @@
     "failed_frames_atomic": true,
     "orphan_snapshot": true
   },
-  "reference_seconds": 2.102702399948612,
-  "native_seconds": 1.2084880999755114,
+  "reference_seconds": 3.033858499955386,
+  "native_seconds": 1.337347099906765,
   "passed": 51,
   "failed": 0
 }

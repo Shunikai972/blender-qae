@@ -1,7 +1,7 @@
 {
   "runtime": 2499,
   "routed": 2439,
-  "described_native": 2204,
+  "described_native": 2205,
   "fully_routed_modules": 65,
   "modules": 77,
   "missing": 60,
@@ -83,9 +83,9 @@
   ],
   "described_routes": 2439,
   "unverified": 0,
-  "refused": 235,
+  "refused": 234,
   "unverified_by_kind": {
-    "UNSUPPORTED": 235
+    "UNSUPPORTED": 234
   },
   "route_classification": {
     "anim.channel_view_pick": "UNSUPPORTED",
@@ -292,7 +292,6 @@
     "wm.doc_view_manual": "UNSUPPORTED",
     "wm.doc_view_manual_ui_context": "UNSUPPORTED",
     "wm.drop_blend_file": "UNSUPPORTED",
-    "wm.drop_import_file": "UNSUPPORTED",
     "wm.grease_pencil_export_pdf": "UNSUPPORTED",
     "wm.grease_pencil_import_svg": "UNSUPPORTED",
     "wm.id_linked_relocate": "UNSUPPORTED",

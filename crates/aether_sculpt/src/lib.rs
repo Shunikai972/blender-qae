@@ -3,6 +3,7 @@
 //! with falloff curves, symmetry axes (`X`/`Y`/`Z`), and mask weights.
 
 pub mod dyntopo_w2;
+pub mod mask_filters_w2;
 use aether_geometry::Mesh;
 use aether_math::Vec3;
 use serde::{Deserialize, Serialize};

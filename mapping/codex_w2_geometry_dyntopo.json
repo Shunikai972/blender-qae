@@ -1,0 +1,239 @@
+{
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "duration_seconds": 730.015000000014,
+  "prior_context_failure": "Blender exited 3221225477 without undo_push; documented earlier. This run uses the actual undo initialization from existing W108 workflow.",
+  "cases": {
+    "resolution4": {
+      "status": "QUALITY_COMPARISON",
+      "issues": [],
+      "requested_max_edge": 0.25,
+      "requested_min_edge": 0.1,
+      "metrics": {
+        "source": {
+          "vertices": 42,
+          "triangles": 80,
+          "faces": 80,
+          "euler": 2,
+          "components": 1,
+          "bad_incidences": 0,
+          "area": 11.665931100423764,
+          "volume": 3.658712076770266,
+          "signed_volume": 3.658712076770266,
+          "edge_min": 0.5465264589112887,
+          "edge_max": 0.6180425587786572,
+          "edge_mean": 0.5822835129707563,
+          "edge_p95": 0.6180399699350387,
+          "aspect_mean": 1.0981252895322478,
+          "aspect_max": 1.130845317418815
+        },
+        "resolution": 4,
+        "reference_steps": [
+          [
+            "FINISHED"
+          ],
+          [
+            "FINISHED"
+          ]
+        ],
+        "native": {
+          "vertices": 642,
+          "triangles": 1280,
+          "faces": 1280,
+          "euler": 2,
+          "components": 1,
+          "bad_incidences": 0,
+          "area": 11.665931106830637,
+          "volume": 3.6587120728848634,
+          "signed_volume": 3.6587120728848634,
+          "edge_min": 0.13663159598298583,
+          "edge_max": 0.15451066606524902,
+          "edge_mean": 0.14557087862368195,
+          "edge_p95": 0.15450998193548035,
+          "aspect_mean": 1.0981252857421753,
+          "aspect_max": 1.1308454458023447,
+          "seconds": 0.0186522,
+          "distance_to_source": 1.3514129193481494e-07,
+          "distance_from_source": 1.0323827126512697e-07,
+          "splits": 600,
+          "collapses": 0
+        },
+        "reference": {
+          "vertices": 646,
+          "triangles": 1288,
+          "faces": 1288,
+          "euler": 2,
+          "components": 1,
+          "bad_incidences": 0,
+          "area": 11.65258278956372,
+          "volume": 3.651902026141065,
+          "signed_volume": 3.651902026141065,
+          "edge_min": 0.11588071941292634,
+          "edge_max": 0.22539566614139303,
+          "edge_mean": 0.1527904222488781,
+          "edge_p95": 0.2253923059893355,
+          "aspect_mean": 1.3387841473151858,
+          "aspect_max": 1.7572984170175396,
+          "seconds": 0.0036442000418901443,
+          "distance_to_source": 0.013203680515289307,
+          "distance_from_source": 8.940696716308594e-08
+        }
+      },
+      "limitations": "Different adaptive schedulers; real constant-detail source resolution and object scale. Not PBVH identity."
+    },
+    "resolution8": {
+      "status": "QUALITY_COMPARISON",
+      "issues": [],
+      "requested_max_edge": 0.125,
+      "requested_min_edge": 0.05,
+      "metrics": {
+        "source": {
+          "vertices": 42,
+          "triangles": 80,
+          "faces": 80,
+          "euler": 2,
+          "components": 1,
+          "bad_incidences": 0,
+          "area": 11.665931100423764,
+          "volume": 3.658712076770266,
+          "signed_volume": 3.658712076770266,
+          "edge_min": 0.5465264589112887,
+          "edge_max": 0.6180425587786572,
+          "edge_mean": 0.5822835129707563,
+          "edge_p95": 0.6180399699350387,
+          "aspect_mean": 1.0981252895322478,
+          "aspect_max": 1.130845317418815
+        },
+        "resolution": 8,
+        "reference_steps": [
+          [
+            "FINISHED"
+          ],
+          [
+            "FINISHED"
+          ]
+        ],
+        "native": {
+          "vertices": 2562,
+          "triangles": 5120,
+          "faces": 5120,
+          "euler": 2,
+          "components": 1,
+          "bad_incidences": 0,
+          "area": 11.665931089260683,
+          "volume": 3.6587121171226844,
+          "signed_volume": 3.6587121171226844,
+          "edge_min": 0.06831578739426855,
+          "edge_max": 0.07725534810152732,
+          "edge_mean": 0.07278543949381723,
+          "edge_p95": 0.07725499096774018,
+          "aspect_mean": 1.098125291702499,
+          "aspect_max": 1.1308456679200238,
+          "seconds": 0.0766437,
+          "distance_to_source": 1.4600097131278744e-07,
+          "distance_from_source": 8.940696716308594e-08,
+          "splits": 2520,
+          "collapses": 0
+        },
+        "reference": {
+          "vertices": 2580,
+          "triangles": 5156,
+          "faces": 5156,
+          "euler": 2,
+          "components": 1,
+          "bad_incidences": 0,
+          "area": 11.6600566600217,
+          "volume": 3.6569838398347687,
+          "signed_volume": 3.6569838398347687,
+          "edge_min": 0.05109871268778763,
+          "edge_max": 0.11588071941292634,
+          "edge_mean": 0.07670060369019795,
+          "edge_p95": 0.11269614886266072,
+          "aspect_mean": 1.3474198555395445,
+          "aspect_max": 1.8898171696899646,
+          "seconds": 0.012870300095528364,
+          "distance_to_source": 0.0066017950884997845,
+          "distance_from_source": 8.940696716308594e-08
+        }
+      },
+      "limitations": "Different adaptive schedulers; real constant-detail source resolution and object scale. Not PBVH identity."
+    },
+    "resolution12": {
+      "status": "QUALITY_COMPARISON",
+      "issues": [],
+      "requested_max_edge": 0.08333333333333333,
+      "requested_min_edge": 0.03333333333333333,
+      "metrics": {
+        "source": {
+          "vertices": 42,
+          "triangles": 80,
+          "faces": 80,
+          "euler": 2,
+          "components": 1,
+          "bad_incidences": 0,
+          "area": 11.665931100423764,
+          "volume": 3.658712076770266,
+          "signed_volume": 3.658712076770266,
+          "edge_min": 0.5465264589112887,
+          "edge_max": 0.6180425587786572,
+          "edge_mean": 0.5822835129707563,
+          "edge_p95": 0.6180399699350387,
+          "aspect_mean": 1.0981252895322478,
+          "aspect_max": 1.130845317418815
+        },
+        "resolution": 12,
+        "reference_steps": [
+          [
+            "FINISHED"
+          ],
+          [
+            "FINISHED"
+          ]
+        ],
+        "native": {
+          "vertices": 2562,
+          "triangles": 5120,
+          "faces": 5120,
+          "euler": 2,
+          "components": 1,
+          "bad_incidences": 0,
+          "area": 11.665931089260683,
+          "volume": 3.6587121171226844,
+          "signed_volume": 3.6587121171226844,
+          "edge_min": 0.06831578739426855,
+          "edge_max": 0.07725534810152732,
+          "edge_mean": 0.07278543949381723,
+          "edge_p95": 0.07725499096774018,
+          "aspect_mean": 1.098125291702499,
+          "aspect_max": 1.1308456679200238,
+          "seconds": 0.076271,
+          "distance_to_source": 1.4600097131278744e-07,
+          "distance_from_source": 8.940696716308594e-08,
+          "splits": 2520,
+          "collapses": 0
+        },
+        "reference": {
+          "vertices": 3842,
+          "triangles": 7680,
+          "faces": 7680,
+          "euler": 2,
+          "components": 1,
+          "bad_incidences": 0,
+          "area": 11.665931119108041,
+          "volume": 3.658712087246478,
+          "signed_volume": 3.658712087246478,
+          "edge_min": 0.03862641822578444,
+          "edge_max": 0.07725534810152732,
+          "edge_mean": 0.06163185606602636,
+          "edge_p95": 0.07725475024333565,
+          "aspect_mean": 1.5836820552021265,
+          "aspect_max": 2.000001853083818,
+          "seconds": 0.01359639992006123,
+          "distance_to_source": 1.8980711047333898e-07,
+          "distance_from_source": 8.940696716308594e-08
+        }
+      },
+      "limitations": "Different adaptive schedulers; real constant-detail source resolution and object scale. Not PBVH identity."
+    }
+  }
+}

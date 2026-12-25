@@ -17,6 +17,10 @@ pub struct OgawaXformFrame {pub local_abc:XformMatrix,pub inherits_parent:bool,p
 #[derive(Clone,Copy,Debug)]pub enum OgawaTimeSelect{Floor,Nearest}
 fn choose(p:&OgawaProperty<'_>,clocks:&[OgawaClock],seconds:f64,select:OgawaTimeSelect)->Result<usize,AetherError>{
     if p.count==0||!seconds.is_finite(){return Err(bad())}
+    // Constant physical payloads can advertise many logical samples on time sampler 0
+    // whose max sample count is one (official cube-rotating1.abc). Do not ask
+    // that constant's clock for nonexistent times; the value is identical.
+    if p.samples.len()==1{return Ok(0)}
     let c=clocks.get(p.clock).ok_or_else(bad)?;
     let t=|i:usize|c.seconds(i).ok_or_else(bad);
     let mut lo=0;let mut hi=p.count;

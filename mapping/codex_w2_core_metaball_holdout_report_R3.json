@@ -1,0 +1,97 @@
+{
+  "reference": "Blender 5.2.2 d13f752e3b9c",
+  "binary_sha256": "0ec43349b11bd4d9b8d37e4966c10b3a9cb258e0a54f658b5ce8a131072db787",
+  "acceptance": {
+    "bound_abs": 0.03,
+    "volume_rel": 0.04,
+    "reference_field_resid": 0.02,
+    "native_field_resid": 0.006,
+    "watertight": true
+  },
+  "checks": [
+    {
+      "id": "multibody",
+      "status": "QUALITY_COMPARISON",
+      "expected": {
+        "bounds": [
+          [
+            -0.6681524515151978,
+            -0.6681525707244873,
+            -0.6681525707244873
+          ],
+          [
+            0.9857727289199829,
+            0.9941784143447876,
+            0.6592109203338623
+          ]
+        ],
+        "volume": 1.6286470572126803
+      },
+      "actual": {
+        "blender_density_residual": 0.0008300447439917313,
+        "bounds": [
+          [
+            -0.6707774120696262,
+            -0.6707774008115701,
+            -0.6707774076321519
+          ],
+          [
+            0.9870131327115383,
+            0.9941829438496972,
+            0.6622761952567154
+          ]
+        ],
+        "faces": 33336,
+        "native_density_residual": 3.0317374547950138e-05,
+        "vertices": 16670,
+        "volume": 1.638442277479027,
+        "watertight": true
+      },
+      "max_bound_error": 0.003065274922853134,
+      "relative_volume_error": 0.006014329638190962
+    },
+    {
+      "id": "mixed_shapes",
+      "status": "QUALITY_COMPARISON",
+      "expected": {
+        "bounds": [
+          [
+            -1.2424285411834717,
+            -0.5627556443214417,
+            -0.5361768007278442
+          ],
+          [
+            1.1684261560440063,
+            0.7627401947975159,
+            0.5358440279960632
+          ]
+        ],
+        "volume": 1.5056152333924164
+      },
+      "actual": {
+        "blender_density_residual": 0.001420497332185744,
+        "bounds": [
+          [
+            -1.24309522789773,
+            -0.5645141079324083,
+            -0.5383113991100233
+          ],
+          [
+            1.1697966431853175,
+            0.7644617361245047,
+            0.5373661024388295
+          ]
+        ],
+        "faces": 37184,
+        "native_density_residual": 4.381921511098508e-05,
+        "vertices": 18594,
+        "volume": 1.5162990451252354,
+        "watertight": true
+      },
+      "max_bound_error": 0.0021345983821791092,
+      "relative_volume_error": 0.007095977442222372
+    }
+  ],
+  "passed": 2,
+  "failed": 0
+}

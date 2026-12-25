@@ -106,22 +106,27 @@
       "feature": "Slotted action channels, tracks, keyframe strips and transitions",
       "evidence": "Action fcurves flat; action layers require actual runtime behavior.",
       "acceptance": "Compare one layer/one strip with several slots and independently bound object numeric channels; a second layer and second strip must match Blender rejection. Do not equate Action.layers and NLA tracks.",
-      "status": "UNTESTED",
-      "local_evidence": "Reproduction Blender 5.2.2 factory background: creation of second ActionLayer fails RC7 with \"An Action may not have more than one layer\"; creation of second keyframe strip inside first layer fails RC7 \"A layer may not have more than one strip\". Multi-slot/channelbags valid; native multi-slot implementation and matching errors remain. Action layer blending beyond allowed one is not a feature of this target; NLA tracks are distinct."
+      "status": "NUMERICAL_MATCH",
+      "local_evidence": "R4 real one-layer one-strip multi-slot action with three actual Blender objects and independent slot identities/channels at 5 times; second layer and second strip both rejected by Blender and Rust. Real anim.version_bone_hide_property copies FCurve from armature ID slot to Object slot, preserving coords/key/handles/ipo and source; destination layer/strip created if absent, duplicate skip exact unchanged. Second Blender call FINISHED but no data mutation explicitly observed. 20 comparisons all pass. Canonical slot copy API checked; actual MCP routing A6 separate. Broader modifiers/driver/action data pending.",
+      "interface_followup": "A6 integration coordinated: readonly additive slots()/slot_handles() enumeration applied after A2 lease and before A1 check, new getters not independently linked by A5. A6 next actual MCP tests will exercise."
     },
     {
       "id": "rigging.constraints",
       "feature": "Copy transforms, local/world spaces, offsets, tracking",
       "evidence": "Existing subset ConstraintSpec; Euler TrackTo approximation.",
       "acceptance": "Compare actual Blender matrices including negative axis and partial influence.",
-      "status": "PARTIAL"
+      "status": "NUMERICAL_MATCH",
+      "local_evidence": "R4 Track To only: explicit positive-TRS world-space kernel, valid signed axes and UP including target_z, influence 0/0.37/1, 72 numeric actual Blender matrix comparisons; 3 extra legacy API replays of matching axes; all 75 conform. Three Rust unit tests include negative parameter/scale, same-axis identity, actual entry point default -Z/upY; checked API errors; legacy infallible fallback unchanged for invalid. Broader constraints/shear/negative-scale not certified.",
+      "next_tranche": "R6 checked CopyLocation axes/invert/offset; CopyScale axes/uniform/power/legacy additive/multiplicative offset; LimitScale and LimitDistance radius auto initialization/inside/outside/surface; CopyRotation all six Euler orders + five mix modes incl OFFSET, world positive TRS. Real independent Blender oracle RC0 316 matrices/values, mathematical Python precheck rotation candidate formulas max 8.34465e-7; no native measurement yet."
     },
     {
       "id": "rigging.ik.itasc",
       "feature": "iTaSC solver and pole constraints, limits and multi-effector coupling",
       "evidence": "Existing FABRIK positions only, no iTaSC.",
       "acceptance": "Compare canonical chain result and controlled orientation/limits to genuine solver.",
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "local_evidence": "Preflight actual Blender ITASC DLS (Animation), two revolute Z-only bones, 4 cases including unreachable and near extension, residual 9.88e-6/1.67e-5/3.17e-4/0.9000001. Native position-task DLS staged, not applied. Not equivalent full iTaSC/SDLS.",
+      "next_tranche": "R5 checked rigid revolute DLS position task: arbitrary single-axis joints with rigid local rest, world Jacobian axis×lever, Jᵀ(JJᵀ+λ²I)^-1, line search/limit clamps and explicit reached flag. Oracle quality thresholds set before native test: max joints 0.002m, max matrix component 0.003, reachable 1.1e-7 native residual, unreachable residual difference <=0.001m, lengths and limits preserved. Four Blender iTaSC DLS cases + 4 Rust tests staged. No native build at this checkpoint."
     },
     {
       "id": "rigging.drivers",
@@ -329,6 +334,51 @@
         "legacy source not universal (tested 2.57,2.60,2.62 LE)",
         "override records only, no full automatic versioning/callback execution"
       ]
+    },
+    {
+      "id": "W2-R4",
+      "rust_tests": {
+        "passed": 9,
+        "failed": 0,
+        "ignored": 0,
+        "new": 6,
+        "historical": 3
+      },
+      "historical_io_replay": {
+        "passed": 50,
+        "already_in_A4_count": true
+      },
+      "build_attempts": [
+        0
+      ],
+      "diff_reports": [
+        {
+          "path": "mapping/codex_w2_rigs_track_to_report.json",
+          "sha256": "6dfb75ea3bf2e910ee9a280222dcffa24e5958e4285b51ba0428ee012a6a9337",
+          "passed": 75,
+          "failed": 0,
+          "statuses": {
+            "NUMERICAL_MATCH": 75
+          },
+          "duration_s": 4.077999999979511,
+          "max_error": 5.673712857312552e-07
+        },
+        {
+          "path": "mapping/codex_w2_rigs_slots_report.json",
+          "sha256": "958fa906e6187926b2a1417a268b94c6b32289e8a441713cfa8f9fe246b4d9db",
+          "passed": 20,
+          "failed": 0,
+          "statuses": {
+            "EXACT_MATCH": 14,
+            "NUMERICAL_MATCH": 6
+          },
+          "duration_s": 3.952999999979511,
+          "max_error": 3.8146972691777137e-07
+        }
+      ],
+      "unique_measurements": 95,
+      "blender_differential": 95,
+      "legacy_entrypoint_replays_of_same_3_reference_combinations": 3
     }
   ]
 }

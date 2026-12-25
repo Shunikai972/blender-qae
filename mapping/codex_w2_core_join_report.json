@@ -1,0 +1,1442 @@
+{
+  "reference": "Blender 5.2.2 d13f752e3b9c actual bpy.ops.object.join, raw source and shared active users",
+  "atol": 3e-06,
+  "checks": [
+    {
+      "id": "join.mesh.vertices.0.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.vertices.0.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.vertices.0.2",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.vertices.1.0",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0
+    },
+    {
+      "id": "join.mesh.vertices.1.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.20000000298023224,
+      "actual": 0.20000000298023224
+    },
+    {
+      "id": "join.mesh.vertices.1.2",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.vertices.2.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.10000000149011612,
+      "actual": 0.10000000149011612
+    },
+    {
+      "id": "join.mesh.vertices.2.1",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0
+    },
+    {
+      "id": "join.mesh.vertices.2.2",
+      "status": "EXACT_MATCH",
+      "expected": 0.4000000059604645,
+      "actual": 0.4000000059604645
+    },
+    {
+      "id": "join.mesh.vertices.3.0",
+      "status": "EXACT_MATCH",
+      "expected": 2.0,
+      "actual": 2.0
+    },
+    {
+      "id": "join.mesh.vertices.3.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.vertices.3.2",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.vertices.4.0",
+      "status": "EXACT_MATCH",
+      "expected": 2.0,
+      "actual": 2.0
+    },
+    {
+      "id": "join.mesh.vertices.4.1",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0
+    },
+    {
+      "id": "join.mesh.vertices.4.2",
+      "status": "EXACT_MATCH",
+      "expected": 0.10000000149011612,
+      "actual": 0.10000000149011612
+    },
+    {
+      "id": "join.mesh.vertices.5.0",
+      "status": "NUMERICAL_MATCH",
+      "expected": -3.433581829071045,
+      "actual": -3.4335822730344896
+    },
+    {
+      "id": "join.mesh.vertices.5.1",
+      "status": "NUMERICAL_MATCH",
+      "expected": 7.252169609069824,
+      "actual": 7.252169979296443
+    },
+    {
+      "id": "join.mesh.vertices.5.2",
+      "status": "NUMERICAL_MATCH",
+      "expected": -1.5230293273925781,
+      "actual": -1.5230294105245439
+    },
+    {
+      "id": "join.mesh.vertices.6.0",
+      "status": "NUMERICAL_MATCH",
+      "expected": -2.813035488128662,
+      "actual": -2.8130358359943184
+    },
+    {
+      "id": "join.mesh.vertices.6.1",
+      "status": "NUMERICAL_MATCH",
+      "expected": 7.375532627105713,
+      "actual": 7.375533089190039
+    },
+    {
+      "id": "join.mesh.vertices.6.2",
+      "status": "NUMERICAL_MATCH",
+      "expected": -1.282148838043213,
+      "actual": -1.282148873215551
+    },
+    {
+      "id": "join.mesh.vertices.7.0",
+      "status": "NUMERICAL_MATCH",
+      "expected": -3.406611204147339,
+      "actual": -3.406611549059252
+    },
+    {
+      "id": "join.mesh.vertices.7.1",
+      "status": "NUMERICAL_MATCH",
+      "expected": 9.455792427062988,
+      "actual": 9.45579298248056
+    },
+    {
+      "id": "join.mesh.vertices.7.2",
+      "status": "NUMERICAL_MATCH",
+      "expected": -1.3457061052322388,
+      "actual": -1.3457062360236693
+    },
+    {
+      "id": "join.mesh.vertices.8.0",
+      "status": "NUMERICAL_MATCH",
+      "expected": -2.22794246673584,
+      "actual": -2.2279431275871415
+    },
+    {
+      "id": "join.mesh.vertices.8.1",
+      "status": "NUMERICAL_MATCH",
+      "expected": 6.599025249481201,
+      "actual": 6.59902561848741
+    },
+    {
+      "id": "join.mesh.vertices.8.2",
+      "status": "NUMERICAL_MATCH",
+      "expected": -1.0002703666687012,
+      "actual": -1.0002704889141725
+    },
+    {
+      "id": "join.mesh.vertices.9.0",
+      "status": "NUMERICAL_MATCH",
+      "expected": -2.1697945594787598,
+      "actual": -2.1697951959396935
+    },
+    {
+      "id": "join.mesh.vertices.9.1",
+      "status": "NUMERICAL_MATCH",
+      "expected": 8.845352172851562,
+      "actual": 8.84535298739104
+    },
+    {
+      "id": "join.mesh.vertices.9.2",
+      "status": "NUMERICAL_MATCH",
+      "expected": -1.0393450260162354,
+      "actual": -1.0393451438717114
+    },
+    {
+      "id": "join.mesh.faces.0.vertices.0",
+      "status": "EXACT_MATCH",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "id": "join.mesh.faces.0.vertices.1",
+      "status": "EXACT_MATCH",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "id": "join.mesh.faces.0.vertices.2",
+      "status": "EXACT_MATCH",
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "id": "join.mesh.faces.0.material_index",
+      "status": "EXACT_MATCH",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "id": "join.mesh.faces.0.smooth",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "join.mesh.faces.1.vertices.0",
+      "status": "EXACT_MATCH",
+      "expected": 5,
+      "actual": 5
+    },
+    {
+      "id": "join.mesh.faces.1.vertices.1",
+      "status": "EXACT_MATCH",
+      "expected": 6,
+      "actual": 6
+    },
+    {
+      "id": "join.mesh.faces.1.vertices.2",
+      "status": "EXACT_MATCH",
+      "expected": 7,
+      "actual": 7
+    },
+    {
+      "id": "join.mesh.faces.1.material_index",
+      "status": "EXACT_MATCH",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "id": "join.mesh.faces.1.smooth",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "join.mesh.material_slots.0",
+      "status": "EXACT_MATCH",
+      "expected": "Red",
+      "actual": "Red"
+    },
+    {
+      "id": "join.mesh.material_slots.1",
+      "status": "EXACT_MATCH",
+      "expected": "Blue",
+      "actual": "Blue"
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.0.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.0.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.10999999940395355,
+      "actual": 0.10999999940395355
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.0.2",
+      "status": "EXACT_MATCH",
+      "expected": 0.20000000298023224,
+      "actual": 0.20000000298023224
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.0.3",
+      "status": "EXACT_MATCH",
+      "expected": 0.6000000238418579,
+      "actual": 0.6000000238418579
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.1.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.05000000074505806,
+      "actual": 0.05000000074505806
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.1.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.10999999940395355,
+      "actual": 0.10999999940395355
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.1.2",
+      "status": "EXACT_MATCH",
+      "expected": 0.20000000298023224,
+      "actual": 0.20000000298023224
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.1.3",
+      "status": "EXACT_MATCH",
+      "expected": 0.6000000238418579,
+      "actual": 0.6000000238418579
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.2.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.10000000149011612,
+      "actual": 0.10000000149011612
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.2.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.10999999940395355,
+      "actual": 0.10999999940395355
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.2.2",
+      "status": "EXACT_MATCH",
+      "expected": 0.20000000298023224,
+      "actual": 0.20000000298023224
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.2.3",
+      "status": "EXACT_MATCH",
+      "expected": 0.6000000238418579,
+      "actual": 0.6000000238418579
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.3.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.15000000596046448,
+      "actual": 0.15000000596046448
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.3.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.10999999940395355,
+      "actual": 0.10999999940395355
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.3.2",
+      "status": "EXACT_MATCH",
+      "expected": 0.20000000298023224,
+      "actual": 0.20000000298023224
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.3.3",
+      "status": "EXACT_MATCH",
+      "expected": 0.6000000238418579,
+      "actual": 0.6000000238418579
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.4.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.20000000298023224,
+      "actual": 0.20000000298023224
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.4.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.10999999940395355,
+      "actual": 0.10999999940395355
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.4.2",
+      "status": "EXACT_MATCH",
+      "expected": 0.20000000298023224,
+      "actual": 0.20000000298023224
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.4.3",
+      "status": "EXACT_MATCH",
+      "expected": 0.6000000238418579,
+      "actual": 0.6000000238418579
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.5.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.5.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.1599999964237213,
+      "actual": 0.1599999964237213
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.5.2",
+      "status": "EXACT_MATCH",
+      "expected": 0.20000000298023224,
+      "actual": 0.20000000298023224
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.5.3",
+      "status": "EXACT_MATCH",
+      "expected": 0.6000000238418579,
+      "actual": 0.6000000238418579
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.6.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.05000000074505806,
+      "actual": 0.05000000074505806
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.6.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.1599999964237213,
+      "actual": 0.1599999964237213
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.6.2",
+      "status": "EXACT_MATCH",
+      "expected": 0.20000000298023224,
+      "actual": 0.20000000298023224
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.6.3",
+      "status": "EXACT_MATCH",
+      "expected": 0.6000000238418579,
+      "actual": 0.6000000238418579
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.7.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.10000000149011612,
+      "actual": 0.10000000149011612
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.7.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.1599999964237213,
+      "actual": 0.1599999964237213
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.7.2",
+      "status": "EXACT_MATCH",
+      "expected": 0.20000000298023224,
+      "actual": 0.20000000298023224
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.7.3",
+      "status": "EXACT_MATCH",
+      "expected": 0.6000000238418579,
+      "actual": 0.6000000238418579
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.8.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.15000000596046448,
+      "actual": 0.15000000596046448
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.8.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.1599999964237213,
+      "actual": 0.1599999964237213
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.8.2",
+      "status": "EXACT_MATCH",
+      "expected": 0.20000000298023224,
+      "actual": 0.20000000298023224
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.8.3",
+      "status": "EXACT_MATCH",
+      "expected": 0.6000000238418579,
+      "actual": 0.6000000238418579
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.9.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.20000000298023224,
+      "actual": 0.20000000298023224
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.9.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.1599999964237213,
+      "actual": 0.1599999964237213
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.9.2",
+      "status": "EXACT_MATCH",
+      "expected": 0.20000000298023224,
+      "actual": 0.20000000298023224
+    },
+    {
+      "id": "join.mesh.vertex_colors.Color.9.3",
+      "status": "EXACT_MATCH",
+      "expected": 0.6000000238418579,
+      "actual": 0.6000000238418579
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.0.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.0.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.0.2",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.0.3",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.1.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.1.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.1.2",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.1.3",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.2.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.2.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.2.2",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.2.3",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.3.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.3.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.3.2",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.3.3",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.4.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.4.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.4.2",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.4.3",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.5.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.5.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.1599999964237213,
+      "actual": 0.1599999964237213
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.5.2",
+      "status": "EXACT_MATCH",
+      "expected": 0.20000000298023224,
+      "actual": 0.20000000298023224
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.5.3",
+      "status": "EXACT_MATCH",
+      "expected": 0.6000000238418579,
+      "actual": 0.6000000238418579
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.6.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.05000000074505806,
+      "actual": 0.05000000074505806
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.6.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.1599999964237213,
+      "actual": 0.1599999964237213
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.6.2",
+      "status": "EXACT_MATCH",
+      "expected": 0.20000000298023224,
+      "actual": 0.20000000298023224
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.6.3",
+      "status": "EXACT_MATCH",
+      "expected": 0.6000000238418579,
+      "actual": 0.6000000238418579
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.7.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.10000000149011612,
+      "actual": 0.10000000149011612
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.7.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.1599999964237213,
+      "actual": 0.1599999964237213
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.7.2",
+      "status": "EXACT_MATCH",
+      "expected": 0.20000000298023224,
+      "actual": 0.20000000298023224
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.7.3",
+      "status": "EXACT_MATCH",
+      "expected": 0.6000000238418579,
+      "actual": 0.6000000238418579
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.8.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.15000000596046448,
+      "actual": 0.15000000596046448
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.8.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.1599999964237213,
+      "actual": 0.1599999964237213
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.8.2",
+      "status": "EXACT_MATCH",
+      "expected": 0.20000000298023224,
+      "actual": 0.20000000298023224
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.8.3",
+      "status": "EXACT_MATCH",
+      "expected": 0.6000000238418579,
+      "actual": 0.6000000238418579
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.9.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.20000000298023224,
+      "actual": 0.20000000298023224
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.9.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.1599999964237213,
+      "actual": 0.1599999964237213
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.9.2",
+      "status": "EXACT_MATCH",
+      "expected": 0.20000000298023224,
+      "actual": 0.20000000298023224
+    },
+    {
+      "id": "join.mesh.vertex_colors.Accent.9.3",
+      "status": "EXACT_MATCH",
+      "expected": 0.6000000238418579,
+      "actual": 0.6000000238418579
+    },
+    {
+      "id": "join.mesh.edges.0.0",
+      "status": "EXACT_MATCH",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "id": "join.mesh.edges.0.1",
+      "status": "EXACT_MATCH",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "id": "join.mesh.edges.1.0",
+      "status": "EXACT_MATCH",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "id": "join.mesh.edges.1.1",
+      "status": "EXACT_MATCH",
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "id": "join.mesh.edges.2.0",
+      "status": "EXACT_MATCH",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "id": "join.mesh.edges.2.1",
+      "status": "EXACT_MATCH",
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "id": "join.mesh.edges.3.0",
+      "status": "EXACT_MATCH",
+      "expected": 3,
+      "actual": 3
+    },
+    {
+      "id": "join.mesh.edges.3.1",
+      "status": "EXACT_MATCH",
+      "expected": 4,
+      "actual": 4
+    },
+    {
+      "id": "join.mesh.edges.4.0",
+      "status": "EXACT_MATCH",
+      "expected": 5,
+      "actual": 5
+    },
+    {
+      "id": "join.mesh.edges.4.1",
+      "status": "EXACT_MATCH",
+      "expected": 6,
+      "actual": 6
+    },
+    {
+      "id": "join.mesh.edges.5.0",
+      "status": "EXACT_MATCH",
+      "expected": 5,
+      "actual": 5
+    },
+    {
+      "id": "join.mesh.edges.5.1",
+      "status": "EXACT_MATCH",
+      "expected": 7,
+      "actual": 7
+    },
+    {
+      "id": "join.mesh.edges.6.0",
+      "status": "EXACT_MATCH",
+      "expected": 6,
+      "actual": 6
+    },
+    {
+      "id": "join.mesh.edges.6.1",
+      "status": "EXACT_MATCH",
+      "expected": 7,
+      "actual": 7
+    },
+    {
+      "id": "join.mesh.edges.7.0",
+      "status": "EXACT_MATCH",
+      "expected": 8,
+      "actual": 8
+    },
+    {
+      "id": "join.mesh.edges.7.1",
+      "status": "EXACT_MATCH",
+      "expected": 9,
+      "actual": 9
+    },
+    {
+      "id": "join.mesh.custom_attributes.PointFloat.domain",
+      "status": "EXACT_MATCH",
+      "expected": "POINT",
+      "actual": "POINT"
+    },
+    {
+      "id": "join.mesh.custom_attributes.PointFloat.type",
+      "status": "EXACT_MATCH",
+      "expected": "Float",
+      "actual": "Float"
+    },
+    {
+      "id": "join.mesh.custom_attributes.PointFloat.values.0",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0
+    },
+    {
+      "id": "join.mesh.custom_attributes.PointFloat.values.1",
+      "status": "EXACT_MATCH",
+      "expected": 1.5,
+      "actual": 1.5
+    },
+    {
+      "id": "join.mesh.custom_attributes.PointFloat.values.2",
+      "status": "EXACT_MATCH",
+      "expected": 2.0,
+      "actual": 2.0
+    },
+    {
+      "id": "join.mesh.custom_attributes.PointFloat.values.3",
+      "status": "EXACT_MATCH",
+      "expected": 2.5,
+      "actual": 2.5
+    },
+    {
+      "id": "join.mesh.custom_attributes.PointFloat.values.4",
+      "status": "EXACT_MATCH",
+      "expected": 3.0,
+      "actual": 3.0
+    },
+    {
+      "id": "join.mesh.custom_attributes.PointFloat.values.5",
+      "status": "EXACT_MATCH",
+      "expected": 6.0,
+      "actual": 6.0
+    },
+    {
+      "id": "join.mesh.custom_attributes.PointFloat.values.6",
+      "status": "EXACT_MATCH",
+      "expected": 6.5,
+      "actual": 6.5
+    },
+    {
+      "id": "join.mesh.custom_attributes.PointFloat.values.7",
+      "status": "EXACT_MATCH",
+      "expected": 7.0,
+      "actual": 7.0
+    },
+    {
+      "id": "join.mesh.custom_attributes.PointFloat.values.8",
+      "status": "EXACT_MATCH",
+      "expected": 7.5,
+      "actual": 7.5
+    },
+    {
+      "id": "join.mesh.custom_attributes.PointFloat.values.9",
+      "status": "EXACT_MATCH",
+      "expected": 8.0,
+      "actual": 8.0
+    },
+    {
+      "id": "join.mesh.custom_attributes.EdgeTag.domain",
+      "status": "EXACT_MATCH",
+      "expected": "EDGE",
+      "actual": "EDGE"
+    },
+    {
+      "id": "join.mesh.custom_attributes.EdgeTag.type",
+      "status": "EXACT_MATCH",
+      "expected": "Bool",
+      "actual": "Bool"
+    },
+    {
+      "id": "join.mesh.custom_attributes.EdgeTag.values.0",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "join.mesh.custom_attributes.EdgeTag.values.1",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "join.mesh.custom_attributes.EdgeTag.values.2",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "join.mesh.custom_attributes.EdgeTag.values.3",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "join.mesh.custom_attributes.EdgeTag.values.4",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "join.mesh.custom_attributes.EdgeTag.values.5",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "join.mesh.custom_attributes.EdgeTag.values.6",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "join.mesh.custom_attributes.EdgeTag.values.7",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "join.mesh.custom_attributes.FaceIndex.domain",
+      "status": "EXACT_MATCH",
+      "expected": "FACE",
+      "actual": "FACE"
+    },
+    {
+      "id": "join.mesh.custom_attributes.FaceIndex.type",
+      "status": "EXACT_MATCH",
+      "expected": "Int",
+      "actual": "Int"
+    },
+    {
+      "id": "join.mesh.custom_attributes.FaceIndex.values.0",
+      "status": "EXACT_MATCH",
+      "expected": 7,
+      "actual": 7
+    },
+    {
+      "id": "join.mesh.custom_attributes.FaceIndex.values.1",
+      "status": "EXACT_MATCH",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "id": "join.mesh.custom_attributes.CornerV.domain",
+      "status": "EXACT_MATCH",
+      "expected": "CORNER",
+      "actual": "CORNER"
+    },
+    {
+      "id": "join.mesh.custom_attributes.CornerV.type",
+      "status": "EXACT_MATCH",
+      "expected": "Vec3",
+      "actual": "Vec3"
+    },
+    {
+      "id": "join.mesh.custom_attributes.CornerV.values.0.0",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0
+    },
+    {
+      "id": "join.mesh.custom_attributes.CornerV.values.0.1",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0
+    },
+    {
+      "id": "join.mesh.custom_attributes.CornerV.values.0.2",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.custom_attributes.CornerV.values.1.0",
+      "status": "EXACT_MATCH",
+      "expected": 2.0,
+      "actual": 2.0
+    },
+    {
+      "id": "join.mesh.custom_attributes.CornerV.values.1.1",
+      "status": "EXACT_MATCH",
+      "expected": 1.25,
+      "actual": 1.25
+    },
+    {
+      "id": "join.mesh.custom_attributes.CornerV.values.1.2",
+      "status": "EXACT_MATCH",
+      "expected": -1.0,
+      "actual": -1.0
+    },
+    {
+      "id": "join.mesh.custom_attributes.CornerV.values.2.0",
+      "status": "EXACT_MATCH",
+      "expected": 3.0,
+      "actual": 3.0
+    },
+    {
+      "id": "join.mesh.custom_attributes.CornerV.values.2.1",
+      "status": "EXACT_MATCH",
+      "expected": 1.5,
+      "actual": 1.5
+    },
+    {
+      "id": "join.mesh.custom_attributes.CornerV.values.2.2",
+      "status": "EXACT_MATCH",
+      "expected": -2.0,
+      "actual": -2.0
+    },
+    {
+      "id": "join.mesh.custom_attributes.CornerV.values.3.0",
+      "status": "EXACT_MATCH",
+      "expected": 6.0,
+      "actual": 6.0
+    },
+    {
+      "id": "join.mesh.custom_attributes.CornerV.values.3.1",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0
+    },
+    {
+      "id": "join.mesh.custom_attributes.CornerV.values.3.2",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.custom_attributes.CornerV.values.4.0",
+      "status": "EXACT_MATCH",
+      "expected": 7.0,
+      "actual": 7.0
+    },
+    {
+      "id": "join.mesh.custom_attributes.CornerV.values.4.1",
+      "status": "EXACT_MATCH",
+      "expected": 1.25,
+      "actual": 1.25
+    },
+    {
+      "id": "join.mesh.custom_attributes.CornerV.values.4.2",
+      "status": "EXACT_MATCH",
+      "expected": -1.0,
+      "actual": -1.0
+    },
+    {
+      "id": "join.mesh.custom_attributes.CornerV.values.5.0",
+      "status": "EXACT_MATCH",
+      "expected": 8.0,
+      "actual": 8.0
+    },
+    {
+      "id": "join.mesh.custom_attributes.CornerV.values.5.1",
+      "status": "EXACT_MATCH",
+      "expected": 1.5,
+      "actual": 1.5
+    },
+    {
+      "id": "join.mesh.custom_attributes.CornerV.values.5.2",
+      "status": "EXACT_MATCH",
+      "expected": -2.0,
+      "actual": -2.0
+    },
+    {
+      "id": "join.mesh.uv_layers.UV.0.0.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.009999999776482582,
+      "actual": 0.009999999776482582
+    },
+    {
+      "id": "join.mesh.uv_layers.UV.0.0.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.uv_layers.UV.0.1.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.10999999940395355,
+      "actual": 0.10999999940395355
+    },
+    {
+      "id": "join.mesh.uv_layers.UV.0.1.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.20000000298023224,
+      "actual": 0.20000000298023224
+    },
+    {
+      "id": "join.mesh.uv_layers.UV.0.2.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.20999999344348907,
+      "actual": 0.20999999344348907
+    },
+    {
+      "id": "join.mesh.uv_layers.UV.0.2.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.4000000059604645,
+      "actual": 0.4000000059604645
+    },
+    {
+      "id": "join.mesh.uv_layers.UV.1.0.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.05999999865889549,
+      "actual": 0.05999999865889549
+    },
+    {
+      "id": "join.mesh.uv_layers.UV.1.0.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.uv_layers.UV.1.1.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.1599999964237213,
+      "actual": 0.1599999964237213
+    },
+    {
+      "id": "join.mesh.uv_layers.UV.1.1.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.20000000298023224,
+      "actual": 0.20000000298023224
+    },
+    {
+      "id": "join.mesh.uv_layers.UV.1.2.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.25999999046325684,
+      "actual": 0.25999999046325684
+    },
+    {
+      "id": "join.mesh.uv_layers.UV.1.2.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.4000000059604645,
+      "actual": 0.4000000059604645
+    },
+    {
+      "id": "join.mesh.uv_layers.Detail.0.0.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.uv_layers.Detail.0.0.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.uv_layers.Detail.0.1.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.uv_layers.Detail.0.1.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.uv_layers.Detail.0.2.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.uv_layers.Detail.0.2.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.uv_layers.Detail.1.0.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.05999999865889549,
+      "actual": 0.05999999865889549
+    },
+    {
+      "id": "join.mesh.uv_layers.Detail.1.0.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.mesh.uv_layers.Detail.1.1.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.1599999964237213,
+      "actual": 0.1599999964237213
+    },
+    {
+      "id": "join.mesh.uv_layers.Detail.1.1.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.20000000298023224,
+      "actual": 0.20000000298023224
+    },
+    {
+      "id": "join.mesh.uv_layers.Detail.1.2.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.25999999046325684,
+      "actual": 0.25999999046325684
+    },
+    {
+      "id": "join.mesh.uv_layers.Detail.1.2.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.4000000059604645,
+      "actual": 0.4000000059604645
+    },
+    {
+      "id": "join.mesh.vertex_groups.common.0.0",
+      "status": "EXACT_MATCH",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "id": "join.mesh.vertex_groups.common.0.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.25,
+      "actual": 0.25
+    },
+    {
+      "id": "join.mesh.vertex_groups.common.1.0",
+      "status": "EXACT_MATCH",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "id": "join.mesh.vertex_groups.common.1.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.5,
+      "actual": 0.5
+    },
+    {
+      "id": "join.mesh.vertex_groups.common.2.0",
+      "status": "EXACT_MATCH",
+      "expected": 7,
+      "actual": 7
+    },
+    {
+      "id": "join.mesh.vertex_groups.common.2.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.75,
+      "actual": 0.75
+    },
+    {
+      "id": "join.mesh.vertex_groups.active.0.0",
+      "status": "EXACT_MATCH",
+      "expected": 4,
+      "actual": 4
+    },
+    {
+      "id": "join.mesh.vertex_groups.active.0.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.8999999761581421,
+      "actual": 0.8999999761581421
+    },
+    {
+      "id": "join.mesh.vertex_groups.other.0.0",
+      "status": "EXACT_MATCH",
+      "expected": 8,
+      "actual": 8
+    },
+    {
+      "id": "join.mesh.vertex_groups.other.0.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.800000011920929,
+      "actual": 0.800000011920929
+    },
+    {
+      "id": "join.linked_vertices",
+      "status": "EXACT_MATCH",
+      "expected": 10,
+      "actual": 10
+    },
+    {
+      "id": "join.linked_same_data",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "join.active_modifiers.0",
+      "status": "EXACT_MATCH",
+      "expected": "Array",
+      "actual": "Array"
+    },
+    {
+      "id": "join.evaluated_vertices",
+      "status": "EXACT_MATCH",
+      "expected": 20,
+      "actual": 20
+    },
+    {
+      "id": "join.parent",
+      "status": "EXACT_MATCH",
+      "expected": "ParentA",
+      "actual": "ParentA"
+    },
+    {
+      "id": "join.active_world_matrix.0.0",
+      "status": "NUMERICAL_MATCH",
+      "expected": 1.0961837768554688,
+      "actual": 1.0961838223006484
+    },
+    {
+      "id": "join.active_world_matrix.0.1",
+      "status": "NUMERICAL_MATCH",
+      "expected": 0.06875315308570862,
+      "actual": 0.06875314877144179
+    },
+    {
+      "id": "join.active_world_matrix.0.2",
+      "status": "NUMERICAL_MATCH",
+      "expected": 0.3371470272541046,
+      "actual": 0.33714702544148006
+    },
+    {
+      "id": "join.active_world_matrix.0.3",
+      "status": "NUMERICAL_MATCH",
+      "expected": 3.0461349487304688,
+      "actual": 3.046135184369586
+    },
+    {
+      "id": "join.active_world_matrix.1.0",
+      "status": "NUMERICAL_MATCH",
+      "expected": 0.3257128596305847,
+      "actual": 0.32571287739503973
+    },
+    {
+      "id": "join.active_world_matrix.1.1",
+      "status": "NUMERICAL_MATCH",
+      "expected": 0.5618748664855957,
+      "actual": 0.5618748793724396
+    },
+    {
+      "id": "join.active_world_matrix.1.2",
+      "status": "NUMERICAL_MATCH",
+      "expected": -0.34783923625946045,
+      "actual": -0.3478392514540818
+    },
+    {
+      "id": "join.active_world_matrix.1.3",
+      "status": "NUMERICAL_MATCH",
+      "expected": -0.49906837940216064,
+      "actual": -0.499068284922487
+    },
+    {
+      "id": "join.active_world_matrix.2.0",
+      "status": "NUMERICAL_MATCH",
+      "expected": -0.20081549882888794,
+      "actual": -0.20081551701383368
+    },
+    {
+      "id": "join.active_world_matrix.2.1",
+      "status": "NUMERICAL_MATCH",
+      "expected": 0.24253948032855988,
+      "actual": 0.24253948103441414
+    },
+    {
+      "id": "join.active_world_matrix.2.2",
+      "status": "NUMERICAL_MATCH",
+      "expected": 1.2216564416885376,
+      "actual": 1.2216565074157966
+    },
+    {
+      "id": "join.active_world_matrix.2.3",
+      "status": "NUMERICAL_MATCH",
+      "expected": 0.7724073529243469,
+      "actual": 0.7724073791224486
+    },
+    {
+      "id": "join.active_world_matrix.3.0",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.active_world_matrix.3.1",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.active_world_matrix.3.2",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "join.active_world_matrix.3.3",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0
+    }
+  ],
+  "passed": 239,
+  "failed": 0
+}

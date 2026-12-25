@@ -542,12 +542,12 @@ pub fn dispatch_extended_tool(engine: &mut AetherEngine, name: &str, args: &Valu
             match req_s(args, "object") {
                 Ok(o) => {
                     let kind = args.get("kind").and_then(|v| v.as_str()).unwrap_or("FLOOR").to_ascii_uppercase();
+                    if kind=="TRACK_TO" { return Some(crate::ops_codex_w2_track_to::apply(engine,&o,args)); }
                     let inf = args.get("influence").and_then(|v| v.as_f64()).unwrap_or(1.0);
                     let cst = match kind.as_str() {
                         "COPY_LOCATION" => ConstraintSpec::CopyLocation { target_loc: opt_v3(args, "target_location").unwrap_or([0.0; 3]), use_axis: [true, true, true], influence: inf },
                         "COPY_SCALE" => ConstraintSpec::CopyScale { target_scale: opt_v3(args, "target_scale").unwrap_or([1.0; 3]), use_axis: [true, true, true], influence: inf },
                         "LIMIT_LOCATION" => ConstraintSpec::LimitLocation { min: [Some(-5.0), Some(-5.0), Some(0.0)], max: [Some(5.0), Some(5.0), Some(5.0)], influence: inf },
-                        "TRACK_TO" => ConstraintSpec::TrackTo { target_pos: opt_v3(args, "target_location").unwrap_or([0.0; 3]), influence: inf },
                         _ => ConstraintSpec::Floor { height_z: args.get("height_z").and_then(|v| v.as_f64()).unwrap_or(0.0), offset: args.get("offset").and_then(|v| v.as_f64()).unwrap_or(0.0), influence: inf },
                     };
                     match engine.scene.find_by_name_mut(&o) {
@@ -922,7 +922,7 @@ pub fn extended_tool_specs() -> Vec<crate::ToolSpec> {
         t("rna.properties", "RNA", "Return typed Blender 5.2.2 LTS RNA property schemas (type, readonly, min, max, default, enum_items) for a core struct.", json!({"type":"object","required":["struct_id"],"properties":{"struct_id":{"type":"string"}}})),
         t("rna.validate_property", "RNA", "Validate a numeric or enum property value against Blender 5.2.2 LTS RNA hard_min/hard_max/enum_items constraints.", json!({"type":"object","required":["struct_id","property"],"properties":{"struct_id":{"type":"string"},"property":{"type":"string"},"number":{"type":"number"},"enum_item":{"type":"string"}}})),
         t("material.eval_shader", "MATERIALS", "Evaluate procedural ShaderPattern (checker/noise/voronoi) at a world position.", json!({"type":"object","properties":{"pattern":{"type":"string"},"scale":{"type":"number"},"position":{"type":"array"}}})),
-        t("rig.apply_constraint", "RIGGING", "Apply constraint (COPY_LOCATION/COPY_SCALE/LIMIT_LOCATION/FLOOR/TRACK_TO) to object transform.", json!({"type":"object","required":["object","kind"],"properties":{"object":{"type":"string"},"kind":{"type":"string"},"target_location":{"type":"array"},"target_scale":{"type":"array"},"height_z":{"type":"number"},"offset":{"type":"number"},"influence":{"type":"number"}}})),
+        t("rig.apply_constraint", "RIGGING", "Apply constraint to object transform; TRACK_TO uses checked unparented world TRS and explicit target object or position (one-time, not persistent binding).", json!({"type":"object","required":["object","kind"],"properties":{"object":{"type":"string"},"kind":{"type":"string"},"target_location":{"type":"array"},"target_object":{"type":"string"},"target_rotation_euler":{"type":"array"},"track_axis":{"enum":["TRACK_X","TRACK_Y","TRACK_Z","TRACK_NEGATIVE_X","TRACK_NEGATIVE_Y","TRACK_NEGATIVE_Z"]},"up_axis":{"enum":["UP_X","UP_Y","UP_Z"]},"use_target_z":{"type":"boolean"},"target_scale":{"type":"array"},"height_z":{"type":"number"},"offset":{"type":"number"},"influence":{"type":"number"}}})),
         t("rig.eval_driver", "RIGGING", "Evaluate safe arithmetic rigging driver expression (zero eval).", json!({"type":"object","required":["expression"],"properties":{"expression":{"type":"string"},"vars":{"type":"object"}}})),
         t("modifier.boolean", "MODIFIERS", "Execute pure-Rust BSP CSG Boolean (UNION/DIFFERENCE/INTERSECTION).", json!({"type":"object","required":["object_a","object_b","operation"],"properties":{"object_a":{"type":"string"},"object_b":{"type":"string"},"operation":{"type":"string"},"output_name":{"type":"string"}}})),
         t("modifier.shrinkwrap", "MODIFIERS", "Shrinkwrap object vertices onto nearest surface point of target.", json!({"type":"object","required":["object","target"],"properties":{"object":{"type":"string"},"target":{"type":"string"},"offset":{"type":"number"}}})),

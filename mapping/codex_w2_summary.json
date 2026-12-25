@@ -1,22 +1,23 @@
 {
-  "status": "THIRD_CYCLE_CHECKPOINT_IN_PROGRESS_NOT_FULL_PARITY",
-  "updated_utc": "2026-12-25T02:34:58.035121+00:00",
+  "status": "FOURTH_CYCLE_CHECKPOINT_VALIDATED_NOT_FULL_PARITY",
+  "updated_utc": "2026-12-25T02:48:18.094373+00:00",
   "agent_count": 6,
   "model": "gpt-6.2-astra",
   "effort": "ultra",
   "first_wave_verified_commit": "182600aac2d125239d8029b599d26f445d6458b5",
   "plan": "docs/CODEX_GEMINI_COORDINATION_W2.md",
-  "queue": "A6 third-cycle completed gel for snapshot then A5→A2→A1→A4→A3→A6",
+  "queue": "A6 R5 frozen for snapshot; next A5 -> A2 -> A1 -> A4 -> A3 -> A6",
   "gemini": {
     "existing_session": "Gemini Helium Extra High in Antigravity",
     "direct_message_queued": true,
     "queued_after": "W193 then Send now after W194 finished while W195 active",
     "ack_file_pending": false,
-    "note": "Message shown in actual Antigravity conversation as user turn; current work continued; waiting for ACK ledger.",
+    "note": "Gemini actual Antigravity app user turn; ACK W196/W197 present. G7 sparse interface delivered in app. G7 receipt still pending.",
     "direct_message_delivered": true,
     "observed_working": true,
     "ack_file": "docs/CODEX_GEMINI_ACK_W2.md",
-    "ack_observed": "post W196, exclusive boundaries accepted, VDB sparse GPU interface requested from A4; live rendering reports not rerun or copied in Codex source checkpoint"
+    "latest_verified_scope": "G1 random walk skin 3/3; G2 six mixed panels 6/6; G3 Chiang in progress, G4-G7 not complete",
+    "sparse_interface": "docs/CODEX_GEMINI_VDB_INTERFACE_W2.md"
   },
   "progress": {
     "A1": "48 Rust tests, quad 7 QUALITY+5 PARTIAL, R2 diagonal collapse rejected and restored, real Multires/stack/cage 5 NUMERICAL_MATCH. Dyntopo true crash remains CONTEXT_REQUIRED.",
@@ -29,31 +30,37 @@
   "ledgers": [
     {
       "path": "mapping/codex_w2_core_ledger.json",
-      "sha256": "08150cc92e50344ed0480ace113d04dfa551cec0ebdb76f62a39e3a0cc88871a"
+      "sha256": "aa79f99f364b9b8a6521a9102669ef36a42ec83b4cde95fa21f14081023b571e"
     },
     {
       "path": "mapping/codex_w2_geometry_ledger.json",
-      "sha256": "1e3d319bcd7852b087870addcac340f3174d4f0a787480ba82f815082261d7e1"
+      "sha256": "6442755aa05f8b322d9064664e1093af98861f8bc8af12553d456a6ae8fb731b"
     },
     {
       "path": "mapping/codex_w2_nodes_ledger.json",
-      "sha256": "856034d95e4711ab8647648bc0a988e0697b99c0f16779dc406c04c90cc18a6d"
+      "sha256": "05396a40f5348ea4fe214420f8b5392fa86f32f8977175038d20e0afabac0d91"
     },
     {
       "path": "mapping/codex_w2_operators_ledger.json",
-      "sha256": "eb134e1ea23e7da17c86110717fb5a24ab38be387dd31facf32e80e1a3d85468"
+      "sha256": "ac1b17b3767a7058b8ca802431171251f47d49c72c38db463f48424a9f2d1ec5"
     },
     {
       "path": "mapping/codex_w2_rigs_ledger.json",
-      "sha256": "dad7f10138da1c6dc70f7eeae02d8e0291bb55b4ff777c140700d55eb6d37dce"
+      "sha256": "3008137cd4db1a859828ffb32205ec41bb9a25fc31c835d680974d04dd1f35b7"
     },
     {
       "path": "mapping/codex_w2_volumes_ledger.json",
-      "sha256": "da4d9ac47f96d54038e971912c63c136c54f5125bca0875699725235322fb504"
+      "sha256": "293e679aee11ec440d78e7498276986ec452a70e071fe8b09de04bd1f683e5c2"
     }
   ],
   "validation_policy": "No global percentage; keep failure/partial/context-required; implement real functionality, safely reject unavailable context, no simulated false success.",
-  "publication": "Third-cycle checkpoint ready for public main; agents continue fourth cycle; not full parity",
+  "publication": {
+    "commit": "262793b1f0639ca783c061a8fb287c52d0b1b428",
+    "remote_verified": true,
+    "files": 94,
+    "check": "cargo check --workspace --all-targets --locked --offline RC0",
+    "status": "third checkpoint, not final"
+  },
   "third_cycle_progress": {
     "A1": "51 Rust tests; checked BSP 12 NUMERICAL, 3 PARTIAL open inputs with explicit error. R4 real Blender mask/Dyntopo references now work after honest undo initialization.",
     "A2": "32 Rust tests; metaball 8/8 QUALITY_COMPARISON (6+2 holdout), no topology identity. R4 FrameDemand/asset query and R5 join prepared.",
@@ -62,10 +69,19 @@
     "A3": "R4 193/193 Function exact, 11/11 List exact, 8/8 Boolean quality; 6 native tests; earlier 39/39 R3, 17 native tests including regressions. 59 GN PARTIAL,198 UNTESTED,9 CONTEXT_REQUIRED, 18 Function PARTIAL/37 UNTESTED.",
     "A6": "20 unique Rust tests, 64/64 differential checks including 56 retests, scene frame 4 and drop 4. 299 ledger 5 PARTIAL/72 UNTESTED/222 CONTEXT_REQUIRED; clip live promotion verified in W2 bin, drop pending promotion. 2190 earlier declared audit 5 PARTIAL/2185 UNTESTED."
   },
+  "fourth_cycle_progress": {
+    "A1": "53 Rust tests; mask filter 12 NUM; knife concave U, Dyntopo 3 QUALITY (not identical topology, 5120 vs 7680); checked BSP R3 12 NUM/3 PARTIAL.",
+    "A2": "R4 frame demand 8/8, frame 51/51, assets 6/6; R5 join raw 239/239, shaped 335/335, null active 240/240, apply transform 61/61, null other 238/239 (presence bit), correction planned R6; 12 Rust passed in R5.",
+    "A3": "R5 232/232 (172 exact, 48 num, 12 QUALITY SVD), max1.0485e-6; R4 regression 193+11+8 all green, 12 Rust. 52 Function PARTIAL/3 UNTESTED, GN59 PARTIAL/198 UNTESTED/9 CONTEXT_REQUIRED.",
+    "A4": "86 Rust, VDB 107/107 (96 exact 11 numerical), ABC 6/6 timing/hierarchy, SubD13/13 (11 exact 2 numerical); sparse GPU API provided to Gemini (G7).",
+    "A5": "R4 TrackTo75/75 (incl 3 replay), slots20/20; 9 Rust. W2 147 measures 139 Blender incl 3 replay and 8 native, 51 exact 96 numerical. DLS iTaSC subset next, not full animation parity.",
+    "A6": "R5 77/77 comparators (64 retests,5 GP exact,4 slots exact,4 TrackTo numerical max 4.57e-7), 18 Rust MCP RC0,23 unique cumulative. 299 ledger 7 PARTIAL/70 UNTESTED/222 CONTEXT_REQUIRED. 2190 historical 6 PARTIAL/2184 untested. Static 2205/234/60, proposed two promotions pending verified live audit."
+  },
   "snapshot_validation": {
-    "status": "CHECK_RC0",
-    "command": "cargo check --workspace --all-targets --locked --offline --target-dir target/codex_w2_snapshot",
-    "wall_time_seconds": 54.13,
-    "note": "Third-cycle frozen Codex snapshot; no full test replay, lane tests and actual differential reports separate."
+    "files": 116,
+    "check": "cargo check --workspace --all-targets --locked --offline",
+    "exit_code": 0,
+    "duration_seconds": 54.71,
+    "scope": "staged Codex-only snapshot; prior renderer/materials/viewport sources retained; no full integrated test or global parity claim"
   }
 }

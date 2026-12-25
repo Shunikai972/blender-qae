@@ -22,3 +22,17 @@ fn actual_alembic_translation_inheritance(){
  let w=ix.world_xform_at("/locator1/locator2/locatorShape2",1./24.,OgawaTimeSelect::Nearest).unwrap();assert_eq!(&w[12..15],&f.local_abc[12..15]);
  assert!(ix.world_xform_at("/NoSuchObject",1.,OgawaTimeSelect::Floor).is_err());
 }
+
+#[test]
+fn actual_matrix_rotation_constant_ops_logical_counts(){
+ let path=std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../upstream/blender/tests/files/alembic/cube-rotating1.abc");
+ let b=std::fs::read(path).unwrap();let ix=inspect_ogawa(&b).unwrap();
+ let p=ix.objects.iter().find(|o|o.path=="/Cube").unwrap();
+ let ops=p.properties.get("/.xform/.ops").unwrap();assert_eq!(ops.count,10);assert_eq!(ops.clock,0);assert_eq!(ix.clocks[0].max_samples,1);
+ let mut worlds=vec![];
+ for i in 0..10{
+  let sample=p.xform_sample(i).unwrap().unwrap();let w=ix.world_xform_at("/Cube",(i+1) as f64/24.,OgawaTimeSelect::Nearest).unwrap();
+  assert_eq!(sample.operations,[0x30]);assert_eq!(w,sample.local_abc);worlds.push(w);
+ }
+ assert_ne!(worlds[0],worlds[9]);
+}

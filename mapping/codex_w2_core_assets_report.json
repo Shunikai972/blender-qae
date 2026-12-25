@@ -1,0 +1,247 @@
+{
+  "reference": "Pinned ED_asset_filter.cc type/all-tag predicate over actual bpy metadata; Unicode query/gallery additional AETHER semantics",
+  "checks": [
+    {
+      "id": 0,
+      "expected": {
+        "assets": [
+          "Banc",
+          "Chaise bleue",
+          "Chaise rouge",
+          "Métal brut",
+          "Pierre café"
+        ],
+        "gallery": {
+          "paths": {
+            "Props/Chairs": [
+              "Chaise bleue",
+              "Chaise rouge"
+            ],
+            "Materials/Stone": [
+              "Pierre café"
+            ]
+          },
+          "unassigned": [
+            "Banc",
+            "Métal brut"
+          ],
+          "tree": [
+            "Materials",
+            "Materials/Stone",
+            "Props",
+            "Props/Chairs"
+          ]
+        }
+      },
+      "actual": {
+        "assets": [
+          "Banc",
+          "Chaise bleue",
+          "Chaise rouge",
+          "Métal brut",
+          "Pierre café"
+        ],
+        "gallery": {
+          "paths": {
+            "Materials/Stone": [
+              "Pierre café"
+            ],
+            "Props/Chairs": [
+              "Chaise bleue",
+              "Chaise rouge"
+            ]
+          },
+          "tree": [
+            "Materials",
+            "Materials/Stone",
+            "Props",
+            "Props/Chairs"
+          ],
+          "unassigned": [
+            "Banc",
+            "Métal brut"
+          ]
+        }
+      },
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": 1,
+      "expected": {
+        "assets": [
+          "Chaise bleue"
+        ],
+        "gallery": {
+          "paths": {
+            "Props/Chairs": [
+              "Chaise bleue"
+            ]
+          },
+          "unassigned": [],
+          "tree": [
+            "Props",
+            "Props/Chairs"
+          ]
+        }
+      },
+      "actual": {
+        "assets": [
+          "Chaise bleue"
+        ],
+        "gallery": {
+          "paths": {
+            "Props/Chairs": [
+              "Chaise bleue"
+            ]
+          },
+          "tree": [
+            "Props",
+            "Props/Chairs"
+          ],
+          "unassigned": []
+        }
+      },
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": 2,
+      "expected": {
+        "assets": [],
+        "gallery": {
+          "paths": {},
+          "unassigned": [],
+          "tree": []
+        }
+      },
+      "actual": {
+        "assets": [],
+        "gallery": {
+          "paths": {},
+          "tree": [],
+          "unassigned": []
+        }
+      },
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": 3,
+      "expected": {
+        "assets": [
+          "Chaise rouge"
+        ],
+        "gallery": {
+          "paths": {
+            "Props/Chairs": [
+              "Chaise rouge"
+            ]
+          },
+          "unassigned": [],
+          "tree": [
+            "Props",
+            "Props/Chairs"
+          ]
+        }
+      },
+      "actual": {
+        "assets": [
+          "Chaise rouge"
+        ],
+        "gallery": {
+          "paths": {
+            "Props/Chairs": [
+              "Chaise rouge"
+            ]
+          },
+          "tree": [
+            "Props",
+            "Props/Chairs"
+          ],
+          "unassigned": []
+        }
+      },
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": 4,
+      "expected": {
+        "assets": [
+          "Pierre café"
+        ],
+        "gallery": {
+          "paths": {
+            "Materials/Stone": [
+              "Pierre café"
+            ]
+          },
+          "unassigned": [],
+          "tree": [
+            "Materials",
+            "Materials/Stone"
+          ]
+        }
+      },
+      "actual": {
+        "assets": [
+          "Pierre café"
+        ],
+        "gallery": {
+          "paths": {
+            "Materials/Stone": [
+              "Pierre café"
+            ]
+          },
+          "tree": [
+            "Materials",
+            "Materials/Stone"
+          ],
+          "unassigned": []
+        }
+      },
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": 5,
+      "expected": {
+        "assets": [
+          "Chaise bleue",
+          "Chaise rouge"
+        ],
+        "gallery": {
+          "paths": {
+            "Props/Chairs": [
+              "Chaise bleue",
+              "Chaise rouge"
+            ]
+          },
+          "unassigned": [],
+          "tree": [
+            "Props",
+            "Props/Chairs"
+          ]
+        }
+      },
+      "actual": {
+        "assets": [
+          "Chaise bleue",
+          "Chaise rouge"
+        ],
+        "gallery": {
+          "paths": {
+            "Props/Chairs": [
+              "Chaise bleue",
+              "Chaise rouge"
+            ]
+          },
+          "tree": [
+            "Props",
+            "Props/Chairs"
+          ],
+          "unassigned": []
+        }
+      },
+      "status": "EXACT_MATCH"
+    }
+  ],
+  "passed": 6,
+  "failed": 0
+}

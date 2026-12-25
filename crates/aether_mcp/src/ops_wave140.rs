@@ -79,6 +79,8 @@ pub struct MaskLayerState {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct Wave140State {
+    #[serde(skip)]
+    pub w2_slots: crate::ops_codex_w2_slots::SlotSession,
     pub freestyle_linesets: Vec<String>,
     pub freestyle_modifiers: Vec<String>,
     pub freestyle_modules: Vec<String>,

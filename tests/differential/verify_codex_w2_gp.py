@@ -7,7 +7,7 @@ REPORT=ROOT/"mapping/codex_w2_gp_parity_report.json"
 def stroke(i,n,cyclic=False,material_index=0):
     return dict(points=[[float(i*4),j*.5,.25*i] for j in range(n)],radii=[.125*(j+1) for j in range(n)],
         opacities=[.25+.125*j for j in range(n)],colors=[[.25,.5,.75,1.] for _ in range(n)],
-        uvs=[float(j)/(n-1) for j in range(n)],weights=[.5]*n,cyclic=cyclic,material_index=material_index)
+        uvs=[float(j)*.125 for j in range(n)],weights=[.5]*n,cyclic=cyclic,material_index=material_index)
 def fixtures():
     fs=[]
     rows=[stroke(0,3),stroke(1,4,True,1),stroke(2,2)]
@@ -74,7 +74,7 @@ def main():
         assert f["id"]==b["id"]==r["id"]
         declared=r["description"]["rust_native_available"] is True
         status=(not r["reply"]["isError"] and "FINISHED" in b["status"]) or (r["reply"]["isError"] and "CANCELLED" in b["status"])
-        same=status and b["initial"]==r["initial"] and b["final"]==r["final"] and r["undo"] and r["redo"] and (declared or "--pre-promotion" in sys.argv)
+        same=status and b["initial"]==r["initial"] and b["final"]==r["final"] and r["undo"] and r["redo"] and r["attributes_preserved"] and (declared or "--pre-promotion" in sys.argv)
         result.append(dict(id=f["id"],functionality=f["op"],input=f,seed=None,comparison="exact positions/radii/opacity/vertex RGBA/material/cyclic/selection; native undo/redo",
             status="EXACT_MATCH" if same else "FAILED",blender=b,rust=r,route_verified=declared,max_abs_error=0 if same else None,tolerance=0,
             limits="Single visible unlocked POLY drawing, identity world transform, whole-stroke selection; no gesture, transforms or unsupported datablock attributes"))

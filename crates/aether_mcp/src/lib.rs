@@ -57,6 +57,9 @@ pub mod ops_codex_w2_selection;
 pub mod ops_codex_w2_clip;
 pub mod ops_codex_w2_frame;
 pub mod ops_codex_w2_drop;
+pub mod ops_codex_w2_gp;
+mod ops_codex_w2_track_to;
+pub mod ops_codex_w2_slots;
 mod ops_codex_w2_boolean;
 mod ops_wave98_uv;
 mod route_index;
@@ -1220,6 +1223,8 @@ impl AetherEngine {
             }
 
             // === DISCOVERY ===
+            "animation.slotted_configure" | "animation.slotted_inspect" => ops_codex_w2_slots::tool(self, name, args),
+            "gp.drawing_set" | "gp.drawing_inspect" => ops_codex_w2_gp::tool(self, name, args),
             "rna.bound_get" | "rna.bound_set_batch" => ops_codex_w2_rna::execute(self, name, args),
             "capabilities.search" => {
                 let q = args.get("query").and_then(|v| v.as_str()).unwrap_or("").to_ascii_lowercase();
@@ -1421,7 +1426,7 @@ impl AetherEngine {
                         | "mesh.knife_bisect"
                         | "render.opengl"
                         | "render.render"
-                ) || ops_wave56::supports_operator(op.idname.as_str()) || ops_wave58::supports_operator(op.idname.as_str()) || ops_wave59::supports_operator(op.idname.as_str()) || ops_wave61::supports_operator(op.idname.as_str()) || ops_wave62::supports_operator(op.idname.as_str()) || ops_wave82::supports_operator(&idname) || ops_wave84::supports_operator(&idname) || ops_wave85::supports_operator(&idname) || ops_wave85::is_verified_wave96(&idname) || ops_wave85::is_verified_wave97(&idname) || ops_wave98::supports_operator(&idname) || ops_wave134::supports_operator(&idname) || ops_wave136::supports_operator(&idname) || ops_wave139::supports_operator(&idname) || ops_wave140::supports_operator(&idname) || ops_wave142::supports_operator(&idname) || ops_wave143::supports_operator(&idname) || ops_wave145::supports_operator(&idname) || ops_wave147::supports_operator(&idname) || ops_wave148::supports_operator(&idname) || ops_wave149::supports_operator(&idname) || ops_wave150::supports_operator(&idname) || ops_wave151::supports_operator(&idname) || ops_wave152::supports_operator(&idname) || ops_wave153::supports_operator(&idname) || ops_wave162::supports_operator(&idname) || ops_wave163::supports_operator(&idname) || ops_codex_advanced::supports_operator(&idname) || ops_codex_w2_timeline::supports_operator(&idname) || ops_codex_w2_clip::supports_operator(&idname);
+                ) || ops_wave56::supports_operator(op.idname.as_str()) || ops_wave58::supports_operator(op.idname.as_str()) || ops_wave59::supports_operator(op.idname.as_str()) || ops_wave61::supports_operator(op.idname.as_str()) || ops_wave62::supports_operator(op.idname.as_str()) || ops_wave82::supports_operator(&idname) || ops_wave84::supports_operator(&idname) || ops_wave85::supports_operator(&idname) || ops_wave85::is_verified_wave96(&idname) || ops_wave85::is_verified_wave97(&idname) || ops_wave98::supports_operator(&idname) || ops_wave134::supports_operator(&idname) || ops_wave136::supports_operator(&idname) || ops_wave139::supports_operator(&idname) || ops_wave140::supports_operator(&idname) || ops_wave142::supports_operator(&idname) || ops_wave143::supports_operator(&idname) || ops_wave145::supports_operator(&idname) || ops_wave147::supports_operator(&idname) || ops_wave148::supports_operator(&idname) || ops_wave149::supports_operator(&idname) || ops_wave150::supports_operator(&idname) || ops_wave151::supports_operator(&idname) || ops_wave152::supports_operator(&idname) || ops_wave153::supports_operator(&idname) || ops_wave162::supports_operator(&idname) || ops_wave163::supports_operator(&idname) || ops_codex_advanced::supports_operator(&idname) || ops_codex_w2_timeline::supports_operator(&idname) || ops_codex_w2_clip::supports_operator(&idname) || ops_codex_w2_drop::supports_operator(&idname);
                 let extra = route_index::EXTRA;
                 let label = extra.binary_search_by_key(&idname.as_str(), |&(name, _)| name)
                     .ok().map(|i| extra[i].1);
@@ -1439,6 +1444,12 @@ impl AetherEngine {
             "operator.execute" => {
                 let idname = req_str(args, "idname")?;
                 let params = args.get("params").cloned().unwrap_or_else(|| json!({}));
+                if ops_codex_w2_slots::supports_operator(&idname) || ops_codex_w2_slots::explicit_history(&idname, &params) {
+                    return ops_codex_w2_slots::execute(self, &idname, &params);
+                }
+                if ops_codex_w2_gp::supports_operator(&idname) || ops_codex_w2_gp::explicit_history(&idname, &params) {
+                    return ops_codex_w2_gp::execute(self, &idname, &params);
+                }
                 if ops_codex_w2_drop::supports_operator(&idname) || ops_codex_w2_drop::explicit_history(&idname, &params) {
                     return ops_codex_w2_drop::execute(self, &idname, &params);
                 }
@@ -3811,6 +3822,10 @@ fn build_tool_specs() -> Vec<ToolSpec> {
         t("transaction.rollback", "TRANSACTIONS", "rust_native", "Rollback active transaction to exact snapshot state.", json!({"type":"object","properties":{}})),
         t("transaction.undo", "TRANSACTIONS", "rust_native", "Undo last committed transaction.", json!({"type":"object","properties":{}})),
         t("transaction.redo", "TRANSACTIONS", "rust_native", "Redo last undone transaction.", json!({"type":"object","properties":{}})),
+        t("animation.slotted_configure", "ANIMATION", "rust_native", "Create explicit native slotted actions and assign armature data/object slots by real stable scene object ID. One layer/strip, bounded keyframes, no legacy flat-action name collisions. Session undo; replace:true required for existing registry.", ops_codex_w2_slots::configure_schema()),
+        t("animation.slotted_inspect", "ANIMATION", "rust_native", "Inspect native slotted action channelbags and actual armature-object assignments.", json!({"type":"object","properties":{}})),
+        t("gp.drawing_set", "GREASE_PENCIL", "rust_native", "Set an explicit, typed native whole-stroke POLY drawing with guarded editor history. Only one visible unlocked layer; replace must be explicit for populated drawing.", json!({"type":"object","required":["drawing","frame","layer","materials","selected"],"properties":{"drawing":{"type":"object","required":["frame","strokes"],"properties":{"frame":{"type":"integer"},"strokes":{"type":"array","items":{"type":"object","required":["points","radii","opacities","colors","uvs","weights","cyclic","material_index"],"properties":{"points":{"type":"array","items":{"type":"array","minItems":3,"maxItems":3,"items":{"type":"number"}}},"radii":{"type":"array","items":{"type":"number"}},"opacities":{"type":"array","items":{"type":"number"}},"colors":{"type":"array","items":{"type":"array","minItems":4,"maxItems":4,"items":{"type":"number"}}},"uvs":{"type":"array","items":{"type":"number"}},"weights":{"type":"array","items":{"type":"number"}},"cyclic":{"type":"boolean"},"material_index":{"type":"integer"}}}}}},"frame":{"type":"integer"},"layer":{"type":"string"},"materials":{"type":"array","items":{"type":"string"}},"selected":{"type":"array","items":{"type":"integer"}},"replace":{"type":"boolean"}}})),
+        t("gp.drawing_inspect", "GREASE_PENCIL", "rust_native", "Inspect an explicit native GP drawing frame and full stroke selection/history depth.", json!({"type":"object","required":["frame"],"properties":{"frame":{"type":"integer"}}})),
         t("rna.bound_get", "RNA", "rust_native", "Read properties from an explicit supported native RNA target.", json!({"type":"object","required":["target","properties"],"properties":{"target":{"type":"object","required":["type"],"properties":{"type":{"enum":["OBJECT","SCENE","BEVEL_MODIFIER"]},"object":{"type":"string"},"modifier":{"type":"string"}}},"properties":{"type":"array","items":{"type":"string"}}}})),
         t("rna.bound_set_batch", "RNA", "rust_native", "Atomically set bound native RNA properties, with transaction undo.", json!({"type":"object","required":["target","writes"],"properties":{"target":{"type":"object","required":["type"],"properties":{"type":{"enum":["OBJECT","SCENE","BEVEL_MODIFIER"]},"object":{"type":"string"},"modifier":{"type":"string"}}},"writes":{"type":"array","items":{"type":"object","required":["property","value"],"properties":{"property":{"type":"string"},"value":{}}}}}})),
         t("capabilities.search", "DISCOVERY", "rust_native", "Search implemented MCP tools dynamically to conserve context budget.", json!({"type":"object","properties":{"query":{"type":"string"},"limit":{"type":"integer"}}})),

@@ -1,0 +1,1811 @@
+{
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "native_sha256": "eff865911904ae6056de4abb9873fff8b8fcc842db64d96f09f6ed556a3809fe",
+  "passed": 8,
+  "failed": 0,
+  "cases": {
+    "boolean_union_disjoint_exact": {
+      "bl_idname": "GeometryNodeMeshBoolean",
+      "parameters": {
+        "name": "boolean_union_disjoint_exact",
+        "node": "GeometryNodeMeshBoolean",
+        "input": "Mesh 1",
+        "vertices": [
+          [
+            0,
+            0,
+            0.0
+          ],
+          [
+            2,
+            0,
+            0.0
+          ],
+          [
+            2,
+            2,
+            0.0
+          ],
+          [
+            0,
+            2,
+            0.0
+          ],
+          [
+            0,
+            0,
+            2.0
+          ],
+          [
+            2,
+            0,
+            2.0
+          ],
+          [
+            2,
+            2,
+            2.0
+          ],
+          [
+            0,
+            2,
+            2.0
+          ]
+        ],
+        "faces": [
+          [
+            3,
+            2,
+            1,
+            0
+          ],
+          [
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            5,
+            4
+          ],
+          [
+            1,
+            2,
+            6,
+            5
+          ],
+          [
+            2,
+            3,
+            7,
+            6
+          ],
+          [
+            3,
+            0,
+            4,
+            7
+          ]
+        ],
+        "attributes": [],
+        "sockets": {
+          "Operation": {
+            "Text": "UNION"
+          }
+        },
+        "solver": "EXACT",
+        "other": {
+          "vertices": [
+            [
+              3,
+              0,
+              0.0
+            ],
+            [
+              5,
+              0,
+              0.0
+            ],
+            [
+              5,
+              2,
+              0.0
+            ],
+            [
+              3,
+              2,
+              0.0
+            ],
+            [
+              3,
+              0,
+              2.0
+            ],
+            [
+              5,
+              0,
+              2.0
+            ],
+            [
+              5,
+              2,
+              2.0
+            ],
+            [
+              3,
+              2,
+              2.0
+            ]
+          ],
+          "faces": [
+            [
+              3,
+              2,
+              1,
+              0
+            ],
+            [
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              5,
+              4
+            ],
+            [
+              1,
+              2,
+              6,
+              5
+            ],
+            [
+              2,
+              3,
+              7,
+              6
+            ],
+            [
+              3,
+              0,
+              4,
+              7
+            ]
+          ]
+        }
+      },
+      "rust": {
+        "volume": 15.999999999999996,
+        "area": 48.0,
+        "components": 2,
+        "open_or_nonmanifold_edges": 0,
+        "euler": 4,
+        "bounds": [
+          [
+            0.0,
+            5.0
+          ],
+          [
+            0.0,
+            2.0
+          ],
+          [
+            0.0,
+            2.0
+          ]
+        ]
+      },
+      "blender": {
+        "volume": 16.000000000000004,
+        "area": 48.0,
+        "components": 2,
+        "open_or_nonmanifold_edges": 0,
+        "euler": 4,
+        "bounds": [
+          [
+            0.0,
+            5.0
+          ],
+          [
+            0.0,
+            2.0
+          ],
+          [
+            0.0,
+            2.0
+          ]
+        ]
+      },
+      "max_abs_error": 7.105427357601002e-15,
+      "tolerance": 1e-06,
+      "status": "QUALITY_COMPARISON",
+      "passed": true,
+      "limits": "Checked native BSP vs exact/float/manifold Blender, volume, area, bounds, Euler, components and nonmanifold edges; solver implementation differs."
+    },
+    "boolean_intersect_disjoint_exact": {
+      "bl_idname": "GeometryNodeMeshBoolean",
+      "parameters": {
+        "name": "boolean_intersect_disjoint_exact",
+        "node": "GeometryNodeMeshBoolean",
+        "input": "Mesh 1",
+        "vertices": [
+          [
+            0,
+            0,
+            0.0
+          ],
+          [
+            2,
+            0,
+            0.0
+          ],
+          [
+            2,
+            2,
+            0.0
+          ],
+          [
+            0,
+            2,
+            0.0
+          ],
+          [
+            0,
+            0,
+            2.0
+          ],
+          [
+            2,
+            0,
+            2.0
+          ],
+          [
+            2,
+            2,
+            2.0
+          ],
+          [
+            0,
+            2,
+            2.0
+          ]
+        ],
+        "faces": [
+          [
+            3,
+            2,
+            1,
+            0
+          ],
+          [
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            5,
+            4
+          ],
+          [
+            1,
+            2,
+            6,
+            5
+          ],
+          [
+            2,
+            3,
+            7,
+            6
+          ],
+          [
+            3,
+            0,
+            4,
+            7
+          ]
+        ],
+        "attributes": [],
+        "sockets": {
+          "Operation": {
+            "Text": "INTERSECT"
+          }
+        },
+        "solver": "EXACT",
+        "other": {
+          "vertices": [
+            [
+              3,
+              0,
+              0.0
+            ],
+            [
+              5,
+              0,
+              0.0
+            ],
+            [
+              5,
+              2,
+              0.0
+            ],
+            [
+              3,
+              2,
+              0.0
+            ],
+            [
+              3,
+              0,
+              2.0
+            ],
+            [
+              5,
+              0,
+              2.0
+            ],
+            [
+              5,
+              2,
+              2.0
+            ],
+            [
+              3,
+              2,
+              2.0
+            ]
+          ],
+          "faces": [
+            [
+              3,
+              2,
+              1,
+              0
+            ],
+            [
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              5,
+              4
+            ],
+            [
+              1,
+              2,
+              6,
+              5
+            ],
+            [
+              2,
+              3,
+              7,
+              6
+            ],
+            [
+              3,
+              0,
+              4,
+              7
+            ]
+          ]
+        }
+      },
+      "rust": {
+        "volume": 0.0,
+        "area": 0.0,
+        "components": 0,
+        "open_or_nonmanifold_edges": 0,
+        "euler": 0,
+        "bounds": []
+      },
+      "blender": {
+        "volume": 0.0,
+        "area": 0.0,
+        "components": 0,
+        "open_or_nonmanifold_edges": 0,
+        "euler": 0,
+        "bounds": []
+      },
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "QUALITY_COMPARISON",
+      "passed": true,
+      "limits": "Checked native BSP vs exact/float/manifold Blender, volume, area, bounds, Euler, components and nonmanifold edges; solver implementation differs."
+    },
+    "boolean_difference_coplanar_exact": {
+      "bl_idname": "GeometryNodeMeshBoolean",
+      "parameters": {
+        "name": "boolean_difference_coplanar_exact",
+        "node": "GeometryNodeMeshBoolean",
+        "input": "Mesh 1",
+        "vertices": [
+          [
+            0,
+            0,
+            0.0
+          ],
+          [
+            2,
+            0,
+            0.0
+          ],
+          [
+            2,
+            2,
+            0.0
+          ],
+          [
+            0,
+            2,
+            0.0
+          ],
+          [
+            0,
+            0,
+            2.0
+          ],
+          [
+            2,
+            0,
+            2.0
+          ],
+          [
+            2,
+            2,
+            2.0
+          ],
+          [
+            0,
+            2,
+            2.0
+          ]
+        ],
+        "faces": [
+          [
+            3,
+            2,
+            1,
+            0
+          ],
+          [
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            5,
+            4
+          ],
+          [
+            1,
+            2,
+            6,
+            5
+          ],
+          [
+            2,
+            3,
+            7,
+            6
+          ],
+          [
+            3,
+            0,
+            4,
+            7
+          ]
+        ],
+        "attributes": [],
+        "sockets": {
+          "Operation": {
+            "Text": "DIFFERENCE"
+          }
+        },
+        "solver": "EXACT",
+        "other": {
+          "vertices": [
+            [
+              1,
+              0,
+              0.0
+            ],
+            [
+              3,
+              0,
+              0.0
+            ],
+            [
+              3,
+              2,
+              0.0
+            ],
+            [
+              1,
+              2,
+              0.0
+            ],
+            [
+              1,
+              0,
+              2.0
+            ],
+            [
+              3,
+              0,
+              2.0
+            ],
+            [
+              3,
+              2,
+              2.0
+            ],
+            [
+              1,
+              2,
+              2.0
+            ]
+          ],
+          "faces": [
+            [
+              3,
+              2,
+              1,
+              0
+            ],
+            [
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              5,
+              4
+            ],
+            [
+              1,
+              2,
+              6,
+              5
+            ],
+            [
+              2,
+              3,
+              7,
+              6
+            ],
+            [
+              3,
+              0,
+              4,
+              7
+            ]
+          ]
+        }
+      },
+      "rust": {
+        "volume": 3.9999999999999996,
+        "area": 16.0,
+        "components": 1,
+        "open_or_nonmanifold_edges": 0,
+        "euler": 2,
+        "bounds": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            2.0
+          ],
+          [
+            0.0,
+            2.0
+          ]
+        ]
+      },
+      "blender": {
+        "volume": 3.9999999999999996,
+        "area": 16.0,
+        "components": 1,
+        "open_or_nonmanifold_edges": 0,
+        "euler": 2,
+        "bounds": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            2.0
+          ],
+          [
+            0.0,
+            2.0
+          ]
+        ]
+      },
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "QUALITY_COMPARISON",
+      "passed": true,
+      "limits": "Checked native BSP vs exact/float/manifold Blender, volume, area, bounds, Euler, components and nonmanifold edges; solver implementation differs."
+    },
+    "boolean_intersect_offset_exact": {
+      "bl_idname": "GeometryNodeMeshBoolean",
+      "parameters": {
+        "name": "boolean_intersect_offset_exact",
+        "node": "GeometryNodeMeshBoolean",
+        "input": "Mesh 1",
+        "vertices": [
+          [
+            0,
+            0,
+            0.0
+          ],
+          [
+            2,
+            0,
+            0.0
+          ],
+          [
+            2,
+            2,
+            0.0
+          ],
+          [
+            0,
+            2,
+            0.0
+          ],
+          [
+            0,
+            0,
+            2.0
+          ],
+          [
+            2,
+            0,
+            2.0
+          ],
+          [
+            2,
+            2,
+            2.0
+          ],
+          [
+            0,
+            2,
+            2.0
+          ]
+        ],
+        "faces": [
+          [
+            3,
+            2,
+            1,
+            0
+          ],
+          [
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            5,
+            4
+          ],
+          [
+            1,
+            2,
+            6,
+            5
+          ],
+          [
+            2,
+            3,
+            7,
+            6
+          ],
+          [
+            3,
+            0,
+            4,
+            7
+          ]
+        ],
+        "attributes": [],
+        "sockets": {
+          "Operation": {
+            "Text": "INTERSECT"
+          }
+        },
+        "solver": "EXACT",
+        "other": {
+          "vertices": [
+            [
+              0.25,
+              0.25,
+              0.5
+            ],
+            [
+              2.25,
+              0.25,
+              0.5
+            ],
+            [
+              2.25,
+              2.25,
+              0.5
+            ],
+            [
+              0.25,
+              2.25,
+              0.5
+            ],
+            [
+              0.25,
+              0.25,
+              2.5
+            ],
+            [
+              2.25,
+              0.25,
+              2.5
+            ],
+            [
+              2.25,
+              2.25,
+              2.5
+            ],
+            [
+              0.25,
+              2.25,
+              2.5
+            ]
+          ],
+          "faces": [
+            [
+              3,
+              2,
+              1,
+              0
+            ],
+            [
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              5,
+              4
+            ],
+            [
+              1,
+              2,
+              6,
+              5
+            ],
+            [
+              2,
+              3,
+              7,
+              6
+            ],
+            [
+              3,
+              0,
+              4,
+              7
+            ]
+          ]
+        }
+      },
+      "rust": {
+        "volume": 4.59375,
+        "area": 16.625,
+        "components": 1,
+        "open_or_nonmanifold_edges": 0,
+        "euler": 2,
+        "bounds": [
+          [
+            0.25,
+            2.0
+          ],
+          [
+            0.25,
+            2.0
+          ],
+          [
+            0.5,
+            2.0
+          ]
+        ]
+      },
+      "blender": {
+        "volume": 4.59375,
+        "area": 16.625,
+        "components": 1,
+        "open_or_nonmanifold_edges": 0,
+        "euler": 2,
+        "bounds": [
+          [
+            0.25,
+            2.0
+          ],
+          [
+            0.25,
+            2.0
+          ],
+          [
+            0.5,
+            2.0
+          ]
+        ]
+      },
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "QUALITY_COMPARISON",
+      "passed": true,
+      "limits": "Checked native BSP vs exact/float/manifold Blender, volume, area, bounds, Euler, components and nonmanifold edges; solver implementation differs."
+    },
+    "boolean_union_touching_exact": {
+      "bl_idname": "GeometryNodeMeshBoolean",
+      "parameters": {
+        "name": "boolean_union_touching_exact",
+        "node": "GeometryNodeMeshBoolean",
+        "input": "Mesh 1",
+        "vertices": [
+          [
+            0,
+            0,
+            0.0
+          ],
+          [
+            2,
+            0,
+            0.0
+          ],
+          [
+            2,
+            2,
+            0.0
+          ],
+          [
+            0,
+            2,
+            0.0
+          ],
+          [
+            0,
+            0,
+            2.0
+          ],
+          [
+            2,
+            0,
+            2.0
+          ],
+          [
+            2,
+            2,
+            2.0
+          ],
+          [
+            0,
+            2,
+            2.0
+          ]
+        ],
+        "faces": [
+          [
+            3,
+            2,
+            1,
+            0
+          ],
+          [
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            5,
+            4
+          ],
+          [
+            1,
+            2,
+            6,
+            5
+          ],
+          [
+            2,
+            3,
+            7,
+            6
+          ],
+          [
+            3,
+            0,
+            4,
+            7
+          ]
+        ],
+        "attributes": [],
+        "sockets": {
+          "Operation": {
+            "Text": "UNION"
+          }
+        },
+        "solver": "EXACT",
+        "other": {
+          "vertices": [
+            [
+              2,
+              0,
+              0.0
+            ],
+            [
+              4,
+              0,
+              0.0
+            ],
+            [
+              4,
+              2,
+              0.0
+            ],
+            [
+              2,
+              2,
+              0.0
+            ],
+            [
+              2,
+              0,
+              2.0
+            ],
+            [
+              4,
+              0,
+              2.0
+            ],
+            [
+              4,
+              2,
+              2.0
+            ],
+            [
+              2,
+              2,
+              2.0
+            ]
+          ],
+          "faces": [
+            [
+              3,
+              2,
+              1,
+              0
+            ],
+            [
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              5,
+              4
+            ],
+            [
+              1,
+              2,
+              6,
+              5
+            ],
+            [
+              2,
+              3,
+              7,
+              6
+            ],
+            [
+              3,
+              0,
+              4,
+              7
+            ]
+          ]
+        }
+      },
+      "rust": {
+        "volume": 16.0,
+        "area": 40.0,
+        "components": 1,
+        "open_or_nonmanifold_edges": 0,
+        "euler": 2,
+        "bounds": [
+          [
+            0.0,
+            4.0
+          ],
+          [
+            0.0,
+            2.0
+          ],
+          [
+            0.0,
+            2.0
+          ]
+        ]
+      },
+      "blender": {
+        "volume": 16.000000000000004,
+        "area": 40.0,
+        "components": 1,
+        "open_or_nonmanifold_edges": 0,
+        "euler": 2,
+        "bounds": [
+          [
+            0.0,
+            4.0
+          ],
+          [
+            0.0,
+            2.0
+          ],
+          [
+            0.0,
+            2.0
+          ]
+        ]
+      },
+      "max_abs_error": 3.552713678800501e-15,
+      "tolerance": 1e-06,
+      "status": "QUALITY_COMPARISON",
+      "passed": true,
+      "limits": "Checked native BSP vs exact/float/manifold Blender, volume, area, bounds, Euler, components and nonmanifold edges; solver implementation differs."
+    },
+    "boolean_intersect_concave_exact": {
+      "bl_idname": "GeometryNodeMeshBoolean",
+      "parameters": {
+        "name": "boolean_intersect_concave_exact",
+        "node": "GeometryNodeMeshBoolean",
+        "input": "Mesh 1",
+        "vertices": [
+          [
+            0,
+            0,
+            0.0
+          ],
+          [
+            2,
+            0,
+            0.0
+          ],
+          [
+            2,
+            1,
+            0.0
+          ],
+          [
+            0.8,
+            1,
+            0.0
+          ],
+          [
+            0.8,
+            2,
+            0.0
+          ],
+          [
+            0,
+            2,
+            0.0
+          ],
+          [
+            0,
+            0,
+            2.0
+          ],
+          [
+            2,
+            0,
+            2.0
+          ],
+          [
+            2,
+            1,
+            2.0
+          ],
+          [
+            0.8,
+            1,
+            2.0
+          ],
+          [
+            0.8,
+            2,
+            2.0
+          ],
+          [
+            0,
+            2,
+            2.0
+          ]
+        ],
+        "faces": [
+          [
+            5,
+            4,
+            3,
+            2,
+            1,
+            0
+          ],
+          [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          [
+            0,
+            1,
+            7,
+            6
+          ],
+          [
+            1,
+            2,
+            8,
+            7
+          ],
+          [
+            2,
+            3,
+            9,
+            8
+          ],
+          [
+            3,
+            4,
+            10,
+            9
+          ],
+          [
+            4,
+            5,
+            11,
+            10
+          ],
+          [
+            5,
+            0,
+            6,
+            11
+          ]
+        ],
+        "attributes": [],
+        "sockets": {
+          "Operation": {
+            "Text": "INTERSECT"
+          }
+        },
+        "solver": "EXACT",
+        "other": {
+          "vertices": [
+            [
+              0.25,
+              0.25,
+              0.5
+            ],
+            [
+              2.25,
+              0.25,
+              0.5
+            ],
+            [
+              2.25,
+              2.25,
+              0.5
+            ],
+            [
+              0.25,
+              2.25,
+              0.5
+            ],
+            [
+              0.25,
+              0.25,
+              2.5
+            ],
+            [
+              2.25,
+              0.25,
+              2.5
+            ],
+            [
+              2.25,
+              2.25,
+              2.5
+            ],
+            [
+              0.25,
+              2.25,
+              2.5
+            ]
+          ],
+          "faces": [
+            [
+              3,
+              2,
+              1,
+              0
+            ],
+            [
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              5,
+              4
+            ],
+            [
+              1,
+              2,
+              6,
+              5
+            ],
+            [
+              2,
+              3,
+              7,
+              6
+            ],
+            [
+              3,
+              0,
+              4,
+              7
+            ]
+          ]
+        }
+      },
+      "rust": {
+        "volume": 2.7937499999999997,
+        "area": 14.225,
+        "components": 1,
+        "open_or_nonmanifold_edges": 0,
+        "euler": 2,
+        "bounds": [
+          [
+            0.25,
+            2.0
+          ],
+          [
+            0.25,
+            2.0
+          ],
+          [
+            0.5,
+            2.0
+          ]
+        ]
+      },
+      "blender": {
+        "volume": 2.7937500178813934,
+        "area": 14.225000023841858,
+        "components": 1,
+        "open_or_nonmanifold_edges": 0,
+        "euler": 2,
+        "bounds": [
+          [
+            0.25,
+            2.0
+          ],
+          [
+            0.25,
+            2.0
+          ],
+          [
+            0.5,
+            2.0
+          ]
+        ]
+      },
+      "max_abs_error": 2.3841858265427618e-08,
+      "tolerance": 1e-06,
+      "status": "QUALITY_COMPARISON",
+      "passed": true,
+      "limits": "Checked native BSP vs exact/float/manifold Blender, volume, area, bounds, Euler, components and nonmanifold edges; solver implementation differs."
+    },
+    "boolean_intersect_offset_float": {
+      "bl_idname": "GeometryNodeMeshBoolean",
+      "parameters": {
+        "name": "boolean_intersect_offset_float",
+        "node": "GeometryNodeMeshBoolean",
+        "input": "Mesh 1",
+        "vertices": [
+          [
+            0,
+            0,
+            0.0
+          ],
+          [
+            2,
+            0,
+            0.0
+          ],
+          [
+            2,
+            2,
+            0.0
+          ],
+          [
+            0,
+            2,
+            0.0
+          ],
+          [
+            0,
+            0,
+            2.0
+          ],
+          [
+            2,
+            0,
+            2.0
+          ],
+          [
+            2,
+            2,
+            2.0
+          ],
+          [
+            0,
+            2,
+            2.0
+          ]
+        ],
+        "faces": [
+          [
+            3,
+            2,
+            1,
+            0
+          ],
+          [
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            5,
+            4
+          ],
+          [
+            1,
+            2,
+            6,
+            5
+          ],
+          [
+            2,
+            3,
+            7,
+            6
+          ],
+          [
+            3,
+            0,
+            4,
+            7
+          ]
+        ],
+        "attributes": [],
+        "sockets": {
+          "Operation": {
+            "Text": "INTERSECT"
+          }
+        },
+        "solver": "FLOAT",
+        "other": {
+          "vertices": [
+            [
+              0.25,
+              0.25,
+              0.5
+            ],
+            [
+              2.25,
+              0.25,
+              0.5
+            ],
+            [
+              2.25,
+              2.25,
+              0.5
+            ],
+            [
+              0.25,
+              2.25,
+              0.5
+            ],
+            [
+              0.25,
+              0.25,
+              2.5
+            ],
+            [
+              2.25,
+              0.25,
+              2.5
+            ],
+            [
+              2.25,
+              2.25,
+              2.5
+            ],
+            [
+              0.25,
+              2.25,
+              2.5
+            ]
+          ],
+          "faces": [
+            [
+              3,
+              2,
+              1,
+              0
+            ],
+            [
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              5,
+              4
+            ],
+            [
+              1,
+              2,
+              6,
+              5
+            ],
+            [
+              2,
+              3,
+              7,
+              6
+            ],
+            [
+              3,
+              0,
+              4,
+              7
+            ]
+          ]
+        }
+      },
+      "rust": {
+        "volume": 4.59375,
+        "area": 16.625,
+        "components": 1,
+        "open_or_nonmanifold_edges": 0,
+        "euler": 2,
+        "bounds": [
+          [
+            0.25,
+            2.0
+          ],
+          [
+            0.25,
+            2.0
+          ],
+          [
+            0.5,
+            2.0
+          ]
+        ]
+      },
+      "blender": {
+        "volume": 4.59375,
+        "area": 16.625,
+        "components": 1,
+        "open_or_nonmanifold_edges": 0,
+        "euler": 2,
+        "bounds": [
+          [
+            0.25,
+            2.0
+          ],
+          [
+            0.25,
+            2.0
+          ],
+          [
+            0.5,
+            2.0
+          ]
+        ]
+      },
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "QUALITY_COMPARISON",
+      "passed": true,
+      "limits": "Checked native BSP vs exact/float/manifold Blender, volume, area, bounds, Euler, components and nonmanifold edges; solver implementation differs."
+    },
+    "boolean_intersect_offset_manifold": {
+      "bl_idname": "GeometryNodeMeshBoolean",
+      "parameters": {
+        "name": "boolean_intersect_offset_manifold",
+        "node": "GeometryNodeMeshBoolean",
+        "input": "Mesh 1",
+        "vertices": [
+          [
+            0,
+            0,
+            0.0
+          ],
+          [
+            2,
+            0,
+            0.0
+          ],
+          [
+            2,
+            2,
+            0.0
+          ],
+          [
+            0,
+            2,
+            0.0
+          ],
+          [
+            0,
+            0,
+            2.0
+          ],
+          [
+            2,
+            0,
+            2.0
+          ],
+          [
+            2,
+            2,
+            2.0
+          ],
+          [
+            0,
+            2,
+            2.0
+          ]
+        ],
+        "faces": [
+          [
+            3,
+            2,
+            1,
+            0
+          ],
+          [
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            5,
+            4
+          ],
+          [
+            1,
+            2,
+            6,
+            5
+          ],
+          [
+            2,
+            3,
+            7,
+            6
+          ],
+          [
+            3,
+            0,
+            4,
+            7
+          ]
+        ],
+        "attributes": [],
+        "sockets": {
+          "Operation": {
+            "Text": "INTERSECT"
+          }
+        },
+        "solver": "MANIFOLD",
+        "other": {
+          "vertices": [
+            [
+              0.25,
+              0.25,
+              0.5
+            ],
+            [
+              2.25,
+              0.25,
+              0.5
+            ],
+            [
+              2.25,
+              2.25,
+              0.5
+            ],
+            [
+              0.25,
+              2.25,
+              0.5
+            ],
+            [
+              0.25,
+              0.25,
+              2.5
+            ],
+            [
+              2.25,
+              0.25,
+              2.5
+            ],
+            [
+              2.25,
+              2.25,
+              2.5
+            ],
+            [
+              0.25,
+              2.25,
+              2.5
+            ]
+          ],
+          "faces": [
+            [
+              3,
+              2,
+              1,
+              0
+            ],
+            [
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              5,
+              4
+            ],
+            [
+              1,
+              2,
+              6,
+              5
+            ],
+            [
+              2,
+              3,
+              7,
+              6
+            ],
+            [
+              3,
+              0,
+              4,
+              7
+            ]
+          ]
+        }
+      },
+      "rust": {
+        "volume": 4.59375,
+        "area": 16.625,
+        "components": 1,
+        "open_or_nonmanifold_edges": 0,
+        "euler": 2,
+        "bounds": [
+          [
+            0.25,
+            2.0
+          ],
+          [
+            0.25,
+            2.0
+          ],
+          [
+            0.5,
+            2.0
+          ]
+        ]
+      },
+      "blender": {
+        "volume": 4.59375,
+        "area": 16.625,
+        "components": 1,
+        "open_or_nonmanifold_edges": 0,
+        "euler": 2,
+        "bounds": [
+          [
+            0.25,
+            2.0
+          ],
+          [
+            0.25,
+            2.0
+          ],
+          [
+            0.5,
+            2.0
+          ]
+        ]
+      },
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "QUALITY_COMPARISON",
+      "passed": true,
+      "limits": "Checked native BSP vs exact/float/manifold Blender, volume, area, bounds, Euler, components and nonmanifold edges; solver implementation differs."
+    }
+  }
+}

@@ -154,6 +154,7 @@ fn quat_from_two_vectors(from: Vec3, to: Vec3) -> Quat {
 
 /// Real typed evaluator dispatching Blender 5.2.2 LTS `bl_idname` node classes in pure Rust.
 pub fn eval_blender_node(bl_idname: &str, inputs: &BTreeMap<String, CatalogValue>) -> Option<CatalogValue> {
+    if let Some(value) = crate::w2_math::route(bl_idname, inputs) { return Some(value); }
     if let Some(value) = crate::w2_functions::route(bl_idname, inputs) { return Some(value); }
     if let Some(value) = crate::w2_lists::route(bl_idname, inputs) { return Some(value); }
     if let Some(value) = crate::w2_curve_fields::route(bl_idname, inputs) { return Some(value); }

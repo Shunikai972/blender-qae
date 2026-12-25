@@ -86,10 +86,38 @@ pub fn knife_plane(mesh:&Mesh,origin:[f64;3],normal:[f64;3],epsilon:f64)->Result
             if let Some(&id)=splits.get(&canon_edge(v,w)){on.push(ring.len());let t=signed[v as usize]/(signed[v as usize]-signed[w as usize]);ring.push((id,Blend::pair(j,k,t)));}}
         let emit=|r:&[(u32,Blend)]|DerivedFace{source:fi,vertices:r.iter().map(|x|x.0).collect(),corners:r.iter().map(|x|x.1.clone()).collect()};
         let pos=f.vertices.iter().any(|&v|signed[v as usize]>0.);let neg=f.vertices.iter().any(|&v|signed[v as usize]<0.);
-        if pos&&neg{if on.len()!=2{return Err("plane intersects a nonconvex polygon in multiple segments".into())}
-            let(i,j)=(on[0],on[1]);if j-i<2||ring.len()-(j-i)<2{return Err("degenerate knife chord".into())}
-            let side:Vec<_>=ring[j..].iter().chain(&ring[..=i]).cloned().collect();
-            a.face.push(emit(&ring[i..=j]));a.face.push(emit(&side));new_edges.push(canon_edge(ring[i].0,ring[j].0));
+        if pos&&neg{
+            // Intersections with simple planar polygons may form several disjoint
+            // inside chords. Build oriented cycles rather than joining the pieces
+            // into a self-intersecting clipped ring.
+            let signs:Vec<_>=ring.iter().map(|(i,_)|if *i as usize>=signed.len(){0.}else{signed[*i as usize]}).collect();
+            let nn=ring.len();let mut crossings=vec![];
+            for &i in &on{let a=signs[(i+nn-1)%nn];let b=signs[(i+1)%nn];
+                if a==0.||b==0.{return Err("knife overlap along polygon boundary requires explicit coplanar context".into())}
+                if (a>0.&&b<0.)||(a<0.&&b>0.){crossings.push(i)}
+            }
+            if crossings.len()<2||crossings.len()%2!=0{return Err("ambiguous knife crossing".into())}
+            let fnormal=Vec3::from_array(mesh.face_normals[fi]);
+            let line=fnormal.cross(normal).try_normalize().ok_or("knife cannot resolve parallel face intersection")?;
+            crossings.sort_by(|&i,&j|{
+                let p=Vec3::from_array(a.point[ring[i].0 as usize].position(mesh));let q=Vec3::from_array(a.point[ring[j].0 as usize].position(mesh));
+                line.dot(p).total_cmp(&line.dot(q))});
+            let chords:Vec<_>=crossings.chunks_exact(2).map(|p|(p[0],p[1])).collect();
+            for side in [1.,-1.]{
+                let mut next=BTreeMap::new();let mut prev=BTreeSet::new();
+                for j in 0..nn{let k=(j+1)%nn;if signs[j]*side>=0.&&signs[k]*side>=0.{
+                    if next.insert(j,k).is_some()||!prev.insert(k){return Err("ambiguous knife cycle".into())}
+                }}
+                for &(i,j)in &chords{
+                    let(i,j)=if !next.contains_key(&i)&&!prev.contains(&j){(i,j)}else if !next.contains_key(&j)&&!prev.contains(&i){(j,i)}else{return Err("knife chord cannot close directed boundary".into())};
+                    next.insert(i,j);prev.insert(j);
+                }
+                while let Some(&start)=next.keys().next(){let mut cycle=vec![];let mut cur=start;
+                    loop{cycle.push(ring[cur].clone());let next_v=next.remove(&cur).ok_or("unclosed knife cycle")?;cur=next_v;
+                        if cur==start{break}if cycle.len()>nn{return Err("knife cycle budget".into())}}
+                    if cycle.len()<3{return Err("degenerate knife face".into())}a.face.push(emit(&cycle));}
+            }
+            for(i,j)in chords{new_edges.push(canon_edge(ring[i].0,ring[j].0));}
         }else{a.face.push(emit(&ring));}
     }
     let incidence=build_edge_to_faces(mesh);for &[v,w]in &mesh.edges{let e=canon_edge(v,w);if !incidence.contains_key(&e){if let Some(&i)=splits.get(&e){a.extra_edges.extend([[v,i],[i,w]])}else{a.extra_edges.push(e)}}}

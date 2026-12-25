@@ -110,3 +110,23 @@ La méthode reste BSP flottante, non l'algorithme exact Blender. Elle exige deux
 | dense_closed_DIFFERENCE | NUMERICAL_MATCH | 9.9265e-11 | 2.7855e-07 |
 
 Attention : les comptes/partition de polygones peuvent différer même avec le même volume, aire et manifold. Aucun statut de parité exacte topologique arbitraire.
+
+## W2-4 — Contexte sculpture débloqué, masque, détail et knife concave
+
+Le précédent crash Blender headless exit 3221225477 est préservé dans les preuves W2-1. En étudiant le workflow historique réel W108, la préparation avant SCULPT s'avère manquer `bpy.ops.ed.undo_push()`. La sonde positive initialise l'undo dans le vrai workflow Blender avant mode SCULPT. Les appels `mask_filter`, `dynamic_topology_toggle`, et `detail_flood_fill` renvoient FINISHED. Il ne s'agit pas d'une référence synthétique ni de masquage du crash précédent.
+
+**53/53 tests Rust RC0** après deux tests nouveaux, et les 51 précédents. All-targets --locked quatre crates RC0 sans avertissement.
+
+- `mask_filters_w2::filter_mesh_mask` : opérateur mesh mask_filter six variantes SMOOTH, SHARPEN, GROW, SHRINK, CONTRAST_INCREASE, CONTRAST_DECREASE. Calculs Jacobi de voisinage, exclusion des faces cachées, maintien des valeurs des sommets cachés. Formules f32 de `sculpt_filter_mask.cc`, dont le gain/offset de contrast decrease effectivement retourné par la version 5.2.2 (pas une formule 'corrigée' d'après le libellé). Mode auto itérations n/50000+1, limites travail et validation paramètres. 12 vrais bpy.ops.sculpt.mask_filter : toutes 12 NUMERICAL_MATCH, erreur max 8,499069215e-8 pour tolérance 1e-6. Cases visibles/cachées indépendantes, 2 itérations. `mapping/codex_w2_geometry_mask.json`.
+- `knife_plane` traite maintenant plusieurs chords dans une face planaire simple concave. Les intersections proprement traversantes sont ordonnées le long de la droite coupe/face, reliées en segments de l'intérieur puis en cycles orientés de chaque demi-espace. La provenance POINT/CORNER et matériaux reste celle des corners/parents d'origine. Le banc BMesh bisect d'un U (4 intersections, 3 faces) donne mêmes positions/mêmes polygones, aire exacte 10, Euler1. NUMERICAL_MATCH. Les chevauchements coplanaires ambigus, les n-gones auto-intersectants/non planaires ne sont pas déclarés couverts. `mapping/codex_w2_geometry_knife_concave.json`.
+- `adaptive_detail_constant`: la formule officielle constante est max_edge=1/(resolution*uniform_object_scale), min_edge=0,4×max. La même géométrie d'entrée, dumpée avant opérations Blender, est fournie au solveur natif (12 passes max, split/collapse contrôlé). Les 3 vrais Dyntopo detail_flood_fill sont QUALITY_COMPARISON, et non NUMERICAL_MATCH/PBVH.
+
+| Résolution | Edge max demandé | Faces AETHER / Blender | Edge max AETHER / Blender | Hausdorff max* AETHER / Blender |
+|---:|---:|---:|---:|---:|
+| 4 | 0.25 | 1280 / 1288 | 0.154511 / 0.225396 | 1.35141e-07 / 0.0132037 |
+| 8 | 0.125 | 5120 / 5156 | 0.0772553 / 0.115881 | 1.46001e-07 / 0.0066018 |
+| 12 | 0.0833333 | 5120 / 7680 | 0.0772553 / 0.0772553 | 1.46001e-07 / 1.89807e-07 |
+
+*Distances bidirectionnelles échantillonnées entre sortie et source, pas borne supérieure continue. Les deux sorties pour chaque cas sont fermées, triangulaires, Euler2, composante1, volume orienté positif, sans arête d'incidence incorrecte. Les maxima d'arête atteignent le critère de détail demandé. L'entrée ico sphere a 80 triangles. **À résolution 12, 5120 vs 7680 faces : l'égalité de topologie/densité est clairement absente.** Le scheduler indépendant n'affine plus après avoir satisfait le seuil tandis que Blender gère les opérations PBVH individuellement et produit plusieurs zones de densité ; ce comportement doit encore être reproduit/étudié (queue locale, interactions split/collapse, interpolation de normales, mises à jour PBVH, strokes locaux et symétrie). Les tests positifs W2-1 couvrent les contractions natives sur grille, mais les icospères constantes n'ont pas nécessité de collapse.
+
+Inventaire RNA Brush vivant Blender 5.2.2 : 32 types, consignés dans `mapping/codex_w2_geometry_brush_inventory.json` et atomisés dans ledger. Les variantes avec anciennes validations ciblées restent PARTIAL, les autres UNTESTED. Les six filtres sont les outils de masque, pas une preuve de couverture des 32 brosses. Exposition MCP à intégrer/valider par A6; les signatures et risques d'ancien singleton dyntopo_enabled transmis.

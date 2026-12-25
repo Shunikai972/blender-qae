@@ -1,0 +1,895 @@
+{
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "native_sha256": "57c43f5a291f25870abcaedf5db3e2f7d0cde9ee41d651ecc62f0df383678f21",
+  "passed": 11,
+  "failed": 0,
+  "cases": {
+    "split.empty_items": {
+      "bl_idname": "FunctionNodeSplitString",
+      "observed_classes": [
+        "FunctionNodeSplitString",
+        "GeometryNodeListLength",
+        "GeometryNodeListGetItem"
+      ],
+      "parameters": {
+        "name": "split.empty_items",
+        "text": "a||\u03a9|",
+        "separator": "|",
+        "expect": [
+          "a",
+          "",
+          "\u03a9",
+          ""
+        ],
+        "params": {},
+        "kind": "Text",
+        "classes": [
+          "FunctionNodeSplitString",
+          "GeometryNodeListLength",
+          "GeometryNodeListGetItem"
+        ]
+      },
+      "rust": {
+        "element": "Text",
+        "length": 4,
+        "values": [
+          "a",
+          "",
+          "\u03a9",
+          ""
+        ]
+      },
+      "blender": {
+        "length": 4,
+        "values": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "false_witness": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "element": "Text"
+      },
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual list length and each item via ListGetItem; string equality true and distinct false witness on Blender. Only exercised types/field patterns."
+    },
+    "split.empty_input": {
+      "bl_idname": "FunctionNodeSplitString",
+      "observed_classes": [
+        "FunctionNodeSplitString",
+        "GeometryNodeListLength",
+        "GeometryNodeListGetItem"
+      ],
+      "parameters": {
+        "name": "split.empty_input",
+        "text": "",
+        "separator": "|",
+        "expect": [
+          ""
+        ],
+        "params": {},
+        "kind": "Text",
+        "classes": [
+          "FunctionNodeSplitString",
+          "GeometryNodeListLength",
+          "GeometryNodeListGetItem"
+        ]
+      },
+      "rust": {
+        "element": "Text",
+        "length": 1,
+        "values": [
+          ""
+        ]
+      },
+      "blender": {
+        "length": 1,
+        "values": [
+          true
+        ],
+        "false_witness": [
+          false
+        ],
+        "element": "Text"
+      },
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual list length and each item via ListGetItem; string equality true and distinct false witness on Blender. Only exercised types/field patterns."
+    },
+    "split.empty_separator": {
+      "bl_idname": "FunctionNodeSplitString",
+      "observed_classes": [
+        "FunctionNodeSplitString",
+        "GeometryNodeListLength",
+        "GeometryNodeListGetItem"
+      ],
+      "parameters": {
+        "name": "split.empty_separator",
+        "text": "\u00e9\ud83c\udfa8",
+        "separator": "",
+        "expect": [
+          "\u00e9\ud83c\udfa8"
+        ],
+        "params": {},
+        "kind": "Text",
+        "classes": [
+          "FunctionNodeSplitString",
+          "GeometryNodeListLength",
+          "GeometryNodeListGetItem"
+        ]
+      },
+      "rust": {
+        "element": "Text",
+        "length": 1,
+        "values": [
+          "\u00e9\ud83c\udfa8"
+        ]
+      },
+      "blender": {
+        "length": 1,
+        "values": [
+          true
+        ],
+        "false_witness": [
+          false
+        ],
+        "element": "Text"
+      },
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual list length and each item via ListGetItem; string equality true and distinct false witness on Blender. Only exercised types/field patterns."
+    },
+    "split.multichar": {
+      "bl_idname": "FunctionNodeSplitString",
+      "observed_classes": [
+        "FunctionNodeSplitString",
+        "GeometryNodeListLength",
+        "GeometryNodeListGetItem"
+      ],
+      "parameters": {
+        "name": "split.multichar",
+        "text": "one::two::::three",
+        "separator": "::",
+        "expect": [
+          "one",
+          "two",
+          "",
+          "three"
+        ],
+        "params": {},
+        "kind": "Text",
+        "classes": [
+          "FunctionNodeSplitString",
+          "GeometryNodeListLength",
+          "GeometryNodeListGetItem"
+        ]
+      },
+      "rust": {
+        "element": "Text",
+        "length": 4,
+        "values": [
+          "one",
+          "two",
+          "",
+          "three"
+        ]
+      },
+      "blender": {
+        "length": 4,
+        "values": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "false_witness": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "element": "Text"
+      },
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual list length and each item via ListGetItem; string equality true and distinct false witness on Blender. Only exercised types/field patterns."
+    },
+    "filter.False": {
+      "bl_idname": "GeometryNodeFilterList",
+      "observed_classes": [
+        "FunctionNodeSplitString",
+        "GeometryNodeFilterList",
+        "GeometryNodeListLength",
+        "GeometryNodeListGetItem"
+      ],
+      "parameters": {
+        "name": "filter.False",
+        "text": "a|b|c|d|e",
+        "separator": "|",
+        "op": "GeometryNodeFilterList",
+        "mode": "filter",
+        "params": {
+          "Selection": {
+            "List": {
+              "element": "Bool",
+              "values": [
+                {
+                  "Bool": false
+                },
+                {
+                  "Bool": false
+                },
+                {
+                  "Bool": true
+                },
+                {
+                  "Bool": true
+                },
+                {
+                  "Bool": true
+                }
+              ]
+            }
+          },
+          "Output": {
+            "Text": "Selection"
+          }
+        },
+        "expect": [
+          "c",
+          "d",
+          "e"
+        ],
+        "kind": "Text",
+        "classes": [
+          "FunctionNodeSplitString",
+          "GeometryNodeFilterList",
+          "GeometryNodeListLength",
+          "GeometryNodeListGetItem"
+        ]
+      },
+      "rust": {
+        "element": "Text",
+        "length": 3,
+        "values": [
+          "c",
+          "d",
+          "e"
+        ]
+      },
+      "blender": {
+        "length": 3,
+        "values": [
+          true,
+          true,
+          true
+        ],
+        "false_witness": [
+          false,
+          false,
+          false
+        ],
+        "element": "Text"
+      },
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual list length and each item via ListGetItem; string equality true and distinct false witness on Blender. Only exercised types/field patterns."
+    },
+    "filter.True": {
+      "bl_idname": "GeometryNodeFilterList",
+      "observed_classes": [
+        "FunctionNodeSplitString",
+        "GeometryNodeFilterList",
+        "GeometryNodeListLength",
+        "GeometryNodeListGetItem"
+      ],
+      "parameters": {
+        "name": "filter.True",
+        "text": "a|b|c|d|e",
+        "separator": "|",
+        "op": "GeometryNodeFilterList",
+        "mode": "filter",
+        "params": {
+          "Selection": {
+            "List": {
+              "element": "Bool",
+              "values": [
+                {
+                  "Bool": false
+                },
+                {
+                  "Bool": false
+                },
+                {
+                  "Bool": true
+                },
+                {
+                  "Bool": true
+                },
+                {
+                  "Bool": true
+                }
+              ]
+            }
+          },
+          "Output": {
+            "Text": "Inverted"
+          }
+        },
+        "expect": [
+          "a",
+          "b"
+        ],
+        "kind": "Text",
+        "classes": [
+          "FunctionNodeSplitString",
+          "GeometryNodeFilterList",
+          "GeometryNodeListLength",
+          "GeometryNodeListGetItem"
+        ]
+      },
+      "rust": {
+        "element": "Text",
+        "length": 2,
+        "values": [
+          "a",
+          "b"
+        ]
+      },
+      "blender": {
+        "length": 2,
+        "values": [
+          true,
+          true
+        ],
+        "false_witness": [
+          false,
+          false
+        ],
+        "element": "Text"
+      },
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual list length and each item via ListGetItem; string equality true and distinct false witness on Blender. Only exercised types/field patterns."
+    },
+    "sort.False.False": {
+      "bl_idname": "GeometryNodeSortList",
+      "observed_classes": [
+        "FunctionNodeSplitString",
+        "GeometryNodeSortList",
+        "GeometryNodeListLength",
+        "GeometryNodeListGetItem"
+      ],
+      "parameters": {
+        "name": "sort.False.False",
+        "text": "a|b|c|d|e",
+        "separator": "|",
+        "op": "GeometryNodeSortList",
+        "mode": "sort",
+        "group": false,
+        "select": false,
+        "params": {
+          "Selection": {
+            "List": {
+              "element": "Bool",
+              "values": [
+                {
+                  "Bool": true
+                },
+                {
+                  "Bool": true
+                },
+                {
+                  "Bool": true
+                },
+                {
+                  "Bool": true
+                },
+                {
+                  "Bool": true
+                }
+              ]
+            }
+          },
+          "Sort Weight": {
+            "List": {
+              "element": "Float",
+              "values": [
+                {
+                  "Float": 0.0
+                },
+                {
+                  "Float": -1.0
+                },
+                {
+                  "Float": -2.0
+                },
+                {
+                  "Float": -3.0
+                },
+                {
+                  "Float": -4.0
+                }
+              ]
+            }
+          },
+          "Group ID": {
+            "List": {
+              "element": "Int",
+              "values": [
+                {
+                  "Int": 0
+                },
+                {
+                  "Int": 0
+                },
+                {
+                  "Int": 0
+                },
+                {
+                  "Int": 0
+                },
+                {
+                  "Int": 0
+                }
+              ]
+            }
+          }
+        },
+        "expect": [
+          "e",
+          "d",
+          "c",
+          "b",
+          "a"
+        ],
+        "kind": "Text",
+        "classes": [
+          "FunctionNodeSplitString",
+          "GeometryNodeSortList",
+          "GeometryNodeListLength",
+          "GeometryNodeListGetItem"
+        ]
+      },
+      "rust": {
+        "element": "Text",
+        "length": 5,
+        "values": [
+          "e",
+          "d",
+          "c",
+          "b",
+          "a"
+        ]
+      },
+      "blender": {
+        "length": 5,
+        "values": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "false_witness": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "element": "Text"
+      },
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual list length and each item via ListGetItem; string equality true and distinct false witness on Blender. Only exercised types/field patterns."
+    },
+    "sort.True.False": {
+      "bl_idname": "GeometryNodeSortList",
+      "observed_classes": [
+        "FunctionNodeSplitString",
+        "GeometryNodeSortList",
+        "GeometryNodeListLength",
+        "GeometryNodeListGetItem"
+      ],
+      "parameters": {
+        "name": "sort.True.False",
+        "text": "a|b|c|d|e",
+        "separator": "|",
+        "op": "GeometryNodeSortList",
+        "mode": "sort",
+        "group": true,
+        "select": false,
+        "params": {
+          "Selection": {
+            "List": {
+              "element": "Bool",
+              "values": [
+                {
+                  "Bool": true
+                },
+                {
+                  "Bool": true
+                },
+                {
+                  "Bool": true
+                },
+                {
+                  "Bool": true
+                },
+                {
+                  "Bool": true
+                }
+              ]
+            }
+          },
+          "Sort Weight": {
+            "List": {
+              "element": "Float",
+              "values": [
+                {
+                  "Float": 0.0
+                },
+                {
+                  "Float": -1.0
+                },
+                {
+                  "Float": -2.0
+                },
+                {
+                  "Float": -3.0
+                },
+                {
+                  "Float": -4.0
+                }
+              ]
+            }
+          },
+          "Group ID": {
+            "List": {
+              "element": "Int",
+              "values": [
+                {
+                  "Int": 0
+                },
+                {
+                  "Int": 1
+                },
+                {
+                  "Int": 0
+                },
+                {
+                  "Int": 1
+                },
+                {
+                  "Int": 0
+                }
+              ]
+            }
+          }
+        },
+        "expect": [
+          "e",
+          "c",
+          "a",
+          "d",
+          "b"
+        ],
+        "kind": "Text",
+        "classes": [
+          "FunctionNodeSplitString",
+          "GeometryNodeSortList",
+          "GeometryNodeListLength",
+          "GeometryNodeListGetItem"
+        ]
+      },
+      "rust": {
+        "element": "Text",
+        "length": 5,
+        "values": [
+          "e",
+          "c",
+          "a",
+          "d",
+          "b"
+        ]
+      },
+      "blender": {
+        "length": 5,
+        "values": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "false_witness": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "element": "Text"
+      },
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual list length and each item via ListGetItem; string equality true and distinct false witness on Blender. Only exercised types/field patterns."
+    },
+    "sort.True.True": {
+      "bl_idname": "GeometryNodeSortList",
+      "observed_classes": [
+        "FunctionNodeSplitString",
+        "GeometryNodeSortList",
+        "GeometryNodeListLength",
+        "GeometryNodeListGetItem"
+      ],
+      "parameters": {
+        "name": "sort.True.True",
+        "text": "a|b|c|d|e",
+        "separator": "|",
+        "op": "GeometryNodeSortList",
+        "mode": "sort",
+        "group": true,
+        "select": true,
+        "params": {
+          "Selection": {
+            "List": {
+              "element": "Bool",
+              "values": [
+                {
+                  "Bool": false
+                },
+                {
+                  "Bool": true
+                },
+                {
+                  "Bool": true
+                },
+                {
+                  "Bool": true
+                },
+                {
+                  "Bool": true
+                }
+              ]
+            }
+          },
+          "Sort Weight": {
+            "List": {
+              "element": "Float",
+              "values": [
+                {
+                  "Float": 0.0
+                },
+                {
+                  "Float": -1.0
+                },
+                {
+                  "Float": -2.0
+                },
+                {
+                  "Float": -3.0
+                },
+                {
+                  "Float": -4.0
+                }
+              ]
+            }
+          },
+          "Group ID": {
+            "List": {
+              "element": "Int",
+              "values": [
+                {
+                  "Int": 0
+                },
+                {
+                  "Int": 1
+                },
+                {
+                  "Int": 0
+                },
+                {
+                  "Int": 1
+                },
+                {
+                  "Int": 0
+                }
+              ]
+            }
+          }
+        },
+        "expect": [
+          "a",
+          "e",
+          "c",
+          "d",
+          "b"
+        ],
+        "kind": "Text",
+        "classes": [
+          "FunctionNodeSplitString",
+          "GeometryNodeSortList",
+          "GeometryNodeListLength",
+          "GeometryNodeListGetItem"
+        ]
+      },
+      "rust": {
+        "element": "Text",
+        "length": 5,
+        "values": [
+          "a",
+          "e",
+          "c",
+          "d",
+          "b"
+        ]
+      },
+      "blender": {
+        "length": 5,
+        "values": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "false_witness": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "element": "Text"
+      },
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual list length and each item via ListGetItem; string equality true and distinct false witness on Blender. Only exercised types/field patterns."
+    },
+    "field.index": {
+      "bl_idname": "GeometryNodeFieldToList",
+      "observed_classes": [
+        "GeometryNodeFieldToList",
+        "GeometryNodeListLength",
+        "GeometryNodeListGetItem"
+      ],
+      "parameters": {
+        "name": "field.index",
+        "text": null,
+        "mode": "field_index",
+        "params": {
+          "Count": {
+            "Int": 5
+          },
+          "Field": {
+            "Text": "Index"
+          }
+        },
+        "expect": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "kind": "Int",
+        "classes": [
+          "GeometryNodeFieldToList",
+          "GeometryNodeListLength",
+          "GeometryNodeListGetItem"
+        ]
+      },
+      "rust": {
+        "element": "Int",
+        "length": 5,
+        "values": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "blender": {
+        "length": 5,
+        "values": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "false_witness": [],
+        "element": "Int"
+      },
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual list length and each item via ListGetItem; string equality true and distinct false witness on Blender. Only exercised types/field patterns."
+    },
+    "field.constant": {
+      "bl_idname": "GeometryNodeFieldToList",
+      "observed_classes": [
+        "GeometryNodeFieldToList",
+        "GeometryNodeListLength",
+        "GeometryNodeListGetItem"
+      ],
+      "parameters": {
+        "name": "field.constant",
+        "text": null,
+        "mode": "field_constant",
+        "params": {
+          "Count": {
+            "Int": 3
+          },
+          "Value": {
+            "Float": -0.75
+          }
+        },
+        "expect": [
+          -0.75,
+          -0.75,
+          -0.75
+        ],
+        "kind": "Float",
+        "classes": [
+          "GeometryNodeFieldToList",
+          "GeometryNodeListLength",
+          "GeometryNodeListGetItem"
+        ]
+      },
+      "rust": {
+        "element": "Float",
+        "length": 3,
+        "values": [
+          -0.75,
+          -0.75,
+          -0.75
+        ]
+      },
+      "blender": {
+        "length": 3,
+        "values": [
+          -0.75,
+          -0.75,
+          -0.75
+        ],
+        "false_witness": [],
+        "element": "Float"
+      },
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual list length and each item via ListGetItem; string equality true and distinct false witness on Blender. Only exercised types/field patterns."
+    }
+  }
+}

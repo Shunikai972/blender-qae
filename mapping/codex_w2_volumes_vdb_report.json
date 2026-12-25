@@ -1,5 +1,45 @@
 {
   "reference": "Blender 5.2.2 d13f752e3b9c",
+  "stream_stats": {
+    "scalar": {
+      "active_count": 68719477253,
+      "active_leaf": 5,
+      "bounds": [
+        [
+          -1000000,
+          0,
+          -32
+        ],
+        [
+          8191,
+          8191,
+          8191
+        ]
+      ],
+      "leaf_blocks": 2,
+      "source_bytes": 4571,
+      "tiles": 3
+    },
+    "vector": {
+      "active_count": 68719477253,
+      "active_leaf": 5,
+      "bounds": [
+        [
+          -1000000,
+          0,
+          -32
+        ],
+        [
+          8191,
+          8191,
+          8191
+        ]
+      ],
+      "leaf_blocks": 2,
+      "source_bytes": 12795,
+      "tiles": 3
+    }
+  },
   "cases": [
     {
       "id": "raw_scalar_samples_official",
@@ -505,9 +545,39 @@
       "id": "shared_metadata",
       "status": "EXACT_MATCH",
       "max_abs_error": 0.0
+    },
+    {
+      "id": "stream_scalar_active_count",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0
+    },
+    {
+      "id": "stream_scalar_active_leaf",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0
+    },
+    {
+      "id": "stream_scalar_bounds",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0
+    },
+    {
+      "id": "stream_vector_active_count",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0
+    },
+    {
+      "id": "stream_vector_active_leaf",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0
+    },
+    {
+      "id": "stream_vector_bounds",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0
     }
   ],
-  "passed": 101,
+  "passed": 107,
   "failed": 0,
-  "fixture_sha256": "1cff4828a4988714b106fd0aa4dd10507aa74b21ba05e47854dff986d0f4afc4"
+  "fixture_sha256": "0a215d08a62fd43d46406807fad649c67ec449057fe80b127bb0f5d98eb4f528"
 }

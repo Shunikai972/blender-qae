@@ -6,6 +6,7 @@
 //!   ground penetration, foot-sliding metric, and trajectory sampling.
 
 pub mod codex_w2_nla;
+pub mod codex_w2_slots;
 
 use aether_math::Vec3;
 use serde::{Deserialize, Serialize};

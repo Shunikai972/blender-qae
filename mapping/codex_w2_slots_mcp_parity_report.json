@@ -1,0 +1,3826 @@
+{
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "passed": 4,
+  "failed": 0,
+  "cases": [
+    {
+      "id": "separate_empty_destination",
+      "functionality": "anim.version_bone_hide_property",
+      "input": {
+        "id": "separate_empty_destination",
+        "actions": [
+          {
+            "name": "DataAction",
+            "layer_name": "Layer",
+            "keyframe_strip": true,
+            "slots": [
+              {
+                "handle": 929201142,
+                "kind": "ARMATURE",
+                "name": "Data",
+                "curves": [
+                  {
+                    "data_path": "bones[\"Bone\"].hide",
+                    "array_index": 0,
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "value": 0.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          0.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          1.75,
+                          0.25
+                        ]
+                      },
+                      {
+                        "frame": 4.0,
+                        "value": 1.0,
+                        "interpolation": "LINEAR",
+                        "handle_left": [
+                          3.5,
+                          0.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          1.25
+                        ]
+                      },
+                      {
+                        "frame": 9.0,
+                        "value": 0.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          8.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          9.75,
+                          0.25
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "data_path": "bones[\"Bone\"].envelope_distance",
+                    "array_index": 0,
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "value": 2.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          0.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          1.75,
+                          2.25
+                        ]
+                      },
+                      {
+                        "frame": 4.0,
+                        "value": 3.0,
+                        "interpolation": "LINEAR",
+                        "handle_left": [
+                          3.5,
+                          2.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          3.25
+                        ]
+                      },
+                      {
+                        "frame": 9.0,
+                        "value": 2.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          8.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          9.75,
+                          2.25
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "ObjectAction",
+            "layer_name": null,
+            "keyframe_strip": false,
+            "slots": [
+              {
+                "handle": 929201142,
+                "kind": "OBJECT",
+                "name": "Rig",
+                "curves": []
+              }
+            ]
+          }
+        ],
+        "binding": {
+          "data_action": {
+            "action": "DataAction",
+            "slot": 929201142
+          },
+          "object_action": {
+            "action": "ObjectAction",
+            "slot": 929201142
+          }
+        }
+      },
+      "seed": null,
+      "comparison": "Exact slot handles, identifiers, concrete channelbags, FCurve paths/keys/handles/interpolation, statuses, source retention and native guarded undo/replay",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "separate_empty_destination",
+        "initial": [
+          {
+            "name": "DataAction",
+            "layer_name": "Layer",
+            "keyframe_strip": true,
+            "slots": [
+              {
+                "handle": 929201142,
+                "kind": "ARMATURE",
+                "name": "Data",
+                "identifier": "ARData",
+                "curves": [
+                  {
+                    "data_path": "bones[\"Bone\"].hide",
+                    "array_index": 0,
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "value": 0.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          0.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          1.75,
+                          0.25
+                        ]
+                      },
+                      {
+                        "frame": 4.0,
+                        "value": 1.0,
+                        "interpolation": "LINEAR",
+                        "handle_left": [
+                          3.5,
+                          0.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          1.25
+                        ]
+                      },
+                      {
+                        "frame": 9.0,
+                        "value": 0.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          8.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          9.75,
+                          0.25
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "data_path": "bones[\"Bone\"].envelope_distance",
+                    "array_index": 0,
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "value": 2.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          0.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          1.75,
+                          2.25
+                        ]
+                      },
+                      {
+                        "frame": 4.0,
+                        "value": 3.0,
+                        "interpolation": "LINEAR",
+                        "handle_left": [
+                          3.5,
+                          2.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          3.25
+                        ]
+                      },
+                      {
+                        "frame": 9.0,
+                        "value": 2.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          8.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          9.75,
+                          2.25
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "has_channelbag": true
+              }
+            ]
+          },
+          {
+            "name": "ObjectAction",
+            "layer_name": null,
+            "keyframe_strip": false,
+            "slots": [
+              {
+                "handle": 929201142,
+                "kind": "OBJECT",
+                "name": "Rig",
+                "identifier": "OBRig",
+                "curves": [],
+                "has_channelbag": false
+              }
+            ]
+          }
+        ],
+        "final": [
+          {
+            "name": "DataAction",
+            "layer_name": "Layer",
+            "keyframe_strip": true,
+            "slots": [
+              {
+                "handle": 929201142,
+                "kind": "ARMATURE",
+                "name": "Data",
+                "identifier": "ARData",
+                "curves": [
+                  {
+                    "data_path": "bones[\"Bone\"].hide",
+                    "array_index": 0,
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "value": 0.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          0.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          1.75,
+                          0.25
+                        ]
+                      },
+                      {
+                        "frame": 4.0,
+                        "value": 1.0,
+                        "interpolation": "LINEAR",
+                        "handle_left": [
+                          3.5,
+                          0.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          1.25
+                        ]
+                      },
+                      {
+                        "frame": 9.0,
+                        "value": 0.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          8.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          9.75,
+                          0.25
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "data_path": "bones[\"Bone\"].envelope_distance",
+                    "array_index": 0,
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "value": 2.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          0.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          1.75,
+                          2.25
+                        ]
+                      },
+                      {
+                        "frame": 4.0,
+                        "value": 3.0,
+                        "interpolation": "LINEAR",
+                        "handle_left": [
+                          3.5,
+                          2.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          3.25
+                        ]
+                      },
+                      {
+                        "frame": 9.0,
+                        "value": 2.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          8.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          9.75,
+                          2.25
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "has_channelbag": true
+              }
+            ]
+          },
+          {
+            "name": "ObjectAction",
+            "layer_name": "Layer",
+            "keyframe_strip": true,
+            "slots": [
+              {
+                "handle": 929201142,
+                "kind": "OBJECT",
+                "name": "Rig",
+                "identifier": "OBRig",
+                "curves": [
+                  {
+                    "data_path": "pose.bones[\"Bone\"].hide",
+                    "array_index": 0,
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "value": 0.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          0.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          1.75,
+                          0.25
+                        ]
+                      },
+                      {
+                        "frame": 4.0,
+                        "value": 1.0,
+                        "interpolation": "LINEAR",
+                        "handle_left": [
+                          3.5,
+                          0.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          1.25
+                        ]
+                      },
+                      {
+                        "frame": 9.0,
+                        "value": 0.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          8.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          9.75,
+                          0.25
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "has_channelbag": true
+              }
+            ]
+          }
+        ],
+        "second": [
+          {
+            "name": "DataAction",
+            "layer_name": "Layer",
+            "keyframe_strip": true,
+            "slots": [
+              {
+                "handle": 929201142,
+                "kind": "ARMATURE",
+                "name": "Data",
+                "identifier": "ARData",
+                "curves": [
+                  {
+                    "data_path": "bones[\"Bone\"].hide",
+                    "array_index": 0,
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "value": 0.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          0.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          1.75,
+                          0.25
+                        ]
+                      },
+                      {
+                        "frame": 4.0,
+                        "value": 1.0,
+                        "interpolation": "LINEAR",
+                        "handle_left": [
+                          3.5,
+                          0.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          1.25
+                        ]
+                      },
+                      {
+                        "frame": 9.0,
+                        "value": 0.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          8.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          9.75,
+                          0.25
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "data_path": "bones[\"Bone\"].envelope_distance",
+                    "array_index": 0,
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "value": 2.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          0.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          1.75,
+                          2.25
+                        ]
+                      },
+                      {
+                        "frame": 4.0,
+                        "value": 3.0,
+                        "interpolation": "LINEAR",
+                        "handle_left": [
+                          3.5,
+                          2.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          3.25
+                        ]
+                      },
+                      {
+                        "frame": 9.0,
+                        "value": 2.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          8.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          9.75,
+                          2.25
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "has_channelbag": true
+              }
+            ]
+          },
+          {
+            "name": "ObjectAction",
+            "layer_name": "Layer",
+            "keyframe_strip": true,
+            "slots": [
+              {
+                "handle": 929201142,
+                "kind": "OBJECT",
+                "name": "Rig",
+                "identifier": "OBRig",
+                "curves": [
+                  {
+                    "data_path": "pose.bones[\"Bone\"].hide",
+                    "array_index": 0,
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "value": 0.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          0.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          1.75,
+                          0.25
+                        ]
+                      },
+                      {
+                        "frame": 4.0,
+                        "value": 1.0,
+                        "interpolation": "LINEAR",
+                        "handle_left": [
+                          3.5,
+                          0.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          1.25
+                        ]
+                      },
+                      {
+                        "frame": 9.0,
+                        "value": 0.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          8.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          9.75,
+                          0.25
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "has_channelbag": true
+              }
+            ]
+          }
+        ],
+        "status": [
+          "FINISHED"
+        ],
+        "second_status": [
+          "FINISHED"
+        ],
+        "handle_map": [
+          {
+            "action": "DataAction",
+            "logical": 1,
+            "actual": 929201142
+          },
+          {
+            "action": "ObjectAction",
+            "logical": 1,
+            "actual": 929201142
+          }
+        ]
+      },
+      "rust": {
+        "description": {
+          "operator": {
+            "description": "Moves any F-Curves for the `hide` property of selected armatures into the action of the object. This will only operate on the first layer and strip of the action",
+            "idname": "anim.version_bone_hide_property",
+            "label": "Version Bone Hide Property",
+            "module": "anim",
+            "name": "version_bone_hide_property"
+          },
+          "routed": true,
+          "rust_native_available": false,
+          "status": "UNSUPPORTED"
+        },
+        "final": [
+          {
+            "keyframe_strip": true,
+            "layer_name": "Layer",
+            "name": "DataAction",
+            "slots": [
+              {
+                "curves": [
+                  {
+                    "array_index": 0,
+                    "data_path": "bones[\"Bone\"].hide",
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "handle_left": [
+                          0.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          1.75,
+                          0.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 0.0
+                      },
+                      {
+                        "frame": 4.0,
+                        "handle_left": [
+                          3.5,
+                          0.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          1.25
+                        ],
+                        "interpolation": "LINEAR",
+                        "value": 1.0
+                      },
+                      {
+                        "frame": 9.0,
+                        "handle_left": [
+                          8.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          9.75,
+                          0.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 0.0
+                      }
+                    ]
+                  },
+                  {
+                    "array_index": 0,
+                    "data_path": "bones[\"Bone\"].envelope_distance",
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "handle_left": [
+                          0.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          1.75,
+                          2.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 2.0
+                      },
+                      {
+                        "frame": 4.0,
+                        "handle_left": [
+                          3.5,
+                          2.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          3.25
+                        ],
+                        "interpolation": "LINEAR",
+                        "value": 3.0
+                      },
+                      {
+                        "frame": 9.0,
+                        "handle_left": [
+                          8.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          9.75,
+                          2.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 2.0
+                      }
+                    ]
+                  }
+                ],
+                "handle": 929201142,
+                "has_channelbag": true,
+                "identifier": "ARData",
+                "kind": "ARMATURE",
+                "name": "Data"
+              }
+            ]
+          },
+          {
+            "keyframe_strip": true,
+            "layer_name": "Layer",
+            "name": "ObjectAction",
+            "slots": [
+              {
+                "curves": [
+                  {
+                    "array_index": 0,
+                    "data_path": "pose.bones[\"Bone\"].hide",
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "handle_left": [
+                          0.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          1.75,
+                          0.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 0.0
+                      },
+                      {
+                        "frame": 4.0,
+                        "handle_left": [
+                          3.5,
+                          0.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          1.25
+                        ],
+                        "interpolation": "LINEAR",
+                        "value": 1.0
+                      },
+                      {
+                        "frame": 9.0,
+                        "handle_left": [
+                          8.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          9.75,
+                          0.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 0.0
+                      }
+                    ]
+                  }
+                ],
+                "handle": 929201142,
+                "has_channelbag": true,
+                "identifier": "OBRig",
+                "kind": "OBJECT",
+                "name": "Rig"
+              }
+            ]
+          }
+        ],
+        "id": "separate_empty_destination",
+        "initial": [
+          {
+            "keyframe_strip": true,
+            "layer_name": "Layer",
+            "name": "DataAction",
+            "slots": [
+              {
+                "curves": [
+                  {
+                    "array_index": 0,
+                    "data_path": "bones[\"Bone\"].hide",
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "handle_left": [
+                          0.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          1.75,
+                          0.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 0.0
+                      },
+                      {
+                        "frame": 4.0,
+                        "handle_left": [
+                          3.5,
+                          0.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          1.25
+                        ],
+                        "interpolation": "LINEAR",
+                        "value": 1.0
+                      },
+                      {
+                        "frame": 9.0,
+                        "handle_left": [
+                          8.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          9.75,
+                          0.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 0.0
+                      }
+                    ]
+                  },
+                  {
+                    "array_index": 0,
+                    "data_path": "bones[\"Bone\"].envelope_distance",
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "handle_left": [
+                          0.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          1.75,
+                          2.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 2.0
+                      },
+                      {
+                        "frame": 4.0,
+                        "handle_left": [
+                          3.5,
+                          2.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          3.25
+                        ],
+                        "interpolation": "LINEAR",
+                        "value": 3.0
+                      },
+                      {
+                        "frame": 9.0,
+                        "handle_left": [
+                          8.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          9.75,
+                          2.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 2.0
+                      }
+                    ]
+                  }
+                ],
+                "handle": 929201142,
+                "has_channelbag": true,
+                "identifier": "ARData",
+                "kind": "ARMATURE",
+                "name": "Data"
+              }
+            ]
+          },
+          {
+            "keyframe_strip": false,
+            "layer_name": null,
+            "name": "ObjectAction",
+            "slots": [
+              {
+                "curves": [],
+                "handle": 929201142,
+                "has_channelbag": false,
+                "identifier": "OBRig",
+                "kind": "OBJECT",
+                "name": "Rig"
+              }
+            ]
+          }
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"copied_curves\": 1,\n  \"limits\": \"First layer/keyframe strip typed native slots; only represented scalar FCurve keys/handles/interpolation\",\n  \"modified_armatures\": 1,\n  \"op\": \"anim.version_bone_hide_property\",\n  \"status\": \"FINISHED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "copied_curves": 1,
+            "limits": "First layer/keyframe strip typed native slots; only represented scalar FCurve keys/handles/interpolation",
+            "modified_armatures": 1,
+            "op": "anim.version_bone_hide_property",
+            "status": "FINISHED"
+          }
+        },
+        "second": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": false,\n  \"copied_curves\": 0,\n  \"limits\": \"First layer/keyframe strip typed native slots; only represented scalar FCurve keys/handles/interpolation\",\n  \"modified_armatures\": 1,\n  \"op\": \"anim.version_bone_hide_property\",\n  \"status\": \"FINISHED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": false,
+            "copied_curves": 0,
+            "limits": "First layer/keyframe strip typed native slots; only represented scalar FCurve keys/handles/interpolation",
+            "modified_armatures": 1,
+            "op": "anim.version_bone_hide_property",
+            "status": "FINISHED"
+          }
+        },
+        "second_store": [
+          {
+            "keyframe_strip": true,
+            "layer_name": "Layer",
+            "name": "DataAction",
+            "slots": [
+              {
+                "curves": [
+                  {
+                    "array_index": 0,
+                    "data_path": "bones[\"Bone\"].hide",
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "handle_left": [
+                          0.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          1.75,
+                          0.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 0.0
+                      },
+                      {
+                        "frame": 4.0,
+                        "handle_left": [
+                          3.5,
+                          0.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          1.25
+                        ],
+                        "interpolation": "LINEAR",
+                        "value": 1.0
+                      },
+                      {
+                        "frame": 9.0,
+                        "handle_left": [
+                          8.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          9.75,
+                          0.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 0.0
+                      }
+                    ]
+                  },
+                  {
+                    "array_index": 0,
+                    "data_path": "bones[\"Bone\"].envelope_distance",
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "handle_left": [
+                          0.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          1.75,
+                          2.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 2.0
+                      },
+                      {
+                        "frame": 4.0,
+                        "handle_left": [
+                          3.5,
+                          2.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          3.25
+                        ],
+                        "interpolation": "LINEAR",
+                        "value": 3.0
+                      },
+                      {
+                        "frame": 9.0,
+                        "handle_left": [
+                          8.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          9.75,
+                          2.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 2.0
+                      }
+                    ]
+                  }
+                ],
+                "handle": 929201142,
+                "has_channelbag": true,
+                "identifier": "ARData",
+                "kind": "ARMATURE",
+                "name": "Data"
+              }
+            ]
+          },
+          {
+            "keyframe_strip": true,
+            "layer_name": "Layer",
+            "name": "ObjectAction",
+            "slots": [
+              {
+                "curves": [
+                  {
+                    "array_index": 0,
+                    "data_path": "pose.bones[\"Bone\"].hide",
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "handle_left": [
+                          0.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          1.75,
+                          0.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 0.0
+                      },
+                      {
+                        "frame": 4.0,
+                        "handle_left": [
+                          3.5,
+                          0.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          1.25
+                        ],
+                        "interpolation": "LINEAR",
+                        "value": 1.0
+                      },
+                      {
+                        "frame": 9.0,
+                        "handle_left": [
+                          8.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          9.75,
+                          0.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 0.0
+                      }
+                    ]
+                  }
+                ],
+                "handle": 929201142,
+                "has_channelbag": true,
+                "identifier": "OBRig",
+                "kind": "OBJECT",
+                "name": "Rig"
+              }
+            ]
+          }
+        ],
+        "second_unchanged": true,
+        "undo": true
+      },
+      "route_verified": false,
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Native explicit isolated registry bound to actual ARMATURE object and its data, first layer/strip scalar channels; no general playback or .blend persistence"
+    },
+    {
+      "id": "existing_preserved",
+      "functionality": "anim.version_bone_hide_property",
+      "input": {
+        "id": "existing_preserved",
+        "actions": [
+          {
+            "name": "DataAction",
+            "layer_name": "Layer",
+            "keyframe_strip": true,
+            "slots": [
+              {
+                "handle": 929201142,
+                "kind": "ARMATURE",
+                "name": "Data",
+                "curves": [
+                  {
+                    "data_path": "bones[\"Bone\"].hide",
+                    "array_index": 0,
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "value": 0.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          0.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          1.75,
+                          0.25
+                        ]
+                      },
+                      {
+                        "frame": 4.0,
+                        "value": 1.0,
+                        "interpolation": "LINEAR",
+                        "handle_left": [
+                          3.5,
+                          0.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          1.25
+                        ]
+                      },
+                      {
+                        "frame": 9.0,
+                        "value": 0.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          8.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          9.75,
+                          0.25
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "data_path": "bones[\"Bone\"].envelope_distance",
+                    "array_index": 0,
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "value": 2.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          0.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          1.75,
+                          2.25
+                        ]
+                      },
+                      {
+                        "frame": 4.0,
+                        "value": 3.0,
+                        "interpolation": "LINEAR",
+                        "handle_left": [
+                          3.5,
+                          2.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          3.25
+                        ]
+                      },
+                      {
+                        "frame": 9.0,
+                        "value": 2.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          8.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          9.75,
+                          2.25
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "ObjectAction",
+            "layer_name": "Layer",
+            "keyframe_strip": true,
+            "slots": [
+              {
+                "handle": 929201142,
+                "kind": "OBJECT",
+                "name": "Rig",
+                "curves": [
+                  {
+                    "data_path": "pose.bones[\"Bone\"].hide",
+                    "array_index": 0,
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "value": 0.5,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          0.5,
+                          0.375
+                        ],
+                        "handle_right": [
+                          1.75,
+                          0.75
+                        ]
+                      },
+                      {
+                        "frame": 4.0,
+                        "value": 1.5,
+                        "interpolation": "LINEAR",
+                        "handle_left": [
+                          3.5,
+                          1.375
+                        ],
+                        "handle_right": [
+                          4.75,
+                          1.75
+                        ]
+                      },
+                      {
+                        "frame": 9.0,
+                        "value": 0.5,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          8.5,
+                          0.375
+                        ],
+                        "handle_right": [
+                          9.75,
+                          0.75
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "binding": {
+          "data_action": {
+            "action": "DataAction",
+            "slot": 929201142
+          },
+          "object_action": {
+            "action": "ObjectAction",
+            "slot": 929201142
+          }
+        }
+      },
+      "seed": null,
+      "comparison": "Exact slot handles, identifiers, concrete channelbags, FCurve paths/keys/handles/interpolation, statuses, source retention and native guarded undo/replay",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "existing_preserved",
+        "initial": [
+          {
+            "name": "DataAction",
+            "layer_name": "Layer",
+            "keyframe_strip": true,
+            "slots": [
+              {
+                "handle": 929201142,
+                "kind": "ARMATURE",
+                "name": "Data",
+                "identifier": "ARData",
+                "curves": [
+                  {
+                    "data_path": "bones[\"Bone\"].hide",
+                    "array_index": 0,
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "value": 0.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          0.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          1.75,
+                          0.25
+                        ]
+                      },
+                      {
+                        "frame": 4.0,
+                        "value": 1.0,
+                        "interpolation": "LINEAR",
+                        "handle_left": [
+                          3.5,
+                          0.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          1.25
+                        ]
+                      },
+                      {
+                        "frame": 9.0,
+                        "value": 0.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          8.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          9.75,
+                          0.25
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "data_path": "bones[\"Bone\"].envelope_distance",
+                    "array_index": 0,
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "value": 2.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          0.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          1.75,
+                          2.25
+                        ]
+                      },
+                      {
+                        "frame": 4.0,
+                        "value": 3.0,
+                        "interpolation": "LINEAR",
+                        "handle_left": [
+                          3.5,
+                          2.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          3.25
+                        ]
+                      },
+                      {
+                        "frame": 9.0,
+                        "value": 2.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          8.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          9.75,
+                          2.25
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "has_channelbag": true
+              }
+            ]
+          },
+          {
+            "name": "ObjectAction",
+            "layer_name": "Layer",
+            "keyframe_strip": true,
+            "slots": [
+              {
+                "handle": 929201142,
+                "kind": "OBJECT",
+                "name": "Rig",
+                "identifier": "OBRig",
+                "curves": [
+                  {
+                    "data_path": "pose.bones[\"Bone\"].hide",
+                    "array_index": 0,
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "value": 0.5,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          0.5,
+                          0.375
+                        ],
+                        "handle_right": [
+                          1.75,
+                          0.75
+                        ]
+                      },
+                      {
+                        "frame": 4.0,
+                        "value": 1.5,
+                        "interpolation": "LINEAR",
+                        "handle_left": [
+                          3.5,
+                          1.375
+                        ],
+                        "handle_right": [
+                          4.75,
+                          1.75
+                        ]
+                      },
+                      {
+                        "frame": 9.0,
+                        "value": 0.5,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          8.5,
+                          0.375
+                        ],
+                        "handle_right": [
+                          9.75,
+                          0.75
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "has_channelbag": true
+              }
+            ]
+          }
+        ],
+        "final": [
+          {
+            "name": "DataAction",
+            "layer_name": "Layer",
+            "keyframe_strip": true,
+            "slots": [
+              {
+                "handle": 929201142,
+                "kind": "ARMATURE",
+                "name": "Data",
+                "identifier": "ARData",
+                "curves": [
+                  {
+                    "data_path": "bones[\"Bone\"].hide",
+                    "array_index": 0,
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "value": 0.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          0.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          1.75,
+                          0.25
+                        ]
+                      },
+                      {
+                        "frame": 4.0,
+                        "value": 1.0,
+                        "interpolation": "LINEAR",
+                        "handle_left": [
+                          3.5,
+                          0.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          1.25
+                        ]
+                      },
+                      {
+                        "frame": 9.0,
+                        "value": 0.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          8.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          9.75,
+                          0.25
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "data_path": "bones[\"Bone\"].envelope_distance",
+                    "array_index": 0,
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "value": 2.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          0.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          1.75,
+                          2.25
+                        ]
+                      },
+                      {
+                        "frame": 4.0,
+                        "value": 3.0,
+                        "interpolation": "LINEAR",
+                        "handle_left": [
+                          3.5,
+                          2.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          3.25
+                        ]
+                      },
+                      {
+                        "frame": 9.0,
+                        "value": 2.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          8.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          9.75,
+                          2.25
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "has_channelbag": true
+              }
+            ]
+          },
+          {
+            "name": "ObjectAction",
+            "layer_name": "Layer",
+            "keyframe_strip": true,
+            "slots": [
+              {
+                "handle": 929201142,
+                "kind": "OBJECT",
+                "name": "Rig",
+                "identifier": "OBRig",
+                "curves": [
+                  {
+                    "data_path": "pose.bones[\"Bone\"].hide",
+                    "array_index": 0,
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "value": 0.5,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          0.5,
+                          0.375
+                        ],
+                        "handle_right": [
+                          1.75,
+                          0.75
+                        ]
+                      },
+                      {
+                        "frame": 4.0,
+                        "value": 1.5,
+                        "interpolation": "LINEAR",
+                        "handle_left": [
+                          3.5,
+                          1.375
+                        ],
+                        "handle_right": [
+                          4.75,
+                          1.75
+                        ]
+                      },
+                      {
+                        "frame": 9.0,
+                        "value": 0.5,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          8.5,
+                          0.375
+                        ],
+                        "handle_right": [
+                          9.75,
+                          0.75
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "has_channelbag": true
+              }
+            ]
+          }
+        ],
+        "second": [
+          {
+            "name": "DataAction",
+            "layer_name": "Layer",
+            "keyframe_strip": true,
+            "slots": [
+              {
+                "handle": 929201142,
+                "kind": "ARMATURE",
+                "name": "Data",
+                "identifier": "ARData",
+                "curves": [
+                  {
+                    "data_path": "bones[\"Bone\"].hide",
+                    "array_index": 0,
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "value": 0.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          0.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          1.75,
+                          0.25
+                        ]
+                      },
+                      {
+                        "frame": 4.0,
+                        "value": 1.0,
+                        "interpolation": "LINEAR",
+                        "handle_left": [
+                          3.5,
+                          0.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          1.25
+                        ]
+                      },
+                      {
+                        "frame": 9.0,
+                        "value": 0.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          8.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          9.75,
+                          0.25
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "data_path": "bones[\"Bone\"].envelope_distance",
+                    "array_index": 0,
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "value": 2.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          0.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          1.75,
+                          2.25
+                        ]
+                      },
+                      {
+                        "frame": 4.0,
+                        "value": 3.0,
+                        "interpolation": "LINEAR",
+                        "handle_left": [
+                          3.5,
+                          2.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          3.25
+                        ]
+                      },
+                      {
+                        "frame": 9.0,
+                        "value": 2.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          8.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          9.75,
+                          2.25
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "has_channelbag": true
+              }
+            ]
+          },
+          {
+            "name": "ObjectAction",
+            "layer_name": "Layer",
+            "keyframe_strip": true,
+            "slots": [
+              {
+                "handle": 929201142,
+                "kind": "OBJECT",
+                "name": "Rig",
+                "identifier": "OBRig",
+                "curves": [
+                  {
+                    "data_path": "pose.bones[\"Bone\"].hide",
+                    "array_index": 0,
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "value": 0.5,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          0.5,
+                          0.375
+                        ],
+                        "handle_right": [
+                          1.75,
+                          0.75
+                        ]
+                      },
+                      {
+                        "frame": 4.0,
+                        "value": 1.5,
+                        "interpolation": "LINEAR",
+                        "handle_left": [
+                          3.5,
+                          1.375
+                        ],
+                        "handle_right": [
+                          4.75,
+                          1.75
+                        ]
+                      },
+                      {
+                        "frame": 9.0,
+                        "value": 0.5,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          8.5,
+                          0.375
+                        ],
+                        "handle_right": [
+                          9.75,
+                          0.75
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "has_channelbag": true
+              }
+            ]
+          }
+        ],
+        "status": [
+          "FINISHED"
+        ],
+        "second_status": [
+          "FINISHED"
+        ],
+        "handle_map": [
+          {
+            "action": "DataAction",
+            "logical": 1,
+            "actual": 929201142
+          },
+          {
+            "action": "ObjectAction",
+            "logical": 1,
+            "actual": 929201142
+          }
+        ]
+      },
+      "rust": {
+        "description": {
+          "operator": {
+            "description": "Moves any F-Curves for the `hide` property of selected armatures into the action of the object. This will only operate on the first layer and strip of the action",
+            "idname": "anim.version_bone_hide_property",
+            "label": "Version Bone Hide Property",
+            "module": "anim",
+            "name": "version_bone_hide_property"
+          },
+          "routed": true,
+          "rust_native_available": false,
+          "status": "UNSUPPORTED"
+        },
+        "final": [
+          {
+            "keyframe_strip": true,
+            "layer_name": "Layer",
+            "name": "DataAction",
+            "slots": [
+              {
+                "curves": [
+                  {
+                    "array_index": 0,
+                    "data_path": "bones[\"Bone\"].hide",
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "handle_left": [
+                          0.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          1.75,
+                          0.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 0.0
+                      },
+                      {
+                        "frame": 4.0,
+                        "handle_left": [
+                          3.5,
+                          0.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          1.25
+                        ],
+                        "interpolation": "LINEAR",
+                        "value": 1.0
+                      },
+                      {
+                        "frame": 9.0,
+                        "handle_left": [
+                          8.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          9.75,
+                          0.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 0.0
+                      }
+                    ]
+                  },
+                  {
+                    "array_index": 0,
+                    "data_path": "bones[\"Bone\"].envelope_distance",
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "handle_left": [
+                          0.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          1.75,
+                          2.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 2.0
+                      },
+                      {
+                        "frame": 4.0,
+                        "handle_left": [
+                          3.5,
+                          2.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          3.25
+                        ],
+                        "interpolation": "LINEAR",
+                        "value": 3.0
+                      },
+                      {
+                        "frame": 9.0,
+                        "handle_left": [
+                          8.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          9.75,
+                          2.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 2.0
+                      }
+                    ]
+                  }
+                ],
+                "handle": 929201142,
+                "has_channelbag": true,
+                "identifier": "ARData",
+                "kind": "ARMATURE",
+                "name": "Data"
+              }
+            ]
+          },
+          {
+            "keyframe_strip": true,
+            "layer_name": "Layer",
+            "name": "ObjectAction",
+            "slots": [
+              {
+                "curves": [
+                  {
+                    "array_index": 0,
+                    "data_path": "pose.bones[\"Bone\"].hide",
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "handle_left": [
+                          0.5,
+                          0.375
+                        ],
+                        "handle_right": [
+                          1.75,
+                          0.75
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 0.5
+                      },
+                      {
+                        "frame": 4.0,
+                        "handle_left": [
+                          3.5,
+                          1.375
+                        ],
+                        "handle_right": [
+                          4.75,
+                          1.75
+                        ],
+                        "interpolation": "LINEAR",
+                        "value": 1.5
+                      },
+                      {
+                        "frame": 9.0,
+                        "handle_left": [
+                          8.5,
+                          0.375
+                        ],
+                        "handle_right": [
+                          9.75,
+                          0.75
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 0.5
+                      }
+                    ]
+                  }
+                ],
+                "handle": 929201142,
+                "has_channelbag": true,
+                "identifier": "OBRig",
+                "kind": "OBJECT",
+                "name": "Rig"
+              }
+            ]
+          }
+        ],
+        "id": "existing_preserved",
+        "initial": [
+          {
+            "keyframe_strip": true,
+            "layer_name": "Layer",
+            "name": "DataAction",
+            "slots": [
+              {
+                "curves": [
+                  {
+                    "array_index": 0,
+                    "data_path": "bones[\"Bone\"].hide",
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "handle_left": [
+                          0.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          1.75,
+                          0.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 0.0
+                      },
+                      {
+                        "frame": 4.0,
+                        "handle_left": [
+                          3.5,
+                          0.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          1.25
+                        ],
+                        "interpolation": "LINEAR",
+                        "value": 1.0
+                      },
+                      {
+                        "frame": 9.0,
+                        "handle_left": [
+                          8.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          9.75,
+                          0.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 0.0
+                      }
+                    ]
+                  },
+                  {
+                    "array_index": 0,
+                    "data_path": "bones[\"Bone\"].envelope_distance",
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "handle_left": [
+                          0.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          1.75,
+                          2.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 2.0
+                      },
+                      {
+                        "frame": 4.0,
+                        "handle_left": [
+                          3.5,
+                          2.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          3.25
+                        ],
+                        "interpolation": "LINEAR",
+                        "value": 3.0
+                      },
+                      {
+                        "frame": 9.0,
+                        "handle_left": [
+                          8.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          9.75,
+                          2.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 2.0
+                      }
+                    ]
+                  }
+                ],
+                "handle": 929201142,
+                "has_channelbag": true,
+                "identifier": "ARData",
+                "kind": "ARMATURE",
+                "name": "Data"
+              }
+            ]
+          },
+          {
+            "keyframe_strip": true,
+            "layer_name": "Layer",
+            "name": "ObjectAction",
+            "slots": [
+              {
+                "curves": [
+                  {
+                    "array_index": 0,
+                    "data_path": "pose.bones[\"Bone\"].hide",
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "handle_left": [
+                          0.5,
+                          0.375
+                        ],
+                        "handle_right": [
+                          1.75,
+                          0.75
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 0.5
+                      },
+                      {
+                        "frame": 4.0,
+                        "handle_left": [
+                          3.5,
+                          1.375
+                        ],
+                        "handle_right": [
+                          4.75,
+                          1.75
+                        ],
+                        "interpolation": "LINEAR",
+                        "value": 1.5
+                      },
+                      {
+                        "frame": 9.0,
+                        "handle_left": [
+                          8.5,
+                          0.375
+                        ],
+                        "handle_right": [
+                          9.75,
+                          0.75
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 0.5
+                      }
+                    ]
+                  }
+                ],
+                "handle": 929201142,
+                "has_channelbag": true,
+                "identifier": "OBRig",
+                "kind": "OBJECT",
+                "name": "Rig"
+              }
+            ]
+          }
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": false,\n  \"copied_curves\": 0,\n  \"limits\": \"First layer/keyframe strip typed native slots; only represented scalar FCurve keys/handles/interpolation\",\n  \"modified_armatures\": 1,\n  \"op\": \"anim.version_bone_hide_property\",\n  \"status\": \"FINISHED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": false,
+            "copied_curves": 0,
+            "limits": "First layer/keyframe strip typed native slots; only represented scalar FCurve keys/handles/interpolation",
+            "modified_armatures": 1,
+            "op": "anim.version_bone_hide_property",
+            "status": "FINISHED"
+          }
+        },
+        "second": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": false,\n  \"copied_curves\": 0,\n  \"limits\": \"First layer/keyframe strip typed native slots; only represented scalar FCurve keys/handles/interpolation\",\n  \"modified_armatures\": 1,\n  \"op\": \"anim.version_bone_hide_property\",\n  \"status\": \"FINISHED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": false,
+            "copied_curves": 0,
+            "limits": "First layer/keyframe strip typed native slots; only represented scalar FCurve keys/handles/interpolation",
+            "modified_armatures": 1,
+            "op": "anim.version_bone_hide_property",
+            "status": "FINISHED"
+          }
+        },
+        "second_store": [
+          {
+            "keyframe_strip": true,
+            "layer_name": "Layer",
+            "name": "DataAction",
+            "slots": [
+              {
+                "curves": [
+                  {
+                    "array_index": 0,
+                    "data_path": "bones[\"Bone\"].hide",
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "handle_left": [
+                          0.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          1.75,
+                          0.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 0.0
+                      },
+                      {
+                        "frame": 4.0,
+                        "handle_left": [
+                          3.5,
+                          0.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          1.25
+                        ],
+                        "interpolation": "LINEAR",
+                        "value": 1.0
+                      },
+                      {
+                        "frame": 9.0,
+                        "handle_left": [
+                          8.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          9.75,
+                          0.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 0.0
+                      }
+                    ]
+                  },
+                  {
+                    "array_index": 0,
+                    "data_path": "bones[\"Bone\"].envelope_distance",
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "handle_left": [
+                          0.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          1.75,
+                          2.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 2.0
+                      },
+                      {
+                        "frame": 4.0,
+                        "handle_left": [
+                          3.5,
+                          2.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          3.25
+                        ],
+                        "interpolation": "LINEAR",
+                        "value": 3.0
+                      },
+                      {
+                        "frame": 9.0,
+                        "handle_left": [
+                          8.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          9.75,
+                          2.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 2.0
+                      }
+                    ]
+                  }
+                ],
+                "handle": 929201142,
+                "has_channelbag": true,
+                "identifier": "ARData",
+                "kind": "ARMATURE",
+                "name": "Data"
+              }
+            ]
+          },
+          {
+            "keyframe_strip": true,
+            "layer_name": "Layer",
+            "name": "ObjectAction",
+            "slots": [
+              {
+                "curves": [
+                  {
+                    "array_index": 0,
+                    "data_path": "pose.bones[\"Bone\"].hide",
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "handle_left": [
+                          0.5,
+                          0.375
+                        ],
+                        "handle_right": [
+                          1.75,
+                          0.75
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 0.5
+                      },
+                      {
+                        "frame": 4.0,
+                        "handle_left": [
+                          3.5,
+                          1.375
+                        ],
+                        "handle_right": [
+                          4.75,
+                          1.75
+                        ],
+                        "interpolation": "LINEAR",
+                        "value": 1.5
+                      },
+                      {
+                        "frame": 9.0,
+                        "handle_left": [
+                          8.5,
+                          0.375
+                        ],
+                        "handle_right": [
+                          9.75,
+                          0.75
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 0.5
+                      }
+                    ]
+                  }
+                ],
+                "handle": 929201142,
+                "has_channelbag": true,
+                "identifier": "OBRig",
+                "kind": "OBJECT",
+                "name": "Rig"
+              }
+            ]
+          }
+        ],
+        "second_unchanged": true,
+        "undo": true
+      },
+      "route_verified": false,
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Native explicit isolated registry bound to actual ARMATURE object and its data, first layer/strip scalar channels; no general playback or .blend persistence"
+    },
+    {
+      "id": "shared_action_distinct_slots",
+      "functionality": "anim.version_bone_hide_property",
+      "input": {
+        "id": "shared_action_distinct_slots",
+        "actions": [
+          {
+            "name": "Shared",
+            "layer_name": "Layer",
+            "keyframe_strip": true,
+            "slots": [
+              {
+                "handle": 929201142,
+                "kind": "ARMATURE",
+                "name": "Data",
+                "curves": [
+                  {
+                    "data_path": "bones[\"Bone\"].hide",
+                    "array_index": 0,
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "value": 0.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          0.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          1.75,
+                          0.25
+                        ]
+                      },
+                      {
+                        "frame": 4.0,
+                        "value": 1.0,
+                        "interpolation": "LINEAR",
+                        "handle_left": [
+                          3.5,
+                          0.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          1.25
+                        ]
+                      },
+                      {
+                        "frame": 9.0,
+                        "value": 0.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          8.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          9.75,
+                          0.25
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "handle": 929201143,
+                "kind": "OBJECT",
+                "name": "Rig",
+                "curves": []
+              }
+            ]
+          }
+        ],
+        "binding": {
+          "data_action": {
+            "action": "Shared",
+            "slot": 929201142
+          },
+          "object_action": {
+            "action": "Shared",
+            "slot": 929201143
+          }
+        }
+      },
+      "seed": null,
+      "comparison": "Exact slot handles, identifiers, concrete channelbags, FCurve paths/keys/handles/interpolation, statuses, source retention and native guarded undo/replay",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "shared_action_distinct_slots",
+        "initial": [
+          {
+            "name": "Shared",
+            "layer_name": "Layer",
+            "keyframe_strip": true,
+            "slots": [
+              {
+                "handle": 929201142,
+                "kind": "ARMATURE",
+                "name": "Data",
+                "identifier": "ARData",
+                "curves": [
+                  {
+                    "data_path": "bones[\"Bone\"].hide",
+                    "array_index": 0,
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "value": 0.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          0.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          1.75,
+                          0.25
+                        ]
+                      },
+                      {
+                        "frame": 4.0,
+                        "value": 1.0,
+                        "interpolation": "LINEAR",
+                        "handle_left": [
+                          3.5,
+                          0.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          1.25
+                        ]
+                      },
+                      {
+                        "frame": 9.0,
+                        "value": 0.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          8.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          9.75,
+                          0.25
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "has_channelbag": true
+              },
+              {
+                "handle": 929201143,
+                "kind": "OBJECT",
+                "name": "Rig",
+                "identifier": "OBRig",
+                "curves": [],
+                "has_channelbag": false
+              }
+            ]
+          }
+        ],
+        "final": [
+          {
+            "name": "Shared",
+            "layer_name": "Layer",
+            "keyframe_strip": true,
+            "slots": [
+              {
+                "handle": 929201142,
+                "kind": "ARMATURE",
+                "name": "Data",
+                "identifier": "ARData",
+                "curves": [
+                  {
+                    "data_path": "bones[\"Bone\"].hide",
+                    "array_index": 0,
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "value": 0.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          0.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          1.75,
+                          0.25
+                        ]
+                      },
+                      {
+                        "frame": 4.0,
+                        "value": 1.0,
+                        "interpolation": "LINEAR",
+                        "handle_left": [
+                          3.5,
+                          0.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          1.25
+                        ]
+                      },
+                      {
+                        "frame": 9.0,
+                        "value": 0.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          8.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          9.75,
+                          0.25
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "has_channelbag": true
+              },
+              {
+                "handle": 929201143,
+                "kind": "OBJECT",
+                "name": "Rig",
+                "identifier": "OBRig",
+                "curves": [
+                  {
+                    "data_path": "pose.bones[\"Bone\"].hide",
+                    "array_index": 0,
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "value": 0.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          0.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          1.75,
+                          0.25
+                        ]
+                      },
+                      {
+                        "frame": 4.0,
+                        "value": 1.0,
+                        "interpolation": "LINEAR",
+                        "handle_left": [
+                          3.5,
+                          0.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          1.25
+                        ]
+                      },
+                      {
+                        "frame": 9.0,
+                        "value": 0.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          8.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          9.75,
+                          0.25
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "has_channelbag": true
+              }
+            ]
+          }
+        ],
+        "second": [
+          {
+            "name": "Shared",
+            "layer_name": "Layer",
+            "keyframe_strip": true,
+            "slots": [
+              {
+                "handle": 929201142,
+                "kind": "ARMATURE",
+                "name": "Data",
+                "identifier": "ARData",
+                "curves": [
+                  {
+                    "data_path": "bones[\"Bone\"].hide",
+                    "array_index": 0,
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "value": 0.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          0.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          1.75,
+                          0.25
+                        ]
+                      },
+                      {
+                        "frame": 4.0,
+                        "value": 1.0,
+                        "interpolation": "LINEAR",
+                        "handle_left": [
+                          3.5,
+                          0.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          1.25
+                        ]
+                      },
+                      {
+                        "frame": 9.0,
+                        "value": 0.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          8.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          9.75,
+                          0.25
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "has_channelbag": true
+              },
+              {
+                "handle": 929201143,
+                "kind": "OBJECT",
+                "name": "Rig",
+                "identifier": "OBRig",
+                "curves": [
+                  {
+                    "data_path": "pose.bones[\"Bone\"].hide",
+                    "array_index": 0,
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "value": 0.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          0.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          1.75,
+                          0.25
+                        ]
+                      },
+                      {
+                        "frame": 4.0,
+                        "value": 1.0,
+                        "interpolation": "LINEAR",
+                        "handle_left": [
+                          3.5,
+                          0.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          1.25
+                        ]
+                      },
+                      {
+                        "frame": 9.0,
+                        "value": 0.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          8.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          9.75,
+                          0.25
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "has_channelbag": true
+              }
+            ]
+          }
+        ],
+        "status": [
+          "FINISHED"
+        ],
+        "second_status": [
+          "FINISHED"
+        ],
+        "handle_map": [
+          {
+            "action": "Shared",
+            "logical": 1,
+            "actual": 929201142
+          },
+          {
+            "action": "Shared",
+            "logical": 2,
+            "actual": 929201143
+          }
+        ]
+      },
+      "rust": {
+        "description": {
+          "operator": {
+            "description": "Moves any F-Curves for the `hide` property of selected armatures into the action of the object. This will only operate on the first layer and strip of the action",
+            "idname": "anim.version_bone_hide_property",
+            "label": "Version Bone Hide Property",
+            "module": "anim",
+            "name": "version_bone_hide_property"
+          },
+          "routed": true,
+          "rust_native_available": false,
+          "status": "UNSUPPORTED"
+        },
+        "final": [
+          {
+            "keyframe_strip": true,
+            "layer_name": "Layer",
+            "name": "Shared",
+            "slots": [
+              {
+                "curves": [
+                  {
+                    "array_index": 0,
+                    "data_path": "bones[\"Bone\"].hide",
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "handle_left": [
+                          0.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          1.75,
+                          0.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 0.0
+                      },
+                      {
+                        "frame": 4.0,
+                        "handle_left": [
+                          3.5,
+                          0.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          1.25
+                        ],
+                        "interpolation": "LINEAR",
+                        "value": 1.0
+                      },
+                      {
+                        "frame": 9.0,
+                        "handle_left": [
+                          8.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          9.75,
+                          0.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 0.0
+                      }
+                    ]
+                  }
+                ],
+                "handle": 929201142,
+                "has_channelbag": true,
+                "identifier": "ARData",
+                "kind": "ARMATURE",
+                "name": "Data"
+              },
+              {
+                "curves": [
+                  {
+                    "array_index": 0,
+                    "data_path": "pose.bones[\"Bone\"].hide",
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "handle_left": [
+                          0.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          1.75,
+                          0.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 0.0
+                      },
+                      {
+                        "frame": 4.0,
+                        "handle_left": [
+                          3.5,
+                          0.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          1.25
+                        ],
+                        "interpolation": "LINEAR",
+                        "value": 1.0
+                      },
+                      {
+                        "frame": 9.0,
+                        "handle_left": [
+                          8.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          9.75,
+                          0.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 0.0
+                      }
+                    ]
+                  }
+                ],
+                "handle": 929201143,
+                "has_channelbag": true,
+                "identifier": "OBRig",
+                "kind": "OBJECT",
+                "name": "Rig"
+              }
+            ]
+          }
+        ],
+        "id": "shared_action_distinct_slots",
+        "initial": [
+          {
+            "keyframe_strip": true,
+            "layer_name": "Layer",
+            "name": "Shared",
+            "slots": [
+              {
+                "curves": [
+                  {
+                    "array_index": 0,
+                    "data_path": "bones[\"Bone\"].hide",
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "handle_left": [
+                          0.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          1.75,
+                          0.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 0.0
+                      },
+                      {
+                        "frame": 4.0,
+                        "handle_left": [
+                          3.5,
+                          0.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          1.25
+                        ],
+                        "interpolation": "LINEAR",
+                        "value": 1.0
+                      },
+                      {
+                        "frame": 9.0,
+                        "handle_left": [
+                          8.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          9.75,
+                          0.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 0.0
+                      }
+                    ]
+                  }
+                ],
+                "handle": 929201142,
+                "has_channelbag": true,
+                "identifier": "ARData",
+                "kind": "ARMATURE",
+                "name": "Data"
+              },
+              {
+                "curves": [],
+                "handle": 929201143,
+                "has_channelbag": false,
+                "identifier": "OBRig",
+                "kind": "OBJECT",
+                "name": "Rig"
+              }
+            ]
+          }
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"copied_curves\": 1,\n  \"limits\": \"First layer/keyframe strip typed native slots; only represented scalar FCurve keys/handles/interpolation\",\n  \"modified_armatures\": 1,\n  \"op\": \"anim.version_bone_hide_property\",\n  \"status\": \"FINISHED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "copied_curves": 1,
+            "limits": "First layer/keyframe strip typed native slots; only represented scalar FCurve keys/handles/interpolation",
+            "modified_armatures": 1,
+            "op": "anim.version_bone_hide_property",
+            "status": "FINISHED"
+          }
+        },
+        "second": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": false,\n  \"copied_curves\": 0,\n  \"limits\": \"First layer/keyframe strip typed native slots; only represented scalar FCurve keys/handles/interpolation\",\n  \"modified_armatures\": 1,\n  \"op\": \"anim.version_bone_hide_property\",\n  \"status\": \"FINISHED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": false,
+            "copied_curves": 0,
+            "limits": "First layer/keyframe strip typed native slots; only represented scalar FCurve keys/handles/interpolation",
+            "modified_armatures": 1,
+            "op": "anim.version_bone_hide_property",
+            "status": "FINISHED"
+          }
+        },
+        "second_store": [
+          {
+            "keyframe_strip": true,
+            "layer_name": "Layer",
+            "name": "Shared",
+            "slots": [
+              {
+                "curves": [
+                  {
+                    "array_index": 0,
+                    "data_path": "bones[\"Bone\"].hide",
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "handle_left": [
+                          0.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          1.75,
+                          0.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 0.0
+                      },
+                      {
+                        "frame": 4.0,
+                        "handle_left": [
+                          3.5,
+                          0.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          1.25
+                        ],
+                        "interpolation": "LINEAR",
+                        "value": 1.0
+                      },
+                      {
+                        "frame": 9.0,
+                        "handle_left": [
+                          8.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          9.75,
+                          0.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 0.0
+                      }
+                    ]
+                  }
+                ],
+                "handle": 929201142,
+                "has_channelbag": true,
+                "identifier": "ARData",
+                "kind": "ARMATURE",
+                "name": "Data"
+              },
+              {
+                "curves": [
+                  {
+                    "array_index": 0,
+                    "data_path": "pose.bones[\"Bone\"].hide",
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "handle_left": [
+                          0.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          1.75,
+                          0.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 0.0
+                      },
+                      {
+                        "frame": 4.0,
+                        "handle_left": [
+                          3.5,
+                          0.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          1.25
+                        ],
+                        "interpolation": "LINEAR",
+                        "value": 1.0
+                      },
+                      {
+                        "frame": 9.0,
+                        "handle_left": [
+                          8.5,
+                          -0.125
+                        ],
+                        "handle_right": [
+                          9.75,
+                          0.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 0.0
+                      }
+                    ]
+                  }
+                ],
+                "handle": 929201143,
+                "has_channelbag": true,
+                "identifier": "OBRig",
+                "kind": "OBJECT",
+                "name": "Rig"
+              }
+            ]
+          }
+        ],
+        "second_unchanged": true,
+        "undo": true
+      },
+      "route_verified": false,
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Native explicit isolated registry bound to actual ARMATURE object and its data, first layer/strip scalar channels; no general playback or .blend persistence"
+    },
+    {
+      "id": "no_hide_curves",
+      "functionality": "anim.version_bone_hide_property",
+      "input": {
+        "id": "no_hide_curves",
+        "actions": [
+          {
+            "name": "DataAction",
+            "layer_name": "Layer",
+            "keyframe_strip": true,
+            "slots": [
+              {
+                "handle": 929201142,
+                "kind": "ARMATURE",
+                "name": "Data",
+                "curves": [
+                  {
+                    "data_path": "bones[\"Bone\"].envelope_distance",
+                    "array_index": 0,
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "value": 2.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          0.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          1.75,
+                          2.25
+                        ]
+                      },
+                      {
+                        "frame": 4.0,
+                        "value": 3.0,
+                        "interpolation": "LINEAR",
+                        "handle_left": [
+                          3.5,
+                          2.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          3.25
+                        ]
+                      },
+                      {
+                        "frame": 9.0,
+                        "value": 2.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          8.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          9.75,
+                          2.25
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "ObjectAction",
+            "layer_name": null,
+            "keyframe_strip": false,
+            "slots": [
+              {
+                "handle": 929201142,
+                "kind": "OBJECT",
+                "name": "Rig",
+                "curves": []
+              }
+            ]
+          }
+        ],
+        "binding": {
+          "data_action": {
+            "action": "DataAction",
+            "slot": 929201142
+          },
+          "object_action": {
+            "action": "ObjectAction",
+            "slot": 929201142
+          }
+        }
+      },
+      "seed": null,
+      "comparison": "Exact slot handles, identifiers, concrete channelbags, FCurve paths/keys/handles/interpolation, statuses, source retention and native guarded undo/replay",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "no_hide_curves",
+        "initial": [
+          {
+            "name": "DataAction",
+            "layer_name": "Layer",
+            "keyframe_strip": true,
+            "slots": [
+              {
+                "handle": 929201142,
+                "kind": "ARMATURE",
+                "name": "Data",
+                "identifier": "ARData",
+                "curves": [
+                  {
+                    "data_path": "bones[\"Bone\"].envelope_distance",
+                    "array_index": 0,
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "value": 2.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          0.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          1.75,
+                          2.25
+                        ]
+                      },
+                      {
+                        "frame": 4.0,
+                        "value": 3.0,
+                        "interpolation": "LINEAR",
+                        "handle_left": [
+                          3.5,
+                          2.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          3.25
+                        ]
+                      },
+                      {
+                        "frame": 9.0,
+                        "value": 2.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          8.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          9.75,
+                          2.25
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "has_channelbag": true
+              }
+            ]
+          },
+          {
+            "name": "ObjectAction",
+            "layer_name": null,
+            "keyframe_strip": false,
+            "slots": [
+              {
+                "handle": 929201142,
+                "kind": "OBJECT",
+                "name": "Rig",
+                "identifier": "OBRig",
+                "curves": [],
+                "has_channelbag": false
+              }
+            ]
+          }
+        ],
+        "final": [
+          {
+            "name": "DataAction",
+            "layer_name": "Layer",
+            "keyframe_strip": true,
+            "slots": [
+              {
+                "handle": 929201142,
+                "kind": "ARMATURE",
+                "name": "Data",
+                "identifier": "ARData",
+                "curves": [
+                  {
+                    "data_path": "bones[\"Bone\"].envelope_distance",
+                    "array_index": 0,
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "value": 2.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          0.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          1.75,
+                          2.25
+                        ]
+                      },
+                      {
+                        "frame": 4.0,
+                        "value": 3.0,
+                        "interpolation": "LINEAR",
+                        "handle_left": [
+                          3.5,
+                          2.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          3.25
+                        ]
+                      },
+                      {
+                        "frame": 9.0,
+                        "value": 2.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          8.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          9.75,
+                          2.25
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "has_channelbag": true
+              }
+            ]
+          },
+          {
+            "name": "ObjectAction",
+            "layer_name": null,
+            "keyframe_strip": false,
+            "slots": [
+              {
+                "handle": 929201142,
+                "kind": "OBJECT",
+                "name": "Rig",
+                "identifier": "OBRig",
+                "curves": [],
+                "has_channelbag": false
+              }
+            ]
+          }
+        ],
+        "second": [
+          {
+            "name": "DataAction",
+            "layer_name": "Layer",
+            "keyframe_strip": true,
+            "slots": [
+              {
+                "handle": 929201142,
+                "kind": "ARMATURE",
+                "name": "Data",
+                "identifier": "ARData",
+                "curves": [
+                  {
+                    "data_path": "bones[\"Bone\"].envelope_distance",
+                    "array_index": 0,
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "value": 2.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          0.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          1.75,
+                          2.25
+                        ]
+                      },
+                      {
+                        "frame": 4.0,
+                        "value": 3.0,
+                        "interpolation": "LINEAR",
+                        "handle_left": [
+                          3.5,
+                          2.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          3.25
+                        ]
+                      },
+                      {
+                        "frame": 9.0,
+                        "value": 2.0,
+                        "interpolation": "CONSTANT",
+                        "handle_left": [
+                          8.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          9.75,
+                          2.25
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "has_channelbag": true
+              }
+            ]
+          },
+          {
+            "name": "ObjectAction",
+            "layer_name": null,
+            "keyframe_strip": false,
+            "slots": [
+              {
+                "handle": 929201142,
+                "kind": "OBJECT",
+                "name": "Rig",
+                "identifier": "OBRig",
+                "curves": [],
+                "has_channelbag": false
+              }
+            ]
+          }
+        ],
+        "status": [
+          "CANCELLED"
+        ],
+        "second_status": [
+          "CANCELLED"
+        ],
+        "handle_map": [
+          {
+            "action": "DataAction",
+            "logical": 1,
+            "actual": 929201142
+          },
+          {
+            "action": "ObjectAction",
+            "logical": 1,
+            "actual": 929201142
+          }
+        ]
+      },
+      "rust": {
+        "description": {
+          "operator": {
+            "description": "Moves any F-Curves for the `hide` property of selected armatures into the action of the object. This will only operate on the first layer and strip of the action",
+            "idname": "anim.version_bone_hide_property",
+            "label": "Version Bone Hide Property",
+            "module": "anim",
+            "name": "version_bone_hide_property"
+          },
+          "routed": true,
+          "rust_native_available": false,
+          "status": "UNSUPPORTED"
+        },
+        "final": [
+          {
+            "keyframe_strip": true,
+            "layer_name": "Layer",
+            "name": "DataAction",
+            "slots": [
+              {
+                "curves": [
+                  {
+                    "array_index": 0,
+                    "data_path": "bones[\"Bone\"].envelope_distance",
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "handle_left": [
+                          0.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          1.75,
+                          2.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 2.0
+                      },
+                      {
+                        "frame": 4.0,
+                        "handle_left": [
+                          3.5,
+                          2.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          3.25
+                        ],
+                        "interpolation": "LINEAR",
+                        "value": 3.0
+                      },
+                      {
+                        "frame": 9.0,
+                        "handle_left": [
+                          8.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          9.75,
+                          2.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 2.0
+                      }
+                    ]
+                  }
+                ],
+                "handle": 929201142,
+                "has_channelbag": true,
+                "identifier": "ARData",
+                "kind": "ARMATURE",
+                "name": "Data"
+              }
+            ]
+          },
+          {
+            "keyframe_strip": false,
+            "layer_name": null,
+            "name": "ObjectAction",
+            "slots": [
+              {
+                "curves": [],
+                "handle": 929201142,
+                "has_channelbag": false,
+                "identifier": "OBRig",
+                "kind": "OBJECT",
+                "name": "Rig"
+              }
+            ]
+          }
+        ],
+        "id": "no_hide_curves",
+        "initial": [
+          {
+            "keyframe_strip": true,
+            "layer_name": "Layer",
+            "name": "DataAction",
+            "slots": [
+              {
+                "curves": [
+                  {
+                    "array_index": 0,
+                    "data_path": "bones[\"Bone\"].envelope_distance",
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "handle_left": [
+                          0.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          1.75,
+                          2.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 2.0
+                      },
+                      {
+                        "frame": 4.0,
+                        "handle_left": [
+                          3.5,
+                          2.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          3.25
+                        ],
+                        "interpolation": "LINEAR",
+                        "value": 3.0
+                      },
+                      {
+                        "frame": 9.0,
+                        "handle_left": [
+                          8.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          9.75,
+                          2.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 2.0
+                      }
+                    ]
+                  }
+                ],
+                "handle": 929201142,
+                "has_channelbag": true,
+                "identifier": "ARData",
+                "kind": "ARMATURE",
+                "name": "Data"
+              }
+            ]
+          },
+          {
+            "keyframe_strip": false,
+            "layer_name": null,
+            "name": "ObjectAction",
+            "slots": [
+              {
+                "curves": [],
+                "handle": 929201142,
+                "has_channelbag": false,
+                "identifier": "OBRig",
+                "kind": "OBJECT",
+                "name": "Rig"
+              }
+            ]
+          }
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "ERROR: InvalidInput: CANCELLED: no selected armature hide curves with assigned data/object slots",
+              "type": "text"
+            }
+          ],
+          "isError": true
+        },
+        "second": {
+          "content": [
+            {
+              "text": "ERROR: InvalidInput: CANCELLED: no selected armature hide curves with assigned data/object slots",
+              "type": "text"
+            }
+          ],
+          "isError": true
+        },
+        "second_store": [
+          {
+            "keyframe_strip": true,
+            "layer_name": "Layer",
+            "name": "DataAction",
+            "slots": [
+              {
+                "curves": [
+                  {
+                    "array_index": 0,
+                    "data_path": "bones[\"Bone\"].envelope_distance",
+                    "keyframes": [
+                      {
+                        "frame": 1.0,
+                        "handle_left": [
+                          0.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          1.75,
+                          2.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 2.0
+                      },
+                      {
+                        "frame": 4.0,
+                        "handle_left": [
+                          3.5,
+                          2.875
+                        ],
+                        "handle_right": [
+                          4.75,
+                          3.25
+                        ],
+                        "interpolation": "LINEAR",
+                        "value": 3.0
+                      },
+                      {
+                        "frame": 9.0,
+                        "handle_left": [
+                          8.5,
+                          1.875
+                        ],
+                        "handle_right": [
+                          9.75,
+                          2.25
+                        ],
+                        "interpolation": "CONSTANT",
+                        "value": 2.0
+                      }
+                    ]
+                  }
+                ],
+                "handle": 929201142,
+                "has_channelbag": true,
+                "identifier": "ARData",
+                "kind": "ARMATURE",
+                "name": "Data"
+              }
+            ]
+          },
+          {
+            "keyframe_strip": false,
+            "layer_name": null,
+            "name": "ObjectAction",
+            "slots": [
+              {
+                "curves": [],
+                "handle": 929201142,
+                "has_channelbag": false,
+                "identifier": "OBRig",
+                "kind": "OBJECT",
+                "name": "Rig"
+              }
+            ]
+          }
+        ],
+        "second_unchanged": true,
+        "undo": true
+      },
+      "route_verified": false,
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Native explicit isolated registry bound to actual ARMATURE object and its data, first layer/strip scalar channels; no general playback or .blend persistence"
+    }
+  ],
+  "native_binary_sha256": "59495d0a63bbec5799ec0972eb1a323b0b1cd9e1e3ae619c95dd5b6ce1052e03"
+}

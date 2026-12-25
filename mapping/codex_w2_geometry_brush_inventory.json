@@ -1,0 +1,166 @@
+{
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "items": [
+    {
+      "id": "DRAW",
+      "name": "Draw",
+      "description": ""
+    },
+    {
+      "id": "DRAW_SHARP",
+      "name": "Draw Sharp",
+      "description": ""
+    },
+    {
+      "id": "CLAY",
+      "name": "Clay",
+      "description": ""
+    },
+    {
+      "id": "CLAY_STRIPS",
+      "name": "Clay Strips",
+      "description": ""
+    },
+    {
+      "id": "CLAY_THUMB",
+      "name": "Clay Thumb",
+      "description": ""
+    },
+    {
+      "id": "LAYER",
+      "name": "Layer",
+      "description": ""
+    },
+    {
+      "id": "INFLATE",
+      "name": "Inflate",
+      "description": ""
+    },
+    {
+      "id": "BLOB",
+      "name": "Blob",
+      "description": ""
+    },
+    {
+      "id": "CREASE",
+      "name": "Crease",
+      "description": ""
+    },
+    {
+      "id": "SMOOTH",
+      "name": "Smooth",
+      "description": ""
+    },
+    {
+      "id": "PLANE",
+      "name": "Plane",
+      "description": ""
+    },
+    {
+      "id": "MULTIPLANE_SCRAPE",
+      "name": "Multi-plane Scrape",
+      "description": ""
+    },
+    {
+      "id": "PINCH",
+      "name": "Pinch",
+      "description": ""
+    },
+    {
+      "id": "GRAB",
+      "name": "Grab",
+      "description": ""
+    },
+    {
+      "id": "ELASTIC_DEFORM",
+      "name": "Elastic Deform",
+      "description": ""
+    },
+    {
+      "id": "SNAKE_HOOK",
+      "name": "Snake Hook",
+      "description": ""
+    },
+    {
+      "id": "THUMB",
+      "name": "Thumb",
+      "description": ""
+    },
+    {
+      "id": "POSE",
+      "name": "Pose",
+      "description": ""
+    },
+    {
+      "id": "NUDGE",
+      "name": "Nudge",
+      "description": ""
+    },
+    {
+      "id": "ROTATE",
+      "name": "Rotate",
+      "description": ""
+    },
+    {
+      "id": "TOPOLOGY",
+      "name": "Slide Relax",
+      "description": ""
+    },
+    {
+      "id": "BOUNDARY",
+      "name": "Boundary",
+      "description": ""
+    },
+    {
+      "id": "SCENE_PROJECT",
+      "name": "Scene Project",
+      "description": ""
+    },
+    {
+      "id": "CLOTH",
+      "name": "Cloth",
+      "description": ""
+    },
+    {
+      "id": "SIMPLIFY",
+      "name": "Simplify",
+      "description": ""
+    },
+    {
+      "id": "MASK",
+      "name": "Mask",
+      "description": ""
+    },
+    {
+      "id": "DRAW_FACE_SETS",
+      "name": "Draw Face Sets",
+      "description": ""
+    },
+    {
+      "id": "DISPLACEMENT_ERASER",
+      "name": "Multires Displacement Eraser",
+      "description": ""
+    },
+    {
+      "id": "DISPLACEMENT_SMEAR",
+      "name": "Multires Displacement Smear",
+      "description": ""
+    },
+    {
+      "id": "PAINT",
+      "name": "Paint",
+      "description": ""
+    },
+    {
+      "id": "SMEAR",
+      "name": "Smear",
+      "description": ""
+    },
+    {
+      "id": "BLUR",
+      "name": "Blur",
+      "description": ""
+    }
+  ]
+}

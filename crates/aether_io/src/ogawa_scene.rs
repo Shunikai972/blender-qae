@@ -124,12 +124,35 @@ const ID:[f64;16]=[1.,0.,0.,0.,0.,1.,0.,0.,0.,0.,1.,0.,0.,0.,0.,1.];
 fn matrix_mul(a:[f64;16],b:[f64;16])->[f64;16]{std::array::from_fn(|i|(0..4).map(|k|a[(i/4)*4+k]*b[k*4+i%4]).sum())}
 /// Optional per-node sampled attributes that cannot be represented in the simple Mesh IR.
 /// Corner lists use Blender order and can be discontinuous at a shared vertex.
+/// Native Alembic SubD crease/corner/hole descriptors in original vertex/face indices.
+/// Sharpnesses are Alembic/OpenSubdiv values, not normalized Blender crease weights.
+#[derive(Clone,Debug,Default,PartialEq)]
+pub struct OgawaSubdTags{
+    pub crease_indices:Vec<i32>,pub crease_lengths:Vec<i32>,pub crease_sharpnesses:Vec<f32>,
+    pub corner_indices:Vec<i32>,pub corner_sharpnesses:Vec<f32>,pub holes:Vec<i32>,
+}
+impl OgawaSubdTags{
+    pub fn compatible_with(&self,mesh:&Mesh)->bool{
+        let lengths=self.crease_lengths.iter().try_fold(0usize,|x,&v|if v>=2{x.checked_add(v as usize)}else{None});
+        let Some(lengths)=lengths else{return false};
+        let corners=self.corner_indices.len();let chains=self.crease_lengths.len();
+        lengths==self.crease_indices.len()&&
+        (self.crease_sharpnesses.len()==chains||self.crease_sharpnesses.len()==lengths-chains)&&
+        corners==self.corner_sharpnesses.len()&&
+        self.crease_indices.iter().chain(&self.corner_indices).all(|&x|x>=0&&(x as usize)<mesh.vertices.len())&&
+        self.holes.iter().all(|&x|x>=0&&(x as usize)<mesh.faces.len())&&
+        self.holes.iter().collect::<std::collections::BTreeSet<_>>().len()==self.holes.len()&&
+        self.crease_sharpnesses.iter().chain(&self.corner_sharpnesses).all(|x|x.is_finite()&&*x>=0.)
+    }
+}
+
 #[derive(Default)]
 pub struct OgawaMeshExtras {
     pub subdivision_cage:bool,
     pub corner_colors:std::collections::BTreeMap<String,Vec<Vec<[f32;4]>>>,
     pub point_vec2:std::collections::BTreeMap<String,Vec<Vec<[f32;2]>>>,
     pub velocities:Vec<Vec<[f32;3]>>,
+    pub subd_tags:Vec<OgawaSubdTags>,
 }
 pub fn export_ogawa_hierarchy(objects:&[OgawaMeshNode<'_>],fps:f64,first_frame:i32)->Result<Vec<u8>,AetherError>{
     export_ogawa_hierarchy_with_extras(objects,&Default::default(),fps,first_frame)
@@ -405,6 +428,25 @@ pub fn export_ogawa_hierarchy_with_extras(objects:&[OgawaMeshNode<'_>],extras:&s
             props.push(archive.compound(arb, &ah));
         }
         if !subd {property(&mut hdr,0x5031a2,n,"N");props.push(archive.samples(&normals,true));}
+        if let Some(extra)=extras.get(&idx){
+            if !extra.subd_tags.is_empty(){
+                if !subd||!matches!(extra.subd_tags.len(),1)&&extra.subd_tags.len()!=frames{return Err(invalid())}
+                let tracks:Vec<&OgawaSubdTags>=(0..frames).map(|i|&extra.subd_tags[i.min(extra.subd_tags.len()-1)]).collect();
+                if sequence.iter().zip(&tracks).any(|(m,t)|!t.compatible_with(m)){return Err(invalid())}
+                macro_rules! field_track{($member:ident,$label:literal,$flags:expr)=>{
+                    if tracks.iter().any(|t|!t.$member.is_empty()){
+                        let bytes:Vec<Vec<u8>>=tracks.iter().map(|t|t.$member.iter().flat_map(|x|x.to_le_bytes()).collect()).collect();
+                        property(&mut hdr,$flags,n,$label);props.push(archive.samples(&bytes,true));
+                    }
+                }}
+                field_track!(crease_indices,".creaseIndices",0x1562);
+                field_track!(crease_lengths,".creaseLengths",0x1562);
+                field_track!(crease_sharpnesses,".creaseSharpnesses",0x15a2);
+                field_track!(corner_indices,".cornerIndices",0x1562);
+                field_track!(corner_sharpnesses,".cornerSharpnesses",0x15a2);
+                field_track!(holes,".holes",0x1562);
+            }
+        }
         let geom = archive.compound(props, &hdr);
         let shape_props = archive.compound(vec![geom], &compound_meta(if subd{26}else{6}, ".geom"));
         let mut shape_header = vec![];

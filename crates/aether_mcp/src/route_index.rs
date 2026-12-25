@@ -204,7 +204,6 @@ pub const EXTRA: &[(&str, &str)] = &[
     ("wm.doc_view_manual", "UNSUPPORTED"),
     ("wm.doc_view_manual_ui_context", "UNSUPPORTED"),
     ("wm.drop_blend_file", "UNSUPPORTED"),
-    ("wm.drop_import_file", "UNSUPPORTED"),
     ("wm.grease_pencil_export_pdf", "UNSUPPORTED"),
     ("wm.grease_pencil_import_svg", "UNSUPPORTED"),
     ("wm.id_linked_relocate", "UNSUPPORTED"),

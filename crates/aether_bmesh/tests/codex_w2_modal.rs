@@ -11,3 +11,12 @@ fn mesh()->Mesh{
  assert!(loop_cut(&m,[0,3],&[0.5,0.4]).is_err());assert!(loop_cut(&m,[0,2],&[0.5]).is_err());}
 #[test]fn knife_plane_splits_faces_and_is_atomic(){let m=mesh();let x=knife_plane(&m,[0.45,0.,0.],[1.,0.,0.],1e-8).unwrap();assert_eq!(x.mesh.faces.len(),3);assert_eq!(x.inserted_vertices.len(),2);assert!((x.mesh.surface_area()-2.).abs()<1e-12);assert!(knife_plane(&m,[0.;3],[0.;3],1e-8).is_err());}
 #[test]fn slide_has_clamp_and_repeatable_preview(){let m=mesh();let rs=BTreeMap::from([(1,[Some(0),Some(2)])]);let a=vertex_slide(&m,&rs,0.25,true).unwrap();assert_eq!(a.vertices[1],[1.25,0.,0.]);assert_eq!(vertex_slide(&m,&rs,-2.,true).unwrap().vertices[1],m.vertices[0]);assert!(vertex_slide(&m,&BTreeMap::from([(1,[None,Some(5)])]),0.5,true).is_err());assert_eq!(m.vertices[1],[1.,0.,0.]);}
+
+#[test]fn concave_knife_creates_three_separate_cycles(){
+ let v=vec![[0.,0.,0.],[4.,0.,0.],[4.,4.,0.],[3.,4.,0.],[3.,1.,0.],[1.,1.,0.],[1.,4.,0.],[0.,4.,0.]];
+ let m=Mesh::new("U",v,vec![Face{vertices:(0..8).collect(),material_index:0,smooth:true}]);
+ let r=knife_plane(&m,[0.,2.,0.],[0.,1.,0.],1e-8).unwrap();
+ assert_eq!(r.inserted_edges.len(),2);assert_eq!(r.mesh.faces.len(),3);assert_eq!(r.inserted_vertices.len(),4);
+ // Sum polygon Newell areas handles the concave lower ring correctly.
+ assert!((r.mesh.polygon_area_sum()-10.).abs()<1e-8);assert_eq!(TopologyGraph::from_mesh(&r.mesh).euler_characteristic,1);
+}

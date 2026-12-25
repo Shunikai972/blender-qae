@@ -102,6 +102,8 @@ pub const WAVE143_OPERATORS: &[&str] = &[
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct Wave143State {
     pub gp: GpObjectState,
+    #[serde(skip)]
+    pub w2_gp_history: crate::ops_codex_w2_gp::GpHistory,
     pub seq: SeqState,
     pub weight_clipboard: Option<f32>,
     pub active_weight_vertex: BTreeMap<String, u32>,

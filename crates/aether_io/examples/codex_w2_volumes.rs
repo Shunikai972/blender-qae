@@ -1,7 +1,7 @@
 use aether_io::vdb_dense::*;
 use serde_json::{json,Value};
 use std::{fs,path::Path};
-const POS:[[i32;3];11]=[[0,0,0],[1,0,0],[2,0,0],[3,0,0],[4,0,0],[5,0,0],[6,0,0],[7,0,0],[17,17,17],[257,257,257],[4097,4097,4097]];
+const POS:[[i32;3];12]=[[-1000000,12,-32],[0,0,0],[1,0,0],[2,0,0],[3,0,0],[4,0,0],[5,0,0],[6,0,0],[7,0,0],[17,17,17],[257,257,257],[4097,4097,4097]];
 const Q:[[f64;3];6]=[[-4.,-6.,-2.],[12.,10.,20.],[0.,0.,4.],[-4.,-6.,20.],[2.5,-1.25,8.75],[5.3,1.7,-1.]];
 fn mat()->[[f64;4];4]{[[1.,0.25,0.,0.],[-0.5,2.,0.,0.],[0.,0.,1.5,0.],[2.,-3.,4.,1.]]}
 fn points<const N:usize>(g:&SparseGrid<N>)->Value{
@@ -20,7 +20,31 @@ fn main()->Result<(),Box<dyn std::error::Error>>{
         g.insert_tile([a;3],side,[4.1273],on)?;h.insert_tile([a;3],side,[4.1273,0.125,-1.11],on)?;
         assert_eq!(g.sample([b;3]).1,on);
     }
+    g.set_voxel([-1000000,12,-32],[1.75],true)?;h.set_voxel([-1000000,12,-32],[1.75,-0.5,2.25],true)?;
     let mut out=serde_json::Map::new();
+    let half=fs::read(d.join("half_ref.vdb"))?;
+    let sparse=read_sparse_grid::<1>(&half,"scalar").ok_or("stream source scalar")?;
+    let vector_sparse=read_sparse_grid::<3>(&half,"vector").ok_or("stream source vector")?;
+    let budget=SparseStreamBudget{max_tiles:262144,max_leaf_blocks:8192,max_source_bytes:1<<20};
+    fn measure<const N:usize>(g:&SparseGrid<N>,budget:SparseStreamBudget)->Result<Value,Box<dyn std::error::Error>>{
+        let v=g.affine_stream_view(budget)?;let s=v.stats();let active=s.active_leaf_voxels+s.active_voxels_in_tiles;
+        assert!(s.source_bytes<1<<20&&active>60_000_000_000);
+        assert!(v.leaf_blocks().all(|b|b.values.len()==512&&b.origin.iter().all(|x|x%8==0)));
+        assert!(v.tiles().any(|b|!b.active&&b.side==128&&b.value!=v.background()));
+        assert!(v.tiles().any(|b|b.active&&b.side==4096));
+        let p=[-1000000,12,-32];assert!(v.sample(p).1);
+        let b=v.leaf_blocks().find(|b|(0..3).all(|i|p[i]>=b.origin[i]&&(p[i] as i64)<b.origin[i] as i64+8)).ok_or("signed leaf")?;
+        let i=((p[0]-b.origin[0])*64+(p[1]-b.origin[1])*8+p[2]-b.origin[2]) as usize;
+        assert!(b.active_mask[i/8]&(1<<(i%8))!=0);assert_eq!(b.values[i],v.sample(p).0);
+        let m=v.index_to_world();let inv=v.world_to_index();let q=[-3.5,12.25,8.5,1.];
+        let w:[f64;4]=std::array::from_fn(|j|(0..4).map(|i|q[i]*m[i][j]).sum());
+        let back:[f64;4]=std::array::from_fn(|j|(0..4).map(|i|w[i]*inv[i][j]).sum());assert!(q.iter().zip(back).all(|(&x,y)|(x-y).abs()<1e-10));
+        assert!(g.affine_stream_view(SparseStreamBudget{max_source_bytes:s.source_bytes-1,..budget}).is_err());
+        assert!(g.affine_stream_view(SparseStreamBudget{max_leaf_blocks:s.leaf_blocks-1,..budget}).is_err());
+        assert!(g.affine_stream_view(SparseStreamBudget{max_tiles:s.tiles-1,..budget}).is_err());
+        Ok(json!({"active_count":active,"active_leaf":s.active_leaf_voxels,"bounds":s.active_bounds,"source_bytes":s.source_bytes,"tiles":s.tiles,"leaf_blocks":s.leaf_blocks}))
+    }
+    out.insert("stream".into(),json!({"scalar":measure(&sparse,budget)?,"vector":measure(&vector_sparse,budget)?}));
     for (name,enc) in [("raw",SparseEncoding::Raw),("zip",SparseEncoding::Zip),("mask",SparseEncoding::Active),("zipmask",SparseEncoding::ZipActive)]{
         let b=write_sparse_archive(&[SparseArchiveGrid::FloatHalf("scalar",&g),SparseArchiveGrid::Vec3sHalf("vector",&h)],enc)?;
         fs::write(d.join(format!("{name}.vdb")),&b)?;
@@ -28,7 +52,7 @@ fn main()->Result<(),Box<dyn std::error::Error>>{
     }
     let src=fs::read(d.join("frustum_ref.vdb"))?;
     let fr=read_sparse_mapped_grid::<1>(&src,"frustum").ok_or("frustum source read")?;
-    assert!(read_sparse_grid::<1>(&src,"frustum").is_none());out.insert("frustum".into(),points(&fr));
+    assert!(read_sparse_grid::<1>(&src,"frustum").is_none());assert!(fr.affine_stream_view(budget).is_err());out.insert("frustum".into(),points(&fr));
     let b=write_sparse_archive(&[SparseArchiveGrid::Float("frustum",&fr)],SparseEncoding::ZipActive)?;fs::write(d.join("frustum_roundtrip.vdb"),b)?;
     let own=SparseGrid::from_frustum([0.125],mat(),FrustumTransform{min:[-4.,-6.,-2.],max:[12.,10.,20.],taper:0.35,depth:3.})?;
     let b=write_sparse_archive(&[SparseArchiveGrid::Float("native_frustum",&own)],SparseEncoding::Raw)?;fs::write(d.join("native_frustum.vdb"),b)?;

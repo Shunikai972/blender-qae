@@ -62,4 +62,26 @@ python tests/differential/verify_codex_w2_rigs_dna.py --no-build
 python tests/differential/verify_codex_w2_rigs_legacy.py --no-build
 ```
 
-W2 cumul distinct : 52 mesures conformes (44 Blender + 8 natives ; 37 EXACT_MATCH +15 NUMERICAL_MATCH). 18 tests Rust ciblés/historiques, dont 5 W2 et 13 de non-régression. R1/R2 réexécutions non ajoutées. Les 28 mesures DNA sont de nouvelle portée, pas des versions supplémentaires d'une mesure précédente. Pas d'annonce de parité complète. 
+W2 cumul distinct : 52 mesures conformes (44 Blender + 8 natives ; 37 EXACT_MATCH +15 NUMERICAL_MATCH). 18 tests Rust ciblés/historiques, dont 5 W2 et 13 de non-régression. R1/R2 réexécutions non ajoutées. Les 28 mesures DNA sont de nouvelle portée, pas des versions supplémentaires d'une mesure précédente. Pas d'annonce de parité complète.
+
+## W2 R4 : Track To et actions slottées
+
+Deux exemples --locked compilés RC0 en 6,22 s. Tests animation/rigging --lib + 2 nouvelles suites RC0 (9/9 : 6 nouveaux, 3 historiques, 0 échec/ignoré) en 9,58 s. aether_io --lib --locked profil dev de nouveau RC0, 50/50, 20,22 s ; replay de non-régression distinct, déjà couvert dans le compte A4, ne pas l'additionner au total équipe.
+
+### Track To
+Le noyau checked `aether_rigging::constraints::track_to::{TrackAxis,track_to_matrix,track_to_transform}` reproduit le calcul de base orientée de Blender (vectomat, trackto_evaluate) et interpolation rot/scale polaire dans le cas TRS positif sans shear. Nouvelles options : six axes track signés, up axis, target_z_up ou world Z, influence. Entrée invalide (indice, échelle non positive, influence nonfinie/hors bornes) retourne Err. L'ancien appel `apply_constraint(ConstraintSpec::TrackTo)` est conservé infallible, corrige son défaut Blender TRACK_NEGATIVE_Z / UP_Y, retourne inchangé sur erreur non représentable; le code appelant peut utiliser le chemin checked pour ne pas annoncer une mutation fausse. Matrices world-space contre le vrai Blender : 72 configurations distinctes (6 track ×2 up différents ×2 références Z ×3 influences), plus 3 replays de cet entry point legacy sur les mêmes références déjà mesurées. 75/75 NUMERICAL_MATCH, max 5,673713e-7, seuil 3e-5. Les 3 replays ne constituent pas trois configurations supplémentaires. 3 tests Rust (erreurs, axes coïncidents, négatif Z legacy). Rapport SHA 6dfb75ea3bf2e910ee9a280222dcffa24e5958e4285b51ba0428ee012a6a9337. Les autres contraintes, matrices avec shear, échelles négatives et espaces owner/target généraux restent ouverts.
+
+### Action slots et copie anim.version_bone_hide_property
+Blender 5.2.2 ne permet pas de 2e ActionLayer ni de 2e KeyframeStrip dans le layer (refus réel RC7), donc le nouveau `aether_animation::codex_w2_slots::SlottedAction` applique ces contraintes sans inventer une capacité multi-layer. Les NLA tracks de R2 sont distincts. Trois objets partagent une action avec un layer, un strip, trois slots opaques distincts, chacun des canaux location indépendants; identité du slot, target kind et cinq valeurs de vecteur mesurées. Les handles sont comparés par unicité, pas leur valeur numérique aléatoire.
+Copie checked de FCurve entre actions/slots ou deux slots d'une même action, compatible changement de préfixe `bones[...].hide` → `pose.bones[...].hide`, préserve source, coordonnées/poignées/interpolation, crée réellement layer/strip/keyframe channelbag destination si nécessaire comme anim_utils. La vraie action Blender `bpy.ops.anim.version_bone_hide_property()` a été exécutée deux fois : premier FINISHED crée exactement une FCurve, deuxième FINISHED dans Blender mais contenu inchangé. Le noyau Rust retourne true si insertion réelle, false si destination déjà présente, Err en cas de handle/kind/path invalide avant toute mutation. La preuve porte sur la sémantique du noyau, le routage MCP final reste la responsabilité A6. 20/20 mesures (14 exactes, 6 numériques, max 3,814698e-7) et 3 tests Rust. Rapport SHA 958fa906e6187926b2a1417a268b94c6b32289e8a441713cfa8f9fe246b4d9db. FCurve modifiers/samplers et tous les types d'ID non certifiés.
+
+```powershell
+cargo build --locked -j 2 --target-dir target/codex_w2_rigs -p aether_rigging -p aether_animation --example codex_w2_track_to --example codex_w2_slots
+cargo test --locked --profile dev -j 2 --target-dir target/codex_w2_rigs -p aether_rigging -p aether_animation --lib --test codex_w2_track_to --test codex_w2_slots
+cargo test --locked --profile dev -j 2 --target-dir target/codex_w2_rigs -p aether_io --lib
+python tests/differential/verify_codex_w2_rigs_track_to.py --no-build
+python tests/differential/verify_codex_w2_rigs_slots.py --no-build
+```
+Total W2 actuel : 147 mesures rapportées distinctes (139 Blender dont 3 replays des mêmes configs d'entry-point, 8 natives ; 51 exactes +96 numériques). 144 configurations/mesures de portée non rejouées en excluant les 3 replays TrackTo. 27 tests Rust ciblés/historiques distincts du lane (11 W2 +16 historiques), 50 historiques IO en replay supplémentaire déjà comptés A4, sans double cumul.
+
+Prévol suivant : iTaSC est effectivement exposé dans Blender 5.2.2 et l'oracle DLS (Animation) a été exécuté sur 4 rigs deux articulations Z-only, limites et branches ± ; résidus environ 9,88e-6, 1,67e-5, 3,17e-4 et 0,9000001 pour une cible inatteignable. Noyau DLS position-task préparé, pas encore appliqué/compilé. Ne pas l'assimiler au moteur iTaSC intégral (SDLS, tasks orientation, cache/simulation, multi-effecteurs restent à étudier).

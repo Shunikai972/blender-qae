@@ -11,7 +11,7 @@
         "id": "simple",
         "existing": [],
         "params": {
-          "directory": "tests/w2_drop_evjeub8l/simple",
+          "directory": "tests/w2_drop_2b87e_6i/simple",
           "files": [
             {
               "name": "Triangle.stl"
@@ -68,8 +68,8 @@
             "name": "drop_import_file"
           },
           "routed": true,
-          "rust_native_available": false,
-          "status": "UNSUPPORTED"
+          "rust_native_available": true,
+          "status": "IMPLEMENTED"
         },
         "id": "simple",
         "objects": [
@@ -132,7 +132,7 @@
         "unchanged": false,
         "undo": true
       },
-      "route_verified": false,
+      "route_verified": true,
       "max_abs_error": 0,
       "tolerance": 0,
       "limits": "Binary STL only; no external handlers, no arbitrary file access or mixed formats"
@@ -144,7 +144,7 @@
         "id": "weld_duplicate",
         "existing": [],
         "params": {
-          "directory": "tests/w2_drop_evjeub8l/weld_duplicate",
+          "directory": "tests/w2_drop_2b87e_6i/weld_duplicate",
           "files": [
             {
               "name": "Welded.stl"
@@ -216,8 +216,8 @@
             "name": "drop_import_file"
           },
           "routed": true,
-          "rust_native_available": false,
-          "status": "UNSUPPORTED"
+          "rust_native_available": true,
+          "status": "IMPLEMENTED"
         },
         "id": "weld_duplicate",
         "objects": [
@@ -295,7 +295,7 @@
         "unchanged": false,
         "undo": true
       },
-      "route_verified": false,
+      "route_verified": true,
       "max_abs_error": 0,
       "tolerance": 0,
       "limits": "Binary STL only; no external handlers, no arbitrary file access or mixed formats"
@@ -307,7 +307,7 @@
         "id": "batch",
         "existing": [],
         "params": {
-          "directory": "tests/w2_drop_evjeub8l/batch",
+          "directory": "tests/w2_drop_2b87e_6i/batch",
           "files": [
             {
               "name": "Alpha.stl"
@@ -395,8 +395,8 @@
             "name": "drop_import_file"
           },
           "routed": true,
-          "rust_native_available": false,
-          "status": "UNSUPPORTED"
+          "rust_native_available": true,
+          "status": "IMPLEMENTED"
         },
         "id": "batch",
         "objects": [
@@ -493,7 +493,7 @@
         "unchanged": false,
         "undo": true
       },
-      "route_verified": false,
+      "route_verified": true,
       "max_abs_error": 0,
       "tolerance": 0,
       "limits": "Binary STL only; no external handlers, no arbitrary file access or mixed formats"
@@ -507,7 +507,7 @@
           "Triangle"
         ],
         "params": {
-          "directory": "tests/w2_drop_evjeub8l/existing_name",
+          "directory": "tests/w2_drop_2b87e_6i/existing_name",
           "files": [
             {
               "name": "Triangle.stl"
@@ -564,8 +564,8 @@
             "name": "drop_import_file"
           },
           "routed": true,
-          "rust_native_available": false,
-          "status": "UNSUPPORTED"
+          "rust_native_available": true,
+          "status": "IMPLEMENTED"
         },
         "id": "existing_name",
         "objects": [
@@ -628,7 +628,7 @@
         "unchanged": false,
         "undo": true
       },
-      "route_verified": false,
+      "route_verified": true,
       "max_abs_error": 0,
       "tolerance": 0,
       "limits": "Binary STL only; no external handlers, no arbitrary file access or mixed formats"
@@ -647,8 +647,8 @@
           "name": "drop_import_file"
         },
         "routed": true,
-        "rust_native_available": false,
-        "status": "UNSUPPORTED"
+        "rust_native_available": true,
+        "status": "IMPLEMENTED"
       },
       "id": "canonical_escape",
       "objects": [],
@@ -666,5 +666,5 @@
       "undo": false
     }
   },
-  "native_binary_sha256": "6bde38eb7b4bd007b2105adf4d01fbc986e265b21e1b918b1e917ca8ca2d1348"
+  "native_binary_sha256": "59495d0a63bbec5799ec0972eb1a323b0b1cd9e1e3ae619c95dd5b6ce1052e03"
 }

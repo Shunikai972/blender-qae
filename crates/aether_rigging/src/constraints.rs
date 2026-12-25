@@ -2,7 +2,10 @@
 //! `Floor`, `TrackTo`) and safe recursive-descent arithmetic Driver evaluator (zero `eval`).
 
 use aether_core::AetherError;
-use aether_math::{Transform, Vec3};
+use aether_math::Transform;
+
+#[path="codex_w2_track_to.rs"]
+pub mod track_to;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
@@ -51,13 +54,13 @@ pub fn apply_constraint(mut tr: Transform, cst: &ConstraintSpec) -> Transform {
             }
         }
         ConstraintSpec::TrackTo { target_pos, influence } => {
-            let w = influence.clamp(0.0, 1.0);
-            let d = Vec3::from_array(target_pos) - Vec3::from_array(tr.location);
-            let yaw = d.y.atan2(d.x) - std::f64::consts::FRAC_PI_2;
-            let horiz = (d.x * d.x + d.y * d.y).sqrt().max(1e-9);
-            let pitch = d.z.atan2(horiz);
-            tr.rotation_euler[0] = tr.rotation_euler[0] * (1.0 - w) + pitch * w;
-            tr.rotation_euler[2] = tr.rotation_euler[2] * (1.0 - w) + yaw * w;
+            let target=Transform{location:target_pos,..Transform::default()};
+            // Blender Track To default is negative Z tracking, positive Y up.
+            // Legacy infallible API leaves invalid inputs unchanged; explicit caller
+            // should use track_to_transform for checked errors and arbitrary signed axes.
+            if let Ok(sol)=track_to::track_to_transform(tr,target,track_to::TrackAxis{axis:2,negative:true},1,false,influence.clamp(0.,1.)){
+                tr=sol;
+            }
         }
     }
     tr

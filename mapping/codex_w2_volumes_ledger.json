@@ -19,7 +19,7 @@
       "id": "vdb.half.range",
       "status": "EXACT_MATCH",
       "criterion": "ties, subnormal, signed zero, out-of-range explicit rejection",
-      "evidence": "RNE ties, subnormal, signed zero raw bits in Rust, active/inactive including nonzero background/lower tiles, finite binary16 overflow rejects. Actual Blender Python value comparisons (Python numerical equality does not distinguish signed zero) pass."
+      "evidence": "R4 fixture adds signed active voxel x=-1e6, all 107 assertions pass; native signed zero and RNE bit tests. Python numerical equality not bit sign on zeros."
     },
     {
       "id": "vdb.frustum.map",
@@ -53,18 +53,19 @@
       "id": "abc.clock",
       "status": "PARTIAL",
       "criterion": "W1 uniform 255 limit; variable and cyclic clocks with actual independent samples",
-      "evidence": "Acyclic sentinel corrected to SDK f64::MAX/32, explicit native uniform/cyclic/acyclic writer time sampler rebind; Rust tests cyclic/acyclic schedule and negative bounds pass. Actual SDK/Blender differential pending: example fails earlier reading matrix rotation op due constant logical clock mismatch."
+      "evidence": "Shared clock writer uniform/cyclic/acyclic, sentinel DBL_MAX/32, validation invalid schedules. SDK abcls -t reports actual acyclic [0,.125,.5,1.25] and cyclic start [0,.125], period .5; Blender reopens both and translations at exact sample times [0,1,2,3], abs err0. Independent per-track/mixed clock writer, arbitrary interpolation and >255 samples remain."
     },
     {
       "id": "abc.xform",
-      "status": "FAILED",
+      "status": "PARTIAL",
       "criterion": "W1 hierarchy/translations; matrix rotations/scales, inheritance flags, arbitrary op-stack coverage",
-      "evidence": "New xform reader preserves op/hint+channels and inherits/parent world. Official T52022 translation inherits=false native test passes exact raw f64=1.9999999552965164 (Blender f32 rounds2). But actual cube-rotating1 differential native failed before Blender due `.ops` logical10/physical1/clock0(max1), sampling clock erroneously required sample>0. Correct fix constant physical sample0 prepared, next link. No false successful rotation claim."
+      "evidence": "R3 FAILED fixed: constant physical payload sample0 independent of logical count/property clock. Official T52022 translation+inherits=false and cube-rotating1 10-frame matrix rotations now independently bpy confirmed max 4.47035e-8/5.96046e-8. Raw operations and type/hint/clock composition implemented, only translation/matrix fixtures; general multiple-op stacks, rotations axes, inheritance writer not independently verified."
     },
     {
       "id": "abc.subd",
       "status": "PARTIAL",
-      "criterion": "W1 cage only; crease/corner/holes, varying topology and face sets"
+      "criterion": "W1 cage only; crease/corner/holes, varying topology and face sets",
+      "evidence": "R4 native OgawaSubdTags sampled creaseIndices/lengths/sharpness, corner indices/sharpness and holes with vertex/face/length validation. Actual Blender source 5 tag arrays and native writer 6 arrays SDK exact; actual Blender reopens edge crease .5/.25 and vertex .75 exact (2 NUMERICAL_MATCH). Hole only SDK data, not consumed bpy. Arbitrary chain/limit/faceSets/boundary modes remain."
     },
     {
       "id": "abc.properties",
@@ -211,6 +212,12 @@
       "status": "QUALITY_COMPARISON",
       "criterion": "Factory-startup actual rigid/cloth/particle/fluid simulations, compare invariant and quantitative metrics; no universal parity claim",
       "evidence": "Actual Bullet 40 frames (free fall 12 numerical, bounce quality max .563m), cloth 20 frames (pin drift 0, RMS .430m), Manta 6-frame liquid/gas both quality comparison. Full solver parity not claimed."
+    },
+    {
+      "id": "vdb.stream.affine",
+      "status": "EXACT_MATCH",
+      "criterion": "Typed borrowed tile/leaf sparse blocks with inactive data, masks, affine row+inverse matrices, budget, no box expansion, real source fixture",
+      "evidence": "Actual Blender/OpenVDB scalar+vec3 active_count 68719477253, active_leaf5, bounds [-1000000,0,-32] to [8191,8191,8191]; 3 tiles and 2 leaf blocks, source bytes 4571/12795, 6 exact independent assertions. Budget records/bytes, inactive tile, signed leaf mask/value and inverse affine verified; nonlinear frustum explicitly rejected. Gemini contract docs/CODEX_GEMINI_VDB_INTERFACE_W2.md. GPU implementation/performance not validated by A4."
     }
   ],
   "rust_first_link": {
@@ -230,11 +237,11 @@
   },
   "independent_reports": {
     "vdb": {
-      "count": 101,
-      "exact": 90,
+      "count": 107,
+      "exact": 96,
       "numerical": 11,
       "max_abs": 3.552713678800501e-15,
-      "sha256": "d844db82126eb292cdfa9e5709b8bede200ce2e3e6df1f93a6cd67f9325cd260"
+      "sha256": "de000be7984c10802c4f2fb6ea3013877951e0056bb74054283d0d4c605c4464"
     },
     "mantaflow": {
       "count": 50,
@@ -249,8 +256,19 @@
       "sha256": "4999997475c1deac291ec7ebd93cafc0ef8eb64d87c2b1e787bc1e65ba33e28a"
     },
     "alembic_w3": {
-      "status": "FAILED",
-      "reason": "example aborts `Invalid/unsupported Ogawa transform operation`; cube-rotating1 physical .ops constant with logical count10/clock0 max1, choose erroneously uses clock. Correct fix prepared, queued next link"
+      "count": 6,
+      "exact": 2,
+      "numerical": 4,
+      "max_abs": 5.960464477539063e-8,
+      "sha256": "0bbbd8694853eae82cccceb023a3436e578e4c1de7172e8f133878ea9da435b6",
+      "prior_failed_fixed": true
+    },
+    "subd_w4": {
+      "count": 13,
+      "exact": 11,
+      "numerical": 2,
+      "max_abs": 0,
+      "sha256": "142fbe883621a22fecfbcf6d7a01fd37e47497fda609f78cca77532d8be31f9a"
     }
   },
   "rust_third_link": {
@@ -260,5 +278,12 @@
     "failed_final": 0,
     "negative_history": "83 tests include test which intentionally verifies residual report for incompatible internal anchor. Initial Alembic raw test erroneously expected rounded 2.0; actual fixture stores 1.9999999552965164. Test now checks exact raw and world inheritance; production unchanged for that correction.",
     "notes": "First and second 70/80 are contained, not cumulative. 40 codec chunks exercised by one Rust test."
+  },
+  "rust_fourth_link": {
+    "historical": 62,
+    "new": 24,
+    "passed": 86,
+    "failed": 0,
+    "notes": "83 previous included; added authentic rotation const sample, SubD tags invalid lengths and sparse stream contract. One codec test contains 40 authentic chunks."
   }
 }

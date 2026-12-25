@@ -16,6 +16,8 @@ mod w2_curve_fields;
 mod w2_ngon;
 #[path = "codex_w2/functions.rs"]
 mod w2_functions;
+#[path = "codex_w2/math.rs"]
+mod w2_math;
 #[path = "codex_w2/lists.rs"]
 mod w2_lists;
 pub mod catalog_extra;

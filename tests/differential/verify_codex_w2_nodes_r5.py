@@ -45,7 +45,7 @@ def cases():
         for r in range(4):
             out=f'Column {c+1} Row {r+1}'
             add(make(f'matrix.separate.{c}.{r}','SeparateMatrix',{'Matrix':mat(perspective)},out=out))
-    for name,m in [('affine',affine),('perspective',perspective)]:
+    for name,m in [('affine',affine),('perspective',perspective),('negative_w',perspective[:12]+[-.125,.25,-.375,-2.])]:
         for node,vec in [('ProjectPoint','Vector'),('TransformPoint','Vector'),('TransformDirection','Direction')]:
             add(make('matrix.'+node+'.'+name,node,{vec:[.5,-1.25,2.], 'Transform':mat(m)}))
     q1=[.75,.25,-.25,.25]
@@ -65,7 +65,7 @@ def cases():
         add(make(f'rotation.axis_angle.{i}','AxisAngleToRotation',{'Axis':axis,'Angle':angle},metric='quat'))
     for name,e in [('zero',[0.,0.,0.]),('general',[.4,-.8,1.2]),('gimbal',[.4,math.pi/2,-.8])]:
         add(make('rotation.euler.'+name,'EulerToRotation',{'Euler':e},metric='quat'))
-    for name,q in [('general',q1),('negative',q2),('zero',[0.,0.,0.,0.]),('identity',[1.,0.,0.,0.])]:
+    for name,q in [('general',q1),('negative',q2),('zero',[0.,0.,0.,0.]),('identity',[1.,0.,0.,0.]),('negative_identity',[-1.,0.,0.,0.])]:
         add(make('rotation.quaternion.'+name,'QuaternionToRotation',{k:v for k,v in zip('WXYZ',q)},metric='quat'))
         add(make('rotation.invert.'+name,'InvertRotation',{'Rotation':quat(q)},metric='quat'))
         add(make('rotation.vector.'+name,'RotateVector',{'Rotation':quat(q),'Vector':[.5,-1.25,2.]}))
@@ -98,6 +98,15 @@ def cases():
             add(make('color.combine.'+mode+'.'+name,'CombineColor',dict(zip(('Red','Green','Blue','Alpha'),c)),props={'mode':mode}))
             for out in ('Red','Green','Blue','Alpha'):
                 add(make('color.separate.'+mode+'.'+name+'.'+out,'SeparateColor',{'Color':color(c)},props={'mode':mode},out=out))
+    # Typed property-backed constants (not fake input sockets).
+    for label,node,property,value,vtype in (
+        ('bool.true','InputBool','boolean',True,'Bool'),('bool.false','InputBool','boolean',False,'Bool'),
+        ('int.exact','InputInt','integer',16777221,'Int'),('int.min','InputInt','integer',-2147483648,'Int'),
+        ('color','InputColor','value',[.05,.3,.75,.2],'Color'),('rotation','InputRotation','rotation_euler',[.6,-.3,1.1],'Vec3'),
+        ('vector','InputVector','vector',[-.7,.3,1.25],'Vec3'),
+        ('unicode','InputString','string','\u00e9ABC\u03a9','Text'),('empty','InputString','string','','Text')):
+        c=make('constant.'+label,node,props={property:value},metric='quat'if node=='InputRotation'else'direct',candidate=value if node=='InputString'else None)
+        c['native']['Value']={vtype:value};add(c)
     add(make('string.linebreak','InputSpecialCharacters',out='Line Break',candidate='\n'))
     add(make('string.tab','InputSpecialCharacters',out='Tab',candidate='\t'))
     return cases
@@ -164,7 +173,8 @@ def svd_metrics(m,u,s,v):
     reconstructed=[sum(u[4*r+k]*s[k]*v[4*c+k]for k in range(3))for r in range(3)for c in range(3)]
     orig=[m[4*r+c]for r in range(3)for c in range(3)]
     uv=[max(abs(sum(a[4*k+r]*a[4*k+c]for k in range(3))-(r==c))for r in range(3)for c in range(3))for a in (u,v)]
-    return max(error(reconstructed,orig),*uv,max(0.,-min(s)))
+    homogeneous=max(abs(a[k]-(1. if k==15 else 0.))for a in (u,v)for k in (3,7,11,12,13,14,15))
+    return max(error(reconstructed,orig),*uv,max(0.,-min(s)),homogeneous)
 def main():
     source=cases()
     only='--oracle-only'in sys.argv

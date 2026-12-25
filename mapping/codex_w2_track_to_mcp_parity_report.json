@@ -1,0 +1,702 @@
+{
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "passed": 4,
+  "failed": 0,
+  "cases": [
+    {
+      "id": "explicit_position",
+      "functionality": "rig.apply_constraint TRACK_TO",
+      "input": {
+        "id": "explicit_position",
+        "owner": {
+          "location": [
+            2.0,
+            -0.75,
+            1.0
+          ],
+          "rotation_euler": [
+            0.25,
+            0.125,
+            -0.5
+          ],
+          "scale": [
+            1.0,
+            2.0,
+            0.5
+          ]
+        },
+        "target": {
+          "location": [
+            -1.5,
+            2.25,
+            3.0
+          ],
+          "rotation_euler": [
+            0.625,
+            -0.25,
+            0.3
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "params": {
+          "target_location": [
+            -1.5,
+            2.25,
+            3.0
+          ],
+          "track_axis": "TRACK_NEGATIVE_Z",
+          "up_axis": "UP_Y",
+          "influence": 1.0
+        }
+      },
+      "seed": null,
+      "comparison": "World TRS matrix and actual transaction undo/redo; one-shot evaluated transform, reference evaluated persistent constraint",
+      "status": "NUMERICAL_MATCH",
+      "blender": {
+        "id": "explicit_position",
+        "matrix": [
+          [
+            0.650791347026825,
+            0.6043907999992371,
+            0.3482630252838135,
+            2.0
+          ],
+          [
+            0.7592566013336182,
+            -0.5180492997169495,
+            -0.29851117730140686,
+            -0.75
+          ],
+          [
+            1.4901161193847656e-08,
+            1.8347578048706055,
+            -0.19900745153427124,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rust": {
+        "id": "explicit_position",
+        "matrix": [
+          [
+            0.6507913734559685,
+            0.6043908450127584,
+            0.34826301657349623,
+            2.0
+          ],
+          [
+            0.7592566023652967,
+            -0.5180492957252214,
+            -0.2985111570629967,
+            -0.75
+          ],
+          [
+            0.0,
+            1.8347579223601587,
+            -0.19900743804199789,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"constraint\": \"TRACK_TO\",\n  \"limits\": \"Explicit unparented world TRS and one-time application; no persistent constraint binding\",\n  \"matrix\": [\n    [\n      0.6507913734559685,\n      0.6043908450127584,\n      0.34826301657349623,\n      2.0\n    ],\n    [\n      0.7592566023652967,\n      -0.5180492957252214,\n      -0.2985111570629967,\n      -0.75\n    ],\n    [\n      0.0,\n      1.8347579223601587,\n      -0.19900743804199789,\n      1.0\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      1.0\n    ]\n  ],\n  \"object\": \"Owner\",\n  \"transform\": {\n    \"location\": [\n      2.0,\n      -0.75,\n      1.0\n    ],\n    \"rotation_euler\": [\n      1.980148246173894,\n      -0.0,\n      0.8621700546672264\n    ],\n    \"scale\": [\n      1.0,\n      2.0,\n      0.5\n    ]\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "constraint": "TRACK_TO",
+            "limits": "Explicit unparented world TRS and one-time application; no persistent constraint binding",
+            "matrix": [
+              [
+                0.6507913734559685,
+                0.6043908450127584,
+                0.34826301657349623,
+                2.0
+              ],
+              [
+                0.7592566023652967,
+                -0.5180492957252214,
+                -0.2985111570629967,
+                -0.75
+              ],
+              [
+                0.0,
+                1.8347579223601587,
+                -0.19900743804199789,
+                1.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "object": "Owner",
+            "transform": {
+              "location": [
+                2.0,
+                -0.75,
+                1.0
+              ],
+              "rotation_euler": [
+                1.980148246173894,
+                -0.0,
+                0.8621700546672264
+              ],
+              "scale": [
+                1.0,
+                2.0,
+                0.5
+              ]
+            }
+          }
+        },
+        "undo": true
+      },
+      "max_abs_error": 1.1748955319745846e-07,
+      "tolerance": 2e-06,
+      "limits": "Unparented finite positive owner scales, one-time native transform application, no persistent constraint binding; A5 kernel separately verified"
+    },
+    {
+      "id": "object_rotated_up",
+      "functionality": "rig.apply_constraint TRACK_TO",
+      "input": {
+        "id": "object_rotated_up",
+        "owner": {
+          "location": [
+            2.0,
+            -0.75,
+            1.0
+          ],
+          "rotation_euler": [
+            0.25,
+            0.125,
+            -0.5
+          ],
+          "scale": [
+            1.0,
+            2.0,
+            0.5
+          ]
+        },
+        "target": {
+          "location": [
+            -1.5,
+            2.25,
+            3.0
+          ],
+          "rotation_euler": [
+            0.625,
+            -0.25,
+            0.3
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "params": {
+          "target_object": "Target",
+          "track_axis": "TRACK_Y",
+          "up_axis": "UP_X",
+          "use_target_z": true,
+          "influence": 0.375
+        }
+      },
+      "seed": null,
+      "comparison": "World TRS matrix and actual transaction undo/redo; one-shot evaluated transform, reference evaluated persistent constraint",
+      "status": "NUMERICAL_MATCH",
+      "blender": {
+        "id": "object_rotated_up",
+        "matrix": [
+          [
+            0.7778910994529724,
+            0.2125881314277649,
+            -0.3096719980239868,
+            2.0
+          ],
+          [
+            -0.4483652114868164,
+            1.568877100944519,
+            -0.21425744891166687,
+            -0.75
+          ],
+          [
+            0.44028863310813904,
+            1.2220607995986938,
+            0.32893311977386475,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rust": {
+        "id": "object_rotated_up",
+        "matrix": [
+          [
+            0.777891080152541,
+            0.21258818190371287,
+            -0.3096720174829457,
+            2.0
+          ],
+          [
+            -0.44836528561711325,
+            1.5688766437812363,
+            -0.21425749100259905,
+            -0.75
+          ],
+          [
+            0.4402885849901147,
+            1.2220606946926151,
+            0.32893307698879015,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"constraint\": \"TRACK_TO\",\n  \"limits\": \"Explicit unparented world TRS and one-time application; no persistent constraint binding\",\n  \"matrix\": [\n    [\n      0.777891080152541,\n      0.21258818190371287,\n      -0.3096720174829457,\n      2.0\n    ],\n    [\n      -0.44836528561711325,\n      1.5688766437812363,\n      -0.21425749100259905,\n      -0.75\n    ],\n    [\n      0.4402885849901147,\n      1.2220606946926151,\n      0.32893307698879015,\n      1.0\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      1.0\n    ]\n  ],\n  \"object\": \"Owner\",\n  \"transform\": {\n    \"location\": [\n      2.0,\n      -0.75,\n      1.0\n    ],\n    \"rotation_euler\": [\n      0.7485042525848445,\n      -0.45592006363529547,\n      -0.5228750377319592\n    ],\n    \"scale\": [\n      1.0,\n      2.0,\n      0.5\n    ]\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "constraint": "TRACK_TO",
+            "limits": "Explicit unparented world TRS and one-time application; no persistent constraint binding",
+            "matrix": [
+              [
+                0.777891080152541,
+                0.21258818190371287,
+                -0.3096720174829457,
+                2.0
+              ],
+              [
+                -0.44836528561711325,
+                1.5688766437812363,
+                -0.21425749100259905,
+                -0.75
+              ],
+              [
+                0.4402885849901147,
+                1.2220606946926151,
+                0.32893307698879015,
+                1.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "object": "Owner",
+            "transform": {
+              "location": [
+                2.0,
+                -0.75,
+                1.0
+              ],
+              "rotation_euler": [
+                0.7485042525848445,
+                -0.45592006363529547,
+                -0.5228750377319592
+              ],
+              "scale": [
+                1.0,
+                2.0,
+                0.5
+              ]
+            }
+          }
+        },
+        "undo": true
+      },
+      "max_abs_error": 4.571632827854444e-07,
+      "tolerance": 2e-06,
+      "limits": "Unparented finite positive owner scales, one-time native transform application, no persistent constraint binding; A5 kernel separately verified"
+    },
+    {
+      "id": "object_other_axis",
+      "functionality": "rig.apply_constraint TRACK_TO",
+      "input": {
+        "id": "object_other_axis",
+        "owner": {
+          "location": [
+            2.0,
+            -0.75,
+            1.0
+          ],
+          "rotation_euler": [
+            0.25,
+            0.125,
+            -0.5
+          ],
+          "scale": [
+            1.0,
+            2.0,
+            0.5
+          ]
+        },
+        "target": {
+          "location": [
+            -1.5,
+            2.25,
+            3.0
+          ],
+          "rotation_euler": [
+            0.625,
+            -0.25,
+            0.3
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "params": {
+          "target_object": "Target",
+          "track_axis": "TRACK_NEGATIVE_X",
+          "up_axis": "UP_Z",
+          "influence": 0.75
+        }
+      },
+      "seed": null,
+      "comparison": "World TRS matrix and actual transaction undo/redo; one-shot evaluated transform, reference evaluated persistent constraint",
+      "status": "NUMERICAL_MATCH",
+      "blender": {
+        "id": "object_other_axis",
+        "matrix": [
+          [
+            0.7509755492210388,
+            1.2414779663085938,
+            0.11260396242141724,
+            2.0
+          ],
+          [
+            -0.5681442618370056,
+            1.5624122619628906,
+            -0.12935306131839752,
+            -0.75
+          ],
+          [
+            -0.3365228474140167,
+            0.13266293704509735,
+            0.46966803073883057,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rust": {
+        "id": "object_other_axis",
+        "matrix": [
+          [
+            0.7509756172048098,
+            1.2414782219414018,
+            0.11260392807886274,
+            2.0
+          ],
+          [
+            -0.5681443514064062,
+            1.5624123523306337,
+            -0.12935310808612016,
+            -0.75
+          ],
+          [
+            -0.3365228347807159,
+            0.13266297799262183,
+            0.46966810495249817,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"constraint\": \"TRACK_TO\",\n  \"limits\": \"Explicit unparented world TRS and one-time application; no persistent constraint binding\",\n  \"matrix\": [\n    [\n      0.7509756172048098,\n      1.2414782219414018,\n      0.11260392807886274,\n      2.0\n    ],\n    [\n      -0.5681443514064062,\n      1.5624123523306337,\n      -0.12935310808612016,\n      -0.75\n    ],\n    [\n      -0.3365228347807159,\n      0.13266297799262183,\n      0.46966810495249817,\n      1.0\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      1.0\n    ]\n  ],\n  \"object\": \"Owner\",\n  \"transform\": {\n    \"location\": [\n      2.0,\n      -0.75,\n      1.0\n    ],\n    \"rotation_euler\": [\n      0.07049825463729385,\n      0.34322191862778634,\n      -0.6476746516134133\n    ],\n    \"scale\": [\n      1.0,\n      2.0,\n      0.5\n    ]\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "constraint": "TRACK_TO",
+            "limits": "Explicit unparented world TRS and one-time application; no persistent constraint binding",
+            "matrix": [
+              [
+                0.7509756172048098,
+                1.2414782219414018,
+                0.11260392807886274,
+                2.0
+              ],
+              [
+                -0.5681443514064062,
+                1.5624123523306337,
+                -0.12935310808612016,
+                -0.75
+              ],
+              [
+                -0.3365228347807159,
+                0.13266297799262183,
+                0.46966810495249817,
+                1.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "object": "Owner",
+            "transform": {
+              "location": [
+                2.0,
+                -0.75,
+                1.0
+              ],
+              "rotation_euler": [
+                0.07049825463729385,
+                0.34322191862778634,
+                -0.6476746516134133
+              ],
+              "scale": [
+                1.0,
+                2.0,
+                0.5
+              ]
+            }
+          }
+        },
+        "undo": true
+      },
+      "max_abs_error": 2.5563280803275745e-07,
+      "tolerance": 2e-06,
+      "limits": "Unparented finite positive owner scales, one-time native transform application, no persistent constraint binding; A5 kernel separately verified"
+    },
+    {
+      "id": "zero_influence",
+      "functionality": "rig.apply_constraint TRACK_TO",
+      "input": {
+        "id": "zero_influence",
+        "owner": {
+          "location": [
+            2.0,
+            -0.75,
+            1.0
+          ],
+          "rotation_euler": [
+            0.25,
+            0.125,
+            -0.5
+          ],
+          "scale": [
+            1.0,
+            2.0,
+            0.5
+          ]
+        },
+        "target": {
+          "location": [
+            -1.5,
+            2.25,
+            3.0
+          ],
+          "rotation_euler": [
+            0.625,
+            -0.25,
+            0.3
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "params": {
+          "target_object": "Target",
+          "track_axis": "TRACK_X",
+          "up_axis": "UP_Z",
+          "influence": 0.0
+        }
+      },
+      "seed": null,
+      "comparison": "World TRS matrix and actual transaction undo/redo; one-shot evaluated transform, reference evaluated persistent constraint",
+      "status": "NUMERICAL_MATCH",
+      "blender": {
+        "id": "zero_influence",
+        "matrix": [
+          [
+            0.8707353472709656,
+            0.983180820941925,
+            -0.006300385110080242,
+            2.0
+          ],
+          [
+            -0.47568491101264954,
+            1.6710255146026611,
+            -0.13751573860645294,
+            -0.75
+          ],
+          [
+            -0.1246747300028801,
+            0.49094727635383606,
+            0.4806763231754303,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rust": {
+        "id": "zero_influence",
+        "matrix": [
+          [
+            0.870735370708766,
+            0.9831808272902961,
+            -0.0063003850846578835,
+            2.0
+          ],
+          [
+            -0.47568490101325483,
+            1.671025507381838,
+            -0.13751573852456625,
+            -0.75
+          ],
+          [
+            -0.12467473338522769,
+            0.49094726247127524,
+            0.4806763222854108,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": false,\n  \"constraint\": \"TRACK_TO\",\n  \"limits\": \"Explicit unparented world TRS and one-time application; no persistent constraint binding\",\n  \"matrix\": [\n    [\n      0.870735370708766,\n      0.9831808272902961,\n      -0.0063003850846578835,\n      2.0\n    ],\n    [\n      -0.47568490101325483,\n      1.671025507381838,\n      -0.13751573852456625,\n      -0.75\n    ],\n    [\n      -0.12467473338522769,\n      0.49094726247127524,\n      0.4806763222854108,\n      1.0\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      1.0\n    ]\n  ],\n  \"object\": \"Owner\",\n  \"transform\": {\n    \"location\": [\n      2.0,\n      -0.75,\n      1.0\n    ],\n    \"rotation_euler\": [\n      0.25,\n      0.125,\n      -0.5\n    ],\n    \"scale\": [\n      1.0,\n      2.0,\n      0.5\n    ]\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": false,
+            "constraint": "TRACK_TO",
+            "limits": "Explicit unparented world TRS and one-time application; no persistent constraint binding",
+            "matrix": [
+              [
+                0.870735370708766,
+                0.9831808272902961,
+                -0.0063003850846578835,
+                2.0
+              ],
+              [
+                -0.47568490101325483,
+                1.671025507381838,
+                -0.13751573852456625,
+                -0.75
+              ],
+              [
+                -0.12467473338522769,
+                0.49094726247127524,
+                0.4806763222854108,
+                1.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "object": "Owner",
+            "transform": {
+              "location": [
+                2.0,
+                -0.75,
+                1.0
+              ],
+              "rotation_euler": [
+                0.25,
+                0.125,
+                -0.5
+              ],
+              "scale": [
+                1.0,
+                2.0,
+                0.5
+              ]
+            }
+          }
+        },
+        "undo": true
+      },
+      "max_abs_error": 2.3437800478198767e-08,
+      "tolerance": 2e-06,
+      "limits": "Unparented finite positive owner scales, one-time native transform application, no persistent constraint binding; A5 kernel separately verified"
+    }
+  ],
+  "native_binary_sha256": "59495d0a63bbec5799ec0972eb1a323b0b1cd9e1e3ae619c95dd5b6ce1052e03"
+}

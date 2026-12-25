@@ -1,0 +1,5306 @@
+{
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "passed": 5,
+  "failed": 0,
+  "cases": [
+    {
+      "id": "separated",
+      "functionality": "grease_pencil.duplicate_move",
+      "input": {
+        "id": "separated",
+        "op": "grease_pencil.duplicate_move",
+        "strokes": [
+          {
+            "points": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.5,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375
+            ],
+            "opacities": [
+              0.25,
+              0.375,
+              0.5
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "uvs": [
+              0.0,
+              0.125,
+              0.25
+            ],
+            "weights": [
+              0.5,
+              0.5,
+              0.5
+            ],
+            "cyclic": false,
+            "material_index": 0
+          },
+          {
+            "points": [
+              [
+                4.0,
+                0.0,
+                0.25
+              ],
+              [
+                4.0,
+                0.5,
+                0.25
+              ],
+              [
+                4.0,
+                1.0,
+                0.25
+              ],
+              [
+                4.0,
+                1.5,
+                0.25
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375,
+              0.5
+            ],
+            "opacities": [
+              0.25,
+              0.375,
+              0.5,
+              0.625
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "uvs": [
+              0.0,
+              0.125,
+              0.25,
+              0.375
+            ],
+            "weights": [
+              0.5,
+              0.5,
+              0.5,
+              0.5
+            ],
+            "cyclic": true,
+            "material_index": 1
+          },
+          {
+            "points": [
+              [
+                8.0,
+                0.0,
+                0.5
+              ],
+              [
+                8.0,
+                0.5,
+                0.5
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25
+            ],
+            "opacities": [
+              0.25,
+              0.375
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "uvs": [
+              0.0,
+              0.125
+            ],
+            "weights": [
+              0.5,
+              0.5
+            ],
+            "cyclic": false,
+            "material_index": 0
+          }
+        ],
+        "selected": [
+          0,
+          2
+        ],
+        "mode": "EDIT",
+        "selection_mode": "STROKE",
+        "frame": 1,
+        "params": {
+          "GREASE_PENCIL_OT_duplicate": {},
+          "TRANSFORM_OT_translate": {
+            "value": [
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      },
+      "seed": null,
+      "comparison": "exact positions/radii/opacity/vertex RGBA/material/cyclic/selection; native undo/redo",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "separated",
+        "initial": [
+          {
+            "points": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.5,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375
+            ],
+            "opacities": [
+              0.25,
+              0.375,
+              0.5
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "selected": true
+          },
+          {
+            "points": [
+              [
+                4.0,
+                0.0,
+                0.25
+              ],
+              [
+                4.0,
+                0.5,
+                0.25
+              ],
+              [
+                4.0,
+                1.0,
+                0.25
+              ],
+              [
+                4.0,
+                1.5,
+                0.25
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375,
+              0.5
+            ],
+            "opacities": [
+              0.25,
+              0.375,
+              0.5,
+              0.625
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": true,
+            "material_index": 1,
+            "selected": false
+          },
+          {
+            "points": [
+              [
+                8.0,
+                0.0,
+                0.5
+              ],
+              [
+                8.0,
+                0.5,
+                0.5
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25
+            ],
+            "opacities": [
+              0.25,
+              0.375
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "selected": true
+          }
+        ],
+        "final": [
+          {
+            "points": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.5,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375
+            ],
+            "opacities": [
+              0.25,
+              0.375,
+              0.5
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "selected": false
+          },
+          {
+            "points": [
+              [
+                4.0,
+                0.0,
+                0.25
+              ],
+              [
+                4.0,
+                0.5,
+                0.25
+              ],
+              [
+                4.0,
+                1.0,
+                0.25
+              ],
+              [
+                4.0,
+                1.5,
+                0.25
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375,
+              0.5
+            ],
+            "opacities": [
+              0.25,
+              0.375,
+              0.5,
+              0.625
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": true,
+            "material_index": 1,
+            "selected": false
+          },
+          {
+            "points": [
+              [
+                8.0,
+                0.0,
+                0.5
+              ],
+              [
+                8.0,
+                0.5,
+                0.5
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25
+            ],
+            "opacities": [
+              0.25,
+              0.375
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "selected": false
+          },
+          {
+            "points": [
+              [
+                1.0,
+                2.0,
+                3.0
+              ],
+              [
+                1.0,
+                2.5,
+                3.0
+              ],
+              [
+                1.0,
+                3.0,
+                3.0
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375
+            ],
+            "opacities": [
+              0.25,
+              0.375,
+              0.5
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "selected": true
+          },
+          {
+            "points": [
+              [
+                9.0,
+                2.0,
+                3.5
+              ],
+              [
+                9.0,
+                2.5,
+                3.5
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25
+            ],
+            "opacities": [
+              0.25,
+              0.375
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "selected": true
+          }
+        ],
+        "status": [
+          "FINISHED"
+        ],
+        "error": null
+      },
+      "rust": {
+        "attributes_preserved": true,
+        "description": {
+          "operator": {
+            "description": "Make copies of the selected Grease Pencil strokes and move them",
+            "idname": "grease_pencil.duplicate_move",
+            "label": "Duplicate Strokes",
+            "module": "grease_pencil",
+            "name": "duplicate_move"
+          },
+          "routed": true,
+          "rust_native_available": false,
+          "status": "UNSUPPORTED"
+        },
+        "final": [
+          {
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "opacities": [
+              0.25,
+              0.375,
+              0.5
+            ],
+            "points": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.5,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375
+            ],
+            "selected": false
+          },
+          {
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": true,
+            "material_index": 1,
+            "opacities": [
+              0.25,
+              0.375,
+              0.5,
+              0.625
+            ],
+            "points": [
+              [
+                4.0,
+                0.0,
+                0.25
+              ],
+              [
+                4.0,
+                0.5,
+                0.25
+              ],
+              [
+                4.0,
+                1.0,
+                0.25
+              ],
+              [
+                4.0,
+                1.5,
+                0.25
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375,
+              0.5
+            ],
+            "selected": false
+          },
+          {
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "opacities": [
+              0.25,
+              0.375
+            ],
+            "points": [
+              [
+                8.0,
+                0.0,
+                0.5
+              ],
+              [
+                8.0,
+                0.5,
+                0.5
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25
+            ],
+            "selected": false
+          },
+          {
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "opacities": [
+              0.25,
+              0.375,
+              0.5
+            ],
+            "points": [
+              [
+                1.0,
+                2.0,
+                3.0
+              ],
+              [
+                1.0,
+                2.5,
+                3.0
+              ],
+              [
+                1.0,
+                3.0,
+                3.0
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375
+            ],
+            "selected": true
+          },
+          {
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "opacities": [
+              0.25,
+              0.375
+            ],
+            "points": [
+              [
+                9.0,
+                2.0,
+                3.5
+              ],
+              [
+                9.0,
+                2.5,
+                3.5
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25
+            ],
+            "selected": true
+          }
+        ],
+        "id": "separated",
+        "initial": [
+          {
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "opacities": [
+              0.25,
+              0.375,
+              0.5
+            ],
+            "points": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.5,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375
+            ],
+            "selected": true
+          },
+          {
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": true,
+            "material_index": 1,
+            "opacities": [
+              0.25,
+              0.375,
+              0.5,
+              0.625
+            ],
+            "points": [
+              [
+                4.0,
+                0.0,
+                0.25
+              ],
+              [
+                4.0,
+                0.5,
+                0.25
+              ],
+              [
+                4.0,
+                1.0,
+                0.25
+              ],
+              [
+                4.0,
+                1.5,
+                0.25
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375,
+              0.5
+            ],
+            "selected": false
+          },
+          {
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "opacities": [
+              0.25,
+              0.375
+            ],
+            "points": [
+              [
+                8.0,
+                0.0,
+                0.5
+              ],
+              [
+                8.0,
+                0.5,
+                0.5
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25
+            ],
+            "selected": true
+          }
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"duplicated\": 2,\n  \"frame\": 1,\n  \"limits\": \"Explicit whole POLY strokes; no arbitrary UI transform\",\n  \"op\": \"grease_pencil.duplicate_move\",\n  \"selected\": [\n    3,\n    4\n  ],\n  \"status\": \"FINISHED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "duplicated": 2,
+            "frame": 1,
+            "limits": "Explicit whole POLY strokes; no arbitrary UI transform",
+            "op": "grease_pencil.duplicate_move",
+            "selected": [
+              3,
+              4
+            ],
+            "status": "FINISHED"
+          }
+        },
+        "undo": true
+      },
+      "route_verified": false,
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Single visible unlocked POLY drawing, identity world transform, whole-stroke selection; no gesture, transforms or unsupported datablock attributes"
+    },
+    {
+      "id": "cyclic_material",
+      "functionality": "grease_pencil.duplicate_move",
+      "input": {
+        "id": "cyclic_material",
+        "op": "grease_pencil.duplicate_move",
+        "strokes": [
+          {
+            "points": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.5,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375
+            ],
+            "opacities": [
+              0.25,
+              0.375,
+              0.5
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "uvs": [
+              0.0,
+              0.125,
+              0.25
+            ],
+            "weights": [
+              0.5,
+              0.5,
+              0.5
+            ],
+            "cyclic": false,
+            "material_index": 0
+          },
+          {
+            "points": [
+              [
+                4.0,
+                0.0,
+                0.25
+              ],
+              [
+                4.0,
+                0.5,
+                0.25
+              ],
+              [
+                4.0,
+                1.0,
+                0.25
+              ],
+              [
+                4.0,
+                1.5,
+                0.25
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375,
+              0.5
+            ],
+            "opacities": [
+              0.25,
+              0.375,
+              0.5,
+              0.625
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "uvs": [
+              0.0,
+              0.125,
+              0.25,
+              0.375
+            ],
+            "weights": [
+              0.5,
+              0.5,
+              0.5,
+              0.5
+            ],
+            "cyclic": true,
+            "material_index": 1
+          },
+          {
+            "points": [
+              [
+                8.0,
+                0.0,
+                0.5
+              ],
+              [
+                8.0,
+                0.5,
+                0.5
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25
+            ],
+            "opacities": [
+              0.25,
+              0.375
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "uvs": [
+              0.0,
+              0.125
+            ],
+            "weights": [
+              0.5,
+              0.5
+            ],
+            "cyclic": false,
+            "material_index": 0
+          }
+        ],
+        "selected": [
+          1
+        ],
+        "mode": "EDIT",
+        "selection_mode": "STROKE",
+        "frame": 1,
+        "params": {
+          "GREASE_PENCIL_OT_duplicate": {},
+          "TRANSFORM_OT_translate": {
+            "value": [
+              -1.5,
+              0.25,
+              0
+            ]
+          }
+        }
+      },
+      "seed": null,
+      "comparison": "exact positions/radii/opacity/vertex RGBA/material/cyclic/selection; native undo/redo",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "cyclic_material",
+        "initial": [
+          {
+            "points": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.5,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375
+            ],
+            "opacities": [
+              0.25,
+              0.375,
+              0.5
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "selected": false
+          },
+          {
+            "points": [
+              [
+                4.0,
+                0.0,
+                0.25
+              ],
+              [
+                4.0,
+                0.5,
+                0.25
+              ],
+              [
+                4.0,
+                1.0,
+                0.25
+              ],
+              [
+                4.0,
+                1.5,
+                0.25
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375,
+              0.5
+            ],
+            "opacities": [
+              0.25,
+              0.375,
+              0.5,
+              0.625
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": true,
+            "material_index": 1,
+            "selected": true
+          },
+          {
+            "points": [
+              [
+                8.0,
+                0.0,
+                0.5
+              ],
+              [
+                8.0,
+                0.5,
+                0.5
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25
+            ],
+            "opacities": [
+              0.25,
+              0.375
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "selected": false
+          }
+        ],
+        "final": [
+          {
+            "points": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.5,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375
+            ],
+            "opacities": [
+              0.25,
+              0.375,
+              0.5
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "selected": false
+          },
+          {
+            "points": [
+              [
+                4.0,
+                0.0,
+                0.25
+              ],
+              [
+                4.0,
+                0.5,
+                0.25
+              ],
+              [
+                4.0,
+                1.0,
+                0.25
+              ],
+              [
+                4.0,
+                1.5,
+                0.25
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375,
+              0.5
+            ],
+            "opacities": [
+              0.25,
+              0.375,
+              0.5,
+              0.625
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": true,
+            "material_index": 1,
+            "selected": false
+          },
+          {
+            "points": [
+              [
+                8.0,
+                0.0,
+                0.5
+              ],
+              [
+                8.0,
+                0.5,
+                0.5
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25
+            ],
+            "opacities": [
+              0.25,
+              0.375
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "selected": false
+          },
+          {
+            "points": [
+              [
+                2.5,
+                0.25,
+                0.25
+              ],
+              [
+                2.5,
+                0.75,
+                0.25
+              ],
+              [
+                2.5,
+                1.25,
+                0.25
+              ],
+              [
+                2.5,
+                1.75,
+                0.25
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375,
+              0.5
+            ],
+            "opacities": [
+              0.25,
+              0.375,
+              0.5,
+              0.625
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": true,
+            "material_index": 1,
+            "selected": true
+          }
+        ],
+        "status": [
+          "FINISHED"
+        ],
+        "error": null
+      },
+      "rust": {
+        "attributes_preserved": true,
+        "description": {
+          "operator": {
+            "description": "Make copies of the selected Grease Pencil strokes and move them",
+            "idname": "grease_pencil.duplicate_move",
+            "label": "Duplicate Strokes",
+            "module": "grease_pencil",
+            "name": "duplicate_move"
+          },
+          "routed": true,
+          "rust_native_available": false,
+          "status": "UNSUPPORTED"
+        },
+        "final": [
+          {
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "opacities": [
+              0.25,
+              0.375,
+              0.5
+            ],
+            "points": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.5,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375
+            ],
+            "selected": false
+          },
+          {
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": true,
+            "material_index": 1,
+            "opacities": [
+              0.25,
+              0.375,
+              0.5,
+              0.625
+            ],
+            "points": [
+              [
+                4.0,
+                0.0,
+                0.25
+              ],
+              [
+                4.0,
+                0.5,
+                0.25
+              ],
+              [
+                4.0,
+                1.0,
+                0.25
+              ],
+              [
+                4.0,
+                1.5,
+                0.25
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375,
+              0.5
+            ],
+            "selected": false
+          },
+          {
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "opacities": [
+              0.25,
+              0.375
+            ],
+            "points": [
+              [
+                8.0,
+                0.0,
+                0.5
+              ],
+              [
+                8.0,
+                0.5,
+                0.5
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25
+            ],
+            "selected": false
+          },
+          {
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": true,
+            "material_index": 1,
+            "opacities": [
+              0.25,
+              0.375,
+              0.5,
+              0.625
+            ],
+            "points": [
+              [
+                2.5,
+                0.25,
+                0.25
+              ],
+              [
+                2.5,
+                0.75,
+                0.25
+              ],
+              [
+                2.5,
+                1.25,
+                0.25
+              ],
+              [
+                2.5,
+                1.75,
+                0.25
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375,
+              0.5
+            ],
+            "selected": true
+          }
+        ],
+        "id": "cyclic_material",
+        "initial": [
+          {
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "opacities": [
+              0.25,
+              0.375,
+              0.5
+            ],
+            "points": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.5,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375
+            ],
+            "selected": false
+          },
+          {
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": true,
+            "material_index": 1,
+            "opacities": [
+              0.25,
+              0.375,
+              0.5,
+              0.625
+            ],
+            "points": [
+              [
+                4.0,
+                0.0,
+                0.25
+              ],
+              [
+                4.0,
+                0.5,
+                0.25
+              ],
+              [
+                4.0,
+                1.0,
+                0.25
+              ],
+              [
+                4.0,
+                1.5,
+                0.25
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375,
+              0.5
+            ],
+            "selected": true
+          },
+          {
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "opacities": [
+              0.25,
+              0.375
+            ],
+            "points": [
+              [
+                8.0,
+                0.0,
+                0.5
+              ],
+              [
+                8.0,
+                0.5,
+                0.5
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25
+            ],
+            "selected": false
+          }
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"duplicated\": 1,\n  \"frame\": 1,\n  \"limits\": \"Explicit whole POLY strokes; no arbitrary UI transform\",\n  \"op\": \"grease_pencil.duplicate_move\",\n  \"selected\": [\n    3\n  ],\n  \"status\": \"FINISHED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "duplicated": 1,
+            "frame": 1,
+            "limits": "Explicit whole POLY strokes; no arbitrary UI transform",
+            "op": "grease_pencil.duplicate_move",
+            "selected": [
+              3
+            ],
+            "status": "FINISHED"
+          }
+        },
+        "undo": true
+      },
+      "route_verified": false,
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Single visible unlocked POLY drawing, identity world transform, whole-stroke selection; no gesture, transforms or unsupported datablock attributes"
+    },
+    {
+      "id": "all",
+      "functionality": "grease_pencil.duplicate_move",
+      "input": {
+        "id": "all",
+        "op": "grease_pencil.duplicate_move",
+        "strokes": [
+          {
+            "points": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.5,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375
+            ],
+            "opacities": [
+              0.25,
+              0.375,
+              0.5
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "uvs": [
+              0.0,
+              0.125,
+              0.25
+            ],
+            "weights": [
+              0.5,
+              0.5,
+              0.5
+            ],
+            "cyclic": false,
+            "material_index": 0
+          },
+          {
+            "points": [
+              [
+                4.0,
+                0.0,
+                0.25
+              ],
+              [
+                4.0,
+                0.5,
+                0.25
+              ],
+              [
+                4.0,
+                1.0,
+                0.25
+              ],
+              [
+                4.0,
+                1.5,
+                0.25
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375,
+              0.5
+            ],
+            "opacities": [
+              0.25,
+              0.375,
+              0.5,
+              0.625
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "uvs": [
+              0.0,
+              0.125,
+              0.25,
+              0.375
+            ],
+            "weights": [
+              0.5,
+              0.5,
+              0.5,
+              0.5
+            ],
+            "cyclic": true,
+            "material_index": 1
+          },
+          {
+            "points": [
+              [
+                8.0,
+                0.0,
+                0.5
+              ],
+              [
+                8.0,
+                0.5,
+                0.5
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25
+            ],
+            "opacities": [
+              0.25,
+              0.375
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "uvs": [
+              0.0,
+              0.125
+            ],
+            "weights": [
+              0.5,
+              0.5
+            ],
+            "cyclic": false,
+            "material_index": 0
+          }
+        ],
+        "selected": [
+          0,
+          1,
+          2
+        ],
+        "mode": "EDIT",
+        "selection_mode": "STROKE",
+        "frame": 1,
+        "params": {
+          "GREASE_PENCIL_OT_duplicate": {},
+          "TRANSFORM_OT_translate": {
+            "value": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "seed": null,
+      "comparison": "exact positions/radii/opacity/vertex RGBA/material/cyclic/selection; native undo/redo",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "all",
+        "initial": [
+          {
+            "points": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.5,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375
+            ],
+            "opacities": [
+              0.25,
+              0.375,
+              0.5
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "selected": true
+          },
+          {
+            "points": [
+              [
+                4.0,
+                0.0,
+                0.25
+              ],
+              [
+                4.0,
+                0.5,
+                0.25
+              ],
+              [
+                4.0,
+                1.0,
+                0.25
+              ],
+              [
+                4.0,
+                1.5,
+                0.25
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375,
+              0.5
+            ],
+            "opacities": [
+              0.25,
+              0.375,
+              0.5,
+              0.625
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": true,
+            "material_index": 1,
+            "selected": true
+          },
+          {
+            "points": [
+              [
+                8.0,
+                0.0,
+                0.5
+              ],
+              [
+                8.0,
+                0.5,
+                0.5
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25
+            ],
+            "opacities": [
+              0.25,
+              0.375
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "selected": true
+          }
+        ],
+        "final": [
+          {
+            "points": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.5,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375
+            ],
+            "opacities": [
+              0.25,
+              0.375,
+              0.5
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "selected": false
+          },
+          {
+            "points": [
+              [
+                4.0,
+                0.0,
+                0.25
+              ],
+              [
+                4.0,
+                0.5,
+                0.25
+              ],
+              [
+                4.0,
+                1.0,
+                0.25
+              ],
+              [
+                4.0,
+                1.5,
+                0.25
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375,
+              0.5
+            ],
+            "opacities": [
+              0.25,
+              0.375,
+              0.5,
+              0.625
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": true,
+            "material_index": 1,
+            "selected": false
+          },
+          {
+            "points": [
+              [
+                8.0,
+                0.0,
+                0.5
+              ],
+              [
+                8.0,
+                0.5,
+                0.5
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25
+            ],
+            "opacities": [
+              0.25,
+              0.375
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "selected": false
+          },
+          {
+            "points": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.5,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375
+            ],
+            "opacities": [
+              0.25,
+              0.375,
+              0.5
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "selected": true
+          },
+          {
+            "points": [
+              [
+                4.0,
+                0.0,
+                0.25
+              ],
+              [
+                4.0,
+                0.5,
+                0.25
+              ],
+              [
+                4.0,
+                1.0,
+                0.25
+              ],
+              [
+                4.0,
+                1.5,
+                0.25
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375,
+              0.5
+            ],
+            "opacities": [
+              0.25,
+              0.375,
+              0.5,
+              0.625
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": true,
+            "material_index": 1,
+            "selected": true
+          },
+          {
+            "points": [
+              [
+                8.0,
+                0.0,
+                0.5
+              ],
+              [
+                8.0,
+                0.5,
+                0.5
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25
+            ],
+            "opacities": [
+              0.25,
+              0.375
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "selected": true
+          }
+        ],
+        "status": [
+          "FINISHED"
+        ],
+        "error": null
+      },
+      "rust": {
+        "attributes_preserved": true,
+        "description": {
+          "operator": {
+            "description": "Make copies of the selected Grease Pencil strokes and move them",
+            "idname": "grease_pencil.duplicate_move",
+            "label": "Duplicate Strokes",
+            "module": "grease_pencil",
+            "name": "duplicate_move"
+          },
+          "routed": true,
+          "rust_native_available": false,
+          "status": "UNSUPPORTED"
+        },
+        "final": [
+          {
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "opacities": [
+              0.25,
+              0.375,
+              0.5
+            ],
+            "points": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.5,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375
+            ],
+            "selected": false
+          },
+          {
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": true,
+            "material_index": 1,
+            "opacities": [
+              0.25,
+              0.375,
+              0.5,
+              0.625
+            ],
+            "points": [
+              [
+                4.0,
+                0.0,
+                0.25
+              ],
+              [
+                4.0,
+                0.5,
+                0.25
+              ],
+              [
+                4.0,
+                1.0,
+                0.25
+              ],
+              [
+                4.0,
+                1.5,
+                0.25
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375,
+              0.5
+            ],
+            "selected": false
+          },
+          {
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "opacities": [
+              0.25,
+              0.375
+            ],
+            "points": [
+              [
+                8.0,
+                0.0,
+                0.5
+              ],
+              [
+                8.0,
+                0.5,
+                0.5
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25
+            ],
+            "selected": false
+          },
+          {
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "opacities": [
+              0.25,
+              0.375,
+              0.5
+            ],
+            "points": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.5,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375
+            ],
+            "selected": true
+          },
+          {
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": true,
+            "material_index": 1,
+            "opacities": [
+              0.25,
+              0.375,
+              0.5,
+              0.625
+            ],
+            "points": [
+              [
+                4.0,
+                0.0,
+                0.25
+              ],
+              [
+                4.0,
+                0.5,
+                0.25
+              ],
+              [
+                4.0,
+                1.0,
+                0.25
+              ],
+              [
+                4.0,
+                1.5,
+                0.25
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375,
+              0.5
+            ],
+            "selected": true
+          },
+          {
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "opacities": [
+              0.25,
+              0.375
+            ],
+            "points": [
+              [
+                8.0,
+                0.0,
+                0.5
+              ],
+              [
+                8.0,
+                0.5,
+                0.5
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25
+            ],
+            "selected": true
+          }
+        ],
+        "id": "all",
+        "initial": [
+          {
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "opacities": [
+              0.25,
+              0.375,
+              0.5
+            ],
+            "points": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.5,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375
+            ],
+            "selected": true
+          },
+          {
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": true,
+            "material_index": 1,
+            "opacities": [
+              0.25,
+              0.375,
+              0.5,
+              0.625
+            ],
+            "points": [
+              [
+                4.0,
+                0.0,
+                0.25
+              ],
+              [
+                4.0,
+                0.5,
+                0.25
+              ],
+              [
+                4.0,
+                1.0,
+                0.25
+              ],
+              [
+                4.0,
+                1.5,
+                0.25
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375,
+              0.5
+            ],
+            "selected": true
+          },
+          {
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "opacities": [
+              0.25,
+              0.375
+            ],
+            "points": [
+              [
+                8.0,
+                0.0,
+                0.5
+              ],
+              [
+                8.0,
+                0.5,
+                0.5
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25
+            ],
+            "selected": true
+          }
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"duplicated\": 3,\n  \"frame\": 1,\n  \"limits\": \"Explicit whole POLY strokes; no arbitrary UI transform\",\n  \"op\": \"grease_pencil.duplicate_move\",\n  \"selected\": [\n    3,\n    4,\n    5\n  ],\n  \"status\": \"FINISHED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "duplicated": 3,
+            "frame": 1,
+            "limits": "Explicit whole POLY strokes; no arbitrary UI transform",
+            "op": "grease_pencil.duplicate_move",
+            "selected": [
+              3,
+              4,
+              5
+            ],
+            "status": "FINISHED"
+          }
+        },
+        "undo": true
+      },
+      "route_verified": false,
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Single visible unlocked POLY drawing, identity world transform, whole-stroke selection; no gesture, transforms or unsupported datablock attributes"
+    },
+    {
+      "id": "none",
+      "functionality": "grease_pencil.duplicate_move",
+      "input": {
+        "id": "none",
+        "op": "grease_pencil.duplicate_move",
+        "strokes": [
+          {
+            "points": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.5,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375
+            ],
+            "opacities": [
+              0.25,
+              0.375,
+              0.5
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "uvs": [
+              0.0,
+              0.125,
+              0.25
+            ],
+            "weights": [
+              0.5,
+              0.5,
+              0.5
+            ],
+            "cyclic": false,
+            "material_index": 0
+          },
+          {
+            "points": [
+              [
+                4.0,
+                0.0,
+                0.25
+              ],
+              [
+                4.0,
+                0.5,
+                0.25
+              ],
+              [
+                4.0,
+                1.0,
+                0.25
+              ],
+              [
+                4.0,
+                1.5,
+                0.25
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375,
+              0.5
+            ],
+            "opacities": [
+              0.25,
+              0.375,
+              0.5,
+              0.625
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "uvs": [
+              0.0,
+              0.125,
+              0.25,
+              0.375
+            ],
+            "weights": [
+              0.5,
+              0.5,
+              0.5,
+              0.5
+            ],
+            "cyclic": true,
+            "material_index": 1
+          },
+          {
+            "points": [
+              [
+                8.0,
+                0.0,
+                0.5
+              ],
+              [
+                8.0,
+                0.5,
+                0.5
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25
+            ],
+            "opacities": [
+              0.25,
+              0.375
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "uvs": [
+              0.0,
+              0.125
+            ],
+            "weights": [
+              0.5,
+              0.5
+            ],
+            "cyclic": false,
+            "material_index": 0
+          }
+        ],
+        "selected": [],
+        "mode": "EDIT",
+        "selection_mode": "STROKE",
+        "frame": 1,
+        "params": {
+          "GREASE_PENCIL_OT_duplicate": {},
+          "TRANSFORM_OT_translate": {
+            "value": [
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      },
+      "seed": null,
+      "comparison": "exact positions/radii/opacity/vertex RGBA/material/cyclic/selection; native undo/redo",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "none",
+        "initial": [
+          {
+            "points": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.5,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375
+            ],
+            "opacities": [
+              0.25,
+              0.375,
+              0.5
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "selected": false
+          },
+          {
+            "points": [
+              [
+                4.0,
+                0.0,
+                0.25
+              ],
+              [
+                4.0,
+                0.5,
+                0.25
+              ],
+              [
+                4.0,
+                1.0,
+                0.25
+              ],
+              [
+                4.0,
+                1.5,
+                0.25
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375,
+              0.5
+            ],
+            "opacities": [
+              0.25,
+              0.375,
+              0.5,
+              0.625
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": true,
+            "material_index": 1,
+            "selected": false
+          },
+          {
+            "points": [
+              [
+                8.0,
+                0.0,
+                0.5
+              ],
+              [
+                8.0,
+                0.5,
+                0.5
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25
+            ],
+            "opacities": [
+              0.25,
+              0.375
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "selected": false
+          }
+        ],
+        "final": [
+          {
+            "points": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.5,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375
+            ],
+            "opacities": [
+              0.25,
+              0.375,
+              0.5
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "selected": false
+          },
+          {
+            "points": [
+              [
+                4.0,
+                0.0,
+                0.25
+              ],
+              [
+                4.0,
+                0.5,
+                0.25
+              ],
+              [
+                4.0,
+                1.0,
+                0.25
+              ],
+              [
+                4.0,
+                1.5,
+                0.25
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375,
+              0.5
+            ],
+            "opacities": [
+              0.25,
+              0.375,
+              0.5,
+              0.625
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": true,
+            "material_index": 1,
+            "selected": false
+          },
+          {
+            "points": [
+              [
+                8.0,
+                0.0,
+                0.5
+              ],
+              [
+                8.0,
+                0.5,
+                0.5
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25
+            ],
+            "opacities": [
+              0.25,
+              0.375
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "selected": false
+          }
+        ],
+        "status": [
+          "FINISHED"
+        ],
+        "error": null
+      },
+      "rust": {
+        "attributes_preserved": true,
+        "description": {
+          "operator": {
+            "description": "Make copies of the selected Grease Pencil strokes and move them",
+            "idname": "grease_pencil.duplicate_move",
+            "label": "Duplicate Strokes",
+            "module": "grease_pencil",
+            "name": "duplicate_move"
+          },
+          "routed": true,
+          "rust_native_available": false,
+          "status": "UNSUPPORTED"
+        },
+        "final": [
+          {
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "opacities": [
+              0.25,
+              0.375,
+              0.5
+            ],
+            "points": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.5,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375
+            ],
+            "selected": false
+          },
+          {
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": true,
+            "material_index": 1,
+            "opacities": [
+              0.25,
+              0.375,
+              0.5,
+              0.625
+            ],
+            "points": [
+              [
+                4.0,
+                0.0,
+                0.25
+              ],
+              [
+                4.0,
+                0.5,
+                0.25
+              ],
+              [
+                4.0,
+                1.0,
+                0.25
+              ],
+              [
+                4.0,
+                1.5,
+                0.25
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375,
+              0.5
+            ],
+            "selected": false
+          },
+          {
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "opacities": [
+              0.25,
+              0.375
+            ],
+            "points": [
+              [
+                8.0,
+                0.0,
+                0.5
+              ],
+              [
+                8.0,
+                0.5,
+                0.5
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25
+            ],
+            "selected": false
+          }
+        ],
+        "id": "none",
+        "initial": [
+          {
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "opacities": [
+              0.25,
+              0.375,
+              0.5
+            ],
+            "points": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.5,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375
+            ],
+            "selected": false
+          },
+          {
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": true,
+            "material_index": 1,
+            "opacities": [
+              0.25,
+              0.375,
+              0.5,
+              0.625
+            ],
+            "points": [
+              [
+                4.0,
+                0.0,
+                0.25
+              ],
+              [
+                4.0,
+                0.5,
+                0.25
+              ],
+              [
+                4.0,
+                1.0,
+                0.25
+              ],
+              [
+                4.0,
+                1.5,
+                0.25
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375,
+              0.5
+            ],
+            "selected": false
+          },
+          {
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "opacities": [
+              0.25,
+              0.375
+            ],
+            "points": [
+              [
+                8.0,
+                0.0,
+                0.5
+              ],
+              [
+                8.0,
+                0.5,
+                0.5
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25
+            ],
+            "selected": false
+          }
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": false,\n  \"duplicated\": 0,\n  \"frame\": 1,\n  \"limits\": \"Explicit whole POLY strokes; no arbitrary UI transform\",\n  \"op\": \"grease_pencil.duplicate_move\",\n  \"selected\": [],\n  \"status\": \"FINISHED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": false,
+            "duplicated": 0,
+            "frame": 1,
+            "limits": "Explicit whole POLY strokes; no arbitrary UI transform",
+            "op": "grease_pencil.duplicate_move",
+            "selected": [],
+            "status": "FINISHED"
+          }
+        },
+        "undo": true
+      },
+      "route_verified": false,
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Single visible unlocked POLY drawing, identity world transform, whole-stroke selection; no gesture, transforms or unsupported datablock attributes"
+    },
+    {
+      "id": "duplicate_only",
+      "functionality": "grease_pencil.duplicate",
+      "input": {
+        "id": "duplicate_only",
+        "op": "grease_pencil.duplicate",
+        "strokes": [
+          {
+            "points": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.5,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375
+            ],
+            "opacities": [
+              0.25,
+              0.375,
+              0.5
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "uvs": [
+              0.0,
+              0.125,
+              0.25
+            ],
+            "weights": [
+              0.5,
+              0.5,
+              0.5
+            ],
+            "cyclic": false,
+            "material_index": 0
+          },
+          {
+            "points": [
+              [
+                4.0,
+                0.0,
+                0.25
+              ],
+              [
+                4.0,
+                0.5,
+                0.25
+              ],
+              [
+                4.0,
+                1.0,
+                0.25
+              ],
+              [
+                4.0,
+                1.5,
+                0.25
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375,
+              0.5
+            ],
+            "opacities": [
+              0.25,
+              0.375,
+              0.5,
+              0.625
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "uvs": [
+              0.0,
+              0.125,
+              0.25,
+              0.375
+            ],
+            "weights": [
+              0.5,
+              0.5,
+              0.5,
+              0.5
+            ],
+            "cyclic": true,
+            "material_index": 1
+          },
+          {
+            "points": [
+              [
+                8.0,
+                0.0,
+                0.5
+              ],
+              [
+                8.0,
+                0.5,
+                0.5
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25
+            ],
+            "opacities": [
+              0.25,
+              0.375
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "uvs": [
+              0.0,
+              0.125
+            ],
+            "weights": [
+              0.5,
+              0.5
+            ],
+            "cyclic": false,
+            "material_index": 0
+          }
+        ],
+        "selected": [
+          1,
+          2
+        ],
+        "mode": "EDIT",
+        "selection_mode": "STROKE",
+        "frame": 1,
+        "params": {}
+      },
+      "seed": null,
+      "comparison": "exact positions/radii/opacity/vertex RGBA/material/cyclic/selection; native undo/redo",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "duplicate_only",
+        "initial": [
+          {
+            "points": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.5,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375
+            ],
+            "opacities": [
+              0.25,
+              0.375,
+              0.5
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "selected": false
+          },
+          {
+            "points": [
+              [
+                4.0,
+                0.0,
+                0.25
+              ],
+              [
+                4.0,
+                0.5,
+                0.25
+              ],
+              [
+                4.0,
+                1.0,
+                0.25
+              ],
+              [
+                4.0,
+                1.5,
+                0.25
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375,
+              0.5
+            ],
+            "opacities": [
+              0.25,
+              0.375,
+              0.5,
+              0.625
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": true,
+            "material_index": 1,
+            "selected": true
+          },
+          {
+            "points": [
+              [
+                8.0,
+                0.0,
+                0.5
+              ],
+              [
+                8.0,
+                0.5,
+                0.5
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25
+            ],
+            "opacities": [
+              0.25,
+              0.375
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "selected": true
+          }
+        ],
+        "final": [
+          {
+            "points": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.5,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375
+            ],
+            "opacities": [
+              0.25,
+              0.375,
+              0.5
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "selected": false
+          },
+          {
+            "points": [
+              [
+                4.0,
+                0.0,
+                0.25
+              ],
+              [
+                4.0,
+                0.5,
+                0.25
+              ],
+              [
+                4.0,
+                1.0,
+                0.25
+              ],
+              [
+                4.0,
+                1.5,
+                0.25
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375,
+              0.5
+            ],
+            "opacities": [
+              0.25,
+              0.375,
+              0.5,
+              0.625
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": true,
+            "material_index": 1,
+            "selected": false
+          },
+          {
+            "points": [
+              [
+                8.0,
+                0.0,
+                0.5
+              ],
+              [
+                8.0,
+                0.5,
+                0.5
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25
+            ],
+            "opacities": [
+              0.25,
+              0.375
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "selected": false
+          },
+          {
+            "points": [
+              [
+                4.0,
+                0.0,
+                0.25
+              ],
+              [
+                4.0,
+                0.5,
+                0.25
+              ],
+              [
+                4.0,
+                1.0,
+                0.25
+              ],
+              [
+                4.0,
+                1.5,
+                0.25
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375,
+              0.5
+            ],
+            "opacities": [
+              0.25,
+              0.375,
+              0.5,
+              0.625
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": true,
+            "material_index": 1,
+            "selected": true
+          },
+          {
+            "points": [
+              [
+                8.0,
+                0.0,
+                0.5
+              ],
+              [
+                8.0,
+                0.5,
+                0.5
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25
+            ],
+            "opacities": [
+              0.25,
+              0.375
+            ],
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "selected": true
+          }
+        ],
+        "status": [
+          "FINISHED"
+        ],
+        "error": null
+      },
+      "rust": {
+        "attributes_preserved": true,
+        "description": {
+          "operator": {
+            "description": "Duplicate the selected points",
+            "idname": "grease_pencil.duplicate",
+            "label": "Duplicate",
+            "module": "grease_pencil",
+            "name": "duplicate"
+          },
+          "routed": true,
+          "rust_native_available": true,
+          "status": "IMPLEMENTED"
+        },
+        "final": [
+          {
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "opacities": [
+              0.25,
+              0.375,
+              0.5
+            ],
+            "points": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.5,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375
+            ],
+            "selected": false
+          },
+          {
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": true,
+            "material_index": 1,
+            "opacities": [
+              0.25,
+              0.375,
+              0.5,
+              0.625
+            ],
+            "points": [
+              [
+                4.0,
+                0.0,
+                0.25
+              ],
+              [
+                4.0,
+                0.5,
+                0.25
+              ],
+              [
+                4.0,
+                1.0,
+                0.25
+              ],
+              [
+                4.0,
+                1.5,
+                0.25
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375,
+              0.5
+            ],
+            "selected": false
+          },
+          {
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "opacities": [
+              0.25,
+              0.375
+            ],
+            "points": [
+              [
+                8.0,
+                0.0,
+                0.5
+              ],
+              [
+                8.0,
+                0.5,
+                0.5
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25
+            ],
+            "selected": false
+          },
+          {
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": true,
+            "material_index": 1,
+            "opacities": [
+              0.25,
+              0.375,
+              0.5,
+              0.625
+            ],
+            "points": [
+              [
+                4.0,
+                0.0,
+                0.25
+              ],
+              [
+                4.0,
+                0.5,
+                0.25
+              ],
+              [
+                4.0,
+                1.0,
+                0.25
+              ],
+              [
+                4.0,
+                1.5,
+                0.25
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375,
+              0.5
+            ],
+            "selected": true
+          },
+          {
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "opacities": [
+              0.25,
+              0.375
+            ],
+            "points": [
+              [
+                8.0,
+                0.0,
+                0.5
+              ],
+              [
+                8.0,
+                0.5,
+                0.5
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25
+            ],
+            "selected": true
+          }
+        ],
+        "id": "duplicate_only",
+        "initial": [
+          {
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "opacities": [
+              0.25,
+              0.375,
+              0.5
+            ],
+            "points": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.5,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375
+            ],
+            "selected": false
+          },
+          {
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": true,
+            "material_index": 1,
+            "opacities": [
+              0.25,
+              0.375,
+              0.5,
+              0.625
+            ],
+            "points": [
+              [
+                4.0,
+                0.0,
+                0.25
+              ],
+              [
+                4.0,
+                0.5,
+                0.25
+              ],
+              [
+                4.0,
+                1.0,
+                0.25
+              ],
+              [
+                4.0,
+                1.5,
+                0.25
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25,
+              0.375,
+              0.5
+            ],
+            "selected": true
+          },
+          {
+            "colors": [
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ],
+              [
+                0.25,
+                0.5,
+                0.75,
+                1.0
+              ]
+            ],
+            "cyclic": false,
+            "material_index": 0,
+            "opacities": [
+              0.25,
+              0.375
+            ],
+            "points": [
+              [
+                8.0,
+                0.0,
+                0.5
+              ],
+              [
+                8.0,
+                0.5,
+                0.5
+              ]
+            ],
+            "radii": [
+              0.125,
+              0.25
+            ],
+            "selected": true
+          }
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"duplicated\": 2,\n  \"frame\": 1,\n  \"limits\": \"Explicit whole POLY strokes; no arbitrary UI transform\",\n  \"op\": \"grease_pencil.duplicate\",\n  \"selected\": [\n    3,\n    4\n  ],\n  \"status\": \"FINISHED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "duplicated": 2,
+            "frame": 1,
+            "limits": "Explicit whole POLY strokes; no arbitrary UI transform",
+            "op": "grease_pencil.duplicate",
+            "selected": [
+              3,
+              4
+            ],
+            "status": "FINISHED"
+          }
+        },
+        "undo": true
+      },
+      "route_verified": true,
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Single visible unlocked POLY drawing, identity world transform, whole-stroke selection; no gesture, transforms or unsupported datablock attributes"
+    }
+  ],
+  "native_binary_sha256": "59495d0a63bbec5799ec0972eb1a323b0b1cd9e1e3ae619c95dd5b6ce1052e03"
+}
