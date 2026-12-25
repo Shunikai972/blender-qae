@@ -1,0 +1,2695 @@
+{
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "passed": 19,
+  "failed": 0,
+  "cases": [
+    {
+      "id": "object_select",
+      "functionality": "object.select_all",
+      "input": {
+        "id": "object_select",
+        "op": "object.select_all",
+        "names": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "selected": [
+          "B"
+        ],
+        "hidden": [
+          "D"
+        ],
+        "params": {
+          "action": "SELECT"
+        }
+      },
+      "seed": null,
+      "comparison": "exact selected object/node IDs, hidden flags and status; native guarded undo/redo",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "object_select",
+        "initial": {
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "B"
+          ],
+          "hidden": [
+            "D"
+          ]
+        },
+        "final": {
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "A",
+            "B",
+            "C"
+          ],
+          "hidden": [
+            "D"
+          ]
+        },
+        "status": [
+          "FINISHED"
+        ]
+      },
+      "rust": {
+        "final": {
+          "hidden": [
+            "D"
+          ],
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        "id": "object_select",
+        "initial": {
+          "hidden": [
+            "D"
+          ],
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "B"
+          ]
+        },
+        "redo": true,
+        "redo_reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"editor\": \"OBJECT\",\n  \"op\": \"ed.redo\",\n  \"restored\": true\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "editor": "OBJECT",
+            "op": "ed.redo",
+            "restored": true
+          }
+        },
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"affected\": 2,\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"hidden_objects\": [\n    \"D\"\n  ],\n  \"object_count\": 4,\n  \"op\": \"object.select_all\",\n  \"selected\": [\n    \"A\",\n    \"B\",\n    \"C\"\n  ],\n  \"status\": \"FINISHED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "affected": 2,
+            "backend": "rust_native",
+            "changed": true,
+            "hidden_objects": [
+              "D"
+            ],
+            "object_count": 4,
+            "op": "object.select_all",
+            "selected": [
+              "A",
+              "B",
+              "C"
+            ],
+            "status": "FINISHED"
+          }
+        },
+        "undo": true,
+        "undo_reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"editor\": \"OBJECT\",\n  \"op\": \"ed.undo\",\n  \"restored\": true\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "editor": "OBJECT",
+            "op": "ed.undo",
+            "restored": true
+          }
+        }
+      },
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Single visible layer and top-level NodeTree only; no viewport draw order/socket sub-selection or UI sync claim"
+    },
+    {
+      "id": "object_deselect",
+      "functionality": "object.select_all",
+      "input": {
+        "id": "object_deselect",
+        "op": "object.select_all",
+        "names": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "selected": [
+          "B"
+        ],
+        "hidden": [
+          "D"
+        ],
+        "params": {
+          "action": "DESELECT"
+        }
+      },
+      "seed": null,
+      "comparison": "exact selected object/node IDs, hidden flags and status; native guarded undo/redo",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "object_deselect",
+        "initial": {
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "B"
+          ],
+          "hidden": [
+            "D"
+          ]
+        },
+        "final": {
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [],
+          "hidden": [
+            "D"
+          ]
+        },
+        "status": [
+          "FINISHED"
+        ]
+      },
+      "rust": {
+        "final": {
+          "hidden": [
+            "D"
+          ],
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": []
+        },
+        "id": "object_deselect",
+        "initial": {
+          "hidden": [
+            "D"
+          ],
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "B"
+          ]
+        },
+        "redo": true,
+        "redo_reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"editor\": \"OBJECT\",\n  \"op\": \"ed.redo\",\n  \"restored\": true\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "editor": "OBJECT",
+            "op": "ed.redo",
+            "restored": true
+          }
+        },
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"affected\": 1,\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"hidden_objects\": [\n    \"D\"\n  ],\n  \"object_count\": 4,\n  \"op\": \"object.select_all\",\n  \"selected\": [],\n  \"status\": \"FINISHED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "affected": 1,
+            "backend": "rust_native",
+            "changed": true,
+            "hidden_objects": [
+              "D"
+            ],
+            "object_count": 4,
+            "op": "object.select_all",
+            "selected": [],
+            "status": "FINISHED"
+          }
+        },
+        "undo": true,
+        "undo_reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"editor\": \"OBJECT\",\n  \"op\": \"ed.undo\",\n  \"restored\": true\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "editor": "OBJECT",
+            "op": "ed.undo",
+            "restored": true
+          }
+        }
+      },
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Single visible layer and top-level NodeTree only; no viewport draw order/socket sub-selection or UI sync claim"
+    },
+    {
+      "id": "object_invert",
+      "functionality": "object.select_all",
+      "input": {
+        "id": "object_invert",
+        "op": "object.select_all",
+        "names": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "selected": [
+          "B"
+        ],
+        "hidden": [
+          "D"
+        ],
+        "params": {
+          "action": "INVERT"
+        }
+      },
+      "seed": null,
+      "comparison": "exact selected object/node IDs, hidden flags and status; native guarded undo/redo",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "object_invert",
+        "initial": {
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "B"
+          ],
+          "hidden": [
+            "D"
+          ]
+        },
+        "final": {
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "A",
+            "C"
+          ],
+          "hidden": [
+            "D"
+          ]
+        },
+        "status": [
+          "FINISHED"
+        ]
+      },
+      "rust": {
+        "final": {
+          "hidden": [
+            "D"
+          ],
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "A",
+            "C"
+          ]
+        },
+        "id": "object_invert",
+        "initial": {
+          "hidden": [
+            "D"
+          ],
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "B"
+          ]
+        },
+        "redo": true,
+        "redo_reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"editor\": \"OBJECT\",\n  \"op\": \"ed.redo\",\n  \"restored\": true\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "editor": "OBJECT",
+            "op": "ed.redo",
+            "restored": true
+          }
+        },
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"affected\": 3,\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"hidden_objects\": [\n    \"D\"\n  ],\n  \"object_count\": 4,\n  \"op\": \"object.select_all\",\n  \"selected\": [\n    \"A\",\n    \"C\"\n  ],\n  \"status\": \"FINISHED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "affected": 3,
+            "backend": "rust_native",
+            "changed": true,
+            "hidden_objects": [
+              "D"
+            ],
+            "object_count": 4,
+            "op": "object.select_all",
+            "selected": [
+              "A",
+              "C"
+            ],
+            "status": "FINISHED"
+          }
+        },
+        "undo": true,
+        "undo_reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"editor\": \"OBJECT\",\n  \"op\": \"ed.undo\",\n  \"restored\": true\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "editor": "OBJECT",
+            "op": "ed.undo",
+            "restored": true
+          }
+        }
+      },
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Single visible layer and top-level NodeTree only; no viewport draw order/socket sub-selection or UI sync claim"
+    },
+    {
+      "id": "object_toggle",
+      "functionality": "object.select_all",
+      "input": {
+        "id": "object_toggle",
+        "op": "object.select_all",
+        "names": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "selected": [
+          "B"
+        ],
+        "hidden": [
+          "D"
+        ],
+        "params": {
+          "action": "TOGGLE"
+        }
+      },
+      "seed": null,
+      "comparison": "exact selected object/node IDs, hidden flags and status; native guarded undo/redo",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "object_toggle",
+        "initial": {
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "B"
+          ],
+          "hidden": [
+            "D"
+          ]
+        },
+        "final": {
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [],
+          "hidden": [
+            "D"
+          ]
+        },
+        "status": [
+          "FINISHED"
+        ]
+      },
+      "rust": {
+        "final": {
+          "hidden": [
+            "D"
+          ],
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": []
+        },
+        "id": "object_toggle",
+        "initial": {
+          "hidden": [
+            "D"
+          ],
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "B"
+          ]
+        },
+        "redo": true,
+        "redo_reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"editor\": \"OBJECT\",\n  \"op\": \"ed.redo\",\n  \"restored\": true\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "editor": "OBJECT",
+            "op": "ed.redo",
+            "restored": true
+          }
+        },
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"affected\": 1,\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"hidden_objects\": [\n    \"D\"\n  ],\n  \"object_count\": 4,\n  \"op\": \"object.select_all\",\n  \"selected\": [],\n  \"status\": \"FINISHED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "affected": 1,
+            "backend": "rust_native",
+            "changed": true,
+            "hidden_objects": [
+              "D"
+            ],
+            "object_count": 4,
+            "op": "object.select_all",
+            "selected": [],
+            "status": "FINISHED"
+          }
+        },
+        "undo": true,
+        "undo_reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"editor\": \"OBJECT\",\n  \"op\": \"ed.undo\",\n  \"restored\": true\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "editor": "OBJECT",
+            "op": "ed.undo",
+            "restored": true
+          }
+        }
+      },
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Single visible layer and top-level NodeTree only; no viewport draw order/socket sub-selection or UI sync claim"
+    },
+    {
+      "id": "object_select_empty",
+      "functionality": "object.select_all",
+      "input": {
+        "id": "object_select_empty",
+        "op": "object.select_all",
+        "names": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "selected": [],
+        "hidden": [
+          "D"
+        ],
+        "params": {}
+      },
+      "seed": null,
+      "comparison": "exact selected object/node IDs, hidden flags and status; native guarded undo/redo",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "object_select_empty",
+        "initial": {
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [],
+          "hidden": [
+            "D"
+          ]
+        },
+        "final": {
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "A",
+            "B",
+            "C"
+          ],
+          "hidden": [
+            "D"
+          ]
+        },
+        "status": [
+          "FINISHED"
+        ]
+      },
+      "rust": {
+        "final": {
+          "hidden": [
+            "D"
+          ],
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        "id": "object_select_empty",
+        "initial": {
+          "hidden": [
+            "D"
+          ],
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": []
+        },
+        "redo": true,
+        "redo_reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"editor\": \"OBJECT\",\n  \"op\": \"ed.redo\",\n  \"restored\": true\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "editor": "OBJECT",
+            "op": "ed.redo",
+            "restored": true
+          }
+        },
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"affected\": 3,\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"hidden_objects\": [\n    \"D\"\n  ],\n  \"object_count\": 4,\n  \"op\": \"object.select_all\",\n  \"selected\": [\n    \"A\",\n    \"B\",\n    \"C\"\n  ],\n  \"status\": \"FINISHED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "affected": 3,
+            "backend": "rust_native",
+            "changed": true,
+            "hidden_objects": [
+              "D"
+            ],
+            "object_count": 4,
+            "op": "object.select_all",
+            "selected": [
+              "A",
+              "B",
+              "C"
+            ],
+            "status": "FINISHED"
+          }
+        },
+        "undo": true,
+        "undo_reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"editor\": \"OBJECT\",\n  \"op\": \"ed.undo\",\n  \"restored\": true\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "editor": "OBJECT",
+            "op": "ed.undo",
+            "restored": true
+          }
+        }
+      },
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Single visible layer and top-level NodeTree only; no viewport draw order/socket sub-selection or UI sync claim"
+    },
+    {
+      "id": "object_cancel_already_selected",
+      "functionality": "object.select_all",
+      "input": {
+        "id": "object_cancel_already_selected",
+        "op": "object.select_all",
+        "names": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "selected": [
+          "A",
+          "B",
+          "C"
+        ],
+        "hidden": [
+          "D"
+        ],
+        "params": {
+          "action": "SELECT"
+        }
+      },
+      "seed": null,
+      "comparison": "exact selected object/node IDs, hidden flags and status; native guarded undo/redo",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "object_cancel_already_selected",
+        "initial": {
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "A",
+            "B",
+            "C"
+          ],
+          "hidden": [
+            "D"
+          ]
+        },
+        "final": {
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "A",
+            "B",
+            "C"
+          ],
+          "hidden": [
+            "D"
+          ]
+        },
+        "status": [
+          "CANCELLED"
+        ]
+      },
+      "rust": {
+        "final": {
+          "hidden": [
+            "D"
+          ],
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        "id": "object_cancel_already_selected",
+        "initial": {
+          "hidden": [
+            "D"
+          ],
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        "redo": true,
+        "redo_reply": {
+          "content": [
+            {
+              "text": "ERROR: InvalidInput: Object editor history empty",
+              "type": "text"
+            }
+          ],
+          "isError": true
+        },
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"affected\": 0,\n  \"backend\": \"rust_native\",\n  \"changed\": false,\n  \"hidden_objects\": [\n    \"D\"\n  ],\n  \"object_count\": 4,\n  \"op\": \"object.select_all\",\n  \"selected\": [\n    \"A\",\n    \"B\",\n    \"C\"\n  ],\n  \"status\": \"CANCELLED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "affected": 0,
+            "backend": "rust_native",
+            "changed": false,
+            "hidden_objects": [
+              "D"
+            ],
+            "object_count": 4,
+            "op": "object.select_all",
+            "selected": [
+              "A",
+              "B",
+              "C"
+            ],
+            "status": "CANCELLED"
+          }
+        },
+        "undo": true,
+        "undo_reply": {
+          "content": [
+            {
+              "text": "ERROR: InvalidInput: Object editor history empty",
+              "type": "text"
+            }
+          ],
+          "isError": true
+        }
+      },
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Single visible layer and top-level NodeTree only; no viewport draw order/socket sub-selection or UI sync claim"
+    },
+    {
+      "id": "object_no_visible",
+      "functionality": "object.select_all",
+      "input": {
+        "id": "object_no_visible",
+        "op": "object.select_all",
+        "names": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "selected": [],
+        "hidden": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "params": {
+          "action": "SELECT"
+        }
+      },
+      "seed": null,
+      "comparison": "exact selected object/node IDs, hidden flags and status; native guarded undo/redo",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "object_no_visible",
+        "initial": {
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [],
+          "hidden": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        "final": {
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [],
+          "hidden": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        "status": [
+          "PASS_THROUGH"
+        ]
+      },
+      "rust": {
+        "final": {
+          "hidden": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": []
+        },
+        "id": "object_no_visible",
+        "initial": {
+          "hidden": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": []
+        },
+        "redo": true,
+        "redo_reply": {
+          "content": [
+            {
+              "text": "ERROR: InvalidInput: Object editor history empty",
+              "type": "text"
+            }
+          ],
+          "isError": true
+        },
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"affected\": 0,\n  \"backend\": \"rust_native\",\n  \"changed\": false,\n  \"hidden_objects\": [\n    \"A\",\n    \"B\",\n    \"C\",\n    \"D\"\n  ],\n  \"object_count\": 4,\n  \"op\": \"object.select_all\",\n  \"selected\": [],\n  \"status\": \"PASS_THROUGH\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "affected": 0,
+            "backend": "rust_native",
+            "changed": false,
+            "hidden_objects": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "object_count": 4,
+            "op": "object.select_all",
+            "selected": [],
+            "status": "PASS_THROUGH"
+          }
+        },
+        "undo": true,
+        "undo_reply": {
+          "content": [
+            {
+              "text": "ERROR: InvalidInput: Object editor history empty",
+              "type": "text"
+            }
+          ],
+          "isError": true
+        }
+      },
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Single visible layer and top-level NodeTree only; no viewport draw order/socket sub-selection or UI sync claim"
+    },
+    {
+      "id": "hide_selected",
+      "functionality": "object.hide_view_set",
+      "input": {
+        "id": "hide_selected",
+        "op": "object.hide_view_set",
+        "names": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "selected": [
+          "A",
+          "C"
+        ],
+        "hidden": [
+          "D"
+        ],
+        "params": {}
+      },
+      "seed": null,
+      "comparison": "exact selected object/node IDs, hidden flags and status; native guarded undo/redo",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "hide_selected",
+        "initial": {
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "A",
+            "C"
+          ],
+          "hidden": [
+            "D"
+          ]
+        },
+        "final": {
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [],
+          "hidden": [
+            "A",
+            "C",
+            "D"
+          ]
+        },
+        "status": [
+          "FINISHED"
+        ]
+      },
+      "rust": {
+        "final": {
+          "hidden": [
+            "A",
+            "C",
+            "D"
+          ],
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": []
+        },
+        "id": "hide_selected",
+        "initial": {
+          "hidden": [
+            "D"
+          ],
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "A",
+            "C"
+          ]
+        },
+        "redo": true,
+        "redo_reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"editor\": \"OBJECT\",\n  \"op\": \"ed.redo\",\n  \"restored\": true\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "editor": "OBJECT",
+            "op": "ed.redo",
+            "restored": true
+          }
+        },
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"affected\": 2,\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"hidden_objects\": [\n    \"A\",\n    \"C\",\n    \"D\"\n  ],\n  \"object_count\": 4,\n  \"op\": \"object.hide_view_set\",\n  \"selected\": [],\n  \"status\": \"FINISHED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "affected": 2,
+            "backend": "rust_native",
+            "changed": true,
+            "hidden_objects": [
+              "A",
+              "C",
+              "D"
+            ],
+            "object_count": 4,
+            "op": "object.hide_view_set",
+            "selected": [],
+            "status": "FINISHED"
+          }
+        },
+        "undo": true,
+        "undo_reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"editor\": \"OBJECT\",\n  \"op\": \"ed.undo\",\n  \"restored\": true\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "editor": "OBJECT",
+            "op": "ed.undo",
+            "restored": true
+          }
+        }
+      },
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Single visible layer and top-level NodeTree only; no viewport draw order/socket sub-selection or UI sync claim"
+    },
+    {
+      "id": "hide_unselected",
+      "functionality": "object.hide_view_set",
+      "input": {
+        "id": "hide_unselected",
+        "op": "object.hide_view_set",
+        "names": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "selected": [
+          "B"
+        ],
+        "hidden": [
+          "D"
+        ],
+        "params": {
+          "unselected": true
+        }
+      },
+      "seed": null,
+      "comparison": "exact selected object/node IDs, hidden flags and status; native guarded undo/redo",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "hide_unselected",
+        "initial": {
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "B"
+          ],
+          "hidden": [
+            "D"
+          ]
+        },
+        "final": {
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "B"
+          ],
+          "hidden": [
+            "A",
+            "C",
+            "D"
+          ]
+        },
+        "status": [
+          "FINISHED"
+        ]
+      },
+      "rust": {
+        "final": {
+          "hidden": [
+            "A",
+            "C",
+            "D"
+          ],
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "B"
+          ]
+        },
+        "id": "hide_unselected",
+        "initial": {
+          "hidden": [
+            "D"
+          ],
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "B"
+          ]
+        },
+        "redo": true,
+        "redo_reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"editor\": \"OBJECT\",\n  \"op\": \"ed.redo\",\n  \"restored\": true\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "editor": "OBJECT",
+            "op": "ed.redo",
+            "restored": true
+          }
+        },
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"affected\": 2,\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"hidden_objects\": [\n    \"A\",\n    \"C\",\n    \"D\"\n  ],\n  \"object_count\": 4,\n  \"op\": \"object.hide_view_set\",\n  \"selected\": [\n    \"B\"\n  ],\n  \"status\": \"FINISHED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "affected": 2,
+            "backend": "rust_native",
+            "changed": true,
+            "hidden_objects": [
+              "A",
+              "C",
+              "D"
+            ],
+            "object_count": 4,
+            "op": "object.hide_view_set",
+            "selected": [
+              "B"
+            ],
+            "status": "FINISHED"
+          }
+        },
+        "undo": true,
+        "undo_reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"editor\": \"OBJECT\",\n  \"op\": \"ed.undo\",\n  \"restored\": true\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "editor": "OBJECT",
+            "op": "ed.undo",
+            "restored": true
+          }
+        }
+      },
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Single visible layer and top-level NodeTree only; no viewport draw order/socket sub-selection or UI sync claim"
+    },
+    {
+      "id": "hide_no_selection",
+      "functionality": "object.hide_view_set",
+      "input": {
+        "id": "hide_no_selection",
+        "op": "object.hide_view_set",
+        "names": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "selected": [],
+        "hidden": [
+          "D"
+        ],
+        "params": {}
+      },
+      "seed": null,
+      "comparison": "exact selected object/node IDs, hidden flags and status; native guarded undo/redo",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "hide_no_selection",
+        "initial": {
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [],
+          "hidden": [
+            "D"
+          ]
+        },
+        "final": {
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [],
+          "hidden": [
+            "D"
+          ]
+        },
+        "status": [
+          "CANCELLED"
+        ]
+      },
+      "rust": {
+        "final": {
+          "hidden": [
+            "D"
+          ],
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": []
+        },
+        "id": "hide_no_selection",
+        "initial": {
+          "hidden": [
+            "D"
+          ],
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": []
+        },
+        "redo": true,
+        "redo_reply": {
+          "content": [
+            {
+              "text": "ERROR: InvalidInput: Object editor history empty",
+              "type": "text"
+            }
+          ],
+          "isError": true
+        },
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"affected\": 0,\n  \"backend\": \"rust_native\",\n  \"changed\": false,\n  \"hidden_objects\": [\n    \"D\"\n  ],\n  \"object_count\": 4,\n  \"op\": \"object.hide_view_set\",\n  \"selected\": [],\n  \"status\": \"CANCELLED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "affected": 0,
+            "backend": "rust_native",
+            "changed": false,
+            "hidden_objects": [
+              "D"
+            ],
+            "object_count": 4,
+            "op": "object.hide_view_set",
+            "selected": [],
+            "status": "CANCELLED"
+          }
+        },
+        "undo": true,
+        "undo_reply": {
+          "content": [
+            {
+              "text": "ERROR: InvalidInput: Object editor history empty",
+              "type": "text"
+            }
+          ],
+          "isError": true
+        }
+      },
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Single visible layer and top-level NodeTree only; no viewport draw order/socket sub-selection or UI sync claim"
+    },
+    {
+      "id": "reveal_select",
+      "functionality": "object.hide_view_clear",
+      "input": {
+        "id": "reveal_select",
+        "op": "object.hide_view_clear",
+        "names": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "selected": [
+          "B"
+        ],
+        "hidden": [
+          "A",
+          "D"
+        ],
+        "params": {}
+      },
+      "seed": null,
+      "comparison": "exact selected object/node IDs, hidden flags and status; native guarded undo/redo",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "reveal_select",
+        "initial": {
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "B"
+          ],
+          "hidden": [
+            "A",
+            "D"
+          ]
+        },
+        "final": {
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "A",
+            "B",
+            "D"
+          ],
+          "hidden": []
+        },
+        "status": [
+          "FINISHED"
+        ]
+      },
+      "rust": {
+        "final": {
+          "hidden": [],
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "A",
+            "B",
+            "D"
+          ]
+        },
+        "id": "reveal_select",
+        "initial": {
+          "hidden": [
+            "A",
+            "D"
+          ],
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "B"
+          ]
+        },
+        "redo": true,
+        "redo_reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"editor\": \"OBJECT\",\n  \"op\": \"ed.redo\",\n  \"restored\": true\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "editor": "OBJECT",
+            "op": "ed.redo",
+            "restored": true
+          }
+        },
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"affected\": 2,\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"hidden_objects\": [],\n  \"object_count\": 4,\n  \"op\": \"object.hide_view_clear\",\n  \"selected\": [\n    \"A\",\n    \"B\",\n    \"D\"\n  ],\n  \"status\": \"FINISHED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "affected": 2,
+            "backend": "rust_native",
+            "changed": true,
+            "hidden_objects": [],
+            "object_count": 4,
+            "op": "object.hide_view_clear",
+            "selected": [
+              "A",
+              "B",
+              "D"
+            ],
+            "status": "FINISHED"
+          }
+        },
+        "undo": true,
+        "undo_reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"editor\": \"OBJECT\",\n  \"op\": \"ed.undo\",\n  \"restored\": true\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "editor": "OBJECT",
+            "op": "ed.undo",
+            "restored": true
+          }
+        }
+      },
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Single visible layer and top-level NodeTree only; no viewport draw order/socket sub-selection or UI sync claim"
+    },
+    {
+      "id": "reveal_without_select",
+      "functionality": "object.hide_view_clear",
+      "input": {
+        "id": "reveal_without_select",
+        "op": "object.hide_view_clear",
+        "names": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "selected": [
+          "B"
+        ],
+        "hidden": [
+          "A",
+          "D"
+        ],
+        "params": {
+          "select": false
+        }
+      },
+      "seed": null,
+      "comparison": "exact selected object/node IDs, hidden flags and status; native guarded undo/redo",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "reveal_without_select",
+        "initial": {
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "B"
+          ],
+          "hidden": [
+            "A",
+            "D"
+          ]
+        },
+        "final": {
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "B"
+          ],
+          "hidden": []
+        },
+        "status": [
+          "FINISHED"
+        ]
+      },
+      "rust": {
+        "final": {
+          "hidden": [],
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "B"
+          ]
+        },
+        "id": "reveal_without_select",
+        "initial": {
+          "hidden": [
+            "A",
+            "D"
+          ],
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "B"
+          ]
+        },
+        "redo": true,
+        "redo_reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"editor\": \"OBJECT\",\n  \"op\": \"ed.redo\",\n  \"restored\": true\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "editor": "OBJECT",
+            "op": "ed.redo",
+            "restored": true
+          }
+        },
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"affected\": 2,\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"hidden_objects\": [],\n  \"object_count\": 4,\n  \"op\": \"object.hide_view_clear\",\n  \"selected\": [\n    \"B\"\n  ],\n  \"status\": \"FINISHED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "affected": 2,
+            "backend": "rust_native",
+            "changed": true,
+            "hidden_objects": [],
+            "object_count": 4,
+            "op": "object.hide_view_clear",
+            "selected": [
+              "B"
+            ],
+            "status": "FINISHED"
+          }
+        },
+        "undo": true,
+        "undo_reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"editor\": \"OBJECT\",\n  \"op\": \"ed.undo\",\n  \"restored\": true\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "editor": "OBJECT",
+            "op": "ed.undo",
+            "restored": true
+          }
+        }
+      },
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Single visible layer and top-level NodeTree only; no viewport draw order/socket sub-selection or UI sync claim"
+    },
+    {
+      "id": "reveal_no_hidden",
+      "functionality": "object.hide_view_clear",
+      "input": {
+        "id": "reveal_no_hidden",
+        "op": "object.hide_view_clear",
+        "names": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "selected": [
+          "B"
+        ],
+        "hidden": [],
+        "params": {}
+      },
+      "seed": null,
+      "comparison": "exact selected object/node IDs, hidden flags and status; native guarded undo/redo",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "reveal_no_hidden",
+        "initial": {
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "B"
+          ],
+          "hidden": []
+        },
+        "final": {
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "B"
+          ],
+          "hidden": []
+        },
+        "status": [
+          "CANCELLED"
+        ]
+      },
+      "rust": {
+        "final": {
+          "hidden": [],
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "B"
+          ]
+        },
+        "id": "reveal_no_hidden",
+        "initial": {
+          "hidden": [],
+          "objects": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "B"
+          ]
+        },
+        "redo": true,
+        "redo_reply": {
+          "content": [
+            {
+              "text": "ERROR: InvalidInput: Object editor history empty",
+              "type": "text"
+            }
+          ],
+          "isError": true
+        },
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"affected\": 0,\n  \"backend\": \"rust_native\",\n  \"changed\": false,\n  \"hidden_objects\": [],\n  \"object_count\": 4,\n  \"op\": \"object.hide_view_clear\",\n  \"selected\": [\n    \"B\"\n  ],\n  \"status\": \"CANCELLED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "affected": 0,
+            "backend": "rust_native",
+            "changed": false,
+            "hidden_objects": [],
+            "object_count": 4,
+            "op": "object.hide_view_clear",
+            "selected": [
+              "B"
+            ],
+            "status": "CANCELLED"
+          }
+        },
+        "undo": true,
+        "undo_reply": {
+          "content": [
+            {
+              "text": "ERROR: InvalidInput: Object editor history empty",
+              "type": "text"
+            }
+          ],
+          "isError": true
+        }
+      },
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Single visible layer and top-level NodeTree only; no viewport draw order/socket sub-selection or UI sync claim"
+    },
+    {
+      "id": "node_select",
+      "functionality": "node.select_all",
+      "input": {
+        "id": "node_select",
+        "op": "node.select_all",
+        "names": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "selected": [
+          "B"
+        ],
+        "params": {
+          "tree": "FixtureTree",
+          "action": "SELECT"
+        }
+      },
+      "seed": null,
+      "comparison": "exact selected object/node IDs, hidden flags and status; native guarded undo/redo",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "node_select",
+        "initial": {
+          "nodes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "B"
+          ]
+        },
+        "final": {
+          "nodes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        "status": [
+          "FINISHED"
+        ]
+      },
+      "rust": {
+        "final": {
+          "nodes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        "id": "node_select",
+        "initial": {
+          "nodes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "B"
+          ]
+        },
+        "redo": true,
+        "redo_reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"editor\": \"NODE\",\n  \"op\": \"ed.redo\",\n  \"restored\": true\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "editor": "NODE",
+            "op": "ed.redo",
+            "restored": true
+          }
+        },
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"node_count\": 4,\n  \"op\": \"node.select_all\",\n  \"selected\": [\n    \"A\",\n    \"B\",\n    \"C\",\n    \"D\"\n  ],\n  \"status\": \"FINISHED\",\n  \"tree\": \"FixtureTree\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "node_count": 4,
+            "op": "node.select_all",
+            "selected": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "status": "FINISHED",
+            "tree": "FixtureTree"
+          }
+        },
+        "undo": true,
+        "undo_reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"editor\": \"NODE\",\n  \"op\": \"ed.undo\",\n  \"restored\": true\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "editor": "NODE",
+            "op": "ed.undo",
+            "restored": true
+          }
+        }
+      },
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Single visible layer and top-level NodeTree only; no viewport draw order/socket sub-selection or UI sync claim"
+    },
+    {
+      "id": "node_deselect",
+      "functionality": "node.select_all",
+      "input": {
+        "id": "node_deselect",
+        "op": "node.select_all",
+        "names": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "selected": [
+          "B"
+        ],
+        "params": {
+          "tree": "FixtureTree",
+          "action": "DESELECT"
+        }
+      },
+      "seed": null,
+      "comparison": "exact selected object/node IDs, hidden flags and status; native guarded undo/redo",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "node_deselect",
+        "initial": {
+          "nodes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "B"
+          ]
+        },
+        "final": {
+          "nodes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": []
+        },
+        "status": [
+          "FINISHED"
+        ]
+      },
+      "rust": {
+        "final": {
+          "nodes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": []
+        },
+        "id": "node_deselect",
+        "initial": {
+          "nodes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "B"
+          ]
+        },
+        "redo": true,
+        "redo_reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"editor\": \"NODE\",\n  \"op\": \"ed.redo\",\n  \"restored\": true\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "editor": "NODE",
+            "op": "ed.redo",
+            "restored": true
+          }
+        },
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"node_count\": 4,\n  \"op\": \"node.select_all\",\n  \"selected\": [],\n  \"status\": \"FINISHED\",\n  \"tree\": \"FixtureTree\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "node_count": 4,
+            "op": "node.select_all",
+            "selected": [],
+            "status": "FINISHED",
+            "tree": "FixtureTree"
+          }
+        },
+        "undo": true,
+        "undo_reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"editor\": \"NODE\",\n  \"op\": \"ed.undo\",\n  \"restored\": true\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "editor": "NODE",
+            "op": "ed.undo",
+            "restored": true
+          }
+        }
+      },
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Single visible layer and top-level NodeTree only; no viewport draw order/socket sub-selection or UI sync claim"
+    },
+    {
+      "id": "node_invert",
+      "functionality": "node.select_all",
+      "input": {
+        "id": "node_invert",
+        "op": "node.select_all",
+        "names": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "selected": [
+          "B"
+        ],
+        "params": {
+          "tree": "FixtureTree",
+          "action": "INVERT"
+        }
+      },
+      "seed": null,
+      "comparison": "exact selected object/node IDs, hidden flags and status; native guarded undo/redo",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "node_invert",
+        "initial": {
+          "nodes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "B"
+          ]
+        },
+        "final": {
+          "nodes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "A",
+            "C",
+            "D"
+          ]
+        },
+        "status": [
+          "FINISHED"
+        ]
+      },
+      "rust": {
+        "final": {
+          "nodes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "A",
+            "C",
+            "D"
+          ]
+        },
+        "id": "node_invert",
+        "initial": {
+          "nodes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "B"
+          ]
+        },
+        "redo": true,
+        "redo_reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"editor\": \"NODE\",\n  \"op\": \"ed.redo\",\n  \"restored\": true\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "editor": "NODE",
+            "op": "ed.redo",
+            "restored": true
+          }
+        },
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"node_count\": 4,\n  \"op\": \"node.select_all\",\n  \"selected\": [\n    \"A\",\n    \"C\",\n    \"D\"\n  ],\n  \"status\": \"FINISHED\",\n  \"tree\": \"FixtureTree\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "node_count": 4,
+            "op": "node.select_all",
+            "selected": [
+              "A",
+              "C",
+              "D"
+            ],
+            "status": "FINISHED",
+            "tree": "FixtureTree"
+          }
+        },
+        "undo": true,
+        "undo_reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"editor\": \"NODE\",\n  \"op\": \"ed.undo\",\n  \"restored\": true\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "editor": "NODE",
+            "op": "ed.undo",
+            "restored": true
+          }
+        }
+      },
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Single visible layer and top-level NodeTree only; no viewport draw order/socket sub-selection or UI sync claim"
+    },
+    {
+      "id": "node_toggle",
+      "functionality": "node.select_all",
+      "input": {
+        "id": "node_toggle",
+        "op": "node.select_all",
+        "names": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "selected": [
+          "B"
+        ],
+        "params": {
+          "tree": "FixtureTree",
+          "action": "TOGGLE"
+        }
+      },
+      "seed": null,
+      "comparison": "exact selected object/node IDs, hidden flags and status; native guarded undo/redo",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "node_toggle",
+        "initial": {
+          "nodes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "B"
+          ]
+        },
+        "final": {
+          "nodes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": []
+        },
+        "status": [
+          "FINISHED"
+        ]
+      },
+      "rust": {
+        "final": {
+          "nodes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": []
+        },
+        "id": "node_toggle",
+        "initial": {
+          "nodes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "B"
+          ]
+        },
+        "redo": true,
+        "redo_reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"editor\": \"NODE\",\n  \"op\": \"ed.redo\",\n  \"restored\": true\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "editor": "NODE",
+            "op": "ed.redo",
+            "restored": true
+          }
+        },
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"node_count\": 4,\n  \"op\": \"node.select_all\",\n  \"selected\": [],\n  \"status\": \"FINISHED\",\n  \"tree\": \"FixtureTree\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "node_count": 4,
+            "op": "node.select_all",
+            "selected": [],
+            "status": "FINISHED",
+            "tree": "FixtureTree"
+          }
+        },
+        "undo": true,
+        "undo_reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"editor\": \"NODE\",\n  \"op\": \"ed.undo\",\n  \"restored\": true\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "editor": "NODE",
+            "op": "ed.undo",
+            "restored": true
+          }
+        }
+      },
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Single visible layer and top-level NodeTree only; no viewport draw order/socket sub-selection or UI sync claim"
+    },
+    {
+      "id": "node_toggle_empty",
+      "functionality": "node.select_all",
+      "input": {
+        "id": "node_toggle_empty",
+        "op": "node.select_all",
+        "names": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "selected": [],
+        "params": {
+          "tree": "FixtureTree"
+        }
+      },
+      "seed": null,
+      "comparison": "exact selected object/node IDs, hidden flags and status; native guarded undo/redo",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "node_toggle_empty",
+        "initial": {
+          "nodes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": []
+        },
+        "final": {
+          "nodes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        "status": [
+          "FINISHED"
+        ]
+      },
+      "rust": {
+        "final": {
+          "nodes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        "id": "node_toggle_empty",
+        "initial": {
+          "nodes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": []
+        },
+        "redo": true,
+        "redo_reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"editor\": \"NODE\",\n  \"op\": \"ed.redo\",\n  \"restored\": true\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "editor": "NODE",
+            "op": "ed.redo",
+            "restored": true
+          }
+        },
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"node_count\": 4,\n  \"op\": \"node.select_all\",\n  \"selected\": [\n    \"A\",\n    \"B\",\n    \"C\",\n    \"D\"\n  ],\n  \"status\": \"FINISHED\",\n  \"tree\": \"FixtureTree\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "node_count": 4,
+            "op": "node.select_all",
+            "selected": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "status": "FINISHED",
+            "tree": "FixtureTree"
+          }
+        },
+        "undo": true,
+        "undo_reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"editor\": \"NODE\",\n  \"op\": \"ed.undo\",\n  \"restored\": true\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "editor": "NODE",
+            "op": "ed.undo",
+            "restored": true
+          }
+        }
+      },
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Single visible layer and top-level NodeTree only; no viewport draw order/socket sub-selection or UI sync claim"
+    },
+    {
+      "id": "node_noop",
+      "functionality": "node.select_all",
+      "input": {
+        "id": "node_noop",
+        "op": "node.select_all",
+        "names": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "selected": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "params": {
+          "tree": "FixtureTree",
+          "action": "SELECT"
+        }
+      },
+      "seed": null,
+      "comparison": "exact selected object/node IDs, hidden flags and status; native guarded undo/redo",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "node_noop",
+        "initial": {
+          "nodes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        "final": {
+          "nodes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        "status": [
+          "FINISHED"
+        ]
+      },
+      "rust": {
+        "final": {
+          "nodes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        "id": "node_noop",
+        "initial": {
+          "nodes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "selected": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        "redo": true,
+        "redo_reply": {
+          "content": [
+            {
+              "text": "ERROR: InvalidInput: Node editor history empty",
+              "type": "text"
+            }
+          ],
+          "isError": true
+        },
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": false,\n  \"node_count\": 4,\n  \"op\": \"node.select_all\",\n  \"selected\": [\n    \"A\",\n    \"B\",\n    \"C\",\n    \"D\"\n  ],\n  \"status\": \"FINISHED\",\n  \"tree\": \"FixtureTree\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": false,
+            "node_count": 4,
+            "op": "node.select_all",
+            "selected": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "status": "FINISHED",
+            "tree": "FixtureTree"
+          }
+        },
+        "undo": true,
+        "undo_reply": {
+          "content": [
+            {
+              "text": "ERROR: InvalidInput: Node editor history empty",
+              "type": "text"
+            }
+          ],
+          "isError": true
+        }
+      },
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Single visible layer and top-level NodeTree only; no viewport draw order/socket sub-selection or UI sync claim"
+    }
+  ],
+  "native_binary_sha256": "7d6805cf64de21eb7234314313988881e3c55d9b2acb8d9f992ffec8b2701f7f",
+  "viewport_context_probe": {
+    "status": "CONTEXT_REQUIRED",
+    "evidence": "Earlier isolated reference run RegionView3D.update hit GPU_matrix_ortho_set 0xc0000005 without context; deliberately not retried"
+  }
+}

@@ -1,0 +1,692 @@
+{
+  "reference": "Blender 5.2.2 d13f752e3b9c actual 16^3 six-frame UNI fluid bakes",
+  "cases": [
+    {
+      "id": "uni_liquid_pp_0001.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 10596,
+        "sha256": "b9acdc4347a1a84548476702d6bdc4c57a91aeef58821fbe03427deb6f7b2e52",
+        "magic": "PB02",
+        "sample_count": 644
+      }
+    },
+    {
+      "id": "uni_liquid_pp_0002.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 10596,
+        "sha256": "9c33683003cff716663b978c39f6d70ae30e5024fdc2342e3d03ec7b3742eca1",
+        "magic": "PB02",
+        "sample_count": 644
+      }
+    },
+    {
+      "id": "uni_liquid_pp_0003.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 10644,
+        "sha256": "e9d8e649b0a31d4b6f08601e15bcd538225e3785f09dcb0febd1ea9267a18cd3",
+        "magic": "PB02",
+        "sample_count": 647
+      }
+    },
+    {
+      "id": "uni_liquid_pp_0004.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 10644,
+        "sha256": "9c3f9243cbc5793c21329a6a5ba9d0d30fbcacef76665561db6ce9c41bf4a325",
+        "magic": "PB02",
+        "sample_count": 647
+      }
+    },
+    {
+      "id": "uni_liquid_pp_0005.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 10644,
+        "sha256": "0c9c70c0f2f3f21d69f5d035e26980fc5bd77673e4916b9bf0135ad94b85861f",
+        "magic": "PB02",
+        "sample_count": 647
+      }
+    },
+    {
+      "id": "uni_liquid_pp_0006.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 10644,
+        "sha256": "6850fb24a685be7352e95f144834a5455ba4cc9564c52f636dfe816d57d7a977",
+        "magic": "PB02",
+        "sample_count": 647
+      }
+    },
+    {
+      "id": "uni_liquid_pVel_0001.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 8020,
+        "sha256": "18464db2783f2176e3e4a60975518ea890f07d9654ce35e56898f53aa97cc6cb",
+        "magic": "PD01",
+        "sample_count": 644
+      }
+    },
+    {
+      "id": "uni_liquid_pVel_0002.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 8020,
+        "sha256": "ba4c5d68e47b7be9922b8c63b48960db9fbe068a7db3a0ec5b05d4563bbdd2a2",
+        "magic": "PD01",
+        "sample_count": 644
+      }
+    },
+    {
+      "id": "uni_liquid_pVel_0003.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 8056,
+        "sha256": "03be8a795047dc3282bc8a5c5f3cb23fc2b88f93ee624e7cd80c6f6f94db4691",
+        "magic": "PD01",
+        "sample_count": 647
+      }
+    },
+    {
+      "id": "uni_liquid_pVel_0004.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 8056,
+        "sha256": "94d6bacf04e6ecb0e22303485c264356b78c10ba900191087be6f3ec82422449",
+        "magic": "PD01",
+        "sample_count": 647
+      }
+    },
+    {
+      "id": "uni_liquid_pVel_0005.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 8056,
+        "sha256": "b906c143fcdbdb9a23469839099e8b13ceeb98549db41ad74045db9d2647ce75",
+        "magic": "PD01",
+        "sample_count": 647
+      }
+    },
+    {
+      "id": "uni_liquid_pVel_0006.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 8056,
+        "sha256": "beba4ff485849fd3dd2f63708c99319f5b95402f54ab796c91b0daa3c7b5acdf",
+        "magic": "PD01",
+        "sample_count": 647
+      }
+    },
+    {
+      "id": "uni_liquid_vel_0001.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 49444,
+        "sha256": "6c8b624a4b2a280f7f4bd022b703fa4e33799c6c9321240f9afd149c23e4cb67",
+        "magic": "MNT3",
+        "sample_count": 16
+      }
+    },
+    {
+      "id": "uni_liquid_vel_0002.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 49444,
+        "sha256": "b391f62b0e3d4554a0612fe5e499fc2e95f76a3df1f725857453fa24345b7ac1",
+        "magic": "MNT3",
+        "sample_count": 16
+      }
+    },
+    {
+      "id": "uni_liquid_vel_0003.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 49444,
+        "sha256": "efb7cd219da973d96c376f2c919fb9ee23e5761014462e1e871ef8eec79b5b82",
+        "magic": "MNT3",
+        "sample_count": 16
+      }
+    },
+    {
+      "id": "uni_liquid_vel_0004.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 49444,
+        "sha256": "2bc4f07a0c6e64d57a00c1e3b20cdcf63c0edbc72746024ffd3f94592803f506",
+        "magic": "MNT3",
+        "sample_count": 16
+      }
+    },
+    {
+      "id": "uni_liquid_vel_0005.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 49444,
+        "sha256": "d27aaf20faab09aa7f004b9f2fce2b8cc949b6739cc373a2d91b88462c6f3dd9",
+        "magic": "MNT3",
+        "sample_count": 16
+      }
+    },
+    {
+      "id": "uni_liquid_vel_0006.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 49444,
+        "sha256": "f764dc4591a8a271c56e515e872b8e78b60ecbb55b513b1a177d7efb0e2f8850",
+        "magic": "MNT3",
+        "sample_count": 16
+      }
+    },
+    {
+      "id": "uni_gas_density_0001.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 16676,
+        "sha256": "49a76ede93370f72306ae76aae8adb1d10927e6e74a06f06288c2e0907120cca",
+        "magic": "MNT3",
+        "sample_count": 16
+      }
+    },
+    {
+      "id": "uni_gas_density_0002.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 16676,
+        "sha256": "a1024e36ae98af90bce759985f2710e33f8e81903fff396fafde041e617b3c01",
+        "magic": "MNT3",
+        "sample_count": 16
+      }
+    },
+    {
+      "id": "uni_gas_density_0003.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 16676,
+        "sha256": "0cd22c31c70d8f1b3c114c3af7664ca4cfdc3cf4bc81b97d20a3c3b5f05eb7e1",
+        "magic": "MNT3",
+        "sample_count": 16
+      }
+    },
+    {
+      "id": "uni_gas_density_0004.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 16676,
+        "sha256": "8cc636d68cf1f9797c87e510bc63cdd710bf064a7d82ade4569e136481566272",
+        "magic": "MNT3",
+        "sample_count": 16
+      }
+    },
+    {
+      "id": "uni_gas_density_0005.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 16676,
+        "sha256": "91d69c3988a1b46ef9a7aef8388011355b296428e8082ebad8588c82ee3df996",
+        "magic": "MNT3",
+        "sample_count": 16
+      }
+    },
+    {
+      "id": "uni_gas_density_0006.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 16676,
+        "sha256": "7db38df2ba5332ea000a6e45d54c940067576b712f5fef68bc2893aef4a8328b",
+        "magic": "MNT3",
+        "sample_count": 16
+      }
+    },
+    {
+      "id": "uni_gas_flame_0001.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 16676,
+        "sha256": "78a24cd0b82c08e43599d6159728520a1e17d7087a471a8f01dc82b74793740e",
+        "magic": "MNT3",
+        "sample_count": 16
+      }
+    },
+    {
+      "id": "uni_gas_flame_0002.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 16676,
+        "sha256": "f5fd2b6ac212b803b45460ea6231f726247eb61c538d49597117f18c6c079b09",
+        "magic": "MNT3",
+        "sample_count": 16
+      }
+    },
+    {
+      "id": "uni_gas_flame_0003.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 16676,
+        "sha256": "c4f4f502cb55daea34f06f93a415af8093faf0637c57c5876cf37a8da7fe843b",
+        "magic": "MNT3",
+        "sample_count": 16
+      }
+    },
+    {
+      "id": "uni_gas_flame_0004.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 16676,
+        "sha256": "871d677c0638cbe2e4e6ee63af8d17aaf6bdbbef94fd047ea05232b6117fca81",
+        "magic": "MNT3",
+        "sample_count": 16
+      }
+    },
+    {
+      "id": "uni_gas_flame_0005.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 16676,
+        "sha256": "3e848ec5e66cb3c791ae17f100a05a8d77f838c9be2ba0bb7168df7f0243391c",
+        "magic": "MNT3",
+        "sample_count": 16
+      }
+    },
+    {
+      "id": "uni_gas_flame_0006.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 16676,
+        "sha256": "65f350746cffdaf5a8573d937517605f1b9f4a2637b16357862141d0e9ab6138",
+        "magic": "MNT3",
+        "sample_count": 16
+      }
+    },
+    {
+      "id": "uni_gas_heat_0001.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 16676,
+        "sha256": "cef4d2ec17e4d6ecfb9c773cedf8322cd21bf47cd7863c96eb20d323a9350443",
+        "magic": "MNT3",
+        "sample_count": 16
+      }
+    },
+    {
+      "id": "uni_gas_heat_0002.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 16676,
+        "sha256": "d80d2f31dedaee0fbdffe28c02dee956acbd13bd9b057abd35908059cced74e4",
+        "magic": "MNT3",
+        "sample_count": 16
+      }
+    },
+    {
+      "id": "uni_gas_heat_0003.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 16676,
+        "sha256": "2ea17fc5749f6e8fd85ad76498fb2955c60ff7e702b77dd1c9c08e789dd8ed5f",
+        "magic": "MNT3",
+        "sample_count": 16
+      }
+    },
+    {
+      "id": "uni_gas_heat_0004.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 16676,
+        "sha256": "6279ebcbb141354f1670fd946546ef07b0416414c63ea8c729a43fb475e513ba",
+        "magic": "MNT3",
+        "sample_count": 16
+      }
+    },
+    {
+      "id": "uni_gas_heat_0005.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 16676,
+        "sha256": "7c26b17c7811efaebf0ca615052ac3f5d1bfeae384e5b50361dade76f74cfa42",
+        "magic": "MNT3",
+        "sample_count": 16
+      }
+    },
+    {
+      "id": "uni_gas_heat_0006.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 16676,
+        "sha256": "a955efed6eb1ae9b25b04597cea96ffee9e0b8f161b4cb3bb012f5c4e2dd3ca4",
+        "magic": "MNT3",
+        "sample_count": 16
+      }
+    },
+    {
+      "id": "uni_gas_shadow_0001.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 16676,
+        "sha256": "ea0676a99d1c9f90ce76fb3c0afac0b063d7de826dace133c69d484a5a26d325",
+        "magic": "MNT3",
+        "sample_count": 16
+      }
+    },
+    {
+      "id": "uni_gas_shadow_0002.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 16676,
+        "sha256": "bcb8b81e63ff6f62225c1034406a2a5d24cc6074e3d468ad1d4f108c437e5203",
+        "magic": "MNT3",
+        "sample_count": 16
+      }
+    },
+    {
+      "id": "uni_gas_shadow_0003.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 16676,
+        "sha256": "ed1b144e9ed6ed1c2961fa72761509939258c68a5012f9761e1a2c93ddfa1e1a",
+        "magic": "MNT3",
+        "sample_count": 16
+      }
+    },
+    {
+      "id": "uni_gas_shadow_0004.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 16676,
+        "sha256": "12a71cdbf73c7887fcf49bb542cc4d74fae077b1b9e429a5fb916f0195751ea7",
+        "magic": "MNT3",
+        "sample_count": 16
+      }
+    },
+    {
+      "id": "uni_gas_shadow_0005.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 16676,
+        "sha256": "e7fbbfe8d2054bda66a2e1930da1a20a8f07b5cfa14ace981fb0144af3ae1b45",
+        "magic": "MNT3",
+        "sample_count": 16
+      }
+    },
+    {
+      "id": "uni_gas_shadow_0006.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 16676,
+        "sha256": "cb5b4a7d8bb2a5768a015bf1c5686124fcadb33d3043ef4aefc4d7acca164f13",
+        "magic": "MNT3",
+        "sample_count": 16
+      }
+    },
+    {
+      "id": "uni_gas_vel_0001.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 49444,
+        "sha256": "a8b112ef264b701308edddcbe895f7d87f337130796f66949c28dcbd1d684061",
+        "magic": "MNT3",
+        "sample_count": 16
+      }
+    },
+    {
+      "id": "uni_gas_vel_0002.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 49444,
+        "sha256": "fd4ac2537d0c1d3d9586a3d4c51fa40c56866fe109ba7e79522ccc0795fa18d4",
+        "magic": "MNT3",
+        "sample_count": 16
+      }
+    },
+    {
+      "id": "uni_gas_vel_0003.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 49444,
+        "sha256": "ccbb7f4f93206c627f98dcef8c4b39a917e208cb1442395cb3c8b96d82455189",
+        "magic": "MNT3",
+        "sample_count": 16
+      }
+    },
+    {
+      "id": "uni_gas_vel_0004.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 49444,
+        "sha256": "d19c729f0ae3ece7a443af924b7353a5114bab4756bdb2bd6c13f8575e9b47f1",
+        "magic": "MNT3",
+        "sample_count": 16
+      }
+    },
+    {
+      "id": "uni_gas_vel_0005.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 49444,
+        "sha256": "2c1b6a57c052574126e30615a126223aa9dbdd0353e44559da2c0ce1e23d2228",
+        "magic": "MNT3",
+        "sample_count": 16
+      }
+    },
+    {
+      "id": "uni_gas_vel_0006.uni",
+      "status": "EXACT_MATCH",
+      "details": {
+        "bytes": 49444,
+        "sha256": "8809c131f6505d8b5c031ecb83496cf54268204f2b7cb9783f8ef0ef0d4ffc8d",
+        "magic": "MNT3",
+        "sample_count": 16
+      }
+    },
+    {
+      "id": "liquid_frame1_initialized_free_fall",
+      "status": "QUALITY_COMPARISON",
+      "details": {
+        "com_max_abs_m": 0.0796413683725923,
+        "pressure_divergence_max": 1.1351256547997821e-08,
+        "blender": [
+          [
+            1,
+            644,
+            1.500701280623119,
+            1.5050378663014181,
+            1.9024300680767676,
+            1.5377250909805298,
+            2.3056660294532776
+          ],
+          [
+            2,
+            644,
+            1.500701280623119,
+            1.5050378663014181,
+            1.8853660331379554,
+            1.5206610560417175,
+            2.2886019945144653
+          ],
+          [
+            3,
+            647,
+            1.500896476750396,
+            1.5044849310905155,
+            1.85135361285077,
+            1.4865328967571259,
+            2.254473924636841
+          ],
+          [
+            4,
+            647,
+            1.500896476750396,
+            1.5044849310905155,
+            1.8001613375116168,
+            1.435340702533722,
+            2.2032816410064697
+          ],
+          [
+            5,
+            647,
+            1.5008976488522436,
+            1.5044855606703338,
+            1.7318537250460575,
+            1.3670619428157806,
+            2.1349915266036987
+          ],
+          [
+            6,
+            647,
+            1.5008983674244682,
+            1.504485444869656,
+            1.6464800642575879,
+            1.2817231714725494,
+            2.0496262907981873
+          ]
+        ],
+        "native": [
+          [
+            1.0,
+            644.0,
+            1.500701280623119,
+            1.5050378663014181,
+            1.9024300680767676,
+            1.5377250909805298,
+            2.3056660294532776,
+            0.0
+          ],
+          [
+            2.0,
+            644.0,
+            1.5007012806180413,
+            1.5050378663077297,
+            1.868351162124263,
+            1.5036461850621623,
+            2.271587123674852,
+            8.538510577061245e-09
+          ],
+          [
+            3.0,
+            644.0,
+            1.5007012806119755,
+            1.505037866317592,
+            1.8172410061718194,
+            1.4525360291414113,
+            2.2204769679077816,
+            1.1351256547997821e-08
+          ],
+          [
+            4.0,
+            644.0,
+            1.5007012806053064,
+            1.5050378663307995,
+            1.7490996002180699,
+            1.384394623218892,
+            2.152335562130972,
+            9.640110919427163e-09
+          ],
+          [
+            5.0,
+            644.0,
+            1.5007012805985545,
+            1.5050378663476105,
+            1.665718134878714,
+            1.3010131579133228,
+            2.0689540969938642,
+            9.815007093335685e-09
+          ],
+          [
+            6.0,
+            644.0,
+            1.500701280592908,
+            1.5050378663701236,
+            1.5668408556758497,
+            1.2021358787838754,
+            1.9700768180585495,
+            7.511693281264504e-09
+          ]
+        ],
+        "count_drift": 3.0
+      }
+    },
+    {
+      "id": "gas_frame1_initialized_buoyancy",
+      "status": "QUALITY_COMPARISON",
+      "details": {
+        "com_max_abs_m": 0.0538469617743087,
+        "mass_relative_drift": 9.860022731526767e-16,
+        "blender": [
+          [
+            1,
+            288.2519665956497,
+            1.8995983109182268
+          ],
+          [
+            2,
+            288.4564483300924,
+            1.905591570560537
+          ],
+          [
+            3,
+            288.97591220720034,
+            1.91812045144948
+          ],
+          [
+            4,
+            289.2037293430962,
+            1.9360143607045455
+          ],
+          [
+            5,
+            289.4802879337534,
+            1.9602349840576994
+          ],
+          [
+            6,
+            289.091716199082,
+            1.989598947786686
+          ]
+        ],
+        "native": [
+          [
+            1.0,
+            288.2519665956497,
+            1.8995983109182268,
+            0.0
+          ],
+          [
+            2.0,
+            288.25196659564887,
+            1.9053313347994596,
+            2.1924216398591378e-09
+          ],
+          [
+            3.0,
+            288.25196659564966,
+            1.9118331120869019,
+            2.122524266114289e-09
+          ],
+          [
+            4.0,
+            288.2519665956492,
+            1.9190848079465577,
+            2.1212647700522784e-09
+          ],
+          [
+            5.0,
+            288.25196659564904,
+            1.9270654457707266,
+            2.13953343794774e-09
+          ],
+          [
+            6.0,
+            288.25196659564944,
+            1.9357519860123773,
+            2.1926996503883216e-09
+          ]
+        ]
+      }
+    }
+  ],
+  "passed": 50,
+  "failed": 0
+}

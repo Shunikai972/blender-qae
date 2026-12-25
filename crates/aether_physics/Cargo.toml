@@ -6,7 +6,7 @@ license.workspace = true
 
 [dependencies]
 serde.workspace = true
-serde_json.workspace = true
+serde_json = { workspace = true, features = ["float_roundtrip"] }
 aether_core.workspace = true
 aether_math.workspace = true
 aether_geometry.workspace = true

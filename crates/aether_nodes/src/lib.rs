@@ -6,6 +6,14 @@
 //!   `SubdivisionSurface`, `JoinGeometry`, `Math`, `CombineXYZ`, `GroupOutput`)
 
 pub mod catalog;
+#[path = "codex_w2/domains.rs"]
+mod w2_domains;
+#[path = "codex_w2/graph.rs"]
+pub mod catalog_graph;
+#[path = "codex_w2/curve_fields.rs"]
+mod w2_curve_fields;
+#[path = "codex_w2/ngon.rs"]
+mod w2_ngon;
 pub mod catalog_extra;
 mod curve_eval;
 pub use curve_eval::evaluate_spline;
@@ -331,22 +339,10 @@ impl NodeTree {
                     }
                 }
                 NodeKind::JoinGeometry => {
-                    let mut verts = Vec::new();
-                    let mut faces = Vec::new();
-                    for val in gather_inputs(&self.links, &outputs, &nid, "Geometry") {
-                        if let SocketValue::Geometry(m) = val {
-                            let off = verts.len() as u32;
-                            verts.extend(m.vertices);
-                            for f in m.faces {
-                                faces.push(Face {
-                                    vertices: f.vertices.into_iter().map(|i| i + off).collect(),
-                                    material_index: f.material_index,
-                                    smooth: f.smooth,
-                                });
-                            }
-                        }
-                    }
-                    outputs.insert((nid.clone(), "Geometry".into()), SocketValue::Geometry(Mesh::new("Joined", verts, faces)));
+                    let parts=gather_inputs(&self.links,&outputs,&nid,"Geometry");
+                    let refs:Vec<_>=parts.iter().filter_map(|v|if let SocketValue::Geometry(m)=v{Some(m)}else{None}).collect();
+                    let joined=crate::w2_domains::join(&refs).map_err(|r|AetherError::InvalidInput(r.into()))?;
+                    outputs.insert((nid.clone(),"Geometry".into()),SocketValue::Geometry(joined));
                 }
                 NodeKind::GroupOutput => {
                     if let Some(SocketValue::Geometry(m)) = gather_inputs(&self.links, &outputs, &nid, "Geometry").into_iter().next() {

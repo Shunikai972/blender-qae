@@ -1,0 +1,288 @@
+{
+  "reference": "Blender 5.2.2 d13f752e3b9c",
+  "scope": "Four crates A1, W2 initial baseline",
+  "tests_baseline_global": 181,
+  "entries": [
+    {
+      "id": "quad.uv_sphere",
+      "status": "PARTIAL",
+      "criterion": "Rust 246/249, reference 203/249; quantify seeds and reference budget. No fabricated match.",
+      "evidence": {
+        "report": "mapping/codex_w2_geometry_quad.json",
+        "case": "uv_sphere",
+        "rust_faces": 246,
+        "blender_faces": 204,
+        "target": 249,
+        "issues": [
+          "reference: more than 10% from requested face count"
+        ]
+      },
+      "remaining": "Residual quality/topology/budget disagreement; seeds verified in codex_w2_geometry_seed_probe.json"
+    },
+    {
+      "id": "quad.torus",
+      "status": "PARTIAL",
+      "criterion": "240/240 but 3 oppositely directed nearest-source normals; improve projection/quality; compare topology and normal diagnostics.",
+      "evidence": {
+        "report": "mapping/codex_w2_geometry_quad.json",
+        "case": "torus",
+        "rust_faces": 240,
+        "blender_faces": 243,
+        "target": 240,
+        "issues": [
+          "rust: opposing nearest-source normals"
+        ]
+      },
+      "remaining": "Residual quality/topology/budget disagreement; seeds verified in codex_w2_geometry_seed_probe.json"
+    },
+    {
+      "id": "quad.suzanne",
+      "status": "PARTIAL",
+      "criterion": "712/450. Reduce with less feature lock while preserving 3 comps/Euler, compare source distances, reversed normals and aspect.",
+      "evidence": {
+        "report": "mapping/codex_w2_geometry_quad.json",
+        "case": "suzanne",
+        "rust_faces": 712,
+        "blender_faces": 413,
+        "target": 450,
+        "issues": [
+          "rust: more than 10% from requested face count",
+          "reference: opposing nearest-source normals"
+        ]
+      },
+      "remaining": "Residual quality/topology/budget disagreement; seeds verified in codex_w2_geometry_seed_probe.json"
+    },
+    {
+      "id": "quad.concave",
+      "status": "PARTIAL",
+      "criterion": "Native 96/96 vs Blender 80; actual benchmark replicate seeds, preserve no degradation.",
+      "evidence": {
+        "report": "mapping/codex_w2_geometry_quad.json",
+        "case": "concave",
+        "rust_faces": 96,
+        "blender_faces": 80,
+        "target": 96,
+        "issues": [
+          "reference: more than 10% from requested face count"
+        ]
+      },
+      "remaining": "Residual quality/topology/budget disagreement; seeds verified in codex_w2_geometry_seed_probe.json"
+    },
+    {
+      "id": "quad.xyz",
+      "status": "PARTIAL",
+      "criterion": "Native 248/255 exact mirror; Blender 8 disconnected components; validate independent single-axis fixtures and quantify.",
+      "evidence": {
+        "report": "mapping/codex_w2_geometry_quad.json",
+        "case": "asymmetric_xyz",
+        "rust_faces": 248,
+        "blender_faces": 288,
+        "target": 255,
+        "issues": [
+          "reference: Euler",
+          "reference: components",
+          "reference: opposing nearest-source normals",
+          "reference: more than 10% from requested face count"
+        ]
+      },
+      "remaining": "Residual quality/topology/budget disagreement; seeds verified in codex_w2_geometry_seed_probe.json"
+    },
+    {
+      "id": "quad.uv_skin",
+      "status": "QUALITY_COMPARISON",
+      "criterion": "186/121. Planar rectangle-chart consolidation then native UV/skin transfer, budget ±10%, preserve boundary shape and topology.",
+      "evidence": {
+        "report": "mapping/codex_w2_geometry_quad.json",
+        "case": "uv_weights",
+        "rust_faces": 121,
+        "blender_faces": 121,
+        "target": 121,
+        "issues": []
+      },
+      "remaining": "Rectangular planar chart scope only; arbitrary seam-constrained surfaces not yet exact."
+    },
+    {
+      "id": "bmesh.modal.slide",
+      "status": "PARTIAL",
+      "criterion": "Design edge/vertex slides with explicit rail selection, clamping, immutable preview, errors and Blender mode operator.",
+      "evidence": {
+        "report": "mapping/codex_w2_geometry_modal_cage_detail.json",
+        "case": "slide_kernel",
+        "comparison": "NUMERICAL_MATCH",
+        "max_abs_error": 0.0
+      },
+      "remaining": "BMesh edge interpolation only, not modal playback; A6 route validation pending."
+    },
+    {
+      "id": "bmesh.modal.knife",
+      "status": "NUMERICAL_MATCH",
+      "criterion": "Existing knife plane edge splits; implement actual cut faces and independent UV/provenance.",
+      "evidence": {
+        "report": "mapping/codex_w2_geometry_modal_cage_detail.json",
+        "case": "knife",
+        "comparison": "NUMERICAL_MATCH",
+        "max_abs_error": 1.19209286886246e-09
+      },
+      "remaining": "Straight plane, not arbitrary 2D screen knife; nonconvex multiple cuts not covered."
+    },
+    {
+      "id": "bmesh.modal.loopcut",
+      "status": "NUMERICAL_MATCH",
+      "criterion": "Single face existing; propagate through quad strips with conforming edges/attributes, topology oracle Blender.",
+      "evidence": {
+        "report": "mapping/codex_w2_geometry_modal_cage_detail.json",
+        "case": "loopcut",
+        "comparison": "NUMERICAL_MATCH",
+        "max_abs_error": 3.973642981325298e-08
+      },
+      "remaining": "Explicit single opposite-edge strip, not viewport UI; nonquad/closed twisted strips need more cases."
+    },
+    {
+      "id": "bmesh.boolean.non_manifold",
+      "status": "PARTIAL",
+      "criterion": "Audit BSP CSG; test exact open/non-manifold Blender behavior before algorithm revision."
+    },
+    {
+      "id": "bmesh.modal.other",
+      "status": "UNTESTED",
+      "criterion": "Inventory modal mesh refusal IDs and explicit transform/merge/rip/bevel contexts with A6."
+    },
+    {
+      "id": "attributes.domains",
+      "status": "PARTIAL",
+      "criterion": "Preserve point/edge/face/corner and UVs through edits by explicit provenance.",
+      "evidence": {
+        "Rust": "edit_provenance used by modal kernels and adaptive detail, unit UV seam/mask/shape; actual Blender loopcut POINT+UV, knife POINT+UV"
+      },
+      "remaining": "Discrete and vector custom attrs all domains, n-gons and more seams; Blender full attr transfer comparisons."
+    },
+    {
+      "id": "attributes.concave_edge",
+      "status": "PARTIAL",
+      "criterion": "Avoid invented diagonal attribute; original edge provenance and consistent remap."
+    },
+    {
+      "id": "modifier.cage.meshdeform",
+      "status": "PARTIAL",
+      "criterion": "Current inverse-distance cage weights lack affine precision. Implement supported generalized cage coords; compare Blender real MeshDeform.",
+      "evidence": {
+        "report": "mapping/codex_w2_geometry_modal_cage_detail.json",
+        "case": "meshdeform",
+        "comparison": "NUMERICAL_MATCH",
+        "max_abs_error": 1.5904896199514518e-06
+      },
+      "remaining": "Affine deformation only, non-affine harmonic coordinates not equivalent."
+    },
+    {
+      "id": "modifier.cage.surface",
+      "status": "PARTIAL",
+      "criterion": "Verify nonplanar and transformed triangle/quad target, binding stability driven by source ids.",
+      "evidence": {
+        "report": "mapping/codex_w2_geometry_multires.json",
+        "case": "surface",
+        "numeric_match": 1.4305114781620887e-07
+      },
+      "remaining": "Real translation only, non-affine actual Blender SurfaceDeform multineighbor binding remains."
+    },
+    {
+      "id": "modifier.chain",
+      "status": "PARTIAL",
+      "criterion": "Evaluate stack and cage mappings, preserve nested source types and validate disabled/changed topology behavior.",
+      "evidence": {
+        "report": "mapping/codex_w2_geometry_multires.json",
+        "case": "stack",
+        "numeric_match": 2.8186374212424425e-07
+      },
+      "remaining": "One mixed chain, disabled stage and topology boundary; full edit-cage inverse mapping remains."
+    },
+    {
+      "id": "sculpt.dyntopo",
+      "status": "PARTIAL",
+      "criterion": "Native region-constrained edge split/collapse with attributes/mask and symmetry, Blender differential topology quality.",
+      "evidence": {
+        "report": "mapping/codex_w2_geometry_modal_cage_detail.json",
+        "case": "detail_split",
+        "comparison": "NUMERICAL_MATCH",
+        "max_abs_error": 0.0
+      },
+      "remaining": "Raw BMesh gives mixed tri/quad; triangulated reference exact; collapse native tested but Blender Dyntopo headless process crashes."
+    },
+    {
+      "id": "sculpt.multires",
+      "status": "PARTIAL",
+      "criterion": "Current flat deltas coarse; validate per-level displacement/reconstruction with Blender Catmull Clark.",
+      "evidence": {
+        "report": "mapping/codex_w2_geometry_multires.json",
+        "cases": [
+          "level1",
+          "level2",
+          "reshape"
+        ],
+        "internal_surface_fit_tolerance": 1e-10,
+        "richardson_first_attempt": "FAILED then CGLS corrected and retested"
+      },
+      "remaining": "Actual multires and reshape numerically matched on cube; tangent-space MDisps/CCG, all brushes and levels remain."
+    },
+    {
+      "id": "sculpt.stroke",
+      "status": "PARTIAL",
+      "criterion": "Existing brush dabs; explicit stroke sampling and mask/falloff/symmetry; run actual Blender sculpt tests; report context.",
+      "evidence": {
+        "Rust": "arc_length_stroke_independent_of_segment_sampling 1/1"
+      },
+      "remaining": "Blender gesture and brush path/context reference; native dabs bounded."
+    },
+    {
+      "id": "sculpt.brushes.remaining",
+      "status": "UNTESTED",
+      "criterion": "Inventory installed Blender brush types/properties, implement remaining independently by verified contexts."
+    },
+    {
+      "id": "sculpt.dyntopo.context",
+      "status": "CONTEXT_REQUIRED",
+      "evidence": {
+        "report": "mapping/codex_w2_geometry_modal_cage_detail.json",
+        "case": "dyntopo_context",
+        "Blender_exit": 3221225477
+      },
+      "remaining": "Live authorized sculpt/viewport context; do not loop headless crash."
+    },
+    {
+      "id": "sculpt.dyntopo.raw_bmesh",
+      "status": "PARTIAL",
+      "evidence": {
+        "case": "detail_split_raw",
+        "first_attempt_status": "FAILED",
+        "rust_faces": 7,
+        "blender_faces": 6
+      },
+      "remaining": "Raw BMesh quad output differs intentionally from triangle-only dyntopo; triangulated reference compared separately."
+    },
+    {
+      "id": "quad.diagonal_experiment",
+      "status": "FAILED",
+      "evidence": {
+        "report": "mapping/codex_w2_geometry_quad_second.json",
+        "decision": "REJECTED_EXPERIMENT_ACTIVATION_RESTORED",
+        "Suzanne_before": 712,
+        "Suzanne_candidate": 666
+      },
+      "remaining": "Quality delta degraded; production kept W2-1. Future chart-aware simplification with error constraints instead."
+    }
+  ],
+  "tests_current_scope": {
+    "bmesh": 9,
+    "geometry": 22,
+    "modifiers": 12,
+    "sculpt": 5,
+    "total": 48,
+    "failed": 0
+  },
+  "verification_reports": [
+    "mapping/codex_w2_geometry_quad.json",
+    "mapping/codex_w2_geometry_modal_cage_detail.json",
+    "mapping/codex_w2_geometry_seed_probe.json",
+    "mapping/codex_w2_geometry_multires.json",
+    "mapping/codex_w2_geometry_quad_second.json"
+  ]
+}

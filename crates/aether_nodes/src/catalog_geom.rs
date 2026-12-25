@@ -7,6 +7,7 @@ mod boolean_seams;
 pub(crate) use boolean_seams::repair_boolean_seams;
 #[path = "codex_geometry/sweep.rs"]
 mod sweep;
+pub(crate) use sweep::frames as sweep_frames;
 #[path = "codex_geometry/polyline.rs"]
 mod polyline;
 #[path = "codex_geometry/topology.rs"]

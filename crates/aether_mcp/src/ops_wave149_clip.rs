@@ -8,7 +8,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ClipTrack {
     pub name: String,
     pub markers: BTreeMap<i32, [f64; 2]>,
@@ -18,6 +18,10 @@ pub struct ClipTrack {
     pub locked: bool,
     pub selected: bool,
     pub color: [f32; 3],
+    #[serde(default)]
+    pub w2_settings: Option<crate::ops_codex_w2_clip::TrackSettings>,
+    #[serde(default)]
+    pub w2_marker_windows: BTreeMap<i32,crate::ops_codex_w2_clip::MarkerWindow>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -35,7 +39,15 @@ pub struct ClipState {
     pub solved: bool,
     pub selection_locked: bool,
     pub filter_text: String,
+    #[serde(default)]
+    pub w2_active_track: Option<String>,
+    #[serde(default="default_frame_start")]
+    pub w2_frame_start: i32,
+    #[serde(skip)]
+    pub w2_history: crate::ops_codex_w2_clip::ClipHistory,
 }
+
+fn default_frame_start()->i32{1}
 
 impl Default for ClipState {
     fn default() -> Self {
@@ -53,6 +65,9 @@ impl Default for ClipState {
             solved: false,
             selection_locked: false,
             filter_text: String::new(),
+            w2_active_track: None,
+            w2_frame_start: 1,
+            w2_history: Default::default(),
         }
     }
 }
@@ -70,12 +85,21 @@ pub fn execute_clip(engine: &mut AetherEngine, idname: &str, params: &Value) -> 
             let name = opt_str(params, "name").map(str::to_owned).unwrap_or_else(|| format!("Track.{}", st.tracks.len() + 1));
             let mut markers = BTreeMap::new();
             markers.insert(frame, loc);
-            st.tracks.push(ClipTrack { name, markers, disabled_frames: BTreeSet::new(), bundle: [loc[0] - 0.5, loc[1] - 0.5, 0.0], hidden: false, locked: false, selected: true, color: [1.0, 0.5, 0.0] });
+            // Optional explicit, RNA-validated track/marker settings; do not
+            // invent image-space defaults when no footage dimensions are available.
+            let settings=params.get("track_settings").map(|v|serde_json::from_value::<crate::ops_codex_w2_clip::TrackSettings>(v.clone()).map_err(|e|AetherError::InvalidInput(e.to_string()))).transpose()?;
+            if let Some(s)=&settings{s.validate()?;}
+            let win=params.get("marker_window").map(|v|serde_json::from_value::<crate::ops_codex_w2_clip::MarkerWindow>(v.clone()).map_err(|e|AetherError::InvalidInput(e.to_string()))).transpose()?;
+            if let Some(w)=&win{w.validate()?;}
+            let windows=win.map(|w|BTreeMap::from([(frame,w)])).unwrap_or_default();
+            if st.tracks.iter().any(|t|t.name==name){return Err(AetherError::InvalidInput("Duplicate tracking name".into()))}
+            st.w2_active_track=Some(name.clone());
+            st.tracks.push(ClipTrack { name, markers, disabled_frames: BTreeSet::new(), bundle: [loc[0] - 0.5, loc[1] - 0.5, 0.0], hidden: false, locked: false, selected: true, color: [1.0, 0.5, 0.0],w2_settings:settings,w2_marker_windows:windows });
             Ok(json!({ "op": idname, "tracks": st.tracks.len(), "backend": "rust_native" }))
         }
         "clip.delete_marker" => {
             let mut rem = 0usize;
-            for t in &mut st.tracks { if t.selected && t.markers.remove(&frame).is_some() { rem += 1; } }
+            for t in &mut st.tracks { if t.selected && t.markers.remove(&frame).is_some() { t.w2_marker_windows.remove(&frame); rem += 1; } }
             Ok(json!({ "op": idname, "removed": rem, "backend": "rust_native" }))
         }
         "clip.delete_track" => {
@@ -109,7 +133,7 @@ pub fn execute_clip(engine: &mut AetherEngine, idname: &str, params: &Value) -> 
         "clip.lock_selection_toggle" => { st.selection_locked = !st.selection_locked; Ok(json!({ "op": idname, "locked": st.selection_locked, "backend": "rust_native" })) }
         "clip.select" => {
             let idx = params.get("index").and_then(|v| v.as_u64()).unwrap_or(0) as usize;
-            if let Some(t) = st.tracks.get_mut(idx) { t.selected = true; }
+            if let Some(t) = st.tracks.get_mut(idx) { t.selected = true; st.w2_active_track=Some(t.name.clone()); }
             Ok(json!({ "op": idname, "selected": st.tracks.iter().filter(|t| t.selected).count(), "backend": "rust_native" }))
         }
         "clip.select_all" => {
@@ -137,6 +161,8 @@ pub fn execute_clip(engine: &mut AetherEngine, idname: &str, params: &Value) -> 
                 for t in &sel[1..] { merged.markers.extend(t.markers.iter().map(|(&k, &v)| (k, v))); }
                 st.tracks.retain(|t| !t.selected);
             }
+            // Legacy merge algorithms do not preserve per-frame pattern/search windows.
+            merged.w2_marker_windows.clear();
             st.tracks.push(merged);
             Ok(json!({ "op": idname, "tracks": st.tracks.len(), "backend": "rust_native" }))
         }
@@ -176,7 +202,7 @@ pub fn execute_clip(engine: &mut AetherEngine, idname: &str, params: &Value) -> 
         }
         "clip.clear_solution" => { st.solved = false; Ok(json!({ "op": idname, "solved": false, "backend": "rust_native" })) }
         "clip.clear_track_path" => {
-            for t in &mut st.tracks { if t.selected { t.markers.retain(|&f, _| f == frame); } }
+            for t in &mut st.tracks { if t.selected { t.markers.retain(|&f, _| f == frame); t.w2_marker_windows.retain(|&f,_|f==frame); } }
             Ok(json!({ "op": idname, "backend": "rust_native" }))
         }
         "clip.disable_markers" => {
@@ -197,7 +223,7 @@ pub fn execute_clip(engine: &mut AetherEngine, idname: &str, params: &Value) -> 
         }
         "clip.change_frame" => { engine.scene.frame = frame as f64; Ok(json!({ "op": idname, "frame": engine.scene.frame, "backend": "rust_native" })) }
         "clip.keyframe_insert" => { for t in &mut st.tracks { if t.selected { t.markers.entry(frame).or_insert([0.5, 0.5]); } } Ok(json!({ "op": idname, "frame": frame, "backend": "rust_native" })) }
-        "clip.keyframe_delete" => { for t in &mut st.tracks { if t.selected { t.markers.remove(&frame); } } Ok(json!({ "op": idname, "frame": frame, "backend": "rust_native" })) }
+        "clip.keyframe_delete" => { for t in &mut st.tracks { if t.selected { t.markers.remove(&frame); t.w2_marker_windows.remove(&frame); } } Ok(json!({ "op": idname, "frame": frame, "backend": "rust_native" })) }
         "clip.stabilize_2d_add" => { for t in &st.tracks { if t.selected { st.stabilized_tracks.insert(t.name.clone()); } } Ok(json!({ "op": idname, "count": st.stabilized_tracks.len(), "backend": "rust_native" })) }
         "clip.stabilize_2d_remove" => { st.stabilized_tracks.retain(|n| !st.tracks.iter().any(|t| t.selected && t.name == *n)); Ok(json!({ "op": idname, "count": st.stabilized_tracks.len(), "backend": "rust_native" })) }
         "clip.stabilize_2d_rotation_add" => { for t in &st.tracks { if t.selected { st.stabilized_rot_tracks.insert(t.name.clone()); } } Ok(json!({ "op": idname, "count": st.stabilized_rot_tracks.len(), "backend": "rust_native" })) }

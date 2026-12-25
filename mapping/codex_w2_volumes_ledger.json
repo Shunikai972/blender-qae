@@ -1,0 +1,250 @@
+{
+  "reference": "Blender 5.2.2 d13f752e3b9c4f8c261cda552b1021f8bcc0382c",
+  "scope": "W2 A4 physics/volumes + exclusive VDB/Alembic files",
+  "statuses": {},
+  "entries": [
+    {
+      "id": "vdb.half.scalar",
+      "status": "EXACT_MATCH",
+      "criterion": "Native emit advertised HalfFloat and correct RNE rounding for leaf, tile, background; official OpenVDB reopen",
+      "evidence": "After fixing required is_saved_as_half_float bool metadata (suffix alone failed), 4 native encodings reopened actual Blender/OpenVDB; samples/background exact with official HalfFloat fixture. Root tiles retain full float32 per OpenVDB."
+    },
+    {
+      "id": "vdb.half.vector",
+      "status": "EXACT_MATCH",
+      "criterion": "Half precision independent vector components and activation; official reopen",
+      "evidence": "Vec3 HalfFloat all four raw/ZIP/mask/ZIPmask reopened independently; values and activation exact."
+    },
+    {
+      "id": "vdb.half.range",
+      "status": "EXACT_MATCH",
+      "criterion": "ties, subnormal, signed zero, out-of-range explicit rejection",
+      "evidence": "RNE ties, subnormal, signed zero raw bits in Rust, active/inactive including nonzero background/lower tiles, finite binary16 overflow rejects. Actual Blender Python value comparisons (Python numerical equality does not distinguish signed zero) pass."
+    },
+    {
+      "id": "vdb.frustum.map",
+      "status": "NUMERICAL_MATCH",
+      "criterion": "Decode and preserve exact nonlinear map, index/world inverse and serialization, authentic independent transformed probes",
+      "evidence": "Real nonlinear createFrustumTransform and native frustum with shear/translation: forward/inverse+re-export independent Blender API matches to <=3.5527136788e-15 max across complete 92 assertion campaign."
+    },
+    {
+      "id": "vdb.blosc2.v3",
+      "status": "PARTIAL",
+      "criterion": "Find authentic codec fixture and header of supported exact format; investigate current OpenVDB bundled version; no substitution for genuine sample",
+      "evidence": "21 genuine version 5 regular extended chunks generated and independently decoded using official C-Blosc2 2.15.2.dev (Python wheel 2.7.1); plus 1 official Blosc1 v2 Zlib fixture. Native exact, 22 chunks; LZ4/Zlib/Zstd/no/byte/bitshuffle, split streams, zero/repeated bytes, memcpy. Tag C-Blosc2 v2.0.0a5 version3 verified, source ZIP authentic, no reference DLL built/tested yet. v3 unverified, advanced filters/dictionaries/VL/lazy/BloscLZ unsupported. Blender pinned c-blosc 1.21.1 does not generate Blosc2 chunks."
+    },
+    {
+      "id": "vdb.instanced_grid",
+      "status": "EXACT_MATCH",
+      "criterion": "Preserve independent grid metadata/transform while resolving shared tree ancestors; cycle rejection; authentic source if executable supports",
+      "evidence": "Official Blender grid.copy() shares tree; block_pos=0 and instance_parent chain resolved, independent transform/background/value/activation verified for base and link; injected self-cycle rejected. Re-export expanded trees independently, not preserved physical alias writer."
+    },
+    {
+      "id": "vdb.tree.legacy",
+      "status": "PARTIAL",
+      "criterion": "Versions 224/225 tested W1; earlier format specific independent archives required"
+    },
+    {
+      "id": "vdb.tree.broader_types",
+      "status": "PARTIAL",
+      "criterion": "W1 f32, vec3s, i32, i64, bool covered; Vec2, double and metadata/value domain variants untested"
+    },
+    {
+      "id": "abc.clock",
+      "status": "PARTIAL",
+      "criterion": "W1 uniform 255 limit; variable and cyclic clocks with actual independent samples"
+    },
+    {
+      "id": "abc.xform",
+      "status": "PARTIAL",
+      "criterion": "W1 hierarchy/translations; matrix rotations/scales, inheritance flags, arbitrary op-stack coverage"
+    },
+    {
+      "id": "abc.subd",
+      "status": "PARTIAL",
+      "criterion": "W1 cage only; crease/corner/holes, varying topology and face sets"
+    },
+    {
+      "id": "abc.properties",
+      "status": "PARTIAL",
+      "criterion": "W1 numeric POD/corner; string/array breadth and writer scopes"
+    },
+    {
+      "id": "abc.instances",
+      "status": "UNTESTED",
+      "criterion": "Referenced objects, shared topology and property paths, sample clock semantics"
+    },
+    {
+      "id": "fluid.mac.advection",
+      "status": "QUALITY_COMPARISON",
+      "criterion": "Staggered velocities, bounded sampling and solid walls; reference Manta transport and numerical diagnostics",
+      "evidence": "Actual gas frame-1 seeded fields and 5 simulated frames vs Mantaflow: COM max error 0.0538469618m, native mass relative drift 9.860e-16; native divergence 2.1924e-9. Semi-Lagrangian midpoint with closed walls + conservative splat."
+    },
+    {
+      "id": "fluid.pressure",
+      "status": "NUMERICAL_MATCH",
+      "criterion": "Poisson solve with solid Neumann, free-surface Dirichlet, pressure residual and divergence decrease",
+      "evidence": "Native analytic zero-divergence tests closed separate gauges and free surface <1e-7; actual replay liquid 1.1351e-8 and gas 2.1924e-9 max postprojection divergence. Not differential pressure field equality."
+    },
+    {
+      "id": "fluid.flip.transfer",
+      "status": "QUALITY_COMPARISON",
+      "criterion": "Weighted P2G/G2P, PIC ratio endpoints, particle conservation and signed velocity",
+      "evidence": "PIC and FLIP constant field test passed; actual frame1 positions/velocities from Blender pp/pVel replay through native FLIP, 6 frames COM max 0.079641368m; Blender marker count rises 644→647, native 644 constant. Not trajectory identity."
+    },
+    {
+      "id": "fluid.flip.reseed",
+      "status": "PARTIAL",
+      "criterion": "Free surface, particle radius, narrow-band velocity extension/reseed; compare mass and bounds",
+      "evidence": "Native deterministic bounded per-cell min/max, IDs and repeatability test pass separately; not identical to Mantaflow reseed/level set or used in six-frame replay."
+    },
+    {
+      "id": "fluid.cfl",
+      "status": "PARTIAL",
+      "criterion": "Adaptive step and deterministic budget failure; prevent invalid/infinite step",
+      "evidence": "Transactional adaptive CFL budget rollback test passes; projection-induced high speed explicitly rejects. Not an exhaustive stability proof."
+    },
+    {
+      "id": "fluid.smoke.fire",
+      "status": "QUALITY_COMPARISON",
+      "criterion": "W1 forward splatting/upward; add pressure, advection, temperature buoyancy, obstacles, burning/dissipation and actual Blender samples",
+      "evidence": "Native fire reaction/fuel/smoke mass balance, pressure residual and static obstacle zero passed; actual gas (smoke/heat, not flames combustion) COM max 0.053847m, native conserved mass, positive buoyancy, not full fire model parity."
+    },
+    {
+      "id": "fluid.boundaries",
+      "status": "PARTIAL",
+      "criterion": "Obstacle occupancy/static moving boundary and crossing; no solid penetration",
+      "evidence": "Closed wall/voxel solid tests pass, split-axis approximate collision; moving boundaries not implemented."
+    },
+    {
+      "id": "fluid.surface",
+      "status": "PARTIAL",
+      "criterion": "Voxel Surface Nets exists, liquid SDF mesh/manifold checks",
+      "evidence": "Native padded marker sphere SDF extracted watertight manifold in test; no independent Mantaflow surface comparison."
+    },
+    {
+      "id": "cloth.xpbd",
+      "status": "PARTIAL",
+      "criterion": "Existing distances but no accumulated lambda; weighted pins/rest compliance, dt/substep validation",
+      "evidence": "Native accumulated lambda invariant across 1 and 20 iterations for single constraint; weighted pins; actual Blender cloth pin drift identical 0, final RMS 0.430062m (quality, not full parity)."
+    },
+    {
+      "id": "cloth.bend",
+      "status": "PARTIAL",
+      "criterion": "Existing opposite-vertex distances; robust deterministic seam/bending/dihedral and n-gon handling"
+    },
+    {
+      "id": "cloth.collider",
+      "status": "PARTIAL",
+      "criterion": "Existing endpoint BVH push defect near outside; verify triangle sweep + correct contact",
+      "evidence": "Native conservative sweep and open plane test passed; closed contact, edge/edge, moving collider parity not established."
+    },
+    {
+      "id": "cloth.self_collision",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "criterion": "Existing spatial vertex repulsion; robust VF/EE and neighborhood exclusion",
+      "evidence": "Bounded positional vertex-triangle with one-ring exclusion; no continuous VF/EE and no test yet."
+    },
+    {
+      "id": "cloth.constraints",
+      "status": "PARTIAL",
+      "criterion": "Mass, weighted pin trajectories, sewing/pressure and structural/shear",
+      "evidence": "Inverse mass, hard pins and weighted constraints; no sewing or pressure."
+    },
+    {
+      "id": "rigid.sphere_ccd",
+      "status": "PARTIAL",
+      "criterion": "Existing ground-only CCD; implement pair TOI and time remaining, static support",
+      "evidence": "Native pair TOI and static sphere/plane bounce tests passed. Blender freefall max error 1.5259e-7m over 12 frames; bounce frame/minimum correct but trajectory max 0.563465m."
+    },
+    {
+      "id": "rigid.rotational",
+      "status": "PARTIAL",
+      "criterion": "Angular dynamics, inertia, non-spherical support, broadphase/manifolds and friction/joints",
+      "evidence": "Native quaternion/rotational inertia, sphere+OBB SAT support contacts, friction and adaptive substeps; tilted box generates angular velocity and floor settles (native test), external Blender complex rigid quality untested."
+    },
+    {
+      "id": "rigid.constraints",
+      "status": "PARTIAL",
+      "criterion": "Constraints/joints, stacks/resting contacts/kinematic and sleep",
+      "evidence": "Ball-joint compatible fixture anchor -0.25m outside static sphere radius .2 passes native tolerance .03m. Original incompatible anchor -0.1m inside sphere preserved as failed case (joint error .0791293m, penetration .050491m; 11.608J, no convergence claim). Negative diagnostic test prepared .pending not yet executed."
+    },
+    {
+      "id": "particle.emitter",
+      "status": "PARTIAL",
+      "criterion": "Existing PRNG cone only; deterministic surface emission, time/area stratification, seed/restart",
+      "evidence": "Native area-weighted triangle selection, deterministic RNG and fractional carry; actual Blender emitter unavailable/pending."
+    },
+    {
+      "id": "particle.collision",
+      "status": "PARTIAL",
+      "criterion": "Existing endpoint ground bounce; swept contact, drag, independent attr, lifetimes",
+      "evidence": "Native swept ground bounce and expiry passed. BVH static surfaces available; no continuous moving collisions."
+    },
+    {
+      "id": "particle.hair",
+      "status": "UNTESTED",
+      "criterion": "Hair/cloth strands spring constraints, root behavior/interpolation; independent Blender fixture"
+    },
+    {
+      "id": "cache.version",
+      "status": "PARTIAL",
+      "criterion": "Existing write JSON only; typed load schema/validation, exact playback and corruption limits",
+      "evidence": "Native typed AETSIM02 CRC32 bounded read/write, corruption and truncation checks; no Blender disk cache parity yet."
+    },
+    {
+      "id": "cache.restart",
+      "status": "PARTIAL",
+      "criterion": "State/PRNG/time preservation, same future trajectory, frame sequence lookup",
+      "evidence": "Seed/state restored and continued particles bit-exact (including f64), version validation; emitter clock opt-in separately."
+    },
+    {
+      "id": "cache.native_blender",
+      "status": "EXACT_MATCH",
+      "criterion": "Authentic BPHYS/Manta cache formats, no claim of compatibility from own JSON",
+      "evidence": "48 genuine UNI records (liquid 18/gas 30, six frames each) decompressed source vs native transcode byte-identical MNT3/PB02/PD01, independent Python gzip reader. Source Blender real bake only: no re-open transcode by Blender nor config, BPHYS, 4D, particles secondary, mesh cache playback."
+    },
+    {
+      "id": "blender.physics.reference",
+      "status": "QUALITY_COMPARISON",
+      "criterion": "Factory-startup actual rigid/cloth/particle/fluid simulations, compare invariant and quantitative metrics; no universal parity claim",
+      "evidence": "Actual Bullet 40 frames (free fall 12 numerical, bounce quality max .563m), cloth 20 frames (pin drift 0, RMS .430m), Manta 6-frame liquid/gas both quality comparison. Full solver parity not claimed."
+    }
+  ],
+  "rust_first_link": {
+    "historical": 57,
+    "new": 13,
+    "passed": 70,
+    "failed": 0,
+    "notes": "First link includes IO, physics, and volume libs + 4 selected integrations; no sum with parent baseline; code freeze at link."
+  },
+  "rust_second_link": {
+    "historical": 62,
+    "new": 18,
+    "passed": 80,
+    "failed_final": 0,
+    "negative_history": "Joint fixture internal anchor failed; compatible separate fixture now passes, no change to physical solver used to hide original failure; negative test pending.",
+    "notes": "First link 70 included. Latest 80 unique across second campaign and rerun. W1 5 codex_volumes tests historical."
+  },
+  "independent_reports": {
+    "vdb": {
+      "count": 92,
+      "exact": 81,
+      "numerical": 11,
+      "max_abs": 3.552713678800501e-15,
+      "sha256": "79bc29f8e1ff37dde85955899d2d808afb737ddcaf60386e44562b62b625328f"
+    },
+    "mantaflow": {
+      "count": 50,
+      "exact": 48,
+      "quality": 2,
+      "sha256": "e592bb67d0dcd291ef4df21f6b07c8858dca5cc5853be563090efd5074a289ae"
+    },
+    "physics": {
+      "count": 3,
+      "numerical": 1,
+      "quality": 2,
+      "sha256": "4999997475c1deac291ec7ebd93cafc0ef8eb64d87c2b1e787bc1e65ba33e28a"
+    }
+  }
+}

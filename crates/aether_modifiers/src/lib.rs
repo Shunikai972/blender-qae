@@ -10,6 +10,8 @@
 //! - `Screw` (`MOD_screw.cc` — revolution/helix sweep)
 
 pub mod advanced;
+pub mod cage_w2;
+pub mod multires_w2;
 pub mod wave6;
 pub mod wave11;
 pub mod wave14;

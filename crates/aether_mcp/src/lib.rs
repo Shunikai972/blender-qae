@@ -51,6 +51,10 @@ pub mod ops_wave153;
 pub mod ops_wave162;
 pub mod ops_wave163;
 pub mod ops_codex_advanced;
+pub mod ops_codex_w2_timeline;
+pub mod ops_codex_w2_rna;
+pub mod ops_codex_w2_selection;
+pub mod ops_codex_w2_clip;
 mod ops_wave98_uv;
 mod route_index;
 
@@ -1210,6 +1214,7 @@ impl AetherEngine {
             }
 
             // === DISCOVERY ===
+            "rna.bound_get" | "rna.bound_set_batch" => ops_codex_w2_rna::execute(self, name, args),
             "capabilities.search" => {
                 let q = args.get("query").and_then(|v| v.as_str()).unwrap_or("").to_ascii_lowercase();
                 let limit = (args.get("limit").and_then(|v| v.as_u64()).unwrap_or(20) as usize).min(100);
@@ -1410,7 +1415,7 @@ impl AetherEngine {
                         | "mesh.knife_bisect"
                         | "render.opengl"
                         | "render.render"
-                ) || ops_wave56::supports_operator(op.idname.as_str()) || ops_wave58::supports_operator(op.idname.as_str()) || ops_wave59::supports_operator(op.idname.as_str()) || ops_wave61::supports_operator(op.idname.as_str()) || ops_wave62::supports_operator(op.idname.as_str()) || ops_wave82::supports_operator(&idname) || ops_wave84::supports_operator(&idname) || ops_wave85::supports_operator(&idname) || ops_wave85::is_verified_wave96(&idname) || ops_wave85::is_verified_wave97(&idname) || ops_wave98::supports_operator(&idname) || ops_wave134::supports_operator(&idname) || ops_wave136::supports_operator(&idname) || ops_wave139::supports_operator(&idname) || ops_wave140::supports_operator(&idname) || ops_wave142::supports_operator(&idname) || ops_wave143::supports_operator(&idname) || ops_wave145::supports_operator(&idname) || ops_wave147::supports_operator(&idname) || ops_wave148::supports_operator(&idname) || ops_wave149::supports_operator(&idname) || ops_wave150::supports_operator(&idname) || ops_wave151::supports_operator(&idname) || ops_wave152::supports_operator(&idname) || ops_wave153::supports_operator(&idname) || ops_wave162::supports_operator(&idname) || ops_wave163::supports_operator(&idname) || ops_codex_advanced::supports_operator(&idname);
+                ) || ops_wave56::supports_operator(op.idname.as_str()) || ops_wave58::supports_operator(op.idname.as_str()) || ops_wave59::supports_operator(op.idname.as_str()) || ops_wave61::supports_operator(op.idname.as_str()) || ops_wave62::supports_operator(op.idname.as_str()) || ops_wave82::supports_operator(&idname) || ops_wave84::supports_operator(&idname) || ops_wave85::supports_operator(&idname) || ops_wave85::is_verified_wave96(&idname) || ops_wave85::is_verified_wave97(&idname) || ops_wave98::supports_operator(&idname) || ops_wave134::supports_operator(&idname) || ops_wave136::supports_operator(&idname) || ops_wave139::supports_operator(&idname) || ops_wave140::supports_operator(&idname) || ops_wave142::supports_operator(&idname) || ops_wave143::supports_operator(&idname) || ops_wave145::supports_operator(&idname) || ops_wave147::supports_operator(&idname) || ops_wave148::supports_operator(&idname) || ops_wave149::supports_operator(&idname) || ops_wave150::supports_operator(&idname) || ops_wave151::supports_operator(&idname) || ops_wave152::supports_operator(&idname) || ops_wave153::supports_operator(&idname) || ops_wave162::supports_operator(&idname) || ops_wave163::supports_operator(&idname) || ops_codex_advanced::supports_operator(&idname) || ops_codex_w2_timeline::supports_operator(&idname);
                 let extra = route_index::EXTRA;
                 let label = extra.binary_search_by_key(&idname.as_str(), |&(name, _)| name)
                     .ok().map(|i| extra[i].1);
@@ -1428,6 +1433,15 @@ impl AetherEngine {
             "operator.execute" => {
                 let idname = req_str(args, "idname")?;
                 let params = args.get("params").cloned().unwrap_or_else(|| json!({}));
+                if ops_codex_w2_clip::supports_operator(&idname) || ops_codex_w2_clip::explicit_history(&idname, &params) {
+                    return ops_codex_w2_clip::execute(self, &idname, &params);
+                }
+                if ops_codex_w2_selection::supports_operator(&idname) || ops_codex_w2_selection::explicit_history(&idname, &params) {
+                    return ops_codex_w2_selection::execute(self, &idname, &params);
+                }
+                if ops_codex_w2_timeline::supports_operator(&idname) || ops_codex_w2_timeline::explicit_history(&idname, &params) {
+                    return ops_codex_w2_timeline::execute(self, &idname, &params);
+                }
                 if ops_codex_advanced::supports_operator(&idname) {
                     return ops_codex_advanced::execute(self, &idname, &params);
                 }
@@ -3787,6 +3801,8 @@ fn build_tool_specs() -> Vec<ToolSpec> {
         t("transaction.rollback", "TRANSACTIONS", "rust_native", "Rollback active transaction to exact snapshot state.", json!({"type":"object","properties":{}})),
         t("transaction.undo", "TRANSACTIONS", "rust_native", "Undo last committed transaction.", json!({"type":"object","properties":{}})),
         t("transaction.redo", "TRANSACTIONS", "rust_native", "Redo last undone transaction.", json!({"type":"object","properties":{}})),
+        t("rna.bound_get", "RNA", "rust_native", "Read properties from an explicit supported native RNA target.", json!({"type":"object","required":["target","properties"],"properties":{"target":{"type":"object","required":["type"],"properties":{"type":{"enum":["OBJECT","SCENE","BEVEL_MODIFIER"]},"object":{"type":"string"},"modifier":{"type":"string"}}},"properties":{"type":"array","items":{"type":"string"}}}})),
+        t("rna.bound_set_batch", "RNA", "rust_native", "Atomically set bound native RNA properties, with transaction undo.", json!({"type":"object","required":["target","writes"],"properties":{"target":{"type":"object","required":["type"],"properties":{"type":{"enum":["OBJECT","SCENE","BEVEL_MODIFIER"]},"object":{"type":"string"},"modifier":{"type":"string"}}},"writes":{"type":"array","items":{"type":"object","required":["property","value"],"properties":{"property":{"type":"string"},"value":{}}}}}})),
         t("capabilities.search", "DISCOVERY", "rust_native", "Search implemented MCP tools dynamically to conserve context budget.", json!({"type":"object","properties":{"query":{"type":"string"},"limit":{"type":"integer"}}})),
         t("capabilities.describe", "DISCOVERY", "rust_native", "Get full JSON Schema for a specific tool.", json!({"type":"object","required":["name"],"properties":{"name":{"type":"string"}}})),
         t("operator.search", "DISCOVERY", "rust_native", "Search the indexed catalog of Blender 5.2.2 LTS operators (mapping/operators.json).", json!({"type":"object","properties":{"query":{"type":"string"},"limit":{"type":"integer"}}})),

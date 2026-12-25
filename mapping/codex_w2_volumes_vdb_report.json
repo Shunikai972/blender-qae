@@ -1,0 +1,468 @@
+{
+  "reference": "Blender 5.2.2 d13f752e3b9c",
+  "cases": [
+    {
+      "id": "raw_scalar_samples_official",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "raw_scalar_samples_native",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "raw_scalar_background_official",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "raw_scalar_background_native",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "raw_scalar_world_official",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "raw_scalar_world_native",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "raw_scalar_inverse_official",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "raw_scalar_inverse_native",
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 3.552713678800501e-15
+    },
+    {
+      "id": "raw_vector_samples_official",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "raw_vector_samples_native",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "raw_vector_background_official",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "raw_vector_background_native",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "raw_vector_world_official",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "raw_vector_world_native",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "raw_vector_inverse_official",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "raw_vector_inverse_native",
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 3.552713678800501e-15
+    },
+    {
+      "id": "zip_scalar_samples_official",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "zip_scalar_samples_native",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "zip_scalar_background_official",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "zip_scalar_background_native",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "zip_scalar_world_official",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "zip_scalar_world_native",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "zip_scalar_inverse_official",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "zip_scalar_inverse_native",
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 3.552713678800501e-15
+    },
+    {
+      "id": "zip_vector_samples_official",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "zip_vector_samples_native",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "zip_vector_background_official",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "zip_vector_background_native",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "zip_vector_world_official",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "zip_vector_world_native",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "zip_vector_inverse_official",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "zip_vector_inverse_native",
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 3.552713678800501e-15
+    },
+    {
+      "id": "mask_scalar_samples_official",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "mask_scalar_samples_native",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "mask_scalar_background_official",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "mask_scalar_background_native",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "mask_scalar_world_official",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "mask_scalar_world_native",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "mask_scalar_inverse_official",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "mask_scalar_inverse_native",
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 3.552713678800501e-15
+    },
+    {
+      "id": "mask_vector_samples_official",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "mask_vector_samples_native",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "mask_vector_background_official",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "mask_vector_background_native",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "mask_vector_world_official",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "mask_vector_world_native",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "mask_vector_inverse_official",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "mask_vector_inverse_native",
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 3.552713678800501e-15
+    },
+    {
+      "id": "zipmask_scalar_samples_official",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "zipmask_scalar_samples_native",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "zipmask_scalar_background_official",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "zipmask_scalar_background_native",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "zipmask_scalar_world_official",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "zipmask_scalar_world_native",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "zipmask_scalar_inverse_official",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "zipmask_scalar_inverse_native",
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 3.552713678800501e-15
+    },
+    {
+      "id": "zipmask_vector_samples_official",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "zipmask_vector_samples_native",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "zipmask_vector_background_official",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "zipmask_vector_background_native",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "zipmask_vector_world_official",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "zipmask_vector_world_native",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "zipmask_vector_inverse_official",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "zipmask_vector_inverse_native",
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 3.552713678800501e-15
+    },
+    {
+      "id": "frustum_import_samples",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "frustum_export_samples",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "frustum_native_samples",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "frustum_import_background",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "frustum_export_background",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "frustum_native_background",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "frustum_import_world",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "frustum_export_world",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "frustum_native_world",
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 8.881784197001252e-16
+    },
+    {
+      "id": "frustum_import_inverse",
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 1.7763568394002505e-15
+    },
+    {
+      "id": "frustum_export_inverse",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "frustum_native_inverse",
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 2.6645352591003757e-15
+    },
+    {
+      "id": "instance_import_base_samples",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "instance_expanded_base_samples",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "instance_import_base_background",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "instance_expanded_base_background",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "instance_import_base_world",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "instance_expanded_base_world",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "instance_import_base_inverse",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "instance_expanded_base_inverse",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "instance_import_link_samples",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "instance_expanded_link_samples",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "instance_import_link_background",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "instance_expanded_link_background",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "instance_import_link_world",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "instance_expanded_link_world",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "instance_import_link_inverse",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "instance_expanded_link_inverse",
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0.0
+    }
+  ],
+  "passed": 92,
+  "failed": 0,
+  "fixture_sha256": "0848bd45122ab781285cbcb7eec1eb2bf33fd8e699db3c689d923fb8dac6ba15"
+}

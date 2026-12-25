@@ -5,6 +5,8 @@
 //! - Temporal perception diagnostics: velocity, acceleration, discontinuities/teleports,
 //!   ground penetration, foot-sliding metric, and trajectory sampling.
 
+pub mod codex_w2_nla;
+
 use aether_math::Vec3;
 use serde::{Deserialize, Serialize};
 
@@ -89,7 +91,8 @@ impl NlaStrip {
         if frame < self.frame_start || frame > self.frame_end {
             return None;
         }
-        let local = (frame - self.frame_start) / self.scale.max(1e-6);
+        let scale = if self.scale==0. {1.} else {self.scale.abs()};
+        let local = (frame - self.frame_start) / scale;
         let span = self
             .action
             .fcurves
@@ -102,9 +105,10 @@ impl NlaStrip {
                 }
             })
             .fold((f64::INFINITY, f64::NEG_INFINITY), |(a, b), (x, y)| (a.min(x), b.max(y)));
-        let sample_f = if span.1 > span.0 && self.repeat > 1.0 {
+        let sample_f = if span.1 > span.0 {
             let len = span.1 - span.0;
-            span.0 + local.rem_euclid(len)
+            if (frame-self.frame_end).abs()<1e-7 && self.repeat.fract()==0.{span.1}
+            else{span.0+local.rem_euclid(len)}
         } else {
             let base = if span.0.is_finite() { span.0 } else { 1.0 };
             base + local
@@ -161,8 +165,8 @@ impl FCurve {
                 Extrapolation::Linear => {
                     let slope = match first.interpolation {
                         Interpolation::Bezier => {
-                            let dx = first.handle_right[0] - first.frame;
-                            if dx.abs() > 1e-9 { (first.handle_right[1] - first.value) / dx } else { 0.0 }
+                            let dx = first.handle_left[0] - first.frame;
+                            if dx.abs() > 1e-9 { (first.handle_left[1] - first.value) / dx } else { 0.0 }
                         }
                         Interpolation::Linear => {
                             let next = &self.keyframes[1];
@@ -184,10 +188,10 @@ impl FCurve {
                 Extrapolation::Constant => last.value,
                 Extrapolation::Linear => {
                     let prev = &self.keyframes[n - 2];
-                    let slope = match prev.interpolation {
+                    let slope = match last.interpolation {
                         Interpolation::Bezier => {
-                            let dx = last.frame - last.handle_left[0];
-                            if dx.abs() > 1e-9 { (last.value - last.handle_left[1]) / dx } else { 0.0 }
+                            let dx = last.handle_right[0] - last.frame;
+                            if dx.abs() > 1e-9 { (last.handle_right[1] - last.value) / dx } else { 0.0 }
                         }
                         Interpolation::Linear => {
                             (last.value - prev.value) / (last.frame - prev.frame).max(1e-12)
@@ -218,6 +222,12 @@ impl FCurve {
         if frame >= self.keyframes[last].frame {
             return self.keyframes[last].value;
         }
+        // Exact internal keys take precedence over the preceding constant interval.
+        let at=self.keyframes.partition_point(|k|k.frame < frame);
+        if at<self.keyframes.len() && (self.keyframes[at].frame-frame).abs()<1e-4{
+            return self.keyframes[at].value;
+        }
+        if at>0 && (self.keyframes[at-1].frame-frame).abs()<1e-4{return self.keyframes[at-1].value;}
         for i in 0..last {
             let k0 = &self.keyframes[i];
             let k1 = &self.keyframes[i + 1];
@@ -241,14 +251,17 @@ impl FCurve {
 /// solving `x(t) = frame` by Newton-Raphson with bisection safeguard.
 fn eval_bezier_segment(k0: &Keyframe, k1: &Keyframe, frame: f64) -> f64 {
     let x0 = k0.frame;
-    let x1 = k0.handle_right[0].clamp(k0.frame, k1.frame);
-    let x2 = k1.handle_left[0].clamp(k0.frame, k1.frame);
-    let x3 = k1.frame;
-
-    let y0 = k0.value;
-    let y1 = k0.handle_right[1];
-    let y2 = k1.handle_left[1];
-    let y3 = k1.value;
+    let x3=k1.frame;
+    let y0=k0.value;
+    let y3=k1.value;
+    // BKE_fcurve_correct_bezpart: shorten the *whole handle*, preserving its slope.
+    let shorten=|x:f64,y:f64,origin_x:f64,origin_y:f64|->(f64,f64){
+        let dx=x-origin_x;let dy=y-origin_y;
+        let f=if dx.abs()>x3-x0{(x3-x0)/dx.abs()}else{1.};
+        (origin_x+dx*f,origin_y+dy*f)
+    };
+    let (x1,y1)=shorten(k0.handle_right[0],k0.handle_right[1],x0,y0);
+    let (x2,y2)=shorten(k1.handle_left[0],k1.handle_left[1],x3,y3);
 
     let cubic = |p0: f64, p1: f64, p2: f64, p3: f64, t: f64| -> f64 {
         let u = 1.0 - t;

@@ -1,0 +1,419 @@
+{
+  "native_binary_sha256": "7d6805cf64de21eb7234314313988881e3c55d9b2acb8d9f992ffec8b2701f7f",
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "passed": 10,
+  "failed": 0,
+  "cases": [
+    {
+      "id": "silence_1_8_1",
+      "input": {
+        "id": "silence_1_8_1",
+        "data": "524946463600000057415645666d7420100000000100010080bb000080bb0000010008006461746111000000808080808080808080808080808080808000",
+        "bits": 8,
+        "encoding": 1,
+        "channels": 1,
+        "frames": 17
+      },
+      "seed": null,
+      "functionality": "authorized/synthetic silent PCM decode",
+      "comparison": "exact sample count, rate, channel count, silence amplitude",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "silence_1_8_1",
+        "specs": [
+          48000.0,
+          1
+        ],
+        "shape": [
+          17,
+          1
+        ],
+        "sample_count": 17,
+        "max_abs": 0.0
+      },
+      "rust": {
+        "frames": 17,
+        "id": "silence_1_8_1",
+        "max_abs": 0.0,
+        "sample_count": 17,
+        "specs": [
+          48000,
+          1
+        ]
+      },
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Silent test content; no nonzero audio waveform or device latency parity"
+    },
+    {
+      "id": "silence_1_8_2",
+      "input": {
+        "id": "silence_1_8_2",
+        "data": "524946464600000057415645666d7420100000000100020080bb00000077010002000800646174612200000080808080808080808080808080808080808080808080808080808080808080808080",
+        "bits": 8,
+        "encoding": 1,
+        "channels": 2,
+        "frames": 17
+      },
+      "seed": null,
+      "functionality": "authorized/synthetic silent PCM decode",
+      "comparison": "exact sample count, rate, channel count, silence amplitude",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "silence_1_8_2",
+        "specs": [
+          48000.0,
+          2
+        ],
+        "shape": [
+          17,
+          2
+        ],
+        "sample_count": 34,
+        "max_abs": 0.0
+      },
+      "rust": {
+        "frames": 17,
+        "id": "silence_1_8_2",
+        "max_abs": 0.0,
+        "sample_count": 34,
+        "specs": [
+          48000,
+          2
+        ]
+      },
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Silent test content; no nonzero audio waveform or device latency parity"
+    },
+    {
+      "id": "silence_1_16_1",
+      "input": {
+        "id": "silence_1_16_1",
+        "data": "524946464600000057415645666d7420100000000100010080bb00000077010002001000646174612200000000000000000000000000000000000000000000000000000000000000000000000000",
+        "bits": 16,
+        "encoding": 1,
+        "channels": 1,
+        "frames": 17
+      },
+      "seed": null,
+      "functionality": "authorized/synthetic silent PCM decode",
+      "comparison": "exact sample count, rate, channel count, silence amplitude",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "silence_1_16_1",
+        "specs": [
+          48000.0,
+          1
+        ],
+        "shape": [
+          17,
+          1
+        ],
+        "sample_count": 17,
+        "max_abs": 0.0
+      },
+      "rust": {
+        "frames": 17,
+        "id": "silence_1_16_1",
+        "max_abs": 0.0,
+        "sample_count": 17,
+        "specs": [
+          48000,
+          1
+        ]
+      },
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Silent test content; no nonzero audio waveform or device latency parity"
+    },
+    {
+      "id": "silence_1_16_2",
+      "input": {
+        "id": "silence_1_16_2",
+        "data": "524946466800000057415645666d7420100000000100020080bb000000ee02000400100064617461440000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "bits": 16,
+        "encoding": 1,
+        "channels": 2,
+        "frames": 17
+      },
+      "seed": null,
+      "functionality": "authorized/synthetic silent PCM decode",
+      "comparison": "exact sample count, rate, channel count, silence amplitude",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "silence_1_16_2",
+        "specs": [
+          48000.0,
+          2
+        ],
+        "shape": [
+          17,
+          2
+        ],
+        "sample_count": 34,
+        "max_abs": 0.0
+      },
+      "rust": {
+        "frames": 17,
+        "id": "silence_1_16_2",
+        "max_abs": 0.0,
+        "sample_count": 34,
+        "specs": [
+          48000,
+          2
+        ]
+      },
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Silent test content; no nonzero audio waveform or device latency parity"
+    },
+    {
+      "id": "silence_1_24_1",
+      "input": {
+        "id": "silence_1_24_1",
+        "data": "524946465800000057415645666d7420100000000100010080bb00008032020003001800646174613300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "bits": 24,
+        "encoding": 1,
+        "channels": 1,
+        "frames": 17
+      },
+      "seed": null,
+      "functionality": "authorized/synthetic silent PCM decode",
+      "comparison": "exact sample count, rate, channel count, silence amplitude",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "silence_1_24_1",
+        "specs": [
+          48000.0,
+          1
+        ],
+        "shape": [
+          17,
+          1
+        ],
+        "sample_count": 17,
+        "max_abs": 0.0
+      },
+      "rust": {
+        "frames": 17,
+        "id": "silence_1_24_1",
+        "max_abs": 0.0,
+        "sample_count": 17,
+        "specs": [
+          48000,
+          1
+        ]
+      },
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Silent test content; no nonzero audio waveform or device latency parity"
+    },
+    {
+      "id": "silence_1_24_2",
+      "input": {
+        "id": "silence_1_24_2",
+        "data": "524946468a00000057415645666d7420100000000100020080bb000000650400060018006461746166000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "bits": 24,
+        "encoding": 1,
+        "channels": 2,
+        "frames": 17
+      },
+      "seed": null,
+      "functionality": "authorized/synthetic silent PCM decode",
+      "comparison": "exact sample count, rate, channel count, silence amplitude",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "silence_1_24_2",
+        "specs": [
+          48000.0,
+          2
+        ],
+        "shape": [
+          17,
+          2
+        ],
+        "sample_count": 34,
+        "max_abs": 0.0
+      },
+      "rust": {
+        "frames": 17,
+        "id": "silence_1_24_2",
+        "max_abs": 0.0,
+        "sample_count": 34,
+        "specs": [
+          48000,
+          2
+        ]
+      },
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Silent test content; no nonzero audio waveform or device latency parity"
+    },
+    {
+      "id": "silence_1_32_1",
+      "input": {
+        "id": "silence_1_32_1",
+        "data": "524946466800000057415645666d7420100000000100010080bb000000ee02000400200064617461440000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "bits": 32,
+        "encoding": 1,
+        "channels": 1,
+        "frames": 17
+      },
+      "seed": null,
+      "functionality": "authorized/synthetic silent PCM decode",
+      "comparison": "exact sample count, rate, channel count, silence amplitude",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "silence_1_32_1",
+        "specs": [
+          48000.0,
+          1
+        ],
+        "shape": [
+          17,
+          1
+        ],
+        "sample_count": 17,
+        "max_abs": 0.0
+      },
+      "rust": {
+        "frames": 17,
+        "id": "silence_1_32_1",
+        "max_abs": 0.0,
+        "sample_count": 17,
+        "specs": [
+          48000,
+          1
+        ]
+      },
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Silent test content; no nonzero audio waveform or device latency parity"
+    },
+    {
+      "id": "silence_1_32_2",
+      "input": {
+        "id": "silence_1_32_2",
+        "data": "52494646ac00000057415645666d7420100000000100020080bb000000dc050008002000646174618800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "bits": 32,
+        "encoding": 1,
+        "channels": 2,
+        "frames": 17
+      },
+      "seed": null,
+      "functionality": "authorized/synthetic silent PCM decode",
+      "comparison": "exact sample count, rate, channel count, silence amplitude",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "silence_1_32_2",
+        "specs": [
+          48000.0,
+          2
+        ],
+        "shape": [
+          17,
+          2
+        ],
+        "sample_count": 34,
+        "max_abs": 0.0
+      },
+      "rust": {
+        "frames": 17,
+        "id": "silence_1_32_2",
+        "max_abs": 0.0,
+        "sample_count": 34,
+        "specs": [
+          48000,
+          2
+        ]
+      },
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Silent test content; no nonzero audio waveform or device latency parity"
+    },
+    {
+      "id": "silence_3_32_1",
+      "input": {
+        "id": "silence_3_32_1",
+        "data": "524946466800000057415645666d7420100000000300010080bb000000ee02000400200064617461440000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "bits": 32,
+        "encoding": 3,
+        "channels": 1,
+        "frames": 17
+      },
+      "seed": null,
+      "functionality": "authorized/synthetic silent PCM decode",
+      "comparison": "exact sample count, rate, channel count, silence amplitude",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "silence_3_32_1",
+        "specs": [
+          48000.0,
+          1
+        ],
+        "shape": [
+          17,
+          1
+        ],
+        "sample_count": 17,
+        "max_abs": 0.0
+      },
+      "rust": {
+        "frames": 17,
+        "id": "silence_3_32_1",
+        "max_abs": 0.0,
+        "sample_count": 17,
+        "specs": [
+          48000,
+          1
+        ]
+      },
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Silent test content; no nonzero audio waveform or device latency parity"
+    },
+    {
+      "id": "silence_3_32_2",
+      "input": {
+        "id": "silence_3_32_2",
+        "data": "52494646ac00000057415645666d7420100000000300020080bb000000dc050008002000646174618800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "bits": 32,
+        "encoding": 3,
+        "channels": 2,
+        "frames": 17
+      },
+      "seed": null,
+      "functionality": "authorized/synthetic silent PCM decode",
+      "comparison": "exact sample count, rate, channel count, silence amplitude",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "silence_3_32_2",
+        "specs": [
+          48000.0,
+          2
+        ],
+        "shape": [
+          17,
+          2
+        ],
+        "sample_count": 34,
+        "max_abs": 0.0
+      },
+      "rust": {
+        "frames": 17,
+        "id": "silence_3_32_2",
+        "max_abs": 0.0,
+        "sample_count": 34,
+        "specs": [
+          48000,
+          2
+        ]
+      },
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Silent test content; no nonzero audio waveform or device latency parity"
+    }
+  ]
+}

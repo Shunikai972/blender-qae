@@ -4,6 +4,15 @@
 
 use aether_materials::tonemap_agx;
 pub mod shader_fx;
+pub mod codex_w2_color;
+pub use codex_w2_color::{BlenderColorOp,Over};
+pub(crate) fn check_image(image:&ImageBuffer)->Result<(),String>{
+    let n=(image.width as usize).checked_mul(image.height as usize).ok_or("Image dimension overflow")?;
+    if n==0||n>16_777_216||n!=image.pixels.len()||image.pixels.iter().flatten().any(|v|!v.is_finite()){
+        return Err("Invalid, non-finite, or oversized compositor image".into());
+    }
+    Ok(())
+}
 pub use shader_fx::{apply_shader_fx, apply_shader_fx_stack, ShaderFxKind};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, VecDeque};
@@ -214,6 +223,7 @@ impl ImageBuffer {
 #[serde(tag = "kind", rename_all = "snake_case")]
 pub enum CompNodeKind {
     ImageInput { name: String },
+    BlenderColor { operation: BlenderColorOp },
     SolidColor { width: u32, height: u32, rgba: [f32; 4] },
     AlphaOver,
     Mix { factor: f32 },
@@ -345,6 +355,11 @@ impl CompositorNodeTree {
 
     pub fn topological_order(&self) -> Result<Vec<String>, String> {
         let mut indegree: BTreeMap<String, usize> = self.nodes.iter().map(|n| (n.id.clone(), 0)).collect();
+        if self.nodes.len()>256||self.links.len()>1024||indegree.len()!=self.nodes.len()||indegree.contains_key(""){
+            return Err("Invalid or oversized compositor graph".into());
+        }
+        let mut ports=std::collections::BTreeSet::new();
+        if self.links.iter().any(|l|!ports.insert((&l.to_node,&l.to_socket))){return Err("Multiple compositor links to a single input".into());}
         let mut adj: BTreeMap<String, Vec<String>> = BTreeMap::new();
         for l in &self.links {
             if !indegree.contains_key(&l.from_node) || !indegree.contains_key(&l.to_node) {
@@ -376,9 +391,11 @@ impl CompositorNodeTree {
 
     pub fn evaluate(&self, inputs: &BTreeMap<String, ImageBuffer>) -> Result<Option<ImageBuffer>, String> {
         let order = self.topological_order()?;
+        for image in inputs.values(){check_image(image)?;}
         let by_id: BTreeMap<&str, &CompNode> = self.nodes.iter().map(|n| (n.id.as_str(), n)).collect();
         let mut outputs: BTreeMap<String, ImageBuffer> = BTreeMap::new();
         let mut final_img = None;
+        let mut retained_pixels=0usize;
 
         let find_in = |nid: &str, socket: &str, outs: &BTreeMap<String, ImageBuffer>| -> Option<ImageBuffer> {
             self.links
@@ -391,7 +408,16 @@ impl CompositorNodeTree {
             let node = by_id[nid.as_str()];
             let res = match &node.kind {
                 CompNodeKind::ImageInput { name } => inputs.get(name).cloned().ok_or_else(|| format!("Missing compositor input '{name}'"))?,
-                CompNodeKind::SolidColor { width, height, rgba } => ImageBuffer::solid(*width, *height, *rgba),
+                CompNodeKind::SolidColor { width, height, rgba } => {
+                    let count=(*width as usize).checked_mul(*height as usize).ok_or("Image allocation overflow")?;
+                    if count==0||count>16_777_216||rgba.iter().any(|v|!v.is_finite()){return Err("Invalid solid image".into())}
+                    ImageBuffer::solid(*width,*height,*rgba)
+                }
+                CompNodeKind::BlenderColor{operation}=>{
+                    let bg=find_in(&nid,"Image",&outputs).or_else(||find_in(&nid,"Background",&outputs)).ok_or_else(||format!("BlenderColor '{nid}' missing input image"))?;
+                    let fg=if operation.needs_foreground(){find_in(&nid,"Foreground",&outputs)}else{None};
+                    operation.apply(&bg,fg.as_ref())?
+                }
                 CompNodeKind::AlphaOver => {
                     let bg = find_in(&nid, "Background", &outputs)
                         .or_else(|| find_in(&nid, "Image", &outputs))
@@ -426,6 +452,7 @@ impl CompositorNodeTree {
                 }
                 CompNodeKind::BoxBlur { radius } => {
                     let a = find_in(&nid, "Image", &outputs).ok_or_else(|| format!("BoxBlur '{nid}' missing Image"))?;
+                    if *radius>256||radius.saturating_mul(2).saturating_add(1).saturating_pow(2).saturating_mul(a.pixels.len())>100_000_000{return Err("Blur work budget exceeded".into())}
                     a.box_blur(*radius)
                 }
                 CompNodeKind::GlareBloom { threshold, radius, mix_amt } => {
@@ -779,7 +806,11 @@ impl CompositorNodeTree {
                     let pixels = a.pixels.iter().map(|p| [p[0].max(0.0).powf(exp[0]), p[1].max(0.0).powf(exp[1]), p[2].max(0.0).powf(exp[2]), p[3]]).collect();
                     ImageBuffer { width: a.width, height: a.height, pixels }
                 }
-                CompNodeKind::BlankImage { width, height } => ImageBuffer::solid((*width).max(1), (*height).max(1), [0.0, 0.0, 0.0, 1.0]),
+                CompNodeKind::BlankImage{width,height}=>{
+                    let (w,h)=((*width).max(1),(*height).max(1));
+                    if (w as usize).checked_mul(h as usize).is_none_or(|n|n>16_777_216){return Err("Blank image budget exceeded".into())}
+                    ImageBuffer::solid(w,h,[0.,0.,0.,1.])
+                }
                 CompNodeKind::BokehImage { radius } => {
                     let sz = ((*radius).max(1) * 2 + 1) as u32;
                     let c = (*radius) as f32;
@@ -940,6 +971,9 @@ impl CompositorNodeTree {
                     img
                 }
             };
+            check_image(&res)?;
+            retained_pixels=retained_pixels.checked_add(res.pixels.len()).ok_or("Compositor pixel count overflow")?;
+            if retained_pixels>32_000_000{return Err("Compositor retained-pixel budget exceeded".into());}
             outputs.insert(nid, res);
         }
         Ok(final_img)

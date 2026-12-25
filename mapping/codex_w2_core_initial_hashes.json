@@ -1,0 +1,112 @@
+[
+  {
+    "algorithm": "SHA256",
+    "sha256": "864B208F4FD052BDA119A58FCD17B7042D04E7ED7D795F70113CB8877078BE16",
+    "relative_path": "crates/aether_depsgraph/Cargo.toml"
+  },
+  {
+    "algorithm": "SHA256",
+    "sha256": "F4802EEFDF337CCBE300080E4C6BC6D64ABCE54FD59B4EE0311CAEDE4430B400",
+    "relative_path": "crates/aether_depsgraph/src/lib.rs"
+  },
+  {
+    "algorithm": "SHA256",
+    "sha256": "6AE2A4BB717ACB2F1BE64654CBB97B3D4D56194A3D8700FD8D675F7BD82D69FD",
+    "relative_path": "crates/aether_scene/Cargo.toml"
+  },
+  {
+    "algorithm": "SHA256",
+    "sha256": "435F76F0319AF5E44CA5B129DB9BE93219D7E2D35F803931DA7730A8409D4AB8",
+    "relative_path": "crates/aether_scene/src/asset_catalog.rs"
+  },
+  {
+    "algorithm": "SHA256",
+    "sha256": "7855AA56C9EE29E4B821CC26A62C268F3BA51749E224C75F425BEA2C7D1F1EBD",
+    "relative_path": "crates/aether_scene/src/lib.rs"
+  },
+  {
+    "algorithm": "SHA256",
+    "sha256": "C1F992436CF5878308EB0D687D40F785FF50FBDE90D327DD7176DC5B11CA36FC",
+    "relative_path": "crates/aether_rna/Cargo.toml"
+  },
+  {
+    "algorithm": "SHA256",
+    "sha256": "B152284169E24E80A39A0D06C3FD90C3FC84DB49A03F328D10A8587EEC1893F8",
+    "relative_path": "crates/aether_rna/src/generated_props.rs"
+  },
+  {
+    "algorithm": "SHA256",
+    "sha256": "7BE3ADF188174F6928CC01BD01CD6DAF07F936E5B1E63D5121A4D72F3D255054",
+    "relative_path": "crates/aether_rna/src/generated_structs.rs"
+  },
+  {
+    "algorithm": "SHA256",
+    "sha256": "E76A7BDAA08252083870766EB5517B72AA5991122D85E762D342EF059249D30A",
+    "relative_path": "crates/aether_rna/src/lib.rs"
+  },
+  {
+    "algorithm": "SHA256",
+    "sha256": "484374347FABE1B0631FD2AF45978E763D8EF8897FD91D1C766C374317C1A2AB",
+    "relative_path": "crates/aether_python/Cargo.toml"
+  },
+  {
+    "algorithm": "SHA256",
+    "sha256": "29EA0C9B661CFB93A21DD25595756A69CFB94AA352F3D52FAD6A73856D82A336",
+    "relative_path": "crates/aether_python/src/lib.rs"
+  },
+  {
+    "algorithm": "SHA256",
+    "sha256": "BD3D417DD47CA67EA87A3FF5BD7E5996F0E48B5DB456397DAB50E3E250DB98C5",
+    "relative_path": "crates/aether_core/Cargo.toml"
+  },
+  {
+    "algorithm": "SHA256",
+    "sha256": "F5DB818F705DF5ED94189D503ADCDD1F38F34578B932E7B56303974C5F4EA31F",
+    "relative_path": "crates/aether_core/examples/wave135_datafiles.rs"
+  },
+  {
+    "algorithm": "SHA256",
+    "sha256": "19415F1D8E71C5A7F320C940784AD69FC0E848E4D18DB5BA2D3D4F837F50CB16",
+    "relative_path": "crates/aether_core/src/assets.rs"
+  },
+  {
+    "algorithm": "SHA256",
+    "sha256": "CF594D2BD4FB70E4F395C5F5DA0F4C25EC5FD636BC749F1F5E020799C0077A67",
+    "relative_path": "crates/aether_core/src/cpu_caps.rs"
+  },
+  {
+    "algorithm": "SHA256",
+    "sha256": "4126B2D8CB0145EDA247473172940EFF58717C36E704BA84518245E1E5F4F710",
+    "relative_path": "crates/aether_core/src/datatoc.rs"
+  },
+  {
+    "algorithm": "SHA256",
+    "sha256": "1506C0139973B84E86B12B54123E6745AE7D981D74BE5D83F148B790202B1BD9",
+    "relative_path": "crates/aether_core/src/i18n.rs"
+  },
+  {
+    "algorithm": "SHA256",
+    "sha256": "A9AF64BB8D8219C8650D6D76C74A7E2E6824CA21F3BC7D9B34522C32CE645DB3",
+    "relative_path": "crates/aether_core/src/lib.rs"
+  },
+  {
+    "algorithm": "SHA256",
+    "sha256": "9D70CE2EB15CC83D1B8000F031413E08D21BAC11FAD2C76A65453F61D9269AFF",
+    "relative_path": "crates/aether_core/src/mo_catalog.rs"
+  },
+  {
+    "algorithm": "SHA256",
+    "sha256": "6A3C07FA98338E1075BFCD630CD24A9E14AF8592F0783C2638F7B35C7673AAEE",
+    "relative_path": "crates/aether_core/src/ocio_lut.rs"
+  },
+  {
+    "algorithm": "SHA256",
+    "sha256": "9E9669CA3680B6E7D638AC9D02D0956B0B61EEB4FD497DB780A69EEDA58A5DEF",
+    "relative_path": "crates/aether_semantics/Cargo.toml"
+  },
+  {
+    "algorithm": "SHA256",
+    "sha256": "204019385267EA1AF13B1AD810F7A207E662A7D226C0A78297CE12602485C8BD",
+    "relative_path": "crates/aether_semantics/src/lib.rs"
+  }
+]

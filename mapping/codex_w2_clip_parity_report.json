@@ -1,0 +1,7376 @@
+{
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "passed": 4,
+  "failed": 0,
+  "cases": [
+    {
+      "id": "exact_frame_copy",
+      "functionality": "clip.track_settings_to_track",
+      "input": {
+        "id": "exact_frame_copy",
+        "frame": 5,
+        "active_track": "Source",
+        "tracks": [
+          {
+            "name": "Source",
+            "selected": true,
+            "markers": {
+              "1": [
+                0.125,
+                0.3125
+              ],
+              "5": [
+                0.125,
+                0.5625
+              ],
+              "9": [
+                0.125,
+                0.8125
+              ]
+            },
+            "settings": {
+              "correlation_min": 0.5,
+              "frames_limit": 10,
+              "pattern_match": "KEYFRAME",
+              "margin": 7,
+              "motion_model": "Affine",
+              "use_brute": true,
+              "use_normalization": true,
+              "use_mask": true,
+              "use_red_channel": true,
+              "use_green_channel": false,
+              "use_blue_channel": true,
+              "weight": 0.25
+            },
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ]
+              }
+            }
+          },
+          {
+            "name": "Dest",
+            "selected": true,
+            "markers": {
+              "1": [
+                0.375,
+                0.3125
+              ],
+              "5": [
+                0.375,
+                0.5625
+              ],
+              "9": [
+                0.375,
+                0.8125
+              ]
+            },
+            "settings": {
+              "correlation_min": 0.625,
+              "frames_limit": 15,
+              "pattern_match": "PREV_FRAME",
+              "margin": 8,
+              "motion_model": "Loc",
+              "use_brute": false,
+              "use_normalization": false,
+              "use_mask": false,
+              "use_red_channel": true,
+              "use_green_channel": true,
+              "use_blue_channel": true,
+              "weight": 0.5
+            },
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ]
+              }
+            }
+          },
+          {
+            "name": "Stay",
+            "selected": false,
+            "markers": {
+              "1": [
+                0.625,
+                0.3125
+              ],
+              "5": [
+                0.625,
+                0.5625
+              ],
+              "9": [
+                0.625,
+                0.8125
+              ]
+            },
+            "settings": {
+              "correlation_min": 0.75,
+              "frames_limit": 20,
+              "pattern_match": "KEYFRAME",
+              "margin": 9,
+              "motion_model": "Perspective",
+              "use_brute": false,
+              "use_normalization": true,
+              "use_mask": false,
+              "use_red_channel": true,
+              "use_green_channel": true,
+              "use_blue_channel": false,
+              "weight": 0.75
+            },
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "seed": null,
+      "comparison": "exact 12 tracking settings, pattern/search window per frame, marker positions and track selection; native undo/redo",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "exact_frame_copy",
+        "initial": [
+          {
+            "name": "Source",
+            "selected": true,
+            "settings": {
+              "correlation_min": 0.5,
+              "frames_limit": 10,
+              "pattern_match": "KEYFRAME",
+              "margin": 7,
+              "motion_model": "Affine",
+              "use_brute": true,
+              "use_normalization": true,
+              "use_mask": true,
+              "use_red_channel": true,
+              "use_green_channel": false,
+              "use_blue_channel": true,
+              "weight": 0.25
+            },
+            "markers": {
+              "1": [
+                0.125,
+                0.3125
+              ],
+              "5": [
+                0.125,
+                0.5625
+              ],
+              "9": [
+                0.125,
+                0.8125
+              ]
+            },
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ]
+              }
+            }
+          },
+          {
+            "name": "Dest",
+            "selected": true,
+            "settings": {
+              "correlation_min": 0.625,
+              "frames_limit": 15,
+              "pattern_match": "PREV_FRAME",
+              "margin": 8,
+              "motion_model": "Loc",
+              "use_brute": false,
+              "use_normalization": false,
+              "use_mask": false,
+              "use_red_channel": true,
+              "use_green_channel": true,
+              "use_blue_channel": true,
+              "weight": 0.5
+            },
+            "markers": {
+              "1": [
+                0.375,
+                0.3125
+              ],
+              "5": [
+                0.375,
+                0.5625
+              ],
+              "9": [
+                0.375,
+                0.8125
+              ]
+            },
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ]
+              }
+            }
+          },
+          {
+            "name": "Stay",
+            "selected": false,
+            "settings": {
+              "correlation_min": 0.75,
+              "frames_limit": 20,
+              "pattern_match": "KEYFRAME",
+              "margin": 9,
+              "motion_model": "Perspective",
+              "use_brute": false,
+              "use_normalization": true,
+              "use_mask": false,
+              "use_red_channel": true,
+              "use_green_channel": true,
+              "use_blue_channel": false,
+              "weight": 0.75
+            },
+            "markers": {
+              "1": [
+                0.625,
+                0.3125
+              ],
+              "5": [
+                0.625,
+                0.5625
+              ],
+              "9": [
+                0.625,
+                0.8125
+              ]
+            },
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ]
+              }
+            }
+          }
+        ],
+        "final": [
+          {
+            "name": "Source",
+            "selected": true,
+            "settings": {
+              "correlation_min": 0.5,
+              "frames_limit": 10,
+              "pattern_match": "KEYFRAME",
+              "margin": 7,
+              "motion_model": "Affine",
+              "use_brute": true,
+              "use_normalization": true,
+              "use_mask": true,
+              "use_red_channel": true,
+              "use_green_channel": false,
+              "use_blue_channel": true,
+              "weight": 0.25
+            },
+            "markers": {
+              "1": [
+                0.125,
+                0.3125
+              ],
+              "5": [
+                0.125,
+                0.5625
+              ],
+              "9": [
+                0.125,
+                0.8125
+              ]
+            },
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ]
+              }
+            }
+          },
+          {
+            "name": "Dest",
+            "selected": true,
+            "settings": {
+              "correlation_min": 0.5,
+              "frames_limit": 10,
+              "pattern_match": "KEYFRAME",
+              "margin": 7,
+              "motion_model": "Affine",
+              "use_brute": true,
+              "use_normalization": true,
+              "use_mask": true,
+              "use_red_channel": true,
+              "use_green_channel": false,
+              "use_blue_channel": true,
+              "weight": 0.25
+            },
+            "markers": {
+              "1": [
+                0.375,
+                0.3125
+              ],
+              "5": [
+                0.375,
+                0.5625
+              ],
+              "9": [
+                0.375,
+                0.8125
+              ]
+            },
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ]
+              }
+            }
+          },
+          {
+            "name": "Stay",
+            "selected": false,
+            "settings": {
+              "correlation_min": 0.75,
+              "frames_limit": 20,
+              "pattern_match": "KEYFRAME",
+              "margin": 9,
+              "motion_model": "Perspective",
+              "use_brute": false,
+              "use_normalization": true,
+              "use_mask": false,
+              "use_red_channel": true,
+              "use_green_channel": true,
+              "use_blue_channel": false,
+              "weight": 0.75
+            },
+            "markers": {
+              "1": [
+                0.625,
+                0.3125
+              ],
+              "5": [
+                0.625,
+                0.5625
+              ],
+              "9": [
+                0.625,
+                0.8125
+              ]
+            },
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ]
+              }
+            }
+          }
+        ],
+        "status": [
+          "FINISHED"
+        ]
+      },
+      "rust": {
+        "description": {
+          "operator": {
+            "description": "Copy tracking settings from active track to selected tracks",
+            "idname": "clip.track_settings_to_track",
+            "label": "Copy Track Settings",
+            "module": "clip",
+            "name": "track_settings_to_track"
+          },
+          "routed": true,
+          "rust_native_available": false,
+          "status": "UNSUPPORTED"
+        },
+        "final": [
+          {
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ]
+              }
+            },
+            "markers": {
+              "1": [
+                0.125,
+                0.3125
+              ],
+              "5": [
+                0.125,
+                0.5625
+              ],
+              "9": [
+                0.125,
+                0.8125
+              ]
+            },
+            "name": "Source",
+            "selected": true,
+            "settings": {
+              "correlation_min": 0.5,
+              "frames_limit": 10,
+              "margin": 7,
+              "motion_model": "Affine",
+              "pattern_match": "KEYFRAME",
+              "use_blue_channel": true,
+              "use_brute": true,
+              "use_green_channel": false,
+              "use_mask": true,
+              "use_normalization": true,
+              "use_red_channel": true,
+              "weight": 0.25
+            }
+          },
+          {
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ]
+              }
+            },
+            "markers": {
+              "1": [
+                0.375,
+                0.3125
+              ],
+              "5": [
+                0.375,
+                0.5625
+              ],
+              "9": [
+                0.375,
+                0.8125
+              ]
+            },
+            "name": "Dest",
+            "selected": true,
+            "settings": {
+              "correlation_min": 0.5,
+              "frames_limit": 10,
+              "margin": 7,
+              "motion_model": "Affine",
+              "pattern_match": "KEYFRAME",
+              "use_blue_channel": true,
+              "use_brute": true,
+              "use_green_channel": false,
+              "use_mask": true,
+              "use_normalization": true,
+              "use_red_channel": true,
+              "weight": 0.25
+            }
+          },
+          {
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ]
+              }
+            },
+            "markers": {
+              "1": [
+                0.625,
+                0.3125
+              ],
+              "5": [
+                0.625,
+                0.5625
+              ],
+              "9": [
+                0.625,
+                0.8125
+              ]
+            },
+            "name": "Stay",
+            "selected": false,
+            "settings": {
+              "correlation_min": 0.75,
+              "frames_limit": 20,
+              "margin": 9,
+              "motion_model": "Perspective",
+              "pattern_match": "KEYFRAME",
+              "use_blue_channel": false,
+              "use_brute": false,
+              "use_green_channel": true,
+              "use_mask": false,
+              "use_normalization": true,
+              "use_red_channel": true,
+              "weight": 0.75
+            }
+          }
+        ],
+        "id": "exact_frame_copy",
+        "initial": [
+          {
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ]
+              }
+            },
+            "markers": {
+              "1": [
+                0.125,
+                0.3125
+              ],
+              "5": [
+                0.125,
+                0.5625
+              ],
+              "9": [
+                0.125,
+                0.8125
+              ]
+            },
+            "name": "Source",
+            "selected": true,
+            "settings": {
+              "correlation_min": 0.5,
+              "frames_limit": 10,
+              "margin": 7,
+              "motion_model": "Affine",
+              "pattern_match": "KEYFRAME",
+              "use_blue_channel": true,
+              "use_brute": true,
+              "use_green_channel": false,
+              "use_mask": true,
+              "use_normalization": true,
+              "use_red_channel": true,
+              "weight": 0.25
+            }
+          },
+          {
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ]
+              }
+            },
+            "markers": {
+              "1": [
+                0.375,
+                0.3125
+              ],
+              "5": [
+                0.375,
+                0.5625
+              ],
+              "9": [
+                0.375,
+                0.8125
+              ]
+            },
+            "name": "Dest",
+            "selected": true,
+            "settings": {
+              "correlation_min": 0.625,
+              "frames_limit": 15,
+              "margin": 8,
+              "motion_model": "Loc",
+              "pattern_match": "PREV_FRAME",
+              "use_blue_channel": true,
+              "use_brute": false,
+              "use_green_channel": true,
+              "use_mask": false,
+              "use_normalization": false,
+              "use_red_channel": true,
+              "weight": 0.5
+            }
+          },
+          {
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ]
+              }
+            },
+            "markers": {
+              "1": [
+                0.625,
+                0.3125
+              ],
+              "5": [
+                0.625,
+                0.5625
+              ],
+              "9": [
+                0.625,
+                0.8125
+              ]
+            },
+            "name": "Stay",
+            "selected": false,
+            "settings": {
+              "correlation_min": 0.75,
+              "frames_limit": 20,
+              "margin": 9,
+              "motion_model": "Perspective",
+              "pattern_match": "KEYFRAME",
+              "use_blue_channel": false,
+              "use_brute": false,
+              "use_green_channel": true,
+              "use_mask": false,
+              "use_normalization": true,
+              "use_red_channel": true,
+              "weight": 0.75
+            }
+          }
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"active_track\": \"Source\",\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"op\": \"clip.track_settings_to_track\",\n  \"source_frame\": 5,\n  \"status\": \"FINISHED\",\n  \"targets\": [\n    [\n      \"Dest\",\n      5\n    ]\n  ]\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "active_track": "Source",
+            "backend": "rust_native",
+            "changed": true,
+            "op": "clip.track_settings_to_track",
+            "source_frame": 5,
+            "status": "FINISHED",
+            "targets": [
+              [
+                "Dest",
+                5
+              ]
+            ]
+          }
+        },
+        "undo": true
+      },
+      "route_verified": false,
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Point-marker tracks and explicit active track; does not execute actual image feature tracking"
+    },
+    {
+      "id": "nearest_frame_copy",
+      "functionality": "clip.track_settings_to_track",
+      "input": {
+        "id": "nearest_frame_copy",
+        "frame": 3,
+        "active_track": "Source",
+        "tracks": [
+          {
+            "name": "Source",
+            "selected": false,
+            "markers": {
+              "1": [
+                0.125,
+                0.3125
+              ],
+              "5": [
+                0.125,
+                0.5625
+              ],
+              "9": [
+                0.125,
+                0.8125
+              ]
+            },
+            "settings": {
+              "correlation_min": 0.5,
+              "frames_limit": 10,
+              "pattern_match": "KEYFRAME",
+              "margin": 7,
+              "motion_model": "Affine",
+              "use_brute": true,
+              "use_normalization": true,
+              "use_mask": true,
+              "use_red_channel": true,
+              "use_green_channel": false,
+              "use_blue_channel": true,
+              "weight": 0.25
+            },
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ]
+              }
+            }
+          },
+          {
+            "name": "Dest",
+            "selected": true,
+            "markers": {
+              "1": [
+                0.375,
+                0.3125
+              ],
+              "5": [
+                0.375,
+                0.5625
+              ],
+              "9": [
+                0.375,
+                0.8125
+              ]
+            },
+            "settings": {
+              "correlation_min": 0.625,
+              "frames_limit": 15,
+              "pattern_match": "PREV_FRAME",
+              "margin": 8,
+              "motion_model": "Loc",
+              "use_brute": false,
+              "use_normalization": false,
+              "use_mask": false,
+              "use_red_channel": true,
+              "use_green_channel": true,
+              "use_blue_channel": true,
+              "weight": 0.5
+            },
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ]
+              }
+            }
+          },
+          {
+            "name": "Stay",
+            "selected": false,
+            "markers": {
+              "1": [
+                0.625,
+                0.3125
+              ],
+              "5": [
+                0.625,
+                0.5625
+              ],
+              "9": [
+                0.625,
+                0.8125
+              ]
+            },
+            "settings": {
+              "correlation_min": 0.75,
+              "frames_limit": 20,
+              "pattern_match": "KEYFRAME",
+              "margin": 9,
+              "motion_model": "Perspective",
+              "use_brute": false,
+              "use_normalization": true,
+              "use_mask": false,
+              "use_red_channel": true,
+              "use_green_channel": true,
+              "use_blue_channel": false,
+              "weight": 0.75
+            },
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "seed": null,
+      "comparison": "exact 12 tracking settings, pattern/search window per frame, marker positions and track selection; native undo/redo",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "nearest_frame_copy",
+        "initial": [
+          {
+            "name": "Source",
+            "selected": false,
+            "settings": {
+              "correlation_min": 0.5,
+              "frames_limit": 10,
+              "pattern_match": "KEYFRAME",
+              "margin": 7,
+              "motion_model": "Affine",
+              "use_brute": true,
+              "use_normalization": true,
+              "use_mask": true,
+              "use_red_channel": true,
+              "use_green_channel": false,
+              "use_blue_channel": true,
+              "weight": 0.25
+            },
+            "markers": {
+              "1": [
+                0.125,
+                0.3125
+              ],
+              "5": [
+                0.125,
+                0.5625
+              ],
+              "9": [
+                0.125,
+                0.8125
+              ]
+            },
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ]
+              }
+            }
+          },
+          {
+            "name": "Dest",
+            "selected": true,
+            "settings": {
+              "correlation_min": 0.625,
+              "frames_limit": 15,
+              "pattern_match": "PREV_FRAME",
+              "margin": 8,
+              "motion_model": "Loc",
+              "use_brute": false,
+              "use_normalization": false,
+              "use_mask": false,
+              "use_red_channel": true,
+              "use_green_channel": true,
+              "use_blue_channel": true,
+              "weight": 0.5
+            },
+            "markers": {
+              "1": [
+                0.375,
+                0.3125
+              ],
+              "5": [
+                0.375,
+                0.5625
+              ],
+              "9": [
+                0.375,
+                0.8125
+              ]
+            },
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ]
+              }
+            }
+          },
+          {
+            "name": "Stay",
+            "selected": false,
+            "settings": {
+              "correlation_min": 0.75,
+              "frames_limit": 20,
+              "pattern_match": "KEYFRAME",
+              "margin": 9,
+              "motion_model": "Perspective",
+              "use_brute": false,
+              "use_normalization": true,
+              "use_mask": false,
+              "use_red_channel": true,
+              "use_green_channel": true,
+              "use_blue_channel": false,
+              "weight": 0.75
+            },
+            "markers": {
+              "1": [
+                0.625,
+                0.3125
+              ],
+              "5": [
+                0.625,
+                0.5625
+              ],
+              "9": [
+                0.625,
+                0.8125
+              ]
+            },
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ]
+              }
+            }
+          }
+        ],
+        "final": [
+          {
+            "name": "Source",
+            "selected": false,
+            "settings": {
+              "correlation_min": 0.5,
+              "frames_limit": 10,
+              "pattern_match": "KEYFRAME",
+              "margin": 7,
+              "motion_model": "Affine",
+              "use_brute": true,
+              "use_normalization": true,
+              "use_mask": true,
+              "use_red_channel": true,
+              "use_green_channel": false,
+              "use_blue_channel": true,
+              "weight": 0.25
+            },
+            "markers": {
+              "1": [
+                0.125,
+                0.3125
+              ],
+              "5": [
+                0.125,
+                0.5625
+              ],
+              "9": [
+                0.125,
+                0.8125
+              ]
+            },
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ]
+              }
+            }
+          },
+          {
+            "name": "Dest",
+            "selected": true,
+            "settings": {
+              "correlation_min": 0.5,
+              "frames_limit": 10,
+              "pattern_match": "KEYFRAME",
+              "margin": 7,
+              "motion_model": "Affine",
+              "use_brute": true,
+              "use_normalization": true,
+              "use_mask": true,
+              "use_red_channel": true,
+              "use_green_channel": false,
+              "use_blue_channel": true,
+              "weight": 0.25
+            },
+            "markers": {
+              "1": [
+                0.375,
+                0.3125
+              ],
+              "5": [
+                0.375,
+                0.5625
+              ],
+              "9": [
+                0.375,
+                0.8125
+              ]
+            },
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ]
+              }
+            }
+          },
+          {
+            "name": "Stay",
+            "selected": false,
+            "settings": {
+              "correlation_min": 0.75,
+              "frames_limit": 20,
+              "pattern_match": "KEYFRAME",
+              "margin": 9,
+              "motion_model": "Perspective",
+              "use_brute": false,
+              "use_normalization": true,
+              "use_mask": false,
+              "use_red_channel": true,
+              "use_green_channel": true,
+              "use_blue_channel": false,
+              "weight": 0.75
+            },
+            "markers": {
+              "1": [
+                0.625,
+                0.3125
+              ],
+              "5": [
+                0.625,
+                0.5625
+              ],
+              "9": [
+                0.625,
+                0.8125
+              ]
+            },
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ]
+              }
+            }
+          }
+        ],
+        "status": [
+          "FINISHED"
+        ]
+      },
+      "rust": {
+        "description": {
+          "operator": {
+            "description": "Copy tracking settings from active track to selected tracks",
+            "idname": "clip.track_settings_to_track",
+            "label": "Copy Track Settings",
+            "module": "clip",
+            "name": "track_settings_to_track"
+          },
+          "routed": true,
+          "rust_native_available": false,
+          "status": "UNSUPPORTED"
+        },
+        "final": [
+          {
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ]
+              }
+            },
+            "markers": {
+              "1": [
+                0.125,
+                0.3125
+              ],
+              "5": [
+                0.125,
+                0.5625
+              ],
+              "9": [
+                0.125,
+                0.8125
+              ]
+            },
+            "name": "Source",
+            "selected": false,
+            "settings": {
+              "correlation_min": 0.5,
+              "frames_limit": 10,
+              "margin": 7,
+              "motion_model": "Affine",
+              "pattern_match": "KEYFRAME",
+              "use_blue_channel": true,
+              "use_brute": true,
+              "use_green_channel": false,
+              "use_mask": true,
+              "use_normalization": true,
+              "use_red_channel": true,
+              "weight": 0.25
+            }
+          },
+          {
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ]
+              }
+            },
+            "markers": {
+              "1": [
+                0.375,
+                0.3125
+              ],
+              "5": [
+                0.375,
+                0.5625
+              ],
+              "9": [
+                0.375,
+                0.8125
+              ]
+            },
+            "name": "Dest",
+            "selected": true,
+            "settings": {
+              "correlation_min": 0.5,
+              "frames_limit": 10,
+              "margin": 7,
+              "motion_model": "Affine",
+              "pattern_match": "KEYFRAME",
+              "use_blue_channel": true,
+              "use_brute": true,
+              "use_green_channel": false,
+              "use_mask": true,
+              "use_normalization": true,
+              "use_red_channel": true,
+              "weight": 0.25
+            }
+          },
+          {
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ]
+              }
+            },
+            "markers": {
+              "1": [
+                0.625,
+                0.3125
+              ],
+              "5": [
+                0.625,
+                0.5625
+              ],
+              "9": [
+                0.625,
+                0.8125
+              ]
+            },
+            "name": "Stay",
+            "selected": false,
+            "settings": {
+              "correlation_min": 0.75,
+              "frames_limit": 20,
+              "margin": 9,
+              "motion_model": "Perspective",
+              "pattern_match": "KEYFRAME",
+              "use_blue_channel": false,
+              "use_brute": false,
+              "use_green_channel": true,
+              "use_mask": false,
+              "use_normalization": true,
+              "use_red_channel": true,
+              "weight": 0.75
+            }
+          }
+        ],
+        "id": "nearest_frame_copy",
+        "initial": [
+          {
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ]
+              }
+            },
+            "markers": {
+              "1": [
+                0.125,
+                0.3125
+              ],
+              "5": [
+                0.125,
+                0.5625
+              ],
+              "9": [
+                0.125,
+                0.8125
+              ]
+            },
+            "name": "Source",
+            "selected": false,
+            "settings": {
+              "correlation_min": 0.5,
+              "frames_limit": 10,
+              "margin": 7,
+              "motion_model": "Affine",
+              "pattern_match": "KEYFRAME",
+              "use_blue_channel": true,
+              "use_brute": true,
+              "use_green_channel": false,
+              "use_mask": true,
+              "use_normalization": true,
+              "use_red_channel": true,
+              "weight": 0.25
+            }
+          },
+          {
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ]
+              }
+            },
+            "markers": {
+              "1": [
+                0.375,
+                0.3125
+              ],
+              "5": [
+                0.375,
+                0.5625
+              ],
+              "9": [
+                0.375,
+                0.8125
+              ]
+            },
+            "name": "Dest",
+            "selected": true,
+            "settings": {
+              "correlation_min": 0.625,
+              "frames_limit": 15,
+              "margin": 8,
+              "motion_model": "Loc",
+              "pattern_match": "PREV_FRAME",
+              "use_blue_channel": true,
+              "use_brute": false,
+              "use_green_channel": true,
+              "use_mask": false,
+              "use_normalization": false,
+              "use_red_channel": true,
+              "weight": 0.5
+            }
+          },
+          {
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ]
+              }
+            },
+            "markers": {
+              "1": [
+                0.625,
+                0.3125
+              ],
+              "5": [
+                0.625,
+                0.5625
+              ],
+              "9": [
+                0.625,
+                0.8125
+              ]
+            },
+            "name": "Stay",
+            "selected": false,
+            "settings": {
+              "correlation_min": 0.75,
+              "frames_limit": 20,
+              "margin": 9,
+              "motion_model": "Perspective",
+              "pattern_match": "KEYFRAME",
+              "use_blue_channel": false,
+              "use_brute": false,
+              "use_green_channel": true,
+              "use_mask": false,
+              "use_normalization": true,
+              "use_red_channel": true,
+              "weight": 0.75
+            }
+          }
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"active_track\": \"Source\",\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"op\": \"clip.track_settings_to_track\",\n  \"source_frame\": 1,\n  \"status\": \"FINISHED\",\n  \"targets\": [\n    [\n      \"Dest\",\n      1\n    ]\n  ]\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "active_track": "Source",
+            "backend": "rust_native",
+            "changed": true,
+            "op": "clip.track_settings_to_track",
+            "source_frame": 1,
+            "status": "FINISHED",
+            "targets": [
+              [
+                "Dest",
+                1
+              ]
+            ]
+          }
+        },
+        "undo": true
+      },
+      "route_verified": false,
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Point-marker tracks and explicit active track; does not execute actual image feature tracking"
+    },
+    {
+      "id": "multiple_selected",
+      "functionality": "clip.track_settings_to_track",
+      "input": {
+        "id": "multiple_selected",
+        "frame": 9,
+        "active_track": "Source",
+        "tracks": [
+          {
+            "name": "Source",
+            "selected": false,
+            "markers": {
+              "1": [
+                0.125,
+                0.3125
+              ],
+              "5": [
+                0.125,
+                0.5625
+              ],
+              "9": [
+                0.125,
+                0.8125
+              ]
+            },
+            "settings": {
+              "correlation_min": 0.5,
+              "frames_limit": 10,
+              "pattern_match": "KEYFRAME",
+              "margin": 7,
+              "motion_model": "Affine",
+              "use_brute": true,
+              "use_normalization": true,
+              "use_mask": true,
+              "use_red_channel": true,
+              "use_green_channel": false,
+              "use_blue_channel": true,
+              "weight": 0.25
+            },
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ]
+              }
+            }
+          },
+          {
+            "name": "Dest",
+            "selected": true,
+            "markers": {
+              "1": [
+                0.375,
+                0.3125
+              ],
+              "5": [
+                0.375,
+                0.5625
+              ],
+              "9": [
+                0.375,
+                0.8125
+              ]
+            },
+            "settings": {
+              "correlation_min": 0.625,
+              "frames_limit": 15,
+              "pattern_match": "PREV_FRAME",
+              "margin": 8,
+              "motion_model": "Loc",
+              "use_brute": false,
+              "use_normalization": false,
+              "use_mask": false,
+              "use_red_channel": true,
+              "use_green_channel": true,
+              "use_blue_channel": true,
+              "weight": 0.5
+            },
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ]
+              }
+            }
+          },
+          {
+            "name": "Stay",
+            "selected": true,
+            "markers": {
+              "1": [
+                0.625,
+                0.3125
+              ],
+              "5": [
+                0.625,
+                0.5625
+              ],
+              "9": [
+                0.625,
+                0.8125
+              ]
+            },
+            "settings": {
+              "correlation_min": 0.75,
+              "frames_limit": 20,
+              "pattern_match": "KEYFRAME",
+              "margin": 9,
+              "motion_model": "Perspective",
+              "use_brute": false,
+              "use_normalization": true,
+              "use_mask": false,
+              "use_red_channel": true,
+              "use_green_channel": true,
+              "use_blue_channel": false,
+              "weight": 0.75
+            },
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "seed": null,
+      "comparison": "exact 12 tracking settings, pattern/search window per frame, marker positions and track selection; native undo/redo",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "multiple_selected",
+        "initial": [
+          {
+            "name": "Source",
+            "selected": false,
+            "settings": {
+              "correlation_min": 0.5,
+              "frames_limit": 10,
+              "pattern_match": "KEYFRAME",
+              "margin": 7,
+              "motion_model": "Affine",
+              "use_brute": true,
+              "use_normalization": true,
+              "use_mask": true,
+              "use_red_channel": true,
+              "use_green_channel": false,
+              "use_blue_channel": true,
+              "weight": 0.25
+            },
+            "markers": {
+              "1": [
+                0.125,
+                0.3125
+              ],
+              "5": [
+                0.125,
+                0.5625
+              ],
+              "9": [
+                0.125,
+                0.8125
+              ]
+            },
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ]
+              }
+            }
+          },
+          {
+            "name": "Dest",
+            "selected": true,
+            "settings": {
+              "correlation_min": 0.625,
+              "frames_limit": 15,
+              "pattern_match": "PREV_FRAME",
+              "margin": 8,
+              "motion_model": "Loc",
+              "use_brute": false,
+              "use_normalization": false,
+              "use_mask": false,
+              "use_red_channel": true,
+              "use_green_channel": true,
+              "use_blue_channel": true,
+              "weight": 0.5
+            },
+            "markers": {
+              "1": [
+                0.375,
+                0.3125
+              ],
+              "5": [
+                0.375,
+                0.5625
+              ],
+              "9": [
+                0.375,
+                0.8125
+              ]
+            },
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ]
+              }
+            }
+          },
+          {
+            "name": "Stay",
+            "selected": true,
+            "settings": {
+              "correlation_min": 0.75,
+              "frames_limit": 20,
+              "pattern_match": "KEYFRAME",
+              "margin": 9,
+              "motion_model": "Perspective",
+              "use_brute": false,
+              "use_normalization": true,
+              "use_mask": false,
+              "use_red_channel": true,
+              "use_green_channel": true,
+              "use_blue_channel": false,
+              "weight": 0.75
+            },
+            "markers": {
+              "1": [
+                0.625,
+                0.3125
+              ],
+              "5": [
+                0.625,
+                0.5625
+              ],
+              "9": [
+                0.625,
+                0.8125
+              ]
+            },
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ]
+              }
+            }
+          }
+        ],
+        "final": [
+          {
+            "name": "Source",
+            "selected": false,
+            "settings": {
+              "correlation_min": 0.5,
+              "frames_limit": 10,
+              "pattern_match": "KEYFRAME",
+              "margin": 7,
+              "motion_model": "Affine",
+              "use_brute": true,
+              "use_normalization": true,
+              "use_mask": true,
+              "use_red_channel": true,
+              "use_green_channel": false,
+              "use_blue_channel": true,
+              "weight": 0.25
+            },
+            "markers": {
+              "1": [
+                0.125,
+                0.3125
+              ],
+              "5": [
+                0.125,
+                0.5625
+              ],
+              "9": [
+                0.125,
+                0.8125
+              ]
+            },
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ]
+              }
+            }
+          },
+          {
+            "name": "Dest",
+            "selected": true,
+            "settings": {
+              "correlation_min": 0.5,
+              "frames_limit": 10,
+              "pattern_match": "KEYFRAME",
+              "margin": 7,
+              "motion_model": "Affine",
+              "use_brute": true,
+              "use_normalization": true,
+              "use_mask": true,
+              "use_red_channel": true,
+              "use_green_channel": false,
+              "use_blue_channel": true,
+              "weight": 0.25
+            },
+            "markers": {
+              "1": [
+                0.375,
+                0.3125
+              ],
+              "5": [
+                0.375,
+                0.5625
+              ],
+              "9": [
+                0.375,
+                0.8125
+              ]
+            },
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ]
+              }
+            }
+          },
+          {
+            "name": "Stay",
+            "selected": true,
+            "settings": {
+              "correlation_min": 0.5,
+              "frames_limit": 10,
+              "pattern_match": "KEYFRAME",
+              "margin": 7,
+              "motion_model": "Affine",
+              "use_brute": true,
+              "use_normalization": true,
+              "use_mask": true,
+              "use_red_channel": true,
+              "use_green_channel": false,
+              "use_blue_channel": true,
+              "weight": 0.25
+            },
+            "markers": {
+              "1": [
+                0.625,
+                0.3125
+              ],
+              "5": [
+                0.625,
+                0.5625
+              ],
+              "9": [
+                0.625,
+                0.8125
+              ]
+            },
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ]
+              }
+            }
+          }
+        ],
+        "status": [
+          "FINISHED"
+        ]
+      },
+      "rust": {
+        "description": {
+          "operator": {
+            "description": "Copy tracking settings from active track to selected tracks",
+            "idname": "clip.track_settings_to_track",
+            "label": "Copy Track Settings",
+            "module": "clip",
+            "name": "track_settings_to_track"
+          },
+          "routed": true,
+          "rust_native_available": false,
+          "status": "UNSUPPORTED"
+        },
+        "final": [
+          {
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ]
+              }
+            },
+            "markers": {
+              "1": [
+                0.125,
+                0.3125
+              ],
+              "5": [
+                0.125,
+                0.5625
+              ],
+              "9": [
+                0.125,
+                0.8125
+              ]
+            },
+            "name": "Source",
+            "selected": false,
+            "settings": {
+              "correlation_min": 0.5,
+              "frames_limit": 10,
+              "margin": 7,
+              "motion_model": "Affine",
+              "pattern_match": "KEYFRAME",
+              "use_blue_channel": true,
+              "use_brute": true,
+              "use_green_channel": false,
+              "use_mask": true,
+              "use_normalization": true,
+              "use_red_channel": true,
+              "weight": 0.25
+            }
+          },
+          {
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ]
+              }
+            },
+            "markers": {
+              "1": [
+                0.375,
+                0.3125
+              ],
+              "5": [
+                0.375,
+                0.5625
+              ],
+              "9": [
+                0.375,
+                0.8125
+              ]
+            },
+            "name": "Dest",
+            "selected": true,
+            "settings": {
+              "correlation_min": 0.5,
+              "frames_limit": 10,
+              "margin": 7,
+              "motion_model": "Affine",
+              "pattern_match": "KEYFRAME",
+              "use_blue_channel": true,
+              "use_brute": true,
+              "use_green_channel": false,
+              "use_mask": true,
+              "use_normalization": true,
+              "use_red_channel": true,
+              "weight": 0.25
+            }
+          },
+          {
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ]
+              }
+            },
+            "markers": {
+              "1": [
+                0.625,
+                0.3125
+              ],
+              "5": [
+                0.625,
+                0.5625
+              ],
+              "9": [
+                0.625,
+                0.8125
+              ]
+            },
+            "name": "Stay",
+            "selected": true,
+            "settings": {
+              "correlation_min": 0.5,
+              "frames_limit": 10,
+              "margin": 7,
+              "motion_model": "Affine",
+              "pattern_match": "KEYFRAME",
+              "use_blue_channel": true,
+              "use_brute": true,
+              "use_green_channel": false,
+              "use_mask": true,
+              "use_normalization": true,
+              "use_red_channel": true,
+              "weight": 0.25
+            }
+          }
+        ],
+        "id": "multiple_selected",
+        "initial": [
+          {
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ]
+              }
+            },
+            "markers": {
+              "1": [
+                0.125,
+                0.3125
+              ],
+              "5": [
+                0.125,
+                0.5625
+              ],
+              "9": [
+                0.125,
+                0.8125
+              ]
+            },
+            "name": "Source",
+            "selected": false,
+            "settings": {
+              "correlation_min": 0.5,
+              "frames_limit": 10,
+              "margin": 7,
+              "motion_model": "Affine",
+              "pattern_match": "KEYFRAME",
+              "use_blue_channel": true,
+              "use_brute": true,
+              "use_green_channel": false,
+              "use_mask": true,
+              "use_normalization": true,
+              "use_red_channel": true,
+              "weight": 0.25
+            }
+          },
+          {
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ]
+              }
+            },
+            "markers": {
+              "1": [
+                0.375,
+                0.3125
+              ],
+              "5": [
+                0.375,
+                0.5625
+              ],
+              "9": [
+                0.375,
+                0.8125
+              ]
+            },
+            "name": "Dest",
+            "selected": true,
+            "settings": {
+              "correlation_min": 0.625,
+              "frames_limit": 15,
+              "margin": 8,
+              "motion_model": "Loc",
+              "pattern_match": "PREV_FRAME",
+              "use_blue_channel": true,
+              "use_brute": false,
+              "use_green_channel": true,
+              "use_mask": false,
+              "use_normalization": false,
+              "use_red_channel": true,
+              "weight": 0.5
+            }
+          },
+          {
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ]
+              }
+            },
+            "markers": {
+              "1": [
+                0.625,
+                0.3125
+              ],
+              "5": [
+                0.625,
+                0.5625
+              ],
+              "9": [
+                0.625,
+                0.8125
+              ]
+            },
+            "name": "Stay",
+            "selected": true,
+            "settings": {
+              "correlation_min": 0.75,
+              "frames_limit": 20,
+              "margin": 9,
+              "motion_model": "Perspective",
+              "pattern_match": "KEYFRAME",
+              "use_blue_channel": false,
+              "use_brute": false,
+              "use_green_channel": true,
+              "use_mask": false,
+              "use_normalization": true,
+              "use_red_channel": true,
+              "weight": 0.75
+            }
+          }
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"active_track\": \"Source\",\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"op\": \"clip.track_settings_to_track\",\n  \"source_frame\": 9,\n  \"status\": \"FINISHED\",\n  \"targets\": [\n    [\n      \"Dest\",\n      9\n    ],\n    [\n      \"Stay\",\n      9\n    ]\n  ]\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "active_track": "Source",
+            "backend": "rust_native",
+            "changed": true,
+            "op": "clip.track_settings_to_track",
+            "source_frame": 9,
+            "status": "FINISHED",
+            "targets": [
+              [
+                "Dest",
+                9
+              ],
+              [
+                "Stay",
+                9
+              ]
+            ]
+          }
+        },
+        "undo": true
+      },
+      "route_verified": false,
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Point-marker tracks and explicit active track; does not execute actual image feature tracking"
+    },
+    {
+      "id": "no_selected_targets",
+      "functionality": "clip.track_settings_to_track",
+      "input": {
+        "id": "no_selected_targets",
+        "frame": 1,
+        "active_track": "Source",
+        "tracks": [
+          {
+            "name": "Source",
+            "selected": true,
+            "markers": {
+              "1": [
+                0.125,
+                0.3125
+              ],
+              "5": [
+                0.125,
+                0.5625
+              ],
+              "9": [
+                0.125,
+                0.8125
+              ]
+            },
+            "settings": {
+              "correlation_min": 0.5,
+              "frames_limit": 10,
+              "pattern_match": "KEYFRAME",
+              "margin": 7,
+              "motion_model": "Affine",
+              "use_brute": true,
+              "use_normalization": true,
+              "use_mask": true,
+              "use_red_channel": true,
+              "use_green_channel": false,
+              "use_blue_channel": true,
+              "weight": 0.25
+            },
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ]
+              }
+            }
+          },
+          {
+            "name": "Dest",
+            "selected": false,
+            "markers": {
+              "1": [
+                0.375,
+                0.3125
+              ],
+              "5": [
+                0.375,
+                0.5625
+              ],
+              "9": [
+                0.375,
+                0.8125
+              ]
+            },
+            "settings": {
+              "correlation_min": 0.625,
+              "frames_limit": 15,
+              "pattern_match": "PREV_FRAME",
+              "margin": 8,
+              "motion_model": "Loc",
+              "use_brute": false,
+              "use_normalization": false,
+              "use_mask": false,
+              "use_red_channel": true,
+              "use_green_channel": true,
+              "use_blue_channel": true,
+              "weight": 0.5
+            },
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ]
+              }
+            }
+          },
+          {
+            "name": "Stay",
+            "selected": false,
+            "markers": {
+              "1": [
+                0.625,
+                0.3125
+              ],
+              "5": [
+                0.625,
+                0.5625
+              ],
+              "9": [
+                0.625,
+                0.8125
+              ]
+            },
+            "settings": {
+              "correlation_min": 0.75,
+              "frames_limit": 20,
+              "pattern_match": "KEYFRAME",
+              "margin": 9,
+              "motion_model": "Perspective",
+              "use_brute": false,
+              "use_normalization": true,
+              "use_mask": false,
+              "use_red_channel": true,
+              "use_green_channel": true,
+              "use_blue_channel": false,
+              "weight": 0.75
+            },
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "seed": null,
+      "comparison": "exact 12 tracking settings, pattern/search window per frame, marker positions and track selection; native undo/redo",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "no_selected_targets",
+        "initial": [
+          {
+            "name": "Source",
+            "selected": true,
+            "settings": {
+              "correlation_min": 0.5,
+              "frames_limit": 10,
+              "pattern_match": "KEYFRAME",
+              "margin": 7,
+              "motion_model": "Affine",
+              "use_brute": true,
+              "use_normalization": true,
+              "use_mask": true,
+              "use_red_channel": true,
+              "use_green_channel": false,
+              "use_blue_channel": true,
+              "weight": 0.25
+            },
+            "markers": {
+              "1": [
+                0.125,
+                0.3125
+              ],
+              "5": [
+                0.125,
+                0.5625
+              ],
+              "9": [
+                0.125,
+                0.8125
+              ]
+            },
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ]
+              }
+            }
+          },
+          {
+            "name": "Dest",
+            "selected": false,
+            "settings": {
+              "correlation_min": 0.625,
+              "frames_limit": 15,
+              "pattern_match": "PREV_FRAME",
+              "margin": 8,
+              "motion_model": "Loc",
+              "use_brute": false,
+              "use_normalization": false,
+              "use_mask": false,
+              "use_red_channel": true,
+              "use_green_channel": true,
+              "use_blue_channel": true,
+              "weight": 0.5
+            },
+            "markers": {
+              "1": [
+                0.375,
+                0.3125
+              ],
+              "5": [
+                0.375,
+                0.5625
+              ],
+              "9": [
+                0.375,
+                0.8125
+              ]
+            },
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ]
+              }
+            }
+          },
+          {
+            "name": "Stay",
+            "selected": false,
+            "settings": {
+              "correlation_min": 0.75,
+              "frames_limit": 20,
+              "pattern_match": "KEYFRAME",
+              "margin": 9,
+              "motion_model": "Perspective",
+              "use_brute": false,
+              "use_normalization": true,
+              "use_mask": false,
+              "use_red_channel": true,
+              "use_green_channel": true,
+              "use_blue_channel": false,
+              "weight": 0.75
+            },
+            "markers": {
+              "1": [
+                0.625,
+                0.3125
+              ],
+              "5": [
+                0.625,
+                0.5625
+              ],
+              "9": [
+                0.625,
+                0.8125
+              ]
+            },
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ]
+              }
+            }
+          }
+        ],
+        "final": [
+          {
+            "name": "Source",
+            "selected": true,
+            "settings": {
+              "correlation_min": 0.5,
+              "frames_limit": 10,
+              "pattern_match": "KEYFRAME",
+              "margin": 7,
+              "motion_model": "Affine",
+              "use_brute": true,
+              "use_normalization": true,
+              "use_mask": true,
+              "use_red_channel": true,
+              "use_green_channel": false,
+              "use_blue_channel": true,
+              "weight": 0.25
+            },
+            "markers": {
+              "1": [
+                0.125,
+                0.3125
+              ],
+              "5": [
+                0.125,
+                0.5625
+              ],
+              "9": [
+                0.125,
+                0.8125
+              ]
+            },
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ]
+              }
+            }
+          },
+          {
+            "name": "Dest",
+            "selected": false,
+            "settings": {
+              "correlation_min": 0.625,
+              "frames_limit": 15,
+              "pattern_match": "PREV_FRAME",
+              "margin": 8,
+              "motion_model": "Loc",
+              "use_brute": false,
+              "use_normalization": false,
+              "use_mask": false,
+              "use_red_channel": true,
+              "use_green_channel": true,
+              "use_blue_channel": true,
+              "weight": 0.5
+            },
+            "markers": {
+              "1": [
+                0.375,
+                0.3125
+              ],
+              "5": [
+                0.375,
+                0.5625
+              ],
+              "9": [
+                0.375,
+                0.8125
+              ]
+            },
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ]
+              }
+            }
+          },
+          {
+            "name": "Stay",
+            "selected": false,
+            "settings": {
+              "correlation_min": 0.75,
+              "frames_limit": 20,
+              "pattern_match": "KEYFRAME",
+              "margin": 9,
+              "motion_model": "Perspective",
+              "use_brute": false,
+              "use_normalization": true,
+              "use_mask": false,
+              "use_red_channel": true,
+              "use_green_channel": true,
+              "use_blue_channel": false,
+              "weight": 0.75
+            },
+            "markers": {
+              "1": [
+                0.625,
+                0.3125
+              ],
+              "5": [
+                0.625,
+                0.5625
+              ],
+              "9": [
+                0.625,
+                0.8125
+              ]
+            },
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ]
+              }
+            }
+          }
+        ],
+        "status": [
+          "FINISHED"
+        ]
+      },
+      "rust": {
+        "description": {
+          "operator": {
+            "description": "Copy tracking settings from active track to selected tracks",
+            "idname": "clip.track_settings_to_track",
+            "label": "Copy Track Settings",
+            "module": "clip",
+            "name": "track_settings_to_track"
+          },
+          "routed": true,
+          "rust_native_available": false,
+          "status": "UNSUPPORTED"
+        },
+        "final": [
+          {
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ]
+              }
+            },
+            "markers": {
+              "1": [
+                0.125,
+                0.3125
+              ],
+              "5": [
+                0.125,
+                0.5625
+              ],
+              "9": [
+                0.125,
+                0.8125
+              ]
+            },
+            "name": "Source",
+            "selected": true,
+            "settings": {
+              "correlation_min": 0.5,
+              "frames_limit": 10,
+              "margin": 7,
+              "motion_model": "Affine",
+              "pattern_match": "KEYFRAME",
+              "use_blue_channel": true,
+              "use_brute": true,
+              "use_green_channel": false,
+              "use_mask": true,
+              "use_normalization": true,
+              "use_red_channel": true,
+              "weight": 0.25
+            }
+          },
+          {
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ]
+              }
+            },
+            "markers": {
+              "1": [
+                0.375,
+                0.3125
+              ],
+              "5": [
+                0.375,
+                0.5625
+              ],
+              "9": [
+                0.375,
+                0.8125
+              ]
+            },
+            "name": "Dest",
+            "selected": false,
+            "settings": {
+              "correlation_min": 0.625,
+              "frames_limit": 15,
+              "margin": 8,
+              "motion_model": "Loc",
+              "pattern_match": "PREV_FRAME",
+              "use_blue_channel": true,
+              "use_brute": false,
+              "use_green_channel": true,
+              "use_mask": false,
+              "use_normalization": false,
+              "use_red_channel": true,
+              "weight": 0.5
+            }
+          },
+          {
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ]
+              }
+            },
+            "markers": {
+              "1": [
+                0.625,
+                0.3125
+              ],
+              "5": [
+                0.625,
+                0.5625
+              ],
+              "9": [
+                0.625,
+                0.8125
+              ]
+            },
+            "name": "Stay",
+            "selected": false,
+            "settings": {
+              "correlation_min": 0.75,
+              "frames_limit": 20,
+              "margin": 9,
+              "motion_model": "Perspective",
+              "pattern_match": "KEYFRAME",
+              "use_blue_channel": false,
+              "use_brute": false,
+              "use_green_channel": true,
+              "use_mask": false,
+              "use_normalization": true,
+              "use_red_channel": true,
+              "weight": 0.75
+            }
+          }
+        ],
+        "id": "no_selected_targets",
+        "initial": [
+          {
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ]
+              }
+            },
+            "markers": {
+              "1": [
+                0.125,
+                0.3125
+              ],
+              "5": [
+                0.125,
+                0.5625
+              ],
+              "9": [
+                0.125,
+                0.8125
+              ]
+            },
+            "name": "Source",
+            "selected": true,
+            "settings": {
+              "correlation_min": 0.5,
+              "frames_limit": 10,
+              "margin": 7,
+              "motion_model": "Affine",
+              "pattern_match": "KEYFRAME",
+              "use_blue_channel": true,
+              "use_brute": true,
+              "use_green_channel": false,
+              "use_mask": true,
+              "use_normalization": true,
+              "use_red_channel": true,
+              "weight": 0.25
+            }
+          },
+          {
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ]
+              }
+            },
+            "markers": {
+              "1": [
+                0.375,
+                0.3125
+              ],
+              "5": [
+                0.375,
+                0.5625
+              ],
+              "9": [
+                0.375,
+                0.8125
+              ]
+            },
+            "name": "Dest",
+            "selected": false,
+            "settings": {
+              "correlation_min": 0.625,
+              "frames_limit": 15,
+              "margin": 8,
+              "motion_model": "Loc",
+              "pattern_match": "PREV_FRAME",
+              "use_blue_channel": true,
+              "use_brute": false,
+              "use_green_channel": true,
+              "use_mask": false,
+              "use_normalization": false,
+              "use_red_channel": true,
+              "weight": 0.5
+            }
+          },
+          {
+            "marker_windows": {
+              "1": {
+                "pattern_corners": [
+                  [
+                    -0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    -0.09375
+                  ],
+                  [
+                    0.09375,
+                    0.09375
+                  ],
+                  [
+                    -0.09375,
+                    0.09375
+                  ]
+                ],
+                "search_max": [
+                  0.375,
+                  0.375
+                ],
+                "search_min": [
+                  -0.375,
+                  -0.375
+                ]
+              },
+              "5": {
+                "pattern_corners": [
+                  [
+                    -0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    -0.03125
+                  ],
+                  [
+                    0.03125,
+                    0.03125
+                  ],
+                  [
+                    -0.03125,
+                    0.03125
+                  ]
+                ],
+                "search_max": [
+                  0.25,
+                  0.25
+                ],
+                "search_min": [
+                  -0.25,
+                  -0.25
+                ]
+              },
+              "9": {
+                "pattern_corners": [
+                  [
+                    -0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    -0.0625
+                  ],
+                  [
+                    0.0625,
+                    0.0625
+                  ],
+                  [
+                    -0.0625,
+                    0.0625
+                  ]
+                ],
+                "search_max": [
+                  0.3125,
+                  0.3125
+                ],
+                "search_min": [
+                  -0.3125,
+                  -0.3125
+                ]
+              }
+            },
+            "markers": {
+              "1": [
+                0.625,
+                0.3125
+              ],
+              "5": [
+                0.625,
+                0.5625
+              ],
+              "9": [
+                0.625,
+                0.8125
+              ]
+            },
+            "name": "Stay",
+            "selected": false,
+            "settings": {
+              "correlation_min": 0.75,
+              "frames_limit": 20,
+              "margin": 9,
+              "motion_model": "Perspective",
+              "pattern_match": "KEYFRAME",
+              "use_blue_channel": false,
+              "use_brute": false,
+              "use_green_channel": true,
+              "use_mask": false,
+              "use_normalization": true,
+              "use_red_channel": true,
+              "weight": 0.75
+            }
+          }
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"active_track\": \"Source\",\n  \"backend\": \"rust_native\",\n  \"changed\": false,\n  \"op\": \"clip.track_settings_to_track\",\n  \"source_frame\": 1,\n  \"status\": \"FINISHED\",\n  \"targets\": []\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "active_track": "Source",
+            "backend": "rust_native",
+            "changed": false,
+            "op": "clip.track_settings_to_track",
+            "source_frame": 1,
+            "status": "FINISHED",
+            "targets": []
+          }
+        },
+        "undo": true
+      },
+      "route_verified": false,
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Point-marker tracks and explicit active track; does not execute actual image feature tracking"
+    }
+  ],
+  "native_binary_sha256": "7d6805cf64de21eb7234314313988881e3c55d9b2acb8d9f992ffec8b2701f7f"
+}

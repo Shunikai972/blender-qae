@@ -136,6 +136,8 @@ fn quat_from_two_vectors(from: Vec3, to: Vec3) -> Quat {
 
 /// Real typed evaluator dispatching Blender 5.2.2 LTS `bl_idname` node classes in pure Rust.
 pub fn eval_blender_node(bl_idname: &str, inputs: &BTreeMap<String, CatalogValue>) -> Option<CatalogValue> {
+    if let Some(value) = crate::w2_curve_fields::route(bl_idname, inputs) { return Some(value); }
+    if let Some(value) = crate::w2_domains::route(bl_idname, inputs) { return Some(value); }
     if let Some(value) = crate::fields::mesh_fields::catalog(bl_idname, inputs) { return Some(value); }
     let f = |k: &str, d: f64| match inputs.get(k) {
         Some(CatalogValue::Float(v)) => *v,
@@ -829,7 +831,7 @@ pub fn eval_blender_node(bl_idname: &str, inputs: &BTreeMap<String, CatalogValue
         }
         "GeometryNodeTriangulate" => {
             let m = g_in("Mesh").unwrap_or_else(|| Mesh::create_box("Box", [1.0; 3]));
-            if inputs.contains_key("Quad Method") || inputs.contains_key("Selection") { return Some(crate::catalog_geom::triangulate_sockets(&m, inputs)); }
+            if inputs.contains_key("Quad Method") || inputs.contains_key("N-gon Method") || inputs.contains_key("Selection") { return Some(crate::catalog_geom::triangulate_sockets(&m, inputs)); }
             CatalogValue::Geometry(crate::attributes::triangulate(&m).ok()?)
         }
         "GeometryNodeSubdivisionSurface" | "GeometryNodeSubdivideMesh" => {

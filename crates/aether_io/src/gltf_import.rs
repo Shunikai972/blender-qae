@@ -70,86 +70,83 @@ pub struct GlbScene {
     pub animations: Vec<GlbAnimation>,
 }
 
-fn read_accessor_bytes<'a>(doc: &Value, bin: &'a [u8], acc_idx: usize) -> Result<(&'a [u8], usize, usize, u64), AetherError> {
-    let acc = doc.get("accessors").and_then(|v| v.get(acc_idx))
-        .ok_or_else(|| AetherError::ParseError(format!("Missing accessor {acc_idx}")))?;
-    let bv_idx = acc.get("bufferView").and_then(|v| v.as_u64())
-        .ok_or_else(|| AetherError::ParseError(format!("Accessor {acc_idx} missing bufferView")))? as usize;
-    let bv = doc.get("bufferViews").and_then(|v| v.get(bv_idx))
-        .ok_or_else(|| AetherError::ParseError(format!("Missing bufferView {bv_idx}")))?;
-    let bv_off = bv.get("byteOffset").and_then(|v| v.as_u64()).unwrap_or(0) as usize;
-    let bv_len = bv.get("byteLength").and_then(|v| v.as_u64())
-        .ok_or_else(|| AetherError::ParseError("bufferView missing byteLength".into()))? as usize;
-    let acc_off = acc.get("byteOffset").and_then(|v| v.as_u64()).unwrap_or(0) as usize;
-    let count = acc.get("count").and_then(|v| v.as_u64()).unwrap_or(0) as usize;
-    let comp_ty = acc.get("componentType").and_then(|v| v.as_u64()).unwrap_or(0);
-    let comps = match acc.get("type").and_then(|v| v.as_str()).unwrap_or("SCALAR") {
-        "VEC2" => 2,
-        "VEC3" => 3,
-        "VEC4" => 4,
-        "MAT4" => 16,
-        _ => 1,
-    };
-    let elem_sz = match comp_ty {
-        5120 | 5121 => 1,
-        5122 | 5123 => 2,
-        5125 | 5126 => 4,
-        _ => return Err(AetherError::ParseError(format!("Unsupported componentType {comp_ty}"))),
-    };
-    let stride = bv.get("byteStride").and_then(|v| v.as_u64()).map(|s| s as usize).unwrap_or(comps * elem_sz);
-    let end = bv_off.checked_add(bv_len).ok_or_else(|| AetherError::ParseError("bufferView overflow".into()))?;
-    if end > bin.len() || bv_off + acc_off > end {
-        return Err(AetherError::ParseError("Accessor out of BIN bounds".into()));
-    }
-    Ok((&bin[bv_off + acc_off..end], count, stride, comp_ty))
+fn accessor_error(msg:&str)->AetherError{AetherError::ParseError(msg.into())}
+fn num(v:&Value,key:&str)->Result<usize,AetherError>{
+    v.get(key).and_then(|v|v.as_u64()).and_then(|x|usize::try_from(x).ok()).ok_or_else(||accessor_error(key))
 }
-
-fn read_f32_vec2(doc: &Value, bin: &[u8], acc_idx: usize) -> Result<Vec<[f32; 2]>, AetherError> {
-    let (sl, count, stride, ty) = read_accessor_bytes(doc, bin, acc_idx)?;
-    if ty != 5126 { return Err(AetherError::ParseError("Expected FLOAT VEC2".into())); }
-    let mut out = Vec::with_capacity(count);
-    for i in 0..count {
-        let o = i * stride;
-        if o + 8 > sl.len() { return Err(AetherError::ParseError("VEC2 truncated".into())); }
-        out.push([
-            f32::from_le_bytes(sl[o..o + 4].try_into().unwrap()),
-            f32::from_le_bytes(sl[o + 4..o + 8].try_into().unwrap()),
-        ]);
-    }
-    Ok(out)
+fn offset(v:&Value)->Result<usize,AetherError>{if v.get("byteOffset").is_some(){num(v,"byteOffset")}else{Ok(0)}}
+fn view_data<'a>(doc:&Value,bin:&'a[u8],ref_:&Value,width:usize,count:usize,strided:bool)->Result<(&'a[u8],usize),AetherError>{
+    let id=num(ref_,"bufferView")?;
+    let bv=doc.get("bufferViews").and_then(|v|v.get(id)).ok_or_else(||accessor_error("Missing bufferView"))?;
+    if num(bv,"buffer")?!=0{return Err(accessor_error("Only embedded GLB buffers supported"));}
+    let base=offset(bv)?;let len=num(bv,"byteLength")?;let off=offset(ref_)?;
+    let stride=if bv.get("byteStride").is_some(){if !strided{return Err(accessor_error("Sparse data cannot have byteStride"));}num(bv,"byteStride")?}else{width};
+    if stride<width{return Err(accessor_error("Stride less than element size"));}
+    let end=base.checked_add(len).ok_or_else(||accessor_error("View overflow"))?;
+    let volume=if count==0{0}else{(count-1).checked_mul(stride).and_then(|n|n.checked_add(width)).ok_or_else(||accessor_error("Accessor overflow"))?};
+    let stop=off.checked_add(volume).ok_or_else(||accessor_error("View range overflow"))?;
+    if stop>len||end>bin.len(){return Err(accessor_error("Accessor outside bufferView"));}
+    Ok((&bin[base+off..base+stop],stride))
 }
-
-fn read_f32_vec3(doc: &Value, bin: &[u8], acc_idx: usize) -> Result<Vec<[f64; 3]>, AetherError> {
-    let (sl, count, stride, ty) = read_accessor_bytes(doc, bin, acc_idx)?;
-    if ty != 5126 { return Err(AetherError::ParseError("Expected FLOAT VEC3".into())); }
-    let mut out = Vec::with_capacity(count);
-    for i in 0..count {
-        let o = i * stride;
-        if o + 12 > sl.len() { return Err(AetherError::ParseError("VEC3 truncated".into())); }
-        out.push([
-            f32::from_le_bytes(sl[o..o + 4].try_into().unwrap()) as f64,
-            f32::from_le_bytes(sl[o + 4..o + 8].try_into().unwrap()) as f64,
-            f32::from_le_bytes(sl[o + 8..o + 12].try_into().unwrap()) as f64,
-        ]);
-    }
-    Ok(out)
-}
-
-fn read_f32_scalars(doc: &Value, bin: &[u8], acc_idx: usize, comps: usize) -> Result<Vec<f32>, AetherError> {
-    let (sl, count, stride, ty) = read_accessor_bytes(doc, bin, acc_idx)?;
-    if ty != 5126 { return Err(AetherError::ParseError("Expected FLOAT accessor".into())); }
-    let mut out = Vec::with_capacity(count * comps);
-    for i in 0..count {
-        let o = i * stride;
-        if o + comps * 4 > sl.len() { return Err(AetherError::ParseError("FLOAT accessor truncated".into())); }
-        for c in 0..comps {
-            out.push(f32::from_le_bytes(sl[o + c * 4..o + c * 4 + 4].try_into().unwrap()));
+fn read_accessor_bytes<'a>(doc: &Value, bin: &'a [u8], acc_idx: usize) -> Result<(std::borrow::Cow<'a,[u8]>, usize, usize, u64), AetherError> {
+    use std::borrow::Cow;
+    let acc=doc.get("accessors").and_then(|v|v.get(acc_idx)).ok_or_else(||accessor_error("Missing accessor"))?;
+    let count=num(acc,"count")?;let ty=num(acc,"componentType")? as u64;
+    let comps=match acc.get("type").and_then(Value::as_str){Some("SCALAR")=>1,Some("VEC2")=>2,Some("VEC3")=>3,Some("VEC4")=>4,Some("MAT4")=>16,
+        _=>return Err(accessor_error("Unsupported accessor element type"))};
+    let elem=match ty{5120|5121=>1,5122|5123=>2,5125|5126=>4,_=>return Err(accessor_error("Unsupported componentType"))};
+    let width=comps*elem;
+    let volume=count.checked_mul(width).ok_or_else(||accessor_error("Accessor count overflow"))?;
+    if volume>512*1024*1024{return Err(accessor_error("Accessor exceeds bounded working set"));}
+    let base=if acc.get("bufferView").is_some(){Some(view_data(doc,bin,acc,width,count,true)?)}else{None};
+    if let Some((raw,stride))=base{if acc.get("sparse").is_none(){return Ok((Cow::Borrowed(raw),count,stride,ty));}}
+    let mut data=vec![0u8;volume];
+    if let Some((raw,stride))=base{for (i,d) in data.chunks_exact_mut(width).enumerate(){d.copy_from_slice(&raw[i*stride..i*stride+width]);}}
+    if let Some(sparse)=acc.get("sparse"){
+        let n=num(sparse,"count")?;if n==0||n>count{return Err(accessor_error("Invalid sparse count"));}
+        let idx=sparse.get("indices").ok_or_else(||accessor_error("Missing sparse indices"))?;
+        let ix_width=match num(idx,"componentType")?{5121=>1,5123=>2,5125=>4,_=>return Err(accessor_error("Invalid sparse index type"))};
+        let (ix,_)=view_data(doc,bin,idx,ix_width,n,false)?;
+        let (values,_)=view_data(doc,bin,sparse.get("values").ok_or_else(||accessor_error("Missing sparse values"))?,width,n,false)?;
+        let mut last=None;
+        for (i,b) in ix.chunks_exact(ix_width).enumerate(){
+            let index=match ix_width{1=>usize::from(b[0]),2=>usize::from(u16::from_le_bytes(b.try_into().unwrap())),_=>u32::from_le_bytes(b.try_into().unwrap()) as usize};
+            if index>=count||last.is_some_and(|p|p>=index){return Err(accessor_error("Sparse indices must increase and stay in bounds"));}
+            data[index*width..(index+1)*width].copy_from_slice(&values[i*width..(i+1)*width]);last=Some(index);
         }
     }
+    Ok((Cow::Owned(data),count,width,ty))
+}
+fn read_float_components(doc:&Value,bin:&[u8],acc_idx:usize,comps:usize,normalized_allowed:bool)->Result<Vec<f32>,AetherError>{
+    let acc=doc.get("accessors").and_then(|v|v.get(acc_idx)).ok_or_else(||accessor_error("Missing accessor"))?;
+    let actual=match acc.get("type").and_then(Value::as_str){Some("SCALAR")=>1,Some("VEC2")=>2,Some("VEC3")=>3,Some("VEC4")=>4,Some("MAT4")=>16,_=>return Err(accessor_error("Unsupported accessor type"))};
+    if actual!=comps{return Err(accessor_error("Unexpected accessor cardinality"));}
+    let (b,count,stride,ty)=read_accessor_bytes(doc,bin,acc_idx)?;
+    let norm=acc.get("normalized").and_then(Value::as_bool).unwrap_or(false);
+    let sz=match ty{5126=>4,5120|5121 if norm&&normalized_allowed=>1,5122|5123 if norm&&normalized_allowed=>2,_=>return Err(accessor_error("Expected floating or normalized integer accessor"))};
+    let mut out=Vec::with_capacity(count*comps);
+    for i in 0..count{for j in 0..comps{
+        let at=i*stride+j*sz;let c=&b[at..at+sz];
+        let x=match ty{5126=>f32::from_le_bytes(c.try_into().unwrap()),5120=>(c[0] as i8 as f32/127.).max(-1.),5121=>c[0] as f32/255.,
+            5122=>(i16::from_le_bytes(c.try_into().unwrap()) as f32/32767.).max(-1.),5123=>u16::from_le_bytes(c.try_into().unwrap()) as f32/65535.,_=>unreachable!()};
+        if !x.is_finite(){return Err(accessor_error("Nonfinite accessor component"));}
+        out.push(x);
+    }}
     Ok(out)
 }
 
+fn read_f32_vec2(doc:&Value,bin:&[u8],acc_idx:usize)->Result<Vec<[f32;2]>,AetherError>{
+    Ok(read_float_components(doc,bin,acc_idx,2,true)?.chunks_exact(2).map(|p|[p[0],p[1]]).collect())
+}
+fn read_f32_vec3(doc:&Value,bin:&[u8],acc_idx:usize)->Result<Vec<[f64;3]>,AetherError>{
+    Ok(read_float_components(doc,bin,acc_idx,3,false)?.chunks_exact(3).map(|p|[p[0] as f64,p[1] as f64,p[2] as f64]).collect())
+}
+fn read_f32_scalars(doc:&Value,bin:&[u8],acc_idx:usize,comps:usize)->Result<Vec<f32>,AetherError>{
+    read_float_components(doc,bin,acc_idx,comps,false)
+}
 fn read_u16_vec4(doc: &Value, bin: &[u8], acc_idx: usize) -> Result<Vec<[u16; 4]>, AetherError> {
+    let a=doc.get("accessors").and_then(|v|v.get(acc_idx)).ok_or_else(||accessor_error("Missing JOINTS accessor"))?;
+    if a.get("type").and_then(Value::as_str)!=Some("VEC4")||a.get("normalized").and_then(Value::as_bool)==Some(true){return Err(accessor_error("Invalid JOINTS accessor"));}
     let (sl, count, stride, ty) = read_accessor_bytes(doc, bin, acc_idx)?;
     let mut out = Vec::with_capacity(count);
     for i in 0..count {
@@ -176,7 +173,7 @@ fn read_u16_vec4(doc: &Value, bin: &[u8], acc_idx: usize) -> Result<Vec<[u16; 4]
 }
 
 fn read_f32_vec4(doc: &Value, bin: &[u8], acc_idx: usize) -> Result<Vec<[f32; 4]>, AetherError> {
-    let flat = read_f32_scalars(doc, bin, acc_idx, 4)?;
+    let flat = read_float_components(doc, bin, acc_idx,4,true)?;
     Ok(flat.chunks_exact(4).map(|c| [c[0], c[1], c[2], c[3]]).collect())
 }
 
@@ -196,6 +193,8 @@ fn read_mat4_vec(doc: &Value, bin: &[u8], acc_idx: usize) -> Result<Vec<Mat4>, A
 }
 
 fn read_indices(doc: &Value, bin: &[u8], acc_idx: usize) -> Result<Vec<u32>, AetherError> {
+    let a=doc.get("accessors").and_then(|v|v.get(acc_idx)).ok_or_else(||accessor_error("Missing index accessor"))?;
+    if a.get("type").and_then(Value::as_str)!=Some("SCALAR")||a.get("normalized").and_then(Value::as_bool)==Some(true){return Err(accessor_error("Invalid index accessor"));}
     let (sl, count, stride, ty) = read_accessor_bytes(doc, bin, acc_idx)?;
     let mut out = Vec::with_capacity(count);
     for i in 0..count {
@@ -433,7 +432,7 @@ pub fn import_glb_scene(bytes: &[u8]) -> Result<GlbScene, AetherError> {
                 let obj_name = node.get("name").or_else(|| mesh_j.get("name")).and_then(|v| v.as_str()).unwrap_or("GlbObject").to_string();
                 let mut all_v: Vec<[f64; 3]> = Vec::new();
                 let mut all_f: Vec<Face> = Vec::new();
-                let mut all_uv: Vec<Vec<[f32; 2]>> = Vec::new();
+                let mut all_uv: std::collections::BTreeMap<usize,Vec<Vec<[f32;2]>>>=std::collections::BTreeMap::new();
                 let mut all_joints: Vec<[u16; 4]> = Vec::new();
                 let mut all_weights: Vec<[f32; 4]> = Vec::new();
                 let target_names: Vec<String> = mesh_j.get("extras").and_then(|e| e.get("targetNames")).and_then(|v| v.as_array())
@@ -443,7 +442,6 @@ pub fn import_glb_scene(bytes: &[u8]) -> Result<GlbScene, AetherError> {
                     .map(|arr| arr.iter().map(|x| x.as_f64().unwrap_or(0.0) as f32).collect())
                     .unwrap_or_default();
                 let mut morph_offsets: Vec<Vec<[f64; 3]>> = Vec::new();
-                let mut has_uv = false;
                 let mut mat_indices: Vec<usize> = Vec::new();
                 let mut mat_slots: Vec<String> = Vec::new();
                 let skin_index = node.get("skin").and_then(|v| v.as_u64()).map(|u| u as usize);
@@ -452,15 +450,24 @@ pub fn import_glb_scene(bytes: &[u8]) -> Result<GlbScene, AetherError> {
                         let Some(pos_idx) = prim.get("attributes").and_then(|a| a.get("POSITION")).and_then(|v| v.as_u64()) else { continue };
                         let vs = read_f32_vec3(&doc, bin_slice, pos_idx as usize)?;
                         let base_v = all_v.len() as u32;
-                        let uv_opt = prim.get("attributes").and_then(|a| a.get("TEXCOORD_0")).and_then(|v| v.as_u64())
-                            .and_then(|idx| read_f32_vec2(&doc, bin_slice, idx as usize).ok());
-                        if uv_opt.is_some() { has_uv = true; }
+                        let mut uvs=std::collections::BTreeMap::new();
+                        for (name,idx) in prim.get("attributes").and_then(Value::as_object).into_iter().flatten(){
+                            let Some(k)=name.strip_prefix("TEXCOORD_") else{continue};
+                            let k:usize=k.parse().map_err(|_|accessor_error("Bad texture coordinate semantic"))?;
+                            if k>63{return Err(accessor_error("Too many texture coordinate layers"));}
+                            let a=read_f32_vec2(&doc,bin_slice,idx.as_u64().ok_or_else(||accessor_error("Bad UV accessor"))? as usize)?;
+                            if a.len()!=vs.len(){return Err(accessor_error("UV vertex count mismatch"));}
+                            if uvs.insert(k,a).is_some(){return Err(accessor_error("Duplicate UV layer"));}
+                            all_uv.entry(k).or_insert_with(||vec![vec![[0.;2];3];all_f.len()]);
+                        }
                         if let Some(j_idx) = prim.get("attributes").and_then(|a| a.get("JOINTS_0")).and_then(|v| v.as_u64()) {
                             let js = read_u16_vec4(&doc, bin_slice, j_idx as usize)?;
+                            if js.len()!=vs.len(){return Err(accessor_error("JOINTS count mismatch"));}
                             all_joints.extend(js);
                         }
                         if let Some(w_idx) = prim.get("attributes").and_then(|a| a.get("WEIGHTS_0")).and_then(|v| v.as_u64()) {
                             let ws = read_f32_vec4(&doc, bin_slice, w_idx as usize)?;
+                            if ws.len()!=vs.len(){return Err(accessor_error("WEIGHTS count mismatch"));}
                             all_weights.extend(ws);
                         }
                         if let Some(tgs) = prim.get("targets").and_then(|v| v.as_array()) {
@@ -470,11 +477,13 @@ pub fn import_glb_scene(bytes: &[u8]) -> Result<GlbScene, AetherError> {
                             for (ti, tg) in tgs.iter().enumerate() {
                                 if let Some(tp) = tg.get("POSITION").and_then(|v| v.as_u64()) {
                                     let ds = read_f32_vec3(&doc, bin_slice, tp as usize)?;
+                                    if ds.len()!=vs.len(){return Err(accessor_error("Morph count mismatch"));}
                                     morph_offsets[ti].extend(ds);
                                 } else {
                                     morph_offsets[ti].extend(std::iter::repeat_n([0.0; 3], vs.len()));
                                 }
                             }
+                            for t in morph_offsets.iter_mut().skip(tgs.len()){t.extend(std::iter::repeat_n([0.0;3],vs.len()));}
                         } else {
                             for mo in &mut morph_offsets {
                                 mo.extend(std::iter::repeat_n([0.0; 3], vs.len()));
@@ -494,6 +503,8 @@ pub fn import_glb_scene(bytes: &[u8]) -> Result<GlbScene, AetherError> {
                                 (mat_indices.len() - 1) as u32
                             }
                         } else { 0 };
+                        if prim.get("mode").and_then(Value::as_u64).unwrap_or(4)!=4{return Err(accessor_error("Non-triangle glTF topology not supported here"));}
+                        if indices.len()%3!=0||indices.iter().any(|&i|i as usize>=vs.len()){return Err(accessor_error("Invalid triangle indices"));}
                         all_v.extend(vs);
                         for tri in indices.chunks_exact(3) {
                             all_f.push(Face {
@@ -501,14 +512,8 @@ pub fn import_glb_scene(bytes: &[u8]) -> Result<GlbScene, AetherError> {
                                 material_index: slot_idx,
                                 smooth: false,
                             });
-                            if let Some(ref uvs) = uv_opt {
-                                all_uv.push(vec![
-                                    uvs.get(tri[0] as usize).copied().unwrap_or([0.0; 2]),
-                                    uvs.get(tri[1] as usize).copied().unwrap_or([0.0; 2]),
-                                    uvs.get(tri[2] as usize).copied().unwrap_or([0.0; 2]),
-                                ]);
-                            } else {
-                                all_uv.push(vec![[0.0; 2]; 3]);
+                            for (i,layer) in &mut all_uv{
+                                layer.push(if let Some(p)=uvs.get(i){tri.iter().map(|&j|p[j as usize]).collect()}else{vec![[0.;2];3]});
                             }
                         }
                     }
@@ -516,8 +521,8 @@ pub fn import_glb_scene(bytes: &[u8]) -> Result<GlbScene, AetherError> {
                 if !all_v.is_empty() && !all_f.is_empty() {
                     let mut mesh = Mesh::new(&obj_name, all_v, all_f);
                     mesh.material_slots = mat_slots;
-                    if has_uv {
-                        mesh.uv_layers.push(UvLayer { name: "UVMap".into(), face_corner_uvs: all_uv });
+                    for (i,face_corner_uvs) in all_uv {
+                        mesh.uv_layers.push(UvLayer{name:if i==0{"UVMap".into()}else{format!("UVMap.{i:03}")},face_corner_uvs});
                     }
                     if !morph_offsets.is_empty() {
                         mesh.shape_keys.push(ShapeKey { name: "Basis".into(), value: 1.0, offsets: vec![[0.0; 3]; mesh.vertices.len()] });

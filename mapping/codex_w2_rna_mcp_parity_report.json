@@ -1,0 +1,525 @@
+{
+  "native_binary_sha256": "7d6805cf64de21eb7234314313988881e3c55d9b2acb8d9f992ffec8b2701f7f",
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "passed": 5,
+  "failed": 0,
+  "cases": [
+    {
+      "id": "object_transform",
+      "input": {
+        "id": "object_transform",
+        "target": {
+          "type": "OBJECT",
+          "object": "RNAFixture"
+        },
+        "writes": [
+          {
+            "property": "location",
+            "value": [
+              1.125,
+              2.25,
+              -3.5
+            ]
+          },
+          {
+            "property": "scale",
+            "value": [
+              0.25,
+              -2.0,
+              3.0
+            ]
+          },
+          {
+            "property": "rotation_euler",
+            "value": [
+              0.375,
+              -0.625,
+              1.25
+            ]
+          }
+        ]
+      },
+      "seed": null,
+      "functionality": "explicit native RNA bound property assignment",
+      "comparison": "exact values and preserved subframe; MCP native undo/redo independent safety gate",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "object_transform",
+        "values": {
+          "location": [
+            1.125,
+            2.25,
+            -3.5
+          ],
+          "scale": [
+            0.25,
+            -2.0,
+            3.0
+          ],
+          "rotation_euler": [
+            0.375,
+            -0.625,
+            1.25
+          ]
+        },
+        "frame_float": 9.25
+      },
+      "rust": {
+        "frame_float": 9.25,
+        "id": "object_transform",
+        "read": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"struct\": \"Object\",\n  \"values\": {\n    \"location\": [\n      1.125,\n      2.25,\n      -3.5\n    ],\n    \"rotation_euler\": [\n      0.375,\n      -0.625,\n      1.25\n    ],\n    \"scale\": [\n      0.25,\n      -2.0,\n      3.0\n    ]\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "struct": "Object",
+            "values": {
+              "location": [
+                1.125,
+                2.25,
+                -3.5
+              ],
+              "rotation_euler": [
+                0.375,
+                -0.625,
+                1.25
+              ],
+              "scale": [
+                0.25,
+                -2.0,
+                3.0
+              ]
+            }
+          }
+        },
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"outer_transaction\": false,\n  \"revision\": 5,\n  \"struct\": \"Object\",\n  \"updates\": [\n    {\n      \"property\": \"location\",\n      \"recalc\": [\n        \"TRANSFORM\"\n      ],\n      \"struct\": \"Object\"\n    },\n    {\n      \"property\": \"scale\",\n      \"recalc\": [\n        \"TRANSFORM\"\n      ],\n      \"struct\": \"Object\"\n    },\n    {\n      \"property\": \"rotation_euler\",\n      \"recalc\": [\n        \"TRANSFORM\"\n      ],\n      \"struct\": \"Object\"\n    }\n  ],\n  \"values\": {\n    \"location\": [\n      1.125,\n      2.25,\n      -3.5\n    ],\n    \"rotation_euler\": [\n      0.375,\n      -0.625,\n      1.25\n    ],\n    \"scale\": [\n      0.25,\n      -2.0,\n      3.0\n    ]\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "outer_transaction": false,
+            "revision": 5,
+            "struct": "Object",
+            "updates": [
+              {
+                "property": "location",
+                "recalc": [
+                  "TRANSFORM"
+                ],
+                "struct": "Object"
+              },
+              {
+                "property": "scale",
+                "recalc": [
+                  "TRANSFORM"
+                ],
+                "struct": "Object"
+              },
+              {
+                "property": "rotation_euler",
+                "recalc": [
+                  "TRANSFORM"
+                ],
+                "struct": "Object"
+              }
+            ],
+            "values": {
+              "location": [
+                1.125,
+                2.25,
+                -3.5
+              ],
+              "rotation_euler": [
+                0.375,
+                -0.625,
+                1.25
+              ],
+              "scale": [
+                0.25,
+                -2.0,
+                3.0
+              ]
+            }
+          }
+        },
+        "undo": true
+      },
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "No evaluated dependency-graph geometry or arbitrary RNA paths; positive frame context only"
+    },
+    {
+      "id": "object_nonbinary_float32",
+      "input": {
+        "id": "object_nonbinary_float32",
+        "target": {
+          "type": "OBJECT",
+          "object": "RNAFixture"
+        },
+        "writes": [
+          {
+            "property": "location",
+            "value": [
+              0.123456789,
+              2.3456789,
+              -4.56789
+            ]
+          }
+        ]
+      },
+      "seed": null,
+      "functionality": "explicit native RNA bound property assignment",
+      "comparison": "exact values and preserved subframe; MCP native undo/redo independent safety gate",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "object_nonbinary_float32",
+        "values": {
+          "location": [
+            0.12345679104328156,
+            2.3456788063049316,
+            -4.567890167236328
+          ]
+        },
+        "frame_float": 9.25
+      },
+      "rust": {
+        "frame_float": 9.25,
+        "id": "object_nonbinary_float32",
+        "read": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"struct\": \"Object\",\n  \"values\": {\n    \"location\": [\n      0.12345679104328156,\n      2.3456788063049316,\n      -4.567890167236328\n    ]\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "struct": "Object",
+            "values": {
+              "location": [
+                0.12345679104328156,
+                2.3456788063049316,
+                -4.567890167236328
+              ]
+            }
+          }
+        },
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"outer_transaction\": false,\n  \"revision\": 3,\n  \"struct\": \"Object\",\n  \"updates\": [\n    {\n      \"property\": \"location\",\n      \"recalc\": [\n        \"TRANSFORM\"\n      ],\n      \"struct\": \"Object\"\n    }\n  ],\n  \"values\": {\n    \"location\": [\n      0.12345679104328156,\n      2.3456788063049316,\n      -4.567890167236328\n    ]\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "outer_transaction": false,
+            "revision": 3,
+            "struct": "Object",
+            "updates": [
+              {
+                "property": "location",
+                "recalc": [
+                  "TRANSFORM"
+                ],
+                "struct": "Object"
+              }
+            ],
+            "values": {
+              "location": [
+                0.12345679104328156,
+                2.3456788063049316,
+                -4.567890167236328
+              ]
+            }
+          }
+        },
+        "undo": true
+      },
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "No evaluated dependency-graph geometry or arbitrary RNA paths; positive frame context only"
+    },
+    {
+      "id": "bevel_clamp",
+      "input": {
+        "id": "bevel_clamp",
+        "target": {
+          "type": "BEVEL_MODIFIER",
+          "object": "RNAFixture",
+          "modifier": "Bevel"
+        },
+        "writes": [
+          {
+            "property": "width",
+            "value": -1.0
+          },
+          {
+            "property": "segments",
+            "value": 2000
+          }
+        ]
+      },
+      "seed": null,
+      "functionality": "explicit native RNA bound property assignment",
+      "comparison": "exact values and preserved subframe; MCP native undo/redo independent safety gate",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "bevel_clamp",
+        "values": {
+          "width": 0.0,
+          "segments": 1000
+        },
+        "frame_float": 9.25
+      },
+      "rust": {
+        "frame_float": 9.25,
+        "id": "bevel_clamp",
+        "read": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"struct\": \"BevelModifier\",\n  \"values\": {\n    \"segments\": 1000,\n    \"width\": 0.0\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "struct": "BevelModifier",
+            "values": {
+              "segments": 1000,
+              "width": 0.0
+            }
+          }
+        },
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"outer_transaction\": false,\n  \"revision\": 4,\n  \"struct\": \"BevelModifier\",\n  \"updates\": [\n    {\n      \"property\": \"width\",\n      \"recalc\": [\n        \"GEOMETRY\"\n      ],\n      \"struct\": \"BevelModifier\"\n    },\n    {\n      \"property\": \"segments\",\n      \"recalc\": [\n        \"GEOMETRY\"\n      ],\n      \"struct\": \"BevelModifier\"\n    }\n  ],\n  \"values\": {\n    \"segments\": 1000,\n    \"width\": 0.0\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "outer_transaction": false,
+            "revision": 4,
+            "struct": "BevelModifier",
+            "updates": [
+              {
+                "property": "width",
+                "recalc": [
+                  "GEOMETRY"
+                ],
+                "struct": "BevelModifier"
+              },
+              {
+                "property": "segments",
+                "recalc": [
+                  "GEOMETRY"
+                ],
+                "struct": "BevelModifier"
+              }
+            ],
+            "values": {
+              "segments": 1000,
+              "width": 0.0
+            }
+          }
+        },
+        "undo": true
+      },
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "No evaluated dependency-graph geometry or arbitrary RNA paths; positive frame context only"
+    },
+    {
+      "id": "bevel_value",
+      "input": {
+        "id": "bevel_value",
+        "target": {
+          "type": "BEVEL_MODIFIER",
+          "object": "RNAFixture",
+          "modifier": "Bevel"
+        },
+        "writes": [
+          {
+            "property": "width",
+            "value": 0.3125
+          },
+          {
+            "property": "segments",
+            "value": 7
+          }
+        ]
+      },
+      "seed": null,
+      "functionality": "explicit native RNA bound property assignment",
+      "comparison": "exact values and preserved subframe; MCP native undo/redo independent safety gate",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "bevel_value",
+        "values": {
+          "width": 0.3125,
+          "segments": 7
+        },
+        "frame_float": 9.25
+      },
+      "rust": {
+        "frame_float": 9.25,
+        "id": "bevel_value",
+        "read": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"struct\": \"BevelModifier\",\n  \"values\": {\n    \"segments\": 7,\n    \"width\": 0.3125\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "struct": "BevelModifier",
+            "values": {
+              "segments": 7,
+              "width": 0.3125
+            }
+          }
+        },
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"outer_transaction\": false,\n  \"revision\": 4,\n  \"struct\": \"BevelModifier\",\n  \"updates\": [\n    {\n      \"property\": \"width\",\n      \"recalc\": [\n        \"GEOMETRY\"\n      ],\n      \"struct\": \"BevelModifier\"\n    },\n    {\n      \"property\": \"segments\",\n      \"recalc\": [\n        \"GEOMETRY\"\n      ],\n      \"struct\": \"BevelModifier\"\n    }\n  ],\n  \"values\": {\n    \"segments\": 7,\n    \"width\": 0.3125\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "outer_transaction": false,
+            "revision": 4,
+            "struct": "BevelModifier",
+            "updates": [
+              {
+                "property": "width",
+                "recalc": [
+                  "GEOMETRY"
+                ],
+                "struct": "BevelModifier"
+              },
+              {
+                "property": "segments",
+                "recalc": [
+                  "GEOMETRY"
+                ],
+                "struct": "BevelModifier"
+              }
+            ],
+            "values": {
+              "segments": 7,
+              "width": 0.3125
+            }
+          }
+        },
+        "undo": true
+      },
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "No evaluated dependency-graph geometry or arbitrary RNA paths; positive frame context only"
+    },
+    {
+      "id": "scene_integer_preserves_subframe",
+      "input": {
+        "id": "scene_integer_preserves_subframe",
+        "target": {
+          "type": "SCENE"
+        },
+        "writes": [
+          {
+            "property": "frame_current",
+            "value": 21
+          }
+        ]
+      },
+      "seed": null,
+      "functionality": "explicit native RNA bound property assignment",
+      "comparison": "exact values and preserved subframe; MCP native undo/redo independent safety gate",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "scene_integer_preserves_subframe",
+        "values": {
+          "frame_current": 21
+        },
+        "frame_float": 21.25
+      },
+      "rust": {
+        "frame_float": 21.25,
+        "id": "scene_integer_preserves_subframe",
+        "read": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"struct\": \"Scene\",\n  \"values\": {\n    \"frame_current\": 21\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "struct": "Scene",
+            "values": {
+              "frame_current": 21
+            }
+          }
+        },
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"outer_transaction\": false,\n  \"revision\": 3,\n  \"struct\": \"Scene\",\n  \"updates\": [\n    {\n      \"property\": \"frame_current\",\n      \"recalc\": [\n        \"TIME\"\n      ],\n      \"struct\": \"Scene\"\n    }\n  ],\n  \"values\": {\n    \"frame_current\": 21\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "outer_transaction": false,
+            "revision": 3,
+            "struct": "Scene",
+            "updates": [
+              {
+                "property": "frame_current",
+                "recalc": [
+                  "TIME"
+                ],
+                "struct": "Scene"
+              }
+            ],
+            "values": {
+              "frame_current": 21
+            }
+          }
+        },
+        "undo": true
+      },
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "No evaluated dependency-graph geometry or arbitrary RNA paths; positive frame context only"
+    }
+  ]
+}

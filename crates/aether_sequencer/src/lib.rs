@@ -1,6 +1,8 @@
 #![forbid(unsafe_code)]
 //! Video Sequence Editor (VSE) timeline modeled on Blender `source/blender/sequencer/`.
 
+pub mod modal_w2;
+
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -13,7 +15,7 @@ pub enum StripKind {
     Crossfade,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Strip {
     pub name: String,
     pub kind: StripKind,
@@ -38,7 +40,7 @@ impl Strip {
     }
 }
 
-#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct SequenceTimeline {
     pub fps: f64,
     pub strips: Vec<Strip>,

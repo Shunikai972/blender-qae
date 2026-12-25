@@ -10,6 +10,7 @@ pub mod cpu_caps;
 pub mod datatoc;
 pub mod i18n;
 pub mod mo_catalog;
+pub mod plural;
 pub mod ocio_lut;
 pub use assets::{AssetCatalog, AssetEntry};
 pub use cpu_caps::CpuCaps;

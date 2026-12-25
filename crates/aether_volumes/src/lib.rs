@@ -2,6 +2,10 @@
 //! Sparse 3D Signed Distance Fields (SDF), Surface Nets iso-surface extraction (`REMESH` voxel),
 //! and Eulerian Smoke/Fire volumetric fluid grids (`Density`, `Temperature`, `Velocity`, `Vorticity`).
 
+pub mod mac;
+pub mod gas;
+pub mod liquid_surface;
+
 use aether_core::Certainty;
 use aether_geometry::{Bvh, Face, Mesh, TopologyGraph};
 use aether_math::{Aabb, Vec3};

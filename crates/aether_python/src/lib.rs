@@ -3,6 +3,8 @@
 //! Parses restricted Blender Python lines like `bpy.ops.mesh.primitive_cube_add(size=2.0, location=(0, 1, 2))`
 //! into typed `BpyCommand` structures that AETHER executes through its safe Rust backend.
 
+pub mod runtime;
+
 use aether_core::AetherError;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
@@ -13,31 +15,55 @@ pub struct BpyCommand {
     pub kwargs: Map<String, Value>,
 }
 
-const BLOCKED_TOKENS: &[&str] = &[
-    "import os",
-    "import sys",
-    "import subprocess",
-    "eval(",
-    "exec(",
-    "open(",
-    "__import__",
-    "shutil",
-    "socket",
-];
+/// Split complete invocation statements while respecting literal strings and
+/// comments. No code expressions/statements/semicolon chains are introduced.
+fn statements(script:&str)->Result<Vec<String>,AetherError>{
+    let mut out=Vec::new();
+    let mut cur=String::new();
+    let mut stack=Vec::new();
+    let mut quote=None;
+    let mut escaped=false;
+    let mut comment=false;
+    for c in script.chars(){
+        if comment {
+            if c!='\n'{continue}
+            comment=false;
+        }
+        if let Some(q)=quote{
+            if c=='\n'||c=='\r'{return Err(invalid())}
+            cur.push(c);
+            if escaped{escaped=false;continue}
+            if c=='\\'{escaped=true;continue}
+            if c==q{quote=None;}
+            continue;
+        }
+        match c{
+            '#' =>comment=true,
+            '\''|'"'=>{quote=Some(c);cur.push(c);}
+            '('|'['=>{stack.push(if c=='(' {')'}else{']'});if stack.len()>34{return Err(invalid())}cur.push(c);}
+            ')'|']'=>{if stack.pop()!=Some(c){return Err(invalid())}cur.push(c);}
+            ';'|'\\'=>return Err(invalid()),
+            '\n'=>{
+                if stack.is_empty(){
+                    if !cur.trim().is_empty(){out.push(std::mem::take(&mut cur));}
+                    else{cur.clear();}
+                    if out.len()>4096{return Err(invalid())}
+                }else{cur.push(' ');}
+            }
+            _=>cur.push(c),
+        }
+    }
+    if quote.is_some()||!stack.is_empty(){return Err(invalid())}
+    if !cur.trim().is_empty(){out.push(cur);}
+    Ok(out)
+}
 
 /// Parse a safe subset of `bpy.ops.<module>.<op>(...)` statements strictly into declarative commands.
 /// Refuses any unsafe/arbitrary Python constructs.
 pub fn parse_safe_bpy_script(script: &str) -> Result<Vec<BpyCommand>, AetherError> {
-    let lower = script.to_ascii_lowercase();
-    for bad in BLOCKED_TOKENS {
-        if lower.contains(bad) {
-            return Err(AetherError::InvalidInput(format!(
-                "Refused unsafe Python token '{bad}' in sandboxed bpy parser."
-            )));
-        }
-    }
-    let mut cmds = Vec::new();
-    for (idx, raw_line) in script.lines().enumerate() {
+    if script.len()>1_048_576 {return Err(AetherError::InvalidInput("Script exceeds 1 MiB parser budget".into()))}
+    let mut cmds=Vec::new();
+    for (idx,raw_line) in statements(script)?.iter().enumerate(){
         let line = raw_line.trim();
         if line.is_empty() || line.starts_with('#') || line == "import bpy" {
             continue;
@@ -76,6 +102,7 @@ pub fn parse_safe_bpy_script(script: &str) -> Result<Vec<BpyCommand>, AetherErro
         }
         let arg_str = rest[lp + 1..rest.len() - 1].trim();
         let kwargs = parse_kwargs(arg_str)?;
+        if cmds.len()>=4096 {return Err(AetherError::InvalidInput("Script operation budget exceeded".into()))}
         cmds.push(BpyCommand {
             operator_id: op_id,
             kwargs,
@@ -200,6 +227,7 @@ fn parse_kwargs(s: &str) -> Result<Map<String, Value>, AetherError> {
             return Err(invalid());
         }
         args.0 = rest;
+        if map.len()>=256 {return Err(invalid())}
         map.insert(name.into(), args.literal(0)?);
         if !args.0.trim().is_empty() && !args.take(',') {
             return Err(invalid());
@@ -229,6 +257,10 @@ fn rejects_partial_literals_and_ambiguous_calls() {
             "{s}"
         )
     }
+    let multiline=parse_safe_bpy_script("bpy.ops.mesh.native_test( # comment\n x=(1, 2, 3),\n y='socket open( harmless literal # retained'\n) # comment").unwrap();
+    assert_eq!(multiline[0].kwargs["x"],serde_json::json!([1,2,3]));
+    assert_eq!(multiline[0].kwargs["y"],"socket open( harmless literal # retained");
+    assert!(parse_safe_bpy_script("bpy.ops.a.b(); bpy.ops.a.c()").is_err());
     let deep = format!("bpy.ops.a.b(x={}1{})", "[".repeat(500), "]".repeat(500));
     assert!(parse_safe_bpy_script(&deep).is_err());
     let result =

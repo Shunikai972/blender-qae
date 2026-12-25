@@ -1,0 +1,255 @@
+{
+  "reference": "Blender 5.2.2 d13f752e3b9c",
+  "stage": "R2 diagnostics before bound/root solver correction",
+  "binary_sha256": "d0344c5044fb2a1f0a0a00711274b1be091bb2a81feeea5da47131b832f52cc8",
+  "oracle_sha256": "7ac6f8de5da6fcda92633ba65ad6cd83582c7a13c23e7d1e5afbf797a5390587",
+  "acceptance": {
+    "bound_abs": 0.03,
+    "volume_rel": 0.04,
+    "reference_field_resid": 0.02,
+    "native_field_resid": 0.006,
+    "watertight": true
+  },
+  "checks": [
+    {
+      "id": "BALL",
+      "status": "QUALITY_COMPARISON",
+      "expected": {
+        "bounds": [
+          [
+            -0.35842466354370117,
+            -0.7383170127868652,
+            -0.38830429315567017
+          ],
+          [
+            0.6183934807777405,
+            0.2383042275905609,
+            0.5883169770240784
+          ]
+        ],
+        "volume": 0.4833186764828661,
+        "vertices": 810,
+        "faces": 1001
+      },
+      "actual": {
+        "blender_density_residual": 0.00031686531974350896,
+        "bounds": [
+          [
+            -0.35852786068531795,
+            -0.738516364239432,
+            -0.38865346848897975
+          ],
+          [
+            0.6184930449514006,
+            0.2384794278452451,
+            0.5886460541838604
+          ]
+        ],
+        "faces": 19176,
+        "native_density_residual": 0.003901827603616126,
+        "vertices": 9590,
+        "volume": 0.48817956381592736,
+        "watertight": true
+      },
+      "max_bound_error": 0.0003491753333095815,
+      "relative_volume_error": 0.010057313258478234
+    },
+    {
+      "id": "CAPSULE",
+      "status": "QUALITY_COMPARISON",
+      "expected": {
+        "bounds": [
+          [
+            -0.9095214009284973,
+            -0.9399431943893433,
+            -0.5064955949783325
+          ],
+          [
+            1.1700299978256226,
+            0.4384680390357971,
+            0.7069305777549744
+          ]
+        ],
+        "volume": 1.3809665674878313,
+        "vertices": 1760,
+        "faces": 2166
+      },
+      "actual": {
+        "blender_density_residual": 0.00032064860077385404,
+        "bounds": [
+          [
+            -0.9109165626165038,
+            -0.9401540098669957,
+            -0.5078551065597869
+          ],
+          [
+            1.171013651473026,
+            0.44066374596380337,
+            0.7077919866732495
+          ]
+        ],
+        "faces": 39428,
+        "native_density_residual": 0.003901357926751059,
+        "vertices": 19716,
+        "volume": 1.3885429169837853,
+        "watertight": true
+      },
+      "max_bound_error": 0.002195706928006247,
+      "relative_volume_error": 0.0054862656883405995
+    },
+    {
+      "id": "PLANE",
+      "status": "QUALITY_COMPARISON",
+      "expected": {
+        "bounds": [
+          [
+            -1.2137246131896973,
+            -1.6543335914611816,
+            -0.7019063234329224
+          ],
+          [
+            1.4731404781341553,
+            1.1539783477783203,
+            0.8999325633049011
+          ]
+        ],
+        "volume": 4.453816423816591,
+        "vertices": 3982,
+        "faces": 4857
+      },
+      "actual": {
+        "blender_density_residual": 0.0003154613963011199,
+        "bounds": [
+          [
+            -1.2140527625246096,
+            -1.6549360888129812,
+            -0.7019612579539174
+          ],
+          [
+            1.473875104321734,
+            1.1552609124126845,
+            0.9017999033270006
+          ]
+        ],
+        "faces": 93460,
+        "native_density_residual": 0.003918025800054736,
+        "vertices": 46732,
+        "volume": 4.466252452495222,
+        "watertight": true
+      },
+      "max_bound_error": 0.0018673400220994285,
+      "relative_volume_error": 0.0027922185144697753
+    },
+    {
+      "id": "CUBE",
+      "status": "FAILED",
+      "error": "\nthread 'main' (91360) panicked at crates\\aether_scene\\examples\\codex_w2_metaball.rs:13:43:\ncalled `Result::unwrap()` on an `Err` value: InvalidInput(\"Metaball grid budget exceeded\")\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+      "rc": 101,
+      "expected": {
+        "bounds": [
+          [
+            -1.3380483388900757,
+            -2.0425379276275635,
+            -1.9352660179138184
+          ],
+          [
+            1.5963983535766602,
+            1.541526198387146,
+            2.1360716819763184
+          ]
+        ],
+        "volume": 18.504490609825975,
+        "vertices": 9854,
+        "faces": 12302
+      }
+    },
+    {
+      "id": "ELLIPSOID",
+      "status": "FAILED",
+      "expected": {
+        "bounds": [
+          [
+            -0.18343669176101685,
+            -0.6581121683120728,
+            -0.5130862593650818
+          ],
+          [
+            0.44299864768981934,
+            0.15871493518352509,
+            0.7078704237937927
+          ]
+        ],
+        "volume": 0.2995340008371896,
+        "vertices": 622,
+        "faces": 766
+      },
+      "actual": {
+        "blender_density_residual": 0.0007944183604233768,
+        "bounds": [
+          [
+            -0.184013211649342,
+            -0.6597589484660706,
+            -0.5132079323030172
+          ],
+          [
+            0.4439939776711572,
+            0.159369254746667,
+            0.7131278179390723
+          ]
+        ],
+        "faces": 16400,
+        "native_density_residual": 0.009122915939816956,
+        "vertices": 8202,
+        "volume": 0.3041784135717394,
+        "watertight": true
+      },
+      "max_bound_error": 0.0052573941452795925,
+      "relative_volume_error": 0.015505460887808348
+    },
+    {
+      "id": "FAMILY",
+      "status": "FAILED",
+      "expected": {
+        "bounds": [
+          [
+            -1.1879554986953735,
+            -0.6888531446456909,
+            -0.6897537708282471
+          ],
+          [
+            1.1888662576675415,
+            0.8888663053512573,
+            0.6880381107330322
+          ]
+        ],
+        "volume": 2.6441743273025016,
+        "vertices": 2726,
+        "faces": 3351
+      },
+      "actual": {
+        "blender_density_residual": 0.0005973100335023851,
+        "bounds": [
+          [
+            -1.190182662303236,
+            -0.6901826623032361,
+            -0.6901826623032361
+          ],
+          [
+            1.1898893299078916,
+            0.890013814351103,
+            0.6897970250083817
+          ]
+        ],
+        "faces": 64976,
+        "native_density_residual": 0.00671025093088784,
+        "vertices": 32490,
+        "volume": 2.653671749321991,
+        "watertight": true
+      },
+      "max_bound_error": 0.00222716360786257,
+      "relative_volume_error": 0.003591828996077643
+    }
+  ],
+  "passed": 3,
+  "failed": 3
+}

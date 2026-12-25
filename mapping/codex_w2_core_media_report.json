@@ -1,0 +1,152 @@
+{
+  "reference": "Blender 5.2.2 d13f752e3b9c",
+  "checks": [
+    {
+      "id": "defaults.sound",
+      "expected": null,
+      "actual": null,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "defaults.volume_max",
+      "expected": 1.0,
+      "actual": 1.0,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "defaults.volume_min",
+      "expected": 0.0,
+      "actual": 0.0,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "defaults.distance_max",
+      "expected": 3.4028234663852886e+38,
+      "actual": 3.4028234663852886e+38,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "defaults.distance_reference",
+      "expected": 1.0,
+      "actual": 1.0,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "defaults.attenuation",
+      "expected": 1.0,
+      "actual": 1.0,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "defaults.cone_angle_outer",
+      "expected": 360.0,
+      "actual": 360.0,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "defaults.cone_angle_inner",
+      "expected": 360.0,
+      "actual": 360.0,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "defaults.cone_volume_outer",
+      "expected": 1.0,
+      "actual": 1.0,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "defaults.volume",
+      "expected": 1.0,
+      "actual": 1.0,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "defaults.pitch",
+      "expected": 1.0,
+      "actual": 1.0,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "defaults.muted",
+      "expected": false,
+      "actual": false,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "mutation.sound",
+      "expected": null,
+      "actual": null,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "mutation.volume_max",
+      "expected": 1.0,
+      "actual": 1.0,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "mutation.volume_min",
+      "expected": 1.0,
+      "actual": 1.0,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "mutation.distance_max",
+      "expected": 3.4028234663852886e+38,
+      "actual": 3.4028234663852886e+38,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "mutation.distance_reference",
+      "expected": 0.0,
+      "actual": 0.0,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "mutation.attenuation",
+      "expected": 0.25,
+      "actual": 0.25,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "mutation.cone_angle_outer",
+      "expected": 360.0,
+      "actual": 360.0,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "mutation.cone_angle_inner",
+      "expected": 360.0,
+      "actual": 360.0,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "mutation.cone_volume_outer",
+      "expected": 1.0,
+      "actual": 1.0,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "mutation.volume",
+      "expected": 0.0,
+      "actual": 0.0,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "mutation.pitch",
+      "expected": 0.10000000149011612,
+      "actual": 0.10000000149011612,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "mutation.muted",
+      "expected": true,
+      "actual": true,
+      "status": "EXACT_MATCH"
+    }
+  ],
+  "native_source_mapping_and_refcount": true,
+  "passed": 24,
+  "failed": 0
+}

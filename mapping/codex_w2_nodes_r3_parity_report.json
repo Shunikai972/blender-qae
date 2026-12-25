@@ -1,0 +1,7191 @@
+{
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "native_sha256": "b0514827319860d51918417d4844b1f577e552600d81c5eacb1b2c7312fbe938",
+  "passed": 39,
+  "failed": 0,
+  "cases": {
+    "radius": {
+      "bl_idname": "GeometryNodeInputRadius",
+      "parameters": {
+        "name": "radius",
+        "node": "GeometryNodeInputRadius",
+        "mesh": {
+          "vertices": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.5,
+              2.0,
+              0.5
+            ],
+            [
+              3.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.0,
+              0.0,
+              0.0
+            ],
+            [
+              7.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.5,
+              2.0,
+              1.0
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "faces": [],
+          "attributes": [
+            {
+              "name": "curve_type",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "name": "resolution",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  5,
+                  8
+                ]
+              }
+            },
+            {
+              "name": "radius",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.4,
+                  0.75,
+                  1.25,
+                  2.0,
+                  0.25,
+                  0.875,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "tilt",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.125,
+                  -0.25,
+                  0.5,
+                  1.0,
+                  -0.125,
+                  0.5,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "pick",
+              "domain": "POINT",
+              "values": {
+                "Bool": [
+                  true,
+                  true,
+                  true,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              }
+            }
+          ]
+        },
+        "sockets": {
+          "Context Domain": {
+            "Text": "POINT"
+          }
+        },
+        "queries": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "set_node": null,
+        "set_sockets": {}
+      },
+      "rust": [
+        0.4000000059604645,
+        0.75,
+        1.25,
+        2.0,
+        0.25,
+        0.875,
+        1.5
+      ],
+      "blender": [
+        0.4000000059604645,
+        0.75,
+        1.25,
+        2.0,
+        0.25,
+        0.875,
+        1.5
+      ],
+      "max_abs_error": 0.0,
+      "tolerance": 2e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Legacy poly splines exposed as real curve component; field observed on control point (or first point of each spline)."
+    },
+    "tilt": {
+      "bl_idname": "GeometryNodeInputCurveTilt",
+      "parameters": {
+        "name": "tilt",
+        "node": "GeometryNodeInputCurveTilt",
+        "mesh": {
+          "vertices": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.5,
+              2.0,
+              0.5
+            ],
+            [
+              3.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.0,
+              0.0,
+              0.0
+            ],
+            [
+              7.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.5,
+              2.0,
+              1.0
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "faces": [],
+          "attributes": [
+            {
+              "name": "curve_type",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "name": "resolution",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  5,
+                  8
+                ]
+              }
+            },
+            {
+              "name": "radius",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.4,
+                  0.75,
+                  1.25,
+                  2.0,
+                  0.25,
+                  0.875,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "tilt",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.125,
+                  -0.25,
+                  0.5,
+                  1.0,
+                  -0.125,
+                  0.5,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "pick",
+              "domain": "POINT",
+              "values": {
+                "Bool": [
+                  true,
+                  true,
+                  true,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              }
+            }
+          ]
+        },
+        "sockets": {
+          "Context Domain": {
+            "Text": "POINT"
+          }
+        },
+        "queries": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "set_node": null,
+        "set_sockets": {}
+      },
+      "rust": [
+        0.125,
+        -0.25,
+        0.5,
+        1.0,
+        -0.125,
+        0.5,
+        1.5
+      ],
+      "blender": [
+        0.125,
+        -0.25,
+        0.5,
+        1.0,
+        -0.125,
+        0.5,
+        1.5
+      ],
+      "max_abs_error": 0.0,
+      "tolerance": 2e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Legacy poly splines exposed as real curve component; field observed on control point (or first point of each spline)."
+    },
+    "tangent": {
+      "bl_idname": "GeometryNodeInputTangent",
+      "parameters": {
+        "name": "tangent",
+        "node": "GeometryNodeInputTangent",
+        "mesh": {
+          "vertices": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.5,
+              2.0,
+              0.5
+            ],
+            [
+              3.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.0,
+              0.0,
+              0.0
+            ],
+            [
+              7.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.5,
+              2.0,
+              1.0
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "faces": [],
+          "attributes": [
+            {
+              "name": "curve_type",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "name": "resolution",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  5,
+                  8
+                ]
+              }
+            },
+            {
+              "name": "radius",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.4,
+                  0.75,
+                  1.25,
+                  2.0,
+                  0.25,
+                  0.875,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "tilt",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.125,
+                  -0.25,
+                  0.5,
+                  1.0,
+                  -0.125,
+                  0.5,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "pick",
+              "domain": "POINT",
+              "values": {
+                "Bool": [
+                  true,
+                  true,
+                  true,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              }
+            }
+          ]
+        },
+        "sockets": {
+          "Context Domain": {
+            "Text": "POINT"
+          }
+        },
+        "queries": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "set_node": null,
+        "set_sockets": {}
+      },
+      "rust": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.786035069318003,
+          0.5997245405348669,
+          0.14993113513371673
+        ],
+        [
+          0.9339840722608449,
+          0.34664611928057293,
+          0.08666152982014323
+        ],
+        [
+          0.8241633836921342,
+          -0.5494422557947561,
+          -0.13736056394868904
+        ],
+        [
+          0.7800686069674848,
+          -0.49831071363777024,
+          -0.37839054044416043
+        ],
+        [
+          0.11132563098800888,
+          0.8825334705412549,
+          0.45688212622024243
+        ],
+        [
+          -0.9380112826577662,
+          -0.3430147858385226,
+          -0.04975630917667049
+        ]
+      ],
+      "blender": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.7860350012779236,
+          0.599724531173706,
+          0.1499311327934265
+        ],
+        [
+          0.933984100818634,
+          0.34664615988731384,
+          0.08666153997182846
+        ],
+        [
+          0.8241633772850037,
+          -0.5494422316551208,
+          -0.1373605579137802
+        ],
+        [
+          0.7800686359405518,
+          -0.4983106851577759,
+          -0.37839052081108093
+        ],
+        [
+          0.11132565140724182,
+          0.8825334310531616,
+          0.4568820893764496
+        ],
+        [
+          -0.9380112290382385,
+          -0.34301477670669556,
+          -0.04975629970431328
+        ]
+      ],
+      "max_abs_error": 6.804007945948598e-08,
+      "tolerance": 2e-06,
+      "status": "NUMERICAL_MATCH",
+      "passed": true,
+      "limits": "Legacy poly splines exposed as real curve component; field observed on control point (or first point of each spline)."
+    },
+    "curve_of_point": {
+      "bl_idname": "GeometryNodeCurveOfPoint",
+      "parameters": {
+        "name": "curve_of_point",
+        "node": "GeometryNodeCurveOfPoint",
+        "mesh": {
+          "vertices": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.5,
+              2.0,
+              0.5
+            ],
+            [
+              3.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.0,
+              0.0,
+              0.0
+            ],
+            [
+              7.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.5,
+              2.0,
+              1.0
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "faces": [],
+          "attributes": [
+            {
+              "name": "curve_type",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "name": "resolution",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  5,
+                  8
+                ]
+              }
+            },
+            {
+              "name": "radius",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.4,
+                  0.75,
+                  1.25,
+                  2.0,
+                  0.25,
+                  0.875,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "tilt",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.125,
+                  -0.25,
+                  0.5,
+                  1.0,
+                  -0.125,
+                  0.5,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "pick",
+              "domain": "POINT",
+              "values": {
+                "Bool": [
+                  true,
+                  true,
+                  true,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              }
+            }
+          ]
+        },
+        "sockets": {
+          "Context Domain": {
+            "Text": "POINT"
+          },
+          "Output": {
+            "Text": "Curve Index"
+          }
+        },
+        "queries": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "set_node": null,
+        "set_sockets": {}
+      },
+      "rust": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "blender": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "max_abs_error": 0.0,
+      "tolerance": 2e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Legacy poly splines exposed as real curve component; field observed on control point (or first point of each spline)."
+    },
+    "index_in_curve": {
+      "bl_idname": "GeometryNodeCurveOfPoint",
+      "parameters": {
+        "name": "index_in_curve",
+        "node": "GeometryNodeCurveOfPoint",
+        "mesh": {
+          "vertices": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.5,
+              2.0,
+              0.5
+            ],
+            [
+              3.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.0,
+              0.0,
+              0.0
+            ],
+            [
+              7.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.5,
+              2.0,
+              1.0
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "faces": [],
+          "attributes": [
+            {
+              "name": "curve_type",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "name": "resolution",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  5,
+                  8
+                ]
+              }
+            },
+            {
+              "name": "radius",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.4,
+                  0.75,
+                  1.25,
+                  2.0,
+                  0.25,
+                  0.875,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "tilt",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.125,
+                  -0.25,
+                  0.5,
+                  1.0,
+                  -0.125,
+                  0.5,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "pick",
+              "domain": "POINT",
+              "values": {
+                "Bool": [
+                  true,
+                  true,
+                  true,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              }
+            }
+          ]
+        },
+        "sockets": {
+          "Context Domain": {
+            "Text": "POINT"
+          },
+          "Output": {
+            "Text": "Index in Curve"
+          }
+        },
+        "queries": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "set_node": null,
+        "set_sockets": {}
+      },
+      "rust": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2
+      ],
+      "blender": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2
+      ],
+      "max_abs_error": 0.0,
+      "tolerance": 2e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Legacy poly splines exposed as real curve component; field observed on control point (or first point of each spline)."
+    },
+    "points_total": {
+      "bl_idname": "GeometryNodePointsOfCurve",
+      "parameters": {
+        "name": "points_total",
+        "node": "GeometryNodePointsOfCurve",
+        "mesh": {
+          "vertices": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.5,
+              2.0,
+              0.5
+            ],
+            [
+              3.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.0,
+              0.0,
+              0.0
+            ],
+            [
+              7.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.5,
+              2.0,
+              1.0
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "faces": [],
+          "attributes": [
+            {
+              "name": "curve_type",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "name": "resolution",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  5,
+                  8
+                ]
+              }
+            },
+            {
+              "name": "radius",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.4,
+                  0.75,
+                  1.25,
+                  2.0,
+                  0.25,
+                  0.875,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "tilt",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.125,
+                  -0.25,
+                  0.5,
+                  1.0,
+                  -0.125,
+                  0.5,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "pick",
+              "domain": "POINT",
+              "values": {
+                "Bool": [
+                  true,
+                  true,
+                  true,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              }
+            }
+          ]
+        },
+        "sockets": {
+          "Context Domain": {
+            "Text": "POINT"
+          },
+          "Curve Index": {
+            "Int": 1
+          },
+          "Output": {
+            "Text": "Total"
+          }
+        },
+        "queries": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "set_node": null,
+        "set_sockets": {}
+      },
+      "rust": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "blender": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "max_abs_error": 0.0,
+      "tolerance": 2e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Legacy poly splines exposed as real curve component; field observed on control point (or first point of each spline)."
+    },
+    "points_weighted_last": {
+      "bl_idname": "GeometryNodePointsOfCurve",
+      "parameters": {
+        "name": "points_weighted_last",
+        "node": "GeometryNodePointsOfCurve",
+        "mesh": {
+          "vertices": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.5,
+              2.0,
+              0.5
+            ],
+            [
+              3.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.0,
+              0.0,
+              0.0
+            ],
+            [
+              7.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.5,
+              2.0,
+              1.0
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "faces": [],
+          "attributes": [
+            {
+              "name": "curve_type",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "name": "resolution",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  5,
+                  8
+                ]
+              }
+            },
+            {
+              "name": "radius",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.4,
+                  0.75,
+                  1.25,
+                  2.0,
+                  0.25,
+                  0.875,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "tilt",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.125,
+                  -0.25,
+                  0.5,
+                  1.0,
+                  -0.125,
+                  0.5,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "pick",
+              "domain": "POINT",
+              "values": {
+                "Bool": [
+                  true,
+                  true,
+                  true,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              }
+            }
+          ]
+        },
+        "sockets": {
+          "Context Domain": {
+            "Text": "POINT"
+          },
+          "Curve Index": {
+            "Int": 1
+          },
+          "Weights": {
+            "Text": "radius"
+          },
+          "Sort Index": {
+            "Int": -1
+          },
+          "Output": {
+            "Text": "Point Index"
+          }
+        },
+        "queries": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "set_node": null,
+        "set_sockets": {}
+      },
+      "rust": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "blender": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "max_abs_error": 0.0,
+      "tolerance": 2e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Legacy poly splines exposed as real curve component; field observed on control point (or first point of each spline)."
+    },
+    "offset_forward": {
+      "bl_idname": "GeometryNodeOffsetPointInCurve",
+      "parameters": {
+        "name": "offset_forward",
+        "node": "GeometryNodeOffsetPointInCurve",
+        "mesh": {
+          "vertices": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.5,
+              2.0,
+              0.5
+            ],
+            [
+              3.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.0,
+              0.0,
+              0.0
+            ],
+            [
+              7.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.5,
+              2.0,
+              1.0
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "faces": [],
+          "attributes": [
+            {
+              "name": "curve_type",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "name": "resolution",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  5,
+                  8
+                ]
+              }
+            },
+            {
+              "name": "radius",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.4,
+                  0.75,
+                  1.25,
+                  2.0,
+                  0.25,
+                  0.875,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "tilt",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.125,
+                  -0.25,
+                  0.5,
+                  1.0,
+                  -0.125,
+                  0.5,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "pick",
+              "domain": "POINT",
+              "values": {
+                "Bool": [
+                  true,
+                  true,
+                  true,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              }
+            }
+          ]
+        },
+        "sockets": {
+          "Context Domain": {
+            "Text": "POINT"
+          },
+          "Offset": {
+            "Int": 2
+          },
+          "Output": {
+            "Text": "Point Index"
+          }
+        },
+        "queries": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "set_node": null,
+        "set_sockets": {}
+      },
+      "rust": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        4,
+        5
+      ],
+      "blender": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        4,
+        5
+      ],
+      "max_abs_error": 0.0,
+      "tolerance": 2e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Legacy poly splines exposed as real curve component; field observed on control point (or first point of each spline)."
+    },
+    "offset_valid": {
+      "bl_idname": "GeometryNodeOffsetPointInCurve",
+      "parameters": {
+        "name": "offset_valid",
+        "node": "GeometryNodeOffsetPointInCurve",
+        "mesh": {
+          "vertices": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.5,
+              2.0,
+              0.5
+            ],
+            [
+              3.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.0,
+              0.0,
+              0.0
+            ],
+            [
+              7.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.5,
+              2.0,
+              1.0
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "faces": [],
+          "attributes": [
+            {
+              "name": "curve_type",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "name": "resolution",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  5,
+                  8
+                ]
+              }
+            },
+            {
+              "name": "radius",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.4,
+                  0.75,
+                  1.25,
+                  2.0,
+                  0.25,
+                  0.875,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "tilt",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.125,
+                  -0.25,
+                  0.5,
+                  1.0,
+                  -0.125,
+                  0.5,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "pick",
+              "domain": "POINT",
+              "values": {
+                "Bool": [
+                  true,
+                  true,
+                  true,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              }
+            }
+          ]
+        },
+        "sockets": {
+          "Context Domain": {
+            "Text": "POINT"
+          },
+          "Offset": {
+            "Int": 2
+          },
+          "Output": {
+            "Text": "Is Valid Offset"
+          }
+        },
+        "queries": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "set_node": null,
+        "set_sockets": {}
+      },
+      "rust": [
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "blender": [
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "max_abs_error": 0.0,
+      "tolerance": 2e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Legacy poly splines exposed as real curve component; field observed on control point (or first point of each spline)."
+    },
+    "offset_back": {
+      "bl_idname": "GeometryNodeOffsetPointInCurve",
+      "parameters": {
+        "name": "offset_back",
+        "node": "GeometryNodeOffsetPointInCurve",
+        "mesh": {
+          "vertices": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.5,
+              2.0,
+              0.5
+            ],
+            [
+              3.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.0,
+              0.0,
+              0.0
+            ],
+            [
+              7.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.5,
+              2.0,
+              1.0
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "faces": [],
+          "attributes": [
+            {
+              "name": "curve_type",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "name": "resolution",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  5,
+                  8
+                ]
+              }
+            },
+            {
+              "name": "radius",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.4,
+                  0.75,
+                  1.25,
+                  2.0,
+                  0.25,
+                  0.875,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "tilt",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.125,
+                  -0.25,
+                  0.5,
+                  1.0,
+                  -0.125,
+                  0.5,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "pick",
+              "domain": "POINT",
+              "values": {
+                "Bool": [
+                  true,
+                  true,
+                  true,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              }
+            }
+          ]
+        },
+        "sockets": {
+          "Context Domain": {
+            "Text": "POINT"
+          },
+          "Offset": {
+            "Int": -5
+          },
+          "Output": {
+            "Text": "Point Index"
+          }
+        },
+        "queries": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "set_node": null,
+        "set_sockets": {}
+      },
+      "rust": [
+        0,
+        0,
+        0,
+        0,
+        5,
+        6,
+        4
+      ],
+      "blender": [
+        0,
+        0,
+        0,
+        0,
+        5,
+        6,
+        4
+      ],
+      "max_abs_error": 0.0,
+      "tolerance": 2e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Legacy poly splines exposed as real curve component; field observed on control point (or first point of each spline)."
+    },
+    "spline_length_point": {
+      "bl_idname": "GeometryNodeSplineLength",
+      "parameters": {
+        "name": "spline_length_point",
+        "node": "GeometryNodeSplineLength",
+        "mesh": {
+          "vertices": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.5,
+              2.0,
+              0.5
+            ],
+            [
+              3.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.0,
+              0.0,
+              0.0
+            ],
+            [
+              7.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.5,
+              2.0,
+              1.0
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "faces": [],
+          "attributes": [
+            {
+              "name": "curve_type",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "name": "resolution",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  5,
+                  8
+                ]
+              }
+            },
+            {
+              "name": "radius",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.4,
+                  0.75,
+                  1.25,
+                  2.0,
+                  0.25,
+                  0.875,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "tilt",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.125,
+                  -0.25,
+                  0.5,
+                  1.0,
+                  -0.125,
+                  0.5,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "pick",
+              "domain": "POINT",
+              "values": {
+                "Bool": [
+                  true,
+                  true,
+                  true,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              }
+            }
+          ]
+        },
+        "sockets": {
+          "Context Domain": {
+            "Text": "POINT"
+          },
+          "Output": {
+            "Text": "Length"
+          }
+        },
+        "queries": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "set_node": null,
+        "set_sockets": {}
+      },
+      "rust": [
+        4.941347815879772,
+        4.941347815879772,
+        4.941347815879772,
+        4.941347815879772,
+        6.493850266454583,
+        6.493850266454583,
+        6.493850266454583
+      ],
+      "blender": [
+        4.941347599029541,
+        4.941347599029541,
+        4.941347599029541,
+        4.941347599029541,
+        6.493850231170654,
+        6.493850231170654,
+        6.493850231170654
+      ],
+      "max_abs_error": 2.1685023110507018e-07,
+      "tolerance": 2e-06,
+      "status": "NUMERICAL_MATCH",
+      "passed": true,
+      "limits": "Legacy poly splines exposed as real curve component; field observed on control point (or first point of each spline)."
+    },
+    "spline_count_curve": {
+      "bl_idname": "GeometryNodeSplineLength",
+      "parameters": {
+        "name": "spline_count_curve",
+        "node": "GeometryNodeSplineLength",
+        "mesh": {
+          "vertices": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.5,
+              2.0,
+              0.5
+            ],
+            [
+              3.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.0,
+              0.0,
+              0.0
+            ],
+            [
+              7.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.5,
+              2.0,
+              1.0
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "faces": [],
+          "attributes": [
+            {
+              "name": "curve_type",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "name": "resolution",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  5,
+                  8
+                ]
+              }
+            },
+            {
+              "name": "radius",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.4,
+                  0.75,
+                  1.25,
+                  2.0,
+                  0.25,
+                  0.875,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "tilt",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.125,
+                  -0.25,
+                  0.5,
+                  1.0,
+                  -0.125,
+                  0.5,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "pick",
+              "domain": "POINT",
+              "values": {
+                "Bool": [
+                  true,
+                  true,
+                  true,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              }
+            }
+          ]
+        },
+        "sockets": {
+          "Context Domain": {
+            "Text": "CURVE"
+          },
+          "Output": {
+            "Text": "Point Count"
+          }
+        },
+        "queries": [
+          0,
+          1
+        ],
+        "set_node": null,
+        "set_sockets": {}
+      },
+      "rust": [
+        4,
+        3
+      ],
+      "blender": [
+        4,
+        3
+      ],
+      "max_abs_error": 0.0,
+      "tolerance": 2e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Legacy poly splines exposed as real curve component; field observed on control point (or first point of each spline)."
+    },
+    "spline_length_curve": {
+      "bl_idname": "GeometryNodeSplineLength",
+      "parameters": {
+        "name": "spline_length_curve",
+        "node": "GeometryNodeSplineLength",
+        "mesh": {
+          "vertices": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.5,
+              2.0,
+              0.5
+            ],
+            [
+              3.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.0,
+              0.0,
+              0.0
+            ],
+            [
+              7.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.5,
+              2.0,
+              1.0
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "faces": [],
+          "attributes": [
+            {
+              "name": "curve_type",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "name": "resolution",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  5,
+                  8
+                ]
+              }
+            },
+            {
+              "name": "radius",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.4,
+                  0.75,
+                  1.25,
+                  2.0,
+                  0.25,
+                  0.875,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "tilt",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.125,
+                  -0.25,
+                  0.5,
+                  1.0,
+                  -0.125,
+                  0.5,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "pick",
+              "domain": "POINT",
+              "values": {
+                "Bool": [
+                  true,
+                  true,
+                  true,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              }
+            }
+          ]
+        },
+        "sockets": {
+          "Context Domain": {
+            "Text": "CURVE"
+          },
+          "Output": {
+            "Text": "Length"
+          }
+        },
+        "queries": [
+          0,
+          1
+        ],
+        "set_node": null,
+        "set_sockets": {}
+      },
+      "rust": [
+        4.941347815879772,
+        6.493850266454583
+      ],
+      "blender": [
+        4.941347599029541,
+        6.493850231170654
+      ],
+      "max_abs_error": 2.1685023110507018e-07,
+      "tolerance": 2e-06,
+      "status": "NUMERICAL_MATCH",
+      "passed": true,
+      "limits": "Legacy poly splines exposed as real curve component; field observed on control point (or first point of each spline)."
+    },
+    "parameter_factor": {
+      "bl_idname": "GeometryNodeSplineParameter",
+      "parameters": {
+        "name": "parameter_factor",
+        "node": "GeometryNodeSplineParameter",
+        "mesh": {
+          "vertices": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.5,
+              2.0,
+              0.5
+            ],
+            [
+              3.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.0,
+              0.0,
+              0.0
+            ],
+            [
+              7.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.5,
+              2.0,
+              1.0
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "faces": [],
+          "attributes": [
+            {
+              "name": "curve_type",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "name": "resolution",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  5,
+                  8
+                ]
+              }
+            },
+            {
+              "name": "radius",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.4,
+                  0.75,
+                  1.25,
+                  2.0,
+                  0.25,
+                  0.875,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "tilt",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.125,
+                  -0.25,
+                  0.5,
+                  1.0,
+                  -0.125,
+                  0.5,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "pick",
+              "domain": "POINT",
+              "values": {
+                "Bool": [
+                  true,
+                  true,
+                  true,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              }
+            }
+          ]
+        },
+        "sockets": {
+          "Context Domain": {
+            "Text": "POINT"
+          },
+          "Output": {
+            "Text": "Factor"
+          }
+        },
+        "queries": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "set_node": null,
+        "set_sockets": {}
+      },
+      "rust": [
+        0.0,
+        0.20237393465530762,
+        0.6316738792458214,
+        1.0,
+        0.0,
+        0.3464816569028195,
+        0.647160351184247
+      ],
+      "blender": [
+        0.0,
+        0.2023739367723465,
+        0.6316738724708557,
+        0.9999999403953552,
+        0.0,
+        0.34648165106773376,
+        0.6471603512763977
+      ],
+      "max_abs_error": 5.960464477539063e-08,
+      "tolerance": 2e-06,
+      "status": "NUMERICAL_MATCH",
+      "passed": true,
+      "limits": "Legacy poly splines exposed as real curve component; field observed on control point (or first point of each spline)."
+    },
+    "parameter_length": {
+      "bl_idname": "GeometryNodeSplineParameter",
+      "parameters": {
+        "name": "parameter_length",
+        "node": "GeometryNodeSplineParameter",
+        "mesh": {
+          "vertices": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.5,
+              2.0,
+              0.5
+            ],
+            [
+              3.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.0,
+              0.0,
+              0.0
+            ],
+            [
+              7.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.5,
+              2.0,
+              1.0
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "faces": [],
+          "attributes": [
+            {
+              "name": "curve_type",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "name": "resolution",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  5,
+                  8
+                ]
+              }
+            },
+            {
+              "name": "radius",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.4,
+                  0.75,
+                  1.25,
+                  2.0,
+                  0.25,
+                  0.875,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "tilt",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.125,
+                  -0.25,
+                  0.5,
+                  1.0,
+                  -0.125,
+                  0.5,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "pick",
+              "domain": "POINT",
+              "values": {
+                "Bool": [
+                  true,
+                  true,
+                  true,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              }
+            }
+          ]
+        },
+        "sockets": {
+          "Context Domain": {
+            "Text": "POINT"
+          },
+          "Output": {
+            "Text": "Length"
+          }
+        },
+        "queries": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "set_node": null,
+        "set_sockets": {}
+      },
+      "rust": [
+        0.0,
+        1.0,
+        3.1213203435596424,
+        4.941347815879772,
+        0.0,
+        2.25,
+        4.2025624189766635
+      ],
+      "blender": [
+        0.0,
+        1.0,
+        3.1213202476501465,
+        4.941347599029541,
+        0.0,
+        2.25,
+        4.20256233215332
+      ],
+      "max_abs_error": 2.1685023110507018e-07,
+      "tolerance": 2e-06,
+      "status": "NUMERICAL_MATCH",
+      "passed": true,
+      "limits": "Legacy poly splines exposed as real curve component; field observed on control point (or first point of each spline)."
+    },
+    "parameter_index": {
+      "bl_idname": "GeometryNodeSplineParameter",
+      "parameters": {
+        "name": "parameter_index",
+        "node": "GeometryNodeSplineParameter",
+        "mesh": {
+          "vertices": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.5,
+              2.0,
+              0.5
+            ],
+            [
+              3.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.0,
+              0.0,
+              0.0
+            ],
+            [
+              7.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.5,
+              2.0,
+              1.0
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "faces": [],
+          "attributes": [
+            {
+              "name": "curve_type",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "name": "resolution",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  5,
+                  8
+                ]
+              }
+            },
+            {
+              "name": "radius",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.4,
+                  0.75,
+                  1.25,
+                  2.0,
+                  0.25,
+                  0.875,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "tilt",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.125,
+                  -0.25,
+                  0.5,
+                  1.0,
+                  -0.125,
+                  0.5,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "pick",
+              "domain": "POINT",
+              "values": {
+                "Bool": [
+                  true,
+                  true,
+                  true,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              }
+            }
+          ]
+        },
+        "sockets": {
+          "Context Domain": {
+            "Text": "POINT"
+          },
+          "Output": {
+            "Text": "Index"
+          }
+        },
+        "queries": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "set_node": null,
+        "set_sockets": {}
+      },
+      "rust": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2
+      ],
+      "blender": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2
+      ],
+      "max_abs_error": 0.0,
+      "tolerance": 2e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Legacy poly splines exposed as real curve component; field observed on control point (or first point of each spline)."
+    },
+    "parameter_curve_factor": {
+      "bl_idname": "GeometryNodeSplineParameter",
+      "parameters": {
+        "name": "parameter_curve_factor",
+        "node": "GeometryNodeSplineParameter",
+        "mesh": {
+          "vertices": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.5,
+              2.0,
+              0.5
+            ],
+            [
+              3.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.0,
+              0.0,
+              0.0
+            ],
+            [
+              7.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.5,
+              2.0,
+              1.0
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "faces": [],
+          "attributes": [
+            {
+              "name": "curve_type",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "name": "resolution",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  5,
+                  8
+                ]
+              }
+            },
+            {
+              "name": "radius",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.4,
+                  0.75,
+                  1.25,
+                  2.0,
+                  0.25,
+                  0.875,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "tilt",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.125,
+                  -0.25,
+                  0.5,
+                  1.0,
+                  -0.125,
+                  0.5,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "pick",
+              "domain": "POINT",
+              "values": {
+                "Bool": [
+                  true,
+                  true,
+                  true,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              }
+            }
+          ]
+        },
+        "sockets": {
+          "Context Domain": {
+            "Text": "CURVE"
+          },
+          "Output": {
+            "Text": "Factor"
+          }
+        },
+        "queries": [
+          0,
+          1
+        ],
+        "set_node": null,
+        "set_sockets": {}
+      },
+      "rust": [
+        0.0,
+        0.43211737831751285
+      ],
+      "blender": [
+        0.0,
+        0.43211737275123596
+      ],
+      "max_abs_error": 5.566276883861576e-09,
+      "tolerance": 2e-06,
+      "status": "NUMERICAL_MATCH",
+      "passed": true,
+      "limits": "Legacy poly splines exposed as real curve component; field observed on control point (or first point of each spline)."
+    },
+    "parameter_curve_length": {
+      "bl_idname": "GeometryNodeSplineParameter",
+      "parameters": {
+        "name": "parameter_curve_length",
+        "node": "GeometryNodeSplineParameter",
+        "mesh": {
+          "vertices": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.5,
+              2.0,
+              0.5
+            ],
+            [
+              3.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.0,
+              0.0,
+              0.0
+            ],
+            [
+              7.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.5,
+              2.0,
+              1.0
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "faces": [],
+          "attributes": [
+            {
+              "name": "curve_type",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "name": "resolution",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  5,
+                  8
+                ]
+              }
+            },
+            {
+              "name": "radius",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.4,
+                  0.75,
+                  1.25,
+                  2.0,
+                  0.25,
+                  0.875,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "tilt",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.125,
+                  -0.25,
+                  0.5,
+                  1.0,
+                  -0.125,
+                  0.5,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "pick",
+              "domain": "POINT",
+              "values": {
+                "Bool": [
+                  true,
+                  true,
+                  true,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              }
+            }
+          ]
+        },
+        "sockets": {
+          "Context Domain": {
+            "Text": "CURVE"
+          },
+          "Output": {
+            "Text": "Length"
+          }
+        },
+        "queries": [
+          0,
+          1
+        ],
+        "set_node": null,
+        "set_sockets": {}
+      },
+      "rust": [
+        0.0,
+        4.941347815879772
+      ],
+      "blender": [
+        0.0,
+        4.941347599029541
+      ],
+      "max_abs_error": 2.1685023110507018e-07,
+      "tolerance": 2e-06,
+      "status": "NUMERICAL_MATCH",
+      "passed": true,
+      "limits": "Legacy poly splines exposed as real curve component; field observed on control point (or first point of each spline)."
+    },
+    "endpoint": {
+      "bl_idname": "GeometryNodeCurveEndpointSelection",
+      "parameters": {
+        "name": "endpoint",
+        "node": "GeometryNodeCurveEndpointSelection",
+        "mesh": {
+          "vertices": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.5,
+              2.0,
+              0.5
+            ],
+            [
+              3.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.0,
+              0.0,
+              0.0
+            ],
+            [
+              7.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.5,
+              2.0,
+              1.0
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "faces": [],
+          "attributes": [
+            {
+              "name": "curve_type",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "name": "resolution",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  5,
+                  8
+                ]
+              }
+            },
+            {
+              "name": "radius",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.4,
+                  0.75,
+                  1.25,
+                  2.0,
+                  0.25,
+                  0.875,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "tilt",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.125,
+                  -0.25,
+                  0.5,
+                  1.0,
+                  -0.125,
+                  0.5,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "pick",
+              "domain": "POINT",
+              "values": {
+                "Bool": [
+                  true,
+                  true,
+                  true,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              }
+            }
+          ]
+        },
+        "sockets": {
+          "Context Domain": {
+            "Text": "POINT"
+          },
+          "Start Size": {
+            "Int": 2
+          },
+          "End Size": {
+            "Int": 0
+          },
+          "Output": {
+            "Text": "Selection"
+          }
+        },
+        "queries": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "set_node": null,
+        "set_sockets": {}
+      },
+      "rust": [
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "blender": [
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "max_abs_error": 0.0,
+      "tolerance": 2e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Legacy poly splines exposed as real curve component; field observed on control point (or first point of each spline)."
+    },
+    "cyclic": {
+      "bl_idname": "GeometryNodeInputSplineCyclic",
+      "parameters": {
+        "name": "cyclic",
+        "node": "GeometryNodeInputSplineCyclic",
+        "mesh": {
+          "vertices": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.5,
+              2.0,
+              0.5
+            ],
+            [
+              3.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.0,
+              0.0,
+              0.0
+            ],
+            [
+              7.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.5,
+              2.0,
+              1.0
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "faces": [],
+          "attributes": [
+            {
+              "name": "curve_type",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "name": "resolution",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  5,
+                  8
+                ]
+              }
+            },
+            {
+              "name": "radius",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.4,
+                  0.75,
+                  1.25,
+                  2.0,
+                  0.25,
+                  0.875,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "tilt",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.125,
+                  -0.25,
+                  0.5,
+                  1.0,
+                  -0.125,
+                  0.5,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "pick",
+              "domain": "POINT",
+              "values": {
+                "Bool": [
+                  true,
+                  true,
+                  true,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              }
+            }
+          ]
+        },
+        "sockets": {
+          "Context Domain": {
+            "Text": "POINT"
+          },
+          "Output": {
+            "Text": "Cyclic"
+          }
+        },
+        "queries": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "set_node": null,
+        "set_sockets": {}
+      },
+      "rust": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "blender": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "max_abs_error": 0.0,
+      "tolerance": 2e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Legacy poly splines exposed as real curve component; field observed on control point (or first point of each spline)."
+    },
+    "resolution": {
+      "bl_idname": "GeometryNodeInputSplineResolution",
+      "parameters": {
+        "name": "resolution",
+        "node": "GeometryNodeInputSplineResolution",
+        "mesh": {
+          "vertices": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.5,
+              2.0,
+              0.5
+            ],
+            [
+              3.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.0,
+              0.0,
+              0.0
+            ],
+            [
+              7.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.5,
+              2.0,
+              1.0
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "faces": [],
+          "attributes": [
+            {
+              "name": "curve_type",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "name": "resolution",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  5,
+                  8
+                ]
+              }
+            },
+            {
+              "name": "radius",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.4,
+                  0.75,
+                  1.25,
+                  2.0,
+                  0.25,
+                  0.875,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "tilt",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.125,
+                  -0.25,
+                  0.5,
+                  1.0,
+                  -0.125,
+                  0.5,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "pick",
+              "domain": "POINT",
+              "values": {
+                "Bool": [
+                  true,
+                  true,
+                  true,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              }
+            }
+          ]
+        },
+        "sockets": {
+          "Context Domain": {
+            "Text": "POINT"
+          },
+          "Output": {
+            "Text": "Resolution"
+          }
+        },
+        "queries": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "set_node": null,
+        "set_sockets": {}
+      },
+      "rust": [
+        5,
+        5,
+        5,
+        5,
+        8,
+        8,
+        8
+      ],
+      "blender": [
+        5,
+        5,
+        5,
+        5,
+        8,
+        8,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "tolerance": 2e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Legacy poly splines exposed as real curve component; field observed on control point (or first point of each spline)."
+    },
+    "set_radius_mask": {
+      "bl_idname": "GeometryNodeInputRadius",
+      "parameters": {
+        "name": "set_radius_mask",
+        "node": "GeometryNodeInputRadius",
+        "mesh": {
+          "vertices": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.5,
+              2.0,
+              0.5
+            ],
+            [
+              3.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.0,
+              0.0,
+              0.0
+            ],
+            [
+              7.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.5,
+              2.0,
+              1.0
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "faces": [],
+          "attributes": [
+            {
+              "name": "curve_type",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "name": "resolution",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  5,
+                  8
+                ]
+              }
+            },
+            {
+              "name": "radius",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.4,
+                  0.75,
+                  1.25,
+                  2.0,
+                  0.25,
+                  0.875,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "tilt",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.125,
+                  -0.25,
+                  0.5,
+                  1.0,
+                  -0.125,
+                  0.5,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "pick",
+              "domain": "POINT",
+              "values": {
+                "Bool": [
+                  true,
+                  true,
+                  true,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              }
+            }
+          ]
+        },
+        "sockets": {
+          "Context Domain": {
+            "Text": "POINT"
+          }
+        },
+        "queries": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "set_node": "GeometryNodeSetCurveRadius",
+        "set_sockets": {
+          "Selection": {
+            "Text": "pick"
+          },
+          "Radius": {
+            "Float": 0.3
+          }
+        }
+      },
+      "rust": [
+        0.30000001192092896,
+        0.30000001192092896,
+        0.30000001192092896,
+        2.0,
+        0.25,
+        0.875,
+        1.5
+      ],
+      "blender": [
+        0.30000001192092896,
+        0.30000001192092896,
+        0.30000001192092896,
+        2.0,
+        0.25,
+        0.875,
+        1.5
+      ],
+      "max_abs_error": 0.0,
+      "tolerance": 2e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Legacy poly splines exposed as real curve component; field observed on control point (or first point of each spline)."
+    },
+    "set_tilt_mask": {
+      "bl_idname": "GeometryNodeInputCurveTilt",
+      "parameters": {
+        "name": "set_tilt_mask",
+        "node": "GeometryNodeInputCurveTilt",
+        "mesh": {
+          "vertices": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.5,
+              2.0,
+              0.5
+            ],
+            [
+              3.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.0,
+              0.0,
+              0.0
+            ],
+            [
+              7.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.5,
+              2.0,
+              1.0
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "faces": [],
+          "attributes": [
+            {
+              "name": "curve_type",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "name": "resolution",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  5,
+                  8
+                ]
+              }
+            },
+            {
+              "name": "radius",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.4,
+                  0.75,
+                  1.25,
+                  2.0,
+                  0.25,
+                  0.875,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "tilt",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.125,
+                  -0.25,
+                  0.5,
+                  1.0,
+                  -0.125,
+                  0.5,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "pick",
+              "domain": "POINT",
+              "values": {
+                "Bool": [
+                  true,
+                  true,
+                  true,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              }
+            }
+          ]
+        },
+        "sockets": {
+          "Context Domain": {
+            "Text": "POINT"
+          }
+        },
+        "queries": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "set_node": "GeometryNodeSetCurveTilt",
+        "set_sockets": {
+          "Selection": {
+            "Text": "pick"
+          },
+          "Tilt": {
+            "Float": -0.8
+          }
+        }
+      },
+      "rust": [
+        -0.800000011920929,
+        -0.800000011920929,
+        -0.800000011920929,
+        1.0,
+        -0.125,
+        0.5,
+        1.5
+      ],
+      "blender": [
+        -0.800000011920929,
+        -0.800000011920929,
+        -0.800000011920929,
+        1.0,
+        -0.125,
+        0.5,
+        1.5
+      ],
+      "max_abs_error": 0.0,
+      "tolerance": 2e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Legacy poly splines exposed as real curve component; field observed on control point (or first point of each spline)."
+    },
+    "set_cyclic": {
+      "bl_idname": "GeometryNodeInputSplineCyclic",
+      "parameters": {
+        "name": "set_cyclic",
+        "node": "GeometryNodeInputSplineCyclic",
+        "mesh": {
+          "vertices": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.5,
+              2.0,
+              0.5
+            ],
+            [
+              3.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.0,
+              0.0,
+              0.0
+            ],
+            [
+              7.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.5,
+              2.0,
+              1.0
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "faces": [],
+          "attributes": [
+            {
+              "name": "curve_type",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "name": "resolution",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  5,
+                  8
+                ]
+              }
+            },
+            {
+              "name": "radius",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.4,
+                  0.75,
+                  1.25,
+                  2.0,
+                  0.25,
+                  0.875,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "tilt",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.125,
+                  -0.25,
+                  0.5,
+                  1.0,
+                  -0.125,
+                  0.5,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "pick",
+              "domain": "POINT",
+              "values": {
+                "Bool": [
+                  true,
+                  true,
+                  true,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              }
+            }
+          ]
+        },
+        "sockets": {
+          "Context Domain": {
+            "Text": "POINT"
+          },
+          "Output": {
+            "Text": "Cyclic"
+          }
+        },
+        "queries": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "set_node": "GeometryNodeSetSplineCyclic",
+        "set_sockets": {
+          "Cyclic": {
+            "Bool": true
+          }
+        }
+      },
+      "rust": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "blender": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "max_abs_error": 0.0,
+      "tolerance": 2e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Legacy poly splines exposed as real curve component; field observed on control point (or first point of each spline)."
+    },
+    "set_resolution": {
+      "bl_idname": "GeometryNodeInputSplineResolution",
+      "parameters": {
+        "name": "set_resolution",
+        "node": "GeometryNodeInputSplineResolution",
+        "mesh": {
+          "vertices": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.5,
+              2.0,
+              0.5
+            ],
+            [
+              3.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.0,
+              0.0,
+              0.0
+            ],
+            [
+              7.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.5,
+              2.0,
+              1.0
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "faces": [],
+          "attributes": [
+            {
+              "name": "curve_type",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "name": "resolution",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  5,
+                  8
+                ]
+              }
+            },
+            {
+              "name": "radius",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.4,
+                  0.75,
+                  1.25,
+                  2.0,
+                  0.25,
+                  0.875,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "tilt",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.125,
+                  -0.25,
+                  0.5,
+                  1.0,
+                  -0.125,
+                  0.5,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "pick",
+              "domain": "POINT",
+              "values": {
+                "Bool": [
+                  true,
+                  true,
+                  true,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              }
+            }
+          ]
+        },
+        "sockets": {
+          "Context Domain": {
+            "Text": "POINT"
+          },
+          "Output": {
+            "Text": "Resolution"
+          }
+        },
+        "queries": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "set_node": "GeometryNodeSetSplineResolution",
+        "set_sockets": {
+          "Resolution": {
+            "Int": 11
+          }
+        }
+      },
+      "rust": [
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "blender": [
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "max_abs_error": 0.0,
+      "tolerance": 2e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Legacy poly splines exposed as real curve component; field observed on control point (or first point of each spline)."
+    },
+    "points_total_implicit": {
+      "bl_idname": "GeometryNodePointsOfCurve",
+      "parameters": {
+        "name": "points_total_implicit",
+        "node": "GeometryNodePointsOfCurve",
+        "mesh": {
+          "vertices": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.5,
+              2.0,
+              0.5
+            ],
+            [
+              3.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.0,
+              0.0,
+              0.0
+            ],
+            [
+              7.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.5,
+              2.0,
+              1.0
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "faces": [],
+          "attributes": [
+            {
+              "name": "curve_type",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "name": "resolution",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  5,
+                  8
+                ]
+              }
+            },
+            {
+              "name": "radius",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.4,
+                  0.75,
+                  1.25,
+                  2.0,
+                  0.25,
+                  0.875,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "tilt",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.125,
+                  -0.25,
+                  0.5,
+                  1.0,
+                  -0.125,
+                  0.5,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "pick",
+              "domain": "POINT",
+              "values": {
+                "Bool": [
+                  true,
+                  true,
+                  true,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              }
+            }
+          ]
+        },
+        "sockets": {
+          "Context Domain": {
+            "Text": "POINT"
+          },
+          "Output": {
+            "Text": "Total"
+          }
+        },
+        "queries": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "set_node": null,
+        "set_sockets": {}
+      },
+      "rust": [
+        4,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "blender": [
+        4,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_abs_error": 0.0,
+      "tolerance": 2e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Legacy poly splines exposed as real curve component; field observed on control point (or first point of each spline)."
+    },
+    "catmull_SplineLength_Length": {
+      "bl_idname": "GeometryNodeSplineLength",
+      "parameters": {
+        "name": "catmull_SplineLength_Length",
+        "node": "GeometryNodeSplineLength",
+        "mesh": {
+          "vertices": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.5,
+              2.0,
+              0.5
+            ],
+            [
+              3.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.0,
+              0.0,
+              0.0
+            ],
+            [
+              7.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.5,
+              2.0,
+              1.0
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "faces": [],
+          "attributes": [
+            {
+              "name": "curve_type",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  3,
+                  3
+                ]
+              }
+            },
+            {
+              "name": "resolution",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  5,
+                  8
+                ]
+              }
+            },
+            {
+              "name": "radius",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.4,
+                  0.75,
+                  1.25,
+                  2.0,
+                  0.25,
+                  0.875,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "tilt",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.125,
+                  -0.25,
+                  0.5,
+                  1.0,
+                  -0.125,
+                  0.5,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "pick",
+              "domain": "POINT",
+              "values": {
+                "Bool": [
+                  true,
+                  true,
+                  true,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              }
+            }
+          ]
+        },
+        "sockets": {
+          "Context Domain": {
+            "Text": "POINT"
+          },
+          "Output": {
+            "Text": "Length"
+          }
+        },
+        "queries": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "set_node": null,
+        "set_sockets": {},
+        "catmull": true
+      },
+      "rust": [
+        5.068768343405578,
+        5.068768343405578,
+        5.068768343405578,
+        5.068768343405578,
+        6.780486702754861,
+        6.780486702754861,
+        6.780486702754861
+      ],
+      "blender": [
+        5.06876802444458,
+        5.06876802444458,
+        5.06876802444458,
+        5.06876802444458,
+        6.780487060546875,
+        6.780487060546875,
+        6.780487060546875
+      ],
+      "max_abs_error": 3.5779201379426695e-07,
+      "tolerance": 2e-06,
+      "status": "NUMERICAL_MATCH",
+      "passed": true,
+      "limits": "Legacy poly splines exposed as real curve component; field observed on control point (or first point of each spline)."
+    },
+    "catmull_SplineParameter_Length": {
+      "bl_idname": "GeometryNodeSplineParameter",
+      "parameters": {
+        "name": "catmull_SplineParameter_Length",
+        "node": "GeometryNodeSplineParameter",
+        "mesh": {
+          "vertices": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.5,
+              2.0,
+              0.5
+            ],
+            [
+              3.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.0,
+              0.0,
+              0.0
+            ],
+            [
+              7.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.5,
+              2.0,
+              1.0
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "faces": [],
+          "attributes": [
+            {
+              "name": "curve_type",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  3,
+                  3
+                ]
+              }
+            },
+            {
+              "name": "resolution",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  5,
+                  8
+                ]
+              }
+            },
+            {
+              "name": "radius",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.4,
+                  0.75,
+                  1.25,
+                  2.0,
+                  0.25,
+                  0.875,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "tilt",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.125,
+                  -0.25,
+                  0.5,
+                  1.0,
+                  -0.125,
+                  0.5,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "pick",
+              "domain": "POINT",
+              "values": {
+                "Bool": [
+                  true,
+                  true,
+                  true,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              }
+            }
+          ]
+        },
+        "sockets": {
+          "Context Domain": {
+            "Text": "POINT"
+          },
+          "Output": {
+            "Text": "Length"
+          }
+        },
+        "queries": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "set_node": null,
+        "set_sockets": {},
+        "catmull": true
+      },
+      "rust": [
+        0.0,
+        1.0620823197873848,
+        3.2067725997442698,
+        5.068768343405578,
+        0.0,
+        2.334295696834711,
+        4.409164654685853
+      ],
+      "blender": [
+        0.0,
+        1.062082290649414,
+        3.206772565841675,
+        5.06876802444458,
+        0.0,
+        2.3342957496643066,
+        4.409164905548096
+      ],
+      "max_abs_error": 3.189609980580599e-07,
+      "tolerance": 2e-06,
+      "status": "NUMERICAL_MATCH",
+      "passed": true,
+      "limits": "Legacy poly splines exposed as real curve component; field observed on control point (or first point of each spline)."
+    },
+    "catmull_SplineParameter_Factor": {
+      "bl_idname": "GeometryNodeSplineParameter",
+      "parameters": {
+        "name": "catmull_SplineParameter_Factor",
+        "node": "GeometryNodeSplineParameter",
+        "mesh": {
+          "vertices": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.5,
+              2.0,
+              0.5
+            ],
+            [
+              3.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.0,
+              0.0,
+              0.0
+            ],
+            [
+              7.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.5,
+              2.0,
+              1.0
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "faces": [],
+          "attributes": [
+            {
+              "name": "curve_type",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  3,
+                  3
+                ]
+              }
+            },
+            {
+              "name": "resolution",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  5,
+                  8
+                ]
+              }
+            },
+            {
+              "name": "radius",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.4,
+                  0.75,
+                  1.25,
+                  2.0,
+                  0.25,
+                  0.875,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "tilt",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.125,
+                  -0.25,
+                  0.5,
+                  1.0,
+                  -0.125,
+                  0.5,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "pick",
+              "domain": "POINT",
+              "values": {
+                "Bool": [
+                  true,
+                  true,
+                  true,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              }
+            }
+          ]
+        },
+        "sockets": {
+          "Context Domain": {
+            "Text": "POINT"
+          },
+          "Output": {
+            "Text": "Factor"
+          }
+        },
+        "queries": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "set_node": null,
+        "set_sockets": {},
+        "catmull": true
+      },
+      "rust": [
+        0.0,
+        0.20953459456657636,
+        0.6326532172093151,
+        1.0,
+        0.0,
+        0.3442666875058252,
+        0.6502725907410809
+      ],
+      "blender": [
+        0.0,
+        0.20953460037708282,
+        0.6326532363891602,
+        0.9999999403953552,
+        0.0,
+        0.3442666828632355,
+        0.6502726078033447
+      ],
+      "max_abs_error": 5.960464477539063e-08,
+      "tolerance": 2e-06,
+      "status": "NUMERICAL_MATCH",
+      "passed": true,
+      "limits": "Legacy poly splines exposed as real curve component; field observed on control point (or first point of each spline)."
+    },
+    "catmull_InputTangent_Tangent": {
+      "bl_idname": "GeometryNodeInputTangent",
+      "parameters": {
+        "name": "catmull_InputTangent_Tangent",
+        "node": "GeometryNodeInputTangent",
+        "mesh": {
+          "vertices": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.5,
+              2.0,
+              0.5
+            ],
+            [
+              3.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.0,
+              0.0,
+              0.0
+            ],
+            [
+              7.0,
+              1.0,
+              0.25
+            ],
+            [
+              5.5,
+              2.0,
+              1.0
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "faces": [],
+          "attributes": [
+            {
+              "name": "curve_type",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  3,
+                  3
+                ]
+              }
+            },
+            {
+              "name": "resolution",
+              "domain": "CURVE",
+              "values": {
+                "Int": [
+                  5,
+                  8
+                ]
+              }
+            },
+            {
+              "name": "radius",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.4,
+                  0.75,
+                  1.25,
+                  2.0,
+                  0.25,
+                  0.875,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "tilt",
+              "domain": "POINT",
+              "values": {
+                "Float": [
+                  0.125,
+                  -0.25,
+                  0.5,
+                  1.0,
+                  -0.125,
+                  0.5,
+                  1.5
+                ]
+              }
+            },
+            {
+              "name": "pick",
+              "domain": "POINT",
+              "values": {
+                "Bool": [
+                  true,
+                  true,
+                  true,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              }
+            }
+          ]
+        },
+        "sockets": {
+          "Context Domain": {
+            "Text": "POINT"
+          },
+          "Output": {
+            "Text": "Tangent"
+          }
+        },
+        "queries": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "set_node": null,
+        "set_sockets": {},
+        "catmull": true
+      },
+      "rust": [
+        [
+          0.9747546499329881,
+          -0.2166121444295531,
+          -0.054153036107388274
+        ],
+        [
+          0.5999506002197073,
+          0.7761499414241543,
+          0.19403748535603857
+        ],
+        [
+          0.8975297439426225,
+          0.42778813749005995,
+          0.10694703437251499
+        ],
+        [
+          0.7573968748780268,
+          -0.6334592044434403,
+          -0.15836480111086007
+        ],
+        [
+          0.7713551290994891,
+          -0.508537114197247,
+          -0.38262418676273796
+        ],
+        [
+          0.19918035223983885,
+          0.8753788601807345,
+          0.44049862477684504
+        ],
+        [
+          -0.8992397916600495,
+          -0.425938927337241,
+          -0.09971874083637203
+        ]
+      ],
+      "blender": [
+        [
+          0.9747545719146729,
+          -0.21661217510700226,
+          -0.054153043776750565
+        ],
+        [
+          0.5999506711959839,
+          0.7761498689651489,
+          0.19403746724128723
+        ],
+        [
+          0.8975298404693604,
+          0.42778804898262024,
+          0.10694701224565506
+        ],
+        [
+          0.7573967576026917,
+          -0.6334593296051025,
+          -0.15836483240127563
+        ],
+        [
+          0.7713550925254822,
+          -0.5085371136665344,
+          -0.38262420892715454
+        ],
+        [
+          0.19918037950992584,
+          0.8753788471221924,
+          0.4404986500740051
+        ],
+        [
+          -0.8992398381233215,
+          -0.4259389042854309,
+          -0.09971873462200165
+        ]
+      ],
+      "max_abs_error": 1.2516166225662317e-07,
+      "tolerance": 2e-06,
+      "status": "NUMERICAL_MATCH",
+      "passed": true,
+      "limits": "Legacy poly splines exposed as real curve component; field observed on control point (or first point of each spline)."
+    },
+    "ngon.Clip.False": {
+      "bl_idname": "GeometryNodeTriangulate",
+      "parameters": {
+        "name": "ngon.Clip.False",
+        "node": "GeometryNodeTriangulate",
+        "mesh": {
+          "vertices": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              3.0,
+              0.0,
+              0.3
+            ],
+            [
+              3.0,
+              1.0,
+              0.4
+            ],
+            [
+              1.2,
+              1.0,
+              0.22
+            ],
+            [
+              1.2,
+              2.4,
+              0.36
+            ],
+            [
+              0.0,
+              2.4,
+              0.24
+            ]
+          ],
+          "edges": [],
+          "faces": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          ],
+          "attributes": [
+            {
+              "name": "face_value",
+              "domain": "FACE",
+              "values": {
+                "Int": [
+                  16777223
+                ]
+              }
+            },
+            {
+              "name": "corner_value",
+              "domain": "CORNER",
+              "values": {
+                "Float": [
+                  0.0,
+                  1.0,
+                  2.0,
+                  3.0,
+                  4.0,
+                  5.0
+                ]
+              }
+            }
+          ]
+        },
+        "sockets": {
+          "Quad Method": {
+            "Text": "Fixed"
+          },
+          "N-gon Method": {
+            "Text": "Clip"
+          }
+        },
+        "queries": []
+      },
+      "rust": {
+        "attributes": {
+          "corner_value": [
+            "CORNER",
+            {
+              "Float": [
+                0.0,
+                1.0,
+                2.0,
+                0.0,
+                2.0,
+                3.0,
+                5.0,
+                0.0,
+                3.0,
+                3.0,
+                4.0,
+                5.0
+              ]
+            }
+          ],
+          "face_value": [
+            "FACE",
+            {
+              "Int": [
+                16777223,
+                16777223,
+                16777223,
+                16777223
+              ]
+            }
+          ]
+        },
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "faces": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            5,
+            0,
+            3
+          ],
+          [
+            3,
+            4,
+            5
+          ]
+        ],
+        "verts": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            3.0,
+            0.0,
+            0.3
+          ],
+          [
+            3.0,
+            1.0,
+            0.4
+          ],
+          [
+            1.2,
+            1.0,
+            0.22
+          ],
+          [
+            1.2,
+            2.4,
+            0.36
+          ],
+          [
+            0.0,
+            2.4,
+            0.24
+          ]
+        ]
+      },
+      "blender": {
+        "verts": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            3.0,
+            0.0,
+            0.30000001192092896
+          ],
+          [
+            3.0,
+            1.0,
+            0.4000000059604645
+          ],
+          [
+            1.2000000476837158,
+            1.0,
+            0.2199999988079071
+          ],
+          [
+            1.2000000476837158,
+            2.4000000953674316,
+            0.36000001430511475
+          ],
+          [
+            0.0,
+            2.4000000953674316,
+            0.23999999463558197
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "faces": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            3,
+            4,
+            5
+          ],
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            3,
+            5
+          ]
+        ],
+        "attributes": {
+          "face_value": [
+            "FACE",
+            {
+              "Int": [
+                16777223,
+                16777223,
+                16777223,
+                16777223
+              ]
+            }
+          ],
+          "corner_value": [
+            "CORNER",
+            {
+              "Float": [
+                0.0,
+                1.0,
+                2.0,
+                3.0,
+                4.0,
+                5.0,
+                0.0,
+                2.0,
+                3.0,
+                0.0,
+                3.0,
+                5.0
+              ]
+            }
+          ]
+        }
+      },
+      "max_abs_error": 1.811981249488781e-07,
+      "tolerance": 2e-06,
+      "status": "QUALITY_COMPARISON",
+      "passed": true,
+      "limits": "Projected triangulation quality, preserved winding and attributes; not identical internal diagonals."
+    },
+    "ngon.Beauty.False": {
+      "bl_idname": "GeometryNodeTriangulate",
+      "parameters": {
+        "name": "ngon.Beauty.False",
+        "node": "GeometryNodeTriangulate",
+        "mesh": {
+          "vertices": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              3.0,
+              0.0,
+              0.3
+            ],
+            [
+              3.0,
+              1.0,
+              0.4
+            ],
+            [
+              1.2,
+              1.0,
+              0.22
+            ],
+            [
+              1.2,
+              2.4,
+              0.36
+            ],
+            [
+              0.0,
+              2.4,
+              0.24
+            ]
+          ],
+          "edges": [],
+          "faces": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          ],
+          "attributes": [
+            {
+              "name": "face_value",
+              "domain": "FACE",
+              "values": {
+                "Int": [
+                  16777223
+                ]
+              }
+            },
+            {
+              "name": "corner_value",
+              "domain": "CORNER",
+              "values": {
+                "Float": [
+                  0.0,
+                  1.0,
+                  2.0,
+                  3.0,
+                  4.0,
+                  5.0
+                ]
+              }
+            }
+          ]
+        },
+        "sockets": {
+          "Quad Method": {
+            "Text": "Fixed"
+          },
+          "N-gon Method": {
+            "Text": "Beauty"
+          }
+        },
+        "queries": []
+      },
+      "rust": {
+        "attributes": {
+          "corner_value": [
+            "CORNER",
+            {
+              "Float": [
+                4.0,
+                5.0,
+                0.0,
+                0.0,
+                1.0,
+                2.0,
+                3.0,
+                4.0,
+                0.0,
+                0.0,
+                2.0,
+                3.0
+              ]
+            }
+          ],
+          "face_value": [
+            "FACE",
+            {
+              "Int": [
+                16777223,
+                16777223,
+                16777223,
+                16777223
+              ]
+            }
+          ]
+        },
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "faces": [
+          [
+            4,
+            5,
+            0
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            3,
+            4,
+            0
+          ],
+          [
+            0,
+            2,
+            3
+          ]
+        ],
+        "verts": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            3.0,
+            0.0,
+            0.3
+          ],
+          [
+            3.0,
+            1.0,
+            0.4
+          ],
+          [
+            1.2,
+            1.0,
+            0.22
+          ],
+          [
+            1.2,
+            2.4,
+            0.36
+          ],
+          [
+            0.0,
+            2.4,
+            0.24
+          ]
+        ]
+      },
+      "blender": {
+        "verts": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            3.0,
+            0.0,
+            0.30000001192092896
+          ],
+          [
+            3.0,
+            1.0,
+            0.4000000059604645
+          ],
+          [
+            1.2000000476837158,
+            1.0,
+            0.2199999988079071
+          ],
+          [
+            1.2000000476837158,
+            2.4000000953674316,
+            0.36000001430511475
+          ],
+          [
+            0.0,
+            2.4000000953674316,
+            0.23999999463558197
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "faces": [
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            3,
+            4,
+            5
+          ],
+          [
+            0,
+            3,
+            5
+          ]
+        ],
+        "attributes": {
+          "face_value": [
+            "FACE",
+            {
+              "Int": [
+                16777223,
+                16777223,
+                16777223,
+                16777223
+              ]
+            }
+          ],
+          "corner_value": [
+            "CORNER",
+            {
+              "Float": [
+                0.0,
+                1.0,
+                3.0,
+                1.0,
+                2.0,
+                3.0,
+                3.0,
+                4.0,
+                5.0,
+                0.0,
+                3.0,
+                5.0
+              ]
+            }
+          ]
+        }
+      },
+      "max_abs_error": 1.811981249488781e-07,
+      "tolerance": 2e-06,
+      "status": "QUALITY_COMPARISON",
+      "passed": true,
+      "limits": "Projected triangulation quality, preserved winding and attributes; not identical internal diagonals."
+    },
+    "ngon.Clip.True": {
+      "bl_idname": "GeometryNodeTriangulate",
+      "parameters": {
+        "name": "ngon.Clip.True",
+        "node": "GeometryNodeTriangulate",
+        "mesh": {
+          "vertices": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              3.0,
+              0.0,
+              0.3
+            ],
+            [
+              3.0,
+              1.0,
+              0.4
+            ],
+            [
+              1.2,
+              1.0,
+              0.22
+            ],
+            [
+              1.2,
+              2.4,
+              0.36
+            ],
+            [
+              0.0,
+              2.4,
+              0.24
+            ]
+          ],
+          "edges": [],
+          "faces": [
+            [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ]
+          ],
+          "attributes": [
+            {
+              "name": "face_value",
+              "domain": "FACE",
+              "values": {
+                "Int": [
+                  16777223
+                ]
+              }
+            },
+            {
+              "name": "corner_value",
+              "domain": "CORNER",
+              "values": {
+                "Float": [
+                  5.0,
+                  4.0,
+                  3.0,
+                  2.0,
+                  1.0,
+                  0.0
+                ]
+              }
+            }
+          ]
+        },
+        "sockets": {
+          "Quad Method": {
+            "Text": "Fixed"
+          },
+          "N-gon Method": {
+            "Text": "Clip"
+          }
+        },
+        "queries": []
+      },
+      "rust": {
+        "attributes": {
+          "corner_value": [
+            "CORNER",
+            {
+              "Float": [
+                0.0,
+                5.0,
+                4.0,
+                0.0,
+                4.0,
+                3.0,
+                0.0,
+                3.0,
+                2.0,
+                2.0,
+                1.0,
+                0.0
+              ]
+            }
+          ],
+          "face_value": [
+            "FACE",
+            {
+              "Int": [
+                16777223,
+                16777223,
+                16777223,
+                16777223
+              ]
+            }
+          ]
+        },
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "faces": [
+          [
+            0,
+            5,
+            4
+          ],
+          [
+            0,
+            4,
+            3
+          ],
+          [
+            0,
+            3,
+            2
+          ],
+          [
+            2,
+            1,
+            0
+          ]
+        ],
+        "verts": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            3.0,
+            0.0,
+            0.3
+          ],
+          [
+            3.0,
+            1.0,
+            0.4
+          ],
+          [
+            1.2,
+            1.0,
+            0.22
+          ],
+          [
+            1.2,
+            2.4,
+            0.36
+          ],
+          [
+            0.0,
+            2.4,
+            0.24
+          ]
+        ]
+      },
+      "blender": {
+        "verts": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            3.0,
+            0.0,
+            0.30000001192092896
+          ],
+          [
+            3.0,
+            1.0,
+            0.4000000059604645
+          ],
+          [
+            1.2000000476837158,
+            1.0,
+            0.2199999988079071
+          ],
+          [
+            1.2000000476837158,
+            2.4000000953674316,
+            0.36000001430511475
+          ],
+          [
+            0.0,
+            2.4000000953674316,
+            0.23999999463558197
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            5
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "faces": [
+          [
+            0,
+            5,
+            4
+          ],
+          [
+            3,
+            2,
+            1
+          ],
+          [
+            0,
+            4,
+            3
+          ],
+          [
+            3,
+            1,
+            0
+          ]
+        ],
+        "attributes": {
+          "face_value": [
+            "FACE",
+            {
+              "Int": [
+                16777223,
+                16777223,
+                16777223,
+                16777223
+              ]
+            }
+          ],
+          "corner_value": [
+            "CORNER",
+            {
+              "Float": [
+                0.0,
+                5.0,
+                4.0,
+                3.0,
+                2.0,
+                1.0,
+                0.0,
+                4.0,
+                3.0,
+                3.0,
+                1.0,
+                0.0
+              ]
+            }
+          ]
+        }
+      },
+      "max_abs_error": 1.811981249488781e-07,
+      "tolerance": 2e-06,
+      "status": "QUALITY_COMPARISON",
+      "passed": true,
+      "limits": "Projected triangulation quality, preserved winding and attributes; not identical internal diagonals."
+    },
+    "ngon.Beauty.True": {
+      "bl_idname": "GeometryNodeTriangulate",
+      "parameters": {
+        "name": "ngon.Beauty.True",
+        "node": "GeometryNodeTriangulate",
+        "mesh": {
+          "vertices": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              3.0,
+              0.0,
+              0.3
+            ],
+            [
+              3.0,
+              1.0,
+              0.4
+            ],
+            [
+              1.2,
+              1.0,
+              0.22
+            ],
+            [
+              1.2,
+              2.4,
+              0.36
+            ],
+            [
+              0.0,
+              2.4,
+              0.24
+            ]
+          ],
+          "edges": [],
+          "faces": [
+            [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ]
+          ],
+          "attributes": [
+            {
+              "name": "face_value",
+              "domain": "FACE",
+              "values": {
+                "Int": [
+                  16777223
+                ]
+              }
+            },
+            {
+              "name": "corner_value",
+              "domain": "CORNER",
+              "values": {
+                "Float": [
+                  5.0,
+                  4.0,
+                  3.0,
+                  2.0,
+                  1.0,
+                  0.0
+                ]
+              }
+            }
+          ]
+        },
+        "sockets": {
+          "Quad Method": {
+            "Text": "Fixed"
+          },
+          "N-gon Method": {
+            "Text": "Beauty"
+          }
+        },
+        "queries": []
+      },
+      "rust": {
+        "attributes": {
+          "corner_value": [
+            "CORNER",
+            {
+              "Float": [
+                0.0,
+                5.0,
+                4.0,
+                2.0,
+                1.0,
+                0.0,
+                0.0,
+                4.0,
+                3.0,
+                3.0,
+                2.0,
+                0.0
+              ]
+            }
+          ],
+          "face_value": [
+            "FACE",
+            {
+              "Int": [
+                16777223,
+                16777223,
+                16777223,
+                16777223
+              ]
+            }
+          ]
+        },
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "faces": [
+          [
+            0,
+            5,
+            4
+          ],
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            0,
+            4,
+            3
+          ],
+          [
+            3,
+            2,
+            0
+          ]
+        ],
+        "verts": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            3.0,
+            0.0,
+            0.3
+          ],
+          [
+            3.0,
+            1.0,
+            0.4
+          ],
+          [
+            1.2,
+            1.0,
+            0.22
+          ],
+          [
+            1.2,
+            2.4,
+            0.36
+          ],
+          [
+            0.0,
+            2.4,
+            0.24
+          ]
+        ]
+      },
+      "blender": {
+        "verts": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            3.0,
+            0.0,
+            0.30000001192092896
+          ],
+          [
+            3.0,
+            1.0,
+            0.4000000059604645
+          ],
+          [
+            1.2000000476837158,
+            1.0,
+            0.2199999988079071
+          ],
+          [
+            1.2000000476837158,
+            2.4000000953674316,
+            0.36000001430511475
+          ],
+          [
+            0.0,
+            2.4000000953674316,
+            0.23999999463558197
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            5
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "faces": [
+          [
+            0,
+            5,
+            3
+          ],
+          [
+            5,
+            4,
+            3
+          ],
+          [
+            3,
+            2,
+            1
+          ],
+          [
+            3,
+            1,
+            0
+          ]
+        ],
+        "attributes": {
+          "face_value": [
+            "FACE",
+            {
+              "Int": [
+                16777223,
+                16777223,
+                16777223,
+                16777223
+              ]
+            }
+          ],
+          "corner_value": [
+            "CORNER",
+            {
+              "Float": [
+                0.0,
+                5.0,
+                3.0,
+                5.0,
+                4.0,
+                3.0,
+                3.0,
+                2.0,
+                1.0,
+                3.0,
+                1.0,
+                0.0
+              ]
+            }
+          ]
+        }
+      },
+      "max_abs_error": 1.811981249488781e-07,
+      "tolerance": 2e-06,
+      "status": "QUALITY_COMPARISON",
+      "passed": true,
+      "limits": "Projected triangulation quality, preserved winding and attributes; not identical internal diagonals."
+    },
+    "bake.before": {
+      "bl_idname": "GeometryNodeBake",
+      "parameters": {
+        "phase": "before",
+        "snapshot_sha256": "4a260ab9e3ae23b91cbee9a5b34fbbd635c9790cde860b7a4d9058a0db67d997"
+      },
+      "rust": {
+        "count": 37,
+        "verts": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0,
+            0.0
+          ]
+        ]
+      },
+      "blender": {
+        "verts": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "count": 37
+      },
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual reference disk bake/delete and blend reopen; native snapshot via serde interchange and fresh Rust process. No claim Blender .blob binary compatibility."
+    },
+    "bake.baked": {
+      "bl_idname": "GeometryNodeBake",
+      "parameters": {
+        "phase": "baked",
+        "snapshot_sha256": "4a260ab9e3ae23b91cbee9a5b34fbbd635c9790cde860b7a4d9058a0db67d997"
+      },
+      "rust": {
+        "count": 37,
+        "verts": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0,
+            0.0
+          ]
+        ]
+      },
+      "blender": {
+        "verts": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "count": 37
+      },
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual reference disk bake/delete and blend reopen; native snapshot via serde interchange and fresh Rust process. No claim Blender .blob binary compatibility."
+    },
+    "bake.changed": {
+      "bl_idname": "GeometryNodeBake",
+      "parameters": {
+        "phase": "changed",
+        "snapshot_sha256": "4a260ab9e3ae23b91cbee9a5b34fbbd635c9790cde860b7a4d9058a0db67d997"
+      },
+      "rust": {
+        "count": 37,
+        "verts": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0,
+            0.0
+          ]
+        ]
+      },
+      "blender": {
+        "verts": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "count": 37
+      },
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual reference disk bake/delete and blend reopen; native snapshot via serde interchange and fresh Rust process. No claim Blender .blob binary compatibility."
+    },
+    "bake.reopened": {
+      "bl_idname": "GeometryNodeBake",
+      "parameters": {
+        "phase": "reopened",
+        "snapshot_sha256": "4a260ab9e3ae23b91cbee9a5b34fbbd635c9790cde860b7a4d9058a0db67d997"
+      },
+      "rust": {
+        "count": 37,
+        "verts": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0,
+            0.0
+          ]
+        ]
+      },
+      "blender": {
+        "verts": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "count": 37
+      },
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual reference disk bake/delete and blend reopen; native snapshot via serde interchange and fresh Rust process. No claim Blender .blob binary compatibility."
+    },
+    "bake.deleted": {
+      "bl_idname": "GeometryNodeBake",
+      "parameters": {
+        "phase": "deleted",
+        "snapshot_sha256": "4a260ab9e3ae23b91cbee9a5b34fbbd635c9790cde860b7a4d9058a0db67d997"
+      },
+      "rust": {
+        "count": 99,
+        "verts": [
+          [
+            9.0,
+            0.0,
+            0.0
+          ],
+          [
+            10.0,
+            0.0,
+            0.0
+          ],
+          [
+            9.0,
+            1.0,
+            0.0
+          ]
+        ]
+      },
+      "blender": {
+        "verts": [
+          [
+            9.0,
+            0.0,
+            0.0
+          ],
+          [
+            10.0,
+            0.0,
+            0.0
+          ],
+          [
+            9.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "count": 99
+      },
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual reference disk bake/delete and blend reopen; native snapshot via serde interchange and fresh Rust process. No claim Blender .blob binary compatibility."
+    }
+  }
+}

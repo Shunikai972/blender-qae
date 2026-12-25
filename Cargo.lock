@@ -259,6 +259,7 @@ version = "0.1.0"
 dependencies = [
  "aether_bmesh",
  "aether_core",
+ "aether_depsgraph",
  "aether_geometry",
  "aether_math",
  "aether_modifiers",

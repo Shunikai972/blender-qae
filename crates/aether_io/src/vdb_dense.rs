@@ -598,17 +598,20 @@ mod tests {
     }
 }
 
+#[path = "codex_volumes/manta_cache.rs"]
+pub mod manta_cache;
 #[path = "codex_volumes/sparse_io.rs"]
 mod sparse_io;
-pub use sparse_io::{SparseArchiveGrid, SparseEncoding, write_sparse_archive};
+pub use sparse_io::{SparseArchiveGrid, SparseEncoding, FrustumTransform, write_sparse_archive};
 
 /// Index-space sparse tree. Each tile covers [origin, origin + side) on all axes.
 /// Absent keys resolve to the root background, including negative coordinates.
 pub struct SparseGrid<const N: usize, T = f32> {
     /// Length of the first transformed basis vector; use the matrix for anisotropic grids.
     pub voxel_size: f64,
-    /// Row-vector convention, translation in the fourth row.
+    /// Row-vector convention. If a frustum is present this is the secondary affine part only.
     pub index_to_world: [[f64;4];4],
+    pub frustum: Option<FrustumTransform>,
     /// Typed grid metadata, wire payloads in little-endian OpenVDB encoding.
     pub metadata: std::collections::BTreeMap<String,(String,Vec<u8>)>,
     pub background: [T; N],
@@ -740,13 +743,15 @@ fn sparse_values<const N: usize,T:Scalar>(
 }
 /// Bounded 5/4/3 float or vec3s decoding. Memory depends on stored leaves and tiles.
 pub fn read_sparse_grid<const N: usize>(data: &[u8], name: &str) -> Option<SparseGrid<N>> {
-    read_typed(data,name)
+    let g=read_typed(data,name)?;g.frustum.is_none().then_some(g)
 }
+/// Opt-in to nonlinear float/vec3 grids. Use position_to_world/index, never the affine field alone.
+pub fn read_sparse_mapped_grid<const N:usize>(data:&[u8],name:&str)->Option<SparseGrid<N>>{read_typed(data,name)}
 /// Read integer fields without converting to floating point (including 64-bit IDs).
-pub fn read_sparse_i32(data:&[u8],name:&str)->Option<SparseGrid<1,i32>>{read_typed(data,name)}
-pub fn read_sparse_i64(data:&[u8],name:&str)->Option<SparseGrid<1,i64>>{read_typed(data,name)}
+pub fn read_sparse_i32(data:&[u8],name:&str)->Option<SparseGrid<1,i32>>{let g=read_typed(data,name)?;g.frustum.is_none().then_some(g)}
+pub fn read_sparse_i64(data:&[u8],name:&str)->Option<SparseGrid<1,i64>>{let g=read_typed(data,name)?;g.frustum.is_none().then_some(g)}
 /// Reads bool values and active bits separately, including inactive true voxels.
-pub fn read_sparse_bool(data:&[u8],name:&str)->Option<SparseGrid<1,bool>>{read_typed(data,name)}
+pub fn read_sparse_bool(data:&[u8],name:&str)->Option<SparseGrid<1,bool>>{let g=read_typed(data,name)?;g.frustum.is_none().then_some(g)}
 fn read_typed<const N:usize,T:Scalar>(data:&[u8],name:&str)->Option<SparseGrid<N,T>>{
     if data.len() > 256 * 1024 * 1024 {
         return None;
@@ -754,13 +759,13 @@ fn read_typed<const N:usize,T:Scalar>(data:&[u8],name:&str)->Option<SparseGrid<N
     let h = parse_vdb_header(data).ok()?;
     let g = h.grids.iter().find(|g| g.name == name)?;
     if !matches!(h.file_version, 224 | 225)
-        || !g.instance_parent.is_empty()
         || !T::accepts(N,&g.grid_type)
     {
         return None;
     }
+    let body_end=if g.instance_parent.is_empty(){g.block_pos}else{g.end_pos};
     let mut r = Reader(
-        data.get(g.grid_pos as usize..g.block_pos as usize)?,
+        data.get(g.grid_pos as usize..body_end as usize)?,
         false,
         if g.grid_type.ends_with("_HalfFloat") {2} else {T::WIDTH},
     );
@@ -776,13 +781,28 @@ fn read_typed<const N:usize,T:Scalar>(data:&[u8],name:&str)->Option<SparseGrid<N
         let raw=r.field()?;
         if raw.len()>8*1024*1024 || metadata.insert(key,(ty,raw.to_vec())).is_some() {return None}
     }
-    let index_to_world = sparse_io::decode_transform(&mut r)?;
+    let (index_to_world,frustum) = sparse_io::decode_transform(&mut r)?;
     let voxel_size=index_to_world[0][..3].iter().map(|x|x*x).sum::<f64>().sqrt();
+    if !g.instance_parent.is_empty(){
+        if !r.0.is_empty(){return None}
+        // Resolve tree aliases independently from the instance's metadata/transform.
+        // Validate exact type and reject alias cycles, missing parents and excessive depth.
+        let mut source=g;let mut seen=std::collections::BTreeSet::new();
+        while !source.instance_parent.is_empty(){
+            if !seen.insert(source.name.as_str())||seen.len()>64{return None}
+            source=h.grids.iter().find(|x|x.name==source.instance_parent)?;
+            if source.grid_type!=g.grid_type{return None}
+        }
+        let mut tree=read_typed(data,&source.name)?;
+        tree.index_to_world=index_to_world;tree.frustum=frustum;tree.voxel_size=voxel_size;tree.metadata=metadata;
+        return Some(tree)
+    }
     if r.word()? != 1 {return None}
     let background = sparse_value(r.take(N * T::WIDTH)?)?;
     let mut tree = SparseGrid {
         voxel_size,
         index_to_world,
+        frustum,
         metadata,
         compression,
         background,

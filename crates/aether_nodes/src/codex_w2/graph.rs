@@ -1,0 +1,262 @@
+//! Serializable, name-addressed catalog graph with nested node groups and explicit outputs.
+//! This is an AETHER interchange contract, not an arbitrary .blend importer.
+use crate::{eval_blender_node, zones::state::mesh_cost, CatalogValue as V};
+use aether_core::AetherError;
+use serde::{Deserialize,Serialize};
+use std::collections::{BTreeMap,BTreeSet};
+
+type R<T>=Result<T,AetherError>;
+type Values=BTreeMap<String,V>;
+fn bad(msg:impl std::fmt::Display)->AetherError{AetherError::InvalidInput(format!("Catalog graph: {msg}"))}
+const WORK:usize=16_000_000;
+pub const MAX_JSON:usize=8_000_000;
+
+#[derive(Clone,Copy,Debug,Serialize,Deserialize,PartialEq,Eq)]
+pub enum Kind { Float, Int, Bool, Text, Vec3, Quat, Matrix4, Color, Geometry, Grid, Instances, Bytes, Bundle }
+impl Kind{
+    fn accepts(self,v:&V)->bool{
+        matches!((self,v),(Self::Float,V::Float(_))|(Self::Int,V::Int(_))|(Self::Bool,V::Bool(_))|
+        (Self::Text,V::Text(_))|(Self::Vec3,V::Vec3(_))|(Self::Quat,V::Quat(_))|(Self::Matrix4,V::Matrix4(_))|
+        (Self::Color,V::Color(_))|(Self::Geometry,V::Geometry(_))|(Self::Grid,V::Grid{..})|(Self::Instances,V::Instances{..})|
+        (Self::Bytes,V::Bytes(_))|(Self::Bundle,V::Bundle(_)))
+    }
+}
+#[derive(Clone,Debug,Serialize,Deserialize)]
+pub struct Wire{#[serde(default)]pub node:Option<String>,pub port:String}
+#[derive(Clone,Debug,Serialize,Deserialize)]
+#[serde(tag="source",content="value",rename_all="snake_case")]
+pub enum Binding{Literal(V),Link(Wire)}
+
+#[derive(Clone,Debug,Serialize,Deserialize)]
+pub struct OutputPort{pub kind:Kind,#[serde(default)]pub selector:Option<String>}
+#[derive(Clone,Debug,Serialize,Deserialize)]
+#[serde(tag="op",rename_all="snake_case")]
+pub enum Op{
+    Catalog{bl_idname:String,outputs:BTreeMap<String,OutputPort>},
+    Group{graph:Box<Graph>},
+    Repeat{graph:Box<Graph>,iterations:u32},
+    Foreach{graph:Box<Graph>,domain:String},
+}
+#[derive(Clone,Debug,Serialize,Deserialize)]
+pub struct GraphNode{pub id:String,pub operation:Op,pub sockets:BTreeMap<String,Binding>}
+#[derive(Clone,Debug,Serialize,Deserialize)]
+pub struct Graph{
+    pub inputs:BTreeMap<String,Kind>,
+    pub nodes:Vec<GraphNode>,
+    pub outputs:BTreeMap<String,Wire>,
+}
+
+struct Budget{remaining:usize}
+impl Budget{
+    fn spend(&mut self,c:usize)->R<()>{
+        self.remaining=self.remaining.checked_sub(c).ok_or_else(||bad("graph work budget exhausted"))?;Ok(())
+    }
+    fn value(&mut self,v:&V)->R<()>{
+        let finite=|v:&[f64]|v.iter().all(|v|v.is_finite());
+        let n=match v{
+            V::Float(x) if !x.is_finite()=>return Err(bad("non-finite float")),
+            V::Vec3(x) if !finite(x)=>return Err(bad("non-finite vector")),
+            V::Quat(x) if !finite(x)=>return Err(bad("non-finite rotation")),
+            V::Matrix4(x) if !finite(x)=>return Err(bad("non-finite matrix")),
+            V::Color(x) if !x.iter().all(|v|v.is_finite())=>return Err(bad("non-finite color")),
+            V::Geometry(m)=>mesh_cost(m)?,
+            V::Instances{mesh,locations,rotations,scales}=>{
+                if locations.len()!=rotations.len()||locations.len()!=scales.len()||locations.iter().chain(rotations).chain(scales).flatten().any(|v|!v.is_finite()){return Err(bad("invalid instances"))}
+                mesh_cost(mesh)?.saturating_add(locations.len().saturating_mul(9))
+            }
+            V::Grid{dims,voxel_size,origin,values}=>{
+                if !voxel_size.is_finite()||*voxel_size<=0.||!finite(origin)||!finite(values)||dims.iter().try_fold(1usize,|x,&v|x.checked_mul(v))!=Some(values.len()){return Err(bad("invalid grid"))}
+                values.len()
+            }
+            V::Bytes(v)=>v.len(),V::Text(s)=>s.len(),V::Bundle(m)=>m.iter().map(|(k,v)|k.len().saturating_add(v.len())).fold(0,usize::saturating_add),
+            V::InvalidInput(s)=>return Err(bad(s)),V::Drawing{..}|V::Layers(_)|V::Body(_)|V::Zone{..}=>return Err(bad("unsupported graph value")),
+            _=>1,
+        };
+        self.spend(n.max(1))
+    }
+}
+fn ports(op:&Op)->BTreeSet<&str>{match op{Op::Catalog{outputs,..}=>outputs.keys().map(String::as_str).collect(),Op::Group{graph}|Op::Repeat{graph,..}=>graph.outputs.keys().map(String::as_str).collect(),Op::Foreach{..}=>BTreeSet::from(["Geometry","Main"])}}
+impl Graph{
+    /// Import through the caller's serde codec. Enforce MAX_JSON at byte-stream
+    /// boundaries before constructing a decoder; the evaluator independently
+    /// validates the decoded graph.
+    pub fn import<'de,D:serde::Deserializer<'de>>(codec:D)->Result<Self,D::Error>{
+        Self::deserialize(codec)
+    }
+    fn output_kind(&self,name:&str,depth:usize)->Option<Kind>{
+        if depth>=16{return None}
+        let w=self.outputs.get(name)?;
+        match &w.node{
+            None=>self.inputs.get(&w.port).copied(),
+            Some(id)=>{
+                match &self.nodes.iter().find(|n|n.id==*id)?.operation{
+                    Op::Catalog{outputs,..}=>Some(outputs.get(&w.port)?.kind),
+                    Op::Group{graph}|Op::Repeat{graph,..}=>graph.output_kind(&w.port,depth+1),
+                    Op::Foreach{..}if matches!(w.port.as_str(),"Geometry"|"Main")=>Some(Kind::Geometry),
+                    _=>None,
+                }
+            }
+        }
+    }
+    pub fn evaluate(&self,inputs:&Values)->R<Values>{
+        self.run(inputs,&mut Budget{remaining:WORK},0)
+    }
+    fn run(&self,inputs:&Values,budget:&mut Budget,depth:usize)->R<Values>{
+        if depth>=16||self.nodes.len()>256||self.inputs.len()>64||self.outputs.len()>64||inputs.len()!=self.inputs.len(){return Err(bad("graph size or depth"))}
+        for (k,t) in &self.inputs{
+            let v=inputs.get(k).ok_or_else(||bad(format!("missing input {k}")))?;
+            if !t.accepts(v){return Err(bad(format!("input type mismatch: {k}")))}budget.value(v)?;
+        }
+        let mut ids=BTreeMap::new();for (i,n) in self.nodes.iter().enumerate(){
+            if n.id.is_empty()||n.sockets.len()>128||ids.insert(n.id.as_str(),i).is_some(){return Err(bad("duplicate node ID or oversized node"))}
+        }
+        let validate=|w:&Wire|->R<Option<usize>>{
+            if let Some(id)=&w.node{
+                let &i=ids.get(id.as_str()).ok_or_else(||bad("unknown link source"))?;
+                if !ports(&self.nodes[i].operation).contains(w.port.as_str()){return Err(bad("unknown source output port"))}
+                Ok(Some(i))
+            }else if self.inputs.contains_key(&w.port){Ok(None)}else{Err(bad("unknown group input"))}
+        };
+        for w in self.outputs.values(){validate(w)?;}
+        let mut waiting=vec![0usize;self.nodes.len()];let mut users=vec![Vec::<usize>::new();self.nodes.len()];
+        for (i,n) in self.nodes.iter().enumerate(){for b in n.sockets.values(){if let Binding::Link(w)=b{if let Some(j)=validate(w)?{waiting[i]+=1;users[j].push(i);}}}}
+        let mut ready:BTreeSet<_>=waiting.iter().enumerate().filter_map(|(i,&n)|(n==0).then_some(i)).collect();
+        let mut cache=BTreeMap::<String,Values>::new();
+        let resolve=|w:&Wire,cache:&BTreeMap<String,Values>|->R<V>{
+            (if let Some(id)=&w.node{cache.get(id).and_then(|o|o.get(&w.port))}else{inputs.get(&w.port)}).cloned().ok_or_else(||bad("unresolved wire"))
+        };
+        while let Some(i)=ready.pop_first(){
+            budget.spend(1)?;
+            let n=&self.nodes[i];let mut parameters=Values::new();
+            for(k,b)in &n.sockets{
+                let v=match b{Binding::Literal(v)=>v.clone(),Binding::Link(w)=>resolve(w,&cache)?};budget.value(&v)?;parameters.insert(k.clone(),v);
+            }
+            let outputs=match &n.operation{
+                Op::Group{graph}=>graph.run(&parameters,budget,depth+1)?,
+                Op::Repeat{graph,iterations}=>{
+                    if *iterations>10000||!graph.outputs.keys().eq(parameters.keys())||parameters.contains_key("Iteration"){return Err(bad("invalid repeat state schema or count"))}
+                    for(k,v)in &parameters{
+                        if !graph.inputs.get(k).is_some_and(|t|t.accepts(v)){return Err(bad("repeat input type mismatch"))}
+                        budget.value(v)?;
+                    }
+                    let mut state=parameters;
+                    for i in 0..*iterations{
+                        budget.spend(1)?;
+                        let mut step=state.clone();
+                        if graph.inputs.contains_key("Iteration"){step.insert("Iteration".into(),V::Int(i as i64));}
+                        let next=graph.run(&step,budget,depth+1)?;
+                        if next.iter().any(|(k,v)|!graph.inputs.get(k).is_some_and(|ty|ty.accepts(v))){return Err(bad("repeat state changed type"))}
+                        state=next;
+                    }
+                    state
+                },
+                Op::Foreach{graph,domain}=>{
+                    use crate::fields::mesh_fields::{foreach,Domain,Expr,Value};
+                    let mut fixed=parameters;
+                    let Some(V::Geometry(m))=fixed.remove("Geometry")else{return Err(bad("foreach needs geometry input"))};
+                    let sel=match fixed.remove("Selection"){None=>Expr::Constant(Value::Bool(true)),Some(V::Bool(v))=>Expr::Constant(Value::Bool(v)),Some(V::Text(name))=>Expr::NamedTyped(name,Value::Bool(false)),_=>return Err(bad("invalid foreach selection"))};
+                    let d=Domain::parse(domain).ok_or_else(||bad("invalid foreach domain"))?;
+                    if !matches!(d,Domain::Point|Domain::Edge|Domain::Face){return Err(bad("unsupported foreach mesh domain"))}
+                    if graph.inputs.get("Element")!=Some(&Kind::Geometry)||fixed.contains_key("Element")||fixed.contains_key("Index")||graph.outputs.len()!=1||!graph.outputs.contains_key("Geometry"){return Err(bad("foreach body schema"))}
+                    let r=foreach::run(&m,d,&sel,&[],&[],|i|{
+                        let mut p=fixed.clone();p.insert("Element".into(),V::Geometry(i.element));
+                        if graph.inputs.contains_key("Index"){p.insert("Index".into(),V::Int(i.index as i64));}
+                        let mut outputs=graph.run(&p,budget,depth+1)?;
+                        let Some(V::Geometry(g))=outputs.remove("Geometry")else{return Err(bad("foreach generated output must be geometry"))};
+                        Ok(foreach::Outputs{main:Vec::new(),generated:g})
+                    })?;
+                    budget.value(&V::Geometry(r.generated.clone()))?;
+                    Values::from([("Geometry".into(),V::Geometry(r.generated)),("Main".into(),V::Geometry(r.main))])
+                }
+                Op::Catalog{bl_idname,outputs}=>{
+                    if outputs.len()>32||outputs.is_empty(){return Err(bad("invalid catalog output schema"))}
+                    // User-owned context must explicitly provide actual data. Disallow
+                    // the historical synthetic Mesh defaults in graph import mode.
+                    if bl_idname.starts_with("GeometryNode")&&n.sockets.is_empty(){return Err(bad("geometry catalog inputs must be explicit"))}
+                    let mut out=Values::new();
+                    for (port,desc) in outputs{
+                        let mut p=parameters.clone();
+                        if let Some(s)=&desc.selector{p.insert("Output".into(),V::Text(s.clone()));}
+                        let value=eval_blender_node(bl_idname,&p).ok_or_else(||bad(format!("unsupported catalog node {bl_idname}")))?;
+                        if !desc.kind.accepts(&value){return Err(bad(format!("node {bl_idname} result does not match declared output {port}")))}
+                        budget.value(&value)?;out.insert(port.clone(),value);
+                    }
+                    out
+                }
+            };
+            cache.insert(n.id.clone(),outputs);
+            for &j in &users[i]{waiting[j]-=1;if waiting[j]==0{ready.insert(j);}}
+        }
+        if cache.len()!=self.nodes.len(){return Err(bad("cycle detected"))}
+        let mut out=Values::new();for(name,w)in &self.outputs{let v=resolve(w,&cache)?;budget.value(&v)?;out.insert(name.clone(),v);}
+        Ok(out)
+    }
+}
+
+/// Stable identity of an explicitly baked node/zone sample. The caller changes
+/// revision when a structural edit invalidates the schema. Input value changes
+/// at the same revision deliberately do not overwrite a stored bake.
+#[derive(Clone,Debug,Serialize,Deserialize,PartialEq,Eq)]
+pub struct BakeKey {
+    pub graph: String,
+    pub node: String,
+    pub revision: u64,
+    pub frame: i64,
+}
+#[derive(Clone,Debug,Serialize,Deserialize)]
+struct BakeEntry{key:BakeKey,values:Values}
+#[derive(Clone,Debug,Serialize,Deserialize)]
+pub struct BakeStore{version:u32,entries:Vec<BakeEntry>}
+impl Default for BakeStore{fn default()->Self{Self{version:1,entries:Vec::new()}}}
+impl BakeStore{
+    fn validate_key(k:&BakeKey)->R<()>{
+        if k.graph.is_empty()||k.node.is_empty()||k.graph.len()>256||k.node.len()>256{return Err(bad("invalid bake key"))}Ok(())
+    }
+    fn validate(&self)->R<()>{
+        if self.version!=1||self.entries.len()>128{return Err(bad("bake schema version or capacity"))}
+        let mut budget=Budget{remaining:WORK};
+        for(i,r)in self.entries.iter().enumerate(){
+            Self::validate_key(&r.key)?;
+            if self.entries[..i].iter().any(|e|e.key==r.key)||r.values.is_empty()||r.values.len()>64{return Err(bad("duplicate or invalid bake"))}
+            for v in r.values.values(){budget.value(v)?;}
+        }
+        Ok(())
+    }
+    /// Codec is caller-controlled, so no arbitrary file/network access.
+    pub fn import<'de,D:serde::Deserializer<'de>>(codec:D)->Result<Self,D::Error>{
+        use serde::de::Error;
+        let s=Self::deserialize(codec)?;s.validate().map_err(D::Error::custom)?;Ok(s)
+    }
+    pub fn get(&self,key:&BakeKey)->R<Option<Values>>{
+        Self::validate_key(key)?;self.validate()?;
+        Ok(self.entries.iter().find(|r|&r.key==key).map(|r|r.values.clone()))
+    }
+    /// Evaluate the graph live until the exact sample has been explicitly baked.
+    /// A hit bypasses reevaluation of the source inputs, as Blender Bake does.
+    pub fn evaluate(&self,key:&BakeKey,graph:&Graph,inputs:&Values)->R<Values>{
+        if let Some(v)=self.get(key)?{
+            if !v.keys().eq(graph.outputs.keys())||v.iter().any(|(k,v)|!graph.output_kind(k,0).is_some_and(|t|t.accepts(v))){return Err(bad("bake output schema changed; use a new revision"))}
+            Ok(v)
+        }else{graph.evaluate(inputs)}
+    }
+    /// Compute atomically before committing. A failed operation leaves previous
+    /// snapshots untouched. Re-baking the exact key replaces only that sample.
+    pub fn bake(&mut self,key:BakeKey,graph:&Graph,inputs:&Values)->R<Values>{
+        Self::validate_key(&key)?;self.validate()?;
+        let values=graph.evaluate(inputs)?;
+        let mut staged=self.clone();
+        if let Some(i)=staged.entries.iter().position(|r|r.key==key){staged.entries[i].values=values.clone();}
+        else{staged.entries.push(BakeEntry{key,values:values.clone()});}
+        staged.validate()?;*self=staged;Ok(values)
+    }
+    pub fn delete(&mut self,key:&BakeKey)->R<bool>{
+        Self::validate_key(key)?;self.validate()?;
+        let before=self.entries.len();self.entries.retain(|r|&r.key!=key);Ok(self.entries.len()!=before)
+    }
+    pub fn remove_revision(&mut self,graph:&str,node:&str,revision:u64)->R<usize>{
+        self.validate()?;
+        let old=self.entries.len();self.entries.retain(|r|r.key.graph!=graph||r.key.node!=node||r.key.revision!=revision);Ok(old-self.entries.len())
+    }
+    pub fn len(&self)->usize{self.entries.len()}
+    pub fn is_empty(&self)->bool{self.entries.is_empty()}
+}

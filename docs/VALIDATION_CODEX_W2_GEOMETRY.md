@@ -1,0 +1,84 @@
+# W2 A1 — Modélisation, attributs, cages et sculpture
+
+Référence Blender 5.2.2 LTS `d13f752e3b9c`. Inventaire atomique de départ : `mapping/codex_w2_geometry_ledger.json`. Ce lot n'édite pas les fichiers de suivi Gemini, le code GPU/rendu, les autres crates ni le dispatch MCP.
+
+## Tranche W2-1
+
+* `aether_geometry::edit_provenance` construit un mesh à partir d'une ancestry explicite point, polygon et loop. Les données continues interpolent les poids ; int/bool suivent le contributeur dominant, attribution d'un edge source par support commun aux deux sommets (type-default si arête nouvelle). Préserve plusieurs UV indépendantes par face avec coutures, groupes, couleurs, matériaux, shape keys et régions nommées. Refus explicite des tailles et domaines invalides, pas de simple nearest-neighbor où le parent topologique est connu.
+* `aether_bmesh::modal_w2` : loopcut sur l'ensemble d'une bande de quads en passant par les arêtes opposées ; fractions orientées et plusieurs cuts par arête sans T-junction. Refuse non-manifold, nonquad et strip croisés non résolus. Knife-plane produit des faces séparées et transfère les corner data ; limité à deux intersections d'un polygone. Vertex slide à rails explicites avec clamp, preview non cumulative. Ce sont des noyaux mathématiques, **pas** des gestes écran/rejeu modal complet Blender.
+* `rect_chart_w2` détecte un chart quadrangulaire rectangulaire plan à orientation et matériaux cohérents, examine les coutures UV, Euler, incidences, frontière géométrique et aire. Une seule grande plaque permet de satisfaire un nouveau budget plutôt que de conserver le plancher des plaques triangulées. Cette méthode modifie l'échantillonnage de la frontière mais non son contour. Le mode protégé des surfaces triangulées historique reste inchangé.
+* `aether_modifiers::cage_w2`: cage fermée, une seule composante, poids positifs maximum-entropie avec partition de l'unité et précision affine. Le solveur de Newton de la covariance est borné. Les points frontière utilisent les coordonnées barycentriques du triangle touché. Les points hors cage, le bind périmé ou une topologie de cage modifiée sont refusés. **Schéma indépendant**, pas la liaison harmonic de Blender. Second bind triangle-surface stocke le triangle effectivement trouvé (incluant second triangle d'un quad) et les coordonnées barycentriques complètes plus hauteur ; refuse topology mismatch. Les non-affines/surface deform Blender multivoisins restent ouverts.
+* `aether_sculpt::dyntopo_w2` : scinde les arêtes trop longues par critère de détail local avec motifs 1/2/3 arêtes, masque interpolé et attributs de provenance ; contractions locales courtes et protégées par condition de lien, non-retournement et anneaux indépendants ; limite de passages et taille. Collapse n'est pas appliqué lorsque des axes de symétrie explicites sont requis (les splits sont symétriques si l'entrée l'est). Stroke-path échantillonne à distance curviligne constante au travers du moteur de dabs existant ; annulation possible en abandonnant la preview.
+* Les APIs existantes ne sont pas supprimées afin de préserver les callers. Les nouvelles routes doivent passer les paramètres explicites, propager les erreurs et vérifier undo/cancel ; A6 a reçu les signatures, l'intégration MCP est distincte.
+
+## Sources inspectées
+
+* `source/blender/bmesh/operators/bmo_subdivide.cc`, `bmo_subdivide_edgering.cc` ; `bmo_bisect_plane.cc` (wrapper BM_mesh_bisect_plane et clear_inner/outer) ; `source/blender/editors/transform/transform_mode_vert_slide.cc` (projection région et choix de direction par pointeur; l'entrée explicite native ne prétend pas simuler cette UI).
+* `source/blender/modifiers/intern/MOD_meshdeform.cc`, `MOD_surfacedeform.cc` ; la liaison harmonic, les cellules de grille dynamique et les paires de targets sont distinctes de notre moteur de coordonnées positives.
+* QuadriFlow `extern/quadriflow/`, opérateur `object_remesh.cc` au checkpoint R3.
+* Sculpture : moteur de dabs du projet, et contexte réel Blender sculpt/dyntopo. Le test background qui passe en mode SCULPT puis appelle dynamic_topology_toggle/detail_flood_fill provoque une violation d'accès Blender lui-même, exit 3221225477. Il est lancé dans un processus isolé à part ; ni l'échec ni le contexte requis ne deviennent des succès de parité.
+
+## Quad partiels d'origine : caractérisation réelle des graines
+
+`tests/differential/verify_codex_w2_geometry_seed_probe.py`, rapport `mapping/codex_w2_geometry_seed_probe.json`. Quatre graines (0,1,7,23), mêmes paramètres et formes source. Le native n'est pas utilisé pour ces mesures.
+
+| Entrée | Cible | Comptages Blender par graine | Composantes/Euler |
+|---|---:|---|---|
+| UV sphere | 249 | 212, 203, 200, 242 | 1/2 |
+| Concave | 96 | 80, 80, 85, 80 | 1/1 |
+| XYZ asymétrique | 255 | 288, 384, 288, 320 | 8/16 tous, contre source 1/2 |
+
+Le problème de séparation XYZ dans l'oracle, et le comportement de budget indicatif, sont reproductibles ; ne pas chercher à reproduire une rupture topologique pour verdir une comparaison. Les résultats restent PARTIAL lorsque le seuil de 10% ou l'invariant topologique de référence n'est pas satisfait. L'objectif de forme du tore et le budget Suzanne restent des divergences à résoudre.
+
+## Reproduction et résultat vérifié W2-1
+
+Bootstrap PowerShell AETHER, `--target-dir target/codex_w2_geometry`, jobs=2, debug tests=0.
+
+```powershell
+cargo test --offline --target-dir target/codex_w2_geometry -p aether_geometry -p aether_bmesh -p aether_modifiers -p aether_sculpt --lib --tests
+python tests/differential/verify_codex_w2_geometry.py
+python tests/differential/verify_codex_w2_geometry_quad.py
+python tests/differential/verify_codex_w2_geometry_seed_probe.py
+```
+
+Le test A/B optionnel utilise `--compare-existing` pour faire tourner l'ancien exécutable de target/codex_quad sur la même entrée et référence avant le lien de W2. Les preuves archivées comparent bien les deux binaires sur les mêmes fixtures. Ne pas reconstruire l'ancien binaire si on veut conserver sa provenance.
+
+**44/44 tests Rust** : 9 BMesh, 22 geometry, 8 modifiers, 5 sculpt. Tous les exemples ont été exécutés. Banc `mapping/codex_w2_geometry_modal_cage_detail.json` :
+
+| Cas | Statut | Erreur absolue max (données float non arrondies) | Périmètre |
+|---|---|---:|---|
+| loopcut | NUMERICAL_MATCH | 3,97364298e-8 | bande quad ouverte, 2 coupes ; POINT float et UV |
+| knife | NUMERICAL_MATCH | 1,19209287e-9 | bisect_plane, découpe effective en 8 faces ; POINT et UV |
+| slide_kernel | NUMERICAL_MATCH | 0 | interpolation de rail explicite vs bmesh.utils.edge_split ; modal lui-même non prouvé |
+| meshdeform | NUMERICAL_MATCH | 1,59048962e-6 | vrai bind MeshDeform, precision=5, 3 points et cage cubique, déformation affine ; solveur indépendant |
+| detail_split | NUMERICAL_MATCH | 0 | vraies subdivisions BMesh suivies de triangulation Blender, 7 triangles ; masque interpolé |
+| detail_split_raw | PARTIAL | positions identiques | Le premier banc exact a échoué : Blender BMesh brut 6 faces dont un quad contre 7 triangles natifs ; résultat brut et premier échec conservés. Une triangulation Blender distincte donne l'exercice comparable, sans modifier la tolérance. |
+| dyntopo_context | CONTEXT_REQUIRED | n/a | Blender headless exit 3221225477 ; next test nécessite un viewport/sculpt context réel. Pas de relance en boucle ni d'équivalence PBVH déclarée. |
+
+Le tri par position arrondie n'est qu'une clé de correspondance. Les erreurs rapportées sont calculées sur les valeurs flottantes d'origine ; tolérances, topologies et attributs de référence également inspectés. Les résultats ne valident pas tout le modal ou tous les types de cages.
+
+**Quad, 12 fixtures réelles appariées R3 vs W2** : 7 QUALITY_COMPARISON, 5 PARTIAL, 0 FAILED. Nouveau chart planaire : UV/poids cible 121 passe de 186 à 121 quads, aspect moyen 5,25 à 1, erreur poids 2,7093e-8, les deux UV sont conservées ; grille ouverte cible 175 passe de 186 à 169, aspect 5,25 à 1. Les autres dix sorties natives gardent leurs mesures géométriques. Les 5 PARTIAL restent : tore (3 normales opposées diagnostiquées), Suzanne (712/450), XYZ (référence disjointe, erreur de budget ; natif 248/255 et miroir exact), UV sphere/concave (référence hors tolérance budget). Les 4 graines documentent ces divergences de référence sans toucher aux seuils.
+
+Étapes suivantes : réduction diagonale de maillage tout-quad avec condition de lien et contrôles topologiques ; optimisation du tore sans inversion ou perte de qualité ; multires contrôlé par niveau et attrs ; cages non affines, chaînes et surface-normales ; BMesh exact non-manifold/booleans. La compilation de leurs nouvelles sources doit être coordonnée avec les agents dépendants. Les fonctions modales historiques MCP n'ont pas encore toutes été remplacées ; aucun succès de routage n'est revendiqué par A1.
+
+## W2-2 — Multires hiérarchique, chaînes, surface et expérience diagonale
+
+`aether_modifiers::multires_w2` conserve une base et des résidus par niveau de contrôle Catmull-Clark ; les edits d'un niveau inférieur se propagent sans écraser les résidus stockés plus haut. Attributs POINT linéaires, UV interpolés séparément sur chaque face, edges/regions d'après ancestry. La topologie est vérifiée à chaque edit. L'édition de la surface affichée résout les stencils de limite par CGLS (opérateur sparse et son adjoint) et ne valide que lorsque le résidu avant commit est sous tolérance. Ce stockage objet-espace n'est pas le stockage grille tangent-space CCG/PBVH de Blender. Le premier Richardson n'a pas convergé à 1e-10 ; la nouvelle méthode atteint le seuil sans changer sa valeur et le test unitaire l'impose.
+
+Le stack checked enchaîne les ModifierSpec exécutés, enregistre les disabled et détecte la rupture d'identité dès que la connectivité change. Pas de prétention d'identité cage exacte après une modification topologique.
+
+**48/48 Rust** = 44 historiques W2-1 + 4 multires W2-2 (contrôle hiérarchie et préservation de résidu, UV/attrs et coutures, ordre/disabled de stack, convergence surface). `tests/differential/verify_codex_w2_geometry_multires.py` / `mapping/codex_w2_geometry_multires.json` :
+
+| Blender réellement invoqué | Statut | Erreur absolue maximale sur positions originales |
+|---|---|---:|
+| level1 | NUMERICAL_MATCH | 1.78813934e-07 |
+| level2 | NUMERICAL_MATCH | 1.78813934e-07 |
+| reshape | NUMERICAL_MATCH | 1.78814427e-07 |
+| stack | NUMERICAL_MATCH | 2.81863742e-07 |
+| surface | NUMERICAL_MATCH | 1.43051148e-07 |
+
+Multires niveaux 1 et 2 : cube Catmull-Clark; Blender reshape sur point le plus haut (+0,08), vrai modifier appliqué en headless. Stack : Array 2 avec offset 3, Subsurf explicitement désactivé puis Smooth 0,2 ×2. Surface : surface deform réellement bind sur plane quad et translation (incluant projection sur la seconde moitié du quad). Ces cas ne couvrent pas encore crease, sculpt multigrilles arbitraire, import MDisps, surfaces non affines ni tous les états cage du viewport.
+
+**Expérience diagonale rejetée et restaurée.** `mapping/codex_w2_geometry_quad_second.json` archive les 12 paires, le hash/module source complet expérimental et la décision : contraction par paires de sommets opposés sur quads, condition de lien commune, 712→666 quads Suzanne pour 450, mais augmentation Hausdorff source→mesh de 0,0744 et mesh→source de 0,0572, +0,205 aspect moyen, -0,111 volume. Les autres cas inchangés. Le gain de densité ne justifie pas la dégradation. Activation supprimée et 48 tests après restauration. Les 5 PARTIAL du résultat W2-1 sont toujours les limites production.
+
+À traiter : garde BSP historique (arrêt explicite plutôt que perte de fragments à profondeur>48), nonmanifold exact/repair, champ/quad qualité du tore et budget Suzanne, cages non affines, sculpt modal/PBVH et attrs plus étendues.

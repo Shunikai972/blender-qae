@@ -1,6 +1,8 @@
 #![forbid(unsafe_code)]
 //! Audio PCM buffer, WAV encode/decode, and per-frame RMS/lip-sync envelope extractor.
 
+pub mod pcm_w2;
+
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

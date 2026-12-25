@@ -438,7 +438,7 @@ pub fn export_skinned_fbx_binary(
     armature: &aether_rigging::Armature,
     weights: &aether_rigging::SkinWeights,
 ) -> Vec<u8> {
-    write_skin(mesh_name, mesh, armature, weights, None, &[])
+    write_skin(mesh_name, mesh, armature, weights, None, &[],None)
 }
 
 /// Animate a LimbNode in parent-local coordinates (absolute translations and XYZ degrees, 24 fps).
@@ -490,6 +490,50 @@ pub struct MorphTrack<'a>{pub shape:&'a str,pub keys:&'a [(f64,f64)]}
 pub fn export_fbx_rig_motion(mesh_name:&str,mesh:&Mesh,armature:&aether_rigging::Armature,
     weights:&aether_rigging::SkinWeights,tracks:&[BoneTrsTrack<'_>],axes:&[([f64;3],[f64;3])],
     morphs:&[MorphTrack<'_>])->Result<Vec<u8>,aether_core::AetherError>{
+    export_rig_impl(mesh_name,mesh,armature,weights,tracks,axes,morphs,None)
+}
+use crate::usda::advanced::{JointTrs,RigSamples,Matrix,world_matrices};
+struct OrientedBind{local:JointTrs,euler:[f64;3],bind:Matrix,inverse_bind:Matrix}
+fn euler_xyz(q:JointTrs)->Result<[f64;3],aether_core::AetherError>{
+    let r=JointTrs{scale:[1.;3],..q}.matrix()?;
+    let sy=(-r[2][0]).clamp(-1.,1.);
+    let y=sy.asin();
+    let (x,z)=if sy.abs()<1.-1e-12{(r[2][1].atan2(r[2][2]),r[1][0].atan2(r[0][0]))}
+    else{((-r[1][2]).atan2(r[1][1]),0.)};
+    Ok([x.to_degrees(),y.to_degrees(),z.to_degrees()])
+}
+fn flatten_matrix(m:Matrix)->[f64;16]{std::array::from_fn(|k|m[k%4][k/4])}
+/// Serialize arbitrary parent-local rigid rest orientations, normalized skin and authored absolute TRS keys.
+/// FBX keys use euler XYZ; rotation interpolation between sampled keys is Euler, not quaternion slerp.
+/// The mesh bind space is the common armature coordinate space (geometry transform = identity).
+pub fn export_fbx_oriented_rig_motion(mesh_name:&str,mesh:&Mesh,armature:&aether_rigging::Armature,
+    weights:&aether_rigging::SkinWeights,samples:&RigSamples)->Result<Vec<u8>,aether_core::AetherError>{
+    let bad=||aether_core::AetherError::InvalidInput("Invalid oriented FBX rig inputs".into());
+    let n=armature.bones.len();let harmonize=|mut a:[f64;3],b:[f64;3]|{
+        for j in 0..3{a[j]+=360.*((b[j]-a[j])/360.).round();}a};
+    if samples.rest.len()!=n||samples.frames.is_empty()||samples.rest.iter().any(|r|r.scale!=[1.;3])
+        ||samples.frames.windows(2).any(|p|p[0].frame>=p[1].frame)
+        ||samples.frames.iter().any(|f|f.joints.len()!=n||f.blend_weights.len()!=mesh.shape_keys.len()){return Err(bad());}
+    let world=world_matrices(armature,&samples.rest.iter().map(|r|r.matrix()).collect::<Result<Vec<_>,_>>()?)?;
+    let mut rest=Vec::with_capacity(n);
+    let mut trans=vec![vec![];n];let mut rotations=vec![vec![];n];let mut scales=vec![vec![];n];
+    for (i,&r) in samples.rest.iter().enumerate(){
+        let inverse=aether_math::Mat4{m:world[i]}.inverse_affine().ok_or_else(bad)?.m;
+        rest.push(OrientedBind{local:r,euler:euler_xyz(r)?,bind:world[i],inverse_bind:inverse});
+        let mut last=rest[i].euler;
+        for f in &samples.frames{let j=f.joints[i];j.matrix()?;
+            let a=harmonize(euler_xyz(j)?,last);last=a;
+            trans[i].push((f64::from(f.frame),j.translation));rotations[i].push((f64::from(f.frame),a));scales[i].push((f64::from(f.frame),j.scale));
+        }
+    }
+    let tracks=(0..n).map(|i|BoneTrsTrack{bone:&armature.bones[i].name,translations:&trans[i],rotations:&rotations[i],scales:&scales[i]}).collect::<Vec<_>>();
+    let morphs=(0..mesh.shape_keys.len()).map(|i|samples.frames.iter().map(|f|(f64::from(f.frame),f64::from(f.blend_weights[i]))).collect::<Vec<_>>()).collect::<Vec<_>>();
+    let morph_tracks=morphs.iter().zip(&mesh.shape_keys).map(|(keys,shape)|MorphTrack{shape:&shape.name,keys}).collect::<Vec<_>>();
+    export_rig_impl(mesh_name,mesh,armature,weights,&tracks,&[],&morph_tracks,Some(&rest))
+}
+fn export_rig_impl(mesh_name:&str,mesh:&Mesh,armature:&aether_rigging::Armature,
+    weights:&aether_rigging::SkinWeights,tracks:&[BoneTrsTrack<'_>],axes:&[([f64;3],[f64;3])],
+    morphs:&[MorphTrack<'_>],rest:Option<&[OrientedBind]>)->Result<Vec<u8>,aether_core::AetherError>{
     let bad=||aether_core::AetherError::InvalidInput("Unknown or duplicate bone, or invalid FBX keys".into());
     if (tracks.is_empty() && morphs.is_empty()) || (!axes.is_empty() && axes.len()!=armature.bones.len())
         || axes.iter().any(|(a,b)|a.iter().chain(b).any(|x|!x.is_finite()))
@@ -530,7 +574,7 @@ pub fn export_fbx_rig_motion(mesh_name:&str,mesh:&Mesh,armature:&aether_rigging:
     }
     rig_layers::validate(mesh)?;
     let weights=crate::usda::advanced::normalized_skin(weights,armature.bones.len(),mesh.vertices.len())?;
-    Ok(write_skin(mesh_name,mesh,armature,&weights,Some((&targets,&channels)),axes))
+    Ok(write_skin(mesh_name,mesh,armature,&weights,Some((&targets,&channels)),axes,rest))
 }
 
 fn write_skin(
@@ -540,6 +584,7 @@ fn write_skin(
     weights: &aether_rigging::SkinWeights,
     animation: Option<(&[i64], &[Channel<'_>])>,
     axes:&[([f64;3],[f64;3])],
+    rest:Option<&[OrientedBind]>,
 ) -> Vec<u8> {
     let fps = 24.0;
     let end = animation.into_iter().flat_map(|(_, channels)| channels)
@@ -561,7 +606,7 @@ fn write_skin(
             write_node(p, "P", &[FbxProp::Str("UpAxis"), FbxProp::Str("int"), FbxProp::Str("Integer"), FbxProp::Str(""), FbxProp::I32(2)], false, |_| {});
             write_node(p, "P", &[FbxProp::Str("UpAxisSign"), FbxProp::Str("int"), FbxProp::Str("Integer"), FbxProp::Str(""), FbxProp::I32(1)], false, |_| {});
             write_node(p, "P", &[FbxProp::Str("FrontAxis"), FbxProp::Str("int"), FbxProp::Str("Integer"), FbxProp::Str(""), FbxProp::I32(1)], false, |_| {});
-            write_node(p, "P", &[FbxProp::Str("FrontAxisSign"), FbxProp::Str("int"), FbxProp::Str("Integer"), FbxProp::Str(""), FbxProp::I32(1)], false, |_| {});
+            write_node(p, "P", &[FbxProp::Str("FrontAxisSign"), FbxProp::Str("int"), FbxProp::Str("Integer"), FbxProp::Str(""), FbxProp::I32(if rest.is_some(){-1}else{1})], false, |_| {});
             write_node(p, "P", &[FbxProp::Str("CoordAxis"), FbxProp::Str("int"), FbxProp::Str("Integer"), FbxProp::Str(""), FbxProp::I32(0)], false, |_| {});
             write_node(p, "P", &[FbxProp::Str("CoordAxisSign"), FbxProp::Str("int"), FbxProp::Str("Integer"), FbxProp::Str(""), FbxProp::I32(1)], false, |_| {});
             write_node(p, "P", &[FbxProp::Str("UnitScaleFactor"), FbxProp::Str("double"), FbxProp::Str("Number"), FbxProp::Str(""), FbxProp::F64(100.0)], false, |_| {});
@@ -668,6 +713,8 @@ fn write_skin(
                 b.head_rest[1] - parent_head[1],
                 b.head_rest[2] - parent_head[2],
             ];
+            let bind=rest.map(|r|&r[bi]);
+            let rel=bind.map_or(rel,|b|b.local.translation);
             let ba_name = fbx_name(&b.name, "NodeAttribute");
             write_node(o, "NodeAttribute", &[FbxProp::I64(bone_attr_id), FbxProp::RawStr(&ba_name), FbxProp::Str("LimbNode")], true, |na| {
                 write_node(na, "TypeFlags", &[FbxProp::Str("Skeleton")], false, |_| {});
@@ -676,6 +723,11 @@ fn write_skin(
             write_node(o, "Model", &[FbxProp::I64(bone_model_id), FbxProp::RawStr(&bm_name), FbxProp::Str("LimbNode")], true, |bm| {
                 write_node(bm, "Version", &[FbxProp::I32(232)], false, |_| {});
                 write_node(bm, "Properties70", &[], true, |p70| {
+                    if let Some(bind)=bind{
+                        write_node(p70,"P",&[FbxProp::Str("InheritType"),FbxProp::Str("enum"),FbxProp::Str(""),FbxProp::Str(""),FbxProp::I32(1)],false,|_|{});
+                        write_node(p70,"P",&[FbxProp::Str("Lcl Rotation"),FbxProp::Str("Lcl Rotation"),FbxProp::Str(""),FbxProp::Str("A"),
+                            FbxProp::F64(bind.euler[0]),FbxProp::F64(bind.euler[1]),FbxProp::F64(bind.euler[2])],false,|_|{});
+                    }
                     if let Some(&(pre,post))=axes.get(bi){
                         write_node(p70,"P",&[FbxProp::Str("RotationActive"),FbxProp::Str("bool"),FbxProp::Str(""),FbxProp::Str(""),FbxProp::I32(1)],false,|_|{});
                         for (name,[x,y,z]) in [("PreRotation",pre),("PostRotation",post)]{
@@ -723,6 +775,8 @@ fn write_skin(
                 0.0, 0.0, 1.0, 0.0,
                 b.head_rest[0], b.head_rest[1], b.head_rest[2], 1.0,
             ];
+            let mesh_to_bone=bind.map_or(mesh_to_bone,|b|flatten_matrix(b.inverse_bind));
+            let link_mat=bind.map_or(link_mat,|b|flatten_matrix(b.bind));
             let c_name = fbx_name(&b.name, "SubDeformer");
             write_node(o, "Deformer", &[FbxProp::I64(cluster_id), FbxProp::RawStr(&c_name), FbxProp::Str("Cluster")], true, |c| {
                 write_node(c, "Version", &[FbxProp::I32(100)], false, |_| {});

@@ -3,6 +3,8 @@
 //! Tracks `Transform`, `Geometry`, `Modifiers`, `Rig`, `Animation`, `Material` components
 //! and propagates invalidation strictly along dependent edges in topological order.
 
+pub mod evaluation;
+
 use aether_core::AetherError;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
@@ -36,7 +38,7 @@ impl Depsgraph {
     pub fn add_node(&mut self, key: DegNodeKey) {
         self.nodes.insert(key.clone());
         self.eval_versions.entry(key.clone()).or_insert(0);
-        self.dirty.insert(key);
+        self.tag_dirty(&key);
     }
 
     /// Record that `dependent` depends on `dependency` (`dependency -> dependent`).
@@ -51,20 +53,14 @@ impl Depsgraph {
         if !self.nodes.contains(root) {
             return 0;
         }
-        let mut q = VecDeque::new();
-        let mut count = 0usize;
-        if self.dirty.insert(root.clone()) {
-            count += 1;
-        }
-        q.push_back(root.clone());
-        while let Some(cur) = q.pop_front() {
-            if let Some(deps) = self.edges.get(&cur) {
-                for nxt in deps {
-                    if self.dirty.insert(nxt.clone()) {
-                        count += 1;
-                        q.push_back(nxt.clone());
-                    }
-                }
+        let mut q=VecDeque::from([root.clone()]);
+        let mut seen=BTreeSet::new();
+        let mut count=0;
+        while let Some(cur)=q.pop_front(){
+            if !seen.insert(cur.clone()){continue}
+            if self.dirty.insert(cur.clone()){count+=1;}
+            if let Some(deps)=self.edges.get(&cur){
+                q.extend(deps.iter().cloned());
             }
         }
         count
@@ -105,6 +101,9 @@ impl Depsgraph {
 
     pub fn mark_evaluated(&mut self) -> Result<Vec<DegNodeKey>, AetherError> {
         let order = self.dirty_eval_order()?;
+        if order.iter().any(|k|self.eval_versions.get(k)==Some(&u64::MAX)){
+            return Err(AetherError::InvalidInput("Depsgraph evaluation version exhausted".into()))
+        }
         for k in &order {
             *self.eval_versions.entry(k.clone()).or_insert(0) += 1;
             self.dirty.remove(k);
@@ -116,6 +115,20 @@ impl Depsgraph {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn dirty_traversal_through_preexisting_dirty_node() {
+        let k=|name:&str|DegNodeKey{object_name:name.into(),component:DegComponent::Geometry};
+        let (a,b,c)=(k("a"),k("b"),k("c"));
+        let mut g=Depsgraph::default();g.add_relation(a.clone(),b.clone());g.add_relation(b.clone(),c.clone());
+        g.mark_evaluated().unwrap();
+        // Direct tagging in a serialized or imported graph may already mark b.
+        g.dirty.insert(b.clone());
+        assert_eq!(g.tag_dirty(&a),2);
+        assert!(g.dirty.contains(&c));
+        g.mark_evaluated().unwrap();
+        g.add_node(b.clone());assert_eq!(g.dirty_eval_order().unwrap(),vec![b,c]);
+    }
 
     #[test]
     fn dirty_propagation_respects_order_and_skips_clean_branches() {

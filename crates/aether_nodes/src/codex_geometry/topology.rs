@@ -18,7 +18,12 @@ fn tri(m:&Mesh,params:&BTreeMap<String,V>)->Result<Mesh,&'static str>{
             srcs.push(i);loops.extend_from_slice(corners);
         };
         if !selected(i)?||f.vertices.len()==3 {push(&(0..f.vertices.len()).collect::<Vec<_>>());continue}
-        if f.vertices.len()!=4{return Err("explicit quad triangulation currently supports selected triangles and quads")}
+        if f.vertices.len()!=4{
+            let beauty=match params.get("N-gon Method"){None=>true,Some(V::Text(name))if name.eq_ignore_ascii_case("Beauty")=>true,Some(V::Text(name))if name.eq_ignore_ascii_case("Clip")||name.eq_ignore_ascii_case("Ear Clip")=>false,_=>return Err("unknown n-gon method")};
+            let points=f.vertices.iter().map(|&i|Vec3::from_array(m.vertices[i as usize])).collect::<Vec<_>>();
+            for indices in crate::w2_ngon::triangulate(&points,beauty)? {push(&indices);}
+            continue;
+        }
         let v:[Vec3;4]=std::array::from_fn(|j|Vec3::from_array(m.vertices[f.vertices[j] as usize]));
         let d02=v[0].distance_sq(v[2]);let d13=v[1].distance_sq(v[3]);
         let fixed=match method.as_str(){"FIXED"=>true,"FIXED_ALTERNATE"|"ALTERNATE"=>false,"SHORTEST_DIAGONAL"|"SHORT_EDGE"=>d02<d13,

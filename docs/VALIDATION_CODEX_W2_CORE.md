@@ -1,0 +1,62 @@
+# AETHER Codex W2 - data engine (A2)
+
+Reference: Blender 5.2.2 LTS `d13f752e3b9c4f8c261cda552b1021f8bcc0382c`. Scope: `aether_core`, `aether_depsgraph`, `aether_scene`, `aether_rna`, `aether_python`, `aether_semantics`, math only if necessary. No modifications to DNA, nodes, render, MCP or Gemini files. Native Rust only, `forbid(unsafe_code)`. Blender Python only as an explicit reference harness.
+
+## Tranche 1: evaluated graph, actual frame data
+
+- Stable ID keys, validated DAG, deterministic levels, parallel bounded workers, dirty descendant invalidation, immutable Arc snapshots, failed frame cannot publish partial results, removed data snapshots may be retained by prior clients.
+- `FrameRuntime`, `FrameOptions` explicit parent inverse, linear keyed object transform, world Copy Location constraint, source/modified/world mesh COW, shared MeshId consistency, nested collection instances with offsets, cycle/missing dependency checks. No change to legacy SceneObject world-eval signature. Explicit integration by MCP per A6.
+- Verified native example `codex_w2_frame`: **51/51 real Blender cases over 795 values**, max absolute residual `1.22135e-6`, fixed tolerances `2e-5 + 5e-6 * abs(reference)`. Includes six frame evaluations (fractional and reverse/repeat), parent-chain with nonuniform scale, nonidentity inverse, Copy Location invert/mask/offset/influence, Array modifier, nested collection instance and shared mesh mutation. Native invariants verify clean branches kept Arc identity, failed cycle and recursive instance frame preserved previous scene snapshot, deletion did not kill a client-held snapshot. These are native tests, not numerical claims about Blender's internal task scheduler.
+- `Scene` stable-ID transaction diff now detects same-size vertex/face/attribute edits, same-count modifier changes, renames, parent/material/collection changes, scene frame and semantics. Add checked parenting, source data duplication, shared edits, single-user split, checked deletion, immutable selector pruning, finite transform validation. Tests of these new methods prepared separately, not yet linked at this checkpoint.
+
+## Tranche 2: RNA, restricted script runtime, i18n and data kernels
+
+- `RnaRuntime<T>` explicit getter/setter/update bindings, typed value validation, inherited metadata, readonly gating, numeric clamp to Blender hard limits and binary32; staged batch mutation with update events. A6 integrating concrete MCP bindings; generic callback test alone is not full object RNA equivalence.
+- `BpyRuntime<T>` strict compiled callback registry, explicit capability allowlist, default disabled. Script and typed plan limits, full preauthorization, atomic edit rollback; no CPython, system commands or arbitrary code. Host callback must not perform external side effects. User request for refused features does not enable arbitrary script/shell execution.
+- Gettext `.mo`: retain metadata and plural translations, validate header/version/terminators, parse bounded C-style plural expressions with short-circuit and overflow checks. Locale 10-catalog reference prepared; real Blender catalog files have header expressions but no plural entries for examined languages, so mark message-form selection separately from catalog lookup.
+- Lattice tensor-product BKE deformation: four interpolation bases, U-fastest grid, arbitrary affine target/lattice transform, boundary clamp, singleton axis, modifier and control-point weighting. Blender 8-case oracle prepared and actually generated; native example not yet linked at this checkpoint.
+- CDF parser strict or per-row diagnostics with version/UUID/path normalization (matches source), optional simple name, UUID-preserving subtree moves/removes. Duplicate-path preference and reload semantics remain partial until tested against upstream tests.
+
+## Reproduction
+
+PowerShell, A2 designated target, maximum two jobs and linker coordination.
+
+`cargo test --offline --target-dir target/codex_w2_core -p aether_core -p aether_python -p aether_rna -p aether_depsgraph -p aether_scene -p aether_semantics --lib -- --nocapture` : 22 passed, 0 failed on tranche 1/2 source.
+
+`cargo build --offline --target-dir target/codex_w2_core -p aether_scene --example codex_w2_frame`
+
+`python tests/differential/verify_codex_w2_core.py --built` : 51/51.
+
+`mapping/codex_w2_core_frame_report.json` records actual numeric expected/native outputs and all cases. `mapping/codex_w2_core_ledger.json` records the enumerated lane behavior gaps. Do not equate any of these scoped proofs with complete Blender parity.
+
+## Open tasks at this checkpoint
+
+- Link and exercise new lattice, locale, CDF and datablock tests.
+- Concrete RNA scene/MCP integration via A6 and independent entrypoint replay.
+- BKE metaball density + reference surface quality (work staged, not yet compiled), Speaker/MovieClip metadata (work staged, no playback/decoder), atomic hierarchy-aware spatial semantics, broader asset CDF service and preview gallery.
+- Full Blender dependency graph operations, animated constraint/rig/action integration with A5, nested arbitrary scene/instances, clip decoding/tracking, full RNA hooks, sandboxed add-on execution (not arbitrary by default), font shaping/UI context remain unproven.
+
+## Tranche 3 / R2 checkpoint — validated and failed cases retained
+
+- **29/29 Rust tests**: 23 unit tests + 6 dedicated integration tests covering same-count mesh/modifier changes, stable IDs/shared source lifetimes, failed transaction rollback/undo/redo, actual upstream CDF fixture, duplicate-path first-loaded catalog service, parent-aware clearance, scene persistence atomic replace and bounded checked load. Source compatibility wrapper `AssetCatalogService` avoids changing `AssetCatalog` public struct literals.
+- Frame graph replay: **51/51**, 795 values, 1.22135e-6 max absolute.
+- Lattice: **8/8** real Blender cases, 216 scalar coordinate comparisons; maximum absolute 6.8154000066e-7, fixed 3e-6 tolerance. Four interpolation types, mixed, inverse weights, control point weights, singleton grid axis. See `mapping/codex_w2_core_lattice_report.json`.
+- Speaker metadata: **24/24** actual Blender RNA defaults and clamp assignments. Native explicit sound-reference registry and clip frame/source mapping assertions passed; no actual playback, decoded source verification, MovieClip tracking or proxy/render validation. See `mapping/codex_w2_core_media_report.json`.
+- GNU gettext: **44/44 exact groups**, 715 values (11 x 65), ten .mo catalogs installed by Blender and one synthetic plural/context fixture. Oracle Python GNUTranslations over actual catalog files, not a Blender GUI translation run. See `mapping/codex_w2_core_locale_report.json`.
+- RNA concrete A6 bindings: **5/5 exact** actual MCP `rna.bound_get`/`rna.bound_set_batch` vs Blender, Object transforms and binary32, Bevel width/segments, frame integer/subframe; reported under A6 only `mapping/codex_w2_rna_mcp_parity_report.json`. No claim execution of all 76,856 RNA properties.
+- Metaball R2 **3/6 quality**, failures explicitly retained `mapping/codex_w2_core_metaball_report_R2_diagnostics.json`: Cube rejected by grid budget, ellipsoid/family native field residual >0.006 despite manifold and good volume/bounds. Native/Blender topology deliberately not identical. R3 patch prepared with mathematically conservative tighter positive-element bound, unchanged spacing/budget, actual edge-root bisection. Do not mark as passing before replay.
+- The 23 lib tests include bounded multiline parser/comments/quoted literals, capability-gated compiled native script runtime and rollback. Default disabled; no arbitrary Python/OS/network. Additional callback panic recovery tests staged for next link.
+
+Reproduce the additional examples and benches with designated target:
+
+`cargo test --offline --target-dir target/codex_w2_core -p aether_scene --test codex_w2_datablocks`
+
+`cargo build --offline --target-dir target/codex_w2_core -p aether_scene --example codex_w2_frame --example codex_w2_lattice --example codex_w2_metaball --example codex_w2_media -p aether_core --example codex_w2_locale`
+
+`python tests/differential/verify_codex_w2_core_lattice.py`
+
+`python tests/differential/verify_codex_w2_core_media.py`
+
+`python tests/differential/verify_codex_w2_core_locale.py`
+
+`python tests/differential/verify_codex_w2_core_metaball.py` (R2 red, next run after R3 link).

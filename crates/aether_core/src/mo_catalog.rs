@@ -1,6 +1,7 @@
 //! Pure-Rust GNU Gettext `.mo` binary catalog loader (`source/blender/blentranslation`).
 use crate::AetherError;
 use std::collections::BTreeMap;
+use crate::plural::PluralRule;
 
 #[derive(Debug, Clone, Default)]
 pub struct MoCatalog {
@@ -24,6 +25,7 @@ impl MoCatalog {
             let s: [u8; 4] = bytes.get(off..off + 4).ok_or_else(bad)?.try_into().unwrap();
             Ok((if le { u32::from_le_bytes(s) } else { u32::from_be_bytes(s) }) as usize)
         };
+        if ru32(4)? >> 16 != 0 {return Err(bad())}
         let n = ru32(8)?;
         let orig_tbl = ru32(12)?;
         let trans_tbl = ru32(16)?;
@@ -40,9 +42,8 @@ impl MoCatalog {
             let ts = bytes.get(to..to.checked_add(tl).ok_or_else(bad)?).ok_or_else(bad)?;
             let k = std::str::from_utf8(os).map_err(|_| bad())?;
             let v = std::str::from_utf8(ts).map_err(|_| bad())?;
-            if !k.is_empty() {
-                messages.insert(k.to_owned(), v.to_owned());
-            }
+            if bytes.get(oo+ol)!=Some(&0)||bytes.get(to+tl)!=Some(&0){return Err(bad())}
+            if messages.insert(k.to_owned(), v.to_owned()).is_some(){return Err(bad())}
         }
         Ok(Self { messages })
     }
@@ -51,6 +52,19 @@ impl MoCatalog {
         self.messages.get(msgid).map(String::as_str).unwrap_or(msgid)
     }
 
+    /// GNU plural selection using the catalog's own Plural-Forms header.
+    /// No executable interpolation or host scripting is involved.
+    pub fn translate_plural<'a>(&'a self, context:Option<&str>,singular:&'a str,plural:&'a str,n:u64)->Result<&'a str,AetherError>{
+        let key = match context {
+            Some(ctx)=>format!("{ctx}\x04{singular}\0{plural}"),
+            None=>format!("{singular}\0{plural}"),
+        };
+        let Some(messages)=self.messages.get(&key) else {return Ok(if n==1{singular}else{plural})};
+        let header=self.messages.get("").map(String::as_str).unwrap_or("");
+        let rule=PluralRule::from_header(header)?;
+        let index=rule.index(n)?;
+        messages.split('\0').nth(index).ok_or_else(||AetherError::ParseError("Missing .mo plural translation".into()))
+    }
     pub fn translate_ctx<'a>(&'a self, ctx: &str, msgid: &'a str) -> &'a str {
         let key = format!("{ctx}\x04{msgid}");
         self.messages

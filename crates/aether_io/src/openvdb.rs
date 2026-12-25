@@ -100,7 +100,10 @@ pub fn parse_vdb_header(data: &[u8]) -> Result<VdbHeader, AetherError> {
         let grid_pos=u64word(&mut p).ok_or_else(invalid)?;
         let block_pos=u64word(&mut p).ok_or_else(invalid)?;
         let end_pos=u64word(&mut p).ok_or_else(invalid)?;
-        if grid_pos < p as u64 || block_pos<grid_pos || end_pos<block_pos || end_pos>data.len() as u64{return Err(invalid())}
+        if grid_pos < p as u64 || end_pos<grid_pos || end_pos>data.len() as u64 ||
+            (instance_parent.is_empty()&&(block_pos<grid_pos||end_pos<block_pos)) ||
+            (!instance_parent.is_empty()&&block_pos!=0) ||
+            grids.iter().any(|g:&VdbGridDescriptor|g.name==name){return Err(invalid())}
         grids.push(VdbGridDescriptor{name,grid_type,instance_parent,grid_pos,block_pos,end_pos});
         p=end_pos as usize;
     }

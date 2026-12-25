@@ -7,6 +7,11 @@
 //! - Versioned simulation cache & numerical validation (NaN/Inf/explosion checks).
 
 pub mod advanced;
+pub mod continuous;
+pub mod xpbd;
+pub mod checkpoint;
+pub mod particles;
+pub mod rigid3d;
 pub use advanced::{
     add_cloth_bending_constraints, resolve_cloth_self_collision, step_rigid_world_ccd,
     ContactManifold, RigidStepReport,
@@ -44,7 +49,7 @@ impl ForceField {
             ForceField::Radial { center, strength } => {
                 let r = pos - Vec3::from_array(center);
                 let d2 = r.length_sq().max(0.05);
-                r.normalize() * (strength / d2)
+                r.try_normalize().unwrap_or(Vec3::ZERO) * (strength / d2)
             }
         }
     }

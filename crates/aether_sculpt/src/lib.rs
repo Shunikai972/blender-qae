@@ -2,6 +2,7 @@
 //! Pure-Rust sculpting brush engine (`Draw`, `Inflate`, `Smooth`, `Grab`, `Mask`, `Flatten`)
 //! with falloff curves, symmetry axes (`X`/`Y`/`Z`), and mask weights.
 
+pub mod dyntopo_w2;
 use aether_geometry::Mesh;
 use aether_math::Vec3;
 use serde::{Deserialize, Serialize};

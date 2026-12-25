@@ -1,4 +1,6 @@
-//! Blosc1 LZ4/Zstandard blocks with byte or bit shuffle.
+//! Blosc1 and bounded extended Blosc2 LZ4/Zlib/Zstandard blocks.
+#[path = "codex_volumes/blosc2.rs"]
+mod extended;
 use crate::usdc::lz4_decompress_block;
 use aether_core::AetherError;
 
@@ -6,7 +8,7 @@ const BLOSC_DOSHUFFLE: u8 = 0x01;
 const BLOSC_MEMCPYED: u8 = 0x02;
 const BLOSC_BITSHUFFLE: u8 = 0x04;
 const BLOSC_DO_LZ4: u8 = 0x20;
-const BLOSC_ZLIB: u8 = 0x40;
+const BLOSC_ZLIB: u8 = 0x60;
 const BLOSC_ZSTD: u8 = 0x80;
 const BLOSC_CODEC_MASK: u8 = 0xE0;
 
@@ -57,6 +59,7 @@ pub fn blosc_decompress(src: &[u8], max_out: usize) -> Result<Vec<u8>, AetherErr
     if src.len() < 16 {
         return Err(AetherError::ParseError("Blosc header too short".into()));
     }
+    if matches!(src[0],3|4|5)&&src[2]&5==5{return extended::decompress_extended(src,max_out)}
     let flags = src[2];
     let typesize = src[3] as usize;
     let nbytes = u32::from_le_bytes(src[4..8].try_into().unwrap()) as usize;

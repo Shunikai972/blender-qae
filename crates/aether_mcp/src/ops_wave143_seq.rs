@@ -23,6 +23,12 @@ pub struct SeqState {
     pub retiming_visible: bool,
     pub retiming_keys: BTreeMap<String, Vec<i32>>,
     pub selected_strips: BTreeSet<String>,
+    #[serde(default)]
+    pub selected_left_handles: BTreeSet<String>,
+    #[serde(default)]
+    pub selected_right_handles: BTreeSet<String>,
+    #[serde(skip)]
+    pub w2_history: crate::ops_codex_w2_timeline::TimelineHistory,
     pub frame_range: (i32, i32),
     pub text_edit_mode: bool,
     pub text_content: String,

@@ -2,6 +2,7 @@
 //! This is an independent solver, not the QuadriFlow field optimizer.
 mod cut;
 mod reduce;
+mod rect_chart_w2;
 mod matching;
 mod transition;
 mod field;
@@ -282,7 +283,8 @@ fn quad_solve(input: &Mesh, opt: QuadOptions,sym:[bool;3]) -> Result<Mesh> {
     let base_count=if input.faces.iter().all(|f|f.vertices.len()==4){input.faces.len()}else{input.faces.iter().map(|f|f.vertices.len()).sum()};
     let reduced;
     let original=input;
-    let input=if base_count>opt.target_faces && input.faces.len()>1{
+    let rectangular=(!sym.contains(&true)&&base_count>opt.target_faces).then(||rect_chart_w2::chart(input)).flatten();
+    let input=if let Some(chart)=rectangular.as_ref(){chart}else if base_count>opt.target_faces && input.faces.len()>1{
         let coarse=reduce::reduce(input,opt,((opt.target_faces+1)/3).max(1),sym)?;
         let base=3*coarse.faces.len();
         // For difficult budgets try conforming, local parity transitions; preserve

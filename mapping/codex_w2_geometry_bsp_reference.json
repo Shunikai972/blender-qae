@@ -1,0 +1,172 @@
+{
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "duration_seconds": 2.905999999959022,
+  "status": "QUALITY_COMPARISON",
+  "description": "Real Exact Boolean reference. Open/hole-tolerant does not yet imply native equivalence.",
+  "cases": {
+    "overlap_UNION": {
+      "vertices": 20,
+      "edges": 30,
+      "faces": 12,
+      "euler": 2,
+      "edge_incidences": {
+        "2": 30
+      },
+      "volume": 11.660000140368938,
+      "area": 32.014999866485596
+    },
+    "overlap_INTERSECT": {
+      "vertices": 8,
+      "edges": 12,
+      "faces": 6,
+      "euler": 2,
+      "edge_incidences": {
+        "2": 12
+      },
+      "volume": 4.340000098049641,
+      "area": 15.985000610351562
+    },
+    "overlap_DIFFERENCE": {
+      "vertices": 14,
+      "edges": 21,
+      "faces": 9,
+      "euler": 2,
+      "edge_incidences": {
+        "2": 21
+      },
+      "volume": 3.659999901950359,
+      "area": 24.00000011920929
+    },
+    "touching_UNION": {
+      "vertices": 12,
+      "edges": 20,
+      "faces": 10,
+      "euler": 2,
+      "edge_incidences": {
+        "2": 20
+      },
+      "volume": 16.0,
+      "area": 40.0
+    },
+    "touching_INTERSECT": {
+      "vertices": 0,
+      "edges": 0,
+      "faces": 0,
+      "euler": 0,
+      "edge_incidences": {},
+      "volume": 0.0,
+      "area": 0
+    },
+    "touching_DIFFERENCE": {
+      "vertices": 9,
+      "edges": 14,
+      "faces": 7,
+      "euler": 2,
+      "edge_incidences": {
+        "2": 14
+      },
+      "volume": 7.999999999999999,
+      "area": 24.0
+    },
+    "disjoint_UNION": {
+      "vertices": 16,
+      "edges": 24,
+      "faces": 12,
+      "euler": 4,
+      "edge_incidences": {
+        "2": 24
+      },
+      "volume": 16.0,
+      "area": 48.0
+    },
+    "disjoint_INTERSECT": {
+      "vertices": 0,
+      "edges": 0,
+      "faces": 0,
+      "euler": 0,
+      "edge_incidences": {},
+      "volume": 0.0,
+      "area": 0
+    },
+    "disjoint_DIFFERENCE": {
+      "vertices": 8,
+      "edges": 12,
+      "faces": 6,
+      "euler": 2,
+      "edge_incidences": {
+        "2": 12
+      },
+      "volume": 7.999999999999999,
+      "area": 24.0
+    },
+    "open_UNION": {
+      "vertices": 12,
+      "edges": 18,
+      "faces": 7,
+      "euler": 1,
+      "edge_incidences": {
+        "2": 14,
+        "1": 4
+      },
+      "volume": 3.99999988079071,
+      "area": 17.00000011920929
+    },
+    "open_INTERSECT": {
+      "vertices": 4,
+      "edges": 4,
+      "faces": 1,
+      "euler": 1,
+      "edge_incidences": {
+        "1": 4
+      },
+      "volume": 0.0,
+      "area": 4.0
+    },
+    "open_DIFFERENCE": {
+      "vertices": 8,
+      "edges": 10,
+      "faces": 2,
+      "euler": 0,
+      "edge_incidences": {
+        "1": 8,
+        "2": 2
+      },
+      "volume": 0.0,
+      "area": 5.0000001192092896
+    },
+    "dense_closed_UNION": {
+      "vertices": 53,
+      "edges": 94,
+      "faces": 43,
+      "euler": 2,
+      "edge_incidences": {
+        "2": 94
+      },
+      "volume": 8.47852206839472,
+      "area": 24.605251660570502
+    },
+    "dense_closed_INTERSECT": {
+      "vertices": 113,
+      "edges": 228,
+      "faces": 117,
+      "euler": 2,
+      "edge_incidences": {
+        "2": 228
+      },
+      "volume": 3.4480738812659912,
+      "area": 11.561435939744115
+    },
+    "dense_closed_DIFFERENCE": {
+      "vertices": 41,
+      "edges": 72,
+      "faces": 33,
+      "euler": 2,
+      "edge_incidences": {
+        "2": 72
+      },
+      "volume": 0.47852182997614007,
+      "area": 4.701936891302466
+    }
+  }
+}

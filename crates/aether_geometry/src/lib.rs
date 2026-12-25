@@ -8,6 +8,7 @@
 //! - Aether Geometry IR & safe declarative query language (zero arbitrary code execution)
 
 pub mod analytical;
+pub mod edit_provenance;
 pub mod ir;
 pub mod isurface;
 pub mod quad_remesh;

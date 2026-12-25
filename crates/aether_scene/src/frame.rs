@@ -1,0 +1,220 @@
+//! Explicit frame evaluation for object-space parenting, shared mesh datablocks,
+//! linear transform tracks, world-space Copy Location and nested collection instances.
+//! Never mutates the editable Scene. A successful frame publishes immutable COW data.
+use crate::Scene;
+use aether_core::{AetherError,MeshId,ObjectId};
+use aether_depsgraph::evaluation::EvaluationGraph;
+use aether_geometry::Mesh;
+use aether_math::{Mat4,Transform,Vec3};
+use serde::{Deserialize,Serialize};
+use std::collections::{BTreeMap,BTreeSet};
+use std::sync::Arc;
+fn bad(s:impl Into<String>)->AetherError { AetherError::InvalidInput(s.into()) }
+
+#[derive(Debug,Clone,Copy,PartialEq,Eq,PartialOrd,Ord)]
+pub enum FrameKey { Source(MeshId), Local(ObjectId), Matrix(ObjectId), World(ObjectId) }
+#[derive(Debug)]
+enum Value { Mesh(Arc<Mesh>), Matrix(Mat4) }
+
+#[derive(Debug,Clone,Copy,Serialize,Deserialize)]
+pub struct TransformKey { pub frame:f64,pub transform:Transform }
+
+#[derive(Debug,Clone,Copy,Serialize,Deserialize)]
+pub struct CopyLocation {
+    pub target:ObjectId, pub axes:[bool;3], pub invert:[bool;3],
+    pub use_offset:bool, pub influence:f64,
+}
+
+/// Members are explicit object IDs in the source collection. The instance offset
+/// is subtracted before applying the instancer's world transform.
+#[derive(Debug,Clone,Serialize,Deserialize)]
+pub struct CollectionInstance {
+    pub members:Vec<ObjectId>,
+    pub offset:[f64;3],
+}
+
+#[derive(Debug,Clone,Default,Serialize,Deserialize)]
+pub struct FrameOptions {
+    pub parent_inverse:BTreeMap<ObjectId,Mat4>,
+    pub tracks:BTreeMap<ObjectId,Vec<TransformKey>>,
+    pub copy_location:BTreeMap<ObjectId,Vec<CopyLocation>>,
+    pub collections:BTreeMap<ObjectId,CollectionInstance>,
+    pub root_instancers:Vec<ObjectId>,
+}
+
+#[derive(Debug,Clone)]
+pub struct EvaluatedInstance {
+    pub path:Vec<ObjectId>,
+    pub object:ObjectId,
+    pub matrix:Mat4,
+}
+
+#[derive(Default)]
+pub struct FrameRuntime {
+    graph:EvaluationGraph<FrameKey,Value>,
+    signatures:BTreeMap<FrameKey,Vec<u8>>,
+    instances:Vec<EvaluatedInstance>,
+    frame:Option<f64>,
+}
+
+fn finite_mat(m:&Mat4)->bool {m.m.iter().flatten().all(|v|v.is_finite())}
+fn finite_transform(t:&Transform)->bool {
+    t.location.iter().chain(&t.rotation_euler).chain(&t.scale).all(|v|v.is_finite())
+}
+fn encode(v:&impl Serialize)->Result<Vec<u8>,AetherError> {
+    serde_json::to_vec(v).map_err(|e|bad(e.to_string()))
+}
+
+fn sample_track(keys:&[TransformKey],t:f64)->Result<Option<Transform>,AetherError> {
+    if keys.iter().any(|k|!k.frame.is_finite()||!finite_transform(&k.transform))
+        || keys.windows(2).any(|k|k[0].frame>=k[1].frame) {
+        return Err(bad("Transform keys must be finite and strictly increasing"));
+    }
+    let Some(first)=keys.first() else { return Ok(None) };
+    let last=keys.last().unwrap();
+    if t<=first.frame {return Ok(Some(first.transform))}
+    if t>=last.frame {return Ok(Some(last.transform))}
+    let upper=keys.partition_point(|k| k.frame<t);
+    let (a,b)=(&keys[upper-1],&keys[upper]);
+    let u=(t-a.frame)/(b.frame-a.frame);
+    let lerp=|x:[f64;3],y:[f64;3]|std::array::from_fn(|i|x[i]+(y[i]-x[i])*u);
+    Ok(Some(Transform{
+        location:lerp(a.transform.location,b.transform.location),
+        rotation_euler:lerp(a.transform.rotation_euler,b.transform.rotation_euler),
+        scale:lerp(a.transform.scale,b.transform.scale),
+    }))
+}
+impl FrameRuntime {
+    pub fn frame(&self)->Option<f64>{self.frame}
+    pub fn version(&self,k:FrameKey)->Option<u64>{self.graph.version(&k)}
+    pub fn local_mesh(&self,id:ObjectId)->Option<&Arc<Mesh>> {mesh(self.graph.get(&FrameKey::Local(id))?)}
+    pub fn source_mesh(&self,id:MeshId)->Option<&Arc<Mesh>> {mesh(self.graph.get(&FrameKey::Source(id))?)}
+    pub fn world_mesh(&self,id:ObjectId)->Option<&Arc<Mesh>> {mesh(self.graph.get(&FrameKey::World(id))?)}
+    pub fn matrix(&self,id:ObjectId)->Option<Mat4> {matrix(self.graph.get(&FrameKey::Matrix(id))?)}
+    pub fn instances(&self)->&[EvaluatedInstance] {&self.instances}
+
+    /// Reconcile public editable scene inputs, including direct field mutations that
+    /// did not bump revision. COW clean branches keep pointer identity. A failed
+    /// topology, evaluation or instance expansion publishes nothing.
+    pub fn evaluate(&mut self, scene:&Scene, options:&FrameOptions,workers:usize)->Result<Vec<FrameKey>,AetherError> {
+        if !scene.frame.is_finite() {return Err(bad("Non-finite scene frame"))}
+        for id in options.parent_inverse.keys().chain(options.tracks.keys()).chain(options.copy_location.keys())
+            .chain(options.collections.keys()).chain(options.root_instancers.iter()) {
+            if !scene.objects.contains_key(id) {return Err(bad(format!("Missing option object {}",id.0)))}
+        }
+        let mut topology:BTreeMap<FrameKey,BTreeSet<FrameKey>>=BTreeMap::new();
+        let mut signatures=BTreeMap::new();
+        let mut sources=BTreeMap::new();
+        let mut transforms=BTreeMap::new();
+        for (&id,obj) in &scene.objects {
+            if id!=obj.id || obj.source_mesh.vertices.iter().flatten().any(|v|!v.is_finite()) || !finite_transform(&obj.transform) {
+                return Err(bad("Invalid source object"));
+            }
+            let source_key=FrameKey::Source(obj.mesh_id);
+            let sig=encode(&obj.source_mesh)?;
+            if let Some(old)=signatures.insert(source_key,sig.clone()) {
+                if old!=sig {return Err(bad("Shared mesh ID has conflicting editable data"))}
+            }
+            sources.insert(obj.mesh_id,&obj.source_mesh);
+            topology.insert(source_key,BTreeSet::new());
+            topology.insert(FrameKey::Local(id),BTreeSet::from([source_key]));
+            signatures.insert(FrameKey::Local(id),encode(&obj.modifiers)?);
+            let t=sample_track(options.tracks.get(&id).map(Vec::as_slice).unwrap_or_default(),scene.frame)?.unwrap_or(obj.transform);
+            if !finite_transform(&t) {return Err(bad("Non-finite sampled transform"))}
+            transforms.insert(id,t.to_matrix());
+            let pinv=options.parent_inverse.get(&id).copied().unwrap_or(Mat4::IDENTITY);
+            if !finite_mat(&pinv) {return Err(bad("Invalid parent inverse matrix"))}
+            let constraints=options.copy_location.get(&id).map(Vec::as_slice).unwrap_or_default();
+            if constraints.iter().any(|c|!c.influence.is_finite() || !(0.0..=1.0).contains(&c.influence)) {
+                return Err(bad("Invalid Copy Location influence"))
+            }
+            let mut ds=BTreeSet::new();
+            if let Some(parent)=obj.parent {ds.insert(FrameKey::Matrix(parent));}
+            ds.extend(constraints.iter().map(|c|FrameKey::Matrix(c.target)));
+            topology.insert(FrameKey::Matrix(id),ds);
+            signatures.insert(FrameKey::Matrix(id),encode(&(t,pinv,obj.parent,constraints))?);
+            topology.insert(FrameKey::World(id), BTreeSet::from([FrameKey::Matrix(id),FrameKey::Local(id)]));
+        }
+        let mut stage=self.graph.clone();
+        stage.replace_topology(topology)?;
+        for (k,v) in &signatures {
+            if self.signatures.get(k)!=Some(v) {stage.invalidate(k);}
+        }
+        let done=stage.evaluate(workers,|key,deps|{
+            let get_mesh=|k|deps.get(&k).and_then(|v|mesh(v)).ok_or_else(||bad("Expected mesh dependency"));
+            let get_matrix=|k|deps.get(&k).and_then(|v|matrix(v)).ok_or_else(||bad("Expected transform dependency"));
+            Ok(match *key {
+                FrameKey::Source(id)=>Value::Mesh(Arc::new(sources[&id].clone())),
+                FrameKey::Local(id)=>{
+                    let obj=&scene.objects[&id];
+                    let mut current=get_mesh(FrameKey::Source(obj.mesh_id))?.clone();
+                    for entry in obj.modifiers.iter().filter(|m|m.enabled) {
+                        current=Arc::new(entry.spec.evaluate(&current).0);
+                    }
+                    Value::Mesh(current)
+                }
+                FrameKey::Matrix(id)=>{
+                    let mut m=transforms[&id];
+                    if let Some(p)=scene.objects[&id].parent {
+                        let pinv=options.parent_inverse.get(&id).copied().unwrap_or(Mat4::IDENTITY);
+                        m=get_matrix(FrameKey::Matrix(p))?.mul_mat(pinv).mul_mat(m);
+                    }
+                    for c in options.copy_location.get(&id).into_iter().flatten() {
+                        let target=get_matrix(FrameKey::Matrix(c.target))?;
+                        for i in 0..3 {
+                            if c.axes[i] {
+                                let v=target.m[i][3]*if c.invert[i] {-1.0} else {1.0};
+                                let old=m.m[i][3];
+                                let wanted=v+if c.use_offset {old} else {0.0};
+                                m.m[i][3]=old+(wanted-old)*c.influence;
+                            }
+                        }
+                    }
+                    if !finite_mat(&m){return Err(bad("Nonfinite evaluated matrix"))}
+                    Value::Matrix(m)
+                }
+                FrameKey::World(id)=>{
+                    let m=get_matrix(FrameKey::Matrix(id))?;
+                    let out=get_mesh(FrameKey::Local(id))?.transformed(m);
+                    if out.vertices.iter().flatten().any(|v|!v.is_finite()){return Err(bad("Nonfinite evaluated mesh"))}
+                    Value::Mesh(Arc::new(out))
+                }
+            })
+        })?;
+        let mut instances=Vec::new();
+        let mut roots=BTreeSet::new();
+        for &root in &options.root_instancers {
+            if !roots.insert(root) {return Err(bad("Duplicate root instancer"))}
+            let m=stage.get(&FrameKey::Matrix(root)).and_then(|v|matrix(v)).ok_or_else(||bad("Undefined instancer transform"))?;
+            expand(root,m,&stage,options,&mut vec![root],&mut instances)?;
+        }
+        self.graph=stage;
+        self.signatures=signatures;
+        self.instances=instances;
+        self.frame=Some(scene.frame);
+        Ok(done)
+    }
+}
+
+fn mesh(v:&Value)->Option<&Arc<Mesh>> {if let Value::Mesh(m)=v {Some(m)} else {None}}
+fn matrix(v:&Value)->Option<Mat4> {if let Value::Matrix(m)=v {Some(*m)} else {None}}
+fn expand(
+    owner:ObjectId,world:Mat4,stage:&EvaluationGraph<FrameKey,Value>,options:&FrameOptions,
+    path:&mut Vec<ObjectId>,out:&mut Vec<EvaluatedInstance>
+)->Result<(),AetherError>{
+    if path.len()>64 {return Err(bad("Instance nesting exceeds 64"))}
+    let collection=options.collections.get(&owner).ok_or_else(||bad("Missing explicit collection instance"))?;
+    if collection.offset.iter().any(|v|!v.is_finite()){return Err(bad("Non-finite collection offset"))}
+    let base=world.mul_mat(Mat4::from_translation(-Vec3::from_array(collection.offset)));
+    let mut seen=BTreeSet::new();
+    for &member in &collection.members {
+        if !seen.insert(member) || path.contains(&member) {return Err(bad("Duplicate or recursive instance member"))}
+        let m=base.mul_mat(stage.get(&FrameKey::Matrix(member)).and_then(|v|matrix(v)).ok_or_else(||bad("Missing instance member"))?);
+        if !finite_mat(&m)||out.len()>=100_000{return Err(bad("Invalid or excessive instance output"))}
+        path.push(member);
+        out.push(EvaluatedInstance{path:path.clone(),object:member,matrix:m});
+        if options.collections.contains_key(&member) {expand(member,m,stage,options,path,out)?;}
+        path.pop();
+    }
+    Ok(())
+}

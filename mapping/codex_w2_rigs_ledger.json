@@ -1,0 +1,293 @@
+{
+  "scope": "Codex W2 Agent 5",
+  "version": "Blender 5.2.2 d13f752e3b9c",
+  "basis": "182600aac2d125239d8029b599d26f445d6458b5",
+  "scope_info": "One atomic behavior group per entry; expanded concrete fixtures in dedicated per-tranche report. W1 prior evidence never counted as new W2.",
+  "cases": [
+    {
+      "id": "fbx.ext_rig5",
+      "feature": "FBX foreign oriented rig: skin + weights",
+      "evidence": "Prior W1 synthetic 2 bone only, true 5 bone Blender fixture available; W2 probe implemented.",
+      "acceptance": "Actual authored Blender binary reimport, 5 frames, all vertex and weight rows agree.",
+      "status": "NUMERICAL_MATCH",
+      "local_evidence": "Report W2 FBX R1, author Blender five orientation bones, four influences, 5 dates: max world vertex 2.361052588994994e-7; exact complete weights. Does not certify all FBX files."
+    },
+    {
+      "id": "fbx.oriented_export",
+      "feature": "FBX rigid orientation export bind matrices",
+      "evidence": "Old translation-only bind, new export preserves parent-local quaternion rest and composed inverse bind.",
+      "acceptance": "Both native matrices/vertices and actual Blender interpreted animated vertex positions.",
+      "status": "NUMERICAL_MATCH",
+      "local_evidence": "R2 real Blender import fixed previous Z reflection by correct FrontAxisSign only in new writer. Numeric world vertex err 1.7134672569696363e-7 vs 3.4489082998159346 R1; bind matrices exact native; world matrices ~7.946e-8. Old API no axis metadata change."
+    },
+    {
+      "id": "fbx.multilayer",
+      "feature": "FBX animation layer composition",
+      "evidence": "Each layer isolated; static/evaluated stacks verified W1.",
+      "acceptance": "Read weights, blend modes, mute/solo and rotation accumulation; compare actual two-layer file authored independently.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "fbx.cubic_tangents",
+      "feature": "FBX cubic, user/auto/weighted tangents",
+      "evidence": "Reject unsupported flags from W1; inspect ufbx tangent attributes and exact evaluation.",
+      "acceptance": "Sample real weighted and unweighted asymmetric curves, compare ufbx Blender imported Fcurves.",
+      "status": "PARTIAL",
+      "local_evidence": "Official Blender FBX importer fbx_import_anim.cc intentionally converts UFBX_INTERPOLATION_CUBIC to LINEAR before building TRS curves. Source cubic behavior and Blender projection therefore require separate oracles. Exact ufbx tangent reader not yet implemented."
+    },
+    {
+      "id": "fbx.normals.smooth",
+      "feature": "FBX corner custom smooth fan normals",
+      "evidence": "W1 flat fans only.",
+      "acceptance": "Compare Blender loops across smooth shared/crease boundaries.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "fbx.blends.inbetween",
+      "feature": "FBX in-between shape keys / multi-target channels",
+      "evidence": "Reject multi-target FBX W1.",
+      "acceptance": "Compare piecewise in-between skin/morph vertex samples.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "usd.comp.inheritance",
+      "feature": "USD layer strength, sublayers and references",
+      "evidence": "W1 typed prim traversal, not complete opinions; no general resolver.",
+      "acceptance": "Actual UsdStage with inherited values, overrides, and edit strength; compare paths and values.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "usd.comp.variant",
+      "feature": "USD payloads, variantsets, instances, inherits & specializes",
+      "evidence": "Unverified selection and composition.",
+      "acceptance": "Create PXR corpus and compare active specs/prim graph.",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "usd.skel.remap",
+      "feature": "UsdSkel animation joint remapping, geom bind and skel relationships",
+      "evidence": "W1 matching arrays and 2 bindings; arbitrary topology/animated remap not proven.",
+      "acceptance": "Compare skinning transforms and evaluated mesh for permutation and geom bind.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "usd.skel.inbetween",
+      "feature": "USD BlendShape in-between / sparse indices",
+      "evidence": "W1 simple basis shape animation.",
+      "acceptance": "Compare authored PXR intermediate weight curve and sparse deltas.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "animation.fcurve.segment",
+      "feature": "FCurve exact key boundaries, handles and extrapolation",
+      "evidence": "Current constant returns preceding value on exact internal key; cubic clamps independent x but not y.",
+      "acceptance": "Actual Blender FCurve sampled at key and crossed handles; Rust equivalent.",
+      "status": "NUMERICAL_MATCH",
+      "local_evidence": "Internal constant key test exact; extended crossed handles and extrapolation max 1.9329553389013654e-6 from Blender. Other easing families not ported."
+    },
+    {
+      "id": "animation.nla.time",
+      "feature": "NLA strip local time, repeat, final endpoint, reverse/hold.",
+      "evidence": "NlaStrip evaluates only simple repeat; endpoint modulo wraps incorrectly.",
+      "acceptance": "Real Blender NLA samples at edges, overlapping tracks, repeat and reverse.",
+      "status": "NUMERICAL_MATCH",
+      "local_evidence": "Explicit scale 1.5/repeat 2; 8 times including gap/boundary + forward hold and reverse; max 3.178914393942023e-7. Transitions/meta/animated time untested."
+    },
+    {
+      "id": "animation.nla.blend",
+      "feature": "Replace/Add/Subtract/Multiply/Combine across channels; quaternion mix",
+      "evidence": "Current old evaluate_nla_vec3 does only Replace on each vector.",
+      "acceptance": "Truthful typed blend tests using Blender active action and NLA tracks.",
+      "status": "NUMERICAL_MATCH",
+      "local_evidence": "R2 adds true Blender Quaternion COMBINE sign positive/negative, noncommuting lower X and upper Z; max 5.1529946e-8. Scalar/scale max 4.3932597e-7. NLA transitions/meta/free animated strip time and other arbitrary RNA property types remain unverified."
+    },
+    {
+      "id": "animation.actions.layers",
+      "feature": "Slotted action channels, tracks, keyframe strips and transitions",
+      "evidence": "Action fcurves flat; action layers require actual runtime behavior.",
+      "acceptance": "Compare one layer/one strip with several slots and independently bound object numeric channels; a second layer and second strip must match Blender rejection. Do not equate Action.layers and NLA tracks.",
+      "status": "UNTESTED",
+      "local_evidence": "Reproduction Blender 5.2.2 factory background: creation of second ActionLayer fails RC7 with \"An Action may not have more than one layer\"; creation of second keyframe strip inside first layer fails RC7 \"A layer may not have more than one strip\". Multi-slot/channelbags valid; native multi-slot implementation and matching errors remain. Action layer blending beyond allowed one is not a feature of this target; NLA tracks are distinct."
+    },
+    {
+      "id": "rigging.constraints",
+      "feature": "Copy transforms, local/world spaces, offsets, tracking",
+      "evidence": "Existing subset ConstraintSpec; Euler TrackTo approximation.",
+      "acceptance": "Compare actual Blender matrices including negative axis and partial influence.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "rigging.ik.itasc",
+      "feature": "iTaSC solver and pole constraints, limits and multi-effector coupling",
+      "evidence": "Existing FABRIK positions only, no iTaSC.",
+      "acceptance": "Compare canonical chain result and controlled orientation/limits to genuine solver.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "rigging.drivers",
+      "feature": "Explicit safe driver arithmetic/math operators/context and errors",
+      "evidence": "Existing bounded math parser; no arbitrary script support.",
+      "acceptance": "Compare allowed drivers against Blender + invalid inputs rejected safely.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "gltf.sparse",
+      "feature": "Sparse accessors, normalized integer components, bounds",
+      "evidence": "gltf_import read_f32_vec2/3/4; sparse not read.",
+      "acceptance": "Handcraft GLB and reference Blender mesh vertex, weights/morphs incl sparse overlay.",
+      "status": "NUMERICAL_MATCH",
+      "local_evidence": "R2 hand-authored real GLB: sparse overlay on strided source + sparse-only zero base using U8/U16 indices, two sparse shape deltas, normalized UV16/8. Actual Blender imported positions exact, deltas 1.49e-8, default morph weight exact. Duplicate and out-of-range sparse indices tested and rejected."
+    },
+    {
+      "id": "gltf.multi_uv",
+      "feature": "UV0/UV1+ multiple primitive layers and material associations",
+      "evidence": "Current importer TEXCOORD_0 only.",
+      "acceptance": "Compare real Blender-authored GLB UV identity and per-corner values.",
+      "status": "EXACT_MATCH",
+      "local_evidence": "R2 actual Blender: two material primitives, two UV layers with normalized u16/u8, second layer sparse. Layer names/material and corner UV/position rows exact. Missing-layer policy and broad primitive families not fully validated."
+    },
+    {
+      "id": "gltf.extensions",
+      "feature": "KHR materials properties, quantization, tex transforms, lights and punctual",
+      "evidence": "Baseline PBR and textures only; exact support per extension to inspect.",
+      "acceptance": "Authentic GLB extension fixtures; unknown required extension rejects rather than pretending.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "dna.legacy",
+      "feature": "Legacy .blend header / SDNA versioning incl old field layouts",
+      "evidence": "Current native BlendFile parser can read schema; broad versioning not verified.",
+      "acceptance": "Real legacy fixture where supplied/license available, compare current Blender interpreted mesh/data.",
+      "status": "PARTIAL",
+      "local_evidence": "Independent Blender 5.2.2 opens official little-endian 2.57 / 2.60 / 2.62 fixtures with 5 meshes (32 and 64-bit legacy headers, MFace and MPoly data), gzip. Actual 1.70 big-endian official fixture rejected by Blender 5.2.2 (support removed in 5.0). Native patch staged for gzip bounded 512 MiB/CRC and legacy direct data, no build yet."
+    },
+    {
+      "id": "dna.library_override",
+      "feature": "Linked Library path, ID reference, override properties/operations",
+      "evidence": "Current reader stores pointers and property-links bool; not operation arrays or writer.",
+      "acceptance": "Blender creates external library/override, reload and verify recorded relation + mutations.",
+      "status": "PARTIAL",
+      "local_evidence": "Authentic Blender oracle upgraded: linked library, local Object override, transform edit, reference modifier width edit, inserted local modifier. Blender save→reload sees 6 property paths, including INSERT_AFTER indices 0/1 and both names. Parser detail patch & negative cycle staged, no Rust/native result yet."
+    },
+    {
+      "id": "dna.sdna",
+      "feature": "Automated struct schema extraction and evolution",
+      "evidence": "Native writer records limited registered structs; audit says C-header regeneration missing.",
+      "acceptance": "Generate from pinned headers or schema, compare layouts across 32/64 with validated fixture.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "io.exr",
+      "feature": "OpenEXR advanced deep/multipart tiled & compression families",
+      "evidence": "Existing EXR modules; audit broad writer/read gaps not exhaustive.",
+      "acceptance": "Actual independent codec fixtures with known channel arrays/quantization.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "io.images",
+      "feature": "AVIF, JPEG2000, WEBP, DPX, image metadata and import/export",
+      "evidence": "Audit imbuf formats incomplete; no assumption implementation.",
+      "acceptance": "Use native safe codec implementations with independent Blender reference.",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "io.obj_mtl",
+      "feature": "OBJ materials and vertex colors roundtrip",
+      "evidence": "export_obj_string currently only positions/faces.",
+      "acceptance": "Actual Blender OBJ import/export material and vertex color/UV validation.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "io.freestyle",
+      "feature": "Occlusion-aware line view map, silhouette/crease and style composition",
+      "evidence": "svg_freestyle has projected edges; visibility/style missing.",
+      "acceptance": "Occlusion fixtures and comparison to independent rendered/line geometry; quality distinct.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "io.other",
+      "feature": "PC2/MDD, STL/PLY and secondary format regression/hardening",
+      "evidence": "Existing mixed format API; audit actual tests before considering complete.",
+      "acceptance": "Real authored fixture roundtrip, topology/bounds/error handling.",
+      "status": "PARTIAL"
+    }
+  ],
+  "tranches": [
+    {
+      "id": "W2-R1",
+      "rust_tests": {
+        "passed": 10,
+        "failed": 0,
+        "ignored": 0,
+        "contains_w1_replay": 5
+      },
+      "build_attempts": [
+        101,
+        0
+      ],
+      "diff_reports": [
+        "mapping/codex_w2_rigs_fbx_report.json",
+        "mapping/codex_w2_rigs_animation_report.json"
+      ],
+      "limitations": [
+        "one oriented-export global-axis divergence",
+        "analysis preflight not a native pass"
+      ]
+    },
+    {
+      "id": "W2-R2",
+      "rust_tests": {
+        "passed": 10,
+        "failed": 0,
+        "ignored": 0,
+        "contains_w1_replay": 5
+      },
+      "build_attempts": [
+        0
+      ],
+      "diff_reports": [
+        {
+          "path": "mapping/codex_w2_rigs_fbx_report.json",
+          "sha256": "431fa5ee721d27516588da9fa1960a604c818d257a0a32d50968673ef9c42b53",
+          "passed": 6,
+          "failed": 0,
+          "statuses": {
+            "NUMERICAL_MATCH": 4,
+            "EXACT_MATCH": 2
+          },
+          "duration_s": 4.5
+        },
+        {
+          "path": "mapping/codex_w2_rigs_animation_report.json",
+          "sha256": "85ecc8f8fbc64a86bd465879bac880c66418bacbf6629b635bfa3429e409407d",
+          "passed": 11,
+          "failed": 0,
+          "statuses": {
+            "EXACT_MATCH": 1,
+            "NUMERICAL_MATCH": 10
+          },
+          "duration_s": 2.7660000000614673
+        },
+        {
+          "path": "mapping/codex_w2_rigs_gltf_report.json",
+          "sha256": "497c9d519f927444ef87b735957f48c845e0c4804b3655159a10a2fd16f23db8",
+          "passed": 7,
+          "failed": 0,
+          "statuses": {
+            "EXACT_MATCH": 6,
+            "NUMERICAL_MATCH": 1
+          },
+          "duration_s": 3.968999999924563
+        }
+      ],
+      "unique_measurements": 24,
+      "blender_differential": 19,
+      "native_guards_roundtrip": 5,
+      "limitations": [
+        "FBX general layers/cubic tangent/other geometry remain open",
+        "DNA extension not applied",
+        "R2 does not certify complete GLSL, full GPU or all glTF required extensions"
+      ]
+    }
+  ]
+}

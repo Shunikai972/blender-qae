@@ -3,6 +3,7 @@
 //! Source: `mapping/blender_runtime_introspection.json` via `tools/generate_rna_rs.py`.
 
 pub mod generated_props;
+pub mod runtime;
 pub mod generated_structs;
 pub use generated_props::{RnaPropInfo, RNA_CORE_PROPS};
 pub use generated_structs::{BLENDER_RNA_VERSION, RNA_STRUCTS};
@@ -87,6 +88,9 @@ pub fn validate_float_prop(struct_id: &str, prop_id: &str, value: f64) -> Result
     }
     if p.prop_type != "FLOAT" && p.prop_type != "INT" {
         return Err(format!("{struct_id}.{prop_id} is type {}, expected numeric", p.prop_type));
+    }
+    if !value.is_finite() || (p.prop_type == "INT" && value.fract()!=0.0) {
+        return Err(format!("Invalid numeric value for {struct_id}.{prop_id}"));
     }
     if let Some(mn) = p.min {
         if value < mn {

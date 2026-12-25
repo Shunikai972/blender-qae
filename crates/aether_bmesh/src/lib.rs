@@ -13,6 +13,7 @@
 //! - `dissolve_degenerate` (`mesh.dissolve_degenerate`)
 
 pub mod edit;
+pub mod modal_w2;
 
 use aether_geometry::{Face, Mesh};
 use aether_math::Vec3;

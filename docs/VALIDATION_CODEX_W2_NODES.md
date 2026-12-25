@@ -1,0 +1,62 @@
+# W2 — Graphes, Geometry Nodes et compositor
+
+Référence épinglée : Blender 5.2.2 LTS (d13f752e3b9c). Périmètre A3 : aether_nodes et aether_compositor, aucun changement de GPU/rendu/matériaux Gemini. La première vague avait obtenu 65/65 cas ciblés et 522 comparaisons champs/zones. Ce ne sont pas 587 classes complètes.
+
+## Bancs
+
+Depuis la racine AETHER, bootstrap habituel, deux jobs et cible isolée :
+
+```powershell
+cargo test --offline --jobs 2 --target-dir target/codex_w2_nodes -p aether_nodes -p aether_compositor --test codex_w2_nodes --test codex_w2_compositor
+python tests/differential/verify_codex_w2_nodes.py
+python tests/differential/verify_codex_w2_compositor.py
+python tests/differential/verify_codex_w2_nodes.py --ledger-only
+```
+
+Le premier Python construit des graphes de modificateur Blender et soumet les mêmes données à l'entrée publique `eval_blender_node` et à l'API `catalog_graph::Graph` pour les groupes et zones. Le second rend des graphes de compositor Blender sur des images float 4×4 (HDR, alpha variable, RGB non nuls à alpha zéro, négatifs) en EXR 32 bits et compare les 64 composantes à un graphe CPU Rust.
+
+`mapping/codex_w2_nodes_ledger.json` énumère 564 classes réelles du registre, dont 266 GEOMETRY. Il relie les rapports indépendants W1 (cas geometry et champs/zones et rapport initial) puis W2, sans assimiler le dispatch à une preuve. Les cas historiques W131 du compositing GPU sont séparés du chemin CPU W2. UNTESTED signifie sans observation trouvée dans les rapports explicitement indexés, pas absence de tout travail historique Gemini.
+
+## Tranches
+
+### 1 — Domaines des maillages
+
+- Delete Geometry et Separate Geometry : champs de sélection POINT/EDGE/FACE, modes ALL, EDGE_FACE, ONLY_FACE, conservation des indices, des coins et des attributs de domaines, maillage avec arête et sommet libres.
+- Store Named Attribute : vecteur/float/int/bool, quatre domaines, sélection bool constante ou champ, adaptation d'attribut, valeur entière au-delà de 2²⁴.
+- Duplicate Elements : points/arêtes/faces, quantité et index, sortie vide. Le socket Domain explicite distingue la route historique (duplication de maillage entier) de la vraie sémantique du nœud.
+- Split Edges : partition des coins en éventails via les arêtes non sélectionnées. Join Geometry : assemblage de quatre domaines, type commun, valeurs absentes, arêtes libres ; le DAG utilise le même noyau. Separate layers UV, shape keys, groupes, métadonnées et IDs spéciaux requièrent un traitement supplémentaire.
+- Domain Size : résultats de chaque domaine.
+
+### 2 — Graphes importés
+
+`aether_nodes::catalog_graph::Graph::import` via un décodeur serde fourni explicitement par l'appelant, puis `evaluate`. L'interchange explicite comporte ports nommés typés, liens, littéraux, groupes et sorties multiples. Les zones Repeat et Foreach utilisent les mêmes corps Graph, budget partagé et profondeur bornée ; Foreach réel extrait l'élément du domaine choisi, passe son ID d'itération si déclaré et assemble la géométrie produite. Validation : liens invalides, cycles, schéma et types, erreurs propagées. Ce n'est pas encore un importateur .blend complet, un modèle exhaustif de tous les sockets dynamiques, ou une évaluation lazy des champs Blender. Foreach expose ici Main intact + géométrie générée ; les items scalaires main/génération complexes restent à étendre.
+
+### 3 — Compositor logique CPU
+
+Le nouveau `CompNodeKind::BlenderColor` possède des paramètres explicites selon Blender (et conserve les conventions historiques différentes) : Invert color/alpha, Bright/Contrast en pourcentages, Exposure, AlphaConvert, SetAlpha apply/replace, AlphaOver normal/disjoint/conjoint et alpha straight/premultiplied. Le DAG refuse ambiguïtés de liens et images invalides/oversized. Ces tests ne couvrent pas encore l'alignement automatique de domaines image, toutes les nodes, les effets Grease Pencil ou la parité temps réel.
+
+## Résultats
+
+W2 R2 : **49/49 Geometry Nodes**, 7 EXACT_MATCH et 42 NUMERICAL_MATCH (max 9,5368 × 10⁻⁸, tolérance 10⁻⁶). **13/13 compositor**, 13 NUMERICAL_MATCH (max 1,5268 × 10⁻⁷, tolérance 2 × 10⁻⁶). 6/6 tests Rust nodes et 3/3 tests Rust compositor réussis.
+
+R1 GN comportait trois échecs Join : le socket multi-input Blender avait les deux entrées dans l'ordre inverse du contrat de l'API native. R2 connecte précisément les mêmes contenus dans le même ordre de socket ; une assertion sur les `multi_input_sort_id` Blender garantit cet ordre. Il ne s'agit pas de trier ou d'ignorer l'ordre des sorties, ni de modifier le seuil. Le binaire identique est réemployé. L'intégralité du rapport R1 est conservée dans `mapping/codex_w2_nodes_parity_report_R1.json` (SHA-256 `408fb3757dc21997f44200b74a9b6eed1a80929057505ee26a02f9ae78364fbd`).
+
+Rapports R2 :
+- `mapping/codex_w2_nodes_parity_report.json`, SHA-256 `aff1a2dacabf48a21b1a440c218e5cfebedbd4f02b601345136de470ee47e985`; SHA-256 exécutable `6caf050448dc84ee447ecb1ac97f253e7076e1c948e325d9b60a1b0ffeff57c4`.
+- `mapping/codex_w2_compositor_parity_report.json`, SHA-256 `8679501c4915696b442bd241efe1d3dd8d115b646fe87ddb8aebe9c0f339bbd3`; SHA-256 exécutable `d4a25af33a86841a48882423ca98b8b0926f3b18f82fc930d3096fb02f11a5e9`.
+- Ledger : `6873e62e28df82f7580b3e2048fee407cbefb3b06fae04a3b142b2197f7fb5aa` ; 38 GEOMETRY partiellement vérifiées, 218 GEOMETRY non observées dans les rapports indexés, 10 contextes requis ; 7 COMPOSITING partielles, 83 non testées ; 1 SHADER partielle (preuve GPU historique), 99 non observées. Les autres catégories n'ont pas encore été vérifiées par ce registre. Aucune revendication de maîtrise complète de classe.
+
+## Restes ouverts
+
+Triangulation n-gones, Dual/Extrude/Subsurf creases, merge, metadata layers complexes, types Blender absents du modèle partagé, attributs et instances hiérarchiques, sorties spécifiques de courbes/hair/volume, capture et ensembles de géométrie hétérogènes, cache Bake multi-session et invalidation, graphe import .blend et opcodes complets, composants non-maillage/GP, image-domain mapping et scheduler composite. Les prochains travaux devront progresser par expériences ciblées après cette tranche, sans changer l'acceptation des anciens cas.
+
+
+## R3 — Courbes, n-gones et bake persistant
+
+Le banc `python tests/differential/verify_codex_w2_nodes_r3.py` observe 30 configurations de champs sur deux splines (ouverte et cyclique, Poly et Catmull-Rom, résolutions distinctes), quatre triangulations de n-gones concaves et les cinq phases de bake. Les sorties de champs sont capturées sur le domaine Blender demandé ; les valeurs Catmull-Rom sont observées aux offsets des points de contrôle. Les requêtes Points of Curve distinguent un index relié explicitement de l'entrée implicite Index, qui place la sélection dans un autre contexte. Les offsets d'une spline ouverte peuvent sortir de la spline tout en retournant une position valide dans le composant ; le bit Is Valid Offset est alors faux.
+
+La triangulation native projette le polygone selon l'axe dominant de sa normale de Newell, teste les intersections et les dégénérescences, applique le découpage en oreilles. Beauty privilégie la qualité des oreilles (approximation de la stratégie de Blender) ; le contrôle conserve la topologie de frontière, sens de chaque triangle, aire, nombre de triangles/arêtes, couverture projetée et attributs entiers/de coins. Il ne revendique pas l'identité des diagonales internes.
+
+`catalog_graph::BakeStore` capture les sorties typées d'un graphe sous une identité graph/node/révision/frame, conserve la valeur malgré mutation des entrées jusqu'à delete, et importe/valide une archive serde via un codec du demandeur. Aucun accès arbitraire au système de fichiers dans le noyau. Le banc de référence utilise une véritable node Bake avec Geometry et Integer. Blender écrit .blob et .json, retourne FINISHED, enregistre puis rouvre son .blend. Le processus Rust sérialise un snapshot dans le répertoire temporaire, puis un second processus l'importe. La suppression Blender retourne FINISHED et le résultat redevient live (Count 37→99, géométrie déplacée de x=1→9). Pas de revendication d'instruction .blob Blender ni d'interpolation multi-frame complète.
+
+**39/39** mesures réussies : 24 exactes, 11 numériques, 4 QUALITY_COMPARISON (erreur max 3,57792 × 10⁻⁷). **17/17** tests Rust (5 R3, 6 W2 et 6 W1 Geometry). Le rapport `mapping/codex_w2_nodes_r3_parity_report.json` a SHA-256 `08e9f83f4bf0fb100a548eb1e06a94102889af97d4039e019e17b0d58137138e`, binaire SHA-256 `b0514827319860d51918417d4844b1f577e552600d81c5eacb1b2c7312fbe938`. Le nouveau ledger (SHA-256 `4805a66fd7355e4cb18484b9f02bdfecd288a127d8e0d657ce0edfe8ce79a53b`) compte 54 classes GN PARTIAL,203 UNTESTED,9 CONTEXT_REQUIRED, toujours aucune complète. La preuve concerne ces modes choisis et non tous les types de courbes/hair, les n-gones auto-intersectants ou non planaires, les caches de simulation complets et le modèle d'items arbitraire de Blender.

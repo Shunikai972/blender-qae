@@ -1,0 +1,59 @@
+{
+  "status": "SECOND_CYCLE_CHECKPOINT_IN_PROGRESS_NOT_FULL_PARITY",
+  "updated_utc": "2026-12-25T02:21:00.766581+00:00",
+  "agent_count": 6,
+  "model": "gpt-6.2-astra",
+  "effort": "ultra",
+  "first_wave_verified_commit": "182600aac2d125239d8029b599d26f445d6458b5",
+  "plan": "docs/CODEX_GEMINI_COORDINATION_W2.md",
+  "queue": "A6 second-cycle links complete gel for snapshot; next A5→A2→A1→A4→A3→A6",
+  "gemini": {
+    "existing_session": "Gemini Helium Extra High in Antigravity AETHER",
+    "coordination_document_written": true,
+    "direct_message_queued": true,
+    "ack_file_pending": true,
+    "observed_render": "W191/W192 documentation reported 25 tests and W193 differential in progress; latest renderer files not copied in this Codex-only checkpoint."
+  },
+  "progress": {
+    "A1": "48 Rust tests, quad 7 QUALITY+5 PARTIAL, R2 diagonal collapse rejected and restored, real Multires/stack/cage 5 NUMERICAL_MATCH. Dyntopo true crash remains CONTEXT_REQUIRED.",
+    "A2": "29 Rust tests; scene 51/51; lattice 8/8; Speaker 24/24; gettext 44/44; metaball R2 3/6 quality and holdout 1/2, R3 corrective patch pending.",
+    "A3": "17 Rust incl prior tests; R2 49/49 GN +13/13 compositor; R3 39/39: 24 exact 11 numerical 4 quality. Typed bake save/delete via native distinct archive and Blender real source oracle. GN 54 PARTIAL/203 UNTESTED/9 CONTEXT_REQUIRED.",
+    "A4": "80 Rust incl historical; R2 VDB 92/92 81 exact 11 numeric, 48 authentic Mantaflow caches byte-exact gzip transcode plus 2 QUALITY, physics 1 numerical 2 QUALITY. Not solveur universal parity.",
+    "A5": "R2 24/24 measures:19 Blender 5 native, 10 Rust tests incl W1; oriented FBX axis fixed, NLA sign and glTF sparse/multi-UV validated. DNA R3 pending.",
+    "A6": "16 unique Rust tests, 56/56 EXACT_MATCH VSE/RNA/silent PCM/selection/object/node/clip. 299 ledger: 4 PARTIAL (3 VSE promoted, clip prepromotion), 72 UNTESTED,223 CONTEXT_REQUIRED; runtime actual CLI audit 2203 declared implemented,236 refused,60 unrouted confirmed. 2190 historical declarations audit 5 PARTIAL/2185 UNTESTED."
+  },
+  "ledgers": [
+    {
+      "path": "mapping/codex_w2_core_ledger.json",
+      "sha256": "79afd5ee46beff71bd8a444646a8c4c074d9d88762f83c7df69a273f86508b89"
+    },
+    {
+      "path": "mapping/codex_w2_geometry_ledger.json",
+      "sha256": "b2961b53abb3dda6d58e6e2e7423b38ff7840f29049a4270be522caab0bd03ef"
+    },
+    {
+      "path": "mapping/codex_w2_nodes_ledger.json",
+      "sha256": "4805a66fd7355e4cb18484b9f02bdfecd288a127d8e0d657ce0edfe8ce79a53b"
+    },
+    {
+      "path": "mapping/codex_w2_operators_ledger.json",
+      "sha256": "2c0abba53e9d16b657f29fd465ff002dc68380d4647ec41f04e9dc71ab1870d6"
+    },
+    {
+      "path": "mapping/codex_w2_rigs_ledger.json",
+      "sha256": "38f9a81c3470b24a9e3703befc0eac9417438588c21cf44fcd5a60f172818d98"
+    },
+    {
+      "path": "mapping/codex_w2_volumes_ledger.json",
+      "sha256": "f5aa9e14bcf2204939c0208a61175d37e6dd937bf0153d79912d304a6bfde97d"
+    }
+  ],
+  "validation_policy": "No global percentage; keep failure/partial/context-required; implement real functionality, safely reject unavailable context, no simulated false success.",
+  "snapshot_validation": {
+    "status": "CHECK_RC0",
+    "command": "cargo check --workspace --all-targets --locked --offline --target-dir target/codex_w2_snapshot",
+    "notes": "Frozen checkpoint, checking all default-feature targets; not a full test replay; lane tests and actual differential reports separate.",
+    "wall_time_seconds": 125
+  },
+  "publication": "W2 active checkpoint ready to commit; agents already working next tranches; no claim project complete"
+}

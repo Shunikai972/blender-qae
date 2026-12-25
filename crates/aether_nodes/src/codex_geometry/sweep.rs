@@ -19,7 +19,7 @@ fn transport(n: Vec3, before: Vec3, after: Vec3) -> Vec3 {
 
 // Repeated points keep their adjacent nonzero segment. A true cusp uses the
 // outgoing direction, not a division by the near-zero sum of two unit vectors.
-fn frames(pos: &[Vec3], cyclic: bool) -> (Vec<Vec3>, Vec<Vec3>) {
+pub(crate) fn frames(pos: &[Vec3], cyclic: bool) -> (Vec<Vec3>, Vec<Vec3>) {
     let n=pos.len();
     let mut t=vec![Vec3::Z;n];
     let first=(0..n.saturating_sub(1)).find(|&j|pos[j].distance(pos[j+1])>=1e-9);

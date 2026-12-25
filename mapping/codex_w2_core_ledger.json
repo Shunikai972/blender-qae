@@ -1,0 +1,313 @@
+{
+  "reference": "Blender 5.2.2 d13f752e3b9c",
+  "scope": "A2 core/scene/depsgraph/RNA/semantics/python",
+  "evaluations": [
+    {
+      "id": "depsgraph.stable_identity_topology",
+      "track": "P0",
+      "status": "PARTIAL",
+      "evidence": "EvaluationGraph<K,V> topology validation and dependency propagation | 51/51 real Blender cases over 795 values, 1.22135e-6 maximum; Arc/panic/cycle tests native-only, no full Blender scheduler equivalence.",
+      "next": "Native invariants green, verify broader dependency topology and Blender frame/event scheduling."
+    },
+    {
+      "id": "depsgraph.copy_on_write_parallel",
+      "track": "P0",
+      "status": "PARTIAL",
+      "evidence": "Immutable Arc values; scoped workers; dirty-only; atomic callback publication | 51/51 real Blender cases over 795 values, 1.22135e-6 maximum; Arc/panic/cycle tests native-only, no full Blender scheduler equivalence.",
+      "next": "Native invariants green, verify broader dependency topology and Blender frame/event scheduling."
+    },
+    {
+      "id": "depsgraph.cyclic_missing_edges",
+      "track": "P0",
+      "status": "PARTIAL",
+      "evidence": "Reject cycles/missing dependencies, keep committed cache | 51/51 real Blender cases over 795 values, 1.22135e-6 maximum; Arc/panic/cycle tests native-only, no full Blender scheduler equivalence.",
+      "next": "Native invariants green, verify broader dependency topology and Blender frame/event scheduling."
+    },
+    {
+      "id": "depsgraph.frame_animation_linear",
+      "track": "P0",
+      "status": "NUMERICAL_MATCH",
+      "evidence": "TransformKey explicit linear channels, constant extrapolation | 51/51 real Blender cases over 795 values, 1.22135e-6 maximum; Arc/panic/cycle tests native-only, no full Blender scheduler equivalence.",
+      "next": "Frame 1,7,4.5,11,1 Blender fixture"
+    },
+    {
+      "id": "depsgraph.frame_animation_action_layers",
+      "track": "P0",
+      "status": "CONTEXT_REQUIRED",
+      "evidence": "A5 owns action/animation API; explicit transform tracks only",
+      "next": "Coordinate adapter to evaluated A5 transform channels"
+    },
+    {
+      "id": "depsgraph.parenting_inverse",
+      "track": "P0",
+      "status": "NUMERICAL_MATCH",
+      "evidence": "FrameOptions parent_inverse, world matrices and parenting graph | 51/51 real Blender cases over 795 values, 1.22135e-6 maximum; Arc/panic/cycle tests native-only, no full Blender scheduler equivalence.",
+      "next": "Blender parent-child-grandchild, non-uniform scales"
+    },
+    {
+      "id": "depsgraph.copy_location_world",
+      "track": "P0",
+      "status": "NUMERICAL_MATCH",
+      "evidence": "World-space axis masks/invert/offset/influence | 51/51 real Blender cases over 795 values, 1.22135e-6 maximum; Arc/panic/cycle tests native-only, no full Blender scheduler equivalence.",
+      "next": "Blender actual Copy Location constraint"
+    },
+    {
+      "id": "depsgraph.constraints_general",
+      "track": "P0",
+      "status": "PARTIAL",
+      "evidence": "Only world copy-location in W2 FrameRuntime",
+      "next": "Connect native A5 evaluated constraint results; extend space/constraint semantics"
+    },
+    {
+      "id": "depsgraph.modifier_chain_source_eval",
+      "track": "P0",
+      "status": "NUMERICAL_MATCH",
+      "evidence": "Scene modifiers directly evaluated with cache | 51/51 real Blender cases over 795 values, 1.22135e-6 maximum; Arc/panic/cycle tests native-only, no full Blender scheduler equivalence.",
+      "next": "Blender Array and source isolation"
+    },
+    {
+      "id": "depsgraph.shared_mesh_users",
+      "track": "P0",
+      "status": "PARTIAL",
+      "evidence": "Shared MeshId consistent snapshots and edit_shared_mesh | 51/51 real Blender cases over 795 values, 1.22135e-6 maximum; Arc/panic/cycle tests native-only, no full Blender scheduler equivalence.",
+      "next": "Fixture shared data, copy lifetimes, failed conflict"
+    },
+    {
+      "id": "depsgraph.recursive_collection_instances",
+      "track": "P0",
+      "status": "NUMERICAL_MATCH",
+      "evidence": "Explicit instance tree with collection offsets, cycle bound | 51/51 real Blender cases over 795 values, 1.22135e-6 maximum; Arc/panic/cycle tests native-only, no full Blender scheduler equivalence.",
+      "next": "Nested collection leaf matrix actual depsgraph.object_instances"
+    },
+    {
+      "id": "depsgraph.render_view_layer_visibility",
+      "track": "P1",
+      "status": "CONTEXT_REQUIRED",
+      "evidence": "Scene model omits view-layer instance membership and evaluation mode",
+      "next": "Explicit collections/root_instancers then native rendering integration"
+    },
+    {
+      "id": "scene.transaction_preview_content",
+      "track": "P0",
+      "status": "PARTIAL",
+      "evidence": "Native tests: stable ID rename/same-count vertex and modifier state, rollback/undo/redo, failed ID allocation.",
+      "next": "Broader Blender undo diffs and scene persistence/import."
+    },
+    {
+      "id": "scene.stable_datablock_mutations",
+      "track": "P0",
+      "status": "PARTIAL",
+      "evidence": "Native 6 integration tests include duplicate/source user counts, single-user, checked parenting/removal, failure rollback. Frame Blender shared mesh differential green.",
+      "next": "Test linked ID relationships via real MCP entrypoint, persistence and library override."
+    },
+    {
+      "id": "scene.legacy_mcp_world_evaluation",
+      "track": "P0",
+      "status": "PARTIAL",
+      "evidence": "FrameRuntime and public hierarchy-aware Scene methods additive",
+      "next": "A6 route explicit; existing object-level method local transform only"
+    },
+    {
+      "id": "scene.parent_keep_world_inverse_persistence",
+      "track": "P1",
+      "status": "CONTEXT_REQUIRED",
+      "evidence": "FrameOptions owns parent inverse; Scene legacy schema does not persist it",
+      "next": "Coordinate persisted optional options and inverse bind API"
+    },
+    {
+      "id": "scene.lattice_bke_deform",
+      "track": "P1",
+      "status": "NUMERICAL_MATCH",
+      "evidence": "8 actual Blender modifier cases (216 scalar coords), max_abs=6.8154000066e-7; all bases, mixed, inverse weights, control group and singleton axis.",
+      "next": "Integrate arbitrary scene Lattice datablock/modifier routing, outer-only edit and nonregular imported rest points."
+    },
+    {
+      "id": "scene.metaball_bke_surface",
+      "track": "P1",
+      "status": "FAILED",
+      "evidence": "R2 diagnostic 3/6 quality; Cube grid budget, Ellipsoid & Family residual over 0.006; staged analytic bound & true field root solver, no tolerance change. | Separate R2 holdout multi-object family PASS, mixed shapes FAIL native residual 0.0137607.",
+      "next": "Relink R3 and compare every case, preserve R2 evidence."
+    },
+    {
+      "id": "scene.speaker_bke",
+      "track": "P1",
+      "status": "PARTIAL",
+      "evidence": "24/24 real Blender numeric/default/assignment properties. Native sound identity reference/copy/unlink checks. No actual sound file playback.",
+      "next": "Integrate explicit authorized sound data and playback backend A6; no arbitrary media generation."
+    },
+    {
+      "id": "scene.movieclip_bke",
+      "track": "P1",
+      "status": "PARTIAL",
+      "evidence": "Native assertions for BKE frame mapping, source offset, bounded sequence metadata path; real clip decoding/tracking not exercised.",
+      "next": "Actual image-sequence and frame decoder integration with A6, proxy/stabilization/caches."
+    },
+    {
+      "id": "rna.registry_76k_vs_callback",
+      "track": "P0",
+      "status": "PARTIAL",
+      "evidence": "RnaRuntime<T> explicit bindings, batch rollback, inherited metadata, numeric clamping | Actual native unit tests pass; Blender or MCP differential pending. | A6 concrete MCP integration 5/5 exact (separate report); generated metadata 76856 is not full callback execution coverage.",
+      "next": "Actual Blender scalar properties"
+    },
+    {
+      "id": "rna.concrete_scene_callbacks",
+      "track": "P0",
+      "status": "EXACT_MATCH",
+      "evidence": "A6 actual MCP tool rna.bound_get/rna.bound_set_batch: 5 cases EXACT_MATCH, max_abs=0 (Object transform and float32, Bevel clamp/value, Scene frame preserves subframe). Cross-lane report only, not double counted.",
+      "next": "Broaden supported callback properties; frame negative policy and dynamic arrays/pointers remain explicit context."
+    },
+    {
+      "id": "rna.pointer_collections_enum_flags",
+      "track": "P1",
+      "status": "UNTESTED",
+      "evidence": "Runtime typed scalar and float arrays only",
+      "next": "Object identity resolution, pointer/collection callbacks, enum flags"
+    },
+    {
+      "id": "rna.dynamic_array_shapes",
+      "track": "P1",
+      "status": "PARTIAL",
+      "evidence": "Explicit length binder; generated metadata lacks array dimensions",
+      "next": "Check Blender RNA introspection array length for bindings"
+    },
+    {
+      "id": "rna.readonly_invalid_nonfinite",
+      "track": "P0",
+      "status": "PARTIAL",
+      "evidence": "Runtime denies readonly and invalid numeric; strict validation rejects NaN and fractional INT | Actual native unit tests pass; Blender or MCP differential pending.",
+      "next": "Native tests then Blender assignment comparison"
+    },
+    {
+      "id": "python.safe_parser_resource_bounds",
+      "track": "P0",
+      "status": "PARTIAL",
+      "evidence": "Native parser tests: bounded multiline/comment scanner, quoted token-safe literal, duplicate args, malformed/nonliteral and semicolon denial.",
+      "next": "Entry MCP safe parser and explicit native allowlist integration A6."
+    },
+    {
+      "id": "python.opt_in_native_runtime",
+      "track": "P0",
+      "status": "PARTIAL",
+      "evidence": "Explicit per-op allowlist, compiled callbacks, clone/atomic commit | Actual native unit tests pass; Blender or MCP differential pending.",
+      "next": "Native execution policy and A6 integration"
+    },
+    {
+      "id": "python.full_arbitrary_cpython_addons",
+      "track": "P1",
+      "status": "CONTEXT_REQUIRED",
+      "evidence": "Not safe by default; no CPython or OS calls",
+      "next": "Explicit isolated non-network/no-fs sandbox policy before optional runtime"
+    },
+    {
+      "id": "i18n.gettext_plural_rule",
+      "track": "P1",
+      "status": "EXACT_MATCH",
+      "evidence": "44/44 GNUTranslations groups on 10 actual installed Blender catalogs plus 1 synthetic plural/context .mo, 11*65 compared values.",
+      "next": "Blender UI pgettext context/binding separately; not claimed from this result."
+    },
+    {
+      "id": "i18n.locale_context_ui",
+      "track": "P1",
+      "status": "PARTIAL",
+      "evidence": "Gettext .mo lookups and synthetic context plural exact, native data layer; no UI integration.",
+      "next": "Use actual Blender pgettext runtime / A6 UI binding."
+    },
+    {
+      "id": "assets.catalog_cdf_parsing",
+      "track": "P1",
+      "status": "PARTIAL",
+      "evidence": "Upstream Blender pinned real CDF whitespace/backslash/trailing slash/missing simple_name/invalid empty path tested via native integration.",
+      "next": "Blender catalog runtime/reload and more malformed/version cases beyond fixture."
+    },
+    {
+      "id": "assets.hierarchy_move_delete",
+      "track": "P1",
+      "status": "PARTIAL",
+      "evidence": "Native integration tests: UUID preserving subtree move/remove, first-loaded duplicate path preserved by new additive AssetCatalogService across serialize/reload.",
+      "next": "Blend asset library runtime reload, unsaved edits/deletion overlays, preview gallery."
+    },
+    {
+      "id": "assets.preview_ui_gallery",
+      "track": "P1",
+      "status": "CONTEXT_REQUIRED",
+      "evidence": "A6 UI and A5 DNA data preview separation",
+      "next": "Define explicit catalog preview/index API without UI ownership collision"
+    },
+    {
+      "id": "semantics.spatial_inference",
+      "track": "P1",
+      "status": "PARTIAL",
+      "evidence": "Hierarchy-aware checked inference, invalid tolerance no publication; old compatibility wrapper keeps previous graph.",
+      "next": "Actual MCP semantic workflow and constraints/animation evaluated graphs."
+    },
+    {
+      "id": "semantics.clearance_transaction",
+      "track": "P1",
+      "status": "PARTIAL",
+      "evidence": "Native test with nonuniform rotated parent, invalid inputs keep snapshot, fixed object not touched. Entry Scene::resolve_minimum_clearance now atomic.",
+      "next": "Test actual MCP goal.solve_clearance and failure/recovery, broader geometry fixtures."
+    },
+    {
+      "id": "core.data_resource_types",
+      "track": "P2",
+      "status": "PARTIAL",
+      "evidence": "Native tests atomic sibling write/rename via save_json and bounded checked Scene load, dangling parent rejection.",
+      "next": "Broader malformed IDs, linked library serialization and integration stress."
+    },
+    {
+      "id": "font.shaping_ui",
+      "track": "P2",
+      "status": "CONTEXT_REQUIRED",
+      "evidence": "No full FreeType/OpenType dependency, A6 UI owner",
+      "next": "Coordinate explicit shaping fixture and platform font data"
+    },
+    {
+      "id": "depsgraph.demand_driven_geometry_bvh",
+      "track": "P0",
+      "status": "UNTESTED",
+      "evidence": "Additive FrameDemand and cache implementation staged outside production, no compile yet.",
+      "next": "After R3, optional native matrix-only/selected world mesh/BVH demand test + 64-grid-object cold microbenchmark; no Blender performance inference."
+    }
+  ],
+  "updated": "2026-12-25T02:13:37.904016+00:00",
+  "rust_tests": 29,
+  "differentials": {
+    "frame": {
+      "passed": 51,
+      "failed": 0,
+      "scalar_values": 795
+    },
+    "lattice": {
+      "passed": 8,
+      "failed": 0,
+      "scalar_values": 216
+    },
+    "speaker": {
+      "passed": 24,
+      "failed": 0
+    },
+    "gettext": {
+      "passed": 44,
+      "failed": 0,
+      "scope": "GNUTranslations, 10 installed Blender .mo + synthetic metadata catalog"
+    },
+    "metaball_R2": {
+      "passed": 3,
+      "failed": 3,
+      "diagnostics": "mapping/codex_w2_core_metaball_report_R2_diagnostics.json"
+    },
+    "metaball_R2_holdout": {
+      "passed": 1,
+      "failed": 1,
+      "diagnostics": "mapping/codex_w2_core_metaball_holdout_report_R2_diagnostics.json"
+    }
+  },
+  "cross_lane_rna_mcp": {
+    "owner": "A6",
+    "report": "mapping/codex_w2_rna_mcp_parity_report.json",
+    "passed": 5,
+    "failed": 0,
+    "native_binary_sha256": "a2957a1f4f877aeb2bbdc3bf17ab80e1a822fadc021bd0023546f581c66497f7",
+    "count_only_under_A6": true
+  }
+}
