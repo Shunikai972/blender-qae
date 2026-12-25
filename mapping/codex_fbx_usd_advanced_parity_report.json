@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T01:29:38.837791+00:00",
+  "generated_at": "2026-12-25T01:46:10.894463+00:00",
   "cases": [
     {
       "id": "usd2.UV0",
@@ -134,7 +134,7 @@
       "tolerance": 3e-05,
       "status": "EXACT_MATCH",
       "limitations": "",
-      "duration_s": 0.12157650000881404,
+      "duration_s": 0.11324500001501292,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -270,7 +270,7 @@
       "tolerance": 3e-05,
       "status": "EXACT_MATCH",
       "limitations": "",
-      "duration_s": 0.12157650000881404,
+      "duration_s": 0.11324500001501292,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -398,7 +398,7 @@
       "tolerance": 3e-05,
       "status": "NUMERICAL_MATCH",
       "limitations": "",
-      "duration_s": 0.12157650000881404,
+      "duration_s": 0.11324500001501292,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -582,7 +582,7 @@
       "tolerance": 3e-05,
       "status": "EXACT_MATCH",
       "limitations": "",
-      "duration_s": 0.12157650000881404,
+      "duration_s": 0.11324500001501292,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -614,7 +614,7 @@
       "tolerance": 1e-07,
       "status": "EXACT_MATCH",
       "limitations": "",
-      "duration_s": 0.12157650000881404,
+      "duration_s": 0.11324500001501292,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -966,7 +966,7 @@
       "tolerance": 3e-05,
       "status": "NUMERICAL_MATCH",
       "limitations": "",
-      "duration_s": 0.12157650000881404,
+      "duration_s": 0.11324500001501292,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -1018,7 +1018,7 @@
       "tolerance": 3e-05,
       "status": "EXACT_MATCH",
       "limitations": "",
-      "duration_s": 0.12157650000881404,
+      "duration_s": 0.11324500001501292,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -1178,7 +1178,7 @@
       "tolerance": 3e-05,
       "status": "EXACT_MATCH",
       "limitations": "",
-      "duration_s": 0.12157650000881404,
+      "duration_s": 0.11324500001501292,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -1290,7 +1290,7 @@
       "tolerance": 3e-05,
       "status": "NUMERICAL_MATCH",
       "limitations": "",
-      "duration_s": 0.12157650000881404,
+      "duration_s": 0.11324500001501292,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -1450,7 +1450,7 @@
       "tolerance": 3e-05,
       "status": "NUMERICAL_MATCH",
       "limitations": "",
-      "duration_s": 0.12157650000881404,
+      "duration_s": 0.11324500001501292,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -1506,7 +1506,7 @@
       "tolerance": 1e-07,
       "status": "EXACT_MATCH",
       "limitations": "",
-      "duration_s": 0.12157650000881404,
+      "duration_s": 0.11324500001501292,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -1642,7 +1642,7 @@
       "tolerance": 3e-05,
       "status": "EXACT_MATCH",
       "limitations": "",
-      "duration_s": 0.18005770002491772,
+      "duration_s": 0.19165020005311817,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -1778,7 +1778,7 @@
       "tolerance": 3e-05,
       "status": "EXACT_MATCH",
       "limitations": "",
-      "duration_s": 0.18005770002491772,
+      "duration_s": 0.19165020005311817,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -2062,7 +2062,7 @@
       "tolerance": 3e-05,
       "status": "NUMERICAL_MATCH",
       "limitations": "",
-      "duration_s": 0.18005770002491772,
+      "duration_s": 0.19165020005311817,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -2246,7 +2246,7 @@
       "tolerance": 3e-05,
       "status": "EXACT_MATCH",
       "limitations": "",
-      "duration_s": 0.18005770002491772,
+      "duration_s": 0.19165020005311817,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -2278,7 +2278,7 @@
       "tolerance": 1e-07,
       "status": "EXACT_MATCH",
       "limitations": "",
-      "duration_s": 0.18005770002491772,
+      "duration_s": 0.19165020005311817,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -3098,7 +3098,7 @@
       "tolerance": 3e-05,
       "status": "NUMERICAL_MATCH",
       "limitations": "",
-      "duration_s": 0.18005770002491772,
+      "duration_s": 0.19165020005311817,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -3150,7 +3150,7 @@
       "tolerance": 3e-05,
       "status": "EXACT_MATCH",
       "limitations": "",
-      "duration_s": 0.18005770002491772,
+      "duration_s": 0.19165020005311817,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -3310,7 +3310,7 @@
       "tolerance": 3e-05,
       "status": "EXACT_MATCH",
       "limitations": "",
-      "duration_s": 0.18005770002491772,
+      "duration_s": 0.19165020005311817,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -3422,7 +3422,7 @@
       "tolerance": 3e-05,
       "status": "NUMERICAL_MATCH",
       "limitations": "",
-      "duration_s": 0.18005770002491772,
+      "duration_s": 0.19165020005311817,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -3582,7 +3582,7 @@
       "tolerance": 3e-05,
       "status": "NUMERICAL_MATCH",
       "limitations": "",
-      "duration_s": 0.18005770002491772,
+      "duration_s": 0.19165020005311817,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -3662,7 +3662,7 @@
       "tolerance": 1e-07,
       "status": "EXACT_MATCH",
       "limitations": "",
-      "duration_s": 0.18005770002491772,
+      "duration_s": 0.19165020005311817,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -3798,7 +3798,7 @@
       "tolerance": 3e-05,
       "status": "EXACT_MATCH",
       "limitations": "",
-      "duration_s": 0.04494849999900907,
+      "duration_s": 0.04641760000959039,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -3934,7 +3934,7 @@
       "tolerance": 3e-05,
       "status": "EXACT_MATCH",
       "limitations": "",
-      "duration_s": 0.04494849999900907,
+      "duration_s": 0.04641760000959039,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -4322,7 +4322,7 @@
       "tolerance": 3e-05,
       "status": "NUMERICAL_MATCH",
       "limitations": "",
-      "duration_s": 0.04494849999900907,
+      "duration_s": 0.04641760000959039,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -4506,7 +4506,7 @@
       "tolerance": 3e-05,
       "status": "EXACT_MATCH",
       "limitations": "",
-      "duration_s": 0.04494849999900907,
+      "duration_s": 0.04641760000959039,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -4538,7 +4538,7 @@
       "tolerance": 1e-07,
       "status": "EXACT_MATCH",
       "limitations": "",
-      "duration_s": 0.04494849999900907,
+      "duration_s": 0.04641760000959039,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -5670,7 +5670,7 @@
       "tolerance": 3e-05,
       "status": "NUMERICAL_MATCH",
       "limitations": "",
-      "duration_s": 0.04494849999900907,
+      "duration_s": 0.04641760000959039,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -5722,7 +5722,7 @@
       "tolerance": 3e-05,
       "status": "EXACT_MATCH",
       "limitations": "",
-      "duration_s": 0.04494849999900907,
+      "duration_s": 0.04641760000959039,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -5882,7 +5882,7 @@
       "tolerance": 3e-05,
       "status": "EXACT_MATCH",
       "limitations": "",
-      "duration_s": 0.04494849999900907,
+      "duration_s": 0.04641760000959039,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -5994,7 +5994,7 @@
       "tolerance": 3e-05,
       "status": "NUMERICAL_MATCH",
       "limitations": "",
-      "duration_s": 0.04494849999900907,
+      "duration_s": 0.04641760000959039,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -6154,7 +6154,7 @@
       "tolerance": 3e-05,
       "status": "NUMERICAL_MATCH",
       "limitations": "",
-      "duration_s": 0.04494849999900907,
+      "duration_s": 0.04641760000959039,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -6250,7 +6250,7 @@
       "tolerance": 1e-07,
       "status": "EXACT_MATCH",
       "limitations": "",
-      "duration_s": 0.04494849999900907,
+      "duration_s": 0.04641760000959039,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -6386,7 +6386,7 @@
       "tolerance": 3e-05,
       "status": "EXACT_MATCH",
       "limitations": "",
-      "duration_s": 0.04403160000219941,
+      "duration_s": 0.052270399988628924,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -6522,7 +6522,7 @@
       "tolerance": 3e-05,
       "status": "EXACT_MATCH",
       "limitations": "",
-      "duration_s": 0.04403160000219941,
+      "duration_s": 0.052270399988628924,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -7066,7 +7066,7 @@
       "tolerance": 3e-05,
       "status": "NUMERICAL_MATCH",
       "limitations": "",
-      "duration_s": 0.04403160000219941,
+      "duration_s": 0.052270399988628924,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -7250,7 +7250,7 @@
       "tolerance": 3e-05,
       "status": "EXACT_MATCH",
       "limitations": "",
-      "duration_s": 0.04403160000219941,
+      "duration_s": 0.052270399988628924,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -7282,7 +7282,7 @@
       "tolerance": 1e-07,
       "status": "EXACT_MATCH",
       "limitations": "",
-      "duration_s": 0.04403160000219941,
+      "duration_s": 0.052270399988628924,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -8882,7 +8882,7 @@
       "tolerance": 3e-05,
       "status": "NUMERICAL_MATCH",
       "limitations": "",
-      "duration_s": 0.04403160000219941,
+      "duration_s": 0.052270399988628924,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -8934,7 +8934,7 @@
       "tolerance": 3e-05,
       "status": "EXACT_MATCH",
       "limitations": "",
-      "duration_s": 0.04403160000219941,
+      "duration_s": 0.052270399988628924,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -9094,7 +9094,7 @@
       "tolerance": 3e-05,
       "status": "EXACT_MATCH",
       "limitations": "",
-      "duration_s": 0.04403160000219941,
+      "duration_s": 0.052270399988628924,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -9206,7 +9206,7 @@
       "tolerance": 3e-05,
       "status": "NUMERICAL_MATCH",
       "limitations": "",
-      "duration_s": 0.04403160000219941,
+      "duration_s": 0.052270399988628924,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -9366,7 +9366,7 @@
       "tolerance": 3e-05,
       "status": "NUMERICAL_MATCH",
       "limitations": "",
-      "duration_s": 0.04403160000219941,
+      "duration_s": 0.052270399988628924,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -9486,7 +9486,7 @@
       "tolerance": 1e-07,
       "status": "EXACT_MATCH",
       "limitations": "",
-      "duration_s": 0.04403160000219941,
+      "duration_s": 0.052270399988628924,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -9622,7 +9622,7 @@
       "tolerance": 3e-05,
       "status": "EXACT_MATCH",
       "limitations": "",
-      "duration_s": 0.04346320009790361,
+      "duration_s": 0.04601659998297691,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -9758,7 +9758,7 @@
       "tolerance": 3e-05,
       "status": "EXACT_MATCH",
       "limitations": "",
-      "duration_s": 0.04346320009790361,
+      "duration_s": 0.04601659998297691,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -9886,7 +9886,7 @@
       "tolerance": 3e-05,
       "status": "NUMERICAL_MATCH",
       "limitations": "",
-      "duration_s": 0.04346320009790361,
+      "duration_s": 0.04601659998297691,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -10070,7 +10070,7 @@
       "tolerance": 3e-05,
       "status": "NUMERICAL_MATCH",
       "limitations": "",
-      "duration_s": 0.04346320009790361,
+      "duration_s": 0.04601659998297691,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -10102,7 +10102,7 @@
       "tolerance": 1e-07,
       "status": "EXACT_MATCH",
       "limitations": "",
-      "duration_s": 0.04346320009790361,
+      "duration_s": 0.04601659998297691,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -10454,7 +10454,7 @@
       "tolerance": 3e-05,
       "status": "NUMERICAL_MATCH",
       "limitations": "",
-      "duration_s": 0.04346320009790361,
+      "duration_s": 0.04601659998297691,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -10506,7 +10506,7 @@
       "tolerance": 3e-05,
       "status": "EXACT_MATCH",
       "limitations": "",
-      "duration_s": 0.04346320009790361,
+      "duration_s": 0.04601659998297691,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -10666,7 +10666,7 @@
       "tolerance": 3e-05,
       "status": "EXACT_MATCH",
       "limitations": "",
-      "duration_s": 0.04346320009790361,
+      "duration_s": 0.04601659998297691,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -10778,7 +10778,7 @@
       "tolerance": 3e-05,
       "status": "NUMERICAL_MATCH",
       "limitations": "",
-      "duration_s": 0.04346320009790361,
+      "duration_s": 0.04601659998297691,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -10938,7 +10938,7 @@
       "tolerance": 3e-05,
       "status": "NUMERICAL_MATCH",
       "limitations": "",
-      "duration_s": 0.04346320009790361,
+      "duration_s": 0.04601659998297691,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -10994,7 +10994,7 @@
       "tolerance": 1e-07,
       "status": "EXACT_MATCH",
       "limitations": "",
-      "duration_s": 0.04346320009790361,
+      "duration_s": 0.04601659998297691,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -11237,7 +11237,7 @@
       "tolerance": 3e-05,
       "status": "NUMERICAL_MATCH",
       "limitations": "",
-      "duration_s": 0.04346320009790361,
+      "duration_s": 0.04601659998297691,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -11352,7 +11352,7 @@
       "tolerance": 3e-05,
       "status": "NUMERICAL_MATCH",
       "limitations": "",
-      "duration_s": 0.04346320009790361,
+      "duration_s": 0.04601659998297691,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -11595,7 +11595,7 @@
       "tolerance": 3e-05,
       "status": "NUMERICAL_MATCH",
       "limitations": "",
-      "duration_s": 0.04346320009790361,
+      "duration_s": 0.04601659998297691,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -11710,7 +11710,7 @@
       "tolerance": 3e-05,
       "status": "NUMERICAL_MATCH",
       "limitations": "",
-      "duration_s": 0.04346320009790361,
+      "duration_s": 0.04601659998297691,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -11782,7 +11782,7 @@
       "tolerance": 3e-05,
       "status": "NUMERICAL_MATCH",
       "limitations": "",
-      "duration_s": 0.03993639990221709,
+      "duration_s": 0.043756900005973876,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -11854,7 +11854,7 @@
       "tolerance": 3e-05,
       "status": "NUMERICAL_MATCH",
       "limitations": "",
-      "duration_s": 0.041576200048439205,
+      "duration_s": 0.04181720002088696,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -11926,7 +11926,7 @@
       "tolerance": 3e-05,
       "status": "NUMERICAL_MATCH",
       "limitations": "",
-      "duration_s": 0.04328360001090914,
+      "duration_s": 0.04779899993445724,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -11998,7 +11998,7 @@
       "tolerance": 3e-05,
       "status": "NUMERICAL_MATCH",
       "limitations": "",
-      "duration_s": 0.045253299991600215,
+      "duration_s": 0.04527770006097853,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -12070,7 +12070,7 @@
       "tolerance": 3e-05,
       "status": "NUMERICAL_MATCH",
       "limitations": "",
-      "duration_s": 0.04099699994549155,
+      "duration_s": 0.0425110999494791,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -12142,7 +12142,7 @@
       "tolerance": 3e-05,
       "status": "NUMERICAL_MATCH",
       "limitations": "",
-      "duration_s": 0.05226489994674921,
+      "duration_s": 0.043048499966971576,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -12214,7 +12214,7 @@
       "tolerance": 3e-05,
       "status": "NUMERICAL_MATCH",
       "limitations": "",
-      "duration_s": 0.04027150000911206,
+      "duration_s": 0.043211900047026575,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -12286,7 +12286,7 @@
       "tolerance": 3e-05,
       "status": "NUMERICAL_MATCH",
       "limitations": "",
-      "duration_s": 0.0403545000590384,
+      "duration_s": 0.04137210000772029,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -12570,7 +12570,7 @@
       "tolerance": 3e-05,
       "status": "NUMERICAL_MATCH",
       "limitations": "",
-      "duration_s": 0.18005770002491772,
+      "duration_s": 0.19165020005311817,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -12770,7 +12770,7 @@
       "tolerance": 0,
       "status": "EXACT_MATCH",
       "limitations": "Typed prim composition only; no inherited primvar claim.",
-      "duration_s": 0.18005770002491772,
+      "duration_s": 0.19165020005311817,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -13850,7 +13850,7 @@
       "tolerance": 0,
       "status": "EXACT_MATCH",
       "limitations": "Two independent meshes; direct + inherited skeleton; 128 weights per mesh.",
-      "duration_s": 0.18005770002491772,
+      "duration_s": 0.19165020005311817,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -14000,7 +14000,7 @@
       "tolerance": 3e-05,
       "status": "NUMERICAL_MATCH",
       "limitations": "Two separately authored Blender actions, each a separate stack with one layer; no cross-layer blending claim.",
-      "duration_s": 0.3867971000727266,
+      "duration_s": 0.4061213999520987,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -14034,7 +14034,7 @@
       "tolerance": 3e-05,
       "status": "EXACT_MATCH",
       "limitations": "Authored and interpolated USDC time samples at 1, 2.5, 4, 7, 9; reference: bundled Pixar USD in Blender.",
-      "duration_s": 0.18005770002491772,
+      "duration_s": 0.19165020005311817,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -14062,7 +14062,7 @@
       "tolerance": 3e-05,
       "status": "EXACT_MATCH",
       "limitations": "Authored and interpolated USDC time samples at 1, 2.5, 4, 7, 9; reference: bundled Pixar USD in Blender.",
-      "duration_s": 0.18005770002491772,
+      "duration_s": 0.19165020005311817,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -14362,7 +14362,7 @@
       "tolerance": 3e-05,
       "status": "EXACT_MATCH",
       "limitations": "Authored and interpolated USDC time samples at 1, 2.5, 4, 7, 9; reference: bundled Pixar USD in Blender.",
-      "duration_s": 0.18005770002491772,
+      "duration_s": 0.19165020005311817,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -14712,7 +14712,7 @@
       "tolerance": 3e-05,
       "status": "NUMERICAL_MATCH",
       "limitations": "Authored and interpolated USDC time samples at 1, 2.5, 4, 7, 9; reference: bundled Pixar USD in Blender.",
-      "duration_s": 0.18005770002491772,
+      "duration_s": 0.19165020005311817,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -15012,7 +15012,7 @@
       "tolerance": 3e-05,
       "status": "EXACT_MATCH",
       "limitations": "Authored and interpolated USDC time samples at 1, 2.5, 4, 7, 9; reference: bundled Pixar USD in Blender.",
-      "duration_s": 0.18005770002491772,
+      "duration_s": 0.19165020005311817,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     },
     {
@@ -15082,7 +15082,7 @@
       "tolerance": 3e-05,
       "status": "EXACT_MATCH",
       "limitations": "Authored and interpolated USDC time samples at 1, 2.5, 4, 7, 9; reference: bundled Pixar USD in Blender.",
-      "duration_s": 0.18005770002491772,
+      "duration_s": 0.19165020005311817,
       "duration_scope": "whole oracle import + sampling, shared by metrics for this fixture"
     }
   ],
@@ -15095,20 +15095,20 @@
     "influences_per_vertex": 4,
     "native_profile": "dev unoptimized",
     "runs_ms": [
-      11.9946,
-      12.530700000000001,
-      12.1771,
-      8.8549,
-      8.3309,
-      9.3791,
-      8.311300000000001
+      9.1106,
+      8.521700000000001,
+      9.280899999999999,
+      8.7316,
+      8.742400000000002,
+      9.0159,
+      8.5418
     ],
     "vertex_checksum": 47214.16815515151,
     "vertices": 8192
   },
   "blender_version": "5.2.2 LTS",
   "blender_hash": "d13f752e3b9c",
-  "duration_s": 4.952999999979511,
+  "duration_s": 4.75,
   "passed": 77,
   "failed": 0
 }

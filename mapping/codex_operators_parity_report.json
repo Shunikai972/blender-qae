@@ -1,9 +1,10 @@
 {
-  "binary_sha256": "ab0e2e0da3e4de03c2be4d3645aef1ec48ae8a63b67d51aa19a39ac0e7f855a6",
+  "binary_sha256": "179d86ca42b689920e151e31ecb4a0d2b709683ee6936e0e4fd3177f76c14537",
   "source_hashes": {
     "crates/aether_mcp/src/ops_codex_advanced.rs": "ec7fbbcd6dace6b224541319d0a4a38f5be16cabc0a00c3a42731246f65c7ed2",
     "crates/aether_mcp/src/lib.rs": "3d439617f3c491b1abfdb00e9671a41fec0c5824acab49edd1ff8ef3718c51a2",
-    "crates/aether_mcp/src/route_index.rs": "6acee1381dcd16dc601eeed2aa55ba1a54c6ca763b570389d4e799e4df4d91db",
+    "crates/aether_mcp/src/route_index.rs": "3de8199389808c359819041ae13a5e9c70068d7a0f1ba37f3892fcc2171937ea",
+    "crates/aether_mcp/src/ops_wave139.rs": "ab47235cf612e1f9b59bd393d99e003d9233c6bc5dd444f7218f36c89e9446fa",
     "crates/aether_mcp/examples/codex_operators.rs": "44e8e1e902af00932c6be1beee1e8a1dd0768465b8b318e703ab8438d9419885"
   },
   "mcp_stdio_smoke": {
@@ -583,10 +584,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.16550009604543447
+        "elapsed_ms": 0.15719991642981768
       },
       "rust": {
-        "elapsed_ms": 0.4205,
+        "elapsed_ms": 0.5712999999999999,
         "error": null,
         "initial": {
           "faces": [
@@ -937,8 +938,8 @@
         "matched": false
       },
       "duration_ms": {
-        "blender": 0.16550009604543447,
-        "rust": 0.4205
+        "blender": 0.15719991642981768,
+        "rust": 0.5712999999999999
       }
     },
     {
@@ -1473,10 +1474,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.09950005915015936
+        "elapsed_ms": 0.09099999442696571
       },
       "rust": {
-        "elapsed_ms": 0.0425,
+        "elapsed_ms": 0.0678,
         "error": null,
         "initial": {
           "faces": [
@@ -1827,8 +1828,8 @@
         "matched": false
       },
       "duration_ms": {
-        "blender": 0.09950005915015936,
-        "rust": 0.0425
+        "blender": 0.09099999442696571,
+        "rust": 0.0678
       }
     },
     {
@@ -2360,10 +2361,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.05089992191642523
+        "elapsed_ms": 0.03590004052966833
       },
       "rust": {
-        "elapsed_ms": 0.062299999999999994,
+        "elapsed_ms": 0.0379,
         "error": null,
         "initial": {
           "faces": [
@@ -2714,8 +2715,8 @@
         "matched": false
       },
       "duration_ms": {
-        "blender": 0.05089992191642523,
-        "rust": 0.062299999999999994
+        "blender": 0.03590004052966833,
+        "rust": 0.0379
       }
     },
     {
@@ -3023,10 +3024,10 @@
           ],
           "uvs": []
         },
-        "elapsed_ms": 0.08340005297213793
+        "elapsed_ms": 0.08709996473044157
       },
       "rust": {
-        "elapsed_ms": 0.0707,
+        "elapsed_ms": 0.043000000000000003,
         "error": null,
         "initial": {
           "faces": [
@@ -3229,8 +3230,8 @@
         "matched": false
       },
       "duration_ms": {
-        "blender": 0.08340005297213793,
-        "rust": 0.0707
+        "blender": 0.08709996473044157,
+        "rust": 0.043000000000000003
       }
     },
     {
@@ -3764,10 +3765,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.09980006143450737
+        "elapsed_ms": 0.08320005144923925
       },
       "rust": {
-        "elapsed_ms": 0.0779,
+        "elapsed_ms": 0.0759,
         "error": null,
         "initial": {
           "faces": [
@@ -4118,8 +4119,8 @@
         "matched": false
       },
       "duration_ms": {
-        "blender": 0.09980006143450737,
-        "rust": 0.0779
+        "blender": 0.08320005144923925,
+        "rust": 0.0759
       }
     },
     {
@@ -4654,10 +4655,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.08650007657706738
+        "elapsed_ms": 0.09470002260059118
       },
       "rust": {
-        "elapsed_ms": 0.0405,
+        "elapsed_ms": 0.0409,
         "error": null,
         "initial": {
           "faces": [
@@ -5008,8 +5009,8 @@
         "matched": false
       },
       "duration_ms": {
-        "blender": 0.08650007657706738,
-        "rust": 0.0405
+        "blender": 0.09470002260059118,
+        "rust": 0.0409
       }
     },
     {
@@ -5541,10 +5542,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.0467000063508749
+        "elapsed_ms": 0.040100072510540485
       },
       "rust": {
-        "elapsed_ms": 0.0359,
+        "elapsed_ms": 0.034499999999999996,
         "error": null,
         "initial": {
           "faces": [
@@ -5895,8 +5896,8 @@
         "matched": false
       },
       "duration_ms": {
-        "blender": 0.0467000063508749,
-        "rust": 0.0359
+        "blender": 0.040100072510540485,
+        "rust": 0.034499999999999996
       }
     },
     {
@@ -6204,10 +6205,10 @@
           ],
           "uvs": []
         },
-        "elapsed_ms": 0.10140007361769676
+        "elapsed_ms": 0.08570007048547268
       },
       "rust": {
-        "elapsed_ms": 0.0388,
+        "elapsed_ms": 0.034,
         "error": null,
         "initial": {
           "faces": [
@@ -6410,8 +6411,8 @@
         "matched": false
       },
       "duration_ms": {
-        "blender": 0.10140007361769676,
-        "rust": 0.0388
+        "blender": 0.08570007048547268,
+        "rust": 0.034
       }
     },
     {
@@ -6947,10 +6948,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.10529998689889908
+        "elapsed_ms": 0.08460006210952997
       },
       "rust": {
-        "elapsed_ms": 0.0501,
+        "elapsed_ms": 0.051199999999999996,
         "error": null,
         "initial": {
           "faces": [
@@ -7301,8 +7302,8 @@
         "matched": true
       },
       "duration_ms": {
-        "blender": 0.10529998689889908,
-        "rust": 0.0501
+        "blender": 0.08460006210952997,
+        "rust": 0.051199999999999996
       }
     },
     {
@@ -7724,10 +7725,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.10900001507252455
+        "elapsed_ms": 0.10109995491802692
       },
       "rust": {
-        "elapsed_ms": 0.0375,
+        "elapsed_ms": 0.051,
         "error": null,
         "initial": {
           "faces": [
@@ -8004,8 +8005,8 @@
         "matched": false
       },
       "duration_ms": {
-        "blender": 0.10900001507252455,
-        "rust": 0.0375
+        "blender": 0.10109995491802692,
+        "rust": 0.051
       }
     },
     {
@@ -8539,10 +8540,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.3426999319344759
+        "elapsed_ms": 0.3373000072315335
       },
       "rust": {
-        "elapsed_ms": 0.1795,
+        "elapsed_ms": 0.175,
         "error": null,
         "initial": {
           "faces": [
@@ -8897,8 +8898,8 @@
         "matched": false
       },
       "duration_ms": {
-        "blender": 0.3426999319344759,
-        "rust": 0.1795
+        "blender": 0.3373000072315335,
+        "rust": 0.175
       }
     },
     {
@@ -9434,10 +9435,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.33199996687471867
+        "elapsed_ms": 0.3874000394716859
       },
       "rust": {
-        "elapsed_ms": 0.050300000000000004,
+        "elapsed_ms": 0.0498,
         "error": null,
         "initial": {
           "faces": [
@@ -9788,8 +9789,8 @@
         "matched": false
       },
       "duration_ms": {
-        "blender": 0.33199996687471867,
-        "rust": 0.050300000000000004
+        "blender": 0.3874000394716859,
+        "rust": 0.0498
       }
     },
     {
@@ -10324,10 +10325,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.3125000512227416
+        "elapsed_ms": 0.3923999611288309
       },
       "rust": {
-        "elapsed_ms": 0.0667,
+        "elapsed_ms": 0.06499999999999999,
         "error": null,
         "initial": {
           "faces": [
@@ -10685,8 +10686,8 @@
         "matched": false
       },
       "duration_ms": {
-        "blender": 0.3125000512227416,
-        "rust": 0.0667
+        "blender": 0.3923999611288309,
+        "rust": 0.06499999999999999
       }
     },
     {
@@ -11221,10 +11222,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.27820002287626266
+        "elapsed_ms": 0.2894999925047159
       },
       "rust": {
-        "elapsed_ms": 0.10490000000000001,
+        "elapsed_ms": 0.0598,
         "error": null,
         "initial": {
           "faces": [
@@ -11575,8 +11576,8 @@
         "matched": false
       },
       "duration_ms": {
-        "blender": 0.27820002287626266,
-        "rust": 0.10490000000000001
+        "blender": 0.2894999925047159,
+        "rust": 0.0598
       }
     },
     {
@@ -12112,10 +12113,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.305800000205636
+        "elapsed_ms": 0.3948000958189368
       },
       "rust": {
-        "elapsed_ms": 0.0574,
+        "elapsed_ms": 0.0502,
         "error": null,
         "initial": {
           "faces": [
@@ -12466,8 +12467,8 @@
         "matched": false
       },
       "duration_ms": {
-        "blender": 0.305800000205636,
-        "rust": 0.0574
+        "blender": 0.3948000958189368,
+        "rust": 0.0502
       }
     },
     {
@@ -13003,10 +13004,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.22609997540712357
+        "elapsed_ms": 0.37839997094124556
       },
       "rust": {
-        "elapsed_ms": 0.0519,
+        "elapsed_ms": 0.0507,
         "error": null,
         "initial": {
           "faces": [
@@ -13357,8 +13358,8 @@
         "matched": false
       },
       "duration_ms": {
-        "blender": 0.22609997540712357,
-        "rust": 0.0519
+        "blender": 0.37839997094124556,
+        "rust": 0.0507
       }
     },
     {
@@ -13895,10 +13896,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.20399992354214191
+        "elapsed_ms": 0.36839989479631186
       },
       "rust": {
-        "elapsed_ms": 0.0526,
+        "elapsed_ms": 0.0506,
         "error": null,
         "initial": {
           "faces": [
@@ -14249,8 +14250,8 @@
         "matched": true
       },
       "duration_ms": {
-        "blender": 0.20399992354214191,
-        "rust": 0.0526
+        "blender": 0.36839989479631186,
+        "rust": 0.0506
       }
     },
     {
@@ -14784,10 +14785,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.18610002007335424
+        "elapsed_ms": 0.36129995714873075
       },
       "rust": {
-        "elapsed_ms": 0.0455,
+        "elapsed_ms": 0.045399999999999996,
         "error": null,
         "initial": {
           "faces": [
@@ -15138,8 +15139,8 @@
         "matched": false
       },
       "duration_ms": {
-        "blender": 0.18610002007335424,
-        "rust": 0.0455
+        "blender": 0.36129995714873075,
+        "rust": 0.045399999999999996
       }
     },
     {
@@ -15673,10 +15674,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.1900999341160059
+        "elapsed_ms": 0.417000032030046
       },
       "rust": {
-        "elapsed_ms": 0.0911,
+        "elapsed_ms": 0.0471,
         "error": null,
         "initial": {
           "faces": [
@@ -16029,8 +16030,8 @@
         "matched": false
       },
       "duration_ms": {
-        "blender": 0.1900999341160059,
-        "rust": 0.0911
+        "blender": 0.417000032030046,
+        "rust": 0.0471
       }
     },
     {
@@ -16566,10 +16567,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.19519997294992208
+        "elapsed_ms": 0.5741999484598637
       },
       "rust": {
-        "elapsed_ms": 0.0645,
+        "elapsed_ms": 0.0589,
         "error": null,
         "initial": {
           "faces": [
@@ -16925,8 +16926,8 @@
         "matched": false
       },
       "duration_ms": {
-        "blender": 0.19519997294992208,
-        "rust": 0.0645
+        "blender": 0.5741999484598637,
+        "rust": 0.0589
       }
     },
     {
@@ -17462,10 +17463,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.3201999934390187
+        "elapsed_ms": 0.4314000252634287
       },
       "rust": {
-        "elapsed_ms": 0.0516,
+        "elapsed_ms": 0.0485,
         "error": null,
         "initial": {
           "faces": [
@@ -17821,8 +17822,8 @@
         "matched": false
       },
       "duration_ms": {
-        "blender": 0.3201999934390187,
-        "rust": 0.0516
+        "blender": 0.4314000252634287,
+        "rust": 0.0485
       }
     },
     {
@@ -18362,10 +18363,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.10359997395426035
+        "elapsed_ms": 0.08279993198812008
       },
       "rust": {
-        "elapsed_ms": 0.10969999999999999,
+        "elapsed_ms": 0.0837,
         "error": null,
         "initial": {
           "faces": [
@@ -18716,8 +18717,8 @@
         "matched": false
       },
       "duration_ms": {
-        "blender": 0.10359997395426035,
-        "rust": 0.10969999999999999
+        "blender": 0.08279993198812008,
+        "rust": 0.0837
       }
     },
     {
@@ -19256,10 +19257,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.09449990466237068
+        "elapsed_ms": 0.07319997530430555
       },
       "rust": {
-        "elapsed_ms": 0.0602,
+        "elapsed_ms": 0.06760000000000001,
         "error": null,
         "initial": {
           "faces": [
@@ -19610,8 +19611,8 @@
         "matched": false
       },
       "duration_ms": {
-        "blender": 0.09449990466237068,
-        "rust": 0.0602
+        "blender": 0.07319997530430555,
+        "rust": 0.06760000000000001
       }
     },
     {
@@ -20150,10 +20151,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.09210000280290842
+        "elapsed_ms": 0.052600051276385784
       },
       "rust": {
-        "elapsed_ms": 0.049,
+        "elapsed_ms": 0.0537,
         "error": null,
         "initial": {
           "faces": [
@@ -20504,8 +20505,8 @@
         "matched": false
       },
       "duration_ms": {
-        "blender": 0.09210000280290842,
-        "rust": 0.049
+        "blender": 0.052600051276385784,
+        "rust": 0.0537
       }
     },
     {
@@ -21045,10 +21046,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.07179996464401484
+        "elapsed_ms": 0.062700011767447
       },
       "rust": {
-        "elapsed_ms": 0.0492,
+        "elapsed_ms": 0.0516,
         "error": null,
         "initial": {
           "faces": [
@@ -21399,8 +21400,8 @@
         "matched": false
       },
       "duration_ms": {
-        "blender": 0.07179996464401484,
-        "rust": 0.0492
+        "blender": 0.062700011767447,
+        "rust": 0.0516
       }
     },
     {
@@ -21940,10 +21941,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.11259992606937885
+        "elapsed_ms": 0.062400009483098984
       },
       "rust": {
-        "elapsed_ms": 0.087,
+        "elapsed_ms": 0.0499,
         "error": null,
         "initial": {
           "faces": [
@@ -22296,8 +22297,8 @@
         "matched": false
       },
       "duration_ms": {
-        "blender": 0.11259992606937885,
-        "rust": 0.087
+        "blender": 0.062400009483098984,
+        "rust": 0.0499
       }
     },
     {
@@ -22775,10 +22776,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.25240005925297737
+        "elapsed_ms": 0.2863999688997865
       },
       "rust": {
-        "elapsed_ms": 0.0507,
+        "elapsed_ms": 0.043000000000000003,
         "error": null,
         "initial": {
           "faces": [
@@ -23103,8 +23104,8 @@
         "matched": true
       },
       "duration_ms": {
-        "blender": 0.25240005925297737,
-        "rust": 0.0507
+        "blender": 0.2863999688997865,
+        "rust": 0.043000000000000003
       }
     },
     {
@@ -23529,10 +23530,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.16369996592402458
+        "elapsed_ms": 0.22179994266480207
       },
       "rust": {
-        "elapsed_ms": 0.0597,
+        "elapsed_ms": 0.0559,
         "error": "InvalidInput: ERROR: InvalidInput: Object has no vertex groups",
         "initial": {
           "faces": [
@@ -23823,8 +23824,8 @@
         "matched": false
       },
       "duration_ms": {
-        "blender": 0.16369996592402458,
-        "rust": 0.0597
+        "blender": 0.22179994266480207,
+        "rust": 0.0559
       }
     },
     {
@@ -24359,10 +24360,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.2172999083995819
+        "elapsed_ms": 0.23680005688220263
       },
       "rust": {
-        "elapsed_ms": 0.08660000000000001,
+        "elapsed_ms": 0.09079999999999999,
         "error": null,
         "initial": {
           "faces": [
@@ -24713,8 +24714,8 @@
         "matched": false
       },
       "duration_ms": {
-        "blender": 0.2172999083995819,
-        "rust": 0.08660000000000001
+        "blender": 0.23680005688220263,
+        "rust": 0.09079999999999999
       }
     },
     {
@@ -25249,10 +25250,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.20910007879137993
+        "elapsed_ms": 0.20869995933026075
       },
       "rust": {
-        "elapsed_ms": 0.067,
+        "elapsed_ms": 0.0492,
         "error": null,
         "initial": {
           "faces": [
@@ -25603,8 +25604,8 @@
         "matched": false
       },
       "duration_ms": {
-        "blender": 0.20910007879137993,
-        "rust": 0.067
+        "blender": 0.20869995933026075,
+        "rust": 0.0492
       }
     },
     {
@@ -26141,10 +26142,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.3114000428467989
+        "elapsed_ms": 0.21770002786070108
       },
       "rust": {
-        "elapsed_ms": 0.1344,
+        "elapsed_ms": 0.0815,
         "error": null,
         "initial": {
           "faces": [
@@ -26495,8 +26496,8 @@
         "matched": false
       },
       "duration_ms": {
-        "blender": 0.3114000428467989,
-        "rust": 0.1344
+        "blender": 0.21770002786070108,
+        "rust": 0.0815
       }
     },
     {
@@ -27036,10 +27037,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.09879993740469217
+        "elapsed_ms": 0.05549995694309473
       },
       "rust": {
-        "elapsed_ms": 0.0986,
+        "elapsed_ms": 0.0541,
         "error": null,
         "initial": {
           "faces": [
@@ -27390,8 +27391,8 @@
         "matched": false
       },
       "duration_ms": {
-        "blender": 0.09879993740469217,
-        "rust": 0.0986
+        "blender": 0.05549995694309473,
+        "rust": 0.0541
       }
     },
     {
@@ -27897,10 +27898,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.3076000139117241
+        "elapsed_ms": 0.5079000256955624
       },
       "rust": {
-        "elapsed_ms": 0.0891,
+        "elapsed_ms": 0.0453,
         "error": null,
         "initial": {
           "faces": [
@@ -28251,8 +28252,8 @@
         "matched": false
       },
       "duration_ms": {
-        "blender": 0.3076000139117241,
-        "rust": 0.0891
+        "blender": 0.5079000256955624,
+        "rust": 0.0453
       }
     },
     {
@@ -29518,10 +29519,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.33089995849877596
+        "elapsed_ms": 0.30830001924186945
       },
       "rust": {
-        "elapsed_ms": 0.2457,
+        "elapsed_ms": 0.1403,
         "error": null,
         "initial": {
           "faces": [
@@ -30270,8 +30271,8 @@
         "matched": false
       },
       "duration_ms": {
-        "blender": 0.33089995849877596,
-        "rust": 0.2457
+        "blender": 0.30830001924186945,
+        "rust": 0.1403
       }
     },
     {
@@ -31542,10 +31543,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.33300009090453386
+        "elapsed_ms": 0.2623000182211399
       },
       "rust": {
-        "elapsed_ms": 0.1436,
+        "elapsed_ms": 0.0802,
         "error": null,
         "initial": {
           "faces": [
@@ -32294,8 +32295,8 @@
         "matched": false
       },
       "duration_ms": {
-        "blender": 0.33300009090453386,
-        "rust": 0.1436
+        "blender": 0.2623000182211399,
+        "rust": 0.0802
       }
     },
     {
@@ -33602,10 +33603,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.36319997161626816
+        "elapsed_ms": 0.296599930152297
       },
       "rust": {
-        "elapsed_ms": 0.1572,
+        "elapsed_ms": 0.0937,
         "error": null,
         "initial": {
           "faces": [
@@ -34373,8 +34374,8 @@
         "matched": false
       },
       "duration_ms": {
-        "blender": 0.36319997161626816,
-        "rust": 0.1572
+        "blender": 0.296599930152297,
+        "rust": 0.0937
       }
     },
     {
@@ -35682,10 +35683,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.3677000058814883
+        "elapsed_ms": 0.3760999534279108
       },
       "rust": {
-        "elapsed_ms": 0.1303,
+        "elapsed_ms": 0.0814,
         "error": null,
         "initial": {
           "faces": [
@@ -36434,8 +36435,8 @@
         "matched": true
       },
       "duration_ms": {
-        "blender": 0.3677000058814883,
-        "rust": 0.1303
+        "blender": 0.3760999534279108,
+        "rust": 0.0814
       }
     },
     {
@@ -37714,10 +37715,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.4059999482706189
+        "elapsed_ms": 0.24260010104626417
       },
       "rust": {
-        "elapsed_ms": 0.121,
+        "elapsed_ms": 0.0807,
         "error": null,
         "initial": {
           "faces": [
@@ -38497,8 +38498,8 @@
         "matched": false
       },
       "duration_ms": {
-        "blender": 0.4059999482706189,
-        "rust": 0.121
+        "blender": 0.24260010104626417,
+        "rust": 0.0807
       }
     },
     {
@@ -39449,10 +39450,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.33110007643699646
+        "elapsed_ms": 0.34309993498027325
       },
       "rust": {
-        "elapsed_ms": 0.0976,
+        "elapsed_ms": 0.0605,
         "error": null,
         "initial": {
           "faces": [
@@ -40083,8 +40084,8 @@
         "matched": false
       },
       "duration_ms": {
-        "blender": 0.33110007643699646,
-        "rust": 0.0976
+        "blender": 0.34309993498027325,
+        "rust": 0.0605
       }
     },
     {
@@ -41045,10 +41046,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.3203999949619174
+        "elapsed_ms": 0.2362999366596341
       },
       "rust": {
-        "elapsed_ms": 0.10969999999999999,
+        "elapsed_ms": 0.0701,
         "error": null,
         "initial": {
           "faces": [
@@ -41679,8 +41680,8 @@
         "matched": false
       },
       "duration_ms": {
-        "blender": 0.3203999949619174,
-        "rust": 0.10969999999999999
+        "blender": 0.2362999366596341,
+        "rust": 0.0701
       }
     },
     {
@@ -42214,10 +42215,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.2354000462219119
+        "elapsed_ms": 0.19489997066557407
       },
       "rust": {
-        "elapsed_ms": 0.0371,
+        "elapsed_ms": 0.0488,
         "error": "InvalidInput: ERROR: InvalidInput: Object has no shape keys",
         "initial": {
           "faces": [
@@ -42562,8 +42563,8 @@
         "matched": false
       },
       "duration_ms": {
-        "blender": 0.2354000462219119,
-        "rust": 0.0371
+        "blender": 0.19489997066557407,
+        "rust": 0.0488
       }
     },
     {
@@ -43102,10 +43103,10 @@
             }
           ]
         },
-        "elapsed_ms": 0.282399938441813
+        "elapsed_ms": 0.2919000107795
       },
       "rust": {
-        "elapsed_ms": 0.052500000000000005,
+        "elapsed_ms": 0.0356,
         "error": "InvalidInput: ERROR: InvalidInput: All groups are locked",
         "initial": {
           "faces": [
@@ -43450,8 +43451,8 @@
         "matched": false
       },
       "duration_ms": {
-        "blender": 0.282399938441813,
-        "rust": 0.052500000000000005
+        "blender": 0.2919000107795,
+        "rust": 0.0356
       }
     }
   ]

@@ -12061,10 +12061,10 @@
     }
   ],
   "timings_seconds": {
-    "blender_fixture_seconds": 19.03751959989313,
-    "native_read_write_seconds": 2.5882805000292137,
-    "blender_reopen_reexport_seconds": 7.383903499925509,
-    "native_second_read_write_seconds": 0.44502290000673383
+    "blender_fixture_seconds": 2.6984303999925032,
+    "native_read_write_seconds": 1.1447576000355184,
+    "blender_reopen_reexport_seconds": 3.102174900006503,
+    "native_second_read_write_seconds": 0.43175900005735457
   },
   "summary": {
     "EXACT_MATCH": 98

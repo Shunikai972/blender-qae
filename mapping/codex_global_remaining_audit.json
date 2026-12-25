@@ -1,0 +1,748 @@
+{
+  "as_of_utc": "2026-12-25T01:45:32.361965+00:00",
+  "read_only_review": true,
+  "latest_local_render_wave_observed": 179,
+  "historical_mapping_generation": "2026-12-24T22:42:24.029895+00:00",
+  "historical_feature_counts": {
+    "PARITY_VERIFIED": 160,
+    "TESTED": 40,
+    "IMPLEMENTED": 0,
+    "BLOCKED": 0,
+    "DISCOVERED": 0
+  },
+  "interpretation": "160/200 tracked criteria, not 80% of Blender. All 34 subsystem records PARTIALLY_PORTED_VERIFIED; 6 TESTED are AETHER-native features, not missing Blender features. Old documents are not live final totals.",
+  "operator_static_r2": {
+    "total": 2499,
+    "routed_including_refusal": 2439,
+    "declared_implemented": 2200,
+    "explicit_refusal": 239,
+    "unrouted": 60,
+    "runtime_R2_revalidation": "verified RC0"
+  },
+  "node_registry_counts": {
+    "explicit_context_compute": 20,
+    "real_compute": 544
+  },
+  "node_category_counts": {
+    "COMPOSITING": {
+      "real_compute": 90
+    },
+    "FUNCTION": {
+      "real_compute": 55
+    },
+    "GENERAL": {
+      "real_compute": 1
+    },
+    "GEOMETRY": {
+      "explicit_context_compute": 20,
+      "real_compute": 246
+    },
+    "INTERNAL": {
+      "real_compute": 16
+    },
+    "SHADER": {
+      "real_compute": 100
+    },
+    "TEXTURE": {
+      "real_compute": 36
+    }
+  },
+  "target_GN_inventory": {
+    "classes": 90,
+    "partial": 13,
+    "untested": 77,
+    "complete": 0
+  },
+  "modifier_registry_count": 83,
+  "rna_inventory": 4012,
+  "rna_properties": 76856,
+  "workspace_packages": 27,
+  "crates": {
+    "aether_animation": {
+      "rust_source_files": 1,
+      "non_generated_named_rust_lines": 433
+    },
+    "aether_audio": {
+      "rust_source_files": 1,
+      "non_generated_named_rust_lines": 88
+    },
+    "aether_bmesh": {
+      "rust_source_files": 2,
+      "non_generated_named_rust_lines": 2578
+    },
+    "aether_cinematics": {
+      "rust_source_files": 1,
+      "non_generated_named_rust_lines": 135
+    },
+    "aether_cli": {
+      "rust_source_files": 1,
+      "non_generated_named_rust_lines": 1760
+    },
+    "aether_compositor": {
+      "rust_source_files": 2,
+      "non_generated_named_rust_lines": 1153
+    },
+    "aether_core": {
+      "rust_source_files": 7,
+      "non_generated_named_rust_lines": 703
+    },
+    "aether_depsgraph": {
+      "rust_source_files": 1,
+      "non_generated_named_rust_lines": 141
+    },
+    "aether_dna": {
+      "rust_source_files": 14,
+      "non_generated_named_rust_lines": 5224
+    },
+    "aether_geometry": {
+      "rust_source_files": 14,
+      "non_generated_named_rust_lines": 3885
+    },
+    "aether_io": {
+      "rust_source_files": 40,
+      "non_generated_named_rust_lines": 14574
+    },
+    "aether_materials": {
+      "rust_source_files": 4,
+      "non_generated_named_rust_lines": 1366
+    },
+    "aether_math": {
+      "rust_source_files": 1,
+      "non_generated_named_rust_lines": 766
+    },
+    "aether_mcp": {
+      "rust_source_files": 44,
+      "non_generated_named_rust_lines": 23674
+    },
+    "aether_modifiers": {
+      "rust_source_files": 6,
+      "non_generated_named_rust_lines": 4615
+    },
+    "aether_nodes": {
+      "rust_source_files": 29,
+      "non_generated_named_rust_lines": 8842
+    },
+    "aether_physics": {
+      "rust_source_files": 2,
+      "non_generated_named_rust_lines": 673
+    },
+    "aether_python": {
+      "rust_source_files": 1,
+      "non_generated_named_rust_lines": 262
+    },
+    "aether_render": {
+      "rust_source_files": 17,
+      "non_generated_named_rust_lines": 8769
+    },
+    "aether_rigging": {
+      "rust_source_files": 2,
+      "non_generated_named_rust_lines": 690
+    },
+    "aether_rna": {
+      "rust_source_files": 3,
+      "non_generated_named_rust_lines": 140
+    },
+    "aether_scene": {
+      "rust_source_files": 2,
+      "non_generated_named_rust_lines": 703
+    },
+    "aether_sculpt": {
+      "rust_source_files": 1,
+      "non_generated_named_rust_lines": 609
+    },
+    "aether_semantics": {
+      "rust_source_files": 1,
+      "non_generated_named_rust_lines": 188
+    },
+    "aether_sequencer": {
+      "rust_source_files": 1,
+      "non_generated_named_rust_lines": 88
+    },
+    "aether_ui": {
+      "rust_source_files": 3,
+      "non_generated_named_rust_lines": 659
+    },
+    "aether_volumes": {
+      "rust_source_files": 1,
+      "non_generated_named_rust_lines": 365
+    }
+  },
+  "read_only_api_examples": {
+    "audio": [
+      "AudioBuffer",
+      "sine_wave",
+      "lipsync_rms_per_frame",
+      "to_wav_pcm16"
+    ],
+    "sequencer": [
+      "Strip",
+      "SequenceTimeline",
+      "cut_frames"
+    ],
+    "depsgraph": [
+      "add_node",
+      "add_relation",
+      "tag_dirty",
+      "dirty_eval_order"
+    ],
+    "physics": [
+      "ClothSimulation",
+      "RigidBodyWorld",
+      "ParticleSystem",
+      "step_rigid_world_ccd"
+    ],
+    "volumes": [
+      "SparseSdfGrid",
+      "SmokeGrid"
+    ],
+    "sculpt": [
+      "SculptBrush",
+      "apply_sculpt_stroke"
+    ],
+    "rigging": [
+      "Armature",
+      "solve_ik_fabrik",
+      "evaluate_shape_keys"
+    ],
+    "python": [
+      "parse_safe_bpy_script"
+    ],
+    "ui": [
+      "serve_supervision_interactive"
+    ]
+  },
+  "partial_subsystems": [
+    {
+      "id": "subsystem.CMakeLists.txt",
+      "status": "PARTIALLY_PORTED_VERIFIED",
+      "covered": "Pinned upstream MSVC/Ninja Release build, generated DNA/RNA and executable version smoke test",
+      "uncovered_historical": "Clang AST analysis and upstream test suite",
+      "note": "Historical decomposition, newer Codex/Gemini work may cover selected cases; consult recent evidence."
+    },
+    {
+      "id": "subsystem.animrig",
+      "status": "PARTIALLY_PORTED_VERIFIED",
+      "covered": "Layered Actions, slots, FCurves, Bezier/Cycle/Extrapolation, NLA, Drivers(SUM), Pose, autoside_names, rotation_mode_set",
+      "uncovered_historical": "Full action layers blending, arbitrary python drivers disabled by default",
+      "note": "Historical decomposition, newer Codex/Gemini work may cover selected cases; consult recent evidence."
+    },
+    {
+      "id": "subsystem.asset_system",
+      "status": "PARTIALLY_PORTED_VERIFIED",
+      "covered": "Asset metadata + real blender_assets.cats.txt catalog index parser/writer verified vs Blender 5.2.2",
+      "uncovered_historical": "Preview thumbnail gallery UI",
+      "note": "Historical decomposition, newer Codex/Gemini work may cover selected cases; consult recent evidence."
+    },
+    {
+      "id": "subsystem.blendthumb",
+      "status": "PARTIALLY_PORTED_VERIFIED",
+      "covered": "DNA header/preview TEST block parser & encoder roundtrip verified",
+      "uncovered_historical": "PNG-compressed preview encoding inside .blend save",
+      "note": "Historical decomposition, newer Codex/Gemini work may cover selected cases; consult recent evidence."
+    },
+    {
+      "id": "subsystem.blenfont",
+      "status": "PARTIALLY_PORTED_VERIFIED",
+      "covered": "Minimal bitmap/HUD text + SFNT head/hhea/hmtx metrics parser & line wrapping verified on real TTF",
+      "uncovered_historical": "Full FreeType/OpenType glyph shaping & kerning",
+      "note": "Historical decomposition, newer Codex/Gemini work may cover selected cases; consult recent evidence."
+    },
+    {
+      "id": "subsystem.blenkernel",
+      "status": "PARTIALLY_PORTED_VERIFIED",
+      "covered": "Scene/Object/Mesh/Collection/Modifier/Curve/GPencil-v3 kernels",
+      "uncovered_historical": "Full Metaball/Lattice/Speaker/MovieClip kernels",
+      "note": "Historical decomposition, newer Codex/Gemini work may cover selected cases; consult recent evidence."
+    },
+    {
+      "id": "subsystem.blenlib",
+      "status": "PARTIALLY_PORTED_VERIFIED",
+      "covered": "Vectors, matrices, quaternions, BVH, spatial hash, deterministic seeds",
+      "uncovered_historical": "BLI full container/task-pool surface",
+      "note": "Historical decomposition, newer Codex/Gemini work may cover selected cases; consult recent evidence."
+    },
+    {
+      "id": "subsystem.blenloader",
+      "status": "PARTIALLY_PORTED_VERIFIED",
+      "covered": "Standalone template-free .blend v5 writer (raw & Zstd) incl. World, Curve, MetaBall + reader",
+      "uncovered_historical": "Library override roundtrip",
+      "note": "Historical decomposition, newer Codex/Gemini work may cover selected cases; consult recent evidence."
+    },
+    {
+      "id": "subsystem.blenloader_core",
+      "status": "PARTIALLY_PORTED_VERIFIED",
+      "covered": "SDNA1 schema parser & block/pointer relocation",
+      "uncovered_historical": "Older pre-5.0 legacy version patching",
+      "note": "Historical decomposition, newer Codex/Gemini work may cover selected cases; consult recent evidence."
+    },
+    {
+      "id": "subsystem.blentranslation",
+      "status": "PARTIALLY_PORTED_VERIFIED",
+      "covered": "UTF-8 strings + pure-Rust GNU Gettext .mo binary catalog parser verified on Blender 5.2.2 fr/blender.mo",
+      "uncovered_historical": "Runtime plural-form expressions & full UI string binding",
+      "note": "Historical decomposition, newer Codex/Gemini work may cover selected cases; consult recent evidence."
+    },
+    {
+      "id": "subsystem.bmesh",
+      "status": "PARTIALLY_PORTED_VERIFIED",
+      "covered": "BMesh edit ops, selection, extrude, inset, bevel, bridge, dissolve, cleanup",
+      "uncovered_historical": "Exact arbitrary non-manifold boolean edge cases",
+      "note": "Historical decomposition, newer Codex/Gemini work may cover selected cases; consult recent evidence."
+    },
+    {
+      "id": "subsystem.compositor",
+      "status": "PARTIALLY_PORTED_VERIFIED",
+      "covered": "90 real_compute compositor nodes + Vulkan GPU compute compositor verified vs Blender 5.2.2",
+      "uncovered_historical": "Full multi-pass realtime compositor graph scheduler",
+      "note": "Historical decomposition, newer Codex/Gemini work may cover selected cases; consult recent evidence."
+    },
+    {
+      "id": "subsystem.cpucheck",
+      "status": "PARTIALLY_PORTED_VERIFIED",
+      "covered": "Safe portable Rust target feature detection (SSE2/SSE4.1/AVX/AVX2/FMA/AVX-512F) verified on host CPU",
+      "uncovered_historical": "AVX-512 runtime dispatch kernels",
+      "note": "Historical decomposition, newer Codex/Gemini work may cover selected cases; consult recent evidence."
+    },
+    {
+      "id": "subsystem.datatoc",
+      "status": "PARTIALLY_PORTED_VERIFIED",
+      "covered": "Embedded blender522.sdna + pure-Rust OCIO .cube 3D LUT trilinear parser verified on filmic_desat_33.cube",
+      "uncovered_historical": "Icons/fonts embedded bundles",
+      "note": "Historical decomposition, newer Codex/Gemini work may cover selected cases; consult recent evidence."
+    },
+    {
+      "id": "subsystem.depsgraph",
+      "status": "PARTIALLY_PORTED_VERIFIED",
+      "covered": "Topological evaluation, dirty flags, driver propagation",
+      "uncovered_historical": "Full COW multi-threaded frame evaluation graph",
+      "note": "Historical decomposition, newer Codex/Gemini work may cover selected cases; consult recent evidence."
+    },
+    {
+      "id": "subsystem.draw",
+      "status": "PARTIALLY_PORTED_VERIFIED",
+      "covered": "Vulkan PBR viewport, PCF 3x3 shadows, UV, HDRI, FaceId/WorldPos, BVH path tracer, NormalMap/Bump/Displacement",
+      "uncovered_historical": "Full EEVEE Next screen-space GI & probe cache",
+      "note": "Historical decomposition, newer Codex/Gemini work may cover selected cases; consult recent evidence."
+    },
+    {
+      "id": "subsystem.editors",
+      "status": "PARTIALLY_PORTED_VERIFIED",
+      "covered": "1242 declared native operators across 61/77 modules (0 unverified, 16/77 modules with refusals)",
+      "uncovered_historical": "975 refused routes and 257 unrouted operators",
+      "note": "Historical decomposition, newer Codex/Gemini work may cover selected cases; consult recent evidence."
+    },
+    {
+      "id": "subsystem.freestyle",
+      "status": "PARTIALLY_PORTED_VERIFIED",
+      "covered": "SVG freestyle exporter + 3D silhouette/boundary/crease edge extractor verified on cube projection",
+      "uncovered_historical": "Full Python style-module viewmap chaining",
+      "note": "Historical decomposition, newer Codex/Gemini work may cover selected cases; consult recent evidence."
+    },
+    {
+      "id": "subsystem.functions",
+      "status": "PARTIALLY_PORTED_VERIFIED",
+      "covered": "55 real_compute FunctionNode evaluators & field math",
+      "uncovered_historical": "JIT/multi-function SIMD batch evaluation",
+      "note": "Historical decomposition, newer Codex/Gemini work may cover selected cases; consult recent evidence."
+    },
+    {
+      "id": "subsystem.geometry",
+      "status": "PARTIALLY_PORTED_VERIFIED",
+      "covered": "Mesh, topology graph, SDF, BVH, manifold Surface Nets",
+      "uncovered_historical": "Full curves/hair/volume attribute domain transfer",
+      "note": "Historical decomposition, newer Codex/Gemini work may cover selected cases; consult recent evidence."
+    },
+    {
+      "id": "subsystem.gpu",
+      "status": "PARTIALLY_PORTED_VERIFIED",
+      "covered": "wgpu 24.0.5 Vulkan compute & render pipelines, HDR+guide OIDN, GPU compositor (AMD Radeon RX 6600)",
+      "uncovered_historical": "Bindless descriptors & GPU-driven indirect culling",
+      "note": "Historical decomposition, newer Codex/Gemini work may cover selected cases; consult recent evidence."
+    },
+    {
+      "id": "subsystem.ikplugin",
+      "status": "PARTIALLY_PORTED_VERIFIED",
+      "covered": "FABRIK/CCD IK solver & bone constraints verified vs Blender 5.2.2 2-bone IK",
+      "uncovered_historical": "Full iTaSC solver",
+      "note": "Historical decomposition, newer Codex/Gemini work may cover selected cases; consult recent evidence."
+    },
+    {
+      "id": "subsystem.imbuf",
+      "status": "PARTIALLY_PORTED_VERIFIED",
+      "covered": "PNG/EXR(f32,f16,RLE,ZIP,PIZ,DWAA,DWAB,MultiPart,tiled mipmaps/ripmaps,deep NONE/RLE/ZIPS UINT/HALF/FLOAT,subsampled) codecs",
+      "uncovered_historical": "AVIF/JPEG2000/WEBP/DPX",
+      "note": "Historical decomposition, newer Codex/Gemini work may cover selected cases; consult recent evidence."
+    },
+    {
+      "id": "subsystem.io",
+      "status": "PARTIALLY_PORTED_VERIFIED",
+      "covered": "OBJ/STL/PLY/GLB/FBX(pivots+constraints)/USDC(recursive subLayers/refs/payloads)/USDA/ABC/OpenVDB(ZIP,BLOSC LZ4/Zlib/Zstd/bitshuffle)/EXR/MDD/PC2",
+      "uncovered_historical": "Full custom dict USD & multi-prim animation import",
+      "note": "Historical decomposition, newer Codex/Gemini work may cover selected cases; consult recent evidence."
+    },
+    {
+      "id": "subsystem.makesdna",
+      "status": "PARTIALLY_PORTED_VERIFIED",
+      "covered": "blender522.sdna parser & struct layout generator",
+      "uncovered_historical": "Automated C-header struct regen",
+      "note": "Historical decomposition, newer Codex/Gemini work may cover selected cases; consult recent evidence."
+    },
+    {
+      "id": "subsystem.makesrna",
+      "status": "PARTIALLY_PORTED_VERIFIED",
+      "covered": "4,012 structs / 76,856 typed RNA properties generated from Blender 5.2.2",
+      "uncovered_historical": "Full runtime RNA callback hooks",
+      "note": "Historical decomposition, newer Codex/Gemini work may cover selected cases; consult recent evidence."
+    },
+    {
+      "id": "subsystem.modifiers",
+      "status": "PARTIALLY_PORTED_VERIFIED",
+      "covered": "83/83 modifier types PARITY_VERIFIED in differential suites",
+      "uncovered_historical": "Deep multi-modifier interactive cage editing",
+      "note": "Historical decomposition, newer Codex/Gemini work may cover selected cases; consult recent evidence."
+    },
+    {
+      "id": "subsystem.nodes",
+      "status": "PARTIALLY_PORTED_VERIFIED",
+      "covered": "564 classes (544 real_compute, 20 explicit_context_compute, 0 blind relays)",
+      "uncovered_historical": "Full numerical shader equivalence across all BSDF/volume variants",
+      "note": "Historical decomposition, newer Codex/Gemini work may cover selected cases; consult recent evidence."
+    },
+    {
+      "id": "subsystem.python",
+      "status": "PARTIALLY_PORTED_VERIFIED",
+      "covered": "Safe non-exec bpy parser & operator registry (arbitrary Python disabled)",
+      "uncovered_historical": "Sandboxed optional scripting runtime",
+      "note": "Historical decomposition, newer Codex/Gemini work may cover selected cases; consult recent evidence."
+    },
+    {
+      "id": "subsystem.render",
+      "status": "PARTIALLY_PORTED_VERIFIED",
+      "covered": "CPU BVH raytracer + Vulkan BVH path tracer (exact Cycles HSV/Fresnel/LayerWeight/Blackbody/Wavelength, HDR+guides OIDN, NormalMap/Bump/Displacement, bump_shadowing_term, VolumeAbsorption, multi-texture, linked WGSL graphs)",
+      "uncovered_historical": "Full Cycles MIS/SVM/OSL/spectral parity",
+      "note": "Historical decomposition, newer Codex/Gemini work may cover selected cases; consult recent evidence."
+    },
+    {
+      "id": "subsystem.sequencer",
+      "status": "PARTIALLY_PORTED_VERIFIED",
+      "covered": "Headless strip/timeline evaluation & edits",
+      "uncovered_historical": "Full FFmpeg video encode/decode & waveforms",
+      "note": "Historical decomposition, newer Codex/Gemini work may cover selected cases; consult recent evidence."
+    },
+    {
+      "id": "subsystem.shader_fx",
+      "status": "PARTIALLY_PORTED_VERIFIED",
+      "covered": "GPencil/ShaderFX stack (Blur/Colorize/Pixelate/Rim/Shadow/Glow/WaveDistort) numerically verified",
+      "uncovered_historical": "Full realtime viewport GPencil FX stack",
+      "note": "Historical decomposition, newer Codex/Gemini work may cover selected cases; consult recent evidence."
+    },
+    {
+      "id": "subsystem.simulation",
+      "status": "PARTIALLY_PORTED_VERIFIED",
+      "covered": "XPBD Cloth bending/self-collision, Rigid CCD/Coulomb/2-body, OpenVDB ZIP/BLOSC",
+      "uncovered_historical": "Full FLIP/Mantaflow solver parity",
+      "note": "Historical decomposition, newer Codex/Gemini work may cover selected cases; consult recent evidence."
+    },
+    {
+      "id": "subsystem.windowmanager",
+      "status": "PARTIALLY_PORTED_VERIFIED",
+      "covered": "Headless MCP server + local HTTP Vulkan supervision UI + Undo/Redo",
+      "uncovered_historical": "Native multi-window OS desktop shell",
+      "note": "Historical decomposition, newer Codex/Gemini work may cover selected cases; consult recent evidence."
+    }
+  ],
+  "historical_40_tested": [
+    {
+      "id": "core.persistent_ids",
+      "domain": "CORE",
+      "limitations": "Couche AETHER native alignée sur les conventions Blender; mapping complet DNA ID en Phase 2."
+    },
+    {
+      "id": "geometry.ir",
+      "domain": "AI_NATIVE",
+      "limitations": "Sous-ensemble initial des requêtes SELECT/MEASURE/FIND/VALIDATE opérationnel."
+    },
+    {
+      "id": "semantics.scene_graph",
+      "domain": "AI_NATIVE",
+      "limitations": "Déduction automatique de touching/intersecting/above/below/inside implémentée."
+    },
+    {
+      "id": "mcp.server_stdio_http",
+      "domain": "AI_NATIVE",
+      "limitations": "Transport testé localement. Navigation comparée dans Blender, métadonnées et presse-papiers internes. Voir wave84_operator_audit.json pour les refus."
+    },
+    {
+      "id": "compat.bpy_safe_parser",
+      "domain": "AI_NATIVE",
+      "limitations": "Sous-ensemble d'instructions bpy.ops; pas de runtime Python complet."
+    },
+    {
+      "id": "ui.ai_supervision_panel",
+      "domain": "UI",
+      "limitations": "Vue Vulkan orthographique locale avec profondeur et orbite. Parité DRW, édition et matériaux interactifs à étendre."
+    },
+    {
+      "id": "subsystem.CMakeLists.txt",
+      "domain": "SUBSYSTEM",
+      "limitations": "MSVC + SDK locaux, Ninja Release et exécutable 5.2.2 vérifiés. Voir mapping/blender_build.json."
+    },
+    {
+      "id": "subsystem.animrig",
+      "domain": "SUBSYSTEM",
+      "limitations": "Couvert partiellement par crates/aether_animation (FCurve PARITY_VERIFIED; NLA/layers restants)."
+    },
+    {
+      "id": "subsystem.asset_system",
+      "domain": "SUBSYSTEM",
+      "limitations": "Couvert partiellement par crates/aether_core::assets (AssetCatalog/search/tags testé unitairement; indexation librairies .blend restante)."
+    },
+    {
+      "id": "subsystem.blendthumb",
+      "domain": "SUBSYSTEM",
+      "limitations": "Couvert partiellement par crates/aether_dna::thumb (extract_blend_thumbnail sur bloc TEST testé sur ref_cube_522.blend + bloc synthétique)."
+    },
+    {
+      "id": "subsystem.blenfont",
+      "domain": "SUBSYSTEM",
+      "limitations": "Couvert partiellement par crates/aether_ui::bitmap_font (rasterizer 5x7 ASCII sans C FreeType; TrueType/HarfBuzz restants)."
+    },
+    {
+      "id": "subsystem.blenkernel",
+      "domain": "SUBSYSTEM",
+      "limitations": "Couvert partiellement par crates/aether_scene, aether_geometry, aether_animation et aether_rigging (Scene/Object/Mesh/Action/Armature/Constraints/Undo)."
+    },
+    {
+      "id": "subsystem.blenlib",
+      "domain": "SUBSYSTEM",
+      "limitations": "Couvert partiellement par crates/aether_math & aether_geometry (TRS/Euler/Quat PARITY_VERIFIED)."
+    },
+    {
+      "id": "subsystem.blenloader",
+      "domain": "SUBSYSTEM",
+      "limitations": "Couvert partiellement par crates/aether_dna::writer (mono/scène/multi-objets Zstd PARITY_VERIFIED)."
+    },
+    {
+      "id": "subsystem.blenloader_core",
+      "domain": "SUBSYSTEM",
+      "limitations": "Couvert partiellement par crates/aether_dna lecteur BLENDER17/Zstd (PARITY_VERIFIED)."
+    },
+    {
+      "id": "subsystem.blentranslation",
+      "domain": "SUBSYSTEM",
+      "limitations": "Couvert partiellement par crates/aether_core::i18n (dictionnaire EN/FR testé unitairement; catalogues gettext .mo complets restants)."
+    },
+    {
+      "id": "subsystem.bmesh",
+      "domain": "SUBSYSTEM",
+      "limitations": "Couvert partiellement par crates/aether_bmesh (6 ops PARITY_VERIFIED; knife/bridge/loopcut restants)."
+    },
+    {
+      "id": "subsystem.compositor",
+      "domain": "SUBSYSTEM",
+      "limitations": "Couvert partiellement par crates/aether_compositor (CompositorNodeTree DAG 17 CompNodeKind + AlphaOver/Mix/Blur/Bloom/AgX)."
+    },
+    {
+      "id": "subsystem.cpucheck",
+      "domain": "SUBSYSTEM",
+      "limitations": "Couvert par crates/aether_core::cpu_caps (détection SIMD x86_64/aarch64 runtime sans unsafe)."
+    },
+    {
+      "id": "subsystem.datatoc",
+      "domain": "SUBSYSTEM",
+      "limitations": "Couvert par crates/aether_core::datatoc (encodeur assets binaires -> slices Rust)."
+    },
+    {
+      "id": "subsystem.depsgraph",
+      "domain": "SUBSYSTEM",
+      "limitations": "Couvert partiellement par crates/aether_depsgraph (dirty flags + ordre topologique)."
+    },
+    {
+      "id": "subsystem.draw",
+      "domain": "SUBSYSTEM",
+      "limitations": "Vue Vulkan orthographique locale avec profondeur et orbite. Parité DRW, édition et matériaux interactifs à étendre."
+    },
+    {
+      "id": "subsystem.editors",
+      "domain": "SUBSYSTEM",
+      "limitations": "Couvert partiellement par crates/aether_ui (supervision web) & crates/aether_sculpt."
+    },
+    {
+      "id": "subsystem.freestyle",
+      "domain": "SUBSYSTEM",
+      "limitations": "Couvert partiellement par crates/aether_io::svg_freestyle (export SVG vectoriel; solveur de visibilité/lignes view-map restant)."
+    },
+    {
+      "id": "subsystem.functions",
+      "domain": "SUBSYSTEM",
+      "limitations": "Couvert partiellement par crates/aether_nodes::fields (FieldExpr vectorisé par sommet; ordonnanceur multi-function complet restant)."
+    },
+    {
+      "id": "subsystem.geometry",
+      "domain": "SUBSYSTEM",
+      "limitations": "Couvert partiellement par crates/aether_geometry (Mesh/Bvh/Sdf/IR)."
+    },
+    {
+      "id": "subsystem.gpu",
+      "domain": "SUBSYSTEM",
+      "limitations": "Vue Vulkan orthographique locale avec profondeur et orbite. Parité DRW, édition et matériaux interactifs à étendre."
+    },
+    {
+      "id": "subsystem.ikplugin",
+      "domain": "SUBSYSTEM",
+      "limitations": "Couvert partiellement par crates/aether_rigging (FABRIK IK)."
+    },
+    {
+      "id": "subsystem.imbuf",
+      "domain": "SUBSYSTEM",
+      "limitations": "Couvert partiellement par crates/aether_io::exr (RGB f32/RGBA f16/multi-AOV PARITY_VERIFIED) & PPM."
+    },
+    {
+      "id": "subsystem.io",
+      "domain": "SUBSYSTEM",
+      "limitations": "Couverture partielle des formats dans crates/aether_io. Les limites des cas ABC, VDB et USDC figurent dans les entrées io.*."
+    },
+    {
+      "id": "subsystem.makesdna",
+      "domain": "SUBSYSTEM",
+      "limitations": "Couvert partiellement par crates/aether_dna (SDNA dynamique 993 structs + AttributeStorage)."
+    },
+    {
+      "id": "subsystem.makesrna",
+      "domain": "SUBSYSTEM",
+      "limitations": "Couvert partiellement par crates/aether_rna (4 012 structs RNA auto-générées; accesseurs runtime restants)."
+    },
+    {
+      "id": "subsystem.modifiers",
+      "domain": "SUBSYSTEM",
+      "limitations": "83 / 83 modificateurs couverts dans crates/aether_modifiers (66 PARITY_VERIFIED)."
+    },
+    {
+      "id": "subsystem.nodes",
+      "domain": "SUBSYSTEM",
+      "limitations": "Couvert partiellement par crates/aether_nodes (84 NodeKind + FieldExpr + SimulationZone / 564 classes)."
+    },
+    {
+      "id": "subsystem.python",
+      "domain": "SUBSYSTEM",
+      "limitations": "Couvert partiellement par crates/aether_python (parseur déclaratif sûr bpy.ops sans eval)."
+    },
+    {
+      "id": "subsystem.render",
+      "domain": "SUBSYSTEM",
+      "limitations": "Couvert partiellement par crates/aether_render (raytracer/path tracer CPU + ShaderNodeTree + caméra PARITY_VERIFIED)."
+    },
+    {
+      "id": "subsystem.sequencer",
+      "domain": "SUBSYSTEM",
+      "limitations": "Couvert partiellement par crates/aether_sequencer (timeline VSE strips/cuts)."
+    },
+    {
+      "id": "subsystem.shader_fx",
+      "domain": "SUBSYSTEM",
+      "limitations": "Couvert par crates/aether_compositor::shader_fx (Blur/Colorize/Glow/Pixelate/WaveDistort/Rim/Shadow/Flip)."
+    },
+    {
+      "id": "subsystem.simulation",
+      "domain": "SUBSYSTEM",
+      "limitations": "Couvert partiellement par crates/aether_physics & crates/aether_volumes."
+    },
+    {
+      "id": "subsystem.windowmanager",
+      "domain": "SUBSYSTEM",
+      "limitations": "Couvert partiellement par crates/aether_mcp (serveur JSON-RPC stdio/HTTP, 146 opérateurs natifs)."
+    }
+  ],
+  "priorities": [
+    {
+      "priority": 1,
+      "domain": "Scene / depsgraph / RNA",
+      "remaining": "Full COW multi-threaded dependency evaluation, recursive instance and cross-object data lifetimes, animation/constraint evaluation, runtime RNA callback hooks and complete BKE kernels (Metaball/Lattice/Speaker/MovieClip).",
+      "evidence": "subsystem.blenkernel, depsgraph, makesrna; API is dirty/tag/topological order in aether_depsgraph."
+    },
+    {
+      "priority": 2,
+      "domain": "Operator semantics / modal tools / UI",
+      "remaining": "239 explicit refusal and 60 unrouted at R2 static checkpoint; verify declared native routes by real mutations and context/undo; implement modal selections, mesh edit, drag/import, OS features only where relevant. Native multi-window editor shell, viewport tools and add-on API remain incomplete.",
+      "evidence": "wave84_operator_audit.json R2 static; codex_operator_audit R1 actual 2499 inventory; R2 live audit pending in integrated validation."
+    },
+    {
+      "priority": 3,
+      "domain": "Nodes / modifiers / geometry",
+      "remaining": "Field and typed attribute propagation across all domains, n-gons, custom normals, graph import and nested zones, partial realization, arbitrary boolean and mesh editing; 13/90 target GN classes PARTIAL, 77 UNTESTED; broader 266 geometry node entries. Modifier chains/cage editing, texture/shader/compositor nodes need actual independent tests. Native quad remesh still 6 of 12 PARTIAL; budget/quality gaps.",
+      "evidence": "codex_geometry_nodes_inventory.json; node_behavior_matrix.json categories; quad R3 archived evidence."
+    },
+    {
+      "priority": 4,
+      "domain": "Rendering / viewport",
+      "remaining": "Improve G-buffer rasterization and remove GPU→CPU readbacks, real-time large scenes, full scene image and temporal validation against EEVEE/Cycles, partial-alpha shadows, full SVM/OSL and effects/material interactions. Recent independent Wave 170, 169, 178, 179 cover parts once listed missing, not full parity.",
+      "evidence": "W169 3/3 MIS fixtures, W170 GPU fog/temporal, W178 32/32 Principled sockets wired, W179 24/24 render lib tests and 612.20ms warm 768×432, 5 G-buffer readbacks and 21MB uploads remain; Gemini evidence read-only, not replayed by this audit."
+    },
+    {
+      "priority": 5,
+      "domain": "Interchange / asset IO / rigging",
+      "remaining": "Full arbitrary FBX bind orientation, layer mixing and cubic/weighted tangents, smooth normal fans; complete USD composition and constraints, glTF sparse/multi-UV/KHR, legacy .blend and library override roundtrips, robust arbitrary data versioning; OpenVDB Blosc2/v3 and nonaffine, HalfFloat writing, Alembic broad properties. EXR broader writer/read formats, Freestyle viewmap and MTL/vertex color roundtrips.",
+      "evidence": "io_capabilities.json W166 baseline + Codex IO reports, later lanes corrected many fixtures."
+    },
+    {
+      "priority": 6,
+      "domain": "Simulation / physics / sculpt / animation",
+      "remaining": "Full FLIP/Mantaflow, complex cloth/rigid collisions and caching, broad particles; iTaSC IK, action layers/NLA and drivers; interactive sculpt/Dyntopo/multires, arbitrary brush topology and performance.",
+      "evidence": "subsystem.simulation, animrig, ikplugin, sculpt and source public APIs."
+    },
+    {
+      "priority": 7,
+      "domain": "Compositor / Grease Pencil / Freestyle",
+      "remaining": "Real-time arbitrary compositor scheduler, GP full effects stack, full Freestyle visibility/view-map and style modules.",
+      "evidence": "subsystem.compositor, shader_fx, freestyle; aether_compositor finite node operations and DAG."
+    },
+    {
+      "priority": 8,
+      "domain": "VSE / audio / add-ons / UI infrastructure",
+      "remaining": "FFmpeg video decode/encode and timeline effects, audio device/playback/advanced mix, waveforms, production editor, native desktop UI/tool modes, full font shaping/i18n, asset gallery; optional sandboxed Python runtime/add-ons if required.",
+      "evidence": "aether_audio and aether_sequencer ~88 handwritten Rust lines each; basic buffer/WAV/RMS/timeline API. aether_python safe parser only; subsystem.windowmanager, blenfont, blentranslation, asset_system."
+    },
+    {
+      "priority": 9,
+      "domain": "Verification / release",
+      "remaining": "Independent coverage ledger per behavior and real reference fixture; clean full-workspace/all-feature build after Gemini freezes, CI and reproducible platform packages, complete scene workflows, longer random/property/fuzz/load tests, resource usage and fail-closed paths.",
+      "evidence": "Historical W166 193/208 tests not current full-workspace replay; current scoped suite 181/181, no claim whole app 100%."
+    }
+  ],
+  "latest_render_evidence": {
+    "source": "docs/VALIDATION_WAVE179.md",
+    "warm_ms": 612.2,
+    "resolution": [
+      768,
+      432
+    ],
+    "fps_derived": 1.633453119895459,
+    "cold_ms": 536.19,
+    "render_lib_tests_reported": 24,
+    "previous_warm_ms": 1213.94,
+    "note": "Read documentation; not independently rerun. W179 is local concurrent work and may be newer than public checkpoint."
+  },
+  "codex_current_scoped_validation": {
+    "rust_passed": 181,
+    "failed": 0,
+    "ignored": 0,
+    "global_differential_replay": "9/9 commands RC0 and fresh reports; operator audit RC0; six PARTIAL quad comparisons preserved"
+  },
+  "operator_runtime_audit_r2": {
+    "counts": {
+      "IMPLEMENTED": 2200,
+      "UNSUPPORTED": 239,
+      "DISCOVERED": 60
+    },
+    "verification": {
+      "NOT_INDEPENDENTLY_VERIFIED": 2190,
+      "REFUSED": 238,
+      "NOT_ROUTED": 60,
+      "REFUSAL_NEGATIVE_VERIFIED": 1,
+      "DIFFERENTIAL_SUBSET_VERIFIED": 9,
+      "MANUAL_APPROXIMATION_NOT_DIFFERENTIAL": 1
+    },
+    "inventory_match": 2499,
+    "brush_refusal_verified": true
+  }
+}

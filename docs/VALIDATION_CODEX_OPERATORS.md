@@ -71,3 +71,7 @@ Les deux rapports R1 sont archivés byte-for-byte, hors glob de rapports agrég�
 - codex_operators_parity_report.json SHA-256 71c7648726d3362ccc42d6ef67f4df2d695f42b1172af272ca1cfd26b43b9cf8.
 
 **État R2 au moment de ce correctif : NOT_TESTED** (sources et classement statique seulement, aucun lien lancé). Le test négatif sera validé au prochain build autorisé. Le nouvel audit doit vérifier conjointement poll Blender = false, erreur MCP, absence de réponse structurée de succès, état inchangé, classification UNSUPPORTED et rust_native_available=false ; cette preuve de refus n'est pas une nouvelle parité algorithmique ni un 43e cas différentiel. Le script différentiel maintient les mêmes 42 expériences et ajoute le SHA de Wave139 à son verrou de provenance.
+
+## R2 — résultat de la revalidation intégrée
+
+Les onze tests Rust du lot figurent dans les 181 tests intégrés réussis. Rejeu du banc : 42/42 EXACT_MATCH, RC0 ; audit runtime RC0, inventaires 2499/2499, 2200 déclarés IMPLEMENTED, 239 UNSUPPORTED et 60 DISCOVERED. Le refus `brush.asset_revert` est `REFUSAL_NEGATIVE_VERIFIED`, état inchangé, Blender poll false. Les autres 2190 déclarations IMPLEMENTED ne sont pas prouvées indépendamment par ce lot. SHA rapport `572be53773b254afc43073857193354b2e5ea57f0be81df9f65d64f1e7d66fb8`, SHA audit `d3b0d9ac61359c92913bf0083158959681a5646c2c5061cff697e71441eae9d4`.

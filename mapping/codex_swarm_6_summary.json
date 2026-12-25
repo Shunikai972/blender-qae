@@ -1,6 +1,6 @@
 {
-  "status": "SIX_AGENT_LANES_FROZEN_GLOBAL_REVALIDATION_RUNNING",
-  "updated_utc": "2026-12-25T01:34:30.216307+00:00",
+  "status": "GLOBAL_REVALIDATION_PASSED_WITH_DOCUMENTED_LIMITS",
+  "updated_utc": "2026-12-25T01:48:55.813920+00:00",
   "agent_count_launched": 6,
   "model": "gpt-6.2-astra",
   "reasoning_effort": "ultra",
@@ -33,7 +33,15 @@
     }
   },
   "remote_requested": "Shunikai972/blender-qae",
-  "publication": "source snapshot prepared for public GitHub; agent lane reports frozen; initial checkout checkpoint not yet pushed. Follow-up integration evidence will be committed separately.",
+  "publication": {
+    "repo": "https://github.com/Shunikai972/blender-qae",
+    "branch": "main",
+    "checkpoint_commit": "dea4d26d5eb541241a963665fbbdd35ceceb95fe",
+    "remote_verified": true,
+    "file_count": 734,
+    "notes": "Source-only reviewed snapshot; global rerun pending. Final evidence to be added in second commit.",
+    "followup": "integrated validation and global audit ready for second commit; first checkpoint remotely verified"
+  },
   "limits": "No parity percentage; independent work ongoing; reports not yet consolidated.",
   "interim_agent_status": {
     "quad": "22 Rust tests R3; 6 quality comparisons, 6 partial, 0 failed on 12 Blender cases; Suzanne 1734→712/450, zero reversed normals, XYZ 600→248/255; tradeoffs aspect P95 and Hausdorff explicitly recorded",
@@ -41,56 +49,394 @@
     "geomnodes": "Final 65/65: 27 exact, 30 numerical, 8 quality comparisons; 6 Rust tests RC0. Prior 3 failed resolved at same thresholds. Inventory only 13 PARTIAL 77 UNTESTED; not class-level parity",
     "volumes": "Final 98/98 assertions: 74 Blender/OpenVDB, 11 SDK Alembic, 13 Rust controls, 50+5 Rust unit tests RC0; no full format parity",
     "rigs": "Final 77/77 unique metrics 41 exact 36 numerical with Blender, max 1.41019e-5; 5/5 Rust. Previous 8 failures fixed under original thresholds.",
-    "operators": "42/42 R1 EXACT_MATCH across nine IDs, 10 Rust tests, six MCP stdio exchanges. R2 explicit brush.asset_revert refusal implemented and audit/tests pending; no claim actives/2190 others."
+    "operators": "Final R2 42/42 EXACT_MATCH, 11 dedicated Rust tests included in integrated totals and audit RC0, 2499/2499 descriptors, 2200 declared implemented, 239 unsupported, 60 unrouted; brush.asset_revert refusal verified; 9 IDs independently exercised in this lane, 2190 other implemented declarations not independently verified here, one approximation."
   },
   "report_snapshots": {
-    "codex_alembic_vdb": {
-      "sha256": "220e576c76617f2dc2f21dae6b6906f4bdd170389ae096cce189ccde23db38de",
-      "count": 98,
+    "codex_nodes": {
+      "sha256": "6e7b8976e6821074d6b85b33e99b3b094941b367158660118b06ae0a78d838b3",
+      "count": 20,
       "statuses": {
-        "EXACT_MATCH": 98
-      }
+        "PASS_UNCLASSIFIED": 20
+      },
+      "exit_code": 0,
+      "wall_seconds_including_build_and_oracle": 73.734,
+      "max_abs_recorded": 3.3996723303175713e-07,
+      "max_relative_recorded": null
     },
-    "codex_fbx_usd_advanced": {
-      "sha256": "9a38e43ec8ffd62a13bcd0bb2cd9783a9547c0e21745d55fbc033c75241820eb",
-      "count": 77,
+    "codex_io": {
+      "sha256": "ae07b8f9e3827821dd1dbee9892adf0fd260643e30adbf27e6b89fd58bdb5a02",
+      "count": 21,
       "statuses": {
-        "EXACT_MATCH": 41,
-        "NUMERICAL_MATCH": 36
-      }
+        "PASS_UNCLASSIFIED": 21
+      },
+      "exit_code": 0,
+      "wall_seconds_including_build_and_oracle": 19.453,
+      "max_abs_recorded": 7.027830462025264e-08,
+      "max_relative_recorded": null
+    },
+    "codex_quad_remesh": {
+      "sha256": "57f3a02f4c17c8f5f0b10adba7ebc8970dc60ebe24d8dec195c78f1b7a38ac51",
+      "count": 3,
+      "statuses": {
+        "PASS_UNCLASSIFIED": 3
+      },
+      "exit_code": 0,
+      "wall_seconds_including_build_and_oracle": 10.141,
+      "max_abs_recorded": null,
+      "max_relative_recorded": null
+    },
+    "codex_quad_advanced": {
+      "sha256": "41fc91f33c0b0fab2de7e9c9e27866a73ac7b5d4da80142c7cbbbe7a4be1d918",
+      "count": 12,
+      "statuses": {
+        "QUALITY_COMPARISON": 6,
+        "PARTIAL": 6
+      },
+      "exit_code": 0,
+      "wall_seconds_including_build_and_oracle": 7.547,
+      "max_abs_recorded": 299,
+      "max_relative_recorded": 10.36301294962565,
+      "error_note": "mixed geometric metric units; not one meaningful global numeric parity error"
     },
     "codex_fields_zones": {
-      "sha256": "565b4f9a2a700e99179056ac7f559b6ae8666a219a849c74783b578364408a86",
+      "sha256": "819eed30080596c0c45c9d447706c5475e9923f0c244b1a2d1e5a4b689a26d8b",
       "count": 522,
       "statuses": {
         "EXACT_MATCH": 485,
         "NUMERICAL_MATCH": 37
-      }
+      },
+      "exit_code": 0,
+      "wall_seconds_including_build_and_oracle": 96.719,
+      "max_abs_recorded": 9.5367431640625e-07,
+      "max_relative_recorded": 1.3336361208861423e-05
     },
     "codex_geometry_nodes": {
-      "sha256": "3e11ba903e3a7ba40cd965e0b247987acb3f9b5a384895130ce3aeaaba9c4510",
+      "sha256": "6f10a9098e42c1d716068cafeba31896299200f20249dc8687ba900bb0a9369c",
       "count": 65,
       "statuses": {
         "EXACT_MATCH": 27,
         "NUMERICAL_MATCH": 30,
         "QUALITY_COMPARISON": 8
-      }
+      },
+      "exit_code": 0,
+      "wall_seconds_including_build_and_oracle": 81.781,
+      "max_abs_recorded": 7.737314182687527e-07,
+      "max_relative_recorded": null
+    },
+    "codex_alembic_vdb": {
+      "sha256": "4e721f4f8c1fcb0352e83c4756628c4909d76ca15567329484e8f84c35c433e8",
+      "count": 98,
+      "statuses": {
+        "EXACT_MATCH": 98
+      },
+      "exit_code": 0,
+      "wall_seconds_including_build_and_oracle": 54.797,
+      "max_abs_recorded": 0.0,
+      "max_relative_recorded": 0.0
+    },
+    "codex_fbx_usd_advanced": {
+      "sha256": "8a833af6d16676e918ef9017291206c09e575be37287727542b3e6cca9a91f9d",
+      "count": 77,
+      "statuses": {
+        "EXACT_MATCH": 41,
+        "NUMERICAL_MATCH": 36
+      },
+      "exit_code": 0,
+      "wall_seconds_including_build_and_oracle": 28.407,
+      "max_abs_recorded": 1.4101868579724508e-05,
+      "max_relative_recorded": 1.2001590767663788e-05
     },
     "codex_operators": {
-      "sha256": "71c7648726d3362ccc42d6ef67f4df2d695f42b1172af272ca1cfd26b43b9cf8",
+      "sha256": "572be53773b254afc43073857193354b2e5ea57f0be81df9f65d64f1e7d66fb8",
       "count": 42,
       "statuses": {
         "EXACT_MATCH": 42
-      }
-    },
-    "codex_quad_advanced": {
-      "sha256": "94fcb2c03cff920731209f6f3cff4a5b20bc4261562a8ebaae37953d47d5b99c",
-      "count": 12,
-      "statuses": {
-        "QUALITY_COMPARISON": 6,
-        "PARTIAL": 6
-      }
+      },
+      "exit_code": 0,
+      "wall_seconds_including_build_and_oracle": 90.828,
+      "max_abs_recorded": 0.0,
+      "max_relative_recorded": 0.0
     }
   },
-  "global_revalidation": "running: five selected Rust crates, nine differential suites, operator audit; do not infer success"
+  "global_revalidation": {
+    "rust": {
+      "passed": 181,
+      "failed": 0,
+      "ignored": 0
+    },
+    "cargo_exit_code": 0,
+    "cargo_elapsed_seconds": 362.203,
+    "differential_commands": 9,
+    "all_differential_commands_exit_code_0": true,
+    "all_reports_fresh": true,
+    "operator_audit_exit_code": 0,
+    "operator_refusal_verified": true,
+    "operator_counts": {
+      "IMPLEMENTED": 2200,
+      "UNSUPPORTED": 239,
+      "DISCOVERED": 60
+    },
+    "operator_verification_counts": {
+      "NOT_INDEPENDENTLY_VERIFIED": 2190,
+      "REFUSED": 238,
+      "NOT_ROUTED": 60,
+      "REFUSAL_NEGATIVE_VERIFIED": 1,
+      "DIFFERENTIAL_SUBSET_VERIFIED": 9,
+      "MANUAL_APPROXIMATION_NOT_DIFFERENTIAL": 1
+    },
+    "execution_report": "mapping/codex_swarm_6_execution.json",
+    "execution_sha256": "661bedabc623935a17a3e6a2c99690e5bf08b39b38482e4b6ad8b1b0709a693b",
+    "raw_execution_sha256": "b7d28459d062cb99c8c85fb64bb9864742ae6a7847fec06a5162f1440e2a2aae"
+  },
+  "file_inventory": {
+    "quad": {
+      "modified": [
+        "crates/aether_geometry/src/quad_remesh.rs"
+      ],
+      "created": [
+        "crates/aether_geometry/examples/codex_quad_advanced.rs",
+        "crates/aether_geometry/src/quad_remesh/cut.rs",
+        "crates/aether_geometry/src/quad_remesh/field.rs",
+        "crates/aether_geometry/src/quad_remesh/matching.rs",
+        "crates/aether_geometry/src/quad_remesh/reduce.rs",
+        "crates/aether_geometry/src/quad_remesh/transfer.rs",
+        "crates/aether_geometry/src/quad_remesh/transition.rs",
+        "crates/aether_geometry/tests/codex_quad_advanced.rs",
+        "docs/VALIDATION_CODEX_QUAD_ADVANCED.md",
+        "mapping/codex_quad_advanced_parity_report.json",
+        "tests/differential/verify_codex_quad_advanced.py"
+      ]
+    },
+    "fields": {
+      "modified": [
+        "crates/aether_nodes/src/fields.rs",
+        "crates/aether_nodes/src/zones.rs"
+      ],
+      "created": [
+        "crates/aether_nodes/examples/codex_fields.rs",
+        "crates/aether_nodes/src/codex_fields/capture.rs",
+        "crates/aether_nodes/src/codex_fields/circuit.rs",
+        "crates/aether_nodes/src/codex_fields/foreach.rs",
+        "crates/aether_nodes/src/codex_fields/mod.rs",
+        "crates/aether_nodes/src/codex_fields/normals.rs",
+        "crates/aether_nodes/src/codex_fields/route.rs",
+        "crates/aether_nodes/src/codex_fields/spatial.rs",
+        "crates/aether_nodes/src/codex_fields/state.rs",
+        "crates/aether_nodes/tests/codex_fields.rs",
+        "docs/VALIDATION_CODEX_FIELDS_ZONES.md",
+        "mapping/codex_fields_zones_parity_report.json",
+        "tests/differential/verify_codex_fields_zones.py"
+      ]
+    },
+    "geomnodes": {
+      "modified": [
+        "crates/aether_nodes/src/catalog_geom.rs",
+        "crates/aether_nodes/src/catalog_vol_inst.rs",
+        "crates/aether_nodes/src/curve_eval.rs",
+        "crates/aether_nodes/src/sampling.rs"
+      ],
+      "created": [
+        "crates/aether_nodes/examples/codex_geometry.rs",
+        "crates/aether_nodes/src/codex_geometry/boolean_seams.rs",
+        "crates/aether_nodes/src/codex_geometry/distribute.rs",
+        "crates/aether_nodes/src/codex_geometry/instances.rs",
+        "crates/aether_nodes/src/codex_geometry/nurbs.rs",
+        "crates/aether_nodes/src/codex_geometry/polyline.rs",
+        "crates/aether_nodes/src/codex_geometry/subdivide.rs",
+        "crates/aether_nodes/src/codex_geometry/sweep.rs",
+        "crates/aether_nodes/src/codex_geometry/topology.rs",
+        "crates/aether_nodes/src/codex_geometry/volume.rs",
+        "crates/aether_nodes/tests/codex_geometry.rs",
+        "docs/VALIDATION_CODEX_GEOMETRY_NODES.md",
+        "mapping/codex_geometry_nodes_inventory.json",
+        "mapping/codex_geometry_nodes_parity_report.json",
+        "mapping/codex_geometry_nodes_parity_report_R2_diagnostics.json",
+        "tests/differential/verify_codex_geometry_nodes.py"
+      ]
+    },
+    "volumes": {
+      "modified": [
+        "crates/aether_io/src/alembic.rs",
+        "crates/aether_io/src/alembic_seq.rs",
+        "crates/aether_io/src/blosc.rs",
+        "crates/aether_io/src/ogawa_scene.rs",
+        "crates/aether_io/src/openvdb.rs",
+        "crates/aether_io/src/vdb_dense.rs"
+      ],
+      "created": [
+        "crates/aether_io/examples/codex_volumes.rs",
+        "crates/aether_io/src/codex_volumes/ogawa_index.rs",
+        "crates/aether_io/src/codex_volumes/sparse_io.rs",
+        "crates/aether_io/tests/codex_volumes.rs",
+        "docs/VALIDATION_CODEX_ALEMBIC_VDB.md",
+        "mapping/codex_alembic_vdb_parity_report.json",
+        "tests/differential/verify_codex_alembic_vdb.py"
+      ]
+    },
+    "rigs": {
+      "modified": [
+        "crates/aether_io/src/fbx_binary.rs",
+        "crates/aether_io/src/fbx_import.rs",
+        "crates/aether_io/src/usda.rs",
+        "crates/aether_io/src/usdc.rs",
+        "crates/aether_io/src/usdc_anim.rs",
+        "crates/aether_io/src/usdc_composition.rs",
+        "crates/aether_io/src/usdc_ext.rs"
+      ],
+      "created": [
+        "crates/aether_io/examples/codex_rigs.rs",
+        "crates/aether_io/src/codex_rigs/advanced.rs",
+        "crates/aether_io/src/codex_rigs/blender_normals.rs",
+        "crates/aether_io/src/codex_rigs/fbx_clips.rs",
+        "crates/aether_io/src/codex_rigs/fbx_layers.rs",
+        "crates/aether_io/src/codex_rigs/fbx_layers_read.rs",
+        "crates/aether_io/src/codex_rigs/fbx_models.rs",
+        "crates/aether_io/src/codex_rigs/fbx_skin.rs",
+        "crates/aether_io/src/codex_rigs/usdc_skel_anim.rs",
+        "crates/aether_io/tests/codex_rigs.rs",
+        "docs/VALIDATION_CODEX_FBX_USD_ADVANCED.md",
+        "mapping/codex_fbx_usd_advanced_parity_report.json",
+        "tests/differential/verify_codex_fbx_usd_advanced.py"
+      ]
+    },
+    "operators": {
+      "modified": [
+        "crates/aether_mcp/src/ops_wave139.rs",
+        "crates/aether_mcp/src/route_index.rs",
+        "mapping/wave84_operator_audit.json",
+        "tools/audit_operators.py"
+      ],
+      "created": [
+        "crates/aether_mcp/examples/codex_operators.rs",
+        "crates/aether_mcp/src/ops_codex_advanced.rs",
+        "crates/aether_mcp/tests/codex_operators.rs",
+        "docs/VALIDATION_CODEX_OPERATORS.md",
+        "mapping/codex_operator_audit.json",
+        "mapping/codex_operators_parity_report.json",
+        "tests/differential/verify_codex_operators.py",
+        "tools/codex_operator_audit.py"
+      ]
+    },
+    "coordinator": {
+      "modified": [
+        "crates/aether_nodes/src/catalog.rs",
+        "crates/aether_mcp/src/lib.rs",
+        "crates/aether_mcp/src/ops_wave162.rs"
+      ],
+      "created": [
+        "docs/AUDIT_CODEX_GLOBAL_REMAINING.md",
+        "docs/VALIDATION_CODEX_SWARM_6.md",
+        "mapping/codex_global_remaining_audit.json",
+        "mapping/codex_operator_r1_evidence/codex_operator_audit.json",
+        "mapping/codex_operator_r1_evidence/codex_operators_parity_report.json",
+        "mapping/codex_swarm6_agent_evidence/codex_alembic_vdb_parity_report.json",
+        "mapping/codex_swarm6_agent_evidence/codex_fbx_usd_advanced_parity_report.json",
+        "mapping/codex_swarm6_agent_evidence/codex_fields_zones_parity_report.json",
+        "mapping/codex_swarm6_agent_evidence/codex_geometry_nodes_parity_report.json",
+        "mapping/codex_swarm6_agent_evidence/codex_quad_advanced_parity_report.json",
+        "mapping/codex_swarm_6_execution.json",
+        "mapping/codex_swarm_6_remaining.json",
+        "mapping/codex_swarm_6_summary.json",
+        "tests/differential/verify_codex_swarm_6.py"
+      ],
+      "replayed_existing_reports": [
+        "mapping/codex_nodes_parity_report.json",
+        "mapping/codex_io_parity_report.json",
+        "mapping/codex_quad_remesh_parity_report.json"
+      ]
+    }
+  },
+  "inventory_note": "By assigned source ownership and documented pre-existing paths; no full baseline Git repository. The root staging checkout is separate. Only code and test source are hashed here: live report hashes become final after replay.",
+  "owned_source_sha256": {
+    "crates/aether_geometry/src/quad_remesh.rs": "bc68c55d06fc5ccb2c3bc44c71889cc8125dbf5f47a5c6ad7e10eb7dd9e8ee61",
+    "crates/aether_geometry/examples/codex_quad_advanced.rs": "e935aa0714799e984989ca7a3fa33ae80d2b34e8961c4a96411b8418d8ccbcf7",
+    "crates/aether_geometry/src/quad_remesh/cut.rs": "57f2651dcb59a5904e3225fa04c88e0ff7105cfc9568b88fe47f15ff378e438a",
+    "crates/aether_geometry/src/quad_remesh/field.rs": "e7b573de5d897f7301825caaba062a94b42f10bec9dee5edd03af40df61bd7e9",
+    "crates/aether_geometry/src/quad_remesh/matching.rs": "af0da247703372efe9259e8a0fef1d09bcc8e01b15ab878522df598ad152a446",
+    "crates/aether_geometry/src/quad_remesh/reduce.rs": "19a619a30684ad27a03e1dca2937ec2ed96facf0684768004e285196af735a13",
+    "crates/aether_geometry/src/quad_remesh/transfer.rs": "e840899401c35e74b072c88584585531fc7a83738258390cbc72003749be4c5c",
+    "crates/aether_geometry/src/quad_remesh/transition.rs": "20f899aa7cce9cb89e5a978183a9fb735132795021afe6bbd4293d294c47cd2e",
+    "crates/aether_geometry/tests/codex_quad_advanced.rs": "1e4309d9611f8cf98464c5f9efa44c495dcf8249d4a0765c9dcdac734f9f065c",
+    "tests/differential/verify_codex_quad_advanced.py": "dea183ed40fd8a30adf63a8d8c1ac71b6360b8ee3527a01175b6d28faf70831a",
+    "crates/aether_nodes/src/fields.rs": "7fea609eac620d9b587e4a5a5b7fc2d4189fe8194c03e774c36dcdeb3711b404",
+    "crates/aether_nodes/src/zones.rs": "1293845b33d9a998f3c133cc9caabe7ba9c30898bd1758e29f18ec1d15609885",
+    "crates/aether_nodes/examples/codex_fields.rs": "76080512e9b58bec898ccf005746dcf7a1e7d308f37b6e9d9e55245b5bf32b1b",
+    "crates/aether_nodes/src/codex_fields/capture.rs": "18979c730a161aa1f5a6c34c6dbe23859e3950a5faf31a6e687350883da4225c",
+    "crates/aether_nodes/src/codex_fields/circuit.rs": "432d0a09553f843da652a514f25ac519ad7c499c38e85eca102269c422cb1a47",
+    "crates/aether_nodes/src/codex_fields/foreach.rs": "091932b9dda123e7836ee271b146c4fb029fb96fd5223196260f03090375a908",
+    "crates/aether_nodes/src/codex_fields/mod.rs": "b81c79d3f26478007c3d0d5c6d8e2e2527ef649c09ac1d6dbbffe6c74b5a0eef",
+    "crates/aether_nodes/src/codex_fields/normals.rs": "920c9f28b54ba7b5c5419bd759673dc6099ee61dd658cba9435c4e3142d1e4c4",
+    "crates/aether_nodes/src/codex_fields/route.rs": "71a35dc9009f56eba87d65cc131d1ecc823b9fd0d8193cf81526e659f5f15fb2",
+    "crates/aether_nodes/src/codex_fields/spatial.rs": "c776f3eae9f594aaff2ad9feeb4ff8a1b371ed837915ed466bb03be7205ce39b",
+    "crates/aether_nodes/src/codex_fields/state.rs": "94b51c57857b740df5034eb5e11c82f7b2aa444f61b1634d8563030b115e33f6",
+    "crates/aether_nodes/tests/codex_fields.rs": "ac7803988de4d87af4c93b71077bed289761791b7489d7213a8fc91bd10bcf71",
+    "tests/differential/verify_codex_fields_zones.py": "bc5121ea51e470e0db7d78ff0add007ccb3ec8d1e15da18dcf3a3c65c252595a",
+    "crates/aether_nodes/src/catalog_geom.rs": "47607c2ace66c4eefba8cdda68ca889ae8a1ec0add6ee8cf15c06da410fe98bb",
+    "crates/aether_nodes/src/catalog_vol_inst.rs": "4702b17737c0e5342a00de4803a42f830788c5d2a734a7a4daf534a04f7205c7",
+    "crates/aether_nodes/src/curve_eval.rs": "cef329a448e85c5901149ad4401409f1acaf04cec940c4bee52182414907eefa",
+    "crates/aether_nodes/src/sampling.rs": "0a588a947b0cae9e8f7a58d13e4325af948c02e73cb55c7dc2f1627166ccdcac",
+    "crates/aether_nodes/examples/codex_geometry.rs": "2797f27457722ec5dc9d50ae1c298baea289650458fcf273f58849db0811e26b",
+    "crates/aether_nodes/src/codex_geometry/boolean_seams.rs": "dfe62554a8310d13a6bb5feda6ae7799927d8b2763b4f0137a9ab49f2273147c",
+    "crates/aether_nodes/src/codex_geometry/distribute.rs": "5f347151f308a3fb830b01325a7b637efd25eb5a1ac3c5b8ef53865899f5ca79",
+    "crates/aether_nodes/src/codex_geometry/instances.rs": "ac51b50f45fe7c0983d5d6fa85755f14dfbaae3b128b5110b7895f5e44d3257d",
+    "crates/aether_nodes/src/codex_geometry/nurbs.rs": "88e5c172cca156a0bd898b0278bc964ce3c0a4207d2345e039122f74a0ff2c64",
+    "crates/aether_nodes/src/codex_geometry/polyline.rs": "645dfaebcbe49a40801742faf4369ee6eb1b97cde44108378a8badbdf4cb7927",
+    "crates/aether_nodes/src/codex_geometry/subdivide.rs": "fc90e90e0c8a94f84d0556b8d47cbb42a676f728a7ca323da537e83acdeb013a",
+    "crates/aether_nodes/src/codex_geometry/sweep.rs": "0c18cefe690f03881abca9bd6828b6b723d87d329596aec0fd5f2a7100c047bd",
+    "crates/aether_nodes/src/codex_geometry/topology.rs": "bd970cb97765ff5d5eca4618dc55e1534ea8289d1dd5e5474cea9467b3234b8e",
+    "crates/aether_nodes/src/codex_geometry/volume.rs": "a366442dc8ec53ff5f4fe7c786a82304f454f51c6942c65b4a3b4d89610c76fb",
+    "crates/aether_nodes/tests/codex_geometry.rs": "7fd0148e978a62465ed818996c6b9d85d808dfbf792bfd74eb13c4be30c6a8e9",
+    "tests/differential/verify_codex_geometry_nodes.py": "35403d7b8dc77f84d2959daf0030217be4a7b6e8fc60a75e28fbfbab43dc55e8",
+    "crates/aether_io/src/alembic.rs": "1c81ea5134de794357b2ea7166090c088fd91bcf60e73a13715adfbb7a82b46e",
+    "crates/aether_io/src/alembic_seq.rs": "3bce3138703737da80d8d4831d8ce7fbe6e34b92a2d2f338c9f47468fb7cb695",
+    "crates/aether_io/src/blosc.rs": "d7cddebb5fab4fd742cf8471fe4e702d65206c9b5621860a8c4cfa078be90147",
+    "crates/aether_io/src/ogawa_scene.rs": "4972ff635a53591a01481ef9e96439c4f7b50e79f331435f995ecd4d00b6d87d",
+    "crates/aether_io/src/openvdb.rs": "34733cda7359bd70d00c83e68b5bd58e26069d25f59ffce894d0af790c9a3788",
+    "crates/aether_io/src/vdb_dense.rs": "f12252c31555bd2e9e1a477472c31663e46db2d88f6182c4bec813c0efa0d5d2",
+    "crates/aether_io/examples/codex_volumes.rs": "b26274300c1016485f12a8801a563eb1c32f375bf7ac23d28e101675ba088da7",
+    "crates/aether_io/src/codex_volumes/ogawa_index.rs": "b8ceda949053ef19f6d5b5a13d4f8bf70f3b6f05c6f5a8647d7cd640ccf663ff",
+    "crates/aether_io/src/codex_volumes/sparse_io.rs": "11e19731caef8d6e086fe5df452adc3e3a33507f2766f6c78bf23fc9a62cbb44",
+    "crates/aether_io/tests/codex_volumes.rs": "78c5768d0f248afab676b9fab0924277be9f5aa6a1ad85f786d47478e50cbe4a",
+    "tests/differential/verify_codex_alembic_vdb.py": "42861f6460303d34c119817c7360a423c09b8cbca19a12756aad1106a333bf9f",
+    "crates/aether_io/src/fbx_binary.rs": "aeb6e930667e3a1d76876a0a750654385e364adbd1babf45cb83e96ba0eb1e7f",
+    "crates/aether_io/src/fbx_import.rs": "6b1621abcb938b226792558690d5a1ccddfa3815fc356b7cc0df0ce6ea1dae4a",
+    "crates/aether_io/src/usda.rs": "26a62d67872f9e481ecf4a6242231720e78a80051a3e6c2da976784de7881471",
+    "crates/aether_io/src/usdc.rs": "4ffaaeb8da30dde480d37a62b3b66460c45f18cb74e9e86e987c11b5cedae0a0",
+    "crates/aether_io/src/usdc_anim.rs": "ea1c5cbe2077a91f989d1f08adec13f31b2c54e2cda372fa336f0ff211768a7b",
+    "crates/aether_io/src/usdc_composition.rs": "62137955edc0ecbf983b66bf47956da0bf1701c30f489386836519d71542b1c2",
+    "crates/aether_io/src/usdc_ext.rs": "2c1d53f61cad5794ddcc675f0ca59c667ce6583cc7add1c1df9050f00a20eeab",
+    "crates/aether_io/examples/codex_rigs.rs": "b6e75406d5925eb4b377de166da495416c98f08b9821debe87350ae4717eca42",
+    "crates/aether_io/src/codex_rigs/advanced.rs": "5cd9f4c09bc13408078033e39196de5f2ccd909f0d8dfbbe5695b10db2719341",
+    "crates/aether_io/src/codex_rigs/blender_normals.rs": "30117fd8c6396ead63ae1b8c44806f68e77712f486b4983003a0108b0f91badd",
+    "crates/aether_io/src/codex_rigs/fbx_clips.rs": "d8f65d0de055fde1fa063b845ebe0b6e16d0eae803effd5b4d785a0f8472a669",
+    "crates/aether_io/src/codex_rigs/fbx_layers.rs": "28a17df668ed455a2c5ea2ba748324f18c41d8955b43d2943e73b6639adba4b8",
+    "crates/aether_io/src/codex_rigs/fbx_layers_read.rs": "2b23177a32b4ff48f88c44d91ded156af5dc6eac2993182360c859775aaff041",
+    "crates/aether_io/src/codex_rigs/fbx_models.rs": "7365d64ca91eee9c595b6f9698951397f9e610cda964e2410012490153321d07",
+    "crates/aether_io/src/codex_rigs/fbx_skin.rs": "eeef2e95f2110ba6143e7d83623cd6e4db28441b844484861ebf86e103ab731d",
+    "crates/aether_io/src/codex_rigs/usdc_skel_anim.rs": "c57d5129e856c1f467f861faca1f95c75ec5416e5532f24d3d11af3e134d18fb",
+    "crates/aether_io/tests/codex_rigs.rs": "6a07e3c473355b57d5c406a251e83672191cf493807e259187444d1b8f3b882c",
+    "tests/differential/verify_codex_fbx_usd_advanced.py": "c9f20adfd387e6e665f24c6de9fac6eb165f16541f418c4c034d75d859685a71",
+    "crates/aether_mcp/src/ops_wave139.rs": "ab47235cf612e1f9b59bd393d99e003d9233c6bc5dd444f7218f36c89e9446fa",
+    "crates/aether_mcp/src/route_index.rs": "3de8199389808c359819041ae13a5e9c70068d7a0f1ba37f3892fcc2171937ea",
+    "tools/audit_operators.py": "db973805da75057a13b986656b1757f141576921b009402528ecfd17859872b6",
+    "crates/aether_mcp/examples/codex_operators.rs": "44e8e1e902af00932c6be1beee1e8a1dd0768465b8b318e703ab8438d9419885",
+    "crates/aether_mcp/src/ops_codex_advanced.rs": "ec7fbbcd6dace6b224541319d0a4a38f5be16cabc0a00c3a42731246f65c7ed2",
+    "crates/aether_mcp/tests/codex_operators.rs": "ef70380755912283827aa027cf69af8dbc3e711582ae79ac48bf69e46da6c4c6",
+    "tests/differential/verify_codex_operators.py": "b64bbac59679e6354c6d0356a2aff91ad8bc3051f6f7e629af1ad00be614d454",
+    "tools/codex_operator_audit.py": "37b4d0e03e3464f17173ad7dd8e593fdf06dc78d079e43712bec07618f10e3c1",
+    "crates/aether_nodes/src/catalog.rs": "53a8fa537c31299e92d578b22cbbf4f28aefa414dd72e0a3d6522bf579ee4c9c",
+    "crates/aether_mcp/src/lib.rs": "3d439617f3c491b1abfdb00e9671a41fec0c5824acab49edd1ff8ef3718c51a2",
+    "crates/aether_mcp/src/ops_wave162.rs": "dfd78a7df0106421ad2a50ae1ddebe70f281e73161ad3c1ea9816cb9efff9966",
+    "tests/differential/verify_codex_swarm_6.py": "98b30f58616428d093cbf2b01862823487742bb7b30416f8e3bd9f3a041dc562"
+  },
+  "remaining_report": "mapping/codex_swarm_6_remaining.json",
+  "global_audit": "docs/AUDIT_CODEX_GLOBAL_REMAINING.md",
+  "performance_observations": {
+    "quad": "R2 verified 0.004–0.303 s per fixture, RSS including process 6.5–9.3 MiB; R3 paired quality evidence separately archived",
+    "fields": "16,384 points: diagnostic Rust 8.35/7.72 ms vs Blender 18.17/18.51 ms including fixture preparation; different scopes",
+    "volumes": "local under load: Blender build 19.04 s, Rust first pass 2.59 s, Blender reopen 7.38 s, second Rust pass 0.45 s; non-comparable stages",
+    "rigs": "dev LBS 32 joints × 8192 vertices × 4 influences median 9.379 ms, seven runs",
+    "operators": "R1 operation fixture median Blender 0.207 ms vs Rust MCP 0.066 ms, excludes setup; no production throughput claim",
+    "geomnodes": "final replay wall time 81.781 s includes build/launch; not solver benchmark"
+  }
 }

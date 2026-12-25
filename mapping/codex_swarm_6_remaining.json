@@ -1,17 +1,77 @@
 {
-  "status": "IN_PROGRESS",
-  "updated_utc": "2026-12-25T01:30:49.858986+00:00",
+  "status": "VALIDATED_SCOPE_WITH_OPEN_REMAINING",
+  "updated_utc": "2026-12-25T01:48:55.813920+00:00",
   "gates": [
-    "complete and validate each agent scope",
-    "SubdivideMesh and repair_boolean_seams dispatched; final nodes R2/R3 builds pending; verify brush.asset_revert refusal and audit runtime",
-    "re-run whole test selection and all nine differential scripts serially, record all exit codes and comparison kinds",
-    "review public source snapshot for private paths and secrets; push only requested project source/tests/reports; do not upload upstream or target",
-    "document remaining divergences and unsupported cases"
+    {
+      "gate": "six scoped agents",
+      "status": "COMPLETE_WITH_DOCUMENTED_LIMITS"
+    },
+    {
+      "gate": "shared dispatch integration",
+      "status": "COMPLETE"
+    },
+    {
+      "gate": "five crates + nine scripts + operator audit",
+      "status": "RC0",
+      "rust_tests": 181,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "gate": "public source checkpoint",
+      "status": "VERIFIED",
+      "commit": "dea4d26d5eb541241a963665fbbdd35ceceb95fe"
+    },
+    {
+      "gate": "second commit containing final validation",
+      "status": "READY_TO_PUSH"
+    }
   ],
   "protected": [
     "crates/aether_render",
     "upstream/blender",
     "shared progress docs and mappings",
     "Gemini concurrent edits"
-  ]
+  ],
+  "remaining_priorities": [
+    {
+      "priority": 1,
+      "scope": "integration/verification growth",
+      "work": "Scoped replay completed RC0. Next clean full workspace and all-features after concurrent Gemini work freezes; independent scene workflows and broader corpus, no whole-project parity claim."
+    },
+    {
+      "priority": 2,
+      "scope": "quad_remesh",
+      "work": "Improve target budgets and quality on Suzanne and attribute-rich meshes; preserve symmetry/manifold and prevent local normal flips, evaluate exact QuadriFlow field/singularity/integer constraints separately; six comparison statuses remain PARTIAL."
+    },
+    {
+      "priority": 3,
+      "scope": "operators",
+      "work": "Validate the remaining catalogue by actual mutation/context/undo differential tests, not descriptor flags. Prioritize false positives, text-to-3D approximation, dynamic context requirements and real brush asset restore provenance."
+    },
+    {
+      "priority": 4,
+      "scope": "fields and geometry nodes",
+      "work": "Verify more arbitrary graphs, n-gons/concave faces, custom split normals, typed matrix/color fields, nested arbitrary zone sockets/bake and instance depth; 13 classes partial and 77 not tested in the GN inventory."
+    },
+    {
+      "priority": 5,
+      "scope": "FBX/USD",
+      "work": "Blender-authored oriented bind rigs for native import/export, layer blending and cubic/weighted tangent behavior, mesh smooth fan normals, broad USD composition and animation."
+    },
+    {
+      "priority": 6,
+      "scope": "Alembic/OpenVDB",
+      "work": "Additional archive/property families and real bidirectional fixtures, HalfFloat writing, Blosc2/v3 and nonaffine maps, instance/parent grids. Do not equate 98 assertions with 98 independently verified features."
+    },
+    {
+      "priority": 7,
+      "scope": "performance",
+      "work": "Measure release builds and large real assets; report peak memory/CPU/per-lane operation on matched data without claiming speedup from incomparable fixture preparation times."
+    }
+  ],
+  "publication": {
+    "commit": "dea4d26d5eb541241a963665fbbdd35ceceb95fe",
+    "status": "initial checkpoint pushed and remotely verified; final report follow-up pending"
+  }
 }

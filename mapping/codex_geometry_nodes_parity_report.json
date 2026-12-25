@@ -1,7 +1,7 @@
 {
   "blender": "5.2.2 LTS",
   "hash": "d13f752e3b9c",
-  "native_sha256": "6249234803b517de9e77275c33ba98ed55db6dc7840d9b8612e986a736e8e5e5",
+  "native_sha256": "ed2a1e5530b6f82494bba02c8a509ed02393e60e8cabc74d09dd3beddc65d5a9",
   "passed": 65,
   "failed": 0,
   "cases": {
@@ -1377,7 +1377,7 @@
       "tolerance": 1e-06,
       "status": "EXACT_MATCH",
       "limits": "Two triangular faces, flat shading. No triangulation, sparse volume, or custom split-normal claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "random_negative_seed": {
@@ -2722,7 +2722,7 @@
       "tolerance": 1e-06,
       "status": "EXACT_MATCH",
       "limits": "Two triangular faces, flat shading. No triangulation, sparse volume, or custom split-normal claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "random_named_point_mask": {
@@ -3737,7 +3737,7 @@
       "tolerance": 1e-06,
       "status": "EXACT_MATCH",
       "limits": "Two triangular faces, flat shading. No triangulation, sparse volume, or custom split-normal claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "random_named_density": {
@@ -4002,7 +4002,7 @@
       "tolerance": 1e-06,
       "status": "EXACT_MATCH",
       "limits": "Two triangular faces, flat shading. No triangulation, sparse volume, or custom split-normal claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "random_zero_density": {
@@ -4193,7 +4193,7 @@
       "tolerance": 1e-06,
       "status": "EXACT_MATCH",
       "limits": "Two triangular faces, flat shading. No triangulation, sparse volume, or custom split-normal claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "poisson_dist0": {
@@ -5574,7 +5574,7 @@
       "tolerance": 1e-06,
       "status": "EXACT_MATCH",
       "limits": "Two triangular faces, flat shading. No triangulation, sparse volume, or custom split-normal claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "poisson_neighbor_triangles": {
@@ -6175,7 +6175,7 @@
       "tolerance": 1e-06,
       "status": "EXACT_MATCH",
       "limits": "Two triangular faces, flat shading. No triangulation, sparse volume, or custom split-normal claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "poisson_density_factor": {
@@ -6686,7 +6686,7 @@
       "tolerance": 1e-06,
       "status": "EXACT_MATCH",
       "limits": "Two triangular faces, flat shading. No triangulation, sparse volume, or custom split-normal claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "poisson_named_factor_mask": {
@@ -7197,7 +7197,7 @@
       "tolerance": 1e-06,
       "status": "EXACT_MATCH",
       "limits": "Two triangular faces, flat shading. No triangulation, sparse volume, or custom split-normal claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "poisson_zero_factor": {
@@ -7394,7 +7394,7 @@
       "tolerance": 1e-06,
       "status": "EXACT_MATCH",
       "limits": "Two triangular faces, flat shading. No triangulation, sparse volume, or custom split-normal claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "poisson_large_distance": {
@@ -7635,7 +7635,7 @@
       "tolerance": 1e-06,
       "status": "EXACT_MATCH",
       "limits": "Two triangular faces, flat shading. No triangulation, sparse volume, or custom split-normal claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "sweep_wire": {
@@ -7801,7 +7801,7 @@
       "tolerance": 1e-06,
       "status": "NUMERICAL_MATCH",
       "limits": "Polyline path with asymmetric profile, explicit scale, ordered vertices, polygon corners, undirected edges; no general attribute propagation or nonlinear field interpolation.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "sweep_ribbon": {
@@ -8264,7 +8264,7 @@
       "tolerance": 1e-06,
       "status": "NUMERICAL_MATCH",
       "limits": "Polyline path with asymmetric profile, explicit scale, ordered vertices, polygon corners, undirected edges; no general attribute propagation or nonlinear field interpolation.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "sweep_capped": {
@@ -8819,7 +8819,7 @@
       "tolerance": 1e-06,
       "status": "NUMERICAL_MATCH",
       "limits": "Polyline path with asymmetric profile, explicit scale, ordered vertices, polygon corners, undirected edges; no general attribute propagation or nonlinear field interpolation.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "sweep_tilted": {
@@ -9372,7 +9372,7 @@
       "tolerance": 1e-06,
       "status": "NUMERICAL_MATCH",
       "limits": "Polyline path with asymmetric profile, explicit scale, ordered vertices, polygon corners, undirected edges; no general attribute propagation or nonlinear field interpolation.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "sweep_cyclic_seam": {
@@ -9971,7 +9971,7 @@
       "tolerance": 1e-06,
       "status": "NUMERICAL_MATCH",
       "limits": "Polyline path with asymmetric profile, explicit scale, ordered vertices, polygon corners, undirected edges; no general attribute propagation or nonlinear field interpolation.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "subdivide_fold1": {
@@ -10795,7 +10795,7 @@
       "tolerance": 1e-06,
       "status": "EXACT_MATCH",
       "limits": "Simple (linear) subdivision only. Coordinates, point float, face int and corner float are compared.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "subdivide_fold2": {
@@ -13419,7 +13419,7 @@
       "tolerance": 1e-06,
       "status": "EXACT_MATCH",
       "limits": "Simple (linear) subdivision only. Coordinates, point float, face int and corner float are compared.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "subdivide_triangle1": {
@@ -13802,7 +13802,7 @@
       "tolerance": 1e-06,
       "status": "EXACT_MATCH",
       "limits": "Simple (linear) subdivision only. Coordinates, point float, face int and corner float are compared.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "boolean_union_disjoint_exact": {
@@ -14032,7 +14032,7 @@
       "tolerance": 1e-06,
       "status": "QUALITY_COMPARISON",
       "limits": "Native BSP versus the specified Blender solver; metrics only, not identical polygonization.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "boolean_intersect_disjoint_exact": {
@@ -14236,7 +14236,7 @@
       "tolerance": 1e-06,
       "status": "QUALITY_COMPARISON",
       "limits": "Native BSP versus the specified Blender solver; metrics only, not identical polygonization.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "boolean_difference_coplanar_exact": {
@@ -14466,7 +14466,7 @@
       "tolerance": 1e-06,
       "status": "QUALITY_COMPARISON",
       "limits": "Native BSP versus the specified Blender solver; metrics only, not identical polygonization.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "boolean_intersect_offset_exact": {
@@ -14696,7 +14696,7 @@
       "tolerance": 1e-06,
       "status": "QUALITY_COMPARISON",
       "limits": "Native BSP versus the specified Blender solver; metrics only, not identical polygonization.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "boolean_union_touching_exact": {
@@ -14926,7 +14926,7 @@
       "tolerance": 1e-06,
       "status": "QUALITY_COMPARISON",
       "limits": "Native BSP versus the specified Blender solver; metrics only, not identical polygonization.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "boolean_intersect_concave_exact": {
@@ -15192,7 +15192,7 @@
       "tolerance": 1e-06,
       "status": "QUALITY_COMPARISON",
       "limits": "Native BSP versus the specified Blender solver; metrics only, not identical polygonization.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "boolean_intersect_offset_float": {
@@ -15422,7 +15422,7 @@
       "tolerance": 1e-06,
       "status": "QUALITY_COMPARISON",
       "limits": "Native BSP versus the specified Blender solver; metrics only, not identical polygonization.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "boolean_intersect_offset_manifold": {
@@ -15652,7 +15652,7 @@
       "tolerance": 1e-06,
       "status": "QUALITY_COMPARISON",
       "limits": "Native BSP versus the specified Blender solver; metrics only, not identical polygonization.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "bezier_free_open": {
@@ -16034,7 +16034,7 @@
       "tolerance": 1e-06,
       "status": "NUMERICAL_MATCH",
       "limits": "Single spline, ordered positions/edges only; no attribute or tangent claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "bezier_auto_open": {
@@ -16416,7 +16416,7 @@
       "tolerance": 1e-06,
       "status": "NUMERICAL_MATCH",
       "limits": "Single spline, ordered positions/edges only; no attribute or tangent claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "bezier_vector_open": {
@@ -16678,7 +16678,7 @@
       "tolerance": 1e-06,
       "status": "NUMERICAL_MATCH",
       "limits": "Single spline, ordered positions/edges only; no attribute or tangent claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "bezier_aligned_open": {
@@ -17060,7 +17060,7 @@
       "tolerance": 1e-06,
       "status": "NUMERICAL_MATCH",
       "limits": "Single spline, ordered positions/edges only; no attribute or tangent claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "bezier_auto_cyclic": {
@@ -17486,7 +17486,7 @@
       "tolerance": 1e-06,
       "status": "NUMERICAL_MATCH",
       "limits": "Single spline, ordered positions/edges only; no attribute or tangent claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "nurbs_0_open": {
@@ -17863,7 +17863,7 @@
       "tolerance": 1e-06,
       "status": "EXACT_MATCH",
       "limits": "Single spline, ordered positions/edges only; no attribute or tangent claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "nurbs_1_open": {
@@ -18240,7 +18240,7 @@
       "tolerance": 1e-06,
       "status": "EXACT_MATCH",
       "limits": "Single spline, ordered positions/edges only; no attribute or tangent claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "nurbs_0_cyclic": {
@@ -18761,7 +18761,7 @@
       "tolerance": 1e-06,
       "status": "EXACT_MATCH",
       "limits": "Single spline, ordered positions/edges only; no attribute or tangent claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "nurbs_1_cyclic": {
@@ -19182,7 +19182,7 @@
       "tolerance": 1e-06,
       "status": "EXACT_MATCH",
       "limits": "Single spline, ordered positions/edges only; no attribute or tangent claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "nurbs_3_open_custom_repeated": {
@@ -19478,7 +19478,7 @@
       "tolerance": 1e-06,
       "status": "EXACT_MATCH",
       "limits": "Single spline, ordered positions/edges only; no attribute or tangent claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "inst_prototype_ids": {
@@ -19849,7 +19849,7 @@
       "tolerance": 1e-06,
       "status": "NUMERICAL_MATCH",
       "limits": "Full realization only, prototype attributes and basic/nested TRS; excludes selected depth and nested IDs.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "inst_nested_trs": {
@@ -20391,7 +20391,7 @@
       "tolerance": 1e-06,
       "status": "NUMERICAL_MATCH",
       "limits": "Full realization only, prototype attributes and basic/nested TRS; excludes selected depth and nested IDs.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "quad_fixed": {
@@ -20635,7 +20635,7 @@
       "tolerance": 1e-06,
       "status": "NUMERICAL_MATCH",
       "limits": "One flat quad and face/corner data; no n-gon claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "quad_fixed_alternate": {
@@ -20879,7 +20879,7 @@
       "tolerance": 1e-06,
       "status": "NUMERICAL_MATCH",
       "limits": "One flat quad and face/corner data; no n-gon claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "quad_shortest_diagonal": {
@@ -21123,7 +21123,7 @@
       "tolerance": 1e-06,
       "status": "NUMERICAL_MATCH",
       "limits": "One flat quad and face/corner data; no n-gon claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "quad_longest_diagonal": {
@@ -21367,7 +21367,7 @@
       "tolerance": 1e-06,
       "status": "NUMERICAL_MATCH",
       "limits": "One flat quad and face/corner data; no n-gon claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "quad_beauty": {
@@ -21611,7 +21611,7 @@
       "tolerance": 1e-06,
       "status": "NUMERICAL_MATCH",
       "limits": "One flat quad and face/corner data; no n-gon claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "quad_shortest_diagonal_tie": {
@@ -21855,7 +21855,7 @@
       "tolerance": 1e-06,
       "status": "EXACT_MATCH",
       "limits": "One flat quad and face/corner data; no n-gon claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "quad_fixed_mask": {
@@ -22065,7 +22065,7 @@
       "tolerance": 1e-06,
       "status": "NUMERICAL_MATCH",
       "limits": "One flat quad and face/corner data; no n-gon claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "vdb_random_one": {
@@ -22102,7 +22102,7 @@
             "Float": 3.0
           }
         },
-        "source_vdb_sha256": "8850971049e0e7cdecddbbcd2b0e07182c8032a200952eb9590c7b73f37073cd",
+        "source_vdb_sha256": "39b5d259ed567f0c8fd18bfccf65845e6636001f308784f9e94e60aeef3dc30c",
         "source_vdb_bytes": 10066
       },
       "seed": 0,
@@ -22155,7 +22155,7 @@
       "tolerance": 1e-06,
       "status": "EXACT_MATCH",
       "limits": "Sparse scalar fog GRID/RANDOM active regions; verified only for this transform and named grid.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "vdb_random_sparse_neg": {
@@ -22208,7 +22208,7 @@
             "Float": 1.75
           }
         },
-        "source_vdb_sha256": "fe463250ac929ca698a7028506f29b5fe809eb4e274f023fa03792187e6569eb",
+        "source_vdb_sha256": "ecb224de511cc9871d1ac6124cddb72c165707ac0960e07b22cf530f775f8742",
         "source_vdb_bytes": 28954
       },
       "seed": -5,
@@ -22301,7 +22301,7 @@
       "tolerance": 1e-06,
       "status": "EXACT_MATCH",
       "limits": "Sparse scalar fog GRID/RANDOM active regions; verified only for this transform and named grid.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "vdb_random_tile": {
@@ -22339,7 +22339,7 @@
             "Float": 0.25
           }
         },
-        "source_vdb_sha256": "f643062ccaa40249994db2b6ffc0f9472347787282a8ded9dc67969d2862c2cd",
+        "source_vdb_sha256": "4f5ce265339cd6edeb300b5cc55c6b1bc27869787f3f7d45edd81da510f29430",
         "source_vdb_bytes": 9892
       },
       "seed": 32,
@@ -22442,7 +22442,7 @@
       "tolerance": 1e-06,
       "status": "EXACT_MATCH",
       "limits": "Sparse scalar fog GRID/RANDOM active regions; verified only for this transform and named grid.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "vdb_grid_sparse": {
@@ -22499,7 +22499,7 @@
             "Float": 0.5
           }
         },
-        "source_vdb_sha256": "cd9c9bfebf98906ed4d78ad1e2f6ab5ce5f0bfde2d8b0932eff223328e4ca15d",
+        "source_vdb_sha256": "5d8a623b5ed04ef093134b5f0998060c27cede76456797f805c9a343405d444f",
         "source_vdb_bytes": 28954
       },
       "seed": null,
@@ -22602,7 +22602,7 @@
       "tolerance": 1e-06,
       "status": "EXACT_MATCH",
       "limits": "Sparse scalar fog GRID/RANDOM active regions; verified only for this transform and named grid.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "vdb_grid_active_tile": {
@@ -22644,7 +22644,7 @@
             "Float": 0.1
           }
         },
-        "source_vdb_sha256": "841dd94cacf502e6063e401e48d3704a4c9eb4ddb9669e22398b00c1f4075f43",
+        "source_vdb_sha256": "7a90d9395082ddcd867ae5e0d1d99a3a58bbb20b3a8b408daae42154b5e7f077",
         "source_vdb_bytes": 9892
       },
       "seed": null,
@@ -23307,7 +23307,7 @@
       "tolerance": 1e-06,
       "status": "EXACT_MATCH",
       "limits": "Sparse scalar fog GRID/RANDOM active regions; verified only for this transform and named grid.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "normal_tilt": {
@@ -23474,7 +23474,7 @@
       "tolerance": 1e-06,
       "status": "NUMERICAL_MATCH",
       "limits": "Two triangular faces, flat shading. No triangulation, sparse volume, or custom split-normal claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "rotation_tilt": {
@@ -23643,7 +23643,7 @@
       "tolerance": 1e-06,
       "status": "NUMERICAL_MATCH",
       "limits": "Two triangular faces, flat shading. No triangulation, sparse volume, or custom split-normal claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "rotation_pole": {
@@ -23812,7 +23812,7 @@
       "tolerance": 1e-06,
       "status": "EXACT_MATCH",
       "limits": "Two triangular faces, flat shading. No triangulation, sparse volume, or custom split-normal claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "catmull_open": {
@@ -24069,7 +24069,7 @@
       "tolerance": 1e-06,
       "status": "NUMERICAL_MATCH",
       "limits": "Single spline, ordered positions/edges only; no attribute or tangent claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "catmull_cyclic": {
@@ -24370,7 +24370,7 @@
       "tolerance": 1e-06,
       "status": "NUMERICAL_MATCH",
       "limits": "Single spline, ordered positions/edges only; no attribute or tangent claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "points_count_open": {
@@ -24550,7 +24550,7 @@
       "tolerance": 1e-06,
       "status": "NUMERICAL_MATCH",
       "limits": "Single spline, ordered positions/edges only; no attribute or tangent claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "points_length_open": {
@@ -24740,7 +24740,7 @@
       "tolerance": 1e-06,
       "status": "NUMERICAL_MATCH",
       "limits": "Single spline, ordered positions/edges only; no attribute or tangent claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "resample_one": {
@@ -24850,7 +24850,7 @@
       "tolerance": 1e-06,
       "status": "EXACT_MATCH",
       "limits": "Single spline, ordered positions/edges only; no attribute or tangent claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "resample_length": {
@@ -25106,7 +25106,7 @@
       "tolerance": 1e-06,
       "status": "NUMERICAL_MATCH",
       "limits": "Single spline, ordered positions/edges only; no attribute or tangent claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "resample_count_cyclic": {
@@ -25374,7 +25374,7 @@
       "tolerance": 1e-06,
       "status": "NUMERICAL_MATCH",
       "limits": "Single spline, ordered positions/edges only; no attribute or tangent claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "trim_between_controls": {
@@ -25525,7 +25525,7 @@
       "tolerance": 1e-06,
       "status": "NUMERICAL_MATCH",
       "limits": "Single spline, ordered positions/edges only; no attribute or tangent claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "trim_exact_length": {
@@ -25694,7 +25694,7 @@
       "tolerance": 1e-06,
       "status": "NUMERICAL_MATCH",
       "limits": "Single spline, ordered positions/edges only; no attribute or tangent claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "trim_reversed_open": {
@@ -25807,7 +25807,7 @@
       "tolerance": 1e-06,
       "status": "NUMERICAL_MATCH",
       "limits": "Single spline, ordered positions/edges only; no attribute or tangent claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     },
     "trim_wrapped_cycle": {
@@ -25980,11 +25980,11 @@
       "tolerance": 1e-06,
       "status": "NUMERICAL_MATCH",
       "limits": "Single spline, ordered positions/edges only; no attribute or tangent claim.",
-      "utc": "2026-12-25T01:33:51.410163+00:00",
+      "utc": "2026-12-25T01:44:52.761135+00:00",
       "passed": true
     }
   },
-  "duration_seconds": 3.1869999999180436,
+  "duration_seconds": 81.64000000001397,
   "baseline_r2": {
     "report_sha256": "06de64802e8ec66fbb49f3b89fd428b4edf8e1b25cb642e4bbe0329201a069b3",
     "native_sha256": "7253388feb57c395c66dca031e6e5d90d76427508a6be69a14e29a20409d2c84",
