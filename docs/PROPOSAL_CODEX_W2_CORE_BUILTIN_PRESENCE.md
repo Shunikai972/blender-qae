@@ -1,0 +1,25 @@
+# Proposed shared Mesh/material identity schema (NOT deployed)
+
+Problem proven by native R5 diagnostic and pinned Blender BKE `editors/mesh/mesh_join.cc`: `Face.material_index: u32` is always present in the AETHER Mesh representation, but Blender may have no material_index FACE attribute layer, or an explicitly stored zero. When there are no source material slots, Blender remaps an absent layer to the merged null slot, while an explicitly stored index (even invalid) is copied verbatim. Source with zero values alone is insufficient to infer presence.
+
+## Proposed metadata
+
+- Typed `AttributePresence { Unknown, Absent, Present }`, `Unknown` default on old serialized data. Do not equate Unknown or a numeric zero with Present.
+- Optional `MeshBuiltinAttributePresence` (serde/default backward-compatible JSON) in geometry-owned Mesh, initially `material_index: AttributePresence`; future flags for other built-in optional layers only when their semantics are established. Topology/position required fields are not absent flags. Use constructors rather than adding ad hoc duplicate `CustomAttribute` named material_index.
+- `Mesh::new` for native generated faces with all material indices zero can confidently mark Absent only when constructor contract explicitly says no FACE layer created; explicit source assignment/import must mark Present. Existing unknown legacy records remain Unknown. Nonzero indices can imply presence where provenance guarantees real layer; do not infer from all-zero.
+- A5 DNA/.blend importer should inspect real AttributeStorage layer name/domain/type (FACE, material_index, int) or documented older MPoly material data; expose Unknown when no reliable old-format mapping is available. glTF/USD/FBX adapters use source-specific declared material assignment metadata, not guesses. A3 named material-field operations preserve or mark Present accurately even when writing all zeros; A1 rebuild/clone/remesh must maintain or deliberately invalidate metadata and report provenance.
+- Scene join resolves explicit `JoinOptions.material_index_present` and known Mesh presence. Explicit override should be conflict-checked against Known metadata, not silently override an established Absent declaration. Unknown continues backwards-compatible default absent for all zero, but report certainty/context when this matters. Metadata belongs to MeshId shared datablock; all linked users see the same state. The merged result is Absent when BKE emits no FACE layer (at most one destination material), Present when it emits one.
+
+## Material slot identity (separate schema decision)
+
+- Current `SceneObject.materials: Vec<MaterialId>` cannot represent a real NULL slot or distinguish Data vs Object slot override. Do not invent MaterialId(0) or drop alignment.
+- Proposed additive `MaterialSlotBinding { link: Data|Object, id: Option<MaterialId> }`, optional slot vector with serde/default and explicit legacy resolution. `resolve_material_slot(index)` first uses known new binding (None is actual null), otherwise existing legacy vector. Preserve index positions even when a slot is unassigned, and retain known material identity versus names-only context. Unknown vs None belongs to schema design; do not equate ambiguous old names with actual unassigned without provenance.
+- This affects geometry/scene, A5 .blend/FBX/glTF/USD adapters, A3 Material Index/Set Material semantics, A6 MCP, and Gemini render/material lookup. No deployment until all owners approve migration and tests. Current R6 name-only null behavior verified; ID-backed mixed null remains explicit fail-closed, not silent data loss.
+
+## Compatibility and proof gates
+
+1. Old serialized Mesh/Scene (no metadata): load unchanged values, Unknown presence; existing lookup callers work. New serialized metadata Present/Absent/Unknown round-trips exactly, with no phantom built-in custom attributes. Reject inconsistent known Absent + externally asserted Present if no explicit correction transaction.
+2. Real Blender .blend fixtures: no slots/no layer vs no slots/explicit 0 layer vs no slots/explicit invalid index; preserve layer bit on import/export and replay actual object join paired case. Actual BKE source + R5 red and R6 green reports are ground truth. Legacy MPoly separately verified, no reconstructed assumption.
+3. Mesh copies/multiuser, topology rebuild, graph promotion, SetMaterialIndex all-zero explicit write, deletion of optional field, save/reload; ensure all user-linked MeshId values/metadata identical and notify depsgraph on change.
+4. Material slots: active/source null slot, repeated MaterialId with different display name, shared data slot vs per-object override, topology face-material mapping, serialize and old-reader affordance; renderer and all import/export paths must safely handle null without indexing past vector. No ad hoc sentinel.
+5. Source schemas need agreement before code; keep R6 JoinOptions context available even if future shared migration is deferred. This note is a proposal, not implementation or parity proof.

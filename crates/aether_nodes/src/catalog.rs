@@ -15,21 +15,26 @@ pub struct DrawingKey {
     pub softness: Vec<f32>,
 }
 
+#[derive(Debug,Clone,PartialEq,Eq,Serialize,Deserialize)]
+pub struct MenuItem { pub id:i32,pub name:String }
+
 /// A structural list carries its element type even when empty. Existing
 /// externally tagged CatalogValue encodings are unchanged.
 #[derive(Debug,Clone,Copy,PartialEq,Eq,Serialize,Deserialize)]
-pub enum ListElementKind { Float, Int, Bool, Text, Vec3, Quat, Matrix4, Color, Geometry }
+pub enum ListElementKind { Float, Int, Bool, Text, Vec3, Quat, Matrix4, Color, Geometry, Vec2, Vec4, IntVec2, IntVec3, Menu }
 impl ListElementKind {
     pub fn accepts(self,value:&CatalogValue)->bool{
         use CatalogValue as V;
         matches!((self,value),(Self::Float,V::Float(_))|(Self::Int,V::Int(_))|(Self::Bool,V::Bool(_))|
             (Self::Text,V::Text(_))|(Self::Vec3,V::Vec3(_))|(Self::Quat,V::Quat(_))|(Self::Matrix4,V::Matrix4(_))|
-            (Self::Color,V::Color(_))|(Self::Geometry,V::Geometry(_)))
+            (Self::Color,V::Color(_))|(Self::Geometry,V::Geometry(_))|(Self::Vec2,V::Vec2(_))|(Self::Vec4,V::Vec4(_))|
+            (Self::IntVec2,V::IntVec2(_))|(Self::IntVec3,V::IntVec3(_))|(Self::Menu,V::Menu{..}))
     }
     pub fn of(value:&CatalogValue)->Option<Self>{
         use CatalogValue as V;
         Some(match value{V::Float(_)=>Self::Float,V::Int(_)=>Self::Int,V::Bool(_)=>Self::Bool,V::Text(_)=>Self::Text,
-            V::Vec3(_)=>Self::Vec3,V::Quat(_)=>Self::Quat,V::Matrix4(_)=>Self::Matrix4,V::Color(_)=>Self::Color,V::Geometry(_)=>Self::Geometry,_=>return None})
+            V::Vec3(_)=>Self::Vec3,V::Quat(_)=>Self::Quat,V::Matrix4(_)=>Self::Matrix4,V::Color(_)=>Self::Color,V::Geometry(_)=>Self::Geometry,
+            V::Vec2(_)=>Self::Vec2,V::Vec4(_)=>Self::Vec4,V::IntVec2(_)=>Self::IntVec2,V::IntVec3(_)=>Self::IntVec3,V::Menu{..}=>Self::Menu,_=>return None})
     }
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -67,6 +72,11 @@ pub enum CatalogValue {
         scales: Vec<[f64; 3]>,
     },
     Bundle(BTreeMap<String, String>),
+    Vec2([f64;2]),
+    Vec4([f64;4]),
+    IntVec2([i32;2]),
+    IntVec3([i32;3]),
+    Menu { selected:i32, items:Vec<MenuItem> },
 }
 
 fn quat_from_euler_xyz(e: [f64; 3]) -> Quat {
@@ -154,6 +164,7 @@ fn quat_from_two_vectors(from: Vec3, to: Vec3) -> Quat {
 
 /// Real typed evaluator dispatching Blender 5.2.2 LTS `bl_idname` node classes in pure Rust.
 pub fn eval_blender_node(bl_idname: &str, inputs: &BTreeMap<String, CatalogValue>) -> Option<CatalogValue> {
+    if let Some(value) = crate::w2_dynamics::route(bl_idname, inputs) { return Some(value); }
     if let Some(value) = crate::w2_math::route(bl_idname, inputs) { return Some(value); }
     if let Some(value) = crate::w2_functions::route(bl_idname, inputs) { return Some(value); }
     if let Some(value) = crate::w2_lists::route(bl_idname, inputs) { return Some(value); }

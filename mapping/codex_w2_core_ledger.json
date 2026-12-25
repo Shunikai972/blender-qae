@@ -125,7 +125,7 @@
       "id": "scene.metaball_bke_surface",
       "track": "P1",
       "status": "QUALITY_COMPARISON",
-      "evidence": "R3 6+2 real Blender quality checks all pass, all native watertight; max native density residual 4.3819215e-5, bbox absolute 0.005210235, volume relative .01630638; thresholds unchanged. R2 main/holdout 3+1 failures preserved. Numerical density kernel and native tetra surface, not Blender exact polygonizer topology.",
+      "evidence": "R3 6+2 real Blender quality checks all pass, all native watertight; max native density residual 4.3819215e-5, bbox absolute 0.005210235, volume relative .01630638; thresholds unchanged. R2 main/holdout 3+1 failures preserved. Numerical density kernel and native tetra surface, not Blender exact polygonizer topology. | R6 final replay all 8/8 still quality pass.",
       "next": "Arbitrary mixed transforms/deprecated MB types, resolution-limited thin structures, linking full metaball family to editable scene/MCP, Blender identical polygonizer not proven."
     },
     {
@@ -265,15 +265,15 @@
       "id": "depsgraph.demand_driven_geometry_bvh",
       "track": "P0",
       "status": "PARTIAL",
-      "evidence": "R4 native test covers matrix-only graph, demand insertion, clean Arc reuse, parent/constraint cascade, immediate Bvh raycast hit and cache invalidation, dropped demand snapshots, invalid shared source rollback; 51/51 Blender frame replay unchanged. Cold benchmark 64 objects/65,536 vertices, all 256 nodes vs matrix64, exact matrices, median native debug 75.9748x (not Blender perf).",
+      "evidence": "R4 native test covers matrix-only graph, demand insertion, clean Arc reuse, parent/constraint cascade, immediate Bvh raycast hit and cache invalidation, dropped demand snapshots, invalid shared source rollback; 51/51 Blender frame replay unchanged. Cold benchmark 64 objects/65,536 vertices, all 256 nodes vs matrix64, exact matrices, median native debug 75.9748x (not Blender perf). | R6 final native demand benchmark ratio69.5073x, same exact transform equality/cardinality, R4 archive retains75.97x.",
       "next": "Expose selective demand tool A6 and persistent cache only if requested; broader scene topologies and performance workloads."
     },
     {
       "id": "scene.object_join_source_attributes",
       "track": "P1",
       "status": "PARTIAL",
-      "evidence": "R5 actual Blender raw join 239/239, shaped 335/335, null-active 240/240, null-other 238/239 red material index. Shared active user propagation, raw vs modifiers, parent matrices, loose edges, typed domains, missing UV/point color defaults, groups, base-relative key union. Root cause BKE preserves explicitly present material_index FACE layer on no-slot source; Mesh IR lacks presence bit. Paired actual Blender probe absent=>1, explicit zero=>0. R6 explicit JoinOptions staged; R5 red archive.",
-      "next": "R6 compile sidecar and replay original/new implicit cases; future persistent builtin presence metadata requires A1/A3/A5 coordinated Mesh/IO schema. Conflict promotion, arbitrary relative shape chains, ID-backed NULL remain explicit context."
+      "evidence": "R6 all 5 actual Blender join variants 1292/1292 scalar checks (raw239, shapes335, null-active240, null-other explicit239, null-other implicit239). R5 red preserved. Actual BKE explicit presence captured via bpy metadata, additive JoinOptions per-object declarations shared by MeshId, legacy defaults absent for all-zero unless supplied. Native invalid raw5 retained as BKE, unknown option target rejected.",
+      "next": "Future persistent built-in presence optional schema coordinated A1/A3/A5 + Blender DNA ingestion. Full conflicting attribute promotion, arbitrary relative/absolute shape keys, ID-backed NULL optional identity and arbitrary dangling child keep-world join require explicit context."
     },
     {
       "id": "assets.metadata_filter_gallery_index",
@@ -286,12 +286,40 @@
       "id": "scene.object_apply_transform_shared_shape_children",
       "track": "P1",
       "status": "PARTIAL",
-      "evidence": "R5 actual Blender apply transform 61/61 scalar checks shape offsets/mesh vertices/identity active TRS/child world. Native multi-user rejection, make-single-user, shear child atomic refusal, empty success/camera refusal. BKE probe confirms multiuser rejects and Camera/Light CANCELLED, Empty FINISHED.",
+      "evidence": "R5 actual Blender apply transform 61/61 scalar checks shape offsets/mesh vertices/identity active TRS/child world. Native multi-user rejection, make-single-user, shear child atomic refusal, empty success/camera refusal. BKE probe confirms multiuser rejects and Camera/Light CANCELLED, Empty FINISHED. | R6 final replay 61/61 still green.",
       "next": "Persistent parent inverse for arbitrary sheared/singular child transforms, other object type data contexts; visual_transform_apply separate operator semantics A6."
+    },
+    {
+      "id": "rna.lazy_first_match_registry_index",
+      "track": "P0",
+      "status": "UNTESTED",
+      "evidence": "R7 lazy std OnceLock grouped index staged (first occurrence and order retained); no production writes yet.",
+      "next": "Compile same-match/order all registry values and 771-query native linear-vs-index benchmark; no Blender performance claim."
+    },
+    {
+      "id": "depsgraph.frame_document_persistence",
+      "track": "P0",
+      "status": "UNTESTED",
+      "evidence": "FrameOptions serializable standalone, but not persisted alongside Scene by existing save.",
+      "next": "Add FrameDocument with dedicated validated JSON schema and atomic write/read, explicit parent inverse/constraint tracks & demand; Blender scene replay plus native reload."
+    },
+    {
+      "id": "depsgraph.cross_object_lattice_modifier",
+      "track": "P0",
+      "status": "UNTESTED",
+      "evidence": "Actual BKE lattice kernel 8/8, not integrated into scene frame dependency stack.",
+      "next": "Explicit cross-object LatticeModifierBinding with matrix dependencies/source control revisions and ordered local modifier stages; real Blender cross-frame mutation fixture."
+    },
+    {
+      "id": "assets.catalog_reload_overlays",
+      "track": "P1",
+      "status": "UNTESTED",
+      "evidence": "CDF parse/service + filter done; reload unsaved overlays and deletion persistence missing.",
+      "next": "Read pinned asset_catalog_test.cc reload fixture; pure service state merge and explicit conflict/deletion diagnostics, preserve first-loaded."
     }
   ],
-  "updated": "2026-12-25T02:42:34.505234+00:00",
-  "rust_tests": 37,
+  "updated": "2026-12-25T02:52:23.943311+00:00",
+  "rust_tests": 39,
   "differentials": {
     "frame": {
       "passed": 51,
@@ -359,7 +387,7 @@
       "passed": 238,
       "failed": 1,
       "scope": "scalar checks in actual Blender operator fixture",
-      "report": "mapping/codex_w2_core_join_null_other_report.json"
+      "report": "mapping/codex_w2_core_join_null_other_report_R5_diagnostics.json"
     },
     "join_R5_null_active": {
       "passed": 240,
@@ -372,6 +400,41 @@
       "failed": 0,
       "scope": "scalar checks in actual Blender operator fixture",
       "report": "mapping/codex_w2_core_apply_transform_report.json"
+    },
+    "join_R6_raw": {
+      "passed": 239,
+      "failed": 0,
+      "scope": "scalar checks in actual Blender operator fixture",
+      "report": "mapping/codex_w2_core_join_report.json"
+    },
+    "join_R6_shapes": {
+      "passed": 335,
+      "failed": 0,
+      "scope": "scalar checks in actual Blender operator fixture",
+      "report": "mapping/codex_w2_core_join_shapes_report.json"
+    },
+    "join_R6_null_other": {
+      "passed": 239,
+      "failed": 0,
+      "scope": "scalar checks in actual Blender operator fixture",
+      "report": "mapping/codex_w2_core_join_null_other_report.json"
+    },
+    "join_R6_null_active": {
+      "passed": 240,
+      "failed": 0,
+      "scope": "scalar checks in actual Blender operator fixture",
+      "report": "mapping/codex_w2_core_join_null_active_report.json"
+    },
+    "join_R6_null_other_implicit": {
+      "passed": 239,
+      "failed": 0,
+      "scope": "scalar checks in actual Blender operator fixture",
+      "report": "mapping/codex_w2_core_join_null_other_implicit_report.json"
+    },
+    "demand_R6": {
+      "scope": "native COW/BVH demand + matrix exact equivalence cold benchmark, median ratio 69.5073x this run, not Blender performance",
+      "report": "mapping/codex_w2_core_demand_report.json",
+      "R4_archive": "mapping/codex_w2_core_demand_report_R4.json"
     }
   },
   "cross_lane_rna_mcp": {
@@ -391,7 +454,7 @@
     "count_only_under_A6": true,
     "note": "A6 R5 replay after FrameDemand/R5 source updates, still request-local fixture."
   },
-  "rust_test_scope": "25 lane unit R3 + 12 final scene integration R5; broad replay pending R6",
+  "rust_test_scope": "R6 fresh broad replay 25 lib (6 crates) +14 scene integration, --locked, all 8 examples rebuilt.",
   "cross_lane_clip_mcp": {
     "owner": "A6",
     "report": "mapping/codex_w2_clip_parity_report.json",
@@ -400,5 +463,11 @@
     "native_binary_sha256": "59495d0a63bbec5799ec0972eb1a323b0b1cd9e1e3ae619c95dd5b6ce1052e03",
     "scope": "clip.track_settings_to_track explicit point-marker tracks, no image feature tracking",
     "count_only_under_A6": true
+  },
+  "R6_broad_replay": {
+    "scripts": 14,
+    "failed": 0,
+    "status": "all 14 RC0",
+    "native_tests": 39
   }
 }

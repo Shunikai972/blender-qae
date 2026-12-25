@@ -1,0 +1,7451 @@
+{
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "native_sha256": "69d081b00453ce0a471b718fb52af03e5c9089b04da297f59f7b73d6996ad412",
+  "passed": 193,
+  "failed": 0,
+  "cases": {
+    "int.ADD.0": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.ADD.0",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "ADD"
+        },
+        "sockets": {
+          "Value": -7,
+          "Value_001": 3
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "ADD"
+          },
+          "Value": {
+            "Int": -7
+          },
+          "Value_001": {
+            "Int": 3
+          }
+        }
+      },
+      "rust": -4,
+      "blender": -4,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.ADD.1": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.ADD.1",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "ADD"
+        },
+        "sockets": {
+          "Value": 7,
+          "Value_001": -3
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "ADD"
+          },
+          "Value": {
+            "Int": 7
+          },
+          "Value_001": {
+            "Int": -3
+          }
+        }
+      },
+      "rust": 4,
+      "blender": 4,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.SUBTRACT.0": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.SUBTRACT.0",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "SUBTRACT"
+        },
+        "sockets": {
+          "Value": -7,
+          "Value_001": 3
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "SUBTRACT"
+          },
+          "Value": {
+            "Int": -7
+          },
+          "Value_001": {
+            "Int": 3
+          }
+        }
+      },
+      "rust": -10,
+      "blender": -10,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.SUBTRACT.1": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.SUBTRACT.1",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "SUBTRACT"
+        },
+        "sockets": {
+          "Value": 7,
+          "Value_001": -3
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "SUBTRACT"
+          },
+          "Value": {
+            "Int": 7
+          },
+          "Value_001": {
+            "Int": -3
+          }
+        }
+      },
+      "rust": 10,
+      "blender": 10,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.MULTIPLY.0": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.MULTIPLY.0",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "MULTIPLY"
+        },
+        "sockets": {
+          "Value": -7,
+          "Value_001": 3
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "MULTIPLY"
+          },
+          "Value": {
+            "Int": -7
+          },
+          "Value_001": {
+            "Int": 3
+          }
+        }
+      },
+      "rust": -21,
+      "blender": -21,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.MULTIPLY.1": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.MULTIPLY.1",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "MULTIPLY"
+        },
+        "sockets": {
+          "Value": 7,
+          "Value_001": -3
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "MULTIPLY"
+          },
+          "Value": {
+            "Int": 7
+          },
+          "Value_001": {
+            "Int": -3
+          }
+        }
+      },
+      "rust": -21,
+      "blender": -21,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.DIVIDE.0": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.DIVIDE.0",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "DIVIDE"
+        },
+        "sockets": {
+          "Value": -7,
+          "Value_001": 3
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "DIVIDE"
+          },
+          "Value": {
+            "Int": -7
+          },
+          "Value_001": {
+            "Int": 3
+          }
+        }
+      },
+      "rust": -2,
+      "blender": -2,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.DIVIDE.1": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.DIVIDE.1",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "DIVIDE"
+        },
+        "sockets": {
+          "Value": 7,
+          "Value_001": -3
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "DIVIDE"
+          },
+          "Value": {
+            "Int": 7
+          },
+          "Value_001": {
+            "Int": -3
+          }
+        }
+      },
+      "rust": -2,
+      "blender": -2,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.MULTIPLY_ADD.0": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.MULTIPLY_ADD.0",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "MULTIPLY_ADD"
+        },
+        "sockets": {
+          "Value": -7,
+          "Value_001": 3,
+          "Value_002": 5
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "MULTIPLY_ADD"
+          },
+          "Value": {
+            "Int": -7
+          },
+          "Value_001": {
+            "Int": 3
+          },
+          "Value_002": {
+            "Int": 5
+          }
+        }
+      },
+      "rust": -16,
+      "blender": -16,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.MULTIPLY_ADD.1": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.MULTIPLY_ADD.1",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "MULTIPLY_ADD"
+        },
+        "sockets": {
+          "Value": 7,
+          "Value_001": -3,
+          "Value_002": -5
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "MULTIPLY_ADD"
+          },
+          "Value": {
+            "Int": 7
+          },
+          "Value_001": {
+            "Int": -3
+          },
+          "Value_002": {
+            "Int": -5
+          }
+        }
+      },
+      "rust": -26,
+      "blender": -26,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.ABSOLUTE.0": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.ABSOLUTE.0",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "ABSOLUTE"
+        },
+        "sockets": {
+          "Value": -7
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "ABSOLUTE"
+          },
+          "Value": {
+            "Int": -7
+          }
+        }
+      },
+      "rust": 7,
+      "blender": 7,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.ABSOLUTE.1": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.ABSOLUTE.1",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "ABSOLUTE"
+        },
+        "sockets": {
+          "Value": 7
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "ABSOLUTE"
+          },
+          "Value": {
+            "Int": 7
+          }
+        }
+      },
+      "rust": 7,
+      "blender": 7,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.NEGATE.0": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.NEGATE.0",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "NEGATE"
+        },
+        "sockets": {
+          "Value": -7
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "NEGATE"
+          },
+          "Value": {
+            "Int": -7
+          }
+        }
+      },
+      "rust": 7,
+      "blender": 7,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.NEGATE.1": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.NEGATE.1",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "NEGATE"
+        },
+        "sockets": {
+          "Value": 7
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "NEGATE"
+          },
+          "Value": {
+            "Int": 7
+          }
+        }
+      },
+      "rust": -7,
+      "blender": -7,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.POWER.0": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.POWER.0",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "POWER"
+        },
+        "sockets": {
+          "Value": -7,
+          "Value_001": 3
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "POWER"
+          },
+          "Value": {
+            "Int": -7
+          },
+          "Value_001": {
+            "Int": 3
+          }
+        }
+      },
+      "rust": -343,
+      "blender": -343,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.POWER.1": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.POWER.1",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "POWER"
+        },
+        "sockets": {
+          "Value": 7,
+          "Value_001": -3
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "POWER"
+          },
+          "Value": {
+            "Int": 7
+          },
+          "Value_001": {
+            "Int": -3
+          }
+        }
+      },
+      "rust": 0,
+      "blender": 0,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.MINIMUM.0": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.MINIMUM.0",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "MINIMUM"
+        },
+        "sockets": {
+          "Value": -7,
+          "Value_001": 3
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "MINIMUM"
+          },
+          "Value": {
+            "Int": -7
+          },
+          "Value_001": {
+            "Int": 3
+          }
+        }
+      },
+      "rust": -7,
+      "blender": -7,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.MINIMUM.1": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.MINIMUM.1",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "MINIMUM"
+        },
+        "sockets": {
+          "Value": 7,
+          "Value_001": -3
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "MINIMUM"
+          },
+          "Value": {
+            "Int": 7
+          },
+          "Value_001": {
+            "Int": -3
+          }
+        }
+      },
+      "rust": -3,
+      "blender": -3,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.MAXIMUM.0": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.MAXIMUM.0",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "MAXIMUM"
+        },
+        "sockets": {
+          "Value": -7,
+          "Value_001": 3
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "MAXIMUM"
+          },
+          "Value": {
+            "Int": -7
+          },
+          "Value_001": {
+            "Int": 3
+          }
+        }
+      },
+      "rust": 3,
+      "blender": 3,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.MAXIMUM.1": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.MAXIMUM.1",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "MAXIMUM"
+        },
+        "sockets": {
+          "Value": 7,
+          "Value_001": -3
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "MAXIMUM"
+          },
+          "Value": {
+            "Int": 7
+          },
+          "Value_001": {
+            "Int": -3
+          }
+        }
+      },
+      "rust": 7,
+      "blender": 7,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.SIGN.0": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.SIGN.0",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "SIGN"
+        },
+        "sockets": {
+          "Value": -7
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "SIGN"
+          },
+          "Value": {
+            "Int": -7
+          }
+        }
+      },
+      "rust": -1,
+      "blender": -1,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.SIGN.1": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.SIGN.1",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "SIGN"
+        },
+        "sockets": {
+          "Value": 7
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "SIGN"
+          },
+          "Value": {
+            "Int": 7
+          }
+        }
+      },
+      "rust": 1,
+      "blender": 1,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.DIVIDE_ROUND.0": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.DIVIDE_ROUND.0",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "DIVIDE_ROUND"
+        },
+        "sockets": {
+          "Value": -7,
+          "Value_001": 3
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "DIVIDE_ROUND"
+          },
+          "Value": {
+            "Int": -7
+          },
+          "Value_001": {
+            "Int": 3
+          }
+        }
+      },
+      "rust": -2,
+      "blender": -2,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.DIVIDE_ROUND.1": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.DIVIDE_ROUND.1",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "DIVIDE_ROUND"
+        },
+        "sockets": {
+          "Value": 7,
+          "Value_001": -3
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "DIVIDE_ROUND"
+          },
+          "Value": {
+            "Int": 7
+          },
+          "Value_001": {
+            "Int": -3
+          }
+        }
+      },
+      "rust": -2,
+      "blender": -2,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.DIVIDE_FLOOR.0": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.DIVIDE_FLOOR.0",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "DIVIDE_FLOOR"
+        },
+        "sockets": {
+          "Value": -7,
+          "Value_001": 3
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "DIVIDE_FLOOR"
+          },
+          "Value": {
+            "Int": -7
+          },
+          "Value_001": {
+            "Int": 3
+          }
+        }
+      },
+      "rust": -3,
+      "blender": -3,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.DIVIDE_FLOOR.1": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.DIVIDE_FLOOR.1",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "DIVIDE_FLOOR"
+        },
+        "sockets": {
+          "Value": 7,
+          "Value_001": -3
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "DIVIDE_FLOOR"
+          },
+          "Value": {
+            "Int": 7
+          },
+          "Value_001": {
+            "Int": -3
+          }
+        }
+      },
+      "rust": -3,
+      "blender": -3,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.DIVIDE_CEIL.0": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.DIVIDE_CEIL.0",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "DIVIDE_CEIL"
+        },
+        "sockets": {
+          "Value": -7,
+          "Value_001": 3
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "DIVIDE_CEIL"
+          },
+          "Value": {
+            "Int": -7
+          },
+          "Value_001": {
+            "Int": 3
+          }
+        }
+      },
+      "rust": -2,
+      "blender": -2,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.DIVIDE_CEIL.1": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.DIVIDE_CEIL.1",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "DIVIDE_CEIL"
+        },
+        "sockets": {
+          "Value": 7,
+          "Value_001": -3
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "DIVIDE_CEIL"
+          },
+          "Value": {
+            "Int": 7
+          },
+          "Value_001": {
+            "Int": -3
+          }
+        }
+      },
+      "rust": -2,
+      "blender": -2,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.FLOORED_MODULO.0": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.FLOORED_MODULO.0",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "FLOORED_MODULO"
+        },
+        "sockets": {
+          "Value": -7,
+          "Value_001": 3
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "FLOORED_MODULO"
+          },
+          "Value": {
+            "Int": -7
+          },
+          "Value_001": {
+            "Int": 3
+          }
+        }
+      },
+      "rust": 2,
+      "blender": 2,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.FLOORED_MODULO.1": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.FLOORED_MODULO.1",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "FLOORED_MODULO"
+        },
+        "sockets": {
+          "Value": 7,
+          "Value_001": -3
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "FLOORED_MODULO"
+          },
+          "Value": {
+            "Int": 7
+          },
+          "Value_001": {
+            "Int": -3
+          }
+        }
+      },
+      "rust": -2,
+      "blender": -2,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.MODULO.0": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.MODULO.0",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "MODULO"
+        },
+        "sockets": {
+          "Value": -7,
+          "Value_001": 3
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "MODULO"
+          },
+          "Value": {
+            "Int": -7
+          },
+          "Value_001": {
+            "Int": 3
+          }
+        }
+      },
+      "rust": -1,
+      "blender": -1,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.MODULO.1": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.MODULO.1",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "MODULO"
+        },
+        "sockets": {
+          "Value": 7,
+          "Value_001": -3
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "MODULO"
+          },
+          "Value": {
+            "Int": 7
+          },
+          "Value_001": {
+            "Int": -3
+          }
+        }
+      },
+      "rust": 1,
+      "blender": 1,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.GCD.0": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.GCD.0",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "GCD"
+        },
+        "sockets": {
+          "Value": -7,
+          "Value_001": 3
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "GCD"
+          },
+          "Value": {
+            "Int": -7
+          },
+          "Value_001": {
+            "Int": 3
+          }
+        }
+      },
+      "rust": 1,
+      "blender": 1,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.GCD.1": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.GCD.1",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "GCD"
+        },
+        "sockets": {
+          "Value": 7,
+          "Value_001": -3
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "GCD"
+          },
+          "Value": {
+            "Int": 7
+          },
+          "Value_001": {
+            "Int": -3
+          }
+        }
+      },
+      "rust": 1,
+      "blender": 1,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.LCM.0": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.LCM.0",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "LCM"
+        },
+        "sockets": {
+          "Value": -7,
+          "Value_001": 3
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "LCM"
+          },
+          "Value": {
+            "Int": -7
+          },
+          "Value_001": {
+            "Int": 3
+          }
+        }
+      },
+      "rust": 21,
+      "blender": 21,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.LCM.1": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.LCM.1",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "LCM"
+        },
+        "sockets": {
+          "Value": 7,
+          "Value_001": -3
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "LCM"
+          },
+          "Value": {
+            "Int": 7
+          },
+          "Value_001": {
+            "Int": -3
+          }
+        }
+      },
+      "rust": 21,
+      "blender": 21,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.zero.DIVIDE": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.zero.DIVIDE",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "DIVIDE"
+        },
+        "sockets": {
+          "Value": -7,
+          "Value_001": 0
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "DIVIDE"
+          },
+          "Value": {
+            "Int": -7
+          },
+          "Value_001": {
+            "Int": 0
+          }
+        }
+      },
+      "rust": 0,
+      "blender": 0,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.zero.DIVIDE_ROUND": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.zero.DIVIDE_ROUND",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "DIVIDE_ROUND"
+        },
+        "sockets": {
+          "Value": -7,
+          "Value_001": 0
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "DIVIDE_ROUND"
+          },
+          "Value": {
+            "Int": -7
+          },
+          "Value_001": {
+            "Int": 0
+          }
+        }
+      },
+      "rust": 0,
+      "blender": 0,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.zero.DIVIDE_FLOOR": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.zero.DIVIDE_FLOOR",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "DIVIDE_FLOOR"
+        },
+        "sockets": {
+          "Value": -7,
+          "Value_001": 0
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "DIVIDE_FLOOR"
+          },
+          "Value": {
+            "Int": -7
+          },
+          "Value_001": {
+            "Int": 0
+          }
+        }
+      },
+      "rust": 0,
+      "blender": 0,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.zero.DIVIDE_CEIL": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.zero.DIVIDE_CEIL",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "DIVIDE_CEIL"
+        },
+        "sockets": {
+          "Value": -7,
+          "Value_001": 0
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "DIVIDE_CEIL"
+          },
+          "Value": {
+            "Int": -7
+          },
+          "Value_001": {
+            "Int": 0
+          }
+        }
+      },
+      "rust": 0,
+      "blender": 0,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.zero.FLOORED_MODULO": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.zero.FLOORED_MODULO",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "FLOORED_MODULO"
+        },
+        "sockets": {
+          "Value": -7,
+          "Value_001": 0
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "FLOORED_MODULO"
+          },
+          "Value": {
+            "Int": -7
+          },
+          "Value_001": {
+            "Int": 0
+          }
+        }
+      },
+      "rust": 0,
+      "blender": 0,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "int.zero.MODULO": {
+      "bl_idname": "FunctionNodeIntegerMath",
+      "parameters": {
+        "name": "int.zero.MODULO",
+        "node": "FunctionNodeIntegerMath",
+        "properties": {
+          "operation": "MODULO"
+        },
+        "sockets": {
+          "Value": -7,
+          "Value_001": 0
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "MODULO"
+          },
+          "Value": {
+            "Int": -7
+          },
+          "Value_001": {
+            "Int": 0
+          }
+        }
+      },
+      "rust": 0,
+      "blender": 0,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bool.AND.False.False": {
+      "bl_idname": "FunctionNodeBooleanMath",
+      "parameters": {
+        "name": "bool.AND.False.False",
+        "node": "FunctionNodeBooleanMath",
+        "properties": {
+          "operation": "AND"
+        },
+        "sockets": {
+          "Boolean": false,
+          "Boolean_001": false
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "AND"
+          },
+          "Boolean": {
+            "Bool": false
+          },
+          "Boolean_001": {
+            "Bool": false
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bool.AND.False.True": {
+      "bl_idname": "FunctionNodeBooleanMath",
+      "parameters": {
+        "name": "bool.AND.False.True",
+        "node": "FunctionNodeBooleanMath",
+        "properties": {
+          "operation": "AND"
+        },
+        "sockets": {
+          "Boolean": false,
+          "Boolean_001": true
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "AND"
+          },
+          "Boolean": {
+            "Bool": false
+          },
+          "Boolean_001": {
+            "Bool": true
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bool.AND.True.False": {
+      "bl_idname": "FunctionNodeBooleanMath",
+      "parameters": {
+        "name": "bool.AND.True.False",
+        "node": "FunctionNodeBooleanMath",
+        "properties": {
+          "operation": "AND"
+        },
+        "sockets": {
+          "Boolean": true,
+          "Boolean_001": false
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "AND"
+          },
+          "Boolean": {
+            "Bool": true
+          },
+          "Boolean_001": {
+            "Bool": false
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bool.AND.True.True": {
+      "bl_idname": "FunctionNodeBooleanMath",
+      "parameters": {
+        "name": "bool.AND.True.True",
+        "node": "FunctionNodeBooleanMath",
+        "properties": {
+          "operation": "AND"
+        },
+        "sockets": {
+          "Boolean": true,
+          "Boolean_001": true
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "AND"
+          },
+          "Boolean": {
+            "Bool": true
+          },
+          "Boolean_001": {
+            "Bool": true
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bool.OR.False.False": {
+      "bl_idname": "FunctionNodeBooleanMath",
+      "parameters": {
+        "name": "bool.OR.False.False",
+        "node": "FunctionNodeBooleanMath",
+        "properties": {
+          "operation": "OR"
+        },
+        "sockets": {
+          "Boolean": false,
+          "Boolean_001": false
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "OR"
+          },
+          "Boolean": {
+            "Bool": false
+          },
+          "Boolean_001": {
+            "Bool": false
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bool.OR.False.True": {
+      "bl_idname": "FunctionNodeBooleanMath",
+      "parameters": {
+        "name": "bool.OR.False.True",
+        "node": "FunctionNodeBooleanMath",
+        "properties": {
+          "operation": "OR"
+        },
+        "sockets": {
+          "Boolean": false,
+          "Boolean_001": true
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "OR"
+          },
+          "Boolean": {
+            "Bool": false
+          },
+          "Boolean_001": {
+            "Bool": true
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bool.OR.True.False": {
+      "bl_idname": "FunctionNodeBooleanMath",
+      "parameters": {
+        "name": "bool.OR.True.False",
+        "node": "FunctionNodeBooleanMath",
+        "properties": {
+          "operation": "OR"
+        },
+        "sockets": {
+          "Boolean": true,
+          "Boolean_001": false
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "OR"
+          },
+          "Boolean": {
+            "Bool": true
+          },
+          "Boolean_001": {
+            "Bool": false
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bool.OR.True.True": {
+      "bl_idname": "FunctionNodeBooleanMath",
+      "parameters": {
+        "name": "bool.OR.True.True",
+        "node": "FunctionNodeBooleanMath",
+        "properties": {
+          "operation": "OR"
+        },
+        "sockets": {
+          "Boolean": true,
+          "Boolean_001": true
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "OR"
+          },
+          "Boolean": {
+            "Bool": true
+          },
+          "Boolean_001": {
+            "Bool": true
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bool.NOT.False.False": {
+      "bl_idname": "FunctionNodeBooleanMath",
+      "parameters": {
+        "name": "bool.NOT.False.False",
+        "node": "FunctionNodeBooleanMath",
+        "properties": {
+          "operation": "NOT"
+        },
+        "sockets": {
+          "Boolean": false
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "NOT"
+          },
+          "Boolean": {
+            "Bool": false
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bool.NOT.False.True": {
+      "bl_idname": "FunctionNodeBooleanMath",
+      "parameters": {
+        "name": "bool.NOT.False.True",
+        "node": "FunctionNodeBooleanMath",
+        "properties": {
+          "operation": "NOT"
+        },
+        "sockets": {
+          "Boolean": false
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "NOT"
+          },
+          "Boolean": {
+            "Bool": false
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bool.NOT.True.False": {
+      "bl_idname": "FunctionNodeBooleanMath",
+      "parameters": {
+        "name": "bool.NOT.True.False",
+        "node": "FunctionNodeBooleanMath",
+        "properties": {
+          "operation": "NOT"
+        },
+        "sockets": {
+          "Boolean": true
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "NOT"
+          },
+          "Boolean": {
+            "Bool": true
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bool.NOT.True.True": {
+      "bl_idname": "FunctionNodeBooleanMath",
+      "parameters": {
+        "name": "bool.NOT.True.True",
+        "node": "FunctionNodeBooleanMath",
+        "properties": {
+          "operation": "NOT"
+        },
+        "sockets": {
+          "Boolean": true
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "NOT"
+          },
+          "Boolean": {
+            "Bool": true
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bool.NAND.False.False": {
+      "bl_idname": "FunctionNodeBooleanMath",
+      "parameters": {
+        "name": "bool.NAND.False.False",
+        "node": "FunctionNodeBooleanMath",
+        "properties": {
+          "operation": "NAND"
+        },
+        "sockets": {
+          "Boolean": false,
+          "Boolean_001": false
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "NAND"
+          },
+          "Boolean": {
+            "Bool": false
+          },
+          "Boolean_001": {
+            "Bool": false
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bool.NAND.False.True": {
+      "bl_idname": "FunctionNodeBooleanMath",
+      "parameters": {
+        "name": "bool.NAND.False.True",
+        "node": "FunctionNodeBooleanMath",
+        "properties": {
+          "operation": "NAND"
+        },
+        "sockets": {
+          "Boolean": false,
+          "Boolean_001": true
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "NAND"
+          },
+          "Boolean": {
+            "Bool": false
+          },
+          "Boolean_001": {
+            "Bool": true
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bool.NAND.True.False": {
+      "bl_idname": "FunctionNodeBooleanMath",
+      "parameters": {
+        "name": "bool.NAND.True.False",
+        "node": "FunctionNodeBooleanMath",
+        "properties": {
+          "operation": "NAND"
+        },
+        "sockets": {
+          "Boolean": true,
+          "Boolean_001": false
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "NAND"
+          },
+          "Boolean": {
+            "Bool": true
+          },
+          "Boolean_001": {
+            "Bool": false
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bool.NAND.True.True": {
+      "bl_idname": "FunctionNodeBooleanMath",
+      "parameters": {
+        "name": "bool.NAND.True.True",
+        "node": "FunctionNodeBooleanMath",
+        "properties": {
+          "operation": "NAND"
+        },
+        "sockets": {
+          "Boolean": true,
+          "Boolean_001": true
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "NAND"
+          },
+          "Boolean": {
+            "Bool": true
+          },
+          "Boolean_001": {
+            "Bool": true
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bool.NOR.False.False": {
+      "bl_idname": "FunctionNodeBooleanMath",
+      "parameters": {
+        "name": "bool.NOR.False.False",
+        "node": "FunctionNodeBooleanMath",
+        "properties": {
+          "operation": "NOR"
+        },
+        "sockets": {
+          "Boolean": false,
+          "Boolean_001": false
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "NOR"
+          },
+          "Boolean": {
+            "Bool": false
+          },
+          "Boolean_001": {
+            "Bool": false
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bool.NOR.False.True": {
+      "bl_idname": "FunctionNodeBooleanMath",
+      "parameters": {
+        "name": "bool.NOR.False.True",
+        "node": "FunctionNodeBooleanMath",
+        "properties": {
+          "operation": "NOR"
+        },
+        "sockets": {
+          "Boolean": false,
+          "Boolean_001": true
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "NOR"
+          },
+          "Boolean": {
+            "Bool": false
+          },
+          "Boolean_001": {
+            "Bool": true
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bool.NOR.True.False": {
+      "bl_idname": "FunctionNodeBooleanMath",
+      "parameters": {
+        "name": "bool.NOR.True.False",
+        "node": "FunctionNodeBooleanMath",
+        "properties": {
+          "operation": "NOR"
+        },
+        "sockets": {
+          "Boolean": true,
+          "Boolean_001": false
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "NOR"
+          },
+          "Boolean": {
+            "Bool": true
+          },
+          "Boolean_001": {
+            "Bool": false
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bool.NOR.True.True": {
+      "bl_idname": "FunctionNodeBooleanMath",
+      "parameters": {
+        "name": "bool.NOR.True.True",
+        "node": "FunctionNodeBooleanMath",
+        "properties": {
+          "operation": "NOR"
+        },
+        "sockets": {
+          "Boolean": true,
+          "Boolean_001": true
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "NOR"
+          },
+          "Boolean": {
+            "Bool": true
+          },
+          "Boolean_001": {
+            "Bool": true
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bool.XNOR.False.False": {
+      "bl_idname": "FunctionNodeBooleanMath",
+      "parameters": {
+        "name": "bool.XNOR.False.False",
+        "node": "FunctionNodeBooleanMath",
+        "properties": {
+          "operation": "XNOR"
+        },
+        "sockets": {
+          "Boolean": false,
+          "Boolean_001": false
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "XNOR"
+          },
+          "Boolean": {
+            "Bool": false
+          },
+          "Boolean_001": {
+            "Bool": false
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bool.XNOR.False.True": {
+      "bl_idname": "FunctionNodeBooleanMath",
+      "parameters": {
+        "name": "bool.XNOR.False.True",
+        "node": "FunctionNodeBooleanMath",
+        "properties": {
+          "operation": "XNOR"
+        },
+        "sockets": {
+          "Boolean": false,
+          "Boolean_001": true
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "XNOR"
+          },
+          "Boolean": {
+            "Bool": false
+          },
+          "Boolean_001": {
+            "Bool": true
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bool.XNOR.True.False": {
+      "bl_idname": "FunctionNodeBooleanMath",
+      "parameters": {
+        "name": "bool.XNOR.True.False",
+        "node": "FunctionNodeBooleanMath",
+        "properties": {
+          "operation": "XNOR"
+        },
+        "sockets": {
+          "Boolean": true,
+          "Boolean_001": false
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "XNOR"
+          },
+          "Boolean": {
+            "Bool": true
+          },
+          "Boolean_001": {
+            "Bool": false
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bool.XNOR.True.True": {
+      "bl_idname": "FunctionNodeBooleanMath",
+      "parameters": {
+        "name": "bool.XNOR.True.True",
+        "node": "FunctionNodeBooleanMath",
+        "properties": {
+          "operation": "XNOR"
+        },
+        "sockets": {
+          "Boolean": true,
+          "Boolean_001": true
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "XNOR"
+          },
+          "Boolean": {
+            "Bool": true
+          },
+          "Boolean_001": {
+            "Bool": true
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bool.XOR.False.False": {
+      "bl_idname": "FunctionNodeBooleanMath",
+      "parameters": {
+        "name": "bool.XOR.False.False",
+        "node": "FunctionNodeBooleanMath",
+        "properties": {
+          "operation": "XOR"
+        },
+        "sockets": {
+          "Boolean": false,
+          "Boolean_001": false
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "XOR"
+          },
+          "Boolean": {
+            "Bool": false
+          },
+          "Boolean_001": {
+            "Bool": false
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bool.XOR.False.True": {
+      "bl_idname": "FunctionNodeBooleanMath",
+      "parameters": {
+        "name": "bool.XOR.False.True",
+        "node": "FunctionNodeBooleanMath",
+        "properties": {
+          "operation": "XOR"
+        },
+        "sockets": {
+          "Boolean": false,
+          "Boolean_001": true
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "XOR"
+          },
+          "Boolean": {
+            "Bool": false
+          },
+          "Boolean_001": {
+            "Bool": true
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bool.XOR.True.False": {
+      "bl_idname": "FunctionNodeBooleanMath",
+      "parameters": {
+        "name": "bool.XOR.True.False",
+        "node": "FunctionNodeBooleanMath",
+        "properties": {
+          "operation": "XOR"
+        },
+        "sockets": {
+          "Boolean": true,
+          "Boolean_001": false
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "XOR"
+          },
+          "Boolean": {
+            "Bool": true
+          },
+          "Boolean_001": {
+            "Bool": false
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bool.XOR.True.True": {
+      "bl_idname": "FunctionNodeBooleanMath",
+      "parameters": {
+        "name": "bool.XOR.True.True",
+        "node": "FunctionNodeBooleanMath",
+        "properties": {
+          "operation": "XOR"
+        },
+        "sockets": {
+          "Boolean": true,
+          "Boolean_001": true
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "XOR"
+          },
+          "Boolean": {
+            "Bool": true
+          },
+          "Boolean_001": {
+            "Bool": true
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bool.IMPLY.False.False": {
+      "bl_idname": "FunctionNodeBooleanMath",
+      "parameters": {
+        "name": "bool.IMPLY.False.False",
+        "node": "FunctionNodeBooleanMath",
+        "properties": {
+          "operation": "IMPLY"
+        },
+        "sockets": {
+          "Boolean": false,
+          "Boolean_001": false
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "IMPLY"
+          },
+          "Boolean": {
+            "Bool": false
+          },
+          "Boolean_001": {
+            "Bool": false
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bool.IMPLY.False.True": {
+      "bl_idname": "FunctionNodeBooleanMath",
+      "parameters": {
+        "name": "bool.IMPLY.False.True",
+        "node": "FunctionNodeBooleanMath",
+        "properties": {
+          "operation": "IMPLY"
+        },
+        "sockets": {
+          "Boolean": false,
+          "Boolean_001": true
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "IMPLY"
+          },
+          "Boolean": {
+            "Bool": false
+          },
+          "Boolean_001": {
+            "Bool": true
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bool.IMPLY.True.False": {
+      "bl_idname": "FunctionNodeBooleanMath",
+      "parameters": {
+        "name": "bool.IMPLY.True.False",
+        "node": "FunctionNodeBooleanMath",
+        "properties": {
+          "operation": "IMPLY"
+        },
+        "sockets": {
+          "Boolean": true,
+          "Boolean_001": false
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "IMPLY"
+          },
+          "Boolean": {
+            "Bool": true
+          },
+          "Boolean_001": {
+            "Bool": false
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bool.IMPLY.True.True": {
+      "bl_idname": "FunctionNodeBooleanMath",
+      "parameters": {
+        "name": "bool.IMPLY.True.True",
+        "node": "FunctionNodeBooleanMath",
+        "properties": {
+          "operation": "IMPLY"
+        },
+        "sockets": {
+          "Boolean": true,
+          "Boolean_001": true
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "IMPLY"
+          },
+          "Boolean": {
+            "Bool": true
+          },
+          "Boolean_001": {
+            "Bool": true
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bool.NIMPLY.False.False": {
+      "bl_idname": "FunctionNodeBooleanMath",
+      "parameters": {
+        "name": "bool.NIMPLY.False.False",
+        "node": "FunctionNodeBooleanMath",
+        "properties": {
+          "operation": "NIMPLY"
+        },
+        "sockets": {
+          "Boolean": false,
+          "Boolean_001": false
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "NIMPLY"
+          },
+          "Boolean": {
+            "Bool": false
+          },
+          "Boolean_001": {
+            "Bool": false
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bool.NIMPLY.False.True": {
+      "bl_idname": "FunctionNodeBooleanMath",
+      "parameters": {
+        "name": "bool.NIMPLY.False.True",
+        "node": "FunctionNodeBooleanMath",
+        "properties": {
+          "operation": "NIMPLY"
+        },
+        "sockets": {
+          "Boolean": false,
+          "Boolean_001": true
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "NIMPLY"
+          },
+          "Boolean": {
+            "Bool": false
+          },
+          "Boolean_001": {
+            "Bool": true
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bool.NIMPLY.True.False": {
+      "bl_idname": "FunctionNodeBooleanMath",
+      "parameters": {
+        "name": "bool.NIMPLY.True.False",
+        "node": "FunctionNodeBooleanMath",
+        "properties": {
+          "operation": "NIMPLY"
+        },
+        "sockets": {
+          "Boolean": true,
+          "Boolean_001": false
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "NIMPLY"
+          },
+          "Boolean": {
+            "Bool": true
+          },
+          "Boolean_001": {
+            "Bool": false
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bool.NIMPLY.True.True": {
+      "bl_idname": "FunctionNodeBooleanMath",
+      "parameters": {
+        "name": "bool.NIMPLY.True.True",
+        "node": "FunctionNodeBooleanMath",
+        "properties": {
+          "operation": "NIMPLY"
+        },
+        "sockets": {
+          "Boolean": true,
+          "Boolean_001": true
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "NIMPLY"
+          },
+          "Boolean": {
+            "Bool": true
+          },
+          "Boolean_001": {
+            "Bool": true
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bit.AND": {
+      "bl_idname": "FunctionNodeBitMath",
+      "parameters": {
+        "name": "bit.AND",
+        "node": "FunctionNodeBitMath",
+        "properties": {
+          "operation": "AND"
+        },
+        "sockets": {
+          "A": -135791,
+          "B": 257
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "AND"
+          },
+          "A": {
+            "Int": -135791
+          },
+          "B": {
+            "Int": 257
+          }
+        }
+      },
+      "rust": 257,
+      "blender": 257,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bit.OR": {
+      "bl_idname": "FunctionNodeBitMath",
+      "parameters": {
+        "name": "bit.OR",
+        "node": "FunctionNodeBitMath",
+        "properties": {
+          "operation": "OR"
+        },
+        "sockets": {
+          "A": -135791,
+          "B": 257
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "OR"
+          },
+          "A": {
+            "Int": -135791
+          },
+          "B": {
+            "Int": 257
+          }
+        }
+      },
+      "rust": -135791,
+      "blender": -135791,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bit.XOR": {
+      "bl_idname": "FunctionNodeBitMath",
+      "parameters": {
+        "name": "bit.XOR",
+        "node": "FunctionNodeBitMath",
+        "properties": {
+          "operation": "XOR"
+        },
+        "sockets": {
+          "A": -135791,
+          "B": 257
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "XOR"
+          },
+          "A": {
+            "Int": -135791
+          },
+          "B": {
+            "Int": 257
+          }
+        }
+      },
+      "rust": -136048,
+      "blender": -136048,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bit.NOT": {
+      "bl_idname": "FunctionNodeBitMath",
+      "parameters": {
+        "name": "bit.NOT",
+        "node": "FunctionNodeBitMath",
+        "properties": {
+          "operation": "NOT"
+        },
+        "sockets": {
+          "A": -135791
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "NOT"
+          },
+          "A": {
+            "Int": -135791
+          }
+        }
+      },
+      "rust": 135790,
+      "blender": 135790,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bit.SHIFT.-31": {
+      "bl_idname": "FunctionNodeBitMath",
+      "parameters": {
+        "name": "bit.SHIFT.-31",
+        "node": "FunctionNodeBitMath",
+        "properties": {
+          "operation": "SHIFT"
+        },
+        "sockets": {
+          "A": -135791,
+          "Shift": -31
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "SHIFT"
+          },
+          "A": {
+            "Int": -135791
+          },
+          "Shift": {
+            "Int": -31
+          }
+        }
+      },
+      "rust": 1,
+      "blender": 1,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bit.SHIFT.-5": {
+      "bl_idname": "FunctionNodeBitMath",
+      "parameters": {
+        "name": "bit.SHIFT.-5",
+        "node": "FunctionNodeBitMath",
+        "properties": {
+          "operation": "SHIFT"
+        },
+        "sockets": {
+          "A": -135791,
+          "Shift": -5
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "SHIFT"
+          },
+          "A": {
+            "Int": -135791
+          },
+          "Shift": {
+            "Int": -5
+          }
+        }
+      },
+      "rust": 134213484,
+      "blender": 134213484,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bit.SHIFT.0": {
+      "bl_idname": "FunctionNodeBitMath",
+      "parameters": {
+        "name": "bit.SHIFT.0",
+        "node": "FunctionNodeBitMath",
+        "properties": {
+          "operation": "SHIFT"
+        },
+        "sockets": {
+          "A": -135791,
+          "Shift": 0
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "SHIFT"
+          },
+          "A": {
+            "Int": -135791
+          },
+          "Shift": {
+            "Int": 0
+          }
+        }
+      },
+      "rust": -135791,
+      "blender": -135791,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bit.SHIFT.9": {
+      "bl_idname": "FunctionNodeBitMath",
+      "parameters": {
+        "name": "bit.SHIFT.9",
+        "node": "FunctionNodeBitMath",
+        "properties": {
+          "operation": "SHIFT"
+        },
+        "sockets": {
+          "A": -135791,
+          "Shift": 9
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "SHIFT"
+          },
+          "A": {
+            "Int": -135791
+          },
+          "Shift": {
+            "Int": 9
+          }
+        }
+      },
+      "rust": -69524992,
+      "blender": -69524992,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bit.SHIFT.31": {
+      "bl_idname": "FunctionNodeBitMath",
+      "parameters": {
+        "name": "bit.SHIFT.31",
+        "node": "FunctionNodeBitMath",
+        "properties": {
+          "operation": "SHIFT"
+        },
+        "sockets": {
+          "A": -135791,
+          "Shift": 31
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "SHIFT"
+          },
+          "A": {
+            "Int": -135791
+          },
+          "Shift": {
+            "Int": 31
+          }
+        }
+      },
+      "rust": -2147483648,
+      "blender": -2147483648,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bit.ROTATE.-31": {
+      "bl_idname": "FunctionNodeBitMath",
+      "parameters": {
+        "name": "bit.ROTATE.-31",
+        "node": "FunctionNodeBitMath",
+        "properties": {
+          "operation": "ROTATE"
+        },
+        "sockets": {
+          "A": -135791,
+          "Shift": -31
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "ROTATE"
+          },
+          "A": {
+            "Int": -135791
+          },
+          "Shift": {
+            "Int": -31
+          }
+        }
+      },
+      "rust": -271581,
+      "blender": -271581,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bit.ROTATE.-5": {
+      "bl_idname": "FunctionNodeBitMath",
+      "parameters": {
+        "name": "bit.ROTATE.-5",
+        "node": "FunctionNodeBitMath",
+        "properties": {
+          "operation": "ROTATE"
+        },
+        "sockets": {
+          "A": -135791,
+          "Shift": -5
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "ROTATE"
+          },
+          "A": {
+            "Int": -135791
+          },
+          "Shift": {
+            "Int": -5
+          }
+        }
+      },
+      "rust": -1879052436,
+      "blender": -1879052436,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bit.ROTATE.0": {
+      "bl_idname": "FunctionNodeBitMath",
+      "parameters": {
+        "name": "bit.ROTATE.0",
+        "node": "FunctionNodeBitMath",
+        "properties": {
+          "operation": "ROTATE"
+        },
+        "sockets": {
+          "A": -135791,
+          "Shift": 0
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "ROTATE"
+          },
+          "A": {
+            "Int": -135791
+          },
+          "Shift": {
+            "Int": 0
+          }
+        }
+      },
+      "rust": -135791,
+      "blender": -135791,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bit.ROTATE.9": {
+      "bl_idname": "FunctionNodeBitMath",
+      "parameters": {
+        "name": "bit.ROTATE.9",
+        "node": "FunctionNodeBitMath",
+        "properties": {
+          "operation": "ROTATE"
+        },
+        "sockets": {
+          "A": -135791,
+          "Shift": 9
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "ROTATE"
+          },
+          "A": {
+            "Int": -135791
+          },
+          "Shift": {
+            "Int": 9
+          }
+        }
+      },
+      "rust": -69524481,
+      "blender": -69524481,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "bit.ROTATE.31": {
+      "bl_idname": "FunctionNodeBitMath",
+      "parameters": {
+        "name": "bit.ROTATE.31",
+        "node": "FunctionNodeBitMath",
+        "properties": {
+          "operation": "ROTATE"
+        },
+        "sockets": {
+          "A": -135791,
+          "Shift": 31
+        },
+        "output": null,
+        "native": {
+          "Operation": {
+            "Text": "ROTATE"
+          },
+          "A": {
+            "Int": -135791
+          },
+          "Shift": {
+            "Int": 31
+          }
+        }
+      },
+      "rust": -67896,
+      "blender": -67896,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "float_to_int.ROUND.-1.5": {
+      "bl_idname": "FunctionNodeFloatToInt",
+      "parameters": {
+        "name": "float_to_int.ROUND.-1.5",
+        "node": "FunctionNodeFloatToInt",
+        "properties": {
+          "rounding_mode": "ROUND"
+        },
+        "sockets": {
+          "Float": -1.5
+        },
+        "output": null,
+        "native": {
+          "Rounding Mode": {
+            "Text": "ROUND"
+          },
+          "Float": {
+            "Float": -1.5
+          }
+        }
+      },
+      "rust": -2,
+      "blender": -2,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "float_to_int.ROUND.-0.75": {
+      "bl_idname": "FunctionNodeFloatToInt",
+      "parameters": {
+        "name": "float_to_int.ROUND.-0.75",
+        "node": "FunctionNodeFloatToInt",
+        "properties": {
+          "rounding_mode": "ROUND"
+        },
+        "sockets": {
+          "Float": -0.75
+        },
+        "output": null,
+        "native": {
+          "Rounding Mode": {
+            "Text": "ROUND"
+          },
+          "Float": {
+            "Float": -0.75
+          }
+        }
+      },
+      "rust": -1,
+      "blender": -1,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "float_to_int.ROUND.1.5": {
+      "bl_idname": "FunctionNodeFloatToInt",
+      "parameters": {
+        "name": "float_to_int.ROUND.1.5",
+        "node": "FunctionNodeFloatToInt",
+        "properties": {
+          "rounding_mode": "ROUND"
+        },
+        "sockets": {
+          "Float": 1.5
+        },
+        "output": null,
+        "native": {
+          "Rounding Mode": {
+            "Text": "ROUND"
+          },
+          "Float": {
+            "Float": 1.5
+          }
+        }
+      },
+      "rust": 2,
+      "blender": 2,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "float_to_int.FLOOR.-1.5": {
+      "bl_idname": "FunctionNodeFloatToInt",
+      "parameters": {
+        "name": "float_to_int.FLOOR.-1.5",
+        "node": "FunctionNodeFloatToInt",
+        "properties": {
+          "rounding_mode": "FLOOR"
+        },
+        "sockets": {
+          "Float": -1.5
+        },
+        "output": null,
+        "native": {
+          "Rounding Mode": {
+            "Text": "FLOOR"
+          },
+          "Float": {
+            "Float": -1.5
+          }
+        }
+      },
+      "rust": -2,
+      "blender": -2,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "float_to_int.FLOOR.-0.75": {
+      "bl_idname": "FunctionNodeFloatToInt",
+      "parameters": {
+        "name": "float_to_int.FLOOR.-0.75",
+        "node": "FunctionNodeFloatToInt",
+        "properties": {
+          "rounding_mode": "FLOOR"
+        },
+        "sockets": {
+          "Float": -0.75
+        },
+        "output": null,
+        "native": {
+          "Rounding Mode": {
+            "Text": "FLOOR"
+          },
+          "Float": {
+            "Float": -0.75
+          }
+        }
+      },
+      "rust": -1,
+      "blender": -1,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "float_to_int.FLOOR.1.5": {
+      "bl_idname": "FunctionNodeFloatToInt",
+      "parameters": {
+        "name": "float_to_int.FLOOR.1.5",
+        "node": "FunctionNodeFloatToInt",
+        "properties": {
+          "rounding_mode": "FLOOR"
+        },
+        "sockets": {
+          "Float": 1.5
+        },
+        "output": null,
+        "native": {
+          "Rounding Mode": {
+            "Text": "FLOOR"
+          },
+          "Float": {
+            "Float": 1.5
+          }
+        }
+      },
+      "rust": 1,
+      "blender": 1,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "float_to_int.CEILING.-1.5": {
+      "bl_idname": "FunctionNodeFloatToInt",
+      "parameters": {
+        "name": "float_to_int.CEILING.-1.5",
+        "node": "FunctionNodeFloatToInt",
+        "properties": {
+          "rounding_mode": "CEILING"
+        },
+        "sockets": {
+          "Float": -1.5
+        },
+        "output": null,
+        "native": {
+          "Rounding Mode": {
+            "Text": "CEILING"
+          },
+          "Float": {
+            "Float": -1.5
+          }
+        }
+      },
+      "rust": -1,
+      "blender": -1,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "float_to_int.CEILING.-0.75": {
+      "bl_idname": "FunctionNodeFloatToInt",
+      "parameters": {
+        "name": "float_to_int.CEILING.-0.75",
+        "node": "FunctionNodeFloatToInt",
+        "properties": {
+          "rounding_mode": "CEILING"
+        },
+        "sockets": {
+          "Float": -0.75
+        },
+        "output": null,
+        "native": {
+          "Rounding Mode": {
+            "Text": "CEILING"
+          },
+          "Float": {
+            "Float": -0.75
+          }
+        }
+      },
+      "rust": 0,
+      "blender": 0,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "float_to_int.CEILING.1.5": {
+      "bl_idname": "FunctionNodeFloatToInt",
+      "parameters": {
+        "name": "float_to_int.CEILING.1.5",
+        "node": "FunctionNodeFloatToInt",
+        "properties": {
+          "rounding_mode": "CEILING"
+        },
+        "sockets": {
+          "Float": 1.5
+        },
+        "output": null,
+        "native": {
+          "Rounding Mode": {
+            "Text": "CEILING"
+          },
+          "Float": {
+            "Float": 1.5
+          }
+        }
+      },
+      "rust": 2,
+      "blender": 2,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "float_to_int.TRUNCATE.-1.5": {
+      "bl_idname": "FunctionNodeFloatToInt",
+      "parameters": {
+        "name": "float_to_int.TRUNCATE.-1.5",
+        "node": "FunctionNodeFloatToInt",
+        "properties": {
+          "rounding_mode": "TRUNCATE"
+        },
+        "sockets": {
+          "Float": -1.5
+        },
+        "output": null,
+        "native": {
+          "Rounding Mode": {
+            "Text": "TRUNCATE"
+          },
+          "Float": {
+            "Float": -1.5
+          }
+        }
+      },
+      "rust": -1,
+      "blender": -1,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "float_to_int.TRUNCATE.-0.75": {
+      "bl_idname": "FunctionNodeFloatToInt",
+      "parameters": {
+        "name": "float_to_int.TRUNCATE.-0.75",
+        "node": "FunctionNodeFloatToInt",
+        "properties": {
+          "rounding_mode": "TRUNCATE"
+        },
+        "sockets": {
+          "Float": -0.75
+        },
+        "output": null,
+        "native": {
+          "Rounding Mode": {
+            "Text": "TRUNCATE"
+          },
+          "Float": {
+            "Float": -0.75
+          }
+        }
+      },
+      "rust": 0,
+      "blender": 0,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "float_to_int.TRUNCATE.1.5": {
+      "bl_idname": "FunctionNodeFloatToInt",
+      "parameters": {
+        "name": "float_to_int.TRUNCATE.1.5",
+        "node": "FunctionNodeFloatToInt",
+        "properties": {
+          "rounding_mode": "TRUNCATE"
+        },
+        "sockets": {
+          "Float": 1.5
+        },
+        "output": null,
+        "native": {
+          "Rounding Mode": {
+            "Text": "TRUNCATE"
+          },
+          "Float": {
+            "Float": 1.5
+          }
+        }
+      },
+      "rust": 1,
+      "blender": 1,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.FLOAT.ELEMENT.LESS_THAN": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.FLOAT.ELEMENT.LESS_THAN",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "FLOAT",
+          "operation": "LESS_THAN",
+          "mode": "ELEMENT"
+        },
+        "sockets": {
+          "A": 0.5,
+          "B": 0.5005
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "FLOAT"
+          },
+          "Operation": {
+            "Text": "LESS_THAN"
+          },
+          "Mode": {
+            "Text": "ELEMENT"
+          },
+          "A": {
+            "Float": 0.5
+          },
+          "B": {
+            "Float": 0.5005
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.FLOAT.ELEMENT.LESS_EQUAL": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.FLOAT.ELEMENT.LESS_EQUAL",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "FLOAT",
+          "operation": "LESS_EQUAL",
+          "mode": "ELEMENT"
+        },
+        "sockets": {
+          "A": 0.5,
+          "B": 0.5005
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "FLOAT"
+          },
+          "Operation": {
+            "Text": "LESS_EQUAL"
+          },
+          "Mode": {
+            "Text": "ELEMENT"
+          },
+          "A": {
+            "Float": 0.5
+          },
+          "B": {
+            "Float": 0.5005
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.FLOAT.ELEMENT.GREATER_THAN": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.FLOAT.ELEMENT.GREATER_THAN",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "FLOAT",
+          "operation": "GREATER_THAN",
+          "mode": "ELEMENT"
+        },
+        "sockets": {
+          "A": 0.5,
+          "B": 0.5005
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "FLOAT"
+          },
+          "Operation": {
+            "Text": "GREATER_THAN"
+          },
+          "Mode": {
+            "Text": "ELEMENT"
+          },
+          "A": {
+            "Float": 0.5
+          },
+          "B": {
+            "Float": 0.5005
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.FLOAT.ELEMENT.GREATER_EQUAL": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.FLOAT.ELEMENT.GREATER_EQUAL",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "FLOAT",
+          "operation": "GREATER_EQUAL",
+          "mode": "ELEMENT"
+        },
+        "sockets": {
+          "A": 0.5,
+          "B": 0.5005
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "FLOAT"
+          },
+          "Operation": {
+            "Text": "GREATER_EQUAL"
+          },
+          "Mode": {
+            "Text": "ELEMENT"
+          },
+          "A": {
+            "Float": 0.5
+          },
+          "B": {
+            "Float": 0.5005
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.FLOAT.ELEMENT.EQUAL": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.FLOAT.ELEMENT.EQUAL",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "FLOAT",
+          "operation": "EQUAL",
+          "mode": "ELEMENT"
+        },
+        "sockets": {
+          "A": 0.5,
+          "B": 0.5005,
+          "Epsilon": 0.001
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "FLOAT"
+          },
+          "Operation": {
+            "Text": "EQUAL"
+          },
+          "Mode": {
+            "Text": "ELEMENT"
+          },
+          "A": {
+            "Float": 0.5
+          },
+          "B": {
+            "Float": 0.5005
+          },
+          "Epsilon": {
+            "Float": 0.001
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.FLOAT.ELEMENT.NOT_EQUAL": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.FLOAT.ELEMENT.NOT_EQUAL",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "FLOAT",
+          "operation": "NOT_EQUAL",
+          "mode": "ELEMENT"
+        },
+        "sockets": {
+          "A": 0.5,
+          "B": 0.5005,
+          "Epsilon": 0.001
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "FLOAT"
+          },
+          "Operation": {
+            "Text": "NOT_EQUAL"
+          },
+          "Mode": {
+            "Text": "ELEMENT"
+          },
+          "A": {
+            "Float": 0.5
+          },
+          "B": {
+            "Float": 0.5005
+          },
+          "Epsilon": {
+            "Float": 0.001
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.INT.ELEMENT.LESS_THAN": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.INT.ELEMENT.LESS_THAN",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "INT",
+          "operation": "LESS_THAN",
+          "mode": "ELEMENT"
+        },
+        "sockets": {
+          "A": 16777221,
+          "B": 16777220
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "INT"
+          },
+          "Operation": {
+            "Text": "LESS_THAN"
+          },
+          "Mode": {
+            "Text": "ELEMENT"
+          },
+          "A": {
+            "Int": 16777221
+          },
+          "B": {
+            "Int": 16777220
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.INT.ELEMENT.LESS_EQUAL": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.INT.ELEMENT.LESS_EQUAL",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "INT",
+          "operation": "LESS_EQUAL",
+          "mode": "ELEMENT"
+        },
+        "sockets": {
+          "A": 16777221,
+          "B": 16777220
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "INT"
+          },
+          "Operation": {
+            "Text": "LESS_EQUAL"
+          },
+          "Mode": {
+            "Text": "ELEMENT"
+          },
+          "A": {
+            "Int": 16777221
+          },
+          "B": {
+            "Int": 16777220
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.INT.ELEMENT.GREATER_THAN": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.INT.ELEMENT.GREATER_THAN",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "INT",
+          "operation": "GREATER_THAN",
+          "mode": "ELEMENT"
+        },
+        "sockets": {
+          "A": 16777221,
+          "B": 16777220
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "INT"
+          },
+          "Operation": {
+            "Text": "GREATER_THAN"
+          },
+          "Mode": {
+            "Text": "ELEMENT"
+          },
+          "A": {
+            "Int": 16777221
+          },
+          "B": {
+            "Int": 16777220
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.INT.ELEMENT.GREATER_EQUAL": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.INT.ELEMENT.GREATER_EQUAL",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "INT",
+          "operation": "GREATER_EQUAL",
+          "mode": "ELEMENT"
+        },
+        "sockets": {
+          "A": 16777221,
+          "B": 16777220
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "INT"
+          },
+          "Operation": {
+            "Text": "GREATER_EQUAL"
+          },
+          "Mode": {
+            "Text": "ELEMENT"
+          },
+          "A": {
+            "Int": 16777221
+          },
+          "B": {
+            "Int": 16777220
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.INT.ELEMENT.EQUAL": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.INT.ELEMENT.EQUAL",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "INT",
+          "operation": "EQUAL",
+          "mode": "ELEMENT"
+        },
+        "sockets": {
+          "A": 16777221,
+          "B": 16777220
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "INT"
+          },
+          "Operation": {
+            "Text": "EQUAL"
+          },
+          "Mode": {
+            "Text": "ELEMENT"
+          },
+          "A": {
+            "Int": 16777221
+          },
+          "B": {
+            "Int": 16777220
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.INT.ELEMENT.NOT_EQUAL": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.INT.ELEMENT.NOT_EQUAL",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "INT",
+          "operation": "NOT_EQUAL",
+          "mode": "ELEMENT"
+        },
+        "sockets": {
+          "A": 16777221,
+          "B": 16777220
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "INT"
+          },
+          "Operation": {
+            "Text": "NOT_EQUAL"
+          },
+          "Mode": {
+            "Text": "ELEMENT"
+          },
+          "A": {
+            "Int": 16777221
+          },
+          "B": {
+            "Int": 16777220
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.VECTOR.ELEMENT.LESS_THAN": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.VECTOR.ELEMENT.LESS_THAN",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "VECTOR",
+          "operation": "LESS_THAN",
+          "mode": "ELEMENT"
+        },
+        "sockets": {
+          "A": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "B": [
+            1.5,
+            2.25,
+            2.75
+          ]
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "VECTOR"
+          },
+          "Operation": {
+            "Text": "LESS_THAN"
+          },
+          "Mode": {
+            "Text": "ELEMENT"
+          },
+          "A": {
+            "Vec3": [
+              1.0,
+              2.0,
+              3.0
+            ]
+          },
+          "B": {
+            "Vec3": [
+              1.5,
+              2.25,
+              2.75
+            ]
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.VECTOR.LENGTH.LESS_THAN": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.VECTOR.LENGTH.LESS_THAN",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "VECTOR",
+          "operation": "LESS_THAN",
+          "mode": "LENGTH"
+        },
+        "sockets": {
+          "A": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "B": [
+            1.5,
+            2.25,
+            2.75
+          ]
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "VECTOR"
+          },
+          "Operation": {
+            "Text": "LESS_THAN"
+          },
+          "Mode": {
+            "Text": "LENGTH"
+          },
+          "A": {
+            "Vec3": [
+              1.0,
+              2.0,
+              3.0
+            ]
+          },
+          "B": {
+            "Vec3": [
+              1.5,
+              2.25,
+              2.75
+            ]
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.VECTOR.AVERAGE.LESS_THAN": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.VECTOR.AVERAGE.LESS_THAN",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "VECTOR",
+          "operation": "LESS_THAN",
+          "mode": "AVERAGE"
+        },
+        "sockets": {
+          "A": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "B": [
+            1.5,
+            2.25,
+            2.75
+          ]
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "VECTOR"
+          },
+          "Operation": {
+            "Text": "LESS_THAN"
+          },
+          "Mode": {
+            "Text": "AVERAGE"
+          },
+          "A": {
+            "Vec3": [
+              1.0,
+              2.0,
+              3.0
+            ]
+          },
+          "B": {
+            "Vec3": [
+              1.5,
+              2.25,
+              2.75
+            ]
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.VECTOR.DOT_PRODUCT.LESS_THAN": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.VECTOR.DOT_PRODUCT.LESS_THAN",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "VECTOR",
+          "operation": "LESS_THAN",
+          "mode": "DOT_PRODUCT"
+        },
+        "sockets": {
+          "A": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "B": [
+            1.5,
+            2.25,
+            2.75
+          ],
+          "C": 14.5
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "VECTOR"
+          },
+          "Operation": {
+            "Text": "LESS_THAN"
+          },
+          "Mode": {
+            "Text": "DOT_PRODUCT"
+          },
+          "A": {
+            "Vec3": [
+              1.0,
+              2.0,
+              3.0
+            ]
+          },
+          "B": {
+            "Vec3": [
+              1.5,
+              2.25,
+              2.75
+            ]
+          },
+          "C": {
+            "Float": 14.5
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.VECTOR.DIRECTION.LESS_THAN": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.VECTOR.DIRECTION.LESS_THAN",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "VECTOR",
+          "operation": "LESS_THAN",
+          "mode": "DIRECTION"
+        },
+        "sockets": {
+          "A": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "B": [
+            1.5,
+            2.25,
+            2.75
+          ],
+          "Angle": 0.25
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "VECTOR"
+          },
+          "Operation": {
+            "Text": "LESS_THAN"
+          },
+          "Mode": {
+            "Text": "DIRECTION"
+          },
+          "A": {
+            "Vec3": [
+              1.0,
+              2.0,
+              3.0
+            ]
+          },
+          "B": {
+            "Vec3": [
+              1.5,
+              2.25,
+              2.75
+            ]
+          },
+          "Angle": {
+            "Float": 0.25
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.VECTOR.ELEMENT.LESS_EQUAL": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.VECTOR.ELEMENT.LESS_EQUAL",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "VECTOR",
+          "operation": "LESS_EQUAL",
+          "mode": "ELEMENT"
+        },
+        "sockets": {
+          "A": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "B": [
+            1.5,
+            2.25,
+            2.75
+          ]
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "VECTOR"
+          },
+          "Operation": {
+            "Text": "LESS_EQUAL"
+          },
+          "Mode": {
+            "Text": "ELEMENT"
+          },
+          "A": {
+            "Vec3": [
+              1.0,
+              2.0,
+              3.0
+            ]
+          },
+          "B": {
+            "Vec3": [
+              1.5,
+              2.25,
+              2.75
+            ]
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.VECTOR.LENGTH.LESS_EQUAL": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.VECTOR.LENGTH.LESS_EQUAL",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "VECTOR",
+          "operation": "LESS_EQUAL",
+          "mode": "LENGTH"
+        },
+        "sockets": {
+          "A": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "B": [
+            1.5,
+            2.25,
+            2.75
+          ]
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "VECTOR"
+          },
+          "Operation": {
+            "Text": "LESS_EQUAL"
+          },
+          "Mode": {
+            "Text": "LENGTH"
+          },
+          "A": {
+            "Vec3": [
+              1.0,
+              2.0,
+              3.0
+            ]
+          },
+          "B": {
+            "Vec3": [
+              1.5,
+              2.25,
+              2.75
+            ]
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.VECTOR.AVERAGE.LESS_EQUAL": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.VECTOR.AVERAGE.LESS_EQUAL",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "VECTOR",
+          "operation": "LESS_EQUAL",
+          "mode": "AVERAGE"
+        },
+        "sockets": {
+          "A": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "B": [
+            1.5,
+            2.25,
+            2.75
+          ]
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "VECTOR"
+          },
+          "Operation": {
+            "Text": "LESS_EQUAL"
+          },
+          "Mode": {
+            "Text": "AVERAGE"
+          },
+          "A": {
+            "Vec3": [
+              1.0,
+              2.0,
+              3.0
+            ]
+          },
+          "B": {
+            "Vec3": [
+              1.5,
+              2.25,
+              2.75
+            ]
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.VECTOR.DOT_PRODUCT.LESS_EQUAL": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.VECTOR.DOT_PRODUCT.LESS_EQUAL",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "VECTOR",
+          "operation": "LESS_EQUAL",
+          "mode": "DOT_PRODUCT"
+        },
+        "sockets": {
+          "A": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "B": [
+            1.5,
+            2.25,
+            2.75
+          ],
+          "C": 14.5
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "VECTOR"
+          },
+          "Operation": {
+            "Text": "LESS_EQUAL"
+          },
+          "Mode": {
+            "Text": "DOT_PRODUCT"
+          },
+          "A": {
+            "Vec3": [
+              1.0,
+              2.0,
+              3.0
+            ]
+          },
+          "B": {
+            "Vec3": [
+              1.5,
+              2.25,
+              2.75
+            ]
+          },
+          "C": {
+            "Float": 14.5
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.VECTOR.DIRECTION.LESS_EQUAL": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.VECTOR.DIRECTION.LESS_EQUAL",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "VECTOR",
+          "operation": "LESS_EQUAL",
+          "mode": "DIRECTION"
+        },
+        "sockets": {
+          "A": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "B": [
+            1.5,
+            2.25,
+            2.75
+          ],
+          "Angle": 0.25
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "VECTOR"
+          },
+          "Operation": {
+            "Text": "LESS_EQUAL"
+          },
+          "Mode": {
+            "Text": "DIRECTION"
+          },
+          "A": {
+            "Vec3": [
+              1.0,
+              2.0,
+              3.0
+            ]
+          },
+          "B": {
+            "Vec3": [
+              1.5,
+              2.25,
+              2.75
+            ]
+          },
+          "Angle": {
+            "Float": 0.25
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.VECTOR.ELEMENT.GREATER_THAN": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.VECTOR.ELEMENT.GREATER_THAN",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "VECTOR",
+          "operation": "GREATER_THAN",
+          "mode": "ELEMENT"
+        },
+        "sockets": {
+          "A": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "B": [
+            1.5,
+            2.25,
+            2.75
+          ]
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "VECTOR"
+          },
+          "Operation": {
+            "Text": "GREATER_THAN"
+          },
+          "Mode": {
+            "Text": "ELEMENT"
+          },
+          "A": {
+            "Vec3": [
+              1.0,
+              2.0,
+              3.0
+            ]
+          },
+          "B": {
+            "Vec3": [
+              1.5,
+              2.25,
+              2.75
+            ]
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.VECTOR.LENGTH.GREATER_THAN": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.VECTOR.LENGTH.GREATER_THAN",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "VECTOR",
+          "operation": "GREATER_THAN",
+          "mode": "LENGTH"
+        },
+        "sockets": {
+          "A": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "B": [
+            1.5,
+            2.25,
+            2.75
+          ]
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "VECTOR"
+          },
+          "Operation": {
+            "Text": "GREATER_THAN"
+          },
+          "Mode": {
+            "Text": "LENGTH"
+          },
+          "A": {
+            "Vec3": [
+              1.0,
+              2.0,
+              3.0
+            ]
+          },
+          "B": {
+            "Vec3": [
+              1.5,
+              2.25,
+              2.75
+            ]
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.VECTOR.AVERAGE.GREATER_THAN": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.VECTOR.AVERAGE.GREATER_THAN",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "VECTOR",
+          "operation": "GREATER_THAN",
+          "mode": "AVERAGE"
+        },
+        "sockets": {
+          "A": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "B": [
+            1.5,
+            2.25,
+            2.75
+          ]
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "VECTOR"
+          },
+          "Operation": {
+            "Text": "GREATER_THAN"
+          },
+          "Mode": {
+            "Text": "AVERAGE"
+          },
+          "A": {
+            "Vec3": [
+              1.0,
+              2.0,
+              3.0
+            ]
+          },
+          "B": {
+            "Vec3": [
+              1.5,
+              2.25,
+              2.75
+            ]
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.VECTOR.DOT_PRODUCT.GREATER_THAN": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.VECTOR.DOT_PRODUCT.GREATER_THAN",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "VECTOR",
+          "operation": "GREATER_THAN",
+          "mode": "DOT_PRODUCT"
+        },
+        "sockets": {
+          "A": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "B": [
+            1.5,
+            2.25,
+            2.75
+          ],
+          "C": 14.5
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "VECTOR"
+          },
+          "Operation": {
+            "Text": "GREATER_THAN"
+          },
+          "Mode": {
+            "Text": "DOT_PRODUCT"
+          },
+          "A": {
+            "Vec3": [
+              1.0,
+              2.0,
+              3.0
+            ]
+          },
+          "B": {
+            "Vec3": [
+              1.5,
+              2.25,
+              2.75
+            ]
+          },
+          "C": {
+            "Float": 14.5
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.VECTOR.DIRECTION.GREATER_THAN": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.VECTOR.DIRECTION.GREATER_THAN",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "VECTOR",
+          "operation": "GREATER_THAN",
+          "mode": "DIRECTION"
+        },
+        "sockets": {
+          "A": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "B": [
+            1.5,
+            2.25,
+            2.75
+          ],
+          "Angle": 0.25
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "VECTOR"
+          },
+          "Operation": {
+            "Text": "GREATER_THAN"
+          },
+          "Mode": {
+            "Text": "DIRECTION"
+          },
+          "A": {
+            "Vec3": [
+              1.0,
+              2.0,
+              3.0
+            ]
+          },
+          "B": {
+            "Vec3": [
+              1.5,
+              2.25,
+              2.75
+            ]
+          },
+          "Angle": {
+            "Float": 0.25
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.VECTOR.ELEMENT.GREATER_EQUAL": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.VECTOR.ELEMENT.GREATER_EQUAL",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "VECTOR",
+          "operation": "GREATER_EQUAL",
+          "mode": "ELEMENT"
+        },
+        "sockets": {
+          "A": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "B": [
+            1.5,
+            2.25,
+            2.75
+          ]
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "VECTOR"
+          },
+          "Operation": {
+            "Text": "GREATER_EQUAL"
+          },
+          "Mode": {
+            "Text": "ELEMENT"
+          },
+          "A": {
+            "Vec3": [
+              1.0,
+              2.0,
+              3.0
+            ]
+          },
+          "B": {
+            "Vec3": [
+              1.5,
+              2.25,
+              2.75
+            ]
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.VECTOR.LENGTH.GREATER_EQUAL": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.VECTOR.LENGTH.GREATER_EQUAL",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "VECTOR",
+          "operation": "GREATER_EQUAL",
+          "mode": "LENGTH"
+        },
+        "sockets": {
+          "A": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "B": [
+            1.5,
+            2.25,
+            2.75
+          ]
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "VECTOR"
+          },
+          "Operation": {
+            "Text": "GREATER_EQUAL"
+          },
+          "Mode": {
+            "Text": "LENGTH"
+          },
+          "A": {
+            "Vec3": [
+              1.0,
+              2.0,
+              3.0
+            ]
+          },
+          "B": {
+            "Vec3": [
+              1.5,
+              2.25,
+              2.75
+            ]
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.VECTOR.AVERAGE.GREATER_EQUAL": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.VECTOR.AVERAGE.GREATER_EQUAL",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "VECTOR",
+          "operation": "GREATER_EQUAL",
+          "mode": "AVERAGE"
+        },
+        "sockets": {
+          "A": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "B": [
+            1.5,
+            2.25,
+            2.75
+          ]
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "VECTOR"
+          },
+          "Operation": {
+            "Text": "GREATER_EQUAL"
+          },
+          "Mode": {
+            "Text": "AVERAGE"
+          },
+          "A": {
+            "Vec3": [
+              1.0,
+              2.0,
+              3.0
+            ]
+          },
+          "B": {
+            "Vec3": [
+              1.5,
+              2.25,
+              2.75
+            ]
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.VECTOR.DOT_PRODUCT.GREATER_EQUAL": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.VECTOR.DOT_PRODUCT.GREATER_EQUAL",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "VECTOR",
+          "operation": "GREATER_EQUAL",
+          "mode": "DOT_PRODUCT"
+        },
+        "sockets": {
+          "A": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "B": [
+            1.5,
+            2.25,
+            2.75
+          ],
+          "C": 14.5
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "VECTOR"
+          },
+          "Operation": {
+            "Text": "GREATER_EQUAL"
+          },
+          "Mode": {
+            "Text": "DOT_PRODUCT"
+          },
+          "A": {
+            "Vec3": [
+              1.0,
+              2.0,
+              3.0
+            ]
+          },
+          "B": {
+            "Vec3": [
+              1.5,
+              2.25,
+              2.75
+            ]
+          },
+          "C": {
+            "Float": 14.5
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.VECTOR.DIRECTION.GREATER_EQUAL": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.VECTOR.DIRECTION.GREATER_EQUAL",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "VECTOR",
+          "operation": "GREATER_EQUAL",
+          "mode": "DIRECTION"
+        },
+        "sockets": {
+          "A": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "B": [
+            1.5,
+            2.25,
+            2.75
+          ],
+          "Angle": 0.25
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "VECTOR"
+          },
+          "Operation": {
+            "Text": "GREATER_EQUAL"
+          },
+          "Mode": {
+            "Text": "DIRECTION"
+          },
+          "A": {
+            "Vec3": [
+              1.0,
+              2.0,
+              3.0
+            ]
+          },
+          "B": {
+            "Vec3": [
+              1.5,
+              2.25,
+              2.75
+            ]
+          },
+          "Angle": {
+            "Float": 0.25
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.VECTOR.ELEMENT.EQUAL": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.VECTOR.ELEMENT.EQUAL",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "VECTOR",
+          "operation": "EQUAL",
+          "mode": "ELEMENT"
+        },
+        "sockets": {
+          "A": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "B": [
+            1.5,
+            2.25,
+            2.75
+          ],
+          "Epsilon": 0.001
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "VECTOR"
+          },
+          "Operation": {
+            "Text": "EQUAL"
+          },
+          "Mode": {
+            "Text": "ELEMENT"
+          },
+          "A": {
+            "Vec3": [
+              1.0,
+              2.0,
+              3.0
+            ]
+          },
+          "B": {
+            "Vec3": [
+              1.5,
+              2.25,
+              2.75
+            ]
+          },
+          "Epsilon": {
+            "Float": 0.001
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.VECTOR.LENGTH.EQUAL": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.VECTOR.LENGTH.EQUAL",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "VECTOR",
+          "operation": "EQUAL",
+          "mode": "LENGTH"
+        },
+        "sockets": {
+          "A": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "B": [
+            1.5,
+            2.25,
+            2.75
+          ],
+          "Epsilon": 0.001
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "VECTOR"
+          },
+          "Operation": {
+            "Text": "EQUAL"
+          },
+          "Mode": {
+            "Text": "LENGTH"
+          },
+          "A": {
+            "Vec3": [
+              1.0,
+              2.0,
+              3.0
+            ]
+          },
+          "B": {
+            "Vec3": [
+              1.5,
+              2.25,
+              2.75
+            ]
+          },
+          "Epsilon": {
+            "Float": 0.001
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.VECTOR.AVERAGE.EQUAL": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.VECTOR.AVERAGE.EQUAL",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "VECTOR",
+          "operation": "EQUAL",
+          "mode": "AVERAGE"
+        },
+        "sockets": {
+          "A": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "B": [
+            1.5,
+            2.25,
+            2.75
+          ],
+          "Epsilon": 0.001
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "VECTOR"
+          },
+          "Operation": {
+            "Text": "EQUAL"
+          },
+          "Mode": {
+            "Text": "AVERAGE"
+          },
+          "A": {
+            "Vec3": [
+              1.0,
+              2.0,
+              3.0
+            ]
+          },
+          "B": {
+            "Vec3": [
+              1.5,
+              2.25,
+              2.75
+            ]
+          },
+          "Epsilon": {
+            "Float": 0.001
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.VECTOR.DOT_PRODUCT.EQUAL": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.VECTOR.DOT_PRODUCT.EQUAL",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "VECTOR",
+          "operation": "EQUAL",
+          "mode": "DOT_PRODUCT"
+        },
+        "sockets": {
+          "A": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "B": [
+            1.5,
+            2.25,
+            2.75
+          ],
+          "Epsilon": 0.001,
+          "C": 14.5
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "VECTOR"
+          },
+          "Operation": {
+            "Text": "EQUAL"
+          },
+          "Mode": {
+            "Text": "DOT_PRODUCT"
+          },
+          "A": {
+            "Vec3": [
+              1.0,
+              2.0,
+              3.0
+            ]
+          },
+          "B": {
+            "Vec3": [
+              1.5,
+              2.25,
+              2.75
+            ]
+          },
+          "Epsilon": {
+            "Float": 0.001
+          },
+          "C": {
+            "Float": 14.5
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.VECTOR.DIRECTION.EQUAL": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.VECTOR.DIRECTION.EQUAL",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "VECTOR",
+          "operation": "EQUAL",
+          "mode": "DIRECTION"
+        },
+        "sockets": {
+          "A": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "B": [
+            1.5,
+            2.25,
+            2.75
+          ],
+          "Epsilon": 0.001,
+          "Angle": 0.25
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "VECTOR"
+          },
+          "Operation": {
+            "Text": "EQUAL"
+          },
+          "Mode": {
+            "Text": "DIRECTION"
+          },
+          "A": {
+            "Vec3": [
+              1.0,
+              2.0,
+              3.0
+            ]
+          },
+          "B": {
+            "Vec3": [
+              1.5,
+              2.25,
+              2.75
+            ]
+          },
+          "Epsilon": {
+            "Float": 0.001
+          },
+          "Angle": {
+            "Float": 0.25
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.VECTOR.ELEMENT.NOT_EQUAL": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.VECTOR.ELEMENT.NOT_EQUAL",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "VECTOR",
+          "operation": "NOT_EQUAL",
+          "mode": "ELEMENT"
+        },
+        "sockets": {
+          "A": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "B": [
+            1.5,
+            2.25,
+            2.75
+          ],
+          "Epsilon": 0.001
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "VECTOR"
+          },
+          "Operation": {
+            "Text": "NOT_EQUAL"
+          },
+          "Mode": {
+            "Text": "ELEMENT"
+          },
+          "A": {
+            "Vec3": [
+              1.0,
+              2.0,
+              3.0
+            ]
+          },
+          "B": {
+            "Vec3": [
+              1.5,
+              2.25,
+              2.75
+            ]
+          },
+          "Epsilon": {
+            "Float": 0.001
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.VECTOR.LENGTH.NOT_EQUAL": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.VECTOR.LENGTH.NOT_EQUAL",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "VECTOR",
+          "operation": "NOT_EQUAL",
+          "mode": "LENGTH"
+        },
+        "sockets": {
+          "A": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "B": [
+            1.5,
+            2.25,
+            2.75
+          ],
+          "Epsilon": 0.001
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "VECTOR"
+          },
+          "Operation": {
+            "Text": "NOT_EQUAL"
+          },
+          "Mode": {
+            "Text": "LENGTH"
+          },
+          "A": {
+            "Vec3": [
+              1.0,
+              2.0,
+              3.0
+            ]
+          },
+          "B": {
+            "Vec3": [
+              1.5,
+              2.25,
+              2.75
+            ]
+          },
+          "Epsilon": {
+            "Float": 0.001
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.VECTOR.AVERAGE.NOT_EQUAL": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.VECTOR.AVERAGE.NOT_EQUAL",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "VECTOR",
+          "operation": "NOT_EQUAL",
+          "mode": "AVERAGE"
+        },
+        "sockets": {
+          "A": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "B": [
+            1.5,
+            2.25,
+            2.75
+          ],
+          "Epsilon": 0.001
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "VECTOR"
+          },
+          "Operation": {
+            "Text": "NOT_EQUAL"
+          },
+          "Mode": {
+            "Text": "AVERAGE"
+          },
+          "A": {
+            "Vec3": [
+              1.0,
+              2.0,
+              3.0
+            ]
+          },
+          "B": {
+            "Vec3": [
+              1.5,
+              2.25,
+              2.75
+            ]
+          },
+          "Epsilon": {
+            "Float": 0.001
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.VECTOR.DOT_PRODUCT.NOT_EQUAL": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.VECTOR.DOT_PRODUCT.NOT_EQUAL",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "VECTOR",
+          "operation": "NOT_EQUAL",
+          "mode": "DOT_PRODUCT"
+        },
+        "sockets": {
+          "A": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "B": [
+            1.5,
+            2.25,
+            2.75
+          ],
+          "Epsilon": 0.001,
+          "C": 14.5
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "VECTOR"
+          },
+          "Operation": {
+            "Text": "NOT_EQUAL"
+          },
+          "Mode": {
+            "Text": "DOT_PRODUCT"
+          },
+          "A": {
+            "Vec3": [
+              1.0,
+              2.0,
+              3.0
+            ]
+          },
+          "B": {
+            "Vec3": [
+              1.5,
+              2.25,
+              2.75
+            ]
+          },
+          "Epsilon": {
+            "Float": 0.001
+          },
+          "C": {
+            "Float": 14.5
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.VECTOR.DIRECTION.NOT_EQUAL": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.VECTOR.DIRECTION.NOT_EQUAL",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "VECTOR",
+          "operation": "NOT_EQUAL",
+          "mode": "DIRECTION"
+        },
+        "sockets": {
+          "A": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "B": [
+            1.5,
+            2.25,
+            2.75
+          ],
+          "Epsilon": 0.001,
+          "Angle": 0.25
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "VECTOR"
+          },
+          "Operation": {
+            "Text": "NOT_EQUAL"
+          },
+          "Mode": {
+            "Text": "DIRECTION"
+          },
+          "A": {
+            "Vec3": [
+              1.0,
+              2.0,
+              3.0
+            ]
+          },
+          "B": {
+            "Vec3": [
+              1.5,
+              2.25,
+              2.75
+            ]
+          },
+          "Epsilon": {
+            "Float": 0.001
+          },
+          "Angle": {
+            "Float": 0.25
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.string.EQUAL": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.string.EQUAL",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "STRING",
+          "operation": "EQUAL"
+        },
+        "sockets": {
+          "A": "\u00e9criture",
+          "B": "ecriture"
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "STRING"
+          },
+          "Operation": {
+            "Text": "EQUAL"
+          },
+          "A": {
+            "Text": "\u00e9criture"
+          },
+          "B": {
+            "Text": "ecriture"
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "compare.string.NOT_EQUAL": {
+      "bl_idname": "FunctionNodeCompare",
+      "parameters": {
+        "name": "compare.string.NOT_EQUAL",
+        "node": "FunctionNodeCompare",
+        "properties": {
+          "data_type": "STRING",
+          "operation": "NOT_EQUAL"
+        },
+        "sockets": {
+          "A": "\u00e9criture",
+          "B": "ecriture"
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "STRING"
+          },
+          "Operation": {
+            "Text": "NOT_EQUAL"
+          },
+          "A": {
+            "Text": "\u00e9criture"
+          },
+          "B": {
+            "Text": "ecriture"
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "random.FLOAT.0.0": {
+      "bl_idname": "FunctionNodeRandomValue",
+      "parameters": {
+        "name": "random.FLOAT.0.0",
+        "node": "FunctionNodeRandomValue",
+        "properties": {
+          "data_type": "FLOAT"
+        },
+        "sockets": {
+          "Seed": 0,
+          "ID": 0,
+          "Min": -2.5,
+          "Max": 4.75
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "FLOAT"
+          },
+          "Seed": {
+            "Int": 0
+          },
+          "ID": {
+            "Int": 0
+          },
+          "Min": {
+            "Float": -2.5
+          },
+          "Max": {
+            "Float": 4.75
+          }
+        }
+      },
+      "rust": 3.73726749420166,
+      "blender": 3.73726749420166,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "random.FLOAT.-19.1234": {
+      "bl_idname": "FunctionNodeRandomValue",
+      "parameters": {
+        "name": "random.FLOAT.-19.1234",
+        "node": "FunctionNodeRandomValue",
+        "properties": {
+          "data_type": "FLOAT"
+        },
+        "sockets": {
+          "Seed": -19,
+          "ID": 1234,
+          "Min": -2.5,
+          "Max": 4.75
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "FLOAT"
+          },
+          "Seed": {
+            "Int": -19
+          },
+          "ID": {
+            "Int": 1234
+          },
+          "Min": {
+            "Float": -2.5
+          },
+          "Max": {
+            "Float": 4.75
+          }
+        }
+      },
+      "rust": -0.6433093547821045,
+      "blender": -0.6433093547821045,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "random.FLOAT.140.-6": {
+      "bl_idname": "FunctionNodeRandomValue",
+      "parameters": {
+        "name": "random.FLOAT.140.-6",
+        "node": "FunctionNodeRandomValue",
+        "properties": {
+          "data_type": "FLOAT"
+        },
+        "sockets": {
+          "Seed": 140,
+          "ID": -6,
+          "Min": -2.5,
+          "Max": 4.75
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "FLOAT"
+          },
+          "Seed": {
+            "Int": 140
+          },
+          "ID": {
+            "Int": -6
+          },
+          "Min": {
+            "Float": -2.5
+          },
+          "Max": {
+            "Float": 4.75
+          }
+        }
+      },
+      "rust": 4.006598472595215,
+      "blender": 4.006598472595215,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "random.INT.0.0": {
+      "bl_idname": "FunctionNodeRandomValue",
+      "parameters": {
+        "name": "random.INT.0.0",
+        "node": "FunctionNodeRandomValue",
+        "properties": {
+          "data_type": "INT"
+        },
+        "sockets": {
+          "Seed": 0,
+          "ID": 0,
+          "Min": -30,
+          "Max": 77
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "INT"
+          },
+          "Seed": {
+            "Int": 0
+          },
+          "ID": {
+            "Int": 0
+          },
+          "Min": {
+            "Int": -30
+          },
+          "Max": {
+            "Int": 77
+          }
+        }
+      },
+      "rust": 7,
+      "blender": 7,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "random.INT.-19.1234": {
+      "bl_idname": "FunctionNodeRandomValue",
+      "parameters": {
+        "name": "random.INT.-19.1234",
+        "node": "FunctionNodeRandomValue",
+        "properties": {
+          "data_type": "INT"
+        },
+        "sockets": {
+          "Seed": -19,
+          "ID": 1234,
+          "Min": -30,
+          "Max": 77
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "INT"
+          },
+          "Seed": {
+            "Int": -19
+          },
+          "ID": {
+            "Int": 1234
+          },
+          "Min": {
+            "Int": -30
+          },
+          "Max": {
+            "Int": 77
+          }
+        }
+      },
+      "rust": 46,
+      "blender": 46,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "random.INT.140.-6": {
+      "bl_idname": "FunctionNodeRandomValue",
+      "parameters": {
+        "name": "random.INT.140.-6",
+        "node": "FunctionNodeRandomValue",
+        "properties": {
+          "data_type": "INT"
+        },
+        "sockets": {
+          "Seed": 140,
+          "ID": -6,
+          "Min": -30,
+          "Max": 77
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "INT"
+          },
+          "Seed": {
+            "Int": 140
+          },
+          "ID": {
+            "Int": -6
+          },
+          "Min": {
+            "Int": -30
+          },
+          "Max": {
+            "Int": 77
+          }
+        }
+      },
+      "rust": -7,
+      "blender": -7,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "random.BOOLEAN.0.0": {
+      "bl_idname": "FunctionNodeRandomValue",
+      "parameters": {
+        "name": "random.BOOLEAN.0.0",
+        "node": "FunctionNodeRandomValue",
+        "properties": {
+          "data_type": "BOOLEAN"
+        },
+        "sockets": {
+          "Seed": 0,
+          "ID": 0,
+          "Probability": 0.31
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "BOOLEAN"
+          },
+          "Seed": {
+            "Int": 0
+          },
+          "ID": {
+            "Int": 0
+          },
+          "Probability": {
+            "Float": 0.31
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "random.BOOLEAN.-19.1234": {
+      "bl_idname": "FunctionNodeRandomValue",
+      "parameters": {
+        "name": "random.BOOLEAN.-19.1234",
+        "node": "FunctionNodeRandomValue",
+        "properties": {
+          "data_type": "BOOLEAN"
+        },
+        "sockets": {
+          "Seed": -19,
+          "ID": 1234,
+          "Probability": 0.31
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "BOOLEAN"
+          },
+          "Seed": {
+            "Int": -19
+          },
+          "ID": {
+            "Int": 1234
+          },
+          "Probability": {
+            "Float": 0.31
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "random.BOOLEAN.140.-6": {
+      "bl_idname": "FunctionNodeRandomValue",
+      "parameters": {
+        "name": "random.BOOLEAN.140.-6",
+        "node": "FunctionNodeRandomValue",
+        "properties": {
+          "data_type": "BOOLEAN"
+        },
+        "sockets": {
+          "Seed": 140,
+          "ID": -6,
+          "Probability": 0.31
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "BOOLEAN"
+          },
+          "Seed": {
+            "Int": 140
+          },
+          "ID": {
+            "Int": -6
+          },
+          "Probability": {
+            "Float": 0.31
+          }
+        }
+      },
+      "rust": false,
+      "blender": false,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "random.FLOAT_VECTOR.0.0": {
+      "bl_idname": "FunctionNodeRandomValue",
+      "parameters": {
+        "name": "random.FLOAT_VECTOR.0.0",
+        "node": "FunctionNodeRandomValue",
+        "properties": {
+          "data_type": "FLOAT_VECTOR"
+        },
+        "sockets": {
+          "Seed": 0,
+          "ID": 0,
+          "Min": [
+            -0.5,
+            -2.0,
+            0.0
+          ],
+          "Max": [
+            1.5,
+            2.0,
+            5.0
+          ]
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "FLOAT_VECTOR"
+          },
+          "Seed": {
+            "Int": 0
+          },
+          "ID": {
+            "Int": 0
+          },
+          "Min": {
+            "Vec3": [
+              -0.5,
+              -2.0,
+              0.0
+            ]
+          },
+          "Max": {
+            "Vec3": [
+              1.5,
+              2.0,
+              5.0
+            ]
+          }
+        }
+      },
+      "rust": [
+        0.7221353054046631,
+        -1.2567048072814941,
+        0.20653033256530762
+      ],
+      "blender": [
+        0.7221353054046631,
+        -1.2567048072814941,
+        0.20653033256530762
+      ],
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "random.FLOAT_VECTOR.-19.1234": {
+      "bl_idname": "FunctionNodeRandomValue",
+      "parameters": {
+        "name": "random.FLOAT_VECTOR.-19.1234",
+        "node": "FunctionNodeRandomValue",
+        "properties": {
+          "data_type": "FLOAT_VECTOR"
+        },
+        "sockets": {
+          "Seed": -19,
+          "ID": 1234,
+          "Min": [
+            -0.5,
+            -2.0,
+            0.0
+          ],
+          "Max": [
+            1.5,
+            2.0,
+            5.0
+          ]
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "FLOAT_VECTOR"
+          },
+          "Seed": {
+            "Int": -19
+          },
+          "ID": {
+            "Int": 1234
+          },
+          "Min": {
+            "Vec3": [
+              -0.5,
+              -2.0,
+              0.0
+            ]
+          },
+          "Max": {
+            "Vec3": [
+              1.5,
+              2.0,
+              5.0
+            ]
+          }
+        }
+      },
+      "rust": [
+        -0.12968602776527405,
+        -0.6739077568054199,
+        2.506648302078247
+      ],
+      "blender": [
+        -0.12968602776527405,
+        -0.6739077568054199,
+        2.506648302078247
+      ],
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "random.FLOAT_VECTOR.140.-6": {
+      "bl_idname": "FunctionNodeRandomValue",
+      "parameters": {
+        "name": "random.FLOAT_VECTOR.140.-6",
+        "node": "FunctionNodeRandomValue",
+        "properties": {
+          "data_type": "FLOAT_VECTOR"
+        },
+        "sockets": {
+          "Seed": 140,
+          "ID": -6,
+          "Min": [
+            -0.5,
+            -2.0,
+            0.0
+          ],
+          "Max": [
+            1.5,
+            2.0,
+            5.0
+          ]
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "FLOAT_VECTOR"
+          },
+          "Seed": {
+            "Int": 140
+          },
+          "ID": {
+            "Int": -6
+          },
+          "Min": {
+            "Vec3": [
+              -0.5,
+              -2.0,
+              0.0
+            ]
+          },
+          "Max": {
+            "Vec3": [
+              1.5,
+              2.0,
+              5.0
+            ]
+          }
+        }
+      },
+      "rust": [
+        0.12607800960540771,
+        -1.4987576007843018,
+        1.9688230752944946
+      ],
+      "blender": [
+        0.12607800960540771,
+        -1.4987576007843018,
+        1.9688230752944946
+      ],
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "random.int.full": {
+      "bl_idname": "FunctionNodeRandomValue",
+      "parameters": {
+        "name": "random.int.full",
+        "node": "FunctionNodeRandomValue",
+        "properties": {
+          "data_type": "INT"
+        },
+        "sockets": {
+          "Min": -2147483648,
+          "Max": 2147483647,
+          "ID": 17,
+          "Seed": -41
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "INT"
+          },
+          "Min": {
+            "Int": -2147483648
+          },
+          "Max": {
+            "Int": 2147483647
+          },
+          "ID": {
+            "Int": 17
+          },
+          "Seed": {
+            "Int": -41
+          }
+        }
+      },
+      "rust": 283736601,
+      "blender": 283736601,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "hash.FLOAT.0": {
+      "bl_idname": "FunctionNodeHashValue",
+      "parameters": {
+        "name": "hash.FLOAT.0",
+        "node": "FunctionNodeHashValue",
+        "properties": {
+          "data_type": "FLOAT"
+        },
+        "sockets": {
+          "Value": -0.75,
+          "Seed": 0
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "FLOAT"
+          },
+          "Value": {
+            "Float": -0.75
+          },
+          "Seed": {
+            "Int": 0
+          }
+        }
+      },
+      "rust": 1710516022,
+      "blender": 1710516022,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "hash.FLOAT.-21": {
+      "bl_idname": "FunctionNodeHashValue",
+      "parameters": {
+        "name": "hash.FLOAT.-21",
+        "node": "FunctionNodeHashValue",
+        "properties": {
+          "data_type": "FLOAT"
+        },
+        "sockets": {
+          "Value": -0.75,
+          "Seed": -21
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "FLOAT"
+          },
+          "Value": {
+            "Float": -0.75
+          },
+          "Seed": {
+            "Int": -21
+          }
+        }
+      },
+      "rust": 1539783791,
+      "blender": 1539783791,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "hash.INT.0": {
+      "bl_idname": "FunctionNodeHashValue",
+      "parameters": {
+        "name": "hash.INT.0",
+        "node": "FunctionNodeHashValue",
+        "properties": {
+          "data_type": "INT"
+        },
+        "sockets": {
+          "Value": -12345,
+          "Seed": 0
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "INT"
+          },
+          "Value": {
+            "Int": -12345
+          },
+          "Seed": {
+            "Int": 0
+          }
+        }
+      },
+      "rust": 1558891971,
+      "blender": 1558891971,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "hash.INT.-21": {
+      "bl_idname": "FunctionNodeHashValue",
+      "parameters": {
+        "name": "hash.INT.-21",
+        "node": "FunctionNodeHashValue",
+        "properties": {
+          "data_type": "INT"
+        },
+        "sockets": {
+          "Value": -12345,
+          "Seed": -21
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "INT"
+          },
+          "Value": {
+            "Int": -12345
+          },
+          "Seed": {
+            "Int": -21
+          }
+        }
+      },
+      "rust": -208895652,
+      "blender": -208895652,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "hash.VECTOR.0": {
+      "bl_idname": "FunctionNodeHashValue",
+      "parameters": {
+        "name": "hash.VECTOR.0",
+        "node": "FunctionNodeHashValue",
+        "properties": {
+          "data_type": "VECTOR"
+        },
+        "sockets": {
+          "Value": [
+            1.0,
+            -2.0,
+            0.5
+          ],
+          "Seed": 0
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "VECTOR"
+          },
+          "Value": {
+            "Vec3": [
+              1.0,
+              -2.0,
+              0.5
+            ]
+          },
+          "Seed": {
+            "Int": 0
+          }
+        }
+      },
+      "rust": 2058140519,
+      "blender": 2058140519,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "hash.VECTOR.-21": {
+      "bl_idname": "FunctionNodeHashValue",
+      "parameters": {
+        "name": "hash.VECTOR.-21",
+        "node": "FunctionNodeHashValue",
+        "properties": {
+          "data_type": "VECTOR"
+        },
+        "sockets": {
+          "Value": [
+            1.0,
+            -2.0,
+            0.5
+          ],
+          "Seed": -21
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "VECTOR"
+          },
+          "Value": {
+            "Vec3": [
+              1.0,
+              -2.0,
+              0.5
+            ]
+          },
+          "Seed": {
+            "Int": -21
+          }
+        }
+      },
+      "rust": -2014553333,
+      "blender": -2014553333,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "hash.STRING.0": {
+      "bl_idname": "FunctionNodeHashValue",
+      "parameters": {
+        "name": "hash.STRING.0",
+        "node": "FunctionNodeHashValue",
+        "properties": {
+          "data_type": "STRING"
+        },
+        "sockets": {
+          "Value": "A\u00e9\u03a9",
+          "Seed": 0
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "STRING"
+          },
+          "Value": {
+            "Text": "A\u00e9\u03a9"
+          },
+          "Seed": {
+            "Int": 0
+          }
+        }
+      },
+      "rust": 2141741822,
+      "blender": 2141741822,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "hash.STRING.-21": {
+      "bl_idname": "FunctionNodeHashValue",
+      "parameters": {
+        "name": "hash.STRING.-21",
+        "node": "FunctionNodeHashValue",
+        "properties": {
+          "data_type": "STRING"
+        },
+        "sockets": {
+          "Value": "A\u00e9\u03a9",
+          "Seed": -21
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "STRING"
+          },
+          "Value": {
+            "Text": "A\u00e9\u03a9"
+          },
+          "Seed": {
+            "Int": -21
+          }
+        }
+      },
+      "rust": 17626120,
+      "blender": 17626120,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "string.length.unicode": {
+      "bl_idname": "FunctionNodeStringLength",
+      "parameters": {
+        "name": "string.length.unicode",
+        "node": "FunctionNodeStringLength",
+        "properties": {},
+        "sockets": {
+          "String": "\u00e9\ud83c\udfa8\ud83c\uddeb\ud83c\uddf7Z"
+        },
+        "output": null,
+        "native": {
+          "String": {
+            "Text": "\u00e9\ud83c\udfa8\ud83c\uddeb\ud83c\uddf7Z"
+          }
+        }
+      },
+      "rust": 5,
+      "blender": 5,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "string.reverse.unicode": {
+      "bl_idname": "FunctionNodeReverseString",
+      "parameters": {
+        "name": "string.reverse.unicode",
+        "node": "FunctionNodeReverseString",
+        "properties": {},
+        "sockets": {
+          "String": "\u00e9\ud83c\udfa8\ud83c\uddeb\ud83c\uddf7Z"
+        },
+        "output": null,
+        "native": {
+          "String": {
+            "Text": "\u00e9\ud83c\udfa8\ud83c\uddeb\ud83c\uddf7Z"
+          }
+        },
+        "candidate": "Z\ud83c\uddf7\ud83c\uddeb\ud83c\udfa8\u00e9"
+      },
+      "rust": "Z\ud83c\uddf7\ud83c\uddeb\ud83c\udfa8\u00e9",
+      "blender": {
+        "candidate": "Z\ud83c\uddf7\ud83c\uddeb\ud83c\udfa8\u00e9",
+        "equals_candidate": true,
+        "equals_distinct": false
+      },
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual Blender STRING Compare tests the native candidate for exact string equality (mesh string storage unsupported). No inferred output string."
+    },
+    "string.trim.both": {
+      "bl_idname": "FunctionNodeTrimString",
+      "parameters": {
+        "name": "string.trim.both",
+        "node": "FunctionNodeTrimString",
+        "properties": {},
+        "sockets": {
+          "String": "  *** salon**  ",
+          "Characters": "*",
+          "Whitespace": true,
+          "Start": true,
+          "End": true
+        },
+        "output": null,
+        "native": {
+          "String": {
+            "Text": "  *** salon**  "
+          },
+          "Characters": {
+            "Text": "*"
+          },
+          "Whitespace": {
+            "Bool": true
+          },
+          "Start": {
+            "Bool": true
+          },
+          "End": {
+            "Bool": true
+          }
+        },
+        "candidate": "salon"
+      },
+      "rust": "salon",
+      "blender": {
+        "candidate": "salon",
+        "equals_candidate": true,
+        "equals_distinct": false
+      },
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual Blender STRING Compare tests the native candidate for exact string equality (mesh string storage unsupported). No inferred output string."
+    },
+    "string.trim.end": {
+      "bl_idname": "FunctionNodeTrimString",
+      "parameters": {
+        "name": "string.trim.end",
+        "node": "FunctionNodeTrimString",
+        "properties": {},
+        "sockets": {
+          "String": "...AAA....",
+          "Characters": ".",
+          "Whitespace": false,
+          "Start": false,
+          "End": true
+        },
+        "output": null,
+        "native": {
+          "String": {
+            "Text": "...AAA...."
+          },
+          "Characters": {
+            "Text": "."
+          },
+          "Whitespace": {
+            "Bool": false
+          },
+          "Start": {
+            "Bool": false
+          },
+          "End": {
+            "Bool": true
+          }
+        },
+        "candidate": "...AAA"
+      },
+      "rust": "...AAA",
+      "blender": {
+        "candidate": "...AAA",
+        "equals_candidate": true,
+        "equals_distinct": false
+      },
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual Blender STRING Compare tests the native candidate for exact string equality (mesh string storage unsupported). No inferred output string."
+    },
+    "string.trim.all": {
+      "bl_idname": "FunctionNodeTrimString",
+      "parameters": {
+        "name": "string.trim.all",
+        "node": "FunctionNodeTrimString",
+        "properties": {},
+        "sockets": {
+          "String": "   ",
+          "Characters": "",
+          "Whitespace": true,
+          "Start": true,
+          "End": true
+        },
+        "output": null,
+        "native": {
+          "String": {
+            "Text": "   "
+          },
+          "Characters": {
+            "Text": ""
+          },
+          "Whitespace": {
+            "Bool": true
+          },
+          "Start": {
+            "Bool": true
+          },
+          "End": {
+            "Bool": true
+          }
+        },
+        "candidate": "   "
+      },
+      "rust": "   ",
+      "blender": {
+        "candidate": "   ",
+        "equals_candidate": true,
+        "equals_distinct": false
+      },
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual Blender STRING Compare tests the native candidate for exact string equality (mesh string storage unsupported). No inferred output string."
+    },
+    "string.case.lower": {
+      "bl_idname": "FunctionNodeSetStringCase",
+      "parameters": {
+        "name": "string.case.lower",
+        "node": "FunctionNodeSetStringCase",
+        "properties": {},
+        "sockets": {
+          "String": "\u00c9t\u00e9 ABC \u00e0",
+          "Case": "Lowercase"
+        },
+        "output": null,
+        "native": {
+          "String": {
+            "Text": "\u00c9t\u00e9 ABC \u00e0"
+          },
+          "Case": {
+            "Text": "Lowercase"
+          }
+        },
+        "candidate": "\u00e9t\u00e9 abc \u00e0"
+      },
+      "rust": "\u00e9t\u00e9 abc \u00e0",
+      "blender": {
+        "candidate": "\u00e9t\u00e9 abc \u00e0",
+        "equals_candidate": true,
+        "equals_distinct": false
+      },
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual Blender STRING Compare tests the native candidate for exact string equality (mesh string storage unsupported). No inferred output string."
+    },
+    "string.case.upper": {
+      "bl_idname": "FunctionNodeSetStringCase",
+      "parameters": {
+        "name": "string.case.upper",
+        "node": "FunctionNodeSetStringCase",
+        "properties": {},
+        "sockets": {
+          "String": "\u00c9t\u00e9 ABC \u00e0",
+          "Case": "Uppercase"
+        },
+        "output": null,
+        "native": {
+          "String": {
+            "Text": "\u00c9t\u00e9 ABC \u00e0"
+          },
+          "Case": {
+            "Text": "Uppercase"
+          }
+        },
+        "candidate": "\u00c9T\u00c9 ABC \u00c0"
+      },
+      "rust": "\u00c9T\u00c9 ABC \u00c0",
+      "blender": {
+        "candidate": "\u00c9T\u00c9 ABC \u00c0",
+        "equals_candidate": true,
+        "equals_distinct": false
+      },
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual Blender STRING Compare tests the native candidate for exact string equality (mesh string storage unsupported). No inferred output string."
+    },
+    "string.slice": {
+      "bl_idname": "FunctionNodeSliceString",
+      "parameters": {
+        "name": "string.slice",
+        "node": "FunctionNodeSliceString",
+        "properties": {},
+        "sockets": {
+          "String": "\u00e9\ud83c\udfa8\ud83c\uddeb\ud83c\uddf7Z",
+          "Position": 1,
+          "Length": 3
+        },
+        "output": null,
+        "native": {
+          "String": {
+            "Text": "\u00e9\ud83c\udfa8\ud83c\uddeb\ud83c\uddf7Z"
+          },
+          "Position": {
+            "Int": 1
+          },
+          "Length": {
+            "Int": 3
+          }
+        },
+        "candidate": "\ud83c\udfa8\ud83c\uddeb\ud83c\uddf7"
+      },
+      "rust": "\ud83c\udfa8\ud83c\uddeb\ud83c\uddf7",
+      "blender": {
+        "candidate": "\ud83c\udfa8\ud83c\uddeb\ud83c\uddf7",
+        "equals_candidate": true,
+        "equals_distinct": false
+      },
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual Blender STRING Compare tests the native candidate for exact string equality (mesh string storage unsupported). No inferred output string."
+    },
+    "string.slice.negative": {
+      "bl_idname": "FunctionNodeSliceString",
+      "parameters": {
+        "name": "string.slice.negative",
+        "node": "FunctionNodeSliceString",
+        "properties": {},
+        "sockets": {
+          "String": "\u00e9\ud83c\udfa8\ud83c\uddeb\ud83c\uddf7Z",
+          "Position": -1,
+          "Length": 3
+        },
+        "output": null,
+        "native": {
+          "String": {
+            "Text": "\u00e9\ud83c\udfa8\ud83c\uddeb\ud83c\uddf7Z"
+          },
+          "Position": {
+            "Int": -1
+          },
+          "Length": {
+            "Int": 3
+          }
+        },
+        "candidate": "\u00e9\ud83c\udfa8"
+      },
+      "rust": "\u00e9\ud83c\udfa8",
+      "blender": {
+        "candidate": "\u00e9\ud83c\udfa8",
+        "equals_candidate": true,
+        "equals_distinct": false
+      },
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual Blender STRING Compare tests the native candidate for exact string equality (mesh string storage unsupported). No inferred output string."
+    },
+    "string.find.first": {
+      "bl_idname": "FunctionNodeFindInString",
+      "parameters": {
+        "name": "string.find.first",
+        "node": "FunctionNodeFindInString",
+        "properties": {},
+        "sockets": {
+          "String": "\u00e9\u03a9\u03a9\u03a9",
+          "Search": "\u03a9",
+          "Mode": "From Start"
+        },
+        "output": "First Found",
+        "native": {
+          "String": {
+            "Text": "\u00e9\u03a9\u03a9\u03a9"
+          },
+          "Search": {
+            "Text": "\u03a9"
+          },
+          "Mode": {
+            "Text": "From Start"
+          },
+          "Output": {
+            "Text": "First Found"
+          }
+        }
+      },
+      "rust": 1,
+      "blender": 1,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "string.find.last": {
+      "bl_idname": "FunctionNodeFindInString",
+      "parameters": {
+        "name": "string.find.last",
+        "node": "FunctionNodeFindInString",
+        "properties": {},
+        "sockets": {
+          "String": "\u00e9\u03a9\u03a9\u03a9",
+          "Search": "\u03a9",
+          "Mode": "From End"
+        },
+        "output": "First Found",
+        "native": {
+          "String": {
+            "Text": "\u00e9\u03a9\u03a9\u03a9"
+          },
+          "Search": {
+            "Text": "\u03a9"
+          },
+          "Mode": {
+            "Text": "From End"
+          },
+          "Output": {
+            "Text": "First Found"
+          }
+        }
+      },
+      "rust": 3,
+      "blender": 3,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "string.find.count": {
+      "bl_idname": "FunctionNodeFindInString",
+      "parameters": {
+        "name": "string.find.count",
+        "node": "FunctionNodeFindInString",
+        "properties": {},
+        "sockets": {
+          "String": "aaaaaa",
+          "Search": "aa",
+          "Mode": "From Start"
+        },
+        "output": "Count",
+        "native": {
+          "String": {
+            "Text": "aaaaaa"
+          },
+          "Search": {
+            "Text": "aa"
+          },
+          "Mode": {
+            "Text": "From Start"
+          },
+          "Output": {
+            "Text": "Count"
+          }
+        }
+      },
+      "rust": 3,
+      "blender": 3,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "string.find.missing": {
+      "bl_idname": "FunctionNodeFindInString",
+      "parameters": {
+        "name": "string.find.missing",
+        "node": "FunctionNodeFindInString",
+        "properties": {},
+        "sockets": {
+          "String": "\u00e9\u03a9\u03a9\u03a9",
+          "Search": "A",
+          "Mode": "From Start"
+        },
+        "output": "First Found",
+        "native": {
+          "String": {
+            "Text": "\u00e9\u03a9\u03a9\u03a9"
+          },
+          "Search": {
+            "Text": "A"
+          },
+          "Mode": {
+            "Text": "From Start"
+          },
+          "Output": {
+            "Text": "First Found"
+          }
+        }
+      },
+      "rust": 0,
+      "blender": 0,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "string.match.start": {
+      "bl_idname": "FunctionNodeMatchString",
+      "parameters": {
+        "name": "string.match.start",
+        "node": "FunctionNodeMatchString",
+        "properties": {},
+        "sockets": {
+          "String": "\u00e9ABC\u00e9",
+          "Key": "\u00e9A",
+          "Operation": "Starts With"
+        },
+        "output": null,
+        "native": {
+          "String": {
+            "Text": "\u00e9ABC\u00e9"
+          },
+          "Key": {
+            "Text": "\u00e9A"
+          },
+          "Operation": {
+            "Text": "Starts With"
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "string.match.end": {
+      "bl_idname": "FunctionNodeMatchString",
+      "parameters": {
+        "name": "string.match.end",
+        "node": "FunctionNodeMatchString",
+        "properties": {},
+        "sockets": {
+          "String": "\u00e9ABC\u00e9",
+          "Key": "C\u00e9",
+          "Operation": "Ends With"
+        },
+        "output": null,
+        "native": {
+          "String": {
+            "Text": "\u00e9ABC\u00e9"
+          },
+          "Key": {
+            "Text": "C\u00e9"
+          },
+          "Operation": {
+            "Text": "Ends With"
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "string.match.contains": {
+      "bl_idname": "FunctionNodeMatchString",
+      "parameters": {
+        "name": "string.match.contains",
+        "node": "FunctionNodeMatchString",
+        "properties": {},
+        "sockets": {
+          "String": "\u00e9ABC\u00e9",
+          "Key": "BC",
+          "Operation": "Contains"
+        },
+        "output": null,
+        "native": {
+          "String": {
+            "Text": "\u00e9ABC\u00e9"
+          },
+          "Key": {
+            "Text": "BC"
+          },
+          "Operation": {
+            "Text": "Contains"
+          }
+        }
+      },
+      "rust": true,
+      "blender": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "string.replace": {
+      "bl_idname": "FunctionNodeReplaceString",
+      "parameters": {
+        "name": "string.replace",
+        "node": "FunctionNodeReplaceString",
+        "properties": {},
+        "sockets": {
+          "String": "\u00e9\u03a9\u03a9\u03a9",
+          "Find": "\u03a9",
+          "Replace": "abc"
+        },
+        "output": null,
+        "native": {
+          "String": {
+            "Text": "\u00e9\u03a9\u03a9\u03a9"
+          },
+          "Find": {
+            "Text": "\u03a9"
+          },
+          "Replace": {
+            "Text": "abc"
+          }
+        },
+        "candidate": "\u00e9abcabcabc"
+      },
+      "rust": "\u00e9abcabcabc",
+      "blender": {
+        "candidate": "\u00e9abcabcabc",
+        "equals_candidate": true,
+        "equals_distinct": false
+      },
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual Blender STRING Compare tests the native candidate for exact string equality (mesh string storage unsupported). No inferred output string."
+    },
+    "string.parse.int": {
+      "bl_idname": "FunctionNodeStringToValue",
+      "parameters": {
+        "name": "string.parse.int",
+        "node": "FunctionNodeStringToValue",
+        "properties": {
+          "data_type": "INT"
+        },
+        "sockets": {
+          "String": "-ffxyz",
+          "Base": 16
+        },
+        "output": "Value",
+        "native": {
+          "Data Type": {
+            "Text": "INT"
+          },
+          "String": {
+            "Text": "-ffxyz"
+          },
+          "Base": {
+            "Int": 16
+          },
+          "Output": {
+            "Text": "Value"
+          }
+        }
+      },
+      "rust": -255,
+      "blender": -255,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "string.parse.int.len": {
+      "bl_idname": "FunctionNodeStringToValue",
+      "parameters": {
+        "name": "string.parse.int.len",
+        "node": "FunctionNodeStringToValue",
+        "properties": {
+          "data_type": "INT"
+        },
+        "sockets": {
+          "String": "-ffxyz",
+          "Base": 16
+        },
+        "output": "Length",
+        "native": {
+          "Data Type": {
+            "Text": "INT"
+          },
+          "String": {
+            "Text": "-ffxyz"
+          },
+          "Base": {
+            "Int": 16
+          },
+          "Output": {
+            "Text": "Length"
+          }
+        }
+      },
+      "rust": 3,
+      "blender": 3,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "string.parse.float": {
+      "bl_idname": "FunctionNodeStringToValue",
+      "parameters": {
+        "name": "string.parse.float",
+        "node": "FunctionNodeStringToValue",
+        "properties": {
+          "data_type": "FLOAT"
+        },
+        "sockets": {
+          "String": "-1.25e2kg"
+        },
+        "output": "Value",
+        "native": {
+          "Data Type": {
+            "Text": "FLOAT"
+          },
+          "String": {
+            "Text": "-1.25e2kg"
+          },
+          "Output": {
+            "Text": "Value"
+          }
+        }
+      },
+      "rust": -125.0,
+      "blender": -125.0,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "string.parse.float.len": {
+      "bl_idname": "FunctionNodeStringToValue",
+      "parameters": {
+        "name": "string.parse.float.len",
+        "node": "FunctionNodeStringToValue",
+        "properties": {
+          "data_type": "FLOAT"
+        },
+        "sockets": {
+          "String": "-1.25e2kg"
+        },
+        "output": "Length",
+        "native": {
+          "Data Type": {
+            "Text": "FLOAT"
+          },
+          "String": {
+            "Text": "-1.25e2kg"
+          },
+          "Output": {
+            "Text": "Length"
+          }
+        }
+      },
+      "rust": 7,
+      "blender": 7,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "string.parse.invalid": {
+      "bl_idname": "FunctionNodeStringToValue",
+      "parameters": {
+        "name": "string.parse.invalid",
+        "node": "FunctionNodeStringToValue",
+        "properties": {
+          "data_type": "FLOAT"
+        },
+        "sockets": {
+          "String": "salon"
+        },
+        "output": "Value",
+        "native": {
+          "Data Type": {
+            "Text": "FLOAT"
+          },
+          "String": {
+            "Text": "salon"
+          },
+          "Output": {
+            "Text": "Value"
+          }
+        }
+      },
+      "rust": 0.0,
+      "blender": 0.0,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Observed actual function output through StoreNamedAttribute on a one-point mesh, not blanket class parity."
+    },
+    "string.to.int.hex": {
+      "bl_idname": "FunctionNodeValueToString",
+      "parameters": {
+        "name": "string.to.int.hex",
+        "node": "FunctionNodeValueToString",
+        "properties": {
+          "data_type": "INT"
+        },
+        "sockets": {
+          "Value": -12345,
+          "Base": 16,
+          "Padding": 9
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "INT"
+          },
+          "Value": {
+            "Int": -12345
+          },
+          "Base": {
+            "Int": 16
+          },
+          "Padding": {
+            "Int": 9
+          }
+        },
+        "candidate": "-00003039"
+      },
+      "rust": "-00003039",
+      "blender": {
+        "candidate": "-00003039",
+        "equals_candidate": true,
+        "equals_distinct": false
+      },
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual Blender STRING Compare tests the native candidate for exact string equality (mesh string storage unsupported). No inferred output string."
+    },
+    "string.to.float": {
+      "bl_idname": "FunctionNodeValueToString",
+      "parameters": {
+        "name": "string.to.float",
+        "node": "FunctionNodeValueToString",
+        "properties": {
+          "data_type": "FLOAT"
+        },
+        "sockets": {
+          "Value": -1.125,
+          "Decimals": 2
+        },
+        "output": null,
+        "native": {
+          "Data Type": {
+            "Text": "FLOAT"
+          },
+          "Value": {
+            "Float": -1.125
+          },
+          "Decimals": {
+            "Int": 2
+          }
+        },
+        "candidate": "-1.12"
+      },
+      "rust": "-1.12",
+      "blender": {
+        "candidate": "-1.12",
+        "equals_candidate": true,
+        "equals_distinct": false
+      },
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual Blender STRING Compare tests the native candidate for exact string equality (mesh string storage unsupported). No inferred output string."
+    }
+  }
+}

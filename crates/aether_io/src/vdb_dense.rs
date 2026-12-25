@@ -666,7 +666,18 @@ macro_rules! signed{($t:ty,$tag:literal)=>{impl Scalar for $t{
     const WIDTH:usize=std::mem::size_of::<$t>();fn accepts(n:usize,tag:&str)->bool{n==1&&tag==$tag}
     fn neg(self)->Self{self.wrapping_neg()}fn decode(b:&[u8])->Option<Self>{Some(Self::from_le_bytes(b.try_into().ok()?))}
 }}}
-signed!(i32,"Tree_int32_5_4_3");signed!(i64,"Tree_int64_5_4_3");
+impl Scalar for i32{
+    const WIDTH:usize=4;
+    fn accepts(n:usize,tag:&str)->bool{matches!((n,tag),(1,"Tree_int32_5_4_3")|(3,"Tree_vec3i_5_4_3"))}
+    fn neg(self)->Self{self.wrapping_neg()}fn decode(b:&[u8])->Option<Self>{Some(Self::from_le_bytes(b.try_into().ok()?))}
+}
+impl Scalar for f64{
+    const WIDTH:usize=8;
+    fn accepts(n:usize,tag:&str)->bool{matches!((n,tag),(1,"Tree_double_5_4_3"|"Tree_double_5_4_3_HalfFloat")|(3,"Tree_vec3d_5_4_3"|"Tree_vec3d_5_4_3_HalfFloat"))}
+    fn neg(self)->Self{-self}
+    fn decode(b:&[u8])->Option<Self>{let v=if b.len()==2{f16_bits_to_f32(u16::from_le_bytes(b.try_into().ok()?)) as f64}else{f64::from_le_bytes(b.try_into().ok()?)};v.is_finite().then_some(v)}
+}
+signed!(i64,"Tree_int64_5_4_3");
 impl Scalar for bool{
     const WIDTH:usize=1;const BOOL:bool=true;fn accepts(n:usize,tag:&str)->bool{n==1&&tag=="Tree_bool_5_4_3"}
     fn neg(self)->Self{!self}fn decode(b:&[u8])->Option<Self>{match b{[0]=>Some(false),[1]=>Some(true),_=>None}}
@@ -750,6 +761,11 @@ pub fn read_sparse_grid<const N: usize>(data: &[u8], name: &str) -> Option<Spars
 }
 /// Opt-in to nonlinear float/vec3 grids. Use position_to_world/index, never the affine field alone.
 pub fn read_sparse_mapped_grid<const N:usize>(data:&[u8],name:&str)->Option<SparseGrid<N>>{read_typed(data,name)}
+/// Full double or Vec3d without f32 narrowing; nonlinear maps require opt-in.
+pub fn read_sparse_f64<const N:usize>(data:&[u8],name:&str)->Option<SparseGrid<N,f64>>{let g=read_typed(data,name)?;g.frustum.is_none().then_some(g)}
+pub fn read_sparse_mapped_f64<const N:usize>(data:&[u8],name:&str)->Option<SparseGrid<N,f64>>{read_typed(data,name)}
+/// Three signed integer components (preserve i32 extrema).
+pub fn read_sparse_vec3i(data:&[u8],name:&str)->Option<SparseGrid<3,i32>>{let g=read_typed(data,name)?;g.frustum.is_none().then_some(g)}
 /// Read integer fields without converting to floating point (including 64-bit IDs).
 pub fn read_sparse_i32(data:&[u8],name:&str)->Option<SparseGrid<1,i32>>{let g=read_typed(data,name)?;g.frustum.is_none().then_some(g)}
 pub fn read_sparse_i64(data:&[u8],name:&str)->Option<SparseGrid<1,i64>>{let g=read_typed(data,name)?;g.frustum.is_none().then_some(g)}

@@ -1,4 +1,8 @@
 {
+  "material_index_presence": {
+    "active": true,
+    "other": true
+  },
   "reference": "Blender 5.2.2 d13f752e3b9c actual bpy.ops.object.join, raw source and shared active users",
   "atol": 3e-06,
   "checks": [

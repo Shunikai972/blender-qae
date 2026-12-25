@@ -207,7 +207,7 @@ def main():
     unsupported.add("brush.asset_revert")
     # W2 editor exact explicit-context fixtures; promotion does not imply full UI parity.
     w2_timeline_verified = {"sequencer.duplicate_move", "sequencer.duplicate_move_linked",
-                            "sequencer.select_handles", "clip.track_settings_to_track", "wm.drop_import_file"}
+                            "sequencer.select_handles", "clip.track_settings_to_track", "wm.drop_import_file", "grease_pencil.duplicate_move", "anim.version_bone_hide_property"}
     routed |= w2_timeline_verified
     described |= w2_timeline_verified
     unsupported -= w2_timeline_verified

@@ -7,12 +7,20 @@ const MAX_ITEMS:usize=100_000;
 pub(crate) fn validate(kind:K,values:&[V])->R<usize>{
     if values.len()>MAX_ITEMS{return Err("list item budget")}
     let mut cost=0usize;
+    let mut menu_schema:Option<&[crate::MenuItem]>=None;
     for v in values{
         if !kind.accepts(v){return Err("list element type mismatch")}
         let n=match v{
             V::Int(v)if i32::try_from(*v).is_err()=>return Err("list int32 out of range"),
             V::Float(v)if !v.is_finite()=>return Err("non-finite list item"),
             V::Vec3(v)if v.iter().any(|v|!v.is_finite())=>return Err("non-finite list vector"),
+            V::Vec2(v)if v.iter().any(|v|!v.is_finite())=>return Err("non-finite list vector2"),
+            V::Vec4(v)if v.iter().any(|v|!v.is_finite())=>return Err("non-finite list vector4"),
+            V::Menu{selected,items}=>{
+                let cost=crate::w2_dynamics::validate_menu(*selected,items).map_err(|_|"invalid menu list item")?;
+                if menu_schema.is_some_and(|s|s!=items.as_slice()){return Err("menu list schema conflict")}
+                menu_schema=Some(items);cost
+            },
             V::Quat(v)if v.iter().any(|v|!v.is_finite())=>return Err("non-finite list rotation"),
             V::Matrix4(v)if v.iter().any(|v|!v.is_finite())=>return Err("non-finite list matrix"),
             V::Color(v)if v.iter().any(|v|!v.is_finite())=>return Err("non-finite list color"),
@@ -31,7 +39,7 @@ fn text<'a>(p:&'a P,key:&str,d:&'a str)->R<&'a str>{
 }
 fn item_type(p:&P,v:Option<&V>)->R<K>{
     if let Some(V::Text(s))=p.get("Data Type"){
-        return Ok(match s.as_str(){"INT"=>K::Int,"FLOAT"=>K::Float,"BOOLEAN"|"BOOL"=>K::Bool,"STRING"=>K::Text,"VECTOR"|"FLOAT_VECTOR"=>K::Vec3,"ROTATION"|"QUATERNION"=>K::Quat,"MATRIX"|"FLOAT4X4"=>K::Matrix4,"RGBA"|"FLOAT_COLOR"=>K::Color,"GEOMETRY"=>K::Geometry,_=>return Err("unsupported list item type")})
+        return Ok(match s.as_str(){"INT"=>K::Int,"FLOAT"=>K::Float,"BOOLEAN"|"BOOL"=>K::Bool,"STRING"=>K::Text,"VECTOR"|"FLOAT_VECTOR"=>K::Vec3,"FLOAT2"|"VECTOR_2D"=>K::Vec2,"FLOAT4"|"VECTOR_4D"=>K::Vec4,"INT_VECTOR_2D"=>K::IntVec2,"INT_VECTOR"|"INT_VECTOR_3D"=>K::IntVec3,"MENU"=>K::Menu,"ROTATION"|"QUATERNION"=>K::Quat,"MATRIX"|"FLOAT4X4"=>K::Matrix4,"RGBA"|"FLOAT_COLOR"=>K::Color,"GEOMETRY"=>K::Geometry,_=>return Err("unsupported list item type")})
     }
     v.and_then(K::of).ok_or("list item type required")
 }

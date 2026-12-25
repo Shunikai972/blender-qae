@@ -20,3 +20,10 @@ fn mesh()->Mesh{
  // Sum polygon Newell areas handles the concave lower ring correctly.
  assert!((r.mesh.polygon_area_sum()-10.).abs()<1e-8);assert_eq!(TopologyGraph::from_mesh(&r.mesh).euler_characteristic,1);
 }
+
+#[test]fn explicit_even_edge_slide_interpolates_from_active_chord(){
+ let m=mesh();let rails=BTreeMap::from([(1,[Some(2),Some(0)]),(4,[Some(5),Some(3)])]);
+ let options=EdgeSlideOptions{factor:0.25,even:true,flipped:false,clamp:true,active_vertex:1,unclamped_side:0};
+ let a=edge_slide(&m,&rails,options).unwrap();assert_eq!(a.vertices[1],[1.25,0.,0.]);assert_eq!(a.vertices[4],[1.25,1.,0.]);
+ let mut bad=options;bad.active_vertex=0;assert!(edge_slide(&m,&rails,bad).is_err());
+}

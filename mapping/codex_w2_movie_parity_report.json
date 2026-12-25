@@ -1,0 +1,849 @@
+{
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "passed": 3,
+  "failed": 0,
+  "cases": [
+    {
+      "id": "single_selected",
+      "functionality": "sequencer.deinterlace_selected_movies and native AVI decoder",
+      "input": {
+        "id": "single_selected",
+        "filepath": "tests/w2_movie_native_ax9zta5q/single_selected.avi",
+        "width": 8,
+        "height": 8,
+        "frames": 3,
+        "fps": 24,
+        "selection": "SINGLE"
+      },
+      "seed": null,
+      "comparison": "Exact movie metadata from actual RNA new_movie; Blender rendered PNG RGB bytes (silent raw source); actual selected deinterlace op, native MCP undo/redo",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "single_selected",
+        "initial": [
+          {
+            "name": "Color",
+            "kind": "COLOR",
+            "channel": 2,
+            "frame_start": 1,
+            "frame_end": 4,
+            "selected": false,
+            "use_deinterlace": null
+          },
+          {
+            "name": "Pattern",
+            "kind": "MOVIE",
+            "channel": 1,
+            "frame_start": 1,
+            "frame_end": 4,
+            "selected": true,
+            "use_deinterlace": false,
+            "movie": {
+              "width": 8,
+              "height": 8,
+              "fps": 24.0,
+              "source_frames": 3
+            }
+          },
+          {
+            "name": "Second",
+            "kind": "MOVIE",
+            "channel": 3,
+            "frame_start": 1,
+            "frame_end": 4,
+            "selected": false,
+            "use_deinterlace": false,
+            "movie": {
+              "width": 8,
+              "height": 8,
+              "fps": 24.0,
+              "source_frames": 3
+            }
+          }
+        ],
+        "final": [
+          {
+            "name": "Color",
+            "kind": "COLOR",
+            "channel": 2,
+            "frame_start": 1,
+            "frame_end": 4,
+            "selected": false,
+            "use_deinterlace": null
+          },
+          {
+            "name": "Pattern",
+            "kind": "MOVIE",
+            "channel": 1,
+            "frame_start": 1,
+            "frame_end": 4,
+            "selected": true,
+            "use_deinterlace": true,
+            "movie": {
+              "width": 8,
+              "height": 8,
+              "fps": 24.0,
+              "source_frames": 3
+            }
+          },
+          {
+            "name": "Second",
+            "kind": "MOVIE",
+            "channel": 3,
+            "frame_start": 1,
+            "frame_end": 4,
+            "selected": false,
+            "use_deinterlace": false,
+            "movie": {
+              "width": 8,
+              "height": 8,
+              "fps": 24.0,
+              "source_frames": 3
+            }
+          }
+        ],
+        "original": [
+          "d9b903f9b91619b92939b93c59b94f79b96299b975b9b988ba7adeda7af1fa7a041a7a173a7a2a5a7a3d7a7a509a7a639b3bb9bb3bccdb3bdffb3bf21b3b053b3b185b3b2b7b3b3e7cfc949cfca7bcfcbadcfccdfcfce01cfcf33cfc065cfc195dbd6f7dbd829dbd95bdbda8ddbdbbfdbdce1dbde13dbdf43e7e4a5e7e5d7e7e709e7e83be7e96de7ea9fe7ebc1e7ecf1f3f253f3f385f3f4b7f3f5e9f3f71bf3f84df3f97ff3faa00000020001340002660003980004ca0005fc00072e00085",
+          "edc4240dc4372dc44a4dc45d6dc4708dc483adc496cdc4a9ce85ffee85120e85252e85384e854b6e855e8e8571ae8584af46dacf46edef46000f46132f46264f46396f464c8f465f9007b5b007c8d007dbf007ee10070130071450072770073a71c89091c8a3b1c8b6d1c8c9f1c8dc11c8ef31c80251c81552896b72897e928991b289a4d289b7f289ca1289dd3289f0334a46534a59734a6c934a7fb34a92d34aa5f34ab8134acb140b21340b34540b47740b5a940b6db40b80d40b93f40ba6",
+          "01cf4521cf5841cf6b61cf7e81cf91a1cfa4c1cfb7e1cfcae2902002903322904642905962906c82907fa29092c290a5c351fbe3510e03512123513443514763515a83516da35180a412d6c412e9e412fc04120f24122244123564124884125b85d3b1a5d3c4c5d3d7e5d3ea05d3fd25d31045d32365d33666948c86949fa694b2c694c5e694d80694eb2694fe46941147556767557a87558da755a0c755b3e755c60755d92755ec28164248165568166888167ba8168ec816a1e816b40816c7"
+        ],
+        "filtered": [
+          "d9a93af9a94d19a92039a93359a94679a95999a96cb9a97fba7a9eda7ab1fa7a441a7a573a7a2a5a7a3d7a7a509a7a639b7bb9bb7bccdb7b9ffb7bb21b7b453b7b585b7b2b7b7b3e7cbc949cbca7bcbcbadcbccdfcbca01cbcb33cbc465cbc595dbd6f7dbd829dbd95bdbda8ddbdbbfdbdce1dbda13dbdb43e7e4a5e7e5d7e7e709e7e83be7e96de7ea9fe7ebc1e7ecf1f3f253f3f385f3f4b7f3f5e9f3f71bf3f84df3f97ff3faa00100920101c40102f601042801055a01068c0107be0108e",
+          "edb45b0db42e2db4414db4546db4678db47aadb48dcdb4a0ce85bfee85520e85252e85384e854b6e855e8e8571ae8584af46dacf46adef46400f46532f46264f46396f464c8f465f9047b5b047c8d0479bf047ae10474130475450472770473a7188909188a3b188b6d188c9f1889c1188af31884251885552896b72897e928991b289a4d289b7f289ca12899d3289b0334a46534a59734a6c934a7fb34a92d34aa5f34ab8134acb141b2a341b3d541b50741b63941b76b41b89d41b9cf41baf",
+          "01bf3c21bf4f41bf6261bf7581bf88a1bf9bc1bfaee1bfc1e2906002903322904642905962906c82907fa29092c290a5c351bbe3514e03516123513443514763515a83516da35180a452d6c452a9e452bc04524f24526244523564524884525b8593b1a593c4c593d7e593aa0593bd25935045936365933666948c86949fa694b2c694c5e694d80694ab2694be46945147556767557a87558da755a0c755b3e755c60755d92755ac28264b48265e682671882684a82697c826aae826bd0826d0"
+        ],
+        "status": [
+          "FINISHED"
+        ],
+        "second_status": [
+          "FINISHED"
+        ],
+        "second_unchanged": true
+      },
+      "rust": {
+        "add_description": {
+          "operator": {
+            "description": "Add a movie strip to the sequencer",
+            "idname": "sequencer.movie_strip_add",
+            "label": "Add Movie Strip",
+            "module": "sequencer",
+            "name": "movie_strip_add"
+          },
+          "routed": true,
+          "rust_native_available": false,
+          "status": "UNSUPPORTED"
+        },
+        "description": {
+          "operator": {
+            "description": "Deinterlace all selected movie sources",
+            "idname": "sequencer.deinterlace_selected_movies",
+            "label": "Deinterlace Movies",
+            "module": "sequencer",
+            "name": "deinterlace_selected_movies"
+          },
+          "routed": true,
+          "rust_native_available": false,
+          "status": "UNSUPPORTED"
+        },
+        "filtered": [
+          "d9a93af9a94d19a92039a93359a94679a95999a96cb9a97fba7a9eda7ab1fa7a441a7a573a7a2a5a7a3d7a7a509a7a639b7bb9bb7bccdb7b9ffb7bb21b7b453b7b585b7b2b7b7b3e7cbc949cbca7bcbcbadcbccdfcbca01cbcb33cbc465cbc595dbd6f7dbd829dbd95bdbda8ddbdbbfdbdce1dbda13dbdb43e7e4a5e7e5d7e7e709e7e83be7e96de7ea9fe7ebc1e7ecf1f3f253f3f385f3f4b7f3f5e9f3f71bf3f84df3f97ff3faa00100920101c40102f601042801055a01068c0107be0108e",
+          "edb45b0db42e2db4414db4546db4678db47aadb48dcdb4a0ce85bfee85520e85252e85384e854b6e855e8e8571ae8584af46dacf46adef46400f46532f46264f46396f464c8f465f9047b5b047c8d0479bf047ae10474130475450472770473a7188909188a3b188b6d188c9f1889c1188af31884251885552896b72897e928991b289a4d289b7f289ca12899d3289b0334a46534a59734a6c934a7fb34a92d34aa5f34ab8134acb141b2a341b3d541b50741b63941b76b41b89d41b9cf41baf",
+          "01bf3c21bf4f41bf6261bf7581bf88a1bf9bc1bfaee1bfc1e2906002903322904642905962906c82907fa29092c290a5c351bbe3514e03516123513443514763515a83516da35180a452d6c452a9e452bc04524f24526244523564524884525b8593b1a593c4c593d7e593aa0593bd25935045936365933666948c86949fa694b2c694c5e694d80694ab2694be46945147556767557a87558da755a0c755b3e755c60755d92755ac28264b48265e682671882684a82697c826aae826bd0826d0"
+        ],
+        "final": [
+          {
+            "channel": 2,
+            "frame_end": 4,
+            "frame_start": 1,
+            "kind": "COLOR",
+            "name": "Color",
+            "selected": false,
+            "use_deinterlace": null
+          },
+          {
+            "channel": 1,
+            "frame_end": 4,
+            "frame_start": 1,
+            "kind": "MOVIE",
+            "movie": {
+              "fps": 24.0,
+              "height": 8,
+              "source_frames": 3,
+              "width": 8
+            },
+            "name": "Pattern",
+            "selected": true,
+            "use_deinterlace": true
+          },
+          {
+            "channel": 3,
+            "frame_end": 4,
+            "frame_start": 1,
+            "kind": "MOVIE",
+            "movie": {
+              "fps": 24.0,
+              "height": 8,
+              "source_frames": 3,
+              "width": 8
+            },
+            "name": "Second",
+            "selected": false,
+            "use_deinterlace": false
+          }
+        ],
+        "id": "single_selected",
+        "initial": [
+          {
+            "channel": 2,
+            "frame_end": 4,
+            "frame_start": 1,
+            "kind": "COLOR",
+            "name": "Color",
+            "selected": false,
+            "use_deinterlace": null
+          },
+          {
+            "channel": 1,
+            "frame_end": 4,
+            "frame_start": 1,
+            "kind": "MOVIE",
+            "movie": {
+              "fps": 24.0,
+              "height": 8,
+              "source_frames": 3,
+              "width": 8
+            },
+            "name": "Pattern",
+            "selected": true,
+            "use_deinterlace": false
+          },
+          {
+            "channel": 3,
+            "frame_end": 4,
+            "frame_start": 1,
+            "kind": "MOVIE",
+            "movie": {
+              "fps": 24.0,
+              "height": 8,
+              "source_frames": 3,
+              "width": 8
+            },
+            "name": "Second",
+            "selected": false,
+            "use_deinterlace": false
+          }
+        ],
+        "original": [
+          "d9b903f9b91619b92939b93c59b94f79b96299b975b9b988ba7adeda7af1fa7a041a7a173a7a2a5a7a3d7a7a509a7a639b3bb9bb3bccdb3bdffb3bf21b3b053b3b185b3b2b7b3b3e7cfc949cfca7bcfcbadcfccdfcfce01cfcf33cfc065cfc195dbd6f7dbd829dbd95bdbda8ddbdbbfdbdce1dbde13dbdf43e7e4a5e7e5d7e7e709e7e83be7e96de7ea9fe7ebc1e7ecf1f3f253f3f385f3f4b7f3f5e9f3f71bf3f84df3f97ff3faa00000020001340002660003980004ca0005fc00072e00085",
+          "edc4240dc4372dc44a4dc45d6dc4708dc483adc496cdc4a9ce85ffee85120e85252e85384e854b6e855e8e8571ae8584af46dacf46edef46000f46132f46264f46396f464c8f465f9007b5b007c8d007dbf007ee10070130071450072770073a71c89091c8a3b1c8b6d1c8c9f1c8dc11c8ef31c80251c81552896b72897e928991b289a4d289b7f289ca1289dd3289f0334a46534a59734a6c934a7fb34a92d34aa5f34ab8134acb140b21340b34540b47740b5a940b6db40b80d40b93f40ba6",
+          "01cf4521cf5841cf6b61cf7e81cf91a1cfa4c1cfb7e1cfcae2902002903322904642905962906c82907fa29092c290a5c351fbe3510e03512123513443514763515a83516da35180a412d6c412e9e412fc04120f24122244123564124884125b85d3b1a5d3c4c5d3d7e5d3ea05d3fd25d31045d32365d33666948c86949fa694b2c694c5e694d80694eb2694fe46941147556767557a87558da755a0c755b3e755c60755d92755ec28164248165568166888167ba8168ec816a1e816b40816c7"
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"changed_movies\": 1,\n  \"op\": \"sequencer.deinterlace_selected_movies\",\n  \"status\": \"FINISHED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "changed_movies": 1,
+            "op": "sequencer.deinterlace_selected_movies",
+            "status": "FINISHED"
+          }
+        },
+        "second": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": false,\n  \"changed_movies\": 0,\n  \"op\": \"sequencer.deinterlace_selected_movies\",\n  \"status\": \"FINISHED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": false,
+            "changed_movies": 0,
+            "op": "sequencer.deinterlace_selected_movies",
+            "status": "FINISHED"
+          }
+        },
+        "second_unchanged": true,
+        "undo": true
+      },
+      "route_verified": false,
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Uncompressed silent BGR24 bottom-up AVI only; interactive movie_strip_add crashed headless (not retried) so add equivalence not tested; no compositing/color-management/retiming/codec claims"
+    },
+    {
+      "id": "all_selected_padded",
+      "functionality": "sequencer.deinterlace_selected_movies and native AVI decoder",
+      "input": {
+        "id": "all_selected_padded",
+        "filepath": "tests/w2_movie_native_ax9zta5q/all_selected_padded.avi",
+        "width": 5,
+        "height": 6,
+        "frames": 2,
+        "fps": 24,
+        "selection": "ALL"
+      },
+      "seed": null,
+      "comparison": "Exact movie metadata from actual RNA new_movie; Blender rendered PNG RGB bytes (silent raw source); actual selected deinterlace op, native MCP undo/redo",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "all_selected_padded",
+        "initial": [
+          {
+            "name": "Color",
+            "kind": "COLOR",
+            "channel": 2,
+            "frame_start": 1,
+            "frame_end": 3,
+            "selected": true,
+            "use_deinterlace": null
+          },
+          {
+            "name": "Pattern",
+            "kind": "MOVIE",
+            "channel": 1,
+            "frame_start": 1,
+            "frame_end": 3,
+            "selected": true,
+            "use_deinterlace": false,
+            "movie": {
+              "width": 5,
+              "height": 6,
+              "fps": 24.0,
+              "source_frames": 2
+            }
+          },
+          {
+            "name": "Second",
+            "kind": "MOVIE",
+            "channel": 3,
+            "frame_start": 1,
+            "frame_end": 3,
+            "selected": true,
+            "use_deinterlace": false,
+            "movie": {
+              "width": 5,
+              "height": 6,
+              "fps": 24.0,
+              "source_frames": 2
+            }
+          }
+        ],
+        "final": [
+          {
+            "name": "Color",
+            "kind": "COLOR",
+            "channel": 2,
+            "frame_start": 1,
+            "frame_end": 3,
+            "selected": true,
+            "use_deinterlace": null
+          },
+          {
+            "name": "Pattern",
+            "kind": "MOVIE",
+            "channel": 1,
+            "frame_start": 1,
+            "frame_end": 3,
+            "selected": true,
+            "use_deinterlace": true,
+            "movie": {
+              "width": 5,
+              "height": 6,
+              "fps": 24.0,
+              "source_frames": 2
+            }
+          },
+          {
+            "name": "Second",
+            "kind": "MOVIE",
+            "channel": 3,
+            "frame_start": 1,
+            "frame_end": 3,
+            "selected": true,
+            "use_deinterlace": true,
+            "movie": {
+              "width": 5,
+              "height": 6,
+              "fps": 24.0,
+              "source_frames": 2
+            }
+          }
+        ],
+        "original": [
+          "9b3bb9bb3bccdb3bdffb3bf21b3b057cfc949cfca7bcfcbadcfccdfcfce05dbd6f7dbd829dbd95bdbda8ddbdbb3e7e4a5e7e5d7e7e709e7e83be7e961f3f253f3f385f3f4b7f3f5e9f3f7100000020001340002660003980004c",
+          "af46dacf46edef46000f46132f46269007b5b007c8d007dbf007ee10070171c89091c8a3b1c8b6d1c8c9f1c8dc52896b72897e928991b289a4d289b7334a46534a59734a6c934a7fb34a92140b21340b34540b47740b5a940b6d"
+        ],
+        "filtered": [
+          "9b6bb0bb6bc3db6bd6fb6be91b6b3c7cbc949cbca7bcbcbadcbccdfcbca05dbd6f7dbd829dbd95bdbda8ddbdbb3e7e4a5e7e5d7e7e709e7e83be7e961f3f253f3f385f3f4b7f3f5e9f3f7100100920101c40102f601042801055",
+          "af36d1cf36e4ef36370f364a2f361d9047b5b047c8d0479bf047ae1047417188909188a3b188b6d188c9f1889c52896b72897e928991b289a4d289b7334a46534a59734a6c934a7fb34a92141b2a341b3d541b50741b63941b76"
+        ],
+        "status": [
+          "FINISHED"
+        ],
+        "second_status": [
+          "FINISHED"
+        ],
+        "second_unchanged": true
+      },
+      "rust": {
+        "add_description": {
+          "operator": {
+            "description": "Add a movie strip to the sequencer",
+            "idname": "sequencer.movie_strip_add",
+            "label": "Add Movie Strip",
+            "module": "sequencer",
+            "name": "movie_strip_add"
+          },
+          "routed": true,
+          "rust_native_available": false,
+          "status": "UNSUPPORTED"
+        },
+        "description": {
+          "operator": {
+            "description": "Deinterlace all selected movie sources",
+            "idname": "sequencer.deinterlace_selected_movies",
+            "label": "Deinterlace Movies",
+            "module": "sequencer",
+            "name": "deinterlace_selected_movies"
+          },
+          "routed": true,
+          "rust_native_available": false,
+          "status": "UNSUPPORTED"
+        },
+        "filtered": [
+          "9b6bb0bb6bc3db6bd6fb6be91b6b3c7cbc949cbca7bcbcbadcbccdfcbca05dbd6f7dbd829dbd95bdbda8ddbdbb3e7e4a5e7e5d7e7e709e7e83be7e961f3f253f3f385f3f4b7f3f5e9f3f7100100920101c40102f601042801055",
+          "af36d1cf36e4ef36370f364a2f361d9047b5b047c8d0479bf047ae1047417188909188a3b188b6d188c9f1889c52896b72897e928991b289a4d289b7334a46534a59734a6c934a7fb34a92141b2a341b3d541b50741b63941b76"
+        ],
+        "final": [
+          {
+            "channel": 2,
+            "frame_end": 3,
+            "frame_start": 1,
+            "kind": "COLOR",
+            "name": "Color",
+            "selected": true,
+            "use_deinterlace": null
+          },
+          {
+            "channel": 1,
+            "frame_end": 3,
+            "frame_start": 1,
+            "kind": "MOVIE",
+            "movie": {
+              "fps": 24.0,
+              "height": 6,
+              "source_frames": 2,
+              "width": 5
+            },
+            "name": "Pattern",
+            "selected": true,
+            "use_deinterlace": true
+          },
+          {
+            "channel": 3,
+            "frame_end": 3,
+            "frame_start": 1,
+            "kind": "MOVIE",
+            "movie": {
+              "fps": 24.0,
+              "height": 6,
+              "source_frames": 2,
+              "width": 5
+            },
+            "name": "Second",
+            "selected": true,
+            "use_deinterlace": true
+          }
+        ],
+        "id": "all_selected_padded",
+        "initial": [
+          {
+            "channel": 2,
+            "frame_end": 3,
+            "frame_start": 1,
+            "kind": "COLOR",
+            "name": "Color",
+            "selected": true,
+            "use_deinterlace": null
+          },
+          {
+            "channel": 1,
+            "frame_end": 3,
+            "frame_start": 1,
+            "kind": "MOVIE",
+            "movie": {
+              "fps": 24.0,
+              "height": 6,
+              "source_frames": 2,
+              "width": 5
+            },
+            "name": "Pattern",
+            "selected": true,
+            "use_deinterlace": false
+          },
+          {
+            "channel": 3,
+            "frame_end": 3,
+            "frame_start": 1,
+            "kind": "MOVIE",
+            "movie": {
+              "fps": 24.0,
+              "height": 6,
+              "source_frames": 2,
+              "width": 5
+            },
+            "name": "Second",
+            "selected": true,
+            "use_deinterlace": false
+          }
+        ],
+        "original": [
+          "9b3bb9bb3bccdb3bdffb3bf21b3b057cfc949cfca7bcfcbadcfccdfcfce05dbd6f7dbd829dbd95bdbda8ddbdbb3e7e4a5e7e5d7e7e709e7e83be7e961f3f253f3f385f3f4b7f3f5e9f3f7100000020001340002660003980004c",
+          "af46dacf46edef46000f46132f46269007b5b007c8d007dbf007ee10070171c89091c8a3b1c8b6d1c8c9f1c8dc52896b72897e928991b289a4d289b7334a46534a59734a6c934a7fb34a92140b21340b34540b47740b5a940b6d"
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"changed_movies\": 2,\n  \"op\": \"sequencer.deinterlace_selected_movies\",\n  \"status\": \"FINISHED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "changed_movies": 2,
+            "op": "sequencer.deinterlace_selected_movies",
+            "status": "FINISHED"
+          }
+        },
+        "second": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": false,\n  \"changed_movies\": 0,\n  \"op\": \"sequencer.deinterlace_selected_movies\",\n  \"status\": \"FINISHED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": false,
+            "changed_movies": 0,
+            "op": "sequencer.deinterlace_selected_movies",
+            "status": "FINISHED"
+          }
+        },
+        "second_unchanged": true,
+        "undo": true
+      },
+      "route_verified": false,
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Uncompressed silent BGR24 bottom-up AVI only; interactive movie_strip_add crashed headless (not retried) so add equivalence not tested; no compositing/color-management/retiming/codec claims"
+    },
+    {
+      "id": "none_selected",
+      "functionality": "sequencer.deinterlace_selected_movies and native AVI decoder",
+      "input": {
+        "id": "none_selected",
+        "filepath": "tests/w2_movie_native_ax9zta5q/none_selected.avi",
+        "width": 7,
+        "height": 5,
+        "frames": 3,
+        "fps": 24,
+        "selection": "NONE"
+      },
+      "seed": null,
+      "comparison": "Exact movie metadata from actual RNA new_movie; Blender rendered PNG RGB bytes (silent raw source); actual selected deinterlace op, native MCP undo/redo",
+      "status": "EXACT_MATCH",
+      "blender": {
+        "id": "none_selected",
+        "initial": [
+          {
+            "name": "Color",
+            "kind": "COLOR",
+            "channel": 2,
+            "frame_start": 1,
+            "frame_end": 4,
+            "selected": false,
+            "use_deinterlace": null
+          },
+          {
+            "name": "Pattern",
+            "kind": "MOVIE",
+            "channel": 1,
+            "frame_start": 1,
+            "frame_end": 4,
+            "selected": false,
+            "use_deinterlace": false,
+            "movie": {
+              "width": 7,
+              "height": 5,
+              "fps": 24.0,
+              "source_frames": 3
+            }
+          },
+          {
+            "name": "Second",
+            "kind": "MOVIE",
+            "channel": 3,
+            "frame_start": 1,
+            "frame_end": 4,
+            "selected": false,
+            "use_deinterlace": false,
+            "movie": {
+              "width": 7,
+              "height": 5,
+              "fps": 24.0,
+              "source_frames": 3
+            }
+          }
+        ],
+        "final": [
+          {
+            "name": "Color",
+            "kind": "COLOR",
+            "channel": 2,
+            "frame_start": 1,
+            "frame_end": 4,
+            "selected": false,
+            "use_deinterlace": null
+          },
+          {
+            "name": "Pattern",
+            "kind": "MOVIE",
+            "channel": 1,
+            "frame_start": 1,
+            "frame_end": 4,
+            "selected": false,
+            "use_deinterlace": false,
+            "movie": {
+              "width": 7,
+              "height": 5,
+              "fps": 24.0,
+              "source_frames": 3
+            }
+          },
+          {
+            "name": "Second",
+            "kind": "MOVIE",
+            "channel": 3,
+            "frame_start": 1,
+            "frame_end": 4,
+            "selected": false,
+            "use_deinterlace": false,
+            "movie": {
+              "width": 7,
+              "height": 5,
+              "fps": 24.0,
+              "source_frames": 3
+            }
+          }
+        ],
+        "original": [
+          "7cfc949cfca7bcfcbadcfccdfcfce01cfcf33cfc065dbd6f7dbd829dbd95bdbda8ddbdbbfdbdce1dbde13e7e4a5e7e5d7e7e709e7e83be7e96de7ea9fe7ebc1f3f253f3f385f3f4b7f3f5e9f3f71bf3f84df3f9700000020001340002660003980004ca0005fc00072",
+          "9007b5b007c8d007dbf007ee10070130071450072771c89091c8a3b1c8b6d1c8c9f1c8dc11c8ef31c80252896b72897e928991b289a4d289b7f289ca1289dd334a46534a59734a6c934a7fb34a92d34aa5f34ab8140b21340b34540b47740b5a940b6db40b80d40b93",
+          "a412d6c412e9e412fc04120f24122244123564124885d3b1a5d3c4c5d3d7e5d3ea05d3fd25d31045d32366948c86949fa694b2c694c5e694d80694eb2694fe47556767557a87558da755a0c755b3e755c60755d928164248165568166888167ba8168ec816a1e816b4"
+        ],
+        "filtered": [
+          "7cfc949cfca7bcfcbadcfccdfcfce01cfcf33cfc065dbd6f7dbd829dbd95bdbda8ddbdbbfdbdce1dbde13e7e4a5e7e5d7e7e709e7e83be7e96de7ea9fe7ebc1f3f253f3f385f3f4b7f3f5e9f3f71bf3f84df3f9700000020001340002660003980004ca0005fc00072",
+          "9007b5b007c8d007dbf007ee10070130071450072771c89091c8a3b1c8b6d1c8c9f1c8dc11c8ef31c80252896b72897e928991b289a4d289b7f289ca1289dd334a46534a59734a6c934a7fb34a92d34aa5f34ab8140b21340b34540b47740b5a940b6db40b80d40b93",
+          "a412d6c412e9e412fc04120f24122244123564124885d3b1a5d3c4c5d3d7e5d3ea05d3fd25d31045d32366948c86949fa694b2c694c5e694d80694eb2694fe47556767557a87558da755a0c755b3e755c60755d928164248165568166888167ba8168ec816a1e816b4"
+        ],
+        "status": [
+          "FINISHED"
+        ],
+        "second_status": [
+          "FINISHED"
+        ],
+        "second_unchanged": true
+      },
+      "rust": {
+        "add_description": {
+          "operator": {
+            "description": "Add a movie strip to the sequencer",
+            "idname": "sequencer.movie_strip_add",
+            "label": "Add Movie Strip",
+            "module": "sequencer",
+            "name": "movie_strip_add"
+          },
+          "routed": true,
+          "rust_native_available": false,
+          "status": "UNSUPPORTED"
+        },
+        "description": {
+          "operator": {
+            "description": "Deinterlace all selected movie sources",
+            "idname": "sequencer.deinterlace_selected_movies",
+            "label": "Deinterlace Movies",
+            "module": "sequencer",
+            "name": "deinterlace_selected_movies"
+          },
+          "routed": true,
+          "rust_native_available": false,
+          "status": "UNSUPPORTED"
+        },
+        "filtered": [
+          "7cfc949cfca7bcfcbadcfccdfcfce01cfcf33cfc065dbd6f7dbd829dbd95bdbda8ddbdbbfdbdce1dbde13e7e4a5e7e5d7e7e709e7e83be7e96de7ea9fe7ebc1f3f253f3f385f3f4b7f3f5e9f3f71bf3f84df3f9700000020001340002660003980004ca0005fc00072",
+          "9007b5b007c8d007dbf007ee10070130071450072771c89091c8a3b1c8b6d1c8c9f1c8dc11c8ef31c80252896b72897e928991b289a4d289b7f289ca1289dd334a46534a59734a6c934a7fb34a92d34aa5f34ab8140b21340b34540b47740b5a940b6db40b80d40b93",
+          "a412d6c412e9e412fc04120f24122244123564124885d3b1a5d3c4c5d3d7e5d3ea05d3fd25d31045d32366948c86949fa694b2c694c5e694d80694eb2694fe47556767557a87558da755a0c755b3e755c60755d928164248165568166888167ba8168ec816a1e816b4"
+        ],
+        "final": [
+          {
+            "channel": 2,
+            "frame_end": 4,
+            "frame_start": 1,
+            "kind": "COLOR",
+            "name": "Color",
+            "selected": false,
+            "use_deinterlace": null
+          },
+          {
+            "channel": 1,
+            "frame_end": 4,
+            "frame_start": 1,
+            "kind": "MOVIE",
+            "movie": {
+              "fps": 24.0,
+              "height": 5,
+              "source_frames": 3,
+              "width": 7
+            },
+            "name": "Pattern",
+            "selected": false,
+            "use_deinterlace": false
+          },
+          {
+            "channel": 3,
+            "frame_end": 4,
+            "frame_start": 1,
+            "kind": "MOVIE",
+            "movie": {
+              "fps": 24.0,
+              "height": 5,
+              "source_frames": 3,
+              "width": 7
+            },
+            "name": "Second",
+            "selected": false,
+            "use_deinterlace": false
+          }
+        ],
+        "id": "none_selected",
+        "initial": [
+          {
+            "channel": 2,
+            "frame_end": 4,
+            "frame_start": 1,
+            "kind": "COLOR",
+            "name": "Color",
+            "selected": false,
+            "use_deinterlace": null
+          },
+          {
+            "channel": 1,
+            "frame_end": 4,
+            "frame_start": 1,
+            "kind": "MOVIE",
+            "movie": {
+              "fps": 24.0,
+              "height": 5,
+              "source_frames": 3,
+              "width": 7
+            },
+            "name": "Pattern",
+            "selected": false,
+            "use_deinterlace": false
+          },
+          {
+            "channel": 3,
+            "frame_end": 4,
+            "frame_start": 1,
+            "kind": "MOVIE",
+            "movie": {
+              "fps": 24.0,
+              "height": 5,
+              "source_frames": 3,
+              "width": 7
+            },
+            "name": "Second",
+            "selected": false,
+            "use_deinterlace": false
+          }
+        ],
+        "original": [
+          "7cfc949cfca7bcfcbadcfccdfcfce01cfcf33cfc065dbd6f7dbd829dbd95bdbda8ddbdbbfdbdce1dbde13e7e4a5e7e5d7e7e709e7e83be7e96de7ea9fe7ebc1f3f253f3f385f3f4b7f3f5e9f3f71bf3f84df3f9700000020001340002660003980004ca0005fc00072",
+          "9007b5b007c8d007dbf007ee10070130071450072771c89091c8a3b1c8b6d1c8c9f1c8dc11c8ef31c80252896b72897e928991b289a4d289b7f289ca1289dd334a46534a59734a6c934a7fb34a92d34aa5f34ab8140b21340b34540b47740b5a940b6db40b80d40b93",
+          "a412d6c412e9e412fc04120f24122244123564124885d3b1a5d3c4c5d3d7e5d3ea05d3fd25d31045d32366948c86949fa694b2c694c5e694d80694eb2694fe47556767557a87558da755a0c755b3e755c60755d928164248165568166888167ba8168ec816a1e816b4"
+        ],
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": false,\n  \"changed_movies\": 0,\n  \"op\": \"sequencer.deinterlace_selected_movies\",\n  \"status\": \"FINISHED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": false,
+            "changed_movies": 0,
+            "op": "sequencer.deinterlace_selected_movies",
+            "status": "FINISHED"
+          }
+        },
+        "second": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": false,\n  \"changed_movies\": 0,\n  \"op\": \"sequencer.deinterlace_selected_movies\",\n  \"status\": \"FINISHED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": false,
+            "changed_movies": 0,
+            "op": "sequencer.deinterlace_selected_movies",
+            "status": "FINISHED"
+          }
+        },
+        "second_unchanged": true,
+        "undo": true
+      },
+      "route_verified": false,
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "limits": "Uncompressed silent BGR24 bottom-up AVI only; interactive movie_strip_add crashed headless (not retried) so add equivalence not tested; no compositing/color-management/retiming/codec claims"
+    }
+  ],
+  "canonical_path_negative": {
+    "passed": true,
+    "kind": "junction",
+    "response": {
+      "reply": {
+        "content": [
+          {
+            "text": "ERROR: InvalidInput: Canonical movie path escapes workspace or is not regular file",
+            "type": "text"
+          }
+        ],
+        "isError": true
+      },
+      "unchanged": true
+    }
+  },
+  "native_binary_sha256": "5f23a42080a5aa28182de35be7904b74dc5e7f9451008f03093c1c8e391f81ff"
+}

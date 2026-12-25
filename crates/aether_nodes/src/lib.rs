@@ -18,6 +18,8 @@ mod w2_ngon;
 mod w2_functions;
 #[path = "codex_w2/math.rs"]
 mod w2_math;
+#[path = "codex_w2/dynamics.rs"]
+mod w2_dynamics;
 #[path = "codex_w2/lists.rs"]
 mod w2_lists;
 pub mod catalog_extra;
@@ -34,7 +36,7 @@ mod attributes;
 mod sampling;
 pub mod wave86;
 pub mod zones;
-pub use catalog::{eval_blender_node, CatalogValue,ListElementKind};
+pub use catalog::{eval_blender_node, CatalogValue,ListElementKind,MenuItem};
 pub use fields::{instance_on_points, run_simulation_zone, FieldExpr};
 
 use aether_bmesh::BMesh;

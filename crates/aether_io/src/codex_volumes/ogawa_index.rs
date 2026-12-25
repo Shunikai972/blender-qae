@@ -176,3 +176,39 @@ impl<'a> OgawaObject<'a>{
         }))
     }
 }
+
+#[derive(Clone,Debug,PartialEq)]
+pub struct OgawaFaceSetSample{pub faces:Vec<i32>,pub exclusive:bool,pub bounds:Option<[f64;6]>}
+impl<'a> OgawaObject<'a>{
+    pub fn face_set_sample(&self,index:usize)->Res<Option<OgawaFaceSetSample>>{
+        if !self.metadata.contains("schema=AbcGeom_FaceSet_v1"){return Ok(None)}
+        let p=self.geom_param("/.faceset/.faces",index)?.ok_or_else(err)?;
+        let OgawaValues::I32(faces)=p.values else{return Err(err())};
+        if p.extent!=1||p.indices.is_some()||faces.iter().any(|&x|x<0)||faces.windows(2).any(|x|x[0]>=x[1]){return Err(err())}
+        let exclusive=match self.geom_param("/.faceset/.facesExclusive",index)?{
+            None=>false,Some(OgawaParam{values:OgawaValues::U32(v),extent:1,..}) if v==[0]=>false,
+            Some(OgawaParam{values:OgawaValues::U32(v),extent:1,..}) if v==[1]=>true,_=>return Err(err())
+        };
+        let bounds=match self.geom_param("/.faceset/.selfBnds",index)?{
+            None=>None,Some(OgawaParam{values:OgawaValues::F64(v),extent:6,..})=>Some(v.try_into().map_err(|_|err())?),_=>return Err(err())
+        };
+        Ok(Some(OgawaFaceSetSample{faces,exclusive,bounds}))
+    }
+}
+impl<'a> OgawaIndex<'a>{
+    /// Direct FaceSet children of a polygon mesh or SubD cage, index bounds checked.
+    pub fn face_sets_sample(&self,path:&str,index:usize)->Res<BTreeMap<String,OgawaFaceSetSample>>{
+        let mesh=self.objects.iter().find(|x|x.path==path).ok_or_else(err)?;
+        let p=mesh.geom_param("/.geom/.faceCounts",index)?.ok_or_else(err)?;
+        let OgawaValues::I32(faces)=p.values else{return Err(err())};let count=faces.len();
+        let prefix=format!("{path}/");let mut out=BTreeMap::new();
+        for obj in &self.objects{
+            let Some(name)=obj.path.strip_prefix(&prefix)else{continue};if name.contains('/'){continue}
+            if let Some(v)=obj.face_set_sample(index)?{if v.faces.iter().any(|&i|i as usize>=count)||out.insert(name.to_owned(),v).is_some(){return Err(err())}}
+        }
+        let mut seen=BTreeMap::<i32,bool>::new();
+        for v in out.values(){for &f in &v.faces{if let Some(old)=seen.insert(f,v.exclusive){if old||v.exclusive{return Err(err())}}}}
+        Ok(out)
+    }
+}
+

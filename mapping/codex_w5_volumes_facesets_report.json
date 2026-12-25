@@ -1,0 +1,107 @@
+{
+  "reference": "Blender 5.2.2 d13f752e3b9c + SDK",
+  "cases": [
+    {
+      "id": "reference_Ruby",
+      "status": "EXACT_MATCH",
+      "sdk": [
+        0.0
+      ],
+      "native": [
+        0
+      ]
+    },
+    {
+      "id": "native_Ruby0",
+      "status": "EXACT_MATCH",
+      "sdk": [
+        0.0
+      ],
+      "native": [
+        0
+      ]
+    },
+    {
+      "id": "native_Ruby1",
+      "status": "EXACT_MATCH",
+      "sdk": [
+        1.0
+      ],
+      "native": [
+        1
+      ]
+    },
+    {
+      "id": "exclusive_Ruby",
+      "status": "EXACT_MATCH",
+      "sdk": [
+        1.0
+      ]
+    },
+    {
+      "id": "reference_Azure",
+      "status": "EXACT_MATCH",
+      "sdk": [
+        1.0
+      ],
+      "native": [
+        1
+      ]
+    },
+    {
+      "id": "native_Azure0",
+      "status": "EXACT_MATCH",
+      "sdk": [
+        1.0
+      ],
+      "native": [
+        1
+      ]
+    },
+    {
+      "id": "native_Azure1",
+      "status": "EXACT_MATCH",
+      "sdk": [
+        0.0
+      ],
+      "native": [
+        0
+      ]
+    },
+    {
+      "id": "exclusive_Azure",
+      "status": "EXACT_MATCH",
+      "sdk": [
+        1.0
+      ]
+    },
+    {
+      "id": "Blender_frame1_membership",
+      "status": "EXACT_MATCH",
+      "actual": [
+        "Ruby",
+        "Azure"
+      ],
+      "expected": [
+        "Ruby",
+        "Azure"
+      ]
+    },
+    {
+      "id": "Blender_frame2_membership",
+      "status": "PARTIAL",
+      "actual": [
+        "Ruby",
+        "Azure"
+      ],
+      "expected": [
+        "Azure",
+        "Ruby"
+      ],
+      "note": "Animated faceset topology-preserving import may not refresh material slots, record divergence."
+    }
+  ],
+  "passed": 9,
+  "partial": 1,
+  "failed": 0
+}

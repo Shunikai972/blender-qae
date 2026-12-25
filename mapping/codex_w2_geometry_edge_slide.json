@@ -1,0 +1,439 @@
+{
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "duration_seconds": 398.844000000041,
+  "cases": {
+    "proportional_positive": {
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "native": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.5,
+          0.0,
+          0.0
+        ],
+        [
+          3.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.5,
+          1.0,
+          0.0
+        ],
+        [
+          3.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          2.0,
+          0.0
+        ],
+        [
+          1.5,
+          2.0,
+          0.0
+        ],
+        [
+          3.0,
+          2.0,
+          0.0
+        ]
+      ],
+      "blender": {
+        "ret": [
+          "FINISHED"
+        ],
+        "vertices": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.5,
+            0.0,
+            0.0
+          ],
+          [
+            3.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            1.5,
+            1.0,
+            0.0
+          ],
+          [
+            3.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            2.0,
+            0.0
+          ],
+          [
+            1.5,
+            2.0,
+            0.0
+          ],
+          [
+            3.0,
+            2.0,
+            0.0
+          ]
+        ],
+        "value": 0.25,
+        "even": false,
+        "flipped": false
+      },
+      "limitations": "Explicit rail context matches this actual modal operator numeric replay; arbitrary projected mouse rail selection unverified."
+    },
+    "proportional_negative": {
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "native": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.5,
+          0.0,
+          0.0
+        ],
+        [
+          3.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.5,
+          1.0,
+          0.0
+        ],
+        [
+          3.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          2.0,
+          0.0
+        ],
+        [
+          0.5,
+          2.0,
+          0.0
+        ],
+        [
+          3.0,
+          2.0,
+          0.0
+        ]
+      ],
+      "blender": {
+        "ret": [
+          "FINISHED"
+        ],
+        "vertices": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            0.0,
+            0.0
+          ],
+          [
+            3.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.5,
+            1.0,
+            0.0
+          ],
+          [
+            3.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            2.0,
+            0.0
+          ],
+          [
+            0.5,
+            2.0,
+            0.0
+          ],
+          [
+            3.0,
+            2.0,
+            0.0
+          ]
+        ],
+        "value": -0.5,
+        "even": false,
+        "flipped": false
+      },
+      "limitations": "Explicit rail context matches this actual modal operator numeric replay; arbitrary projected mouse rail selection unverified."
+    },
+    "even_positive": {
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "native": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.875,
+          0.0,
+          0.0
+        ],
+        [
+          3.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.875,
+          1.0,
+          0.0
+        ],
+        [
+          3.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          2.0,
+          0.0
+        ],
+        [
+          1.875,
+          2.0,
+          0.0
+        ],
+        [
+          3.0,
+          2.0,
+          0.0
+        ]
+      ],
+      "blender": {
+        "ret": [
+          "FINISHED"
+        ],
+        "vertices": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.875,
+            0.0,
+            0.0
+          ],
+          [
+            3.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            1.875,
+            1.0,
+            0.0
+          ],
+          [
+            3.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            2.0,
+            0.0
+          ],
+          [
+            1.875,
+            2.0,
+            0.0
+          ],
+          [
+            3.0,
+            2.0,
+            0.0
+          ]
+        ],
+        "value": 0.25,
+        "even": true,
+        "flipped": false
+      },
+      "limitations": "Explicit rail context matches this actual modal operator numeric replay; arbitrary projected mouse rail selection unverified."
+    },
+    "even_flipped": {
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "native": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.875,
+          0.0,
+          0.0
+        ],
+        [
+          3.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.875,
+          1.0,
+          0.0
+        ],
+        [
+          3.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          2.0,
+          0.0
+        ],
+        [
+          1.875,
+          2.0,
+          0.0
+        ],
+        [
+          3.0,
+          2.0,
+          0.0
+        ]
+      ],
+      "blender": {
+        "ret": [
+          "FINISHED"
+        ],
+        "vertices": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.875,
+            0.0,
+            0.0
+          ],
+          [
+            3.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            1.875,
+            1.0,
+            0.0
+          ],
+          [
+            3.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            2.0,
+            0.0
+          ],
+          [
+            1.875,
+            2.0,
+            0.0
+          ],
+          [
+            3.0,
+            2.0,
+            0.0
+          ]
+        ],
+        "value": 0.25,
+        "even": true,
+        "flipped": true
+      },
+      "limitations": "Explicit rail context matches this actual modal operator numeric replay; arbitrary projected mouse rail selection unverified."
+    }
+  }
+}

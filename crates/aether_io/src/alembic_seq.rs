@@ -6,7 +6,7 @@
 
 #[path="codex_volumes/ogawa_index.rs"]
 mod ogawa_index;
-pub use ogawa_index::{OgawaClock,OgawaProperty,OgawaPointFrame,OgawaParam,OgawaValues,OgawaObject,OgawaIndex,OgawaXformFrame,OgawaTimeSelect,XformMatrix,inspect_ogawa};
+pub use ogawa_index::{OgawaFaceSetSample,OgawaClock,OgawaProperty,OgawaPointFrame,OgawaParam,OgawaValues,OgawaObject,OgawaIndex,OgawaXformFrame,OgawaTimeSelect,XformMatrix,inspect_ogawa};
 use aether_core::AetherError;
 use aether_geometry::{Face, Mesh};
 

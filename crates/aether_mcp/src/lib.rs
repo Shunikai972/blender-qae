@@ -52,6 +52,7 @@ pub mod ops_wave162;
 pub mod ops_wave163;
 pub mod ops_codex_advanced;
 pub mod ops_codex_w2_timeline;
+mod ops_codex_w2_movie;
 pub mod ops_codex_w2_rna;
 pub mod ops_codex_w2_selection;
 pub mod ops_codex_w2_clip;
@@ -60,6 +61,7 @@ pub mod ops_codex_w2_drop;
 pub mod ops_codex_w2_gp;
 mod ops_codex_w2_track_to;
 pub mod ops_codex_w2_slots;
+pub mod ops_codex_w2_socket_items;
 mod ops_codex_w2_boolean;
 mod ops_wave98_uv;
 mod route_index;
@@ -244,6 +246,7 @@ impl AetherEngine {
                 )).unwrap())
             }
             "scene.evaluate_frame" => ops_codex_w2_frame::execute(self, args),
+            "sequencer.movie_info" | "sequencer.movie_frame" => ops_codex_w2_timeline::movie_tool(self, name, args),
             "scene.inspect" => {
                 self.scene.refresh_spatial_semantics_checked(1e-4)?;
                 let objs: Vec<Value> = self
@@ -1223,6 +1226,7 @@ impl AetherEngine {
             }
 
             // === DISCOVERY ===
+            "node.socket_graph_configure" | "node.socket_graph_inspect" => ops_codex_w2_socket_items::tool(self, name, args),
             "animation.slotted_configure" | "animation.slotted_inspect" => ops_codex_w2_slots::tool(self, name, args),
             "gp.drawing_set" | "gp.drawing_inspect" => ops_codex_w2_gp::tool(self, name, args),
             "rna.bound_get" | "rna.bound_set_batch" => ops_codex_w2_rna::execute(self, name, args),
@@ -1426,7 +1430,7 @@ impl AetherEngine {
                         | "mesh.knife_bisect"
                         | "render.opengl"
                         | "render.render"
-                ) || ops_wave56::supports_operator(op.idname.as_str()) || ops_wave58::supports_operator(op.idname.as_str()) || ops_wave59::supports_operator(op.idname.as_str()) || ops_wave61::supports_operator(op.idname.as_str()) || ops_wave62::supports_operator(op.idname.as_str()) || ops_wave82::supports_operator(&idname) || ops_wave84::supports_operator(&idname) || ops_wave85::supports_operator(&idname) || ops_wave85::is_verified_wave96(&idname) || ops_wave85::is_verified_wave97(&idname) || ops_wave98::supports_operator(&idname) || ops_wave134::supports_operator(&idname) || ops_wave136::supports_operator(&idname) || ops_wave139::supports_operator(&idname) || ops_wave140::supports_operator(&idname) || ops_wave142::supports_operator(&idname) || ops_wave143::supports_operator(&idname) || ops_wave145::supports_operator(&idname) || ops_wave147::supports_operator(&idname) || ops_wave148::supports_operator(&idname) || ops_wave149::supports_operator(&idname) || ops_wave150::supports_operator(&idname) || ops_wave151::supports_operator(&idname) || ops_wave152::supports_operator(&idname) || ops_wave153::supports_operator(&idname) || ops_wave162::supports_operator(&idname) || ops_wave163::supports_operator(&idname) || ops_codex_advanced::supports_operator(&idname) || ops_codex_w2_timeline::supports_operator(&idname) || ops_codex_w2_clip::supports_operator(&idname) || ops_codex_w2_drop::supports_operator(&idname);
+                ) || ops_wave56::supports_operator(op.idname.as_str()) || ops_wave58::supports_operator(op.idname.as_str()) || ops_wave59::supports_operator(op.idname.as_str()) || ops_wave61::supports_operator(op.idname.as_str()) || ops_wave62::supports_operator(op.idname.as_str()) || ops_wave82::supports_operator(&idname) || ops_wave84::supports_operator(&idname) || ops_wave85::supports_operator(&idname) || ops_wave85::is_verified_wave96(&idname) || ops_wave85::is_verified_wave97(&idname) || ops_wave98::supports_operator(&idname) || ops_wave134::supports_operator(&idname) || ops_wave136::supports_operator(&idname) || ops_wave139::supports_operator(&idname) || ops_wave140::supports_operator(&idname) || ops_wave142::supports_operator(&idname) || ops_wave143::supports_operator(&idname) || ops_wave145::supports_operator(&idname) || ops_wave147::supports_operator(&idname) || ops_wave148::supports_operator(&idname) || ops_wave149::supports_operator(&idname) || ops_wave150::supports_operator(&idname) || ops_wave151::supports_operator(&idname) || ops_wave152::supports_operator(&idname) || ops_wave153::supports_operator(&idname) || ops_wave162::supports_operator(&idname) || ops_wave163::supports_operator(&idname) || ops_codex_advanced::supports_operator(&idname) || ops_codex_w2_timeline::supports_operator(&idname) || ops_codex_w2_clip::supports_operator(&idname) || ops_codex_w2_drop::supports_operator(&idname) || ops_codex_w2_gp::supports_operator(&idname) || ops_codex_w2_slots::supports_operator(&idname);
                 let extra = route_index::EXTRA;
                 let label = extra.binary_search_by_key(&idname.as_str(), |&(name, _)| name)
                     .ok().map(|i| extra[i].1);
@@ -1444,6 +1448,9 @@ impl AetherEngine {
             "operator.execute" => {
                 let idname = req_str(args, "idname")?;
                 let params = args.get("params").cloned().unwrap_or_else(|| json!({}));
+                if ops_codex_w2_socket_items::supports_operator(&idname) || ops_codex_w2_socket_items::explicit_history(&idname, &params) {
+                    return ops_codex_w2_socket_items::execute(self, &idname, &params);
+                }
                 if ops_codex_w2_slots::supports_operator(&idname) || ops_codex_w2_slots::explicit_history(&idname, &params) {
                     return ops_codex_w2_slots::execute(self, &idname, &params);
                 }
@@ -3750,6 +3757,8 @@ fn build_tool_specs() -> Vec<ToolSpec> {
     };
     let mut specs = vec![
         t("scene.list", "SCENE", "rust_native", "List objects in the current scene with IDs and counts.", json!({"type":"object","properties":{}})),
+        t("sequencer.movie_info", "SEQUENCER", "rust_native", "Inspect bounded native AVI MovieStrips and actual selected/deinterlace flags.", json!({"type":"object","properties":{}})),
+        t("sequencer.movie_frame", "SEQUENCER", "rust_native", "Read raw source RGB24 BOTTOM_UP bytes of a native MovieStrip at a timeline frame. Deinterlace flag honored, no color management/composite/audio.", json!({"type":"object","required":["strip","timeline_frame"],"properties":{"strip":{"type":"string"},"timeline_frame":{"type":"integer"}}})),
         t("scene.evaluate_frame", "SCENE", "rust_native", "Evaluate a request-local frame graph from explicit native transform, constraint and instance options; source scene unchanged.", json!({"type":"object","required":["frame"],"properties":{"frame":{"type":"number"},"workers":{"type":"integer","minimum":1,"maximum":4},"options":{"type":"object","properties":{"parent_inverse":{"type":"object"},"tracks":{"type":"object"},"copy_location":{"type":"object"},"collections":{"type":"object"},"root_instancers":{"type":"array","items":{"type":"integer"}}}}}})),
         t("scene.inspect", "SCENE", "rust_native", "Inspect scene objects, modifiers, evaluated bounds, and mathematically inferred semantic relations.", json!({"type":"object","properties":{}})),
         t("scene.snapshot", "SCENE", "rust_native", "Save a named in-memory scene snapshot for diff/restore.", json!({"type":"object","required":["label"],"properties":{"label":{"type":"string"}}})),
@@ -3822,6 +3831,8 @@ fn build_tool_specs() -> Vec<ToolSpec> {
         t("transaction.rollback", "TRANSACTIONS", "rust_native", "Rollback active transaction to exact snapshot state.", json!({"type":"object","properties":{}})),
         t("transaction.undo", "TRANSACTIONS", "rust_native", "Undo last committed transaction.", json!({"type":"object","properties":{}})),
         t("transaction.redo", "TRANSACTIONS", "rust_native", "Redo last undone transaction.", json!({"type":"object","properties":{}})),
+        t("node.socket_graph_configure", "NODES", "rust_native", "Create explicit bounded native catalog Graph editor with typed input schema, ordered stable item identities/ports and actual wires. Graph names isolated from legacy NodeTrees; replace required for existing graph.", ops_codex_w2_socket_items::configure_schema()),
+        t("node.socket_graph_inspect", "NODES", "rust_native", "Inspect actual native catalog graph and stable ordered dynamic socket schema.", json!({"type":"object","required":["tree"],"properties":{"tree":{"type":"string"}}})),
         t("animation.slotted_configure", "ANIMATION", "rust_native", "Create explicit native slotted actions and assign armature data/object slots by real stable scene object ID. One layer/strip, bounded keyframes, no legacy flat-action name collisions. Session undo; replace:true required for existing registry.", ops_codex_w2_slots::configure_schema()),
         t("animation.slotted_inspect", "ANIMATION", "rust_native", "Inspect native slotted action channelbags and actual armature-object assignments.", json!({"type":"object","properties":{}})),
         t("gp.drawing_set", "GREASE_PENCIL", "rust_native", "Set an explicit, typed native whole-stroke POLY drawing with guarded editor history. Only one visible unlocked layer; replace must be explicit for populated drawing.", json!({"type":"object","required":["drawing","frame","layer","materials","selected"],"properties":{"drawing":{"type":"object","required":["frame","strokes"],"properties":{"frame":{"type":"integer"},"strokes":{"type":"array","items":{"type":"object","required":["points","radii","opacities","colors","uvs","weights","cyclic","material_index"],"properties":{"points":{"type":"array","items":{"type":"array","minItems":3,"maxItems":3,"items":{"type":"number"}}},"radii":{"type":"array","items":{"type":"number"}},"opacities":{"type":"array","items":{"type":"number"}},"colors":{"type":"array","items":{"type":"array","minItems":4,"maxItems":4,"items":{"type":"number"}}},"uvs":{"type":"array","items":{"type":"number"}},"weights":{"type":"array","items":{"type":"number"}},"cyclic":{"type":"boolean"},"material_index":{"type":"integer"}}}}}},"frame":{"type":"integer"},"layer":{"type":"string"},"materials":{"type":"array","items":{"type":"string"}},"selected":{"type":"array","items":{"type":"integer"}},"replace":{"type":"boolean"}}})),

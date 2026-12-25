@@ -4301,11 +4301,11 @@
       "certainty": "Actual whole POLY stroke duplicate operation on native explicit drawing store compared to Blender; no unsupported selection/context parity claims.",
       "proof": {
         "report": "mapping/codex_w2_gp_parity_report.json",
-        "report_sha256": "7a188f94166071ef8869343813c454a9c701f13ff03f67408bfde095efecd676",
+        "report_sha256": "88286dd39c3e5e17b0aab36255bb267bc00127f0dd07bc7928d2ab26b02c62a1",
         "case_ids": [
           "duplicate_only"
         ],
-        "native_binary_sha256": "59495d0a63bbec5799ec0972eb1a323b0b1cd9e1e3ae619c95dd5b6ce1052e03"
+        "native_binary_sha256": "5f23a42080a5aa28182de35be7904b74dc5e7f9451008f03093c1c8e391f81ff"
       },
       "finding": "FORMER_EMPTY_SELECTION_COPIED_ALL_AND_NO_SELECTION_UPDATE",
       "detail": "R5 routes explicit frame context, clone selected strokes preserving attrs, deselect originals and select copies. No-op preserves history."
@@ -6163,7 +6163,7 @@
         "test": "checked_boolean_open_input_fails_without_object_or_scene_mutation",
         "file": "crates/aether_mcp/tests/codex_w2_operators.rs",
         "status": "PASS",
-        "native_binary_sha256": "59495d0a63bbec5799ec0972eb1a323b0b1cd9e1e3ae619c95dd5b6ce1052e03",
+        "native_binary_sha256": "5f23a42080a5aa28182de35be7904b74dc5e7f9451008f03093c1c8e391f81ff",
         "note": "No positive Blender operator differential; retain UNTESTED for full route parity."
       }
     },
@@ -6179,7 +6179,7 @@
         "test": "checked_boolean_open_input_fails_without_object_or_scene_mutation",
         "file": "crates/aether_mcp/tests/codex_w2_operators.rs",
         "status": "PASS",
-        "native_binary_sha256": "59495d0a63bbec5799ec0972eb1a323b0b1cd9e1e3ae619c95dd5b6ce1052e03",
+        "native_binary_sha256": "5f23a42080a5aa28182de35be7904b74dc5e7f9451008f03093c1c8e391f81ff",
         "note": "No positive Blender operator differential; retain UNTESTED for full route parity."
       }
     },
@@ -8054,7 +8054,7 @@
       "detail": "Current dispatch returns node_count only; historical wave97 test asserts count, not actual node selection. Requires selected flags for active node tree and undo.",
       "proof": {
         "report": "mapping/codex_w2_selection_parity_report.json",
-        "report_sha256": "1be5b8ea42734d506d07786e72e253069a9f65d5c9cfa42e03d280e002069d7f",
+        "report_sha256": "22298acea8bc14761afe5f43d7257d5abdffb60aeea8d3229385325bbaf7f6ad",
         "case_ids": [
           "node_select",
           "node_deselect",
@@ -8063,7 +8063,7 @@
           "node_toggle_empty",
           "node_noop"
         ],
-        "native_binary_sha256": "59495d0a63bbec5799ec0972eb1a323b0b1cd9e1e3ae619c95dd5b6ce1052e03"
+        "native_binary_sha256": "5f23a42080a5aa28182de35be7904b74dc5e7f9451008f03093c1c8e391f81ff"
       }
     },
     {
@@ -8621,13 +8621,13 @@
       "certainty": "Proven exact explicit-context mutations and native undo/reply status; untested UI contexts remain.",
       "proof": {
         "report": "mapping/codex_w2_selection_parity_report.json",
-        "report_sha256": "1be5b8ea42734d506d07786e72e253069a9f65d5c9cfa42e03d280e002069d7f",
+        "report_sha256": "22298acea8bc14761afe5f43d7257d5abdffb60aeea8d3229385325bbaf7f6ad",
         "case_ids": [
           "reveal_select",
           "reveal_without_select",
           "reveal_no_hidden"
         ],
-        "native_binary_sha256": "59495d0a63bbec5799ec0972eb1a323b0b1cd9e1e3ae619c95dd5b6ce1052e03"
+        "native_binary_sha256": "5f23a42080a5aa28182de35be7904b74dc5e7f9451008f03093c1c8e391f81ff"
       }
     },
     {
@@ -8646,13 +8646,13 @@
       "detail": "Current dispatch obtains object and returns requested hidden flag without updating actual hidden state. Verify selected/unselected visibility and undo against Blender.",
       "proof": {
         "report": "mapping/codex_w2_selection_parity_report.json",
-        "report_sha256": "1be5b8ea42734d506d07786e72e253069a9f65d5c9cfa42e03d280e002069d7f",
+        "report_sha256": "22298acea8bc14761afe5f43d7257d5abdffb60aeea8d3229385325bbaf7f6ad",
         "case_ids": [
           "hide_selected",
           "hide_unselected",
           "hide_no_selection"
         ],
-        "native_binary_sha256": "59495d0a63bbec5799ec0972eb1a323b0b1cd9e1e3ae619c95dd5b6ce1052e03"
+        "native_binary_sha256": "5f23a42080a5aa28182de35be7904b74dc5e7f9451008f03093c1c8e391f81ff"
       }
     },
     {
@@ -9329,7 +9329,7 @@
       "detail": "Current dispatch returns object_count; does not mutate object selection. Verify selected IDs under SELECT/DESELECT/INVERT/TOGGLE and hidden/active handling.",
       "proof": {
         "report": "mapping/codex_w2_selection_parity_report.json",
-        "report_sha256": "1be5b8ea42734d506d07786e72e253069a9f65d5c9cfa42e03d280e002069d7f",
+        "report_sha256": "22298acea8bc14761afe5f43d7257d5abdffb60aeea8d3229385325bbaf7f6ad",
         "case_ids": [
           "object_select",
           "object_deselect",
@@ -9339,7 +9339,7 @@
           "object_cancel_already_selected",
           "object_no_visible"
         ],
-        "native_binary_sha256": "59495d0a63bbec5799ec0972eb1a323b0b1cd9e1e3ae619c95dd5b6ce1052e03"
+        "native_binary_sha256": "5f23a42080a5aa28182de35be7904b74dc5e7f9451008f03093c1c8e391f81ff"
       }
     },
     {
@@ -13026,7 +13026,7 @@
       "detail": "Current dispatch returns strip_count/cuts only. Correct with true sequence + handle selection flags and compare RNA actions.",
       "proof": {
         "report": "mapping/codex_w2_operators_parity_report.json",
-        "report_sha256": "6661dee3198c49c21f0f93a6da53a95c5c149f49bbc073412693fdf0e683d882",
+        "report_sha256": "b971cba234a3abd20b9332e1964cd87bde55ceb2c27e6e5470203ed63e3cac3d",
         "case_ids": [
           "select_all_select",
           "select_all_deselect",
@@ -13034,7 +13034,7 @@
           "select_all_toggle",
           "select_all_toggle_empty"
         ],
-        "native_binary_sha256": "59495d0a63bbec5799ec0972eb1a323b0b1cd9e1e3ae619c95dd5b6ce1052e03"
+        "native_binary_sha256": "5f23a42080a5aa28182de35be7904b74dc5e7f9451008f03093c1c8e391f81ff"
       }
     },
     {

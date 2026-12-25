@@ -1,4 +1,4 @@
-use aether_scene::{Scene,ModifierSpec};
+use aether_scene::{Scene,ModifierSpec,join::JoinOptions};
 use aether_geometry::Mesh;
 use aether_math::Transform;
 use aether_core::MaterialId;
@@ -6,7 +6,7 @@ use serde::Deserialize;
 use serde_json::json;
 use std::io::Read;
 #[derive(Deserialize)]
-struct Job{parent_a:Transform,parent_b:Transform,active:Transform,other:Transform,active_mesh:Mesh,other_mesh:Mesh,id_mode:bool}
+struct Job{parent_a:Transform,parent_b:Transform,active:Transform,other:Transform,active_mesh:Mesh,other_mesh:Mesh,id_mode:bool,active_material_index_present:bool,other_material_index_present:bool}
 #[derive(Deserialize)]
 struct ApplyJob{mesh:Mesh,active:Transform,child:Transform}
 fn apply_example(input:&str){
@@ -38,7 +38,10 @@ fn main(){
     for (name,count) in [("Active",2),("Other",3)]{
         s.add_modifier(name,"Array",ModifierSpec::Array{count,use_relative_offset:true,relative_offset:[1.,0.,0.],use_constant_offset:false,constant_offset:[0.;3],use_merge_vertices:false,merge_threshold:0.01}).unwrap();
     }
-    s.join_objects("Active",&["Other".to_string()]).unwrap();
+    let mut options=JoinOptions::default();
+    if j.active_material_index_present{options.material_index_present.insert(a);}
+    if j.other_material_index_present{options.material_index_present.insert(b);}
+    s.join_source_meshes_with_options("Active",&["Other".to_string()],&options).unwrap();
     let a=&s.objects[&a];
     let linked=&s.objects[&l];
     if j.id_mode{assert_eq!(a.materials,vec![MaterialId(101),MaterialId(102)]);}else{assert!(a.materials.is_empty());}assert_eq!(a.materials,linked.materials);

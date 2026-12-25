@@ -31,9 +31,11 @@
         "target": 240,
         "issues": [
           "rust: opposing nearest-source normals"
-        ]
+        ],
+        "rejected_experiment": "mapping/codex_w2_geometry_torus_orientation.json",
+        "production_replay": "mapping/codex_w2_geometry_quad_r5.json"
       },
-      "remaining": "Residual quality/topology/budget disagreement; seeds verified in codex_w2_geometry_seed_probe.json"
+      "remaining": "Candidate removes 3 opposing normals and improves aspect/Hausdorff/area, but volume error increased 0.1003874 to 0.10863155. Automatic activation rejected; production remains R4. Need Pareto-safe improvement."
     },
     {
       "id": "quad.suzanne",
@@ -109,9 +111,11 @@
         "report": "mapping/codex_w2_geometry_modal_cage_detail.json",
         "case": "slide_kernel",
         "comparison": "NUMERICAL_MATCH",
-        "max_abs_error": 0.0
+        "max_abs_error": 0.0,
+        "actual_edge_slide": "mapping/codex_w2_geometry_edge_slide.json",
+        "edge_slide_cases": 4
       },
-      "remaining": "BMesh edge interpolation only, not modal playback; A6 route validation pending."
+      "remaining": "Explicit rails, proportional positive/negative, even/flip four actual transform.edge_slide exact coordinates; arbitrary viewport rail/selection preparation and vertex_slide remain pending. A6 route validation separate."
     },
     {
       "id": "bmesh.modal.knife",
@@ -540,13 +544,16 @@
     },
     {
       "id": "sculpt.brush.draw_face_sets",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "criterion": "Actual Blender sculpt brush type DRAW_FACE_SETS with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
       "evidence": {
         "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
-        "historical_scoped_report": null
+        "historical_scoped_report": null,
+        "report": "mapping/codex_w2_geometry_face_sets.json",
+        "exact": 5,
+        "partial": 1
       },
-      "remaining": "Dedicated native brush implementation and direct positive Blender fixture; or explicit context required."
+      "remaining": "Explicit face coverage and actual constant full-radius brush on one face pass five mask settings; multi-face viewport coverage unresolved, PARTIAL retained."
     },
     {
       "id": "sculpt.brush.displacement_eraser",
@@ -607,14 +614,25 @@
         "max_abs_error": 8.499069215073263e-08
       },
       "remaining": "Native mesh filter explicit iterations vis masks; grid/BMesh PBVH backends and all auto contexts remain; route A6 pending."
+    },
+    {
+      "id": "sculpt.mesh_filter.local",
+      "status": "NUMERICAL_MATCH",
+      "criterion": "Actual mesh_filter SCALE/INFLATE/SPHERE/SMOOTH local XZ with mask and explicit iterations.",
+      "evidence": {
+        "report": "mapping/codex_w2_geometry_mesh_filters.json",
+        "cases": 8,
+        "max_abs_error": 1.2989812514518917e-07
+      },
+      "remaining": "Other filter types, arbitrary orientations, hidden/COLOR/PBVH interactions and modal drag/cache context remain."
     }
   ],
   "tests_current_scope": {
-    "bmesh": 10,
+    "bmesh": 11,
     "geometry": 22,
     "modifiers": 15,
-    "sculpt": 6,
-    "total": 53,
+    "sculpt": 8,
+    "total": 56,
     "failed": 0
   },
   "verification_reports": [
@@ -628,6 +646,11 @@
     "mapping/codex_w2_geometry_dyntopo.json",
     "mapping/codex_w2_geometry_mask.json",
     "mapping/codex_w2_geometry_knife_concave.json",
-    "mapping/codex_w2_geometry_brush_inventory.json"
+    "mapping/codex_w2_geometry_brush_inventory.json",
+    "mapping/codex_w2_geometry_mesh_filters.json",
+    "mapping/codex_w2_geometry_edge_slide.json",
+    "mapping/codex_w2_geometry_face_sets.json",
+    "mapping/codex_w2_geometry_torus_orientation.json",
+    "mapping/codex_w2_geometry_quad_r5.json"
   ]
 }

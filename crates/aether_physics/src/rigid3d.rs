@@ -46,7 +46,7 @@ impl RigidBody3D{
     }}
 }
 #[derive(Clone,Debug,Serialize,Deserialize)]
-pub struct BallJoint3D{pub a:usize,pub b:usize,pub anchor_a:[f64;3],pub anchor_b:[f64;3],pub compliance:f64}
+pub struct BallJoint3D{pub a:usize,pub b:usize,pub anchor_a:[f64;3],pub anchor_b:[f64;3],pub compliance:f64,#[serde(default)]pub disable_collisions_between_linked_bodies:bool}
 #[derive(Clone,Debug,Serialize,Deserialize)]
 pub struct RigidWorld3D{pub bodies:Vec<RigidBody3D>,pub joints:Vec<BallJoint3D>,pub gravity:[f64;3],pub ground_z:Option<f64>,pub frame:u64}
 #[derive(Clone,Copy,Debug)]
@@ -105,7 +105,8 @@ impl RigidWorld3D{
             // Keep individual corners against the floor; allows contact torque and tipping.
             for p in b.extreme_points(){if p[2]<z{add(None,i,Vec3::new(p[0],p[1],z),Vec3::Z,z-p[2]);}}
         }}
-        for i in 0..self.bodies.len(){for j in i+1..self.bodies.len(){if self.bodies[i].mass+self.bodies[j].mass==0.{continue}if let Some((p,n,pen))=overlap(&self.bodies[i],&self.bodies[j]){add(Some(i),j,p,n,pen);}}}contacts
+        let excluded:std::collections::BTreeSet<_>=self.joints.iter().filter(|j|j.disable_collisions_between_linked_bodies).map(|j|(j.a.min(j.b),j.a.max(j.b))).collect();
+        for i in 0..self.bodies.len(){for j in i+1..self.bodies.len(){if self.bodies[i].mass+self.bodies[j].mass==0.||excluded.contains(&(i,j)){continue}if let Some((p,n,pen))=overlap(&self.bodies[i],&self.bodies[j]){add(Some(i),j,p,n,pen);}}}contacts
     }
     /// Transactional frame with bounded adaptive substeps. Collision detection is discrete
     /// inside substeps; a too-large required budget errors rather than silently tunneling.

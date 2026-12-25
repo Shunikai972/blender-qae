@@ -29,6 +29,8 @@ pub struct SeqState {
     pub selected_right_handles: BTreeSet<String>,
     #[serde(skip)]
     pub w2_history: crate::ops_codex_w2_timeline::TimelineHistory,
+    #[serde(skip)]
+    pub w2_movies: crate::ops_codex_w2_movie::MovieRegistry,
     pub frame_range: (i32, i32),
     pub text_edit_mode: bool,
     pub text_content: String,

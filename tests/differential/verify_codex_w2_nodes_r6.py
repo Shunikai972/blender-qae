@@ -148,23 +148,99 @@ for i,(size_values,color_integer,color_values) in enumerate((
     out[f'compositor.vector.{i}']={'links':[bool(l1.is_valid),bool(l2.is_valid)],'size_socket':size.outputs[0].bl_idname,'color_socket':col.outputs[0].bl_idname,'size_input':size_values,'color_input':color_values,'color_integer':color_integer,'file_exists':file.exists(),'blank_exr_dimensions':exr_data_window(file)if file.exists()else None,'scene_render_rgba':list(im.pixels[:4])}
     bpy.data.images.remove(im)
 """
+def comp_cases():
+    values=[([7,5],False,[.125,.25,.5,.75]),([-3,4],False,[.125,.25,.5,.75]),([1,1],False,[.125,.25,.5,.75]),
+            ([5,3],True,[1,-3,7]),([5,3],True,[16777221,17,-71])]
+    return [dict(name=f'compositor.vector.{i}',kind='comp',size_input=size,color_integer=integer,color_input=color)for i,(size,integer,color)in enumerate(values)]
+def native_type(c):
+    if c['integer']:return 'IntVec'+str(c['dimensions'])
+    return 'Vec'+str(c['dimensions'])
+def f32(x):
+    import struct
+    return struct.unpack('<f',struct.pack('<f',x))[0]
 def main():
-    if '--oracle-only'not in sys.argv:raise SystemExit('R6 source and comparison not yet connected. Run --oracle-only.')
-    source=cases()
+    import hashlib,math,subprocess
+    source=cases();cs=comp_cases();only='--oracle-only'in sys.argv;a={}
+    exe=ROOT/'target/codex_w2_nodes/debug/examples/codex_w2_nodes_r6.exe'
+    if not only:
+        if '--built'not in sys.argv:raise SystemExit('Build R6 under linker token then --built')
+        tracked=list((ROOT/'crates/aether_nodes/src').rglob('*.rs'))+[ROOT/'crates/aether_nodes/examples/codex_w2_nodes_r6.rs']
+        if not exe.exists()or any(p.stat().st_mtime_ns>exe.stat().st_mtime_ns for p in tracked):raise SystemExit('native binary missing or obsolete')
+        a=json.loads(subprocess.check_output([exe],input=json.dumps(source+cs),encoding='utf8',text=True,cwd=ROOT))
+        assert a.keys()=={c['name']for c in source+cs}
+        # Oracle witnesses are the actual independently evaluated native text;
+        # the distinct negative witness is still checked.
+        for c in source:
+            if c['kind']=='format'and not c.get('expect_error'):
+                v=a[c['name']].get('value',{}).get('Text')if isinstance(a[c['name']],dict)else None
+                if isinstance(v,str):c['candidate']=v
     with tempfile.TemporaryDirectory(dir=ROOT/'tests',prefix='codex_w2_r6_')as d:
         d=Path(d);(d/'cases.json').write_text(json.dumps(source),encoding='utf8');o=blender(d,BODY)
-    assert o.keys()=={c['name']for c in source}
-    print('Geometry oracle observations (some types require another consumer):',len(o),o)
-    invalid=[k for k,v in o.items()if k.startswith('format.')and not(v['matches']and not v['wrong'])]
-    if invalid:print('format candidates not equal to Blender:',invalid);raise SystemExit(1)
     with tempfile.TemporaryDirectory(dir=ROOT/'tests',prefix='codex_w2_r6_comp_')as d:
         co=blender(Path(d),BODY_COMP)
-    print('Compositor observations:',co)
-    for c in co.values():
-        assert all(c['links'])
-        expected=[max(1,v)for v in c['size_input']]
-        # Blender file output has no spatial domain for 1x1 and may not save.
-        if expected!=[1,1]:assert c['blank_exr_dimensions']==expected
-        else:assert c['blank_exr_dimensions']in (None,expected)
+    assert o.keys()=={c['name']for c in source}and co.keys()=={c['name']for c in cs}
+    if only:
+        print('Geometry oracle observations:',len(o),o)
+        invalid=[k for k,v in o.items()if k.startswith('format.')and not(v['matches']and not v['wrong'])]
+        if invalid:print('format candidates not equal to Blender:',invalid);raise SystemExit(1)
+        print('Compositor observations:',co)
+        for c in co.values():
+            assert all(c['links'])
+            expected=[max(1,v)for v in c['size_input']]
+            if expected!=[1,1]:assert c['blank_exr_dimensions']==expected
+            else:assert c['blank_exr_dimensions']in (None,expected)
+        return
+    rows={}
+    def row(c,classes,expected,actual,ok,status,limits):
+        rows[c['name']]=dict(bl_idname=classes[0],observed_classes=classes,parameters=c,rust=actual,blender=expected,status=status if ok else'FAILED',
+            passed=True if ok and status!='CONTEXT_REQUIRED'else None if ok else False,limits=limits,max_abs_error=0 if ok and status in('EXACT_MATCH','QUALITY_COMPARISON')else None,tolerance=0)
+    for c in source:
+        k=c['name'];b=o[k];v=a[k]
+        if c['kind']=='format':
+            witness=b['matches']and not b['wrong']and v.get('order')==b['order']
+            if c.get('expect_error'):
+                ok=witness and 'combined dynamic width and precision' in v.get('invalid','')
+                row(c,['FunctionNodeFormatString'],b,v,ok,'EXPECTED_REFUSAL','Blender clears output for this invalid dynamic format; native returns explicit reason, not a successful empty string.')
+            else:
+                ok=witness and v.get('value',{}).get('Text')==c['candidate']
+                row(c,['FunctionNodeFormatString'],b,v,ok,'EXACT_MATCH','Actual STRING EQUAL compares native result with a negative witness; real ordered Item_n identities also compared.')
+        elif c['kind']=='menu':
+            m=v['menu']['Menu'];names=['Alpha','Beta','Gamma']
+            ok=v['value']==b['value']and v['branches']==b['branches']and v['order']==b['order']and m['selected']==c['selected']and b['selected']==names[c['selected']]and m['items']==[dict(id=i,name=names[i])for i in c['order']]
+            row(c,['FunctionNodeInputMenu','GeometryNodeMenuSwitch'],b,v,ok,'EXACT_MATCH','Native typed Graph imported via serde; stable menu enum IDs/order, actual selected branch integer and branch booleans. No eager/lazy field equivalence claim.')
+        else:
+            ty=native_type(c);expected=c['values']if c['integer']else [f32(x)for x in c['values']]
+            exact=v=={ty:expected} and b['property']==expected
+            name='FunctionNodeInputIntVector'if c['integer']else'FunctionNodeInputVector'
+            if c['integer']:
+                # The actual links are invalid, so this is deliberately not a
+                # native/Blender value comparison. Native type and bits are
+                # independently asserted, and link invalidity is documented.
+                row(c,[name],b,v,exact and all(not l['valid']for l in b['links']),'CONTEXT_REQUIRED','Invalid Blender GN int-vector links, no parity claimed for observed zero. Native fixed i32 identity verified independently.')
+            elif c['dimensions']==4:
+                row(c,[name],b,v,exact and all(l['valid']for l in b['links'])and b['observed']==expected[:3]+[0.],'CONTEXT_REQUIRED','GN Store Named Attribute FLOAT4 consumes Vector3 and drops W. Full vector4 observed independently in actual compositor.')
+            else:
+                row(c,[name],b,v,exact and all(l['valid']for l in b['links'])and b['observed']==expected,'EXACT_MATCH','Actual GN float vector attributes, exact observed dimensions/components.')
+    for c in cs:
+        k=c['name'];b=co[k];v=a[k]
+        si=c['size_input'];ci=c['color_input'];ty='IntVec3'if c['color_integer']else'Vec4'
+        expected_color=ci if c['color_integer']else[f32(x)for x in ci]
+        ok=(v.get('size')=={'IntVec2':si} and v.get('color')=={ty:expected_color}and all(b['links'])and b['size_input']==si and b['color_input']==ci)
+        dims=[max(1,x)for x in si]
+        cls=['FunctionNodeInputIntVector']+([]if c['color_integer']else['FunctionNodeInputVector'])
+        if dims==[1,1]:
+            row(c,cls,b,v,ok and b['blank_exr_dimensions']is None and not b['file_exists'],'CONTEXT_REQUIRED','Actual Blender File Output does not write 1x1 single-value result; do not score absent EXR as parity.')
+        else:
+            ok=ok and b['file_exists']and b['blank_exr_dimensions']==dims
+            if min(dims)>1:
+                rgba=[f32(x)for x in ci]+([1.]if c['color_integer']else[])
+                ok=ok and b['scene_render_rgba']==rgba
+            row(c,cls,b,v,ok,'QUALITY_COMPARISON','Actual CPU Blank Image EXR dataWindow confirms int2 size (clamped); raw RGBA confirms float4 or explicit int3-to-float color conversion when first pixel is in domain. Native constant typed value tested; not a native compositor node implementation or exact int3 low bits through float conversion.')
+    report=dict(blender='5.2.2 LTS',hash=__import__('codex_common').HASH,native_sha256=hashlib.sha256(exe.read_bytes()).hexdigest(),
+        cases=rows,passed=sum(c['passed']is True for c in rows.values()),failed=sum(c['status']=='FAILED'for c in rows.values()),
+        context_required=sum(c['status']=='CONTEXT_REQUIRED'for c in rows.values()),expected_refusals=sum(c['status']=='EXPECTED_REFUSAL'for c in rows.values()))
+    (ROOT/'mapping/codex_w2_nodes_r6_parity_report.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n',encoding='utf8')
+    print(report['passed'],report['failed'],'context',report['context_required'],'expected refusal',report['expected_refusals'],[(k,v['rust'],v['blender'])for k,v in rows.items()if v['status']=='FAILED'])
+    sys.exit(bool(report['failed']))
 if __name__=='__main__':main()
 

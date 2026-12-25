@@ -1,0 +1,2310 @@
+{
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "native_sha256": "01386558c7c56bef2258bf93e6c6cc29b18e7a3d2c0533c59197ea1dac442160",
+  "cases": {
+    "format.empty": {
+      "bl_idname": "FunctionNodeFormatString",
+      "observed_classes": [
+        "FunctionNodeFormatString"
+      ],
+      "parameters": {
+        "name": "format.empty",
+        "kind": "format",
+        "format": "",
+        "items": [],
+        "candidate": "",
+        "order": null
+      },
+      "rust": {
+        "order": [],
+        "value": {
+          "Text": ""
+        }
+      },
+      "blender": {
+        "matches": true,
+        "wrong": false,
+        "order": []
+      },
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual STRING EQUAL compares native result with a negative witness; real ordered Item_n identities also compared.",
+      "max_abs_error": 0,
+      "tolerance": 0
+    },
+    "format.literal": {
+      "bl_idname": "FunctionNodeFormatString",
+      "observed_classes": [
+        "FunctionNodeFormatString"
+      ],
+      "parameters": {
+        "name": "format.literal",
+        "kind": "format",
+        "format": "literal {{braces}}",
+        "items": [],
+        "candidate": "literal {braces}",
+        "order": null
+      },
+      "rust": {
+        "order": [],
+        "value": {
+          "Text": "literal {braces}"
+        }
+      },
+      "blender": {
+        "matches": true,
+        "wrong": false,
+        "order": []
+      },
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual STRING EQUAL compares native result with a negative witness; real ordered Item_n identities also compared.",
+      "max_abs_error": 0,
+      "tolerance": 0
+    },
+    "format.auto": {
+      "bl_idname": "FunctionNodeFormatString",
+      "observed_classes": [
+        "FunctionNodeFormatString"
+      ],
+      "parameters": {
+        "name": "format.auto",
+        "kind": "format",
+        "format": "{}, {:.2f}, {}",
+        "items": [
+          [
+            "INT",
+            "Count",
+            37
+          ],
+          [
+            "FLOAT",
+            "Value",
+            1.25
+          ],
+          [
+            "STRING",
+            "Label",
+            "\u00e9ABC\u03a9"
+          ]
+        ],
+        "candidate": "37, 1.25, \u00e9ABC\u03a9",
+        "order": null
+      },
+      "rust": {
+        "order": [
+          "Item_0",
+          "Item_1",
+          "Item_2"
+        ],
+        "value": {
+          "Text": "37, 1.25, \u00e9ABC\u03a9"
+        }
+      },
+      "blender": {
+        "matches": true,
+        "wrong": false,
+        "order": [
+          "Item_0",
+          "Item_1",
+          "Item_2"
+        ]
+      },
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual STRING EQUAL compares native result with a negative witness; real ordered Item_n identities also compared.",
+      "max_abs_error": 0,
+      "tolerance": 0
+    },
+    "format.named": {
+      "bl_idname": "FunctionNodeFormatString",
+      "observed_classes": [
+        "FunctionNodeFormatString"
+      ],
+      "parameters": {
+        "name": "format.named",
+        "kind": "format",
+        "format": "{Label}: {Count:+06d} {Value:.2f}",
+        "items": [
+          [
+            "INT",
+            "Count",
+            37
+          ],
+          [
+            "FLOAT",
+            "Value",
+            1.25
+          ],
+          [
+            "STRING",
+            "Label",
+            "\u00e9ABC\u03a9"
+          ]
+        ],
+        "candidate": "\u00e9ABC\u03a9: +00037 1.25",
+        "order": null
+      },
+      "rust": {
+        "order": [
+          "Item_0",
+          "Item_1",
+          "Item_2"
+        ],
+        "value": {
+          "Text": "\u00e9ABC\u03a9: +00037 1.25"
+        }
+      },
+      "blender": {
+        "matches": true,
+        "wrong": false,
+        "order": [
+          "Item_0",
+          "Item_1",
+          "Item_2"
+        ]
+      },
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual STRING EQUAL compares native result with a negative witness; real ordered Item_n identities also compared.",
+      "max_abs_error": 0,
+      "tolerance": 0
+    },
+    "format.index": {
+      "bl_idname": "FunctionNodeFormatString",
+      "observed_classes": [
+        "FunctionNodeFormatString"
+      ],
+      "parameters": {
+        "name": "format.index",
+        "kind": "format",
+        "format": "second {1}, first {0}",
+        "items": [
+          [
+            "INT",
+            "Count",
+            37
+          ],
+          [
+            "FLOAT",
+            "Value",
+            1.25
+          ],
+          [
+            "STRING",
+            "Label",
+            "\u00e9ABC\u03a9"
+          ]
+        ],
+        "candidate": "second 1.25, first 37",
+        "order": null
+      },
+      "rust": {
+        "order": [
+          "Item_0",
+          "Item_1",
+          "Item_2"
+        ],
+        "value": {
+          "Text": "second 1.25, first 37"
+        }
+      },
+      "blender": {
+        "matches": true,
+        "wrong": false,
+        "order": [
+          "Item_0",
+          "Item_1",
+          "Item_2"
+        ]
+      },
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual STRING EQUAL compares native result with a negative witness; real ordered Item_n identities also compared.",
+      "max_abs_error": 0,
+      "tolerance": 0
+    },
+    "format.auto_named": {
+      "bl_idname": "FunctionNodeFormatString",
+      "observed_classes": [
+        "FunctionNodeFormatString"
+      ],
+      "parameters": {
+        "name": "format.auto_named",
+        "kind": "format",
+        "format": "{} {Label}",
+        "items": [
+          [
+            "INT",
+            "Count",
+            37
+          ],
+          [
+            "FLOAT",
+            "Value",
+            1.25
+          ],
+          [
+            "STRING",
+            "Label",
+            "\u00e9ABC\u03a9"
+          ]
+        ],
+        "candidate": "37 \u00e9ABC\u03a9",
+        "order": null
+      },
+      "rust": {
+        "order": [
+          "Item_0",
+          "Item_1",
+          "Item_2"
+        ],
+        "value": {
+          "Text": "37 \u00e9ABC\u03a9"
+        }
+      },
+      "blender": {
+        "matches": true,
+        "wrong": false,
+        "order": [
+          "Item_0",
+          "Item_1",
+          "Item_2"
+        ]
+      },
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual STRING EQUAL compares native result with a negative witness; real ordered Item_n identities also compared.",
+      "max_abs_error": 0,
+      "tolerance": 0
+    },
+    "format.reorder": {
+      "bl_idname": "FunctionNodeFormatString",
+      "observed_classes": [
+        "FunctionNodeFormatString"
+      ],
+      "parameters": {
+        "name": "format.reorder",
+        "kind": "format",
+        "format": "{} {} {}",
+        "items": [
+          [
+            "INT",
+            "Count",
+            37
+          ],
+          [
+            "FLOAT",
+            "Value",
+            1.25
+          ],
+          [
+            "STRING",
+            "Label",
+            "\u00e9ABC\u03a9"
+          ]
+        ],
+        "candidate": "\u00e9ABC\u03a9 37 1.25",
+        "order": [
+          2,
+          0,
+          1
+        ]
+      },
+      "rust": {
+        "order": [
+          "Item_2",
+          "Item_0",
+          "Item_1"
+        ],
+        "value": {
+          "Text": "\u00e9ABC\u03a9 37 1.25"
+        }
+      },
+      "blender": {
+        "matches": true,
+        "wrong": false,
+        "order": [
+          "Item_2",
+          "Item_0",
+          "Item_1"
+        ]
+      },
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual STRING EQUAL compares native result with a negative witness; real ordered Item_n identities also compared.",
+      "max_abs_error": 0,
+      "tolerance": 0
+    },
+    "format.int.hex": {
+      "bl_idname": "FunctionNodeFormatString",
+      "observed_classes": [
+        "FunctionNodeFormatString"
+      ],
+      "parameters": {
+        "name": "format.int.hex",
+        "kind": "format",
+        "format": "{N:x}/{N:X}/{N:b}/{N:o}",
+        "items": [
+          [
+            "INT",
+            "N",
+            -31
+          ]
+        ],
+        "candidate": "-1f/-1F/-11111/-37",
+        "order": null
+      },
+      "rust": {
+        "order": [
+          "Item_0"
+        ],
+        "value": {
+          "Text": "-1f/-1F/-11111/-37"
+        }
+      },
+      "blender": {
+        "matches": true,
+        "wrong": false,
+        "order": [
+          "Item_0"
+        ]
+      },
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual STRING EQUAL compares native result with a negative witness; real ordered Item_n identities also compared.",
+      "max_abs_error": 0,
+      "tolerance": 0
+    },
+    "format.int.sign_width": {
+      "bl_idname": "FunctionNodeFormatString",
+      "observed_classes": [
+        "FunctionNodeFormatString"
+      ],
+      "parameters": {
+        "name": "format.int.sign_width",
+        "kind": "format",
+        "format": "{N:+06d}",
+        "items": [
+          [
+            "INT",
+            "N",
+            -7
+          ]
+        ],
+        "candidate": "-00007",
+        "order": null
+      },
+      "rust": {
+        "order": [
+          "Item_0"
+        ],
+        "value": {
+          "Text": "-00007"
+        }
+      },
+      "blender": {
+        "matches": true,
+        "wrong": false,
+        "order": [
+          "Item_0"
+        ]
+      },
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual STRING EQUAL compares native result with a negative witness; real ordered Item_n identities also compared.",
+      "max_abs_error": 0,
+      "tolerance": 0
+    },
+    "format.int.path": {
+      "bl_idname": "FunctionNodeFormatString",
+      "observed_classes": [
+        "FunctionNodeFormatString"
+      ],
+      "parameters": {
+        "name": "format.int.path",
+        "kind": "format",
+        "format": "{Count:####}",
+        "items": [
+          [
+            "INT",
+            "Count",
+            37
+          ],
+          [
+            "FLOAT",
+            "Value",
+            1.25
+          ],
+          [
+            "STRING",
+            "Label",
+            "\u00e9ABC\u03a9"
+          ]
+        ],
+        "candidate": "0037",
+        "order": null
+      },
+      "rust": {
+        "order": [
+          "Item_0",
+          "Item_1",
+          "Item_2"
+        ],
+        "value": {
+          "Text": "0037"
+        }
+      },
+      "blender": {
+        "matches": true,
+        "wrong": false,
+        "order": [
+          "Item_0",
+          "Item_1",
+          "Item_2"
+        ]
+      },
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual STRING EQUAL compares native result with a negative witness; real ordered Item_n identities also compared.",
+      "max_abs_error": 0,
+      "tolerance": 0
+    },
+    "format.float.path": {
+      "bl_idname": "FunctionNodeFormatString",
+      "observed_classes": [
+        "FunctionNodeFormatString"
+      ],
+      "parameters": {
+        "name": "format.float.path",
+        "kind": "format",
+        "format": "{Value:###.##}",
+        "items": [
+          [
+            "INT",
+            "Count",
+            37
+          ],
+          [
+            "FLOAT",
+            "Value",
+            1.25
+          ],
+          [
+            "STRING",
+            "Label",
+            "\u00e9ABC\u03a9"
+          ]
+        ],
+        "candidate": "001.25",
+        "order": null
+      },
+      "rust": {
+        "order": [
+          "Item_0",
+          "Item_1",
+          "Item_2"
+        ],
+        "value": {
+          "Text": "001.25"
+        }
+      },
+      "blender": {
+        "matches": true,
+        "wrong": false,
+        "order": [
+          "Item_0",
+          "Item_1",
+          "Item_2"
+        ]
+      },
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual STRING EQUAL compares native result with a negative witness; real ordered Item_n identities also compared.",
+      "max_abs_error": 0,
+      "tolerance": 0
+    },
+    "format.float.decimal": {
+      "bl_idname": "FunctionNodeFormatString",
+      "observed_classes": [
+        "FunctionNodeFormatString"
+      ],
+      "parameters": {
+        "name": "format.float.decimal",
+        "kind": "format",
+        "format": "{Value:.3f}",
+        "items": [
+          [
+            "INT",
+            "Count",
+            37
+          ],
+          [
+            "FLOAT",
+            "Value",
+            1.25
+          ],
+          [
+            "STRING",
+            "Label",
+            "\u00e9ABC\u03a9"
+          ]
+        ],
+        "candidate": "1.250",
+        "order": null
+      },
+      "rust": {
+        "order": [
+          "Item_0",
+          "Item_1",
+          "Item_2"
+        ],
+        "value": {
+          "Text": "1.250"
+        }
+      },
+      "blender": {
+        "matches": true,
+        "wrong": false,
+        "order": [
+          "Item_0",
+          "Item_1",
+          "Item_2"
+        ]
+      },
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual STRING EQUAL compares native result with a negative witness; real ordered Item_n identities also compared.",
+      "max_abs_error": 0,
+      "tolerance": 0
+    },
+    "format.float.default_whole": {
+      "bl_idname": "FunctionNodeFormatString",
+      "observed_classes": [
+        "FunctionNodeFormatString"
+      ],
+      "parameters": {
+        "name": "format.float.default_whole",
+        "kind": "format",
+        "format": "{}",
+        "items": [
+          [
+            "FLOAT",
+            "N",
+            -12.0
+          ]
+        ],
+        "candidate": "-12.0",
+        "order": null
+      },
+      "rust": {
+        "order": [
+          "Item_0"
+        ],
+        "value": {
+          "Text": "-12.0"
+        }
+      },
+      "blender": {
+        "matches": true,
+        "wrong": false,
+        "order": [
+          "Item_0"
+        ]
+      },
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual STRING EQUAL compares native result with a negative witness; real ordered Item_n identities also compared.",
+      "max_abs_error": 0,
+      "tolerance": 0
+    },
+    "format.float.scientific": {
+      "bl_idname": "FunctionNodeFormatString",
+      "observed_classes": [
+        "FunctionNodeFormatString"
+      ],
+      "parameters": {
+        "name": "format.float.scientific",
+        "kind": "format",
+        "format": "{Value:.2e}",
+        "items": [
+          [
+            "INT",
+            "Count",
+            37
+          ],
+          [
+            "FLOAT",
+            "Value",
+            1.25
+          ],
+          [
+            "STRING",
+            "Label",
+            "\u00e9ABC\u03a9"
+          ]
+        ],
+        "candidate": "1.25e+00",
+        "order": null
+      },
+      "rust": {
+        "order": [
+          "Item_0",
+          "Item_1",
+          "Item_2"
+        ],
+        "value": {
+          "Text": "1.25e+00"
+        }
+      },
+      "blender": {
+        "matches": true,
+        "wrong": false,
+        "order": [
+          "Item_0",
+          "Item_1",
+          "Item_2"
+        ]
+      },
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual STRING EQUAL compares native result with a negative witness; real ordered Item_n identities also compared.",
+      "max_abs_error": 0,
+      "tolerance": 0
+    },
+    "format.float.dynamic_width": {
+      "bl_idname": "FunctionNodeFormatString",
+      "observed_classes": [
+        "FunctionNodeFormatString"
+      ],
+      "parameters": {
+        "name": "format.float.dynamic_width",
+        "kind": "format",
+        "format": "{Value:{Width}f}",
+        "items": [
+          [
+            "FLOAT",
+            "Value",
+            1.25
+          ],
+          [
+            "INT",
+            "Width",
+            10
+          ]
+        ],
+        "candidate": "  1.250000",
+        "order": null
+      },
+      "rust": {
+        "order": [
+          "Item_0",
+          "Item_1"
+        ],
+        "value": {
+          "Text": "  1.250000"
+        }
+      },
+      "blender": {
+        "matches": true,
+        "wrong": false,
+        "order": [
+          "Item_0",
+          "Item_1"
+        ]
+      },
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual STRING EQUAL compares native result with a negative witness; real ordered Item_n identities also compared.",
+      "max_abs_error": 0,
+      "tolerance": 0
+    },
+    "format.float.dynamic_precision": {
+      "bl_idname": "FunctionNodeFormatString",
+      "observed_classes": [
+        "FunctionNodeFormatString"
+      ],
+      "parameters": {
+        "name": "format.float.dynamic_precision",
+        "kind": "format",
+        "format": "{Value:.{Prec}f}",
+        "items": [
+          [
+            "FLOAT",
+            "Value",
+            1.25
+          ],
+          [
+            "INT",
+            "Prec",
+            3
+          ]
+        ],
+        "candidate": "1.250",
+        "order": null
+      },
+      "rust": {
+        "order": [
+          "Item_0",
+          "Item_1"
+        ],
+        "value": {
+          "Text": "1.250"
+        }
+      },
+      "blender": {
+        "matches": true,
+        "wrong": false,
+        "order": [
+          "Item_0",
+          "Item_1"
+        ]
+      },
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual STRING EQUAL compares native result with a negative witness; real ordered Item_n identities also compared.",
+      "max_abs_error": 0,
+      "tolerance": 0
+    },
+    "format.float.dynamic_width_precision": {
+      "bl_idname": "FunctionNodeFormatString",
+      "observed_classes": [
+        "FunctionNodeFormatString"
+      ],
+      "parameters": {
+        "name": "format.float.dynamic_width_precision",
+        "kind": "format",
+        "format": "{Value:{Width}.{Prec}f}",
+        "items": [
+          [
+            "FLOAT",
+            "Value",
+            1.25
+          ],
+          [
+            "INT",
+            "Width",
+            8
+          ],
+          [
+            "INT",
+            "Prec",
+            3
+          ]
+        ],
+        "candidate": "",
+        "order": null,
+        "expect_error": true
+      },
+      "rust": {
+        "invalid": "InvalidInput: Catalog graph: node FunctionNodeFormatString: combined dynamic width and precision unsupported by Blender 5.2.2",
+        "order": [
+          "Item_0",
+          "Item_1",
+          "Item_2"
+        ]
+      },
+      "blender": {
+        "matches": true,
+        "wrong": false,
+        "order": [
+          "Item_0",
+          "Item_1",
+          "Item_2"
+        ]
+      },
+      "status": "EXPECTED_REFUSAL",
+      "passed": true,
+      "limits": "Blender clears output for this invalid dynamic format; native returns explicit reason, not a successful empty string.",
+      "max_abs_error": null,
+      "tolerance": 0
+    },
+    "format.string.precision": {
+      "bl_idname": "FunctionNodeFormatString",
+      "observed_classes": [
+        "FunctionNodeFormatString"
+      ],
+      "parameters": {
+        "name": "format.string.precision",
+        "kind": "format",
+        "format": "{Label:.3s}",
+        "items": [
+          [
+            "INT",
+            "Count",
+            37
+          ],
+          [
+            "FLOAT",
+            "Value",
+            1.25
+          ],
+          [
+            "STRING",
+            "Label",
+            "\u00e9ABC\u03a9"
+          ]
+        ],
+        "candidate": "\u00e9AB",
+        "order": null
+      },
+      "rust": {
+        "order": [
+          "Item_0",
+          "Item_1",
+          "Item_2"
+        ],
+        "value": {
+          "Text": "\u00e9AB"
+        }
+      },
+      "blender": {
+        "matches": true,
+        "wrong": false,
+        "order": [
+          "Item_0",
+          "Item_1",
+          "Item_2"
+        ]
+      },
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual STRING EQUAL compares native result with a negative witness; real ordered Item_n identities also compared.",
+      "max_abs_error": 0,
+      "tolerance": 0
+    },
+    "format.string.center": {
+      "bl_idname": "FunctionNodeFormatString",
+      "observed_classes": [
+        "FunctionNodeFormatString"
+      ],
+      "parameters": {
+        "name": "format.string.center",
+        "kind": "format",
+        "format": "{S:*^9s}",
+        "items": [
+          [
+            "STRING",
+            "S",
+            "abc"
+          ]
+        ],
+        "candidate": "***abc***",
+        "order": null
+      },
+      "rust": {
+        "order": [
+          "Item_0"
+        ],
+        "value": {
+          "Text": "***abc***"
+        }
+      },
+      "blender": {
+        "matches": true,
+        "wrong": false,
+        "order": [
+          "Item_0"
+        ]
+      },
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual STRING EQUAL compares native result with a negative witness; real ordered Item_n identities also compared.",
+      "max_abs_error": 0,
+      "tolerance": 0
+    },
+    "format.string.fill": {
+      "bl_idname": "FunctionNodeFormatString",
+      "observed_classes": [
+        "FunctionNodeFormatString"
+      ],
+      "parameters": {
+        "name": "format.string.fill",
+        "kind": "format",
+        "format": "{S:->5s}",
+        "items": [
+          [
+            "STRING",
+            "S",
+            "abc"
+          ]
+        ],
+        "candidate": "--abc",
+        "order": null
+      },
+      "rust": {
+        "order": [
+          "Item_0"
+        ],
+        "value": {
+          "Text": "--abc"
+        }
+      },
+      "blender": {
+        "matches": true,
+        "wrong": false,
+        "order": [
+          "Item_0"
+        ]
+      },
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual STRING EQUAL compares native result with a negative witness; real ordered Item_n identities also compared.",
+      "max_abs_error": 0,
+      "tolerance": 0
+    },
+    "vector.float.2": {
+      "bl_idname": "FunctionNodeInputVector",
+      "observed_classes": [
+        "FunctionNodeInputVector"
+      ],
+      "parameters": {
+        "name": "vector.float.2",
+        "kind": "vector",
+        "dimensions": 2,
+        "values": [
+          0.125,
+          -2.5
+        ],
+        "integer": false,
+        "storage": "FLOAT2"
+      },
+      "rust": {
+        "Vec2": [
+          0.125,
+          -2.5
+        ]
+      },
+      "blender": {
+        "socket": "NodeSocketVector2D",
+        "property": [
+          0.125,
+          -2.5
+        ],
+        "observed": [
+          0.125,
+          -2.5
+        ],
+        "storage": "FLOAT2",
+        "links": [
+          {
+            "input": "NodeSocketVector",
+            "output": "NodeSocketVector2D",
+            "valid": true
+          }
+        ]
+      },
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual GN float vector attributes, exact observed dimensions/components.",
+      "max_abs_error": 0,
+      "tolerance": 0
+    },
+    "vector.float.3": {
+      "bl_idname": "FunctionNodeInputVector",
+      "observed_classes": [
+        "FunctionNodeInputVector"
+      ],
+      "parameters": {
+        "name": "vector.float.3",
+        "kind": "vector",
+        "dimensions": 3,
+        "values": [
+          0.125,
+          -2.5,
+          4.75
+        ],
+        "integer": false,
+        "storage": "FLOAT_VECTOR"
+      },
+      "rust": {
+        "Vec3": [
+          0.125,
+          -2.5,
+          4.75
+        ]
+      },
+      "blender": {
+        "socket": "NodeSocketVector",
+        "property": [
+          0.125,
+          -2.5,
+          4.75
+        ],
+        "observed": [
+          0.125,
+          -2.5,
+          4.75
+        ],
+        "storage": "FLOAT_VECTOR",
+        "links": [
+          {
+            "input": "NodeSocketVector",
+            "output": "NodeSocketVector",
+            "valid": true
+          }
+        ]
+      },
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Actual GN float vector attributes, exact observed dimensions/components.",
+      "max_abs_error": 0,
+      "tolerance": 0
+    },
+    "vector.float.4": {
+      "bl_idname": "FunctionNodeInputVector",
+      "observed_classes": [
+        "FunctionNodeInputVector"
+      ],
+      "parameters": {
+        "name": "vector.float.4",
+        "kind": "vector",
+        "dimensions": 4,
+        "values": [
+          0.125,
+          -2.5,
+          4.75,
+          7.125
+        ],
+        "integer": false,
+        "storage": "FLOAT4"
+      },
+      "rust": {
+        "Vec4": [
+          0.125,
+          -2.5,
+          4.75,
+          7.125
+        ]
+      },
+      "blender": {
+        "socket": "NodeSocketVector4D",
+        "property": [
+          0.125,
+          -2.5,
+          4.75,
+          7.125
+        ],
+        "observed": [
+          0.125,
+          -2.5,
+          4.75,
+          0.0
+        ],
+        "storage": "FLOAT4",
+        "links": [
+          {
+            "input": "NodeSocketVector",
+            "output": "NodeSocketVector4D",
+            "valid": true
+          }
+        ]
+      },
+      "status": "CONTEXT_REQUIRED",
+      "passed": null,
+      "limits": "GN Store Named Attribute FLOAT4 consumes Vector3 and drops W. Full vector4 observed independently in actual compositor.",
+      "max_abs_error": null,
+      "tolerance": 0
+    },
+    "vector.int.2.3": {
+      "bl_idname": "FunctionNodeInputIntVector",
+      "observed_classes": [
+        "FunctionNodeInputIntVector"
+      ],
+      "parameters": {
+        "name": "vector.int.2.3",
+        "kind": "vector",
+        "dimensions": 2,
+        "values": [
+          16777221,
+          16777221
+        ],
+        "integer": true,
+        "storage": "INT"
+      },
+      "rust": {
+        "IntVec2": [
+          16777221,
+          16777221
+        ]
+      },
+      "blender": {
+        "socket": "NodeSocketIntVector2D",
+        "property": [
+          16777221,
+          16777221
+        ],
+        "observed": 0,
+        "storage": "INT",
+        "links": [
+          {
+            "input": "NodeSocketInt",
+            "output": "NodeSocketIntVector2D",
+            "valid": false
+          },
+          {
+            "input": "NodeSocketVector",
+            "output": "NodeSocketIntVector2D",
+            "valid": false
+          }
+        ],
+        "vector_observation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "status": "CONTEXT_REQUIRED",
+      "passed": null,
+      "limits": "Invalid Blender GN int-vector links, no parity claimed for observed zero. Native fixed i32 identity verified independently.",
+      "max_abs_error": null,
+      "tolerance": 0
+    },
+    "vector.int.2.4": {
+      "bl_idname": "FunctionNodeInputIntVector",
+      "observed_classes": [
+        "FunctionNodeInputIntVector"
+      ],
+      "parameters": {
+        "name": "vector.int.2.4",
+        "kind": "vector",
+        "dimensions": 2,
+        "values": [
+          -2147483000,
+          -2147483000
+        ],
+        "integer": true,
+        "storage": "INT"
+      },
+      "rust": {
+        "IntVec2": [
+          -2147483000,
+          -2147483000
+        ]
+      },
+      "blender": {
+        "socket": "NodeSocketIntVector2D",
+        "property": [
+          -2147483000,
+          -2147483000
+        ],
+        "observed": 0,
+        "storage": "INT",
+        "links": [
+          {
+            "input": "NodeSocketInt",
+            "output": "NodeSocketIntVector2D",
+            "valid": false
+          },
+          {
+            "input": "NodeSocketVector",
+            "output": "NodeSocketIntVector2D",
+            "valid": false
+          }
+        ],
+        "vector_observation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "status": "CONTEXT_REQUIRED",
+      "passed": null,
+      "limits": "Invalid Blender GN int-vector links, no parity claimed for observed zero. Native fixed i32 identity verified independently.",
+      "max_abs_error": null,
+      "tolerance": 0
+    },
+    "vector.int.2.5": {
+      "bl_idname": "FunctionNodeInputIntVector",
+      "observed_classes": [
+        "FunctionNodeInputIntVector"
+      ],
+      "parameters": {
+        "name": "vector.int.2.5",
+        "kind": "vector",
+        "dimensions": 2,
+        "values": [
+          17,
+          -23
+        ],
+        "integer": true,
+        "storage": "INT"
+      },
+      "rust": {
+        "IntVec2": [
+          17,
+          -23
+        ]
+      },
+      "blender": {
+        "socket": "NodeSocketIntVector2D",
+        "property": [
+          17,
+          -23
+        ],
+        "observed": 0,
+        "storage": "INT",
+        "links": [
+          {
+            "input": "NodeSocketInt",
+            "output": "NodeSocketIntVector2D",
+            "valid": false
+          },
+          {
+            "input": "NodeSocketVector",
+            "output": "NodeSocketIntVector2D",
+            "valid": false
+          }
+        ],
+        "vector_observation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "status": "CONTEXT_REQUIRED",
+      "passed": null,
+      "limits": "Invalid Blender GN int-vector links, no parity claimed for observed zero. Native fixed i32 identity verified independently.",
+      "max_abs_error": null,
+      "tolerance": 0
+    },
+    "vector.int.3.6": {
+      "bl_idname": "FunctionNodeInputIntVector",
+      "observed_classes": [
+        "FunctionNodeInputIntVector"
+      ],
+      "parameters": {
+        "name": "vector.int.3.6",
+        "kind": "vector",
+        "dimensions": 3,
+        "values": [
+          16777221,
+          -17,
+          71
+        ],
+        "integer": true,
+        "storage": "FLOAT_VECTOR"
+      },
+      "rust": {
+        "IntVec3": [
+          16777221,
+          -17,
+          71
+        ]
+      },
+      "blender": {
+        "socket": "NodeSocketIntVector3D",
+        "property": [
+          16777221,
+          -17,
+          71
+        ],
+        "observed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "storage": "FLOAT_VECTOR",
+        "links": [
+          {
+            "input": "NodeSocketVector",
+            "output": "NodeSocketIntVector3D",
+            "valid": false
+          }
+        ]
+      },
+      "status": "CONTEXT_REQUIRED",
+      "passed": null,
+      "limits": "Invalid Blender GN int-vector links, no parity claimed for observed zero. Native fixed i32 identity verified independently.",
+      "max_abs_error": null,
+      "tolerance": 0
+    },
+    "vector.int.3.7": {
+      "bl_idname": "FunctionNodeInputIntVector",
+      "observed_classes": [
+        "FunctionNodeInputIntVector"
+      ],
+      "parameters": {
+        "name": "vector.int.3.7",
+        "kind": "vector",
+        "dimensions": 3,
+        "values": [
+          -9,
+          11,
+          2147483000
+        ],
+        "integer": true,
+        "storage": "FLOAT_VECTOR"
+      },
+      "rust": {
+        "IntVec3": [
+          -9,
+          11,
+          2147483000
+        ]
+      },
+      "blender": {
+        "socket": "NodeSocketIntVector3D",
+        "property": [
+          -9,
+          11,
+          2147483000
+        ],
+        "observed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "storage": "FLOAT_VECTOR",
+        "links": [
+          {
+            "input": "NodeSocketVector",
+            "output": "NodeSocketIntVector3D",
+            "valid": false
+          }
+        ]
+      },
+      "status": "CONTEXT_REQUIRED",
+      "passed": null,
+      "limits": "Invalid Blender GN int-vector links, no parity claimed for observed zero. Native fixed i32 identity verified independently.",
+      "max_abs_error": null,
+      "tolerance": 0
+    },
+    "vector.int.3.8": {
+      "bl_idname": "FunctionNodeInputIntVector",
+      "observed_classes": [
+        "FunctionNodeInputIntVector"
+      ],
+      "parameters": {
+        "name": "vector.int.3.8",
+        "kind": "vector",
+        "dimensions": 3,
+        "values": [
+          1,
+          -3,
+          7
+        ],
+        "integer": true,
+        "storage": "FLOAT_VECTOR"
+      },
+      "rust": {
+        "IntVec3": [
+          1,
+          -3,
+          7
+        ]
+      },
+      "blender": {
+        "socket": "NodeSocketIntVector3D",
+        "property": [
+          1,
+          -3,
+          7
+        ],
+        "observed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "storage": "FLOAT_VECTOR",
+        "links": [
+          {
+            "input": "NodeSocketVector",
+            "output": "NodeSocketIntVector3D",
+            "valid": false
+          }
+        ]
+      },
+      "status": "CONTEXT_REQUIRED",
+      "passed": null,
+      "limits": "Invalid Blender GN int-vector links, no parity claimed for observed zero. Native fixed i32 identity verified independently.",
+      "max_abs_error": null,
+      "tolerance": 0
+    },
+    "menu.0.0": {
+      "bl_idname": "FunctionNodeInputMenu",
+      "observed_classes": [
+        "FunctionNodeInputMenu",
+        "GeometryNodeMenuSwitch"
+      ],
+      "parameters": {
+        "name": "menu.0.0",
+        "kind": "menu",
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "selected": 0
+      },
+      "rust": {
+        "branches": {
+          "0": true,
+          "1": false,
+          "2": false
+        },
+        "menu": {
+          "Menu": {
+            "items": [
+              {
+                "id": 0,
+                "name": "Alpha"
+              },
+              {
+                "id": 1,
+                "name": "Beta"
+              },
+              {
+                "id": 2,
+                "name": "Gamma"
+              }
+            ],
+            "selected": 0
+          }
+        },
+        "order": [
+          "Item_0",
+          "Item_1",
+          "Item_2"
+        ],
+        "value": 31
+      },
+      "blender": {
+        "value": 31,
+        "order": [
+          "Item_0",
+          "Item_1",
+          "Item_2"
+        ],
+        "selected": "Alpha",
+        "branches": {
+          "0": true,
+          "1": false,
+          "2": false
+        }
+      },
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Native typed Graph imported via serde; stable menu enum IDs/order, actual selected branch integer and branch booleans. No eager/lazy field equivalence claim.",
+      "max_abs_error": 0,
+      "tolerance": 0
+    },
+    "menu.0.1": {
+      "bl_idname": "FunctionNodeInputMenu",
+      "observed_classes": [
+        "FunctionNodeInputMenu",
+        "GeometryNodeMenuSwitch"
+      ],
+      "parameters": {
+        "name": "menu.0.1",
+        "kind": "menu",
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "selected": 1
+      },
+      "rust": {
+        "branches": {
+          "0": false,
+          "1": true,
+          "2": false
+        },
+        "menu": {
+          "Menu": {
+            "items": [
+              {
+                "id": 0,
+                "name": "Alpha"
+              },
+              {
+                "id": 1,
+                "name": "Beta"
+              },
+              {
+                "id": 2,
+                "name": "Gamma"
+              }
+            ],
+            "selected": 1
+          }
+        },
+        "order": [
+          "Item_0",
+          "Item_1",
+          "Item_2"
+        ],
+        "value": 53
+      },
+      "blender": {
+        "value": 53,
+        "order": [
+          "Item_0",
+          "Item_1",
+          "Item_2"
+        ],
+        "selected": "Beta",
+        "branches": {
+          "0": false,
+          "1": true,
+          "2": false
+        }
+      },
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Native typed Graph imported via serde; stable menu enum IDs/order, actual selected branch integer and branch booleans. No eager/lazy field equivalence claim.",
+      "max_abs_error": 0,
+      "tolerance": 0
+    },
+    "menu.0.2": {
+      "bl_idname": "FunctionNodeInputMenu",
+      "observed_classes": [
+        "FunctionNodeInputMenu",
+        "GeometryNodeMenuSwitch"
+      ],
+      "parameters": {
+        "name": "menu.0.2",
+        "kind": "menu",
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "selected": 2
+      },
+      "rust": {
+        "branches": {
+          "0": false,
+          "1": false,
+          "2": true
+        },
+        "menu": {
+          "Menu": {
+            "items": [
+              {
+                "id": 0,
+                "name": "Alpha"
+              },
+              {
+                "id": 1,
+                "name": "Beta"
+              },
+              {
+                "id": 2,
+                "name": "Gamma"
+              }
+            ],
+            "selected": 2
+          }
+        },
+        "order": [
+          "Item_0",
+          "Item_1",
+          "Item_2"
+        ],
+        "value": -12
+      },
+      "blender": {
+        "value": -12,
+        "order": [
+          "Item_0",
+          "Item_1",
+          "Item_2"
+        ],
+        "selected": "Gamma",
+        "branches": {
+          "0": false,
+          "1": false,
+          "2": true
+        }
+      },
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Native typed Graph imported via serde; stable menu enum IDs/order, actual selected branch integer and branch booleans. No eager/lazy field equivalence claim.",
+      "max_abs_error": 0,
+      "tolerance": 0
+    },
+    "menu.2.0": {
+      "bl_idname": "FunctionNodeInputMenu",
+      "observed_classes": [
+        "FunctionNodeInputMenu",
+        "GeometryNodeMenuSwitch"
+      ],
+      "parameters": {
+        "name": "menu.2.0",
+        "kind": "menu",
+        "order": [
+          2,
+          0,
+          1
+        ],
+        "selected": 0
+      },
+      "rust": {
+        "branches": {
+          "0": true,
+          "1": false,
+          "2": false
+        },
+        "menu": {
+          "Menu": {
+            "items": [
+              {
+                "id": 2,
+                "name": "Gamma"
+              },
+              {
+                "id": 0,
+                "name": "Alpha"
+              },
+              {
+                "id": 1,
+                "name": "Beta"
+              }
+            ],
+            "selected": 0
+          }
+        },
+        "order": [
+          "Item_2",
+          "Item_0",
+          "Item_1"
+        ],
+        "value": 31
+      },
+      "blender": {
+        "value": 31,
+        "order": [
+          "Item_2",
+          "Item_0",
+          "Item_1"
+        ],
+        "selected": "Alpha",
+        "branches": {
+          "2": false,
+          "0": true,
+          "1": false
+        }
+      },
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Native typed Graph imported via serde; stable menu enum IDs/order, actual selected branch integer and branch booleans. No eager/lazy field equivalence claim.",
+      "max_abs_error": 0,
+      "tolerance": 0
+    },
+    "menu.2.1": {
+      "bl_idname": "FunctionNodeInputMenu",
+      "observed_classes": [
+        "FunctionNodeInputMenu",
+        "GeometryNodeMenuSwitch"
+      ],
+      "parameters": {
+        "name": "menu.2.1",
+        "kind": "menu",
+        "order": [
+          2,
+          0,
+          1
+        ],
+        "selected": 1
+      },
+      "rust": {
+        "branches": {
+          "0": false,
+          "1": true,
+          "2": false
+        },
+        "menu": {
+          "Menu": {
+            "items": [
+              {
+                "id": 2,
+                "name": "Gamma"
+              },
+              {
+                "id": 0,
+                "name": "Alpha"
+              },
+              {
+                "id": 1,
+                "name": "Beta"
+              }
+            ],
+            "selected": 1
+          }
+        },
+        "order": [
+          "Item_2",
+          "Item_0",
+          "Item_1"
+        ],
+        "value": 53
+      },
+      "blender": {
+        "value": 53,
+        "order": [
+          "Item_2",
+          "Item_0",
+          "Item_1"
+        ],
+        "selected": "Beta",
+        "branches": {
+          "2": false,
+          "0": false,
+          "1": true
+        }
+      },
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Native typed Graph imported via serde; stable menu enum IDs/order, actual selected branch integer and branch booleans. No eager/lazy field equivalence claim.",
+      "max_abs_error": 0,
+      "tolerance": 0
+    },
+    "menu.2.2": {
+      "bl_idname": "FunctionNodeInputMenu",
+      "observed_classes": [
+        "FunctionNodeInputMenu",
+        "GeometryNodeMenuSwitch"
+      ],
+      "parameters": {
+        "name": "menu.2.2",
+        "kind": "menu",
+        "order": [
+          2,
+          0,
+          1
+        ],
+        "selected": 2
+      },
+      "rust": {
+        "branches": {
+          "0": false,
+          "1": false,
+          "2": true
+        },
+        "menu": {
+          "Menu": {
+            "items": [
+              {
+                "id": 2,
+                "name": "Gamma"
+              },
+              {
+                "id": 0,
+                "name": "Alpha"
+              },
+              {
+                "id": 1,
+                "name": "Beta"
+              }
+            ],
+            "selected": 2
+          }
+        },
+        "order": [
+          "Item_2",
+          "Item_0",
+          "Item_1"
+        ],
+        "value": -12
+      },
+      "blender": {
+        "value": -12,
+        "order": [
+          "Item_2",
+          "Item_0",
+          "Item_1"
+        ],
+        "selected": "Gamma",
+        "branches": {
+          "2": true,
+          "0": false,
+          "1": false
+        }
+      },
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Native typed Graph imported via serde; stable menu enum IDs/order, actual selected branch integer and branch booleans. No eager/lazy field equivalence claim.",
+      "max_abs_error": 0,
+      "tolerance": 0
+    },
+    "menu.deleted.0": {
+      "bl_idname": "FunctionNodeInputMenu",
+      "observed_classes": [
+        "FunctionNodeInputMenu",
+        "GeometryNodeMenuSwitch"
+      ],
+      "parameters": {
+        "name": "menu.deleted.0",
+        "kind": "menu",
+        "order": [
+          2,
+          0
+        ],
+        "selected": 0
+      },
+      "rust": {
+        "branches": {
+          "0": true,
+          "2": false
+        },
+        "menu": {
+          "Menu": {
+            "items": [
+              {
+                "id": 2,
+                "name": "Gamma"
+              },
+              {
+                "id": 0,
+                "name": "Alpha"
+              }
+            ],
+            "selected": 0
+          }
+        },
+        "order": [
+          "Item_2",
+          "Item_0"
+        ],
+        "value": 31
+      },
+      "blender": {
+        "value": 31,
+        "order": [
+          "Item_2",
+          "Item_0"
+        ],
+        "selected": "Alpha",
+        "branches": {
+          "2": false,
+          "0": true
+        }
+      },
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Native typed Graph imported via serde; stable menu enum IDs/order, actual selected branch integer and branch booleans. No eager/lazy field equivalence claim.",
+      "max_abs_error": 0,
+      "tolerance": 0
+    },
+    "menu.deleted.2": {
+      "bl_idname": "FunctionNodeInputMenu",
+      "observed_classes": [
+        "FunctionNodeInputMenu",
+        "GeometryNodeMenuSwitch"
+      ],
+      "parameters": {
+        "name": "menu.deleted.2",
+        "kind": "menu",
+        "order": [
+          2,
+          0
+        ],
+        "selected": 2
+      },
+      "rust": {
+        "branches": {
+          "0": false,
+          "2": true
+        },
+        "menu": {
+          "Menu": {
+            "items": [
+              {
+                "id": 2,
+                "name": "Gamma"
+              },
+              {
+                "id": 0,
+                "name": "Alpha"
+              }
+            ],
+            "selected": 2
+          }
+        },
+        "order": [
+          "Item_2",
+          "Item_0"
+        ],
+        "value": -12
+      },
+      "blender": {
+        "value": -12,
+        "order": [
+          "Item_2",
+          "Item_0"
+        ],
+        "selected": "Gamma",
+        "branches": {
+          "2": true,
+          "0": false
+        }
+      },
+      "status": "EXACT_MATCH",
+      "passed": true,
+      "limits": "Native typed Graph imported via serde; stable menu enum IDs/order, actual selected branch integer and branch booleans. No eager/lazy field equivalence claim.",
+      "max_abs_error": 0,
+      "tolerance": 0
+    },
+    "compositor.vector.0": {
+      "bl_idname": "FunctionNodeInputIntVector",
+      "observed_classes": [
+        "FunctionNodeInputIntVector",
+        "FunctionNodeInputVector"
+      ],
+      "parameters": {
+        "name": "compositor.vector.0",
+        "kind": "comp",
+        "size_input": [
+          7,
+          5
+        ],
+        "color_integer": false,
+        "color_input": [
+          0.125,
+          0.25,
+          0.5,
+          0.75
+        ]
+      },
+      "rust": {
+        "color": {
+          "Vec4": [
+            0.125,
+            0.25,
+            0.5,
+            0.75
+          ]
+        },
+        "size": {
+          "IntVec2": [
+            7,
+            5
+          ]
+        }
+      },
+      "blender": {
+        "links": [
+          true,
+          true
+        ],
+        "size_socket": "NodeSocketIntVector2D",
+        "color_socket": "NodeSocketVector4D",
+        "size_input": [
+          7,
+          5
+        ],
+        "color_input": [
+          0.125,
+          0.25,
+          0.5,
+          0.75
+        ],
+        "color_integer": false,
+        "file_exists": true,
+        "blank_exr_dimensions": [
+          7,
+          5
+        ],
+        "scene_render_rgba": [
+          0.125,
+          0.25,
+          0.5,
+          0.75
+        ]
+      },
+      "status": "QUALITY_COMPARISON",
+      "passed": true,
+      "limits": "Actual CPU Blank Image EXR dataWindow confirms int2 size (clamped); raw RGBA confirms float4 or explicit int3-to-float color conversion when first pixel is in domain. Native constant typed value tested; not a native compositor node implementation or exact int3 low bits through float conversion.",
+      "max_abs_error": 0,
+      "tolerance": 0
+    },
+    "compositor.vector.1": {
+      "bl_idname": "FunctionNodeInputIntVector",
+      "observed_classes": [
+        "FunctionNodeInputIntVector",
+        "FunctionNodeInputVector"
+      ],
+      "parameters": {
+        "name": "compositor.vector.1",
+        "kind": "comp",
+        "size_input": [
+          -3,
+          4
+        ],
+        "color_integer": false,
+        "color_input": [
+          0.125,
+          0.25,
+          0.5,
+          0.75
+        ]
+      },
+      "rust": {
+        "color": {
+          "Vec4": [
+            0.125,
+            0.25,
+            0.5,
+            0.75
+          ]
+        },
+        "size": {
+          "IntVec2": [
+            -3,
+            4
+          ]
+        }
+      },
+      "blender": {
+        "links": [
+          true,
+          true
+        ],
+        "size_socket": "NodeSocketIntVector2D",
+        "color_socket": "NodeSocketVector4D",
+        "size_input": [
+          -3,
+          4
+        ],
+        "color_input": [
+          0.125,
+          0.25,
+          0.5,
+          0.75
+        ],
+        "color_integer": false,
+        "file_exists": true,
+        "blank_exr_dimensions": [
+          1,
+          4
+        ],
+        "scene_render_rgba": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "status": "QUALITY_COMPARISON",
+      "passed": true,
+      "limits": "Actual CPU Blank Image EXR dataWindow confirms int2 size (clamped); raw RGBA confirms float4 or explicit int3-to-float color conversion when first pixel is in domain. Native constant typed value tested; not a native compositor node implementation or exact int3 low bits through float conversion.",
+      "max_abs_error": 0,
+      "tolerance": 0
+    },
+    "compositor.vector.2": {
+      "bl_idname": "FunctionNodeInputIntVector",
+      "observed_classes": [
+        "FunctionNodeInputIntVector",
+        "FunctionNodeInputVector"
+      ],
+      "parameters": {
+        "name": "compositor.vector.2",
+        "kind": "comp",
+        "size_input": [
+          1,
+          1
+        ],
+        "color_integer": false,
+        "color_input": [
+          0.125,
+          0.25,
+          0.5,
+          0.75
+        ]
+      },
+      "rust": {
+        "color": {
+          "Vec4": [
+            0.125,
+            0.25,
+            0.5,
+            0.75
+          ]
+        },
+        "size": {
+          "IntVec2": [
+            1,
+            1
+          ]
+        }
+      },
+      "blender": {
+        "links": [
+          true,
+          true
+        ],
+        "size_socket": "NodeSocketIntVector2D",
+        "color_socket": "NodeSocketVector4D",
+        "size_input": [
+          1,
+          1
+        ],
+        "color_input": [
+          0.125,
+          0.25,
+          0.5,
+          0.75
+        ],
+        "color_integer": false,
+        "file_exists": false,
+        "blank_exr_dimensions": null,
+        "scene_render_rgba": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "status": "CONTEXT_REQUIRED",
+      "passed": null,
+      "limits": "Actual Blender File Output does not write 1x1 single-value result; do not score absent EXR as parity.",
+      "max_abs_error": null,
+      "tolerance": 0
+    },
+    "compositor.vector.3": {
+      "bl_idname": "FunctionNodeInputIntVector",
+      "observed_classes": [
+        "FunctionNodeInputIntVector"
+      ],
+      "parameters": {
+        "name": "compositor.vector.3",
+        "kind": "comp",
+        "size_input": [
+          5,
+          3
+        ],
+        "color_integer": true,
+        "color_input": [
+          1,
+          -3,
+          7
+        ]
+      },
+      "rust": {
+        "color": {
+          "IntVec3": [
+            1,
+            -3,
+            7
+          ]
+        },
+        "size": {
+          "IntVec2": [
+            5,
+            3
+          ]
+        }
+      },
+      "blender": {
+        "links": [
+          true,
+          true
+        ],
+        "size_socket": "NodeSocketIntVector2D",
+        "color_socket": "NodeSocketIntVector3D",
+        "size_input": [
+          5,
+          3
+        ],
+        "color_input": [
+          1,
+          -3,
+          7
+        ],
+        "color_integer": true,
+        "file_exists": true,
+        "blank_exr_dimensions": [
+          5,
+          3
+        ],
+        "scene_render_rgba": [
+          1.0,
+          -3.0,
+          7.0,
+          1.0
+        ]
+      },
+      "status": "QUALITY_COMPARISON",
+      "passed": true,
+      "limits": "Actual CPU Blank Image EXR dataWindow confirms int2 size (clamped); raw RGBA confirms float4 or explicit int3-to-float color conversion when first pixel is in domain. Native constant typed value tested; not a native compositor node implementation or exact int3 low bits through float conversion.",
+      "max_abs_error": 0,
+      "tolerance": 0
+    },
+    "compositor.vector.4": {
+      "bl_idname": "FunctionNodeInputIntVector",
+      "observed_classes": [
+        "FunctionNodeInputIntVector"
+      ],
+      "parameters": {
+        "name": "compositor.vector.4",
+        "kind": "comp",
+        "size_input": [
+          5,
+          3
+        ],
+        "color_integer": true,
+        "color_input": [
+          16777221,
+          17,
+          -71
+        ]
+      },
+      "rust": {
+        "color": {
+          "IntVec3": [
+            16777221,
+            17,
+            -71
+          ]
+        },
+        "size": {
+          "IntVec2": [
+            5,
+            3
+          ]
+        }
+      },
+      "blender": {
+        "links": [
+          true,
+          true
+        ],
+        "size_socket": "NodeSocketIntVector2D",
+        "color_socket": "NodeSocketIntVector3D",
+        "size_input": [
+          5,
+          3
+        ],
+        "color_input": [
+          16777221,
+          17,
+          -71
+        ],
+        "color_integer": true,
+        "file_exists": true,
+        "blank_exr_dimensions": [
+          5,
+          3
+        ],
+        "scene_render_rgba": [
+          16777220.0,
+          17.0,
+          -71.0,
+          1.0
+        ]
+      },
+      "status": "QUALITY_COMPARISON",
+      "passed": true,
+      "limits": "Actual CPU Blank Image EXR dataWindow confirms int2 size (clamped); raw RGBA confirms float4 or explicit int3-to-float color conversion when first pixel is in domain. Native constant typed value tested; not a native compositor node implementation or exact int3 low bits through float conversion.",
+      "max_abs_error": 0,
+      "tolerance": 0
+    }
+  },
+  "passed": 34,
+  "failed": 0,
+  "context_required": 8,
+  "expected_refusals": 1
+}

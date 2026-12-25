@@ -199,7 +199,7 @@ const NODES:&[&str]=&["FunctionNodeCombineColor","FunctionNodeSeparateColor","Fu
     "FunctionNodeRotateVector","FunctionNodeRotationToAxisAngle","FunctionNodeRotationToEuler","FunctionNodeRotationToQuaternion",
     "FunctionNodeAlignEulerToVector","FunctionNodeAlignRotationToVector","FunctionNodeAxesToRotation","FunctionNodeRotateEuler","FunctionNodeRotateRotation",
     "FunctionNodeInputSpecialCharacters","FunctionNodeInputBool","FunctionNodeInputInt","FunctionNodeInputString",
-    "FunctionNodeInputColor","FunctionNodeInputRotation","FunctionNodeInputVector"];
+    "FunctionNodeInputColor","FunctionNodeInputRotation"];
 pub(crate) fn route(node:&str,p:&Inputs)->Option<V>{
     if !NODES.contains(&node){return None;}
     Some(eval(node,p).unwrap_or_else(V::InvalidInput))
@@ -314,10 +314,6 @@ fn eval(node:&str,p:&Inputs)->R<V>{
         }
         "FunctionNodeInputRotation"=>{
             if p.contains_key("Value"){out_q(q(p,"Value")?)}else if p.contains_key("Euler"){out_q(q_euler(vec(p,"Euler",ZERO)?))}else{out_q(q(p,"Rotation")?)}
-        }
-        "FunctionNodeInputVector"=>{
-            if f(p,"Dimensions",3.)?!=3.{return Err("only typed 3D vector constant supported".into());}
-            out_vec(vec(p,"Value",ZERO)?)
         }
         "FunctionNodeInputSpecialCharacters"=>match o{""|"Line Break"=>Ok(V::Text("\n".into())),"Tab"=>Ok(V::Text("\t".into())),_=>output_error(o)},
         _=>Err("function not implemented".into())

@@ -308,9 +308,138 @@ fn slotted_cases(fs:&[Value])->Vec<Value>{
     result
 }
 
+
+fn movie_snap(e:&mut AetherEngine)->Value{
+    let ret=rna_call(e,"sequencer.movie_info",json!({}),101);
+    assert!(ret["isError"]==false,"movie info {ret}");
+    ret["structuredContent"].clone()
+}
+fn movie_rows(v:&Value)->Value{
+    json!(v["strips"].as_array().unwrap().iter().map(|s|{
+        let mut row=json!({"name":s["name"],"kind":s["kind"],"channel":s["channel"],"frame_start":s["frame_start"],
+            "frame_end":s["frame_end"],"selected":s["selected"],"use_deinterlace":s["use_deinterlace"]});
+        if let Some(m)=s.get("movie"){
+            row["movie"]=json!({"width":m["width"],"height":m["height"],"fps":m["fps"],"source_frames":m["source_frames"]});
+        }row
+    }).collect::<Vec<_>>())
+}
+fn movie_frames(e:&mut AetherEngine,n:u64)->Value{
+    json!((1..=n).map(|frame|{
+        let r=rna_call(e,"sequencer.movie_frame",json!({"strip":"Pattern","timeline_frame":frame}),100+frame as u32);
+        assert!(r["isError"]==false,"movie read {r}");
+        r["structuredContent"]["rgb_hex"].clone()
+    }).collect::<Vec<_>>())
+}
+fn movie_cases(fs:&[Value])->Vec<Value>{
+    let mut result=Vec::new();
+    for x in fs{
+        let mut e=AetherEngine::new(std::env::current_dir().unwrap());
+        for (name,channel) in [("Second",3),("Pattern",1)]{
+            let reply=call(&mut e,"sequencer.movie_strip_add",json!({"name":name,"filepath":x["filepath"],"frame_start":1,
+                "channel":channel,"sound":false,"adjust_playback_rate":false,"move_strips":false}),1);
+            assert!(reply["isError"]==false,"native movie add: {reply}");
+        }
+        let count=x["frames"].as_u64().unwrap();
+        let reply=call(&mut e,"sequencer.effect_strip_add",json!({"name":"Color","type":"COLOR","channel":2,
+            "frame_start":1,"length":count}),2);
+        assert!(reply["isError"]==false,"simple fixture effect strip: {reply}");
+        if x["selection"]=="ALL"||x["selection"]=="NONE"{
+            let action=if x["selection"]=="ALL"{"SELECT"}else{"DESELECT"};
+            let reply=call(&mut e,"sequencer.select_all",json!({"action":action}),3);assert!(reply["isError"]==false);
+        }
+        let before=movie_snap(&mut e);let original=movie_frames(&mut e,count);
+        let reply=call(&mut e,"sequencer.deinterlace_selected_movies",json!({}),4);
+        let after=movie_snap(&mut e);let filtered=movie_frames(&mut e,count);
+        let second=call(&mut e,"sequencer.deinterlace_selected_movies",json!({}),5);
+        let second_unchanged=after==movie_snap(&mut e);
+        let (undo,redo)=if movie_rows(&before)!=movie_rows(&after){
+            let ur=call(&mut e,"ed.undo",json!({"editor":"SEQUENCER"}),6);
+            let u=ur["isError"]==false&&movie_rows(&movie_snap(&mut e))==movie_rows(&before)&&movie_frames(&mut e,count)==original;
+            let rr=call(&mut e,"ed.redo",json!({"editor":"SEQUENCER"}),7);
+            (u,rr["isError"]==false&&movie_rows(&movie_snap(&mut e))==movie_rows(&after)&&movie_frames(&mut e,count)==filtered)
+        }else{(before["undo_depth"]==after["undo_depth"],before["redo_depth"]==after["redo_depth"])};
+        let description=e.call_tool("operator.describe",&json!({"idname":"sequencer.deinterlace_selected_movies"})).unwrap();
+        let add_description=e.call_tool("operator.describe",&json!({"idname":"sequencer.movie_strip_add"})).unwrap();
+        result.push(json!({"id":x["id"],"initial":movie_rows(&before),"final":movie_rows(&after),"original":original,"filtered":filtered,
+            "reply":reply,"second":second,"second_unchanged":second_unchanged,"undo":undo,"redo":redo,
+            "description":description,"add_description":add_description}));
+    }
+    result
+}
+
+
+fn socket_state(e:&mut AetherEngine)->Value{
+    let response=rna_call(e,"node.socket_graph_inspect",json!({"tree":"Fixture"}),101);
+    assert!(response["isError"]==false,"socket graph inspect failed: {response}");
+    response["structuredContent"].clone()
+}
+fn socket_view(v:&Value)->Value{
+    let c=&v["collections"][0];let mut links=Vec::new();
+    for n in v["graph"]["nodes"].as_array().unwrap(){
+        for (port,b) in n["sockets"].as_object().unwrap(){
+            if b["source"]=="link"{
+                links.push(json!([b["value"]["node"],b["value"]["port"],n["id"],port]));
+            }
+        }
+    }
+    links.sort_by_key(|v|v.to_string());
+    json!({"items":c["items"]["items"],"active_index":c["active_index"],"active":c["items"]["active"],
+        "ordered_ports":c["ordered_ports"],"links":links})
+}
+fn socket_move_cases(fs:&[Value])->Vec<Value>{
+    let mut result=Vec::new();
+    for x in fs{
+        let mut e=AetherEngine::new(std::env::current_dir().unwrap());
+        let reply=rna_call(&mut e,"node.socket_graph_configure",json!({"tree":"Fixture","editor_graph":x["editor_graph"]}),1);
+        assert!(reply["isError"]==false,"socket graph setup: {reply}");
+        let before=socket_state(&mut e);let op=x["id"].as_str().unwrap();
+        let invalid=call(&mut e,op,json!({"tree":"Fixture","node_id":"absent","direction":"UP"}),2);
+        assert!(invalid["isError"]==true&&socket_state(&mut e)==before);
+        let up=call(&mut e,op,json!({"tree":"Fixture","direction":"UP"}),3);
+        assert!(up["isError"]==false&&up["structuredContent"]["status"]=="FINISHED"&&up["structuredContent"]["changed"]==true,"socket up {up}");
+        let after=socket_state(&mut e);
+        let ur=call(&mut e,"ed.undo",json!({"editor":"SOCKET_ITEMS","tree":"Fixture"}),4);
+        let u=socket_state(&mut e);let undo=ur["isError"]==false&&socket_view(&u)==socket_view(&before)&&u["graph"]==before["graph"];
+        let rr=call(&mut e,"ed.redo",json!({"editor":"SOCKET_ITEMS","tree":"Fixture"}),5);
+        let r=socket_state(&mut e);let redo=rr["isError"]==false&&socket_view(&r)==socket_view(&after)&&r["graph"]==after["graph"];
+        let down=call(&mut e,op,json!({"tree":"Fixture","direction":"DOWN"}),6);
+        assert!(down["isError"]==false&&down["structuredContent"]["status"]=="FINISHED"&&down["structuredContent"]["changed"]==true,"socket down {down}");
+        let restored=socket_state(&mut e);
+        let edge=call(&mut e,op,json!({"tree":"Fixture","direction":"DOWN"}),7);
+        let boundary=socket_state(&mut e);
+        let boundary_unchanged=edge["isError"]==false&&edge["structuredContent"]["status"]=="FINISHED"&&edge["structuredContent"]["changed"]==false&&restored==boundary;
+        let graph_preserved=[&after,&restored,&boundary].iter().all(|v|v["graph"]==before["graph"]&&v["input_types"]==before["input_types"]&&v["pairs"]==before["pairs"]);
+        let description=e.call_tool("operator.describe",&json!({"idname":op})).unwrap();
+        result.push(json!({"id":x["id"],"initial":socket_view(&before),"after":socket_view(&after),"restored":socket_view(&restored),"boundary":socket_view(&boundary),
+            "undo":undo,"redo":redo,"boundary_unchanged":boundary_unchanged,"graph_preserved":graph_preserved,"description":description,
+            "up":up,"down":down,"boundary_reply":edge}));
+    }
+    result
+}
+
 fn main(){
     let mut input=String::new();io::stdin().read_to_string(&mut input).unwrap();
     let request:Value=serde_json::from_str(&input).unwrap();
+    if let Some(ids)=request.get("operator_audit").and_then(Value::as_array){
+        assert!(ids.len()<=3000);let mut e=AetherEngine::new(std::env::current_dir().unwrap());
+        let rows:Vec<_>=ids.iter().enumerate().map(|(i,id)|{
+            let reply=rna_call(&mut e,"operator.describe",json!({"idname":id}),i as u32+1);
+            json!({"id":id,"reply":reply})
+        }).collect();println!("{}",json!(rows));return
+    }
+    if let Some(fs)=request.get("socket_move_fixtures").and_then(Value::as_array){
+        println!("{}",json!(socket_move_cases(fs)));return
+    }
+    if let Some(gate)=request.get("movie_negative"){
+        let mut e=AetherEngine::new(std::path::PathBuf::from(gate["fixture_root"].as_str().unwrap()));
+        let before=movie_snap(&mut e);
+        let reply=call(&mut e,"sequencer.movie_strip_add",gate["params"].clone(),1);
+        let after=movie_snap(&mut e);
+        println!("{}",json!({"reply":reply,"unchanged":before==after}));return
+    }
+    if let Some(fs)=request.get("movie_fixtures").and_then(Value::as_array){
+        println!("{}",json!(movie_cases(fs)));return
+    }
     if let Some(fs)=request.get("track_mcp").and_then(Value::as_array){
         println!("{}",json!(track_cases(fs)));return
     }

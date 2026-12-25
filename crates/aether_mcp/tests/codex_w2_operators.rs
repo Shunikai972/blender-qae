@@ -376,3 +376,92 @@ fn slotted_action_mcp_setup_copy_source_retained_and_checked_undo(){
     op(&mut e,"ed.redo",json!({"editor":"SLOTTED_ACTION"})).unwrap();
     assert_eq!(after,e.call_tool("animation.slotted_inspect",&json!({})).unwrap());
 }
+
+#[test]
+fn native_silent_movie_decoder_and_deinterlace_mutate_real_strip_and_undo(){
+    use std::{fs,time::{SystemTime,UNIX_EPOCH}};
+    fn ch(tag:&[u8;4],b:&[u8])->Vec<u8>{let mut o=tag.to_vec();o.extend((b.len() as u32).to_le_bytes());o.extend(b);if b.len()%2==1{o.push(0);}o}
+    fn ls(tag:&[u8;4],children:&[Vec<u8>])->Vec<u8>{let mut b=tag.to_vec();for c in children{b.extend(c);}ch(b"LIST",&b)}
+    fn u32p(b:&mut [u8],i:usize,v:u32){b[i..i+4].copy_from_slice(&v.to_le_bytes());}
+    let mut avih=vec![0;56];u32p(&mut avih,0,41667);u32p(&mut avih,16,1);u32p(&mut avih,24,1);u32p(&mut avih,32,1);u32p(&mut avih,36,4);
+    let mut sh=vec![0;56];sh[..4].copy_from_slice(b"vids");sh[4..8].copy_from_slice(b"DIB ");
+    u32p(&mut sh,20,1);u32p(&mut sh,24,24);u32p(&mut sh,32,1);u32p(&mut sh,36,16);
+    let mut sf=vec![0;40];u32p(&mut sf,0,40);u32p(&mut sf,4,1);u32p(&mut sf,8,4);sf[12]=1;sf[14]=24;u32p(&mut sf,20,16);
+    let bgr=[0,0,0,7,255,255,255,7,0,0,0,7,255,255,255,7];
+    let mut b=b"AVI ".to_vec();
+    b.extend(ls(b"hdrl",&[ch(b"avih",&avih),ls(b"strl",&[ch(b"strh",&sh),ch(b"strf",&sf)])]));b.extend(ls(b"movi",&[ch(b"00db",&bgr)]));
+    let bytes=ch(b"RIFF",&b);
+    let root=std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests");
+    let id=SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos();
+    let dir=root.join(format!("w2_movie_native_{}_{}",std::process::id(),id));
+    fs::create_dir(&dir).unwrap();fs::write(dir.join("Pattern.avi"),&bytes).unwrap();fs::write(dir.join("Bad.avi"),&bytes[..bytes.len()-1]).unwrap();
+    let mut e=AetherEngine::new(&dir);
+    let info=|e:&mut AetherEngine|e.call_tool("sequencer.movie_info",&json!({})).unwrap();
+    let pix=|e:&mut AetherEngine|e.call_tool("sequencer.movie_frame",&json!({"strip":"Pattern","timeline_frame":1})).unwrap();
+    let add=|file:&str,sound:bool|json!({"filepath":file,"frame_start":1,"channel":1,"sound":sound,"adjust_playback_rate":false,"move_strips":false});
+    let initial=info(&mut e);
+    assert!(op(&mut e,"sequencer.movie_strip_add",add("../Pattern.avi",false)).is_err());
+    assert!(op(&mut e,"sequencer.movie_strip_add",add("Pattern.avi",true)).is_err());
+    assert!(op(&mut e,"sequencer.movie_strip_add",add("Bad.avi",false)).is_err());
+    assert_eq!(initial,info(&mut e));
+    op(&mut e,"sequencer.movie_strip_add",add("Pattern.avi",false)).unwrap();
+    let before=info(&mut e);let raw=pix(&mut e);
+    assert_eq!(raw["rgb_hex"],"000000ffffff000000ffffff");
+    assert_eq!(before["strips"][0]["kind"],"MOVIE");
+    assert!(op(&mut e,"sequencer.movie_strip_add",add("Pattern.avi",false)).is_err());
+    assert_eq!(before,info(&mut e));
+    assert!(e.call_tool("sequencer.movie_frame",&json!({"strip":"Pattern","timeline_frame":2})).is_err());
+    op(&mut e,"sequencer.deinterlace_selected_movies",json!({})).unwrap();
+    let after=info(&mut e);let filtered=pix(&mut e);
+    assert_eq!(filtered["rgb_hex"],"004040ff7f7f008080ffbfbf");
+    assert_eq!(after["strips"][0]["use_deinterlace"],true);
+    let r=op(&mut e,"sequencer.deinterlace_selected_movies",json!({})).unwrap();assert_eq!(r["changed"],false);
+    assert_eq!(after,info(&mut e));
+    op(&mut e,"ed.undo",json!({"editor":"SEQUENCER"})).unwrap();assert_eq!(pix(&mut e),raw);
+    op(&mut e,"ed.undo",json!({"editor":"SEQUENCER"})).unwrap();assert!(e.sequencer.strips.is_empty());
+    assert!(e.call_tool("sequencer.movie_frame",&json!({"strip":"Pattern","timeline_frame":1})).is_err());
+    op(&mut e,"ed.redo",json!({"editor":"SEQUENCER"})).unwrap();assert_eq!(pix(&mut e),raw);
+    op(&mut e,"ed.redo",json!({"editor":"SEQUENCER"})).unwrap();assert_eq!(pix(&mut e),filtered);
+    drop(e);fs::remove_file(dir.join("Pattern.avi")).unwrap();fs::remove_file(dir.join("Bad.avi")).unwrap();fs::remove_dir(&dir).unwrap();
+}
+
+#[test]
+fn ordered_socket_graph_move_mutates_actual_schema_and_guards_real_wires(){
+    let mut e=fixture();
+    let mut cfg=json!({"tree":"SocketGraph","editor_graph":{
+        "graph":{"inputs":{},"nodes":[
+            {"id":"Main","operation":{"op":"catalog","bl_idname":"GeometryNodeFieldToList","outputs":{"List_0":{"kind":"List"},"List_1":{"kind":"List"}}},
+                "sockets":{"Field_1":{"source":"link","value":{"node":"Src","port":"Vector"}}}},
+            {"id":"Src","operation":{"op":"catalog","bl_idname":"ShaderNodeCombineXYZ","outputs":{"Vector":{"kind":"Vec3"}}},"sockets":{}}
+        ],"outputs":{}},"input_types":{"Main":{"Field_0":"Float","Field_1":"Vec3"},"Src":{}},
+        "collections":[{"owner":"Main","collection":"list_items","items":{"prefix":"Field_","next_identifier":2,"active":1,"items":[
+            {"id":0,"name":"Scalar","kind":"Float","socket_type":"FLOAT","socket_identifiers":{"Main:IN":"Field_0","Main:OUT":"List_0"}},
+            {"id":1,"name":"Vector","kind":"Vec3","socket_type":"VECTOR","socket_identifiers":{"Main:IN":"Field_1","Main:OUT":"List_1"}}
+        ]}}],"pairs":{},"active_node":"Main"}});
+    let mut bad=cfg.clone();bad["editor_graph"]["input_types"]["Main"]["Field_1"]=json!("Float");
+    assert!(e.call_tool("node.socket_graph_configure",&bad).is_err());
+    let mut bad=cfg.clone();bad["editor_graph"]["collections"][0]["items"]["items"][1]["socket_identifiers"]["Main:OUT"]=json!("Wrong_1");
+    assert!(e.call_tool("node.socket_graph_configure",&bad).is_err());
+    let mut bad=cfg.clone();bad["editor_graph"]["collections"][0]["items"]["active"]=json!(99);
+    assert!(e.call_tool("node.socket_graph_configure",&bad).is_err());
+    assert!(op(&mut e,"node.field_to_list_item_move",json!({"tree":"SocketGraph","direction":"UP"})).is_err());
+    e.call_tool("node.socket_graph_configure",&cfg).unwrap();
+    let snap=|e:&mut AetherEngine| e.call_tool("node.socket_graph_inspect",&json!({"tree":"SocketGraph"})).unwrap();
+    let before=snap(&mut e);
+    assert!(op(&mut e,"node.field_to_list_item_move",json!({"tree":"SocketGraph","node_id":"Src"})).is_err());
+    assert!(op(&mut e,"node.closure_input_item_move",json!({"tree":"SocketGraph"})).is_err());
+    assert_eq!(snap(&mut e),before);
+    op(&mut e,"node.field_to_list_item_move",json!({"tree":"SocketGraph","direction":"UP"})).unwrap();
+    let after=snap(&mut e);
+    assert_eq!(after["graph"],before["graph"]);
+    assert_eq!(after["collections"][0]["items"]["active"],1);
+    assert_eq!(after["collections"][0]["active_index"],0);
+    assert_eq!(after["collections"][0]["ordered_ports"]["Main:IN"],json!(["Field_1","Field_0"]));
+    let no_change=op(&mut e,"node.field_to_list_item_move",json!({"tree":"SocketGraph","direction":"UP"})).unwrap();
+    assert_eq!(no_change["changed"],false);assert_eq!(after,snap(&mut e));
+    cfg["replace"]=json!(false);assert!(e.call_tool("node.socket_graph_configure",&cfg).is_err());
+    op(&mut e,"ed.undo",json!({"editor":"SOCKET_ITEMS","tree":"SocketGraph"})).unwrap();
+    assert_eq!(snap(&mut e)["collections"],before["collections"]);
+    op(&mut e,"ed.redo",json!({"editor":"SOCKET_ITEMS","tree":"SocketGraph"})).unwrap();
+    assert_eq!(snap(&mut e),after);
+}

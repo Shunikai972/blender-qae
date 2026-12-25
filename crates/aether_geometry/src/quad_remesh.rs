@@ -3,6 +3,7 @@
 mod cut;
 mod reduce;
 mod rect_chart_w2;
+mod orientation_w2;
 mod matching;
 mod transition;
 mod field;
@@ -265,7 +266,24 @@ pub fn quad_remesh_advanced(input:&Mesh,mut opt:QuadOptions,target:QuadTarget,sy
     transfer::project(source,&mut m,&Bvh::from_mesh(source))?;
     Ok(m)
 }
-fn quad_solve(input: &Mesh, opt: QuadOptions,sym:[bool;3]) -> Result<Mesh> {
+fn quad_solve(input:&Mesh,opt:QuadOptions,sym:[bool;3])->Result<Mesh>{
+    // Automatic guarded trial was measured and rejected (volume tradeoff).
+    // Keep previous production solve; explicit diagnostic API remains available.
+    quad_solve_inner(input,opt,sym,false)
+}
+/// Diagnostic quality gate for a source-oriented trial. Not used by production.
+pub fn quad_remesh_orientation_trial_acceptable(source:&Mesh,previous:&Mesh,trial:&Mesh,target:usize)->bool{
+    orientation_w2::accept(source,previous,trial,target)
+}
+/// Diagnostic experiment using source-orientation guarded contraction, without
+/// the quality-selection wrapper. Not an identity claim or a routed operator.
+pub fn quad_remesh_orientation_candidate(input:&Mesh,opt:QuadOptions)->Result<Mesh>{
+    if input.vertices.len()>MAX_VERTS||input.faces.len()>MAX_FACES||input.faces.is_empty()||input.vertices.iter().flatten().any(|v|!v.is_finite()){return Err(invalid("invalid candidate input"))}
+    let normalized=cut::simple(input)?;
+    let source=normalized.as_ref().unwrap_or(input);
+    quad_solve_inner(source,opt,[false;3],true)
+}
+fn quad_solve_inner(input: &Mesh, opt: QuadOptions,sym:[bool;3],guard:bool) -> Result<Mesh> {
     if input.faces.is_empty()
         || input.vertices.len() > MAX_VERTS
         || input.faces.len() > MAX_FACES
@@ -280,18 +298,19 @@ fn quad_solve(input: &Mesh, opt: QuadOptions,sym:[bool;3]) -> Result<Mesh> {
         if !(3..=1024).contains(&f.vertices.len()) || f.vertices.iter().any(|&v|v as usize>=input.vertices.len())
             || f.vertices.iter().copied().collect::<BTreeSet<_>>().len()!=f.vertices.len(){return Err(invalid("invalid polygon or index"));}
     }
+    let reduce_mesh=|mesh:&Mesh,o:QuadOptions,g:usize,s:[bool;3]|if guard{reduce::reduce_oriented(mesh,o,g,s)}else{reduce::reduce(mesh,o,g,s)};
     let base_count=if input.faces.iter().all(|f|f.vertices.len()==4){input.faces.len()}else{input.faces.iter().map(|f|f.vertices.len()).sum()};
     let reduced;
     let original=input;
     let rectangular=(!sym.contains(&true)&&base_count>opt.target_faces).then(||rect_chart_w2::chart(input)).flatten();
     let input=if let Some(chart)=rectangular.as_ref(){chart}else if base_count>opt.target_faces && input.faces.len()>1{
-        let coarse=reduce::reduce(input,opt,((opt.target_faces+1)/3).max(1),sym)?;
+        let coarse=reduce_mesh(input,opt,((opt.target_faces+1)/3).max(1),sym)?;
         let base=3*coarse.faces.len();
         // For difficult budgets try conforming, local parity transitions; preserve
         // existing quadrangles when possible rather than splitting the whole mesh.
         reduced=if base.abs_diff(opt.target_faces)>opt.target_faces/12 && input.faces.len()<=16_000{
             let mut candidates=vec![];
-            let finer=reduce::reduce(input,opt,opt.target_faces.saturating_mul(2),sym)?;
+            let finer=reduce_mesh(input,opt,opt.target_faces.saturating_mul(2),sym)?;
             let paired_fine=matching::matched_faces(&finer,opt.preserve_sharp);
             let paired_coarse=matching::matched_faces(&coarse,opt.preserve_sharp);
             let perfect=|m:&Mesh|m.faces.iter().all(|f|f.vertices.len()==4);
@@ -304,7 +323,7 @@ fn quad_solve(input: &Mesh, opt: QuadOptions,sym:[bool;3]) -> Result<Mesh> {
             if let Some(q)=legacy{candidates.push(q.clone())}
             if let Some(q)=transition::quads(input){candidates.push(q)}
             for m in [paired_coarse.as_ref(),paired_fine.as_ref()].into_iter().flatten(){if let Some(q)=transition::quads(m){candidates.push(q)}}
-            let medium=reduce::reduce(input,opt,(opt.target_faces*4/3).max(1),sym)?;
+            let medium=reduce_mesh(input,opt,(opt.target_faces*4/3).max(1),sym)?;
             if let Some(m)=matching::matched_faces(&medium,opt.preserve_sharp){if let Some(q)=transition::quads(&m){candidates.push(q)}}
             candidates.retain(|q|q.faces.len().abs_diff(opt.target_faces)<base.abs_diff(opt.target_faces));
             let penalty=|q:&Mesh|{

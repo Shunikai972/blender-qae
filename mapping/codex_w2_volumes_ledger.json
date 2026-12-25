@@ -47,7 +47,8 @@
     {
       "id": "vdb.tree.broader_types",
       "status": "PARTIAL",
-      "criterion": "W1 f32, vec3s, i32, i64, bool covered; Vec2, double and metadata/value domain variants untested"
+      "criterion": "Float/Vec3s, bool, i32/i64 and f64/Vec3d/Vec3i; additional OpenVDB types and metadata",
+      "evidence": "R5 30 exact independently reopened actual DoubleGrid/Vec3DGrid and Vec3IGrid, HalfFloat Double/Vec3D, RAW and ZIP+MASK; values >2^53, 1e-100, signed int32 extrema/16777217, actual independent data and active mask. Vec2/MaskGrid/PointDataGrid/string and further type domains untested."
     },
     {
       "id": "abc.clock",
@@ -65,7 +66,7 @@
       "id": "abc.subd",
       "status": "PARTIAL",
       "criterion": "W1 cage only; crease/corner/holes, varying topology and face sets",
-      "evidence": "R4 native OgawaSubdTags sampled creaseIndices/lengths/sharpness, corner indices/sharpness and holes with vertex/face/length validation. Actual Blender source 5 tag arrays and native writer 6 arrays SDK exact; actual Blender reopens edge crease .5/.25 and vertex .75 exact (2 NUMERICAL_MATCH). Hole only SDK data, not consumed bpy. Arbitrary chain/limit/faceSets/boundary modes remain."
+      "evidence": "R4 native OgawaSubdTags sampled creaseIndices/lengths/sharpness, corner indices/sharpness and holes with vertex/face/length validation. Actual Blender source 5 tag arrays and native writer 6 arrays SDK exact; actual Blender reopens edge crease .5/.25 and vertex .75 exact (2 NUMERICAL_MATCH). Hole only SDK data, not consumed bpy. Arbitrary chain/limit/faceSets/boundary modes remain. R5 FaceSets standalone PolyMesh now tested (new entry); SubD+FaceSet combined and boundary modes remain."
     },
     {
       "id": "abc.properties",
@@ -170,7 +171,7 @@
       "id": "rigid.constraints",
       "status": "PARTIAL",
       "criterion": "Constraints/joints, stacks/resting contacts/kinematic and sleep",
-      "evidence": "Compatible anchor -0.25m outside fixed sphere passes. Original conflicting -0.1m inside sphere now preserved as separately executed Rust negative test asserting diagnostic residual>0.03m and penetration>0.02m; original actual error .0791293m/pene .050491m. No convergence claim for conflict."
+      "evidence": "Compatible anchor -0.25m outside fixed sphere passes. Original conflicting -0.1m inside sphere now preserved as separately executed Rust negative test asserting diagnostic residual>0.03m and penetration>0.02m; original actual error .0791293m/pene .050491m. No convergence claim for conflict. R5 optional linked-body collision exclusion disabled by default for prior serialized models. Same inner-anchor conflict resolves with opt-in in native test, 0 contacts. Actual Blender POINT opt-in differential separate fixture max COM 1.06448mm, native anchor residual 1.06445mm vs Blender .000119209mm; QUALITY only."
     },
     {
       "id": "particle.emitter",
@@ -205,7 +206,7 @@
       "id": "cache.native_blender",
       "status": "EXACT_MATCH",
       "criterion": "Authentic BPHYS/Manta cache formats, no claim of compatibility from own JSON",
-      "evidence": "48 genuine UNI records (liquid 18/gas 30, six frames each) decompressed source vs native transcode byte-identical MNT3/PB02/PD01, independent Python gzip reader. Source Blender real bake only: no re-open transcode by Blender nor config, BPHYS, 4D, particles secondary, mesh cache playback."
+      "evidence": "48 genuine UNI records (liquid 18/gas 30, six frames each) decompressed source vs native transcode byte-identical MNT3/PB02/PD01. R5 native reencoded 18 liquid data UNI (different compressed bytes), source configuration and .blend unchanged; separate actual Blender factory instances reopen and bake mesh. All six .bobj.gz decompressed payloads exactly identical (648–662 vertices, 1292–1320 triangles), including vertex/normal/topology; no native .bobj encoder, native config, BPHYS/4D/secondary particle support."
     },
     {
       "id": "blender.physics.reference",
@@ -218,6 +219,30 @@
       "status": "EXACT_MATCH",
       "criterion": "Typed borrowed tile/leaf sparse blocks with inactive data, masks, affine row+inverse matrices, budget, no box expansion, real source fixture",
       "evidence": "Actual Blender/OpenVDB scalar+vec3 active_count 68719477253, active_leaf5, bounds [-1000000,0,-32] to [8191,8191,8191]; 3 tiles and 2 leaf blocks, source bytes 4571/12795, 6 exact independent assertions. Budget records/bytes, inactive tile, signed leaf mask/value and inverse affine verified; nonlinear frustum explicitly rejected. Gemini contract docs/CODEX_GEMINI_VDB_INTERFACE_W2.md. GPU implementation/performance not validated by A4."
+    },
+    {
+      "id": "vdb.tree.double_vec3i",
+      "status": "EXACT_MATCH",
+      "criterion": "Full f64 non-narrowed, f64 HalfFloat, signed vector int32, separate activation and root tiles; genuine OpenVDB readback",
+      "evidence": "30 exact across two categories × five types × three directions, native raw and ZIP+MASK true Blender reopen. Full f64 9007199254740996 and 1e-100, Vec3I 2147483647/-2147483648/16777217. Rust all four modes full f64 bits, signed zero, finite half quantization and negative invalid half overflow."
+    },
+    {
+      "id": "abc.faceset",
+      "status": "PARTIAL",
+      "criterion": "Typed FaceSet sampled membership, exclusivity, index/overlap validation, independent SDK and real bpy import",
+      "evidence": "9 EXACT: 2 source reference memberships, 4 animated native membership values, 2 exclusivity, Blender frame1 material membership. SDK sample1 independent shows correct swap but Blender frame2 keeps frame1 materials (PARTIAL); no claim animated material parity in Blender. Rust rejects duplicate, unsorted, negative/out-of-range, overlapping exclusive face IDs."
+    },
+    {
+      "id": "rigid.linked_collisions",
+      "status": "QUALITY_COMPARISON",
+      "criterion": "Explicit same-joint pair collision exclusion, preserve negative when active, compare Blender POINT",
+      "evidence": "Native opt-in same incompatible original geometry test zero contact and converges. Actual Blender POINT disable_collisions fixture max COM 0.0010644769668577414m, native anchor residual 0.001064453124999698m, Blender 1.1920928955078125e-7m; no solver equivalence."
+    },
+    {
+      "id": "vdb.point_data",
+      "status": "UNTESTED",
+      "criterion": "Genuine PointDataGrid multi-pass descriptor, voxel offsets and positions/attribute codecs plus paged/blosc data and independent SDK reference",
+      "evidence": "Only read-only preliminary format measurements: actual 32/16/8-bit Blender Mantaflow archives typed Tree_ptdataidx32_5_4_3(_HalfFloat) with descriptor P/U/particles_velocity, 4 leaf blocks, 121 active voxels, 644 particle records matching independent UNI count. No production point decoder yet. Need real independent per-particle position/velocity/flag oracle before promoting."
     }
   ],
   "rust_first_link": {
@@ -269,6 +294,27 @@
       "numerical": 2,
       "max_abs": 0,
       "sha256": "142fbe883621a22fecfbcf6d7a01fd37e47497fda609f78cca77532d8be31f9a"
+    },
+    "vdb_types_w5": {
+      "count": 30,
+      "exact": 30,
+      "sha256": "ade23ecb1ffda82aa5e0810186a5d70ec810196c7203a7c8911f7ab49028d1ec"
+    },
+    "facesets_w5": {
+      "count": 10,
+      "exact": 9,
+      "partial": 1,
+      "sha256": "e0a0f8b4defb9a35f09af155d9347ba470194bee51003975880e96a6441b722d"
+    },
+    "linked_joint_w5": {
+      "count": 1,
+      "quality": 1,
+      "sha256": "cd45db113befc2ac96fa8c3e158ba10b07871fac303986c33002588b2d74658c"
+    },
+    "cacheplay_w5": {
+      "count": 6,
+      "exact": 6,
+      "sha256": "5987d2e1142437d9e231d3647cd8ef156afc525681d601f7c3f6fd9f82545ac9"
     }
   },
   "rust_third_link": {
@@ -285,5 +331,12 @@
     "passed": 86,
     "failed": 0,
     "notes": "83 previous included; added authentic rotation const sample, SubD tags invalid lengths and sparse stream contract. One codec test contains 40 authentic chunks."
+  },
+  "rust_fifth_link": {
+    "historical": 62,
+    "new": 28,
+    "passed": 90,
+    "failed": 0,
+    "notes": "86 prior tests contained. 4 new tests: full-f64/Vec3I, valid double HalfFloat/range, FaceSet membership/validation, linked collision opt-in (historical negative unchanged)."
   }
 }

@@ -634,8 +634,8 @@
             "name": "version_bone_hide_property"
           },
           "routed": true,
-          "rust_native_available": false,
-          "status": "UNSUPPORTED"
+          "rust_native_available": true,
+          "status": "IMPLEMENTED"
         },
         "final": [
           {
@@ -1139,7 +1139,7 @@
         "second_unchanged": true,
         "undo": true
       },
-      "route_verified": false,
+      "route_verified": true,
       "max_abs_error": 0,
       "tolerance": 0,
       "limits": "Native explicit isolated registry bound to actual ARMATURE object and its data, first layer/strip scalar channels; no general playback or .blend persistence"
@@ -1866,8 +1866,8 @@
             "name": "version_bone_hide_property"
           },
           "routed": true,
-          "rust_native_available": false,
-          "status": "UNSUPPORTED"
+          "rust_native_available": true,
+          "status": "IMPLEMENTED"
         },
         "final": [
           {
@@ -2417,7 +2417,7 @@
         "second_unchanged": true,
         "undo": true
       },
-      "route_verified": false,
+      "route_verified": true,
       "max_abs_error": 0,
       "tolerance": 0,
       "limits": "Native explicit isolated registry bound to actual ARMATURE object and its data, first layer/strip scalar channels; no general playback or .blend persistence"
@@ -2844,8 +2844,8 @@
             "name": "version_bone_hide_property"
           },
           "routed": true,
-          "rust_native_available": false,
-          "status": "UNSUPPORTED"
+          "rust_native_available": true,
+          "status": "IMPLEMENTED"
         },
         "final": [
           {
@@ -3193,7 +3193,7 @@
         "second_unchanged": true,
         "undo": true
       },
-      "route_verified": false,
+      "route_verified": true,
       "max_abs_error": 0,
       "tolerance": 0,
       "limits": "Native explicit isolated registry bound to actual ARMATURE object and its data, first layer/strip scalar channels; no general playback or .blend persistence"
@@ -3556,8 +3556,8 @@
             "name": "version_bone_hide_property"
           },
           "routed": true,
-          "rust_native_available": false,
-          "status": "UNSUPPORTED"
+          "rust_native_available": true,
+          "status": "IMPLEMENTED"
         },
         "final": [
           {
@@ -3816,11 +3816,11 @@
         "second_unchanged": true,
         "undo": true
       },
-      "route_verified": false,
+      "route_verified": true,
       "max_abs_error": 0,
       "tolerance": 0,
       "limits": "Native explicit isolated registry bound to actual ARMATURE object and its data, first layer/strip scalar channels; no general playback or .blend persistence"
     }
   ],
-  "native_binary_sha256": "59495d0a63bbec5799ec0972eb1a323b0b1cd9e1e3ae619c95dd5b6ce1052e03"
+  "native_binary_sha256": "5f23a42080a5aa28182de35be7904b74dc5e7f9451008f03093c1c8e391f81ff"
 }

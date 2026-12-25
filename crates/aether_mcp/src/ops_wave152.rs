@@ -64,6 +64,8 @@ pub struct Wave152State {
     pub light_receivers: BTreeMap<String, BTreeSet<String>>,
     pub light_blockers: BTreeMap<String, BTreeSet<String>>,
     pub selected_objects: BTreeSet<String>,
+    #[serde(skip)]
+    pub w2_socket_graphs: crate::ops_codex_w2_socket_items::SocketEditorSession,
     #[serde(default)]
     pub w2_selected_nodes: BTreeMap<String,BTreeSet<String>>,
     #[serde(skip)]
@@ -115,6 +117,7 @@ impl Default for Wave152State {
             light_receivers: BTreeMap::new(),
             light_blockers: BTreeMap::new(),
             selected_objects: BTreeSet::new(),
+            w2_socket_graphs: Default::default(),
             w2_selected_nodes: BTreeMap::new(),
             w2_selection_history: Default::default(),
             gn_input_attrs: BTreeMap::new(),

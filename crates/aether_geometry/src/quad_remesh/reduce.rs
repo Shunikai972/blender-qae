@@ -13,7 +13,10 @@ fn optimum(q:&Q)->Option<Vec3>{
     Some((b.cross(c)*(-q[3])+c.cross(a)*(-q[6])+a.cross(b)*(-q[8]))/det)
 }
 fn normal(p:&[Vec3],t:[u32;3])->Vec3{let [a,b,c]=t.map(|i|p[i as usize]);(b-a).cross(c-a)}
-pub(super) fn reduce(source:&Mesh,opt:QuadOptions,goal:usize,sym:[bool;3])->Result<Mesh>{
+pub(super) fn reduce(source:&Mesh,opt:QuadOptions,goal:usize,sym:[bool;3])->Result<Mesh>{reduce_impl(source,opt,goal,sym,false)}
+pub(super) fn reduce_oriented(source:&Mesh,opt:QuadOptions,goal:usize,sym:[bool;3])->Result<Mesh>{reduce_impl(source,opt,goal,sym,true)}
+fn reduce_impl(source:&Mesh,opt:QuadOptions,goal:usize,sym:[bool;3],guard:bool)->Result<Mesh>{
+    let surface=guard.then(||Bvh::from_mesh(source));
     let src=source.triangulate();
     let mut tris:Vec<Tri>=src.triangles.into_iter().zip(src.source_face.into_iter().map(|f| f as usize)).collect();
     let mut p:Vec<_>=source.vertices.iter().copied().map(Vec3::from_array).collect();
@@ -92,6 +95,14 @@ pub(super) fn reduce(source:&Mesh,opt:QuadOptions,goal:usize,sym:[bool;3])->Resu
                 let mut k=nt;k.sort_unstable();if !local.insert(k){ok=false;break}
                 let [x,y,z]=nt.map(|i|if i==a{pos}else{p[i as usize]});
                 let n=(y-x).cross(z-x);if n.dot(normals[fi])<=1e-8*n.length() || n.length_sq()<1e-24*normal(&p,t).length_sq(){ok=false;break}
+                // Local relative checks alone permit cumulative winding drift.
+                // A reference orientation constraint at the *current* triangle center
+                // rejects a collapse onto the opposite side of curved/thin geometry.
+                if let Some(tree)=&surface{
+                    let Some(hit)=tree.nearest_point((x+y+z)/3.)else{ok=false;break};
+                    let source_normal=orientation_w2::newell(source,hit.face_index as usize);
+                    if n.dot(source_normal)<0.05*n.length(){ok=false;break}
+                }
             }
             if !ok||local.is_empty(){continue}
             claimed[ai]=true;claimed[bi]=true;

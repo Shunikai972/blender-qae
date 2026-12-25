@@ -286,3 +286,42 @@ fn apply_transform_empty_supported_nonmesh_data_context_refused(){
     scene.set_location("Empty",[1.,2.,3.]).unwrap();let before=serde_json::to_vec(&scene).unwrap();
     assert!(scene.apply_transform("Empty").is_err());assert_eq!(before,serde_json::to_vec(&scene).unwrap());
 }
+
+#[test]
+fn join_material_index_presence_controls_null_source_remapping(){
+    use aether_scene::join::JoinOptions;
+    use std::collections::BTreeSet;
+    let mut scene=Scene::new("presence");
+    let a=scene.add_object("A",Mesh::create_box("A",[1.;3]),Transform::default());
+    let b=scene.add_object("B",Mesh::create_box("B",[1.;3]),Transform::default());
+    scene.objects.get_mut(&a).unwrap().source_mesh.material_slots.push("Red".into());
+    let mut absent=scene.clone();
+    absent.join_source_meshes_with_options("A",&["B".into()],&JoinOptions::default()).unwrap();
+    assert_eq!(absent.objects[&a].source_mesh.faces[6].material_index,1);
+    let mut explicit=scene.clone();
+    let options=JoinOptions{material_index_present:BTreeSet::from([b])};
+    explicit.join_source_meshes_with_options("A",&["B".into()],&options).unwrap();
+    assert_eq!(explicit.objects[&a].source_mesh.faces[6].material_index,0);
+    assert_eq!(explicit.objects[&a].source_mesh.material_slots,absent.objects[&a].source_mesh.material_slots);
+    let mut invalid=scene.clone();
+    invalid.objects.get_mut(&b).unwrap().source_mesh.faces[0].material_index=5;
+    invalid.join_source_meshes_with_options("A",&["B".into()],&options).unwrap();
+    assert_eq!(invalid.objects[&a].source_mesh.faces[6].material_index,5);
+    let before=serde_json::to_vec(&scene).unwrap();
+    assert!(scene.join_source_meshes_with_options("A",&["B".into()],&JoinOptions{material_index_present:BTreeSet::from([aether_core::ObjectId(999)])}).is_err());
+    assert_eq!(before,serde_json::to_vec(&scene).unwrap());
+}
+
+#[test]
+fn join_material_index_presence_follows_shared_source_datablock(){
+    use aether_scene::join::JoinOptions;
+    use std::collections::BTreeSet;
+    let mut scene=Scene::new("presence shared");
+    let a=scene.add_object("A",Mesh::create_box("A",[1.;3]),Transform::default());
+    let b=scene.add_object("B",Mesh::create_box("B",[1.;3]),Transform::default());
+    let c=scene.duplicate_object(b,"LinkedB",true).unwrap();
+    scene.objects.get_mut(&a).unwrap().source_mesh.material_slots.push("Red".into());
+    scene.join_source_meshes_with_options("A",&["B".into(),"LinkedB".into()],&JoinOptions{material_index_present:BTreeSet::from([c])}).unwrap();
+    assert_eq!(scene.objects[&a].source_mesh.faces.len(),18);
+    assert!(scene.objects[&a].source_mesh.faces.iter().all(|f|f.material_index==0));
+}

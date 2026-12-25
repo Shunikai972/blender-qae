@@ -60,7 +60,7 @@ fn color_and_constants_preserve_domains(){
     close(c[0]as f64,2.5,1e-6);close(c[1]as f64,0.875,1e-6);
     assert!(matches!(eval("FunctionNodeInputInt",[("Value",V::Int(16777221))]),V::Int(16777221)));
     assert!(matches!(eval("FunctionNodeInputInt",[("Value",V::Int(i64::MAX))]),V::InvalidInput(_)));
-    assert!(matches!(eval("FunctionNodeInputVector",[("Dimensions",V::Int(2))]),V::InvalidInput(_)));
+    assert!(matches!(eval("FunctionNodeInputVector",[("Dimensions",V::Int(5))]),V::InvalidInput(_)));
     assert!(matches!(eval("FunctionNodeInputString",[("Value",V::Text("café".into()))]),V::Text(x) if x=="café"));
 }
 #[test]

@@ -1,4 +1,8 @@
 {
+  "material_index_presence": {
+    "active": true,
+    "other": true
+  },
   "reference": "Blender 5.2.2 d13f752e3b9c actual bpy.ops.object.join, raw source and shared active users",
   "atol": 3e-06,
   "checks": [
@@ -232,9 +236,9 @@
     },
     {
       "id": "join.mesh.faces.1.material_index",
-      "status": "FAILED",
+      "status": "EXACT_MATCH",
       "expected": 0,
-      "actual": 1
+      "actual": 0
     },
     {
       "id": "join.mesh.faces.1.smooth",
@@ -1437,6 +1441,6 @@
       "actual": 1.0
     }
   ],
-  "passed": 238,
-  "failed": 1
+  "passed": 239,
+  "failed": 0
 }

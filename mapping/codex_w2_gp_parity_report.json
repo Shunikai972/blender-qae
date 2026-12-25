@@ -641,8 +641,8 @@
             "name": "duplicate_move"
           },
           "routed": true,
-          "rust_native_available": false,
-          "status": "UNSUPPORTED"
+          "rust_native_available": true,
+          "status": "IMPLEMENTED"
         },
         "final": [
           {
@@ -1077,7 +1077,7 @@
         },
         "undo": true
       },
-      "route_verified": false,
+      "route_verified": true,
       "max_abs_error": 0,
       "tolerance": 0,
       "limits": "Single visible unlocked POLY drawing, identity world transform, whole-stroke selection; no gesture, transforms or unsupported datablock attributes"
@@ -1692,8 +1692,8 @@
             "name": "duplicate_move"
           },
           "routed": true,
-          "rust_native_available": false,
-          "status": "UNSUPPORTED"
+          "rust_native_available": true,
+          "status": "IMPLEMENTED"
         },
         "final": [
           {
@@ -2101,7 +2101,7 @@
         },
         "undo": true
       },
-      "route_verified": false,
+      "route_verified": true,
       "max_abs_error": 0,
       "tolerance": 0,
       "limits": "Single visible unlocked POLY drawing, identity world transform, whole-stroke selection; no gesture, transforms or unsupported datablock attributes"
@@ -2809,8 +2809,8 @@
             "name": "duplicate_move"
           },
           "routed": true,
-          "rust_native_available": false,
-          "status": "UNSUPPORTED"
+          "rust_native_available": true,
+          "status": "IMPLEMENTED"
         },
         "final": [
           {
@@ -3311,7 +3311,7 @@
         },
         "undo": true
       },
-      "route_verified": false,
+      "route_verified": true,
       "max_abs_error": 0,
       "tolerance": 0,
       "limits": "Single visible unlocked POLY drawing, identity world transform, whole-stroke selection; no gesture, transforms or unsupported datablock attributes"
@@ -3859,8 +3859,8 @@
             "name": "duplicate_move"
           },
           "routed": true,
-          "rust_native_available": false,
-          "status": "UNSUPPORTED"
+          "rust_native_available": true,
+          "status": "IMPLEMENTED"
         },
         "final": [
           {
@@ -4201,7 +4201,7 @@
         },
         "undo": true
       },
-      "route_verified": false,
+      "route_verified": true,
       "max_abs_error": 0,
       "tolerance": 0,
       "limits": "Single visible unlocked POLY drawing, identity world transform, whole-stroke selection; no gesture, transforms or unsupported datablock attributes"
@@ -5302,5 +5302,5 @@
       "limits": "Single visible unlocked POLY drawing, identity world transform, whole-stroke selection; no gesture, transforms or unsupported datablock attributes"
     }
   ],
-  "native_binary_sha256": "59495d0a63bbec5799ec0972eb1a323b0b1cd9e1e3ae619c95dd5b6ce1052e03"
+  "native_binary_sha256": "5f23a42080a5aa28182de35be7904b74dc5e7f9451008f03093c1c8e391f81ff"
 }

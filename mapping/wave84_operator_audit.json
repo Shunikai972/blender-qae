@@ -1,7 +1,7 @@
 {
   "runtime": 2499,
   "routed": 2439,
-  "described_native": 2205,
+  "described_native": 2207,
   "fully_routed_modules": 65,
   "modules": 77,
   "missing": 60,
@@ -83,15 +83,14 @@
   ],
   "described_routes": 2439,
   "unverified": 0,
-  "refused": 234,
+  "refused": 232,
   "unverified_by_kind": {
-    "UNSUPPORTED": 234
+    "UNSUPPORTED": 232
   },
   "route_classification": {
     "anim.channel_view_pick": "UNSUPPORTED",
     "anim.channels_click": "UNSUPPORTED",
     "anim.channels_select_box": "UNSUPPORTED",
-    "anim.version_bone_hide_property": "UNSUPPORTED",
     "anim.view_curve_in_graph_editor": "UNSUPPORTED",
     "brush.asset_revert": "UNSUPPORTED",
     "clip.add_marker_at_click": "UNSUPPORTED",
@@ -122,7 +121,6 @@
     "graph.select_key_handles": "UNSUPPORTED",
     "graph.select_lasso": "UNSUPPORTED",
     "grease_pencil.brush_stroke": "UNSUPPORTED",
-    "grease_pencil.duplicate_move": "UNSUPPORTED",
     "grease_pencil.erase_box": "UNSUPPORTED",
     "grease_pencil.erase_lasso": "UNSUPPORTED",
     "grease_pencil.extrude_move": "UNSUPPORTED",

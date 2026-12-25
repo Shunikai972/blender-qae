@@ -2,6 +2,7 @@
 //! Video Sequence Editor (VSE) timeline modeled on Blender `source/blender/sequencer/`.
 
 pub mod modal_w2;
+pub mod avi_w2;
 
 use serde::{Deserialize, Serialize};
 
@@ -10,6 +11,7 @@ use serde::{Deserialize, Serialize};
 pub enum StripKind {
     Scene,
     Image,
+    Movie,
     Color,
     Audio,
     Crossfade,

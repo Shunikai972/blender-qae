@@ -1,0 +1,193 @@
+{
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "duration_seconds": 187.34299999999348,
+  "cases": {
+    "regular": {
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "native": [
+        4
+      ],
+      "blender": {
+        "stroke": [
+          "FINISHED"
+        ],
+        "activate": [
+          "FINISHED"
+        ],
+        "brush_type": "DRAW_FACE_SETS",
+        "face_sets": [
+          4
+        ],
+        "mask": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "source": [
+          3
+        ]
+      },
+      "limitations": "One planar face with controlled constant falloff and whole-face average mask; arbitrary viewport brush cache not covered."
+    },
+    "fullmask": {
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "native": [
+        3
+      ],
+      "blender": {
+        "stroke": [
+          "FINISHED"
+        ],
+        "activate": [
+          "FINISHED"
+        ],
+        "brush_type": "DRAW_FACE_SETS",
+        "face_sets": [
+          3
+        ],
+        "mask": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "alpha": 1.0,
+        "source": [
+          3
+        ]
+      },
+      "limitations": "One planar face with controlled constant falloff and whole-face average mask; arbitrary viewport brush cache not covered."
+    },
+    "half": {
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "native": [
+        4
+      ],
+      "blender": {
+        "stroke": [
+          "FINISHED"
+        ],
+        "activate": [
+          "FINISHED"
+        ],
+        "brush_type": "DRAW_FACE_SETS",
+        "face_sets": [
+          4
+        ],
+        "mask": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "alpha": 0.5,
+        "source": [
+          3
+        ]
+      },
+      "limitations": "One planar face with controlled constant falloff and whole-face average mask; arbitrary viewport brush cache not covered."
+    },
+    "strongmask": {
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "native": [
+        3
+      ],
+      "blender": {
+        "stroke": [
+          "FINISHED"
+        ],
+        "activate": [
+          "FINISHED"
+        ],
+        "brush_type": "DRAW_FACE_SETS",
+        "face_sets": [
+          3
+        ],
+        "mask": [
+          0.9,
+          0.9,
+          0.9,
+          0.9
+        ],
+        "alpha": 0.5,
+        "source": [
+          3
+        ]
+      },
+      "limitations": "One planar face with controlled constant falloff and whole-face average mask; arbitrary viewport brush cache not covered."
+    },
+    "mixed": {
+      "status": "EXACT_MATCH",
+      "max_abs_error": 0,
+      "tolerance": 0,
+      "native": [
+        4
+      ],
+      "blender": {
+        "stroke": [
+          "FINISHED"
+        ],
+        "activate": [
+          "FINISHED"
+        ],
+        "brush_type": "DRAW_FACE_SETS",
+        "face_sets": [
+          4
+        ],
+        "mask": [
+          0.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "alpha": 0.5,
+        "source": [
+          3
+        ]
+      },
+      "limitations": "One planar face with controlled constant falloff and whole-face average mask; arbitrary viewport brush cache not covered."
+    },
+    "multi_viewport": {
+      "status": "PARTIAL",
+      "blender": {
+        "stroke": [
+          "FINISHED"
+        ],
+        "activate": [
+          "FINISHED"
+        ],
+        "brush_type": "DRAW_FACE_SETS",
+        "face_sets": [
+          4,
+          4,
+          4,
+          3,
+          4,
+          3
+        ],
+        "mask": null,
+        "alpha": 1.0,
+        "source": [
+          1,
+          3,
+          1,
+          3,
+          1,
+          3
+        ]
+      },
+      "limitations": "Multi-face headless viewport coverage differs from nominal brush sphere; no native result inferred from the observed output. Need actual screen-space/raycast cache to compare geometry on this case."
+    }
+  }
+}

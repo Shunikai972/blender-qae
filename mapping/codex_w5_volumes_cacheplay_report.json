@@ -1,0 +1,99 @@
+{
+  "reference": "Blender 5.2.2 d13f752e3b9c actual bake_mesh after .blend reopen",
+  "reencoded_data_records": 18,
+  "config": "original unchanged",
+  "cases": [
+    {
+      "id": "mesh_replay_frame_1",
+      "status": "EXACT_MATCH",
+      "vertices": [
+        658,
+        658
+      ],
+      "triangles": [
+        1312,
+        1312
+      ],
+      "max_abs_error": 0.0,
+      "sha256_original": "7b3126b07d24eb18078f79ef9da19d3c397c5c48f89e6abb930562be5bdd3e2a",
+      "sha256_transcoded": "7b3126b07d24eb18078f79ef9da19d3c397c5c48f89e6abb930562be5bdd3e2a"
+    },
+    {
+      "id": "mesh_replay_frame_2",
+      "status": "EXACT_MATCH",
+      "vertices": [
+        656,
+        656
+      ],
+      "triangles": [
+        1308,
+        1308
+      ],
+      "max_abs_error": 0.0,
+      "sha256_original": "da12d4e1faa946202fcde4b2f16bf30e043765fc464ba4eae5f508769c8eda4f",
+      "sha256_transcoded": "da12d4e1faa946202fcde4b2f16bf30e043765fc464ba4eae5f508769c8eda4f"
+    },
+    {
+      "id": "mesh_replay_frame_3",
+      "status": "EXACT_MATCH",
+      "vertices": [
+        662,
+        662
+      ],
+      "triangles": [
+        1320,
+        1320
+      ],
+      "max_abs_error": 0.0,
+      "sha256_original": "b06a6fe84990fb14775b0583955412eb0fbdd7f6e385239c0f02e4f05baa07ec",
+      "sha256_transcoded": "b06a6fe84990fb14775b0583955412eb0fbdd7f6e385239c0f02e4f05baa07ec"
+    },
+    {
+      "id": "mesh_replay_frame_4",
+      "status": "EXACT_MATCH",
+      "vertices": [
+        660,
+        660
+      ],
+      "triangles": [
+        1316,
+        1316
+      ],
+      "max_abs_error": 0.0,
+      "sha256_original": "a681f5d8b322fad00d3fbf792f83b1da823d1956ffab4f37643cd27bde1350ff",
+      "sha256_transcoded": "a681f5d8b322fad00d3fbf792f83b1da823d1956ffab4f37643cd27bde1350ff"
+    },
+    {
+      "id": "mesh_replay_frame_5",
+      "status": "EXACT_MATCH",
+      "vertices": [
+        662,
+        662
+      ],
+      "triangles": [
+        1320,
+        1320
+      ],
+      "max_abs_error": 0.0,
+      "sha256_original": "aeccc67cbfa8f904e1a74941f704e134008de72a0e28fe94aba04c08af7c70ed",
+      "sha256_transcoded": "aeccc67cbfa8f904e1a74941f704e134008de72a0e28fe94aba04c08af7c70ed"
+    },
+    {
+      "id": "mesh_replay_frame_6",
+      "status": "EXACT_MATCH",
+      "vertices": [
+        648,
+        648
+      ],
+      "triangles": [
+        1292,
+        1292
+      ],
+      "max_abs_error": 0.0,
+      "sha256_original": "248b64ff3a005e00bd37569b7861af27dd830bacec652970bd0e107a81c3b25f",
+      "sha256_transcoded": "248b64ff3a005e00bd37569b7861af27dd830bacec652970bd0e107a81c3b25f"
+    }
+  ],
+  "passed": 6,
+  "failed": 0
+}

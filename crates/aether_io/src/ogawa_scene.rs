@@ -146,6 +146,11 @@ impl OgawaSubdTags{
     }
 }
 
+/// Alembic FaceSet membership, in original polygon order. A set can share faces
+/// with other sets unless the exclusive hint is explicitly requested.
+#[derive(Clone,Debug,Default,PartialEq)]
+pub struct OgawaFaceSet{pub samples:Vec<Vec<i32>>,pub exclusive:bool}
+
 #[derive(Default)]
 pub struct OgawaMeshExtras {
     pub subdivision_cage:bool,
@@ -153,6 +158,7 @@ pub struct OgawaMeshExtras {
     pub point_vec2:std::collections::BTreeMap<String,Vec<Vec<[f32;2]>>>,
     pub velocities:Vec<Vec<[f32;3]>>,
     pub subd_tags:Vec<OgawaSubdTags>,
+    pub face_sets:std::collections::BTreeMap<String,OgawaFaceSet>,
 }
 pub fn export_ogawa_hierarchy(objects:&[OgawaMeshNode<'_>],fps:f64,first_frame:i32)->Result<Vec<u8>,AetherError>{
     export_ogawa_hierarchy_with_extras(objects,&Default::default(),fps,first_frame)
@@ -449,9 +455,37 @@ pub fn export_ogawa_hierarchy_with_extras(objects:&[OgawaMeshNode<'_>],extras:&s
         }
         let geom = archive.compound(props, &hdr);
         let shape_props = archive.compound(vec![geom], &compound_meta(if subd{26}else{6}, ".geom"));
-        let mut shape_header = vec![];
-        footer(&mut shape_header, &keys, &[]);
-        let shape = archive.compound(vec![shape_props], &shape_header);
+        let mut shape_header=vec![];let mut shape_children=vec![shape_props];let mut face_keys=vec![];
+        if let Some(extra)=extras.get(&idx){
+            if extra.face_sets.len()>4096{return Err(invalid())}
+            let mut used:Vec<std::collections::BTreeMap<i32,bool>>=vec![Default::default();frames];
+            for (name,set) in &extra.face_sets{
+                if name.is_empty()||name.len()>249||name.contains(['/',char::from(0)])||!(set.samples.len()==1||set.samples.len()==frames){return Err(invalid())}
+                let mut values=vec![];let mut bounds=vec![];
+                for f in 0..frames{
+                    let ids=&set.samples[f.min(set.samples.len()-1)];let mesh=&sequence[f];
+                    if ids.windows(2).any(|p|p[0]>=p[1])||ids.iter().any(|&v|v<0||v as usize>=mesh.faces.len()){return Err(invalid())}
+                    let mut b=[f64::MAX,f64::MAX,f64::MAX,-f64::MAX,-f64::MAX,-f64::MAX];
+                    for &i in ids{
+                        if let Some(old)=used[f].insert(i,set.exclusive){if old||set.exclusive{return Err(invalid())}}
+                        for &v in &mesh.faces[i as usize].vertices{
+                            let [x,y,z]=mesh.vertices[v as usize];let p=[x,z,-y];
+                            for k in 0..3{b[k]=b[k].min(p[k]);b[k+3]=b[k+3].max(p[k]);}
+                        }
+                    }
+                    values.push(ids.iter().flat_map(|x|x.to_le_bytes()).collect());
+                    bounds.push(b.into_iter().flat_map(f64::to_le_bytes).collect());
+                }
+                let mut hh=vec![];property(&mut hh,0x3065b1,n,".selfBnds");property(&mut hh,0x1562,n,".faces");
+                let mut children=vec![archive.samples(&bounds,false),archive.samples(&values,true)];
+                if set.exclusive{property(&mut hh,0x1c51,1,".facesExclusive");children.push(archive.samples(&[1u32.to_le_bytes().to_vec()],false));}
+                let group=archive.compound(children,&hh);let prop=archive.compound(vec![group],&compound_meta(29,".faceset"));
+                let mut oh=vec![];footer(&mut oh,&hh,&[]);let entry=archive.compound(vec![prop],&oh);
+                child(&mut shape_header,name,30);shape_children.push(entry);face_keys.extend(digest(&oh));
+            }
+        }
+        footer(&mut shape_header,&keys,&face_keys);
+        let shape=archive.compound(shape_children,&shape_header);
         shapes[idx]=Some((shape,digest(&shape_header)));
     }
     let mut built=vec![None;objects.len()];
@@ -539,7 +573,9 @@ fn finish(
         "arrayExtent=1;geoScope=fvr;interpretation=vector;isGeomParam=true;podExtent=3;podName=float32_t",
         "schema=AbcGeom_SubD_v1;schemaBaseType=AbcGeom_GeomBase_v1",
         "schema=AbcGeom_SubD_v1;schemaBaseType=AbcGeom_GeomBase_v1;schemaObjTitle=AbcGeom_SubD_v1:.geom",
-        "arrayExtent=1;geoScope=vtx;interpretation=vector;isGeomParam=true;podExtent=2;podName=float32_t"
+        "arrayExtent=1;geoScope=vtx;interpretation=vector;isGeomParam=true;podExtent=2;podName=float32_t",
+        "schema=AbcGeom_FaceSet_v1;schemaBaseType=AbcGeom_GeomBase_v1",
+        "schema=AbcGeom_FaceSet_v1;schemaBaseType=AbcGeom_GeomBase_v1;schemaObjTitle=AbcGeom_FaceSet_v1:.faceset"
     ]{table.push(entry.len() as u8);table.extend(entry.as_bytes());}
     let metadata = archive.data(&table);
     let offset = archive.group(&[version, api, top, meta, clock, metadata]);

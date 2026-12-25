@@ -1,0 +1,4690 @@
+{
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "reference_only": true,
+  "cases": [
+    {
+      "id": "node.closure_input_item_move",
+      "node_type": "NodeClosureOutput",
+      "collection": "input_items",
+      "active_property": "active_input_index",
+      "paired": "NodeClosureInput",
+      "active_node": "Pair",
+      "linked_socket": "Item_2",
+      "initial": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": "AUTO",
+            "identifier": null
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": null,
+            "structure": "SINGLE",
+            "identifier": null
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": null,
+            "structure": "AUTO",
+            "identifier": null
+          }
+        ],
+        "active": 2,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "Closure",
+                "Closure",
+                "NodeSocketClosure"
+              ]
+            ]
+          },
+          "Pair": {
+            "inputs": [],
+            "outputs": [
+              [
+                "First",
+                "Item_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Item_1",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "Item_2",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "Pair",
+            "Item_2",
+            "LinkTarget",
+            "Vector",
+            true
+          ]
+        ]
+      },
+      "after": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": "AUTO",
+            "identifier": null
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": null,
+            "structure": "AUTO",
+            "identifier": null
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": null,
+            "structure": "SINGLE",
+            "identifier": null
+          }
+        ],
+        "active": 1,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "Closure",
+                "Closure",
+                "NodeSocketClosure"
+              ]
+            ]
+          },
+          "Pair": {
+            "inputs": [],
+            "outputs": [
+              [
+                "First",
+                "Item_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Last",
+                "Item_2",
+                "NodeSocketVector"
+              ],
+              [
+                "Middle",
+                "Item_1",
+                "NodeSocketInt"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "Pair",
+            "Item_2",
+            "LinkTarget",
+            "Vector",
+            true
+          ]
+        ]
+      },
+      "restored": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": "AUTO",
+            "identifier": null
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": null,
+            "structure": "SINGLE",
+            "identifier": null
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": null,
+            "structure": "AUTO",
+            "identifier": null
+          }
+        ],
+        "active": 2,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "Closure",
+                "Closure",
+                "NodeSocketClosure"
+              ]
+            ]
+          },
+          "Pair": {
+            "inputs": [],
+            "outputs": [
+              [
+                "First",
+                "Item_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Item_1",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "Item_2",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "Pair",
+            "Item_2",
+            "LinkTarget",
+            "Vector",
+            true
+          ]
+        ]
+      },
+      "boundary": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": "AUTO",
+            "identifier": null
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": null,
+            "structure": "SINGLE",
+            "identifier": null
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": null,
+            "structure": "AUTO",
+            "identifier": null
+          }
+        ],
+        "active": 2,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "Closure",
+                "Closure",
+                "NodeSocketClosure"
+              ]
+            ]
+          },
+          "Pair": {
+            "inputs": [],
+            "outputs": [
+              [
+                "First",
+                "Item_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Item_1",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "Item_2",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "Pair",
+            "Item_2",
+            "LinkTarget",
+            "Vector",
+            true
+          ]
+        ]
+      },
+      "statuses": [
+        [
+          "FINISHED"
+        ],
+        [
+          "FINISHED"
+        ],
+        [
+          "FINISHED"
+        ]
+      ],
+      "verified": true
+    },
+    {
+      "id": "node.closure_output_item_move",
+      "node_type": "NodeClosureOutput",
+      "collection": "output_items",
+      "active_property": "active_output_index",
+      "paired": "NodeClosureInput",
+      "active_node": "Main",
+      "linked_socket": "Item_2",
+      "initial": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": "AUTO",
+            "identifier": null
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": null,
+            "structure": "SINGLE",
+            "identifier": null
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": null,
+            "structure": "AUTO",
+            "identifier": null
+          }
+        ],
+        "active": 2,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "First",
+                "Item_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Item_1",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "Item_2",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "Closure",
+                "Closure",
+                "NodeSocketClosure"
+              ]
+            ]
+          },
+          "Pair": {
+            "inputs": [],
+            "outputs": [
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "LinkSource",
+            "Vector",
+            "Main",
+            "Item_2",
+            true
+          ]
+        ]
+      },
+      "after": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": "AUTO",
+            "identifier": null
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": null,
+            "structure": "AUTO",
+            "identifier": null
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": null,
+            "structure": "SINGLE",
+            "identifier": null
+          }
+        ],
+        "active": 1,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "First",
+                "Item_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Last",
+                "Item_2",
+                "NodeSocketVector"
+              ],
+              [
+                "Middle",
+                "Item_1",
+                "NodeSocketInt"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "Closure",
+                "Closure",
+                "NodeSocketClosure"
+              ]
+            ]
+          },
+          "Pair": {
+            "inputs": [],
+            "outputs": [
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "LinkSource",
+            "Vector",
+            "Main",
+            "Item_2",
+            true
+          ]
+        ]
+      },
+      "restored": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": "AUTO",
+            "identifier": null
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": null,
+            "structure": "SINGLE",
+            "identifier": null
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": null,
+            "structure": "AUTO",
+            "identifier": null
+          }
+        ],
+        "active": 2,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "First",
+                "Item_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Item_1",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "Item_2",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "Closure",
+                "Closure",
+                "NodeSocketClosure"
+              ]
+            ]
+          },
+          "Pair": {
+            "inputs": [],
+            "outputs": [
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "LinkSource",
+            "Vector",
+            "Main",
+            "Item_2",
+            true
+          ]
+        ]
+      },
+      "boundary": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": "AUTO",
+            "identifier": null
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": null,
+            "structure": "SINGLE",
+            "identifier": null
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": null,
+            "structure": "AUTO",
+            "identifier": null
+          }
+        ],
+        "active": 2,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "First",
+                "Item_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Item_1",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "Item_2",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "Closure",
+                "Closure",
+                "NodeSocketClosure"
+              ]
+            ]
+          },
+          "Pair": {
+            "inputs": [],
+            "outputs": [
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "LinkSource",
+            "Vector",
+            "Main",
+            "Item_2",
+            true
+          ]
+        ]
+      },
+      "statuses": [
+        [
+          "FINISHED"
+        ],
+        [
+          "FINISHED"
+        ],
+        [
+          "FINISHED"
+        ]
+      ],
+      "verified": true
+    },
+    {
+      "id": "node.closure_to_list_item_move",
+      "node_type": "GeometryNodeClosureToList",
+      "collection": "list_items",
+      "active_property": "active_index",
+      "paired": null,
+      "active_node": "Main",
+      "linked_socket": "List_2",
+      "initial": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": "SINGLE",
+            "identifier": 0
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": null,
+            "structure": "SINGLE",
+            "identifier": 1
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": null,
+            "structure": "SINGLE",
+            "identifier": 2
+          }
+        ],
+        "active": 2,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "Count",
+                "Count",
+                "NodeSocketInt"
+              ],
+              [
+                "Closure",
+                "Closure",
+                "NodeSocketClosure"
+              ]
+            ],
+            "outputs": [
+              [
+                "First",
+                "List_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "List_1",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "List_2",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "Main",
+            "List_2",
+            "LinkTarget",
+            "List",
+            true
+          ]
+        ]
+      },
+      "after": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": "SINGLE",
+            "identifier": 0
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": null,
+            "structure": "SINGLE",
+            "identifier": 2
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": null,
+            "structure": "SINGLE",
+            "identifier": 1
+          }
+        ],
+        "active": 1,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "Count",
+                "Count",
+                "NodeSocketInt"
+              ],
+              [
+                "Closure",
+                "Closure",
+                "NodeSocketClosure"
+              ]
+            ],
+            "outputs": [
+              [
+                "First",
+                "List_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Last",
+                "List_2",
+                "NodeSocketVector"
+              ],
+              [
+                "Middle",
+                "List_1",
+                "NodeSocketInt"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "Main",
+            "List_2",
+            "LinkTarget",
+            "List",
+            true
+          ]
+        ]
+      },
+      "restored": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": "SINGLE",
+            "identifier": 0
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": null,
+            "structure": "SINGLE",
+            "identifier": 1
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": null,
+            "structure": "SINGLE",
+            "identifier": 2
+          }
+        ],
+        "active": 2,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "Count",
+                "Count",
+                "NodeSocketInt"
+              ],
+              [
+                "Closure",
+                "Closure",
+                "NodeSocketClosure"
+              ]
+            ],
+            "outputs": [
+              [
+                "First",
+                "List_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "List_1",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "List_2",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "Main",
+            "List_2",
+            "LinkTarget",
+            "List",
+            true
+          ]
+        ]
+      },
+      "boundary": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": "SINGLE",
+            "identifier": 0
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": null,
+            "structure": "SINGLE",
+            "identifier": 1
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": null,
+            "structure": "SINGLE",
+            "identifier": 2
+          }
+        ],
+        "active": 2,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "Count",
+                "Count",
+                "NodeSocketInt"
+              ],
+              [
+                "Closure",
+                "Closure",
+                "NodeSocketClosure"
+              ]
+            ],
+            "outputs": [
+              [
+                "First",
+                "List_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "List_1",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "List_2",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "Main",
+            "List_2",
+            "LinkTarget",
+            "List",
+            true
+          ]
+        ]
+      },
+      "statuses": [
+        [
+          "FINISHED"
+        ],
+        [
+          "FINISHED"
+        ],
+        [
+          "FINISHED"
+        ]
+      ],
+      "verified": true
+    },
+    {
+      "id": "node.evaluate_closure_input_item_move",
+      "node_type": "NodeEvaluateClosure",
+      "collection": "input_items",
+      "active_property": "active_input_index",
+      "paired": null,
+      "active_node": "Main",
+      "linked_socket": "Item_2",
+      "initial": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": "AUTO",
+            "identifier": null
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": null,
+            "structure": "SINGLE",
+            "identifier": null
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": null,
+            "structure": "AUTO",
+            "identifier": null
+          }
+        ],
+        "active": 2,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "Closure",
+                "Closure",
+                "NodeSocketClosure"
+              ],
+              [
+                "First",
+                "Item_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Item_1",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "Item_2",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "LinkSource",
+            "Vector",
+            "Main",
+            "Item_2",
+            true
+          ]
+        ]
+      },
+      "after": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": "AUTO",
+            "identifier": null
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": null,
+            "structure": "AUTO",
+            "identifier": null
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": null,
+            "structure": "SINGLE",
+            "identifier": null
+          }
+        ],
+        "active": 1,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "Closure",
+                "Closure",
+                "NodeSocketClosure"
+              ],
+              [
+                "First",
+                "Item_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Last",
+                "Item_2",
+                "NodeSocketVector"
+              ],
+              [
+                "Middle",
+                "Item_1",
+                "NodeSocketInt"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "LinkSource",
+            "Vector",
+            "Main",
+            "Item_2",
+            true
+          ]
+        ]
+      },
+      "restored": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": "AUTO",
+            "identifier": null
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": null,
+            "structure": "SINGLE",
+            "identifier": null
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": null,
+            "structure": "AUTO",
+            "identifier": null
+          }
+        ],
+        "active": 2,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "Closure",
+                "Closure",
+                "NodeSocketClosure"
+              ],
+              [
+                "First",
+                "Item_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Item_1",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "Item_2",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "LinkSource",
+            "Vector",
+            "Main",
+            "Item_2",
+            true
+          ]
+        ]
+      },
+      "boundary": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": "AUTO",
+            "identifier": null
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": null,
+            "structure": "SINGLE",
+            "identifier": null
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": null,
+            "structure": "AUTO",
+            "identifier": null
+          }
+        ],
+        "active": 2,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "Closure",
+                "Closure",
+                "NodeSocketClosure"
+              ],
+              [
+                "First",
+                "Item_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Item_1",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "Item_2",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "LinkSource",
+            "Vector",
+            "Main",
+            "Item_2",
+            true
+          ]
+        ]
+      },
+      "statuses": [
+        [
+          "FINISHED"
+        ],
+        [
+          "FINISHED"
+        ],
+        [
+          "FINISHED"
+        ]
+      ],
+      "verified": true
+    },
+    {
+      "id": "node.evaluate_closure_output_item_move",
+      "node_type": "NodeEvaluateClosure",
+      "collection": "output_items",
+      "active_property": "active_output_index",
+      "paired": null,
+      "active_node": "Main",
+      "linked_socket": "Item_2",
+      "initial": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": "AUTO",
+            "identifier": null
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": null,
+            "structure": "SINGLE",
+            "identifier": null
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": null,
+            "structure": "AUTO",
+            "identifier": null
+          }
+        ],
+        "active": 2,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "Closure",
+                "Closure",
+                "NodeSocketClosure"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "First",
+                "Item_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Item_1",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "Item_2",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "Main",
+            "Item_2",
+            "LinkTarget",
+            "Vector",
+            true
+          ]
+        ]
+      },
+      "after": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": "AUTO",
+            "identifier": null
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": null,
+            "structure": "AUTO",
+            "identifier": null
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": null,
+            "structure": "SINGLE",
+            "identifier": null
+          }
+        ],
+        "active": 1,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "Closure",
+                "Closure",
+                "NodeSocketClosure"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "First",
+                "Item_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Last",
+                "Item_2",
+                "NodeSocketVector"
+              ],
+              [
+                "Middle",
+                "Item_1",
+                "NodeSocketInt"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "Main",
+            "Item_2",
+            "LinkTarget",
+            "Vector",
+            true
+          ]
+        ]
+      },
+      "restored": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": "AUTO",
+            "identifier": null
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": null,
+            "structure": "SINGLE",
+            "identifier": null
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": null,
+            "structure": "AUTO",
+            "identifier": null
+          }
+        ],
+        "active": 2,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "Closure",
+                "Closure",
+                "NodeSocketClosure"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "First",
+                "Item_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Item_1",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "Item_2",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "Main",
+            "Item_2",
+            "LinkTarget",
+            "Vector",
+            true
+          ]
+        ]
+      },
+      "boundary": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": "AUTO",
+            "identifier": null
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": null,
+            "structure": "SINGLE",
+            "identifier": null
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": null,
+            "structure": "AUTO",
+            "identifier": null
+          }
+        ],
+        "active": 2,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "Closure",
+                "Closure",
+                "NodeSocketClosure"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "First",
+                "Item_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Item_1",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "Item_2",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "Main",
+            "Item_2",
+            "LinkTarget",
+            "Vector",
+            true
+          ]
+        ]
+      },
+      "statuses": [
+        [
+          "FINISHED"
+        ],
+        [
+          "FINISHED"
+        ],
+        [
+          "FINISHED"
+        ]
+      ],
+      "verified": true
+    },
+    {
+      "id": "node.field_to_grid_item_move",
+      "node_type": "GeometryNodeFieldToGrid",
+      "collection": "grid_items",
+      "active_property": "active_index",
+      "paired": null,
+      "active_node": "Main",
+      "linked_socket": "Field_2",
+      "initial": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": null,
+            "identifier": 0
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": null,
+            "structure": null,
+            "identifier": 1
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": null,
+            "structure": null,
+            "identifier": 2
+          }
+        ],
+        "active": 2,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "Topology",
+                "Topology",
+                "NodeSocketFloat"
+              ],
+              [
+                "First",
+                "Field_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Field_1",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "Field_2",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "First",
+                "Grid_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Grid_1",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "Grid_2",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "LinkSource",
+            "Vector",
+            "Main",
+            "Field_2",
+            true
+          ]
+        ]
+      },
+      "after": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": null,
+            "identifier": 0
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": null,
+            "structure": null,
+            "identifier": 2
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": null,
+            "structure": null,
+            "identifier": 1
+          }
+        ],
+        "active": 1,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "Topology",
+                "Topology",
+                "NodeSocketFloat"
+              ],
+              [
+                "First",
+                "Field_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Last",
+                "Field_2",
+                "NodeSocketVector"
+              ],
+              [
+                "Middle",
+                "Field_1",
+                "NodeSocketInt"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "First",
+                "Grid_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Last",
+                "Grid_2",
+                "NodeSocketVector"
+              ],
+              [
+                "Middle",
+                "Grid_1",
+                "NodeSocketInt"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "LinkSource",
+            "Vector",
+            "Main",
+            "Field_2",
+            true
+          ]
+        ]
+      },
+      "restored": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": null,
+            "identifier": 0
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": null,
+            "structure": null,
+            "identifier": 1
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": null,
+            "structure": null,
+            "identifier": 2
+          }
+        ],
+        "active": 2,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "Topology",
+                "Topology",
+                "NodeSocketFloat"
+              ],
+              [
+                "First",
+                "Field_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Field_1",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "Field_2",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "First",
+                "Grid_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Grid_1",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "Grid_2",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "LinkSource",
+            "Vector",
+            "Main",
+            "Field_2",
+            true
+          ]
+        ]
+      },
+      "boundary": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": null,
+            "identifier": 0
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": null,
+            "structure": null,
+            "identifier": 1
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": null,
+            "structure": null,
+            "identifier": 2
+          }
+        ],
+        "active": 2,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "Topology",
+                "Topology",
+                "NodeSocketFloat"
+              ],
+              [
+                "First",
+                "Field_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Field_1",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "Field_2",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "First",
+                "Grid_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Grid_1",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "Grid_2",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "LinkSource",
+            "Vector",
+            "Main",
+            "Field_2",
+            true
+          ]
+        ]
+      },
+      "statuses": [
+        [
+          "FINISHED"
+        ],
+        [
+          "FINISHED"
+        ],
+        [
+          "FINISHED"
+        ]
+      ],
+      "verified": true
+    },
+    {
+      "id": "node.field_to_list_item_move",
+      "node_type": "GeometryNodeFieldToList",
+      "collection": "list_items",
+      "active_property": "active_index",
+      "paired": null,
+      "active_node": "Main",
+      "linked_socket": "Field_2",
+      "initial": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": null,
+            "identifier": 0
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": null,
+            "structure": null,
+            "identifier": 1
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": null,
+            "structure": null,
+            "identifier": 2
+          }
+        ],
+        "active": 2,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "Count",
+                "Count",
+                "NodeSocketInt"
+              ],
+              [
+                "First",
+                "Field_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Field_1",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "Field_2",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "First",
+                "List_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "List_1",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "List_2",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "LinkSource",
+            "Vector",
+            "Main",
+            "Field_2",
+            true
+          ]
+        ]
+      },
+      "after": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": null,
+            "identifier": 0
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": null,
+            "structure": null,
+            "identifier": 2
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": null,
+            "structure": null,
+            "identifier": 1
+          }
+        ],
+        "active": 1,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "Count",
+                "Count",
+                "NodeSocketInt"
+              ],
+              [
+                "First",
+                "Field_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Last",
+                "Field_2",
+                "NodeSocketVector"
+              ],
+              [
+                "Middle",
+                "Field_1",
+                "NodeSocketInt"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "First",
+                "List_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Last",
+                "List_2",
+                "NodeSocketVector"
+              ],
+              [
+                "Middle",
+                "List_1",
+                "NodeSocketInt"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "LinkSource",
+            "Vector",
+            "Main",
+            "Field_2",
+            true
+          ]
+        ]
+      },
+      "restored": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": null,
+            "identifier": 0
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": null,
+            "structure": null,
+            "identifier": 1
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": null,
+            "structure": null,
+            "identifier": 2
+          }
+        ],
+        "active": 2,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "Count",
+                "Count",
+                "NodeSocketInt"
+              ],
+              [
+                "First",
+                "Field_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Field_1",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "Field_2",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "First",
+                "List_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "List_1",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "List_2",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "LinkSource",
+            "Vector",
+            "Main",
+            "Field_2",
+            true
+          ]
+        ]
+      },
+      "boundary": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": null,
+            "identifier": 0
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": null,
+            "structure": null,
+            "identifier": 1
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": null,
+            "structure": null,
+            "identifier": 2
+          }
+        ],
+        "active": 2,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "Count",
+                "Count",
+                "NodeSocketInt"
+              ],
+              [
+                "First",
+                "Field_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Field_1",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "Field_2",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "First",
+                "List_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "List_1",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "List_2",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "LinkSource",
+            "Vector",
+            "Main",
+            "Field_2",
+            true
+          ]
+        ]
+      },
+      "statuses": [
+        [
+          "FINISHED"
+        ],
+        [
+          "FINISHED"
+        ],
+        [
+          "FINISHED"
+        ]
+      ],
+      "verified": true
+    },
+    {
+      "id": "node.foreach_geometry_element_zone_generation_item_move",
+      "node_type": "GeometryNodeForeachGeometryElementOutput",
+      "collection": "generation_items",
+      "active_property": "active_generation_index",
+      "paired": "GeometryNodeForeachGeometryElementInput",
+      "active_node": "Main",
+      "linked_socket": "Generation_3",
+      "initial": {
+        "items": [
+          {
+            "name": "Geometry",
+            "kind": "GEOMETRY",
+            "domain": "POINT",
+            "structure": null,
+            "identifier": null
+          },
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": "POINT",
+            "structure": null,
+            "identifier": null
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": "FACE",
+            "structure": null,
+            "identifier": null
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": "POINT",
+            "structure": null,
+            "identifier": null
+          }
+        ],
+        "active": 3,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "",
+                "__extend__main",
+                "NodeSocketVirtual"
+              ],
+              [
+                "Geometry",
+                "Generation_0",
+                "NodeSocketGeometry"
+              ],
+              [
+                "First",
+                "Generation_1",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Generation_2",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "Generation_3",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__generation",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "Geometry",
+                "Geometry",
+                "NodeSocketGeometry"
+              ],
+              [
+                "",
+                "__extend__main",
+                "NodeSocketVirtual"
+              ],
+              [
+                "Geometry",
+                "Generation_0",
+                "NodeSocketGeometry"
+              ],
+              [
+                "First",
+                "Generation_1",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Generation_2",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "Generation_3",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__generation",
+                "NodeSocketVirtual"
+              ]
+            ]
+          },
+          "Pair": {
+            "inputs": [
+              [
+                "Geometry",
+                "Geometry",
+                "NodeSocketGeometry"
+              ],
+              [
+                "Selection",
+                "Selection",
+                "NodeSocketBool"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "Index",
+                "Index",
+                "NodeSocketInt"
+              ],
+              [
+                "Element",
+                "Element",
+                "NodeSocketGeometry"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "LinkSource",
+            "Vector",
+            "Main",
+            "Generation_3",
+            true
+          ]
+        ]
+      },
+      "after": {
+        "items": [
+          {
+            "name": "Geometry",
+            "kind": "GEOMETRY",
+            "domain": "POINT",
+            "structure": null,
+            "identifier": null
+          },
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": "POINT",
+            "structure": null,
+            "identifier": null
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": "POINT",
+            "structure": null,
+            "identifier": null
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": "FACE",
+            "structure": null,
+            "identifier": null
+          }
+        ],
+        "active": 2,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "",
+                "__extend__main",
+                "NodeSocketVirtual"
+              ],
+              [
+                "Geometry",
+                "Generation_0",
+                "NodeSocketGeometry"
+              ],
+              [
+                "First",
+                "Generation_1",
+                "NodeSocketFloat"
+              ],
+              [
+                "Last",
+                "Generation_3",
+                "NodeSocketVector"
+              ],
+              [
+                "Middle",
+                "Generation_2",
+                "NodeSocketInt"
+              ],
+              [
+                "",
+                "__extend__generation",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "Geometry",
+                "Geometry",
+                "NodeSocketGeometry"
+              ],
+              [
+                "",
+                "__extend__main",
+                "NodeSocketVirtual"
+              ],
+              [
+                "Geometry",
+                "Generation_0",
+                "NodeSocketGeometry"
+              ],
+              [
+                "First",
+                "Generation_1",
+                "NodeSocketFloat"
+              ],
+              [
+                "Last",
+                "Generation_3",
+                "NodeSocketVector"
+              ],
+              [
+                "Middle",
+                "Generation_2",
+                "NodeSocketInt"
+              ],
+              [
+                "",
+                "__extend__generation",
+                "NodeSocketVirtual"
+              ]
+            ]
+          },
+          "Pair": {
+            "inputs": [
+              [
+                "Geometry",
+                "Geometry",
+                "NodeSocketGeometry"
+              ],
+              [
+                "Selection",
+                "Selection",
+                "NodeSocketBool"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "Index",
+                "Index",
+                "NodeSocketInt"
+              ],
+              [
+                "Element",
+                "Element",
+                "NodeSocketGeometry"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "LinkSource",
+            "Vector",
+            "Main",
+            "Generation_3",
+            true
+          ]
+        ]
+      },
+      "restored": {
+        "items": [
+          {
+            "name": "Geometry",
+            "kind": "GEOMETRY",
+            "domain": "POINT",
+            "structure": null,
+            "identifier": null
+          },
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": "POINT",
+            "structure": null,
+            "identifier": null
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": "FACE",
+            "structure": null,
+            "identifier": null
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": "POINT",
+            "structure": null,
+            "identifier": null
+          }
+        ],
+        "active": 3,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "",
+                "__extend__main",
+                "NodeSocketVirtual"
+              ],
+              [
+                "Geometry",
+                "Generation_0",
+                "NodeSocketGeometry"
+              ],
+              [
+                "First",
+                "Generation_1",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Generation_2",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "Generation_3",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__generation",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "Geometry",
+                "Geometry",
+                "NodeSocketGeometry"
+              ],
+              [
+                "",
+                "__extend__main",
+                "NodeSocketVirtual"
+              ],
+              [
+                "Geometry",
+                "Generation_0",
+                "NodeSocketGeometry"
+              ],
+              [
+                "First",
+                "Generation_1",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Generation_2",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "Generation_3",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__generation",
+                "NodeSocketVirtual"
+              ]
+            ]
+          },
+          "Pair": {
+            "inputs": [
+              [
+                "Geometry",
+                "Geometry",
+                "NodeSocketGeometry"
+              ],
+              [
+                "Selection",
+                "Selection",
+                "NodeSocketBool"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "Index",
+                "Index",
+                "NodeSocketInt"
+              ],
+              [
+                "Element",
+                "Element",
+                "NodeSocketGeometry"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "LinkSource",
+            "Vector",
+            "Main",
+            "Generation_3",
+            true
+          ]
+        ]
+      },
+      "boundary": {
+        "items": [
+          {
+            "name": "Geometry",
+            "kind": "GEOMETRY",
+            "domain": "POINT",
+            "structure": null,
+            "identifier": null
+          },
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": "POINT",
+            "structure": null,
+            "identifier": null
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": "FACE",
+            "structure": null,
+            "identifier": null
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": "POINT",
+            "structure": null,
+            "identifier": null
+          }
+        ],
+        "active": 3,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "",
+                "__extend__main",
+                "NodeSocketVirtual"
+              ],
+              [
+                "Geometry",
+                "Generation_0",
+                "NodeSocketGeometry"
+              ],
+              [
+                "First",
+                "Generation_1",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Generation_2",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "Generation_3",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__generation",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "Geometry",
+                "Geometry",
+                "NodeSocketGeometry"
+              ],
+              [
+                "",
+                "__extend__main",
+                "NodeSocketVirtual"
+              ],
+              [
+                "Geometry",
+                "Generation_0",
+                "NodeSocketGeometry"
+              ],
+              [
+                "First",
+                "Generation_1",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Generation_2",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "Generation_3",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__generation",
+                "NodeSocketVirtual"
+              ]
+            ]
+          },
+          "Pair": {
+            "inputs": [
+              [
+                "Geometry",
+                "Geometry",
+                "NodeSocketGeometry"
+              ],
+              [
+                "Selection",
+                "Selection",
+                "NodeSocketBool"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "Index",
+                "Index",
+                "NodeSocketInt"
+              ],
+              [
+                "Element",
+                "Element",
+                "NodeSocketGeometry"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "LinkSource",
+            "Vector",
+            "Main",
+            "Generation_3",
+            true
+          ]
+        ]
+      },
+      "statuses": [
+        [
+          "FINISHED"
+        ],
+        [
+          "FINISHED"
+        ],
+        [
+          "FINISHED"
+        ]
+      ],
+      "verified": true
+    },
+    {
+      "id": "node.foreach_geometry_element_zone_input_item_move",
+      "node_type": "GeometryNodeForeachGeometryElementOutput",
+      "collection": "input_items",
+      "active_property": "active_input_index",
+      "paired": "GeometryNodeForeachGeometryElementInput",
+      "active_node": "Pair",
+      "linked_socket": "Input_3",
+      "initial": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": null,
+            "identifier": null
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": null,
+            "structure": null,
+            "identifier": null
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": null,
+            "structure": null,
+            "identifier": null
+          }
+        ],
+        "active": 2,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "",
+                "__extend__main",
+                "NodeSocketVirtual"
+              ],
+              [
+                "Geometry",
+                "Generation_0",
+                "NodeSocketGeometry"
+              ],
+              [
+                "",
+                "__extend__generation",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "Geometry",
+                "Geometry",
+                "NodeSocketGeometry"
+              ],
+              [
+                "",
+                "__extend__main",
+                "NodeSocketVirtual"
+              ],
+              [
+                "Geometry",
+                "Generation_0",
+                "NodeSocketGeometry"
+              ],
+              [
+                "",
+                "__extend__generation",
+                "NodeSocketVirtual"
+              ]
+            ]
+          },
+          "Pair": {
+            "inputs": [
+              [
+                "Geometry",
+                "Geometry",
+                "NodeSocketGeometry"
+              ],
+              [
+                "Selection",
+                "Selection",
+                "NodeSocketBool"
+              ],
+              [
+                "First",
+                "Input_1",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Input_2",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "Input_3",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "Index",
+                "Index",
+                "NodeSocketInt"
+              ],
+              [
+                "Element",
+                "Element",
+                "NodeSocketGeometry"
+              ],
+              [
+                "First",
+                "Input_1",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Input_2",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "Input_3",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "LinkSource",
+            "Vector",
+            "Pair",
+            "Input_3",
+            true
+          ]
+        ]
+      },
+      "after": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": null,
+            "identifier": null
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": null,
+            "structure": null,
+            "identifier": null
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": null,
+            "structure": null,
+            "identifier": null
+          }
+        ],
+        "active": 1,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "",
+                "__extend__main",
+                "NodeSocketVirtual"
+              ],
+              [
+                "Geometry",
+                "Generation_0",
+                "NodeSocketGeometry"
+              ],
+              [
+                "",
+                "__extend__generation",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "Geometry",
+                "Geometry",
+                "NodeSocketGeometry"
+              ],
+              [
+                "",
+                "__extend__main",
+                "NodeSocketVirtual"
+              ],
+              [
+                "Geometry",
+                "Generation_0",
+                "NodeSocketGeometry"
+              ],
+              [
+                "",
+                "__extend__generation",
+                "NodeSocketVirtual"
+              ]
+            ]
+          },
+          "Pair": {
+            "inputs": [
+              [
+                "Geometry",
+                "Geometry",
+                "NodeSocketGeometry"
+              ],
+              [
+                "Selection",
+                "Selection",
+                "NodeSocketBool"
+              ],
+              [
+                "First",
+                "Input_1",
+                "NodeSocketFloat"
+              ],
+              [
+                "Last",
+                "Input_3",
+                "NodeSocketVector"
+              ],
+              [
+                "Middle",
+                "Input_2",
+                "NodeSocketInt"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "Index",
+                "Index",
+                "NodeSocketInt"
+              ],
+              [
+                "Element",
+                "Element",
+                "NodeSocketGeometry"
+              ],
+              [
+                "First",
+                "Input_1",
+                "NodeSocketFloat"
+              ],
+              [
+                "Last",
+                "Input_3",
+                "NodeSocketVector"
+              ],
+              [
+                "Middle",
+                "Input_2",
+                "NodeSocketInt"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "LinkSource",
+            "Vector",
+            "Pair",
+            "Input_3",
+            true
+          ]
+        ]
+      },
+      "restored": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": null,
+            "identifier": null
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": null,
+            "structure": null,
+            "identifier": null
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": null,
+            "structure": null,
+            "identifier": null
+          }
+        ],
+        "active": 2,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "",
+                "__extend__main",
+                "NodeSocketVirtual"
+              ],
+              [
+                "Geometry",
+                "Generation_0",
+                "NodeSocketGeometry"
+              ],
+              [
+                "",
+                "__extend__generation",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "Geometry",
+                "Geometry",
+                "NodeSocketGeometry"
+              ],
+              [
+                "",
+                "__extend__main",
+                "NodeSocketVirtual"
+              ],
+              [
+                "Geometry",
+                "Generation_0",
+                "NodeSocketGeometry"
+              ],
+              [
+                "",
+                "__extend__generation",
+                "NodeSocketVirtual"
+              ]
+            ]
+          },
+          "Pair": {
+            "inputs": [
+              [
+                "Geometry",
+                "Geometry",
+                "NodeSocketGeometry"
+              ],
+              [
+                "Selection",
+                "Selection",
+                "NodeSocketBool"
+              ],
+              [
+                "First",
+                "Input_1",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Input_2",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "Input_3",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "Index",
+                "Index",
+                "NodeSocketInt"
+              ],
+              [
+                "Element",
+                "Element",
+                "NodeSocketGeometry"
+              ],
+              [
+                "First",
+                "Input_1",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Input_2",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "Input_3",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "LinkSource",
+            "Vector",
+            "Pair",
+            "Input_3",
+            true
+          ]
+        ]
+      },
+      "boundary": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": null,
+            "identifier": null
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": null,
+            "structure": null,
+            "identifier": null
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": null,
+            "structure": null,
+            "identifier": null
+          }
+        ],
+        "active": 2,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "",
+                "__extend__main",
+                "NodeSocketVirtual"
+              ],
+              [
+                "Geometry",
+                "Generation_0",
+                "NodeSocketGeometry"
+              ],
+              [
+                "",
+                "__extend__generation",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "Geometry",
+                "Geometry",
+                "NodeSocketGeometry"
+              ],
+              [
+                "",
+                "__extend__main",
+                "NodeSocketVirtual"
+              ],
+              [
+                "Geometry",
+                "Generation_0",
+                "NodeSocketGeometry"
+              ],
+              [
+                "",
+                "__extend__generation",
+                "NodeSocketVirtual"
+              ]
+            ]
+          },
+          "Pair": {
+            "inputs": [
+              [
+                "Geometry",
+                "Geometry",
+                "NodeSocketGeometry"
+              ],
+              [
+                "Selection",
+                "Selection",
+                "NodeSocketBool"
+              ],
+              [
+                "First",
+                "Input_1",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Input_2",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "Input_3",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "Index",
+                "Index",
+                "NodeSocketInt"
+              ],
+              [
+                "Element",
+                "Element",
+                "NodeSocketGeometry"
+              ],
+              [
+                "First",
+                "Input_1",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Input_2",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "Input_3",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "LinkSource",
+            "Vector",
+            "Pair",
+            "Input_3",
+            true
+          ]
+        ]
+      },
+      "statuses": [
+        [
+          "FINISHED"
+        ],
+        [
+          "FINISHED"
+        ],
+        [
+          "FINISHED"
+        ]
+      ],
+      "verified": true
+    },
+    {
+      "id": "node.foreach_geometry_element_zone_main_item_move",
+      "node_type": "GeometryNodeForeachGeometryElementOutput",
+      "collection": "main_items",
+      "active_property": "active_main_index",
+      "paired": "GeometryNodeForeachGeometryElementInput",
+      "active_node": "Main",
+      "linked_socket": "Main_3",
+      "initial": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": null,
+            "identifier": null
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": null,
+            "structure": null,
+            "identifier": null
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": null,
+            "structure": null,
+            "identifier": null
+          }
+        ],
+        "active": 2,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "First",
+                "Main_1",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Main_2",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "Main_3",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__main",
+                "NodeSocketVirtual"
+              ],
+              [
+                "Geometry",
+                "Generation_0",
+                "NodeSocketGeometry"
+              ],
+              [
+                "",
+                "__extend__generation",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "Geometry",
+                "Geometry",
+                "NodeSocketGeometry"
+              ],
+              [
+                "First",
+                "Main_1",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Main_2",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "Main_3",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__main",
+                "NodeSocketVirtual"
+              ],
+              [
+                "Geometry",
+                "Generation_0",
+                "NodeSocketGeometry"
+              ],
+              [
+                "",
+                "__extend__generation",
+                "NodeSocketVirtual"
+              ]
+            ]
+          },
+          "Pair": {
+            "inputs": [
+              [
+                "Geometry",
+                "Geometry",
+                "NodeSocketGeometry"
+              ],
+              [
+                "Selection",
+                "Selection",
+                "NodeSocketBool"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "Index",
+                "Index",
+                "NodeSocketInt"
+              ],
+              [
+                "Element",
+                "Element",
+                "NodeSocketGeometry"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "LinkSource",
+            "Vector",
+            "Main",
+            "Main_3",
+            true
+          ]
+        ]
+      },
+      "after": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": null,
+            "identifier": null
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": null,
+            "structure": null,
+            "identifier": null
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": null,
+            "structure": null,
+            "identifier": null
+          }
+        ],
+        "active": 1,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "First",
+                "Main_1",
+                "NodeSocketFloat"
+              ],
+              [
+                "Last",
+                "Main_3",
+                "NodeSocketVector"
+              ],
+              [
+                "Middle",
+                "Main_2",
+                "NodeSocketInt"
+              ],
+              [
+                "",
+                "__extend__main",
+                "NodeSocketVirtual"
+              ],
+              [
+                "Geometry",
+                "Generation_0",
+                "NodeSocketGeometry"
+              ],
+              [
+                "",
+                "__extend__generation",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "Geometry",
+                "Geometry",
+                "NodeSocketGeometry"
+              ],
+              [
+                "First",
+                "Main_1",
+                "NodeSocketFloat"
+              ],
+              [
+                "Last",
+                "Main_3",
+                "NodeSocketVector"
+              ],
+              [
+                "Middle",
+                "Main_2",
+                "NodeSocketInt"
+              ],
+              [
+                "",
+                "__extend__main",
+                "NodeSocketVirtual"
+              ],
+              [
+                "Geometry",
+                "Generation_0",
+                "NodeSocketGeometry"
+              ],
+              [
+                "",
+                "__extend__generation",
+                "NodeSocketVirtual"
+              ]
+            ]
+          },
+          "Pair": {
+            "inputs": [
+              [
+                "Geometry",
+                "Geometry",
+                "NodeSocketGeometry"
+              ],
+              [
+                "Selection",
+                "Selection",
+                "NodeSocketBool"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "Index",
+                "Index",
+                "NodeSocketInt"
+              ],
+              [
+                "Element",
+                "Element",
+                "NodeSocketGeometry"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "LinkSource",
+            "Vector",
+            "Main",
+            "Main_3",
+            true
+          ]
+        ]
+      },
+      "restored": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": null,
+            "identifier": null
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": null,
+            "structure": null,
+            "identifier": null
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": null,
+            "structure": null,
+            "identifier": null
+          }
+        ],
+        "active": 2,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "First",
+                "Main_1",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Main_2",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "Main_3",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__main",
+                "NodeSocketVirtual"
+              ],
+              [
+                "Geometry",
+                "Generation_0",
+                "NodeSocketGeometry"
+              ],
+              [
+                "",
+                "__extend__generation",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "Geometry",
+                "Geometry",
+                "NodeSocketGeometry"
+              ],
+              [
+                "First",
+                "Main_1",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Main_2",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "Main_3",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__main",
+                "NodeSocketVirtual"
+              ],
+              [
+                "Geometry",
+                "Generation_0",
+                "NodeSocketGeometry"
+              ],
+              [
+                "",
+                "__extend__generation",
+                "NodeSocketVirtual"
+              ]
+            ]
+          },
+          "Pair": {
+            "inputs": [
+              [
+                "Geometry",
+                "Geometry",
+                "NodeSocketGeometry"
+              ],
+              [
+                "Selection",
+                "Selection",
+                "NodeSocketBool"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "Index",
+                "Index",
+                "NodeSocketInt"
+              ],
+              [
+                "Element",
+                "Element",
+                "NodeSocketGeometry"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "LinkSource",
+            "Vector",
+            "Main",
+            "Main_3",
+            true
+          ]
+        ]
+      },
+      "boundary": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": null,
+            "identifier": null
+          },
+          {
+            "name": "Middle",
+            "kind": "INT",
+            "domain": null,
+            "structure": null,
+            "identifier": null
+          },
+          {
+            "name": "Last",
+            "kind": "VECTOR",
+            "domain": null,
+            "structure": null,
+            "identifier": null
+          }
+        ],
+        "active": 2,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "First",
+                "Main_1",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Main_2",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "Main_3",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__main",
+                "NodeSocketVirtual"
+              ],
+              [
+                "Geometry",
+                "Generation_0",
+                "NodeSocketGeometry"
+              ],
+              [
+                "",
+                "__extend__generation",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "Geometry",
+                "Geometry",
+                "NodeSocketGeometry"
+              ],
+              [
+                "First",
+                "Main_1",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Main_2",
+                "NodeSocketInt"
+              ],
+              [
+                "Last",
+                "Main_3",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__main",
+                "NodeSocketVirtual"
+              ],
+              [
+                "Geometry",
+                "Generation_0",
+                "NodeSocketGeometry"
+              ],
+              [
+                "",
+                "__extend__generation",
+                "NodeSocketVirtual"
+              ]
+            ]
+          },
+          "Pair": {
+            "inputs": [
+              [
+                "Geometry",
+                "Geometry",
+                "NodeSocketGeometry"
+              ],
+              [
+                "Selection",
+                "Selection",
+                "NodeSocketBool"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "Index",
+                "Index",
+                "NodeSocketInt"
+              ],
+              [
+                "Element",
+                "Element",
+                "NodeSocketGeometry"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "LinkSource",
+            "Vector",
+            "Main",
+            "Main_3",
+            true
+          ]
+        ]
+      },
+      "statuses": [
+        [
+          "FINISHED"
+        ],
+        [
+          "FINISHED"
+        ],
+        [
+          "FINISHED"
+        ]
+      ],
+      "verified": true
+    },
+    {
+      "id": "node.sample_attribute_items_item_move",
+      "node_type": "ShaderNodeRaycast",
+      "collection": "sample_attribute_items",
+      "active_property": "active_index",
+      "paired": null,
+      "active_node": "Main",
+      "linked_socket": "Attribute_2",
+      "initial": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": null,
+            "identifier": null
+          },
+          {
+            "name": "Middle",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": null,
+            "identifier": null
+          },
+          {
+            "name": "Last",
+            "kind": "FLOAT_VECTOR",
+            "domain": null,
+            "structure": null,
+            "identifier": null
+          }
+        ],
+        "active": 2,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "Position",
+                "Position",
+                "NodeSocketVector"
+              ],
+              [
+                "Direction",
+                "Direction",
+                "NodeSocketVector"
+              ],
+              [
+                "Length",
+                "Length",
+                "NodeSocketFloat"
+              ],
+              [
+                "First",
+                "Value_0",
+                "NodeSocketString"
+              ],
+              [
+                "Middle",
+                "Value_1",
+                "NodeSocketString"
+              ],
+              [
+                "Last",
+                "Value_2",
+                "NodeSocketString"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "Is Hit",
+                "Is Hit",
+                "NodeSocketFloat"
+              ],
+              [
+                "Self Hit",
+                "Self Hit",
+                "NodeSocketFloat"
+              ],
+              [
+                "Hit Distance",
+                "Hit Distance",
+                "NodeSocketFloat"
+              ],
+              [
+                "Hit Position",
+                "Hit Position",
+                "NodeSocketVector"
+              ],
+              [
+                "Hit Normal",
+                "Hit Normal",
+                "NodeSocketVector"
+              ],
+              [
+                "First",
+                "Attribute_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Attribute_1",
+                "NodeSocketFloat"
+              ],
+              [
+                "Last",
+                "Attribute_2",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "Main",
+            "Attribute_2",
+            "LinkTarget",
+            "Vector",
+            true
+          ]
+        ]
+      },
+      "after": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": null,
+            "identifier": null
+          },
+          {
+            "name": "Last",
+            "kind": "FLOAT_VECTOR",
+            "domain": null,
+            "structure": null,
+            "identifier": null
+          },
+          {
+            "name": "Middle",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": null,
+            "identifier": null
+          }
+        ],
+        "active": 1,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "Position",
+                "Position",
+                "NodeSocketVector"
+              ],
+              [
+                "Direction",
+                "Direction",
+                "NodeSocketVector"
+              ],
+              [
+                "Length",
+                "Length",
+                "NodeSocketFloat"
+              ],
+              [
+                "First",
+                "Value_0",
+                "NodeSocketString"
+              ],
+              [
+                "Last",
+                "Value_2",
+                "NodeSocketString"
+              ],
+              [
+                "Middle",
+                "Value_1",
+                "NodeSocketString"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "Is Hit",
+                "Is Hit",
+                "NodeSocketFloat"
+              ],
+              [
+                "Self Hit",
+                "Self Hit",
+                "NodeSocketFloat"
+              ],
+              [
+                "Hit Distance",
+                "Hit Distance",
+                "NodeSocketFloat"
+              ],
+              [
+                "Hit Position",
+                "Hit Position",
+                "NodeSocketVector"
+              ],
+              [
+                "Hit Normal",
+                "Hit Normal",
+                "NodeSocketVector"
+              ],
+              [
+                "First",
+                "Attribute_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Last",
+                "Attribute_2",
+                "NodeSocketVector"
+              ],
+              [
+                "Middle",
+                "Attribute_1",
+                "NodeSocketFloat"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "Main",
+            "Attribute_2",
+            "LinkTarget",
+            "Vector",
+            true
+          ]
+        ]
+      },
+      "restored": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": null,
+            "identifier": null
+          },
+          {
+            "name": "Middle",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": null,
+            "identifier": null
+          },
+          {
+            "name": "Last",
+            "kind": "FLOAT_VECTOR",
+            "domain": null,
+            "structure": null,
+            "identifier": null
+          }
+        ],
+        "active": 2,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "Position",
+                "Position",
+                "NodeSocketVector"
+              ],
+              [
+                "Direction",
+                "Direction",
+                "NodeSocketVector"
+              ],
+              [
+                "Length",
+                "Length",
+                "NodeSocketFloat"
+              ],
+              [
+                "First",
+                "Value_0",
+                "NodeSocketString"
+              ],
+              [
+                "Middle",
+                "Value_1",
+                "NodeSocketString"
+              ],
+              [
+                "Last",
+                "Value_2",
+                "NodeSocketString"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "Is Hit",
+                "Is Hit",
+                "NodeSocketFloat"
+              ],
+              [
+                "Self Hit",
+                "Self Hit",
+                "NodeSocketFloat"
+              ],
+              [
+                "Hit Distance",
+                "Hit Distance",
+                "NodeSocketFloat"
+              ],
+              [
+                "Hit Position",
+                "Hit Position",
+                "NodeSocketVector"
+              ],
+              [
+                "Hit Normal",
+                "Hit Normal",
+                "NodeSocketVector"
+              ],
+              [
+                "First",
+                "Attribute_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Attribute_1",
+                "NodeSocketFloat"
+              ],
+              [
+                "Last",
+                "Attribute_2",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "Main",
+            "Attribute_2",
+            "LinkTarget",
+            "Vector",
+            true
+          ]
+        ]
+      },
+      "boundary": {
+        "items": [
+          {
+            "name": "First",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": null,
+            "identifier": null
+          },
+          {
+            "name": "Middle",
+            "kind": "FLOAT",
+            "domain": null,
+            "structure": null,
+            "identifier": null
+          },
+          {
+            "name": "Last",
+            "kind": "FLOAT_VECTOR",
+            "domain": null,
+            "structure": null,
+            "identifier": null
+          }
+        ],
+        "active": 2,
+        "sockets": {
+          "Main": {
+            "inputs": [
+              [
+                "Position",
+                "Position",
+                "NodeSocketVector"
+              ],
+              [
+                "Direction",
+                "Direction",
+                "NodeSocketVector"
+              ],
+              [
+                "Length",
+                "Length",
+                "NodeSocketFloat"
+              ],
+              [
+                "First",
+                "Value_0",
+                "NodeSocketString"
+              ],
+              [
+                "Middle",
+                "Value_1",
+                "NodeSocketString"
+              ],
+              [
+                "Last",
+                "Value_2",
+                "NodeSocketString"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ],
+            "outputs": [
+              [
+                "Is Hit",
+                "Is Hit",
+                "NodeSocketFloat"
+              ],
+              [
+                "Self Hit",
+                "Self Hit",
+                "NodeSocketFloat"
+              ],
+              [
+                "Hit Distance",
+                "Hit Distance",
+                "NodeSocketFloat"
+              ],
+              [
+                "Hit Position",
+                "Hit Position",
+                "NodeSocketVector"
+              ],
+              [
+                "Hit Normal",
+                "Hit Normal",
+                "NodeSocketVector"
+              ],
+              [
+                "First",
+                "Attribute_0",
+                "NodeSocketFloat"
+              ],
+              [
+                "Middle",
+                "Attribute_1",
+                "NodeSocketFloat"
+              ],
+              [
+                "Last",
+                "Attribute_2",
+                "NodeSocketVector"
+              ],
+              [
+                "",
+                "__extend__",
+                "NodeSocketVirtual"
+              ]
+            ]
+          }
+        },
+        "links": [
+          [
+            "Main",
+            "Attribute_2",
+            "LinkTarget",
+            "Vector",
+            true
+          ]
+        ]
+      },
+      "statuses": [
+        [
+          "FINISHED"
+        ],
+        [
+          "FINISHED"
+        ],
+        [
+          "FINISHED"
+        ]
+      ],
+      "verified": true
+    }
+  ]
+}

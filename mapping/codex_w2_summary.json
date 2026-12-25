@@ -1,23 +1,24 @@
 {
-  "status": "FOURTH_CYCLE_CHECKPOINT_VALIDATED_NOT_FULL_PARITY",
-  "updated_utc": "2026-12-25T02:48:18.094373+00:00",
+  "status": "FIFTH_CYCLE_CHECKPOINT_VALIDATED_NOT_FULL_PARITY",
+  "updated_utc": "2026-12-25T03:07:33.005126+00:00",
   "agent_count": 6,
   "model": "gpt-6.2-astra",
   "effort": "ultra",
   "first_wave_verified_commit": "182600aac2d125239d8029b599d26f445d6458b5",
   "plan": "docs/CODEX_GEMINI_COORDINATION_W2.md",
-  "queue": "A6 R5 frozen for snapshot; next A5 -> A2 -> A1 -> A4 -> A3 -> A6",
+  "queue": "A6 R6 frozen for fifth snapshot; next A5 R6 -> A2 R7 -> A1 R6 -> A4 R6 -> A3 R7 -> A6 R7",
   "gemini": {
     "existing_session": "Gemini Helium Extra High in Antigravity",
     "direct_message_queued": true,
     "queued_after": "W193 then Send now after W194 finished while W195 active",
     "ack_file_pending": false,
-    "note": "Gemini actual Antigravity app user turn; ACK W196/W197 present. G7 sparse interface delivered in app. G7 receipt still pending.",
+    "note": "ACK updated W199: OpenVDB contract integrated, 68719477253 active voxels, 4768 GPU bytes scalar, 12960 vector, numerical 2.14e-7 vs Blender and exact vs CPU A4. Renderer source and its lock dependency remain local/pending coordinated publication.",
     "direct_message_delivered": true,
     "observed_working": true,
     "ack_file": "docs/CODEX_GEMINI_ACK_W2.md",
-    "latest_verified_scope": "G1 random walk skin 3/3; G2 six mixed panels 6/6; G3 Chiang in progress, G4-G7 not complete",
-    "sparse_interface": "docs/CODEX_GEMINI_VDB_INTERFACE_W2.md"
+    "latest_verified_scope": "Gemini reported W198 Hair 3/3, W199 sparse GPU V1 8/8; G4-G6 remaining; G7 V2 optional, pathtrace integration not yet complete.",
+    "sparse_interface": "docs/CODEX_GEMINI_VDB_INTERFACE_W2.md",
+    "g7_acknowledged": true
   },
   "progress": {
     "A1": "48 Rust tests, quad 7 QUALITY+5 PARTIAL, R2 diagonal collapse rejected and restored, real Multires/stack/cage 5 NUMERICAL_MATCH. Dyntopo true crash remains CONTEXT_REQUIRED.",
@@ -30,36 +31,36 @@
   "ledgers": [
     {
       "path": "mapping/codex_w2_core_ledger.json",
-      "sha256": "aa79f99f364b9b8a6521a9102669ef36a42ec83b4cde95fa21f14081023b571e"
+      "sha256": "76b85982995dd8ad81d32e6a009989fdbbc8373fd51ff9167b3eb1ef8b8b8299"
     },
     {
       "path": "mapping/codex_w2_geometry_ledger.json",
-      "sha256": "6442755aa05f8b322d9064664e1093af98861f8bc8af12553d456a6ae8fb731b"
+      "sha256": "ed565d58f67b780829ce4fb47c827bb64634a9f46ca1cbd8571b9655ec52a861"
     },
     {
       "path": "mapping/codex_w2_nodes_ledger.json",
-      "sha256": "05396a40f5348ea4fe214420f8b5392fa86f32f8977175038d20e0afabac0d91"
+      "sha256": "0ea3352976dcc28dda400f3102ca25dd47d0c8da587fe73770af7a172c1b2c84"
     },
     {
       "path": "mapping/codex_w2_operators_ledger.json",
-      "sha256": "ac1b17b3767a7058b8ca802431171251f47d49c72c38db463f48424a9f2d1ec5"
+      "sha256": "a826a37d7bfa048b5724aef73a27ddbe54d536ffa88984b38cef7ac67c9e04dd"
     },
     {
       "path": "mapping/codex_w2_rigs_ledger.json",
-      "sha256": "3008137cd4db1a859828ffb32205ec41bb9a25fc31c835d680974d04dd1f35b7"
+      "sha256": "fe222e0cdf1f97e1b6269d59def1ba8e1a30d993511c740c764ded29347faa63"
     },
     {
       "path": "mapping/codex_w2_volumes_ledger.json",
-      "sha256": "293e679aee11ec440d78e7498276986ec452a70e071fe8b09de04bd1f683e5c2"
+      "sha256": "5eea56cc591dff0f7a20a2e0bcf1b40669f3d3aff67381bca61563336c5a161a"
     }
   ],
   "validation_policy": "No global percentage; keep failure/partial/context-required; implement real functionality, safely reject unavailable context, no simulated false success.",
   "publication": {
-    "commit": "262793b1f0639ca783c061a8fb287c52d0b1b428",
+    "commit": "ab3d84b40472edd6950a31f0ec53819e24c1dd9f",
     "remote_verified": true,
-    "files": 94,
-    "check": "cargo check --workspace --all-targets --locked --offline RC0",
-    "status": "third checkpoint, not final"
+    "files": 116,
+    "check": "cargo check --workspace --all-targets --locked --offline RC0 (54.71s)",
+    "status": "fourth checkpoint, not final"
   },
   "third_cycle_progress": {
     "A1": "51 Rust tests; checked BSP 12 NUMERICAL, 3 PARTIAL open inputs with explicit error. R4 real Blender mask/Dyntopo references now work after honest undo initialization.",
@@ -77,11 +78,19 @@
     "A5": "R4 TrackTo75/75 (incl 3 replay), slots20/20; 9 Rust. W2 147 measures 139 Blender incl 3 replay and 8 native, 51 exact 96 numerical. DLS iTaSC subset next, not full animation parity.",
     "A6": "R5 77/77 comparators (64 retests,5 GP exact,4 slots exact,4 TrackTo numerical max 4.57e-7), 18 Rust MCP RC0,23 unique cumulative. 299 ledger 7 PARTIAL/70 UNTESTED/222 CONTEXT_REQUIRED. 2190 historical 6 PARTIAL/2184 untested. Static 2205/234/60, proposed two promotions pending verified live audit."
   },
+  "fifth_cycle_progress": {
+    "A1": "56 Rust; 22/22 geometry regression, quad 7 QUALITY+5 PARTIAL, R5 mask filter 8 NUM, 4 slide NUM, FaceSet 5 exact+1 viewport PARTIAL. Orientation candidate rejected due increased volume error; diagnostic kept, production prior.",
+    "A2": "R6 39/39 Rust; 14/14 differential/benchmark scripts RC0, join 1292/1292 (239+335+240+239+239), apply 61/61, original null-other R5 red preserved; frame 51/51, lattice 8/8, speaker 24/24, gettext44/44, asset metadata6/6, metaball6+2 quality, demand 69.51x native benchmark. Shared presence proposal not deployed.",
+    "A3": "R6 35/35 Rust; 34 controls (29 exact,4 indirect QUALITY,1 expected refusal), 8 context-required separately, 42 observed; R2/R3/R4/R5 all green (49+39+193+11+8+232). Function 55/55 PARTIAL (not complete), GN60 partial/197 untested/9 context required.",
+    "A4": "R5 90 Rust; new VDB types 30 EXACT, FaceSets9 EXACT+1 PARTIAL (Blender frame2 stale material assignments), linked joint1 QUALITY (max COM 1.06448mm, anchor residual 1.06445mm vs Blender .000119mm), UNI replay6 EXACT after genuine Blender reopen/bake mesh. PointDataGrid prototype preflight 18/18 only, production next.",
+    "A5": "R5 DLS 4/4 QUALITY (max matrix 6.6338e-4; not numerical iTaSC exact), 5/5 Rust incl 3D convergence red corrected at fixed 1e-7; R6 Copy/Limit prepared 316 real matrices.",
+    "A6": "R6 91/91 (77 retests+11 socket moves exact+3 AVI/deinterlace exact 16 PNG), 20 MCP+6 seq+2 PCM =28 unique Rust. First Movie red 1/3 preserved, RGB channel fix source-based. Actual 2499 descriptions 2207 implemented/232 unsupported/60 discovered; 299 ledger19 PARTIAL/69 UNTESTED/211 CONTEXT_REQUIRED, 2190 historical 6 PARTIAL/2184 untested. 12 pending promotions next cycle; movie add still context-required."
+  },
   "snapshot_validation": {
-    "files": 116,
+    "files": 138,
     "check": "cargo check --workspace --all-targets --locked --offline",
     "exit_code": 0,
-    "duration_seconds": 54.71,
-    "scope": "staged Codex-only snapshot; prior renderer/materials/viewport sources retained; no full integrated test or global parity claim"
+    "duration_seconds": 69,
+    "scope": "staged Codex-only snapshot; previous renderer/materials/viewport sources retained; Gemini-only Cargo.lock dependency intentionally deferred with its renderer source; no full integrated test or global parity claim"
   }
 }

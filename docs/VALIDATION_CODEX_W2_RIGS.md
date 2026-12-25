@@ -85,3 +85,23 @@ python tests/differential/verify_codex_w2_rigs_slots.py --no-build
 Total W2 actuel : 147 mesures rapportées distinctes (139 Blender dont 3 replays des mêmes configs d'entry-point, 8 natives ; 51 exactes +96 numériques). 144 configurations/mesures de portée non rejouées en excluant les 3 replays TrackTo. 27 tests Rust ciblés/historiques distincts du lane (11 W2 +16 historiques), 50 historiques IO en replay supplémentaire déjà comptés A4, sans double cumul.
 
 Prévol suivant : iTaSC est effectivement exposé dans Blender 5.2.2 et l'oracle DLS (Animation) a été exécuté sur 4 rigs deux articulations Z-only, limites et branches ± ; résidus environ 9,88e-6, 1,67e-5, 3,17e-4 et 0,9000001 pour une cible inatteignable. Noyau DLS position-task préparé, pas encore appliqué/compilé. Ne pas l'assimiler au moteur iTaSC intégral (SDLS, tasks orientation, cache/simulation, multi-effecteurs restent à étudier).
+
+## W2 R5 : tâche de position IK DLS (qualité, pas équivalence iTaSC)
+
+API `aether_rigging::task_ik::solve` : chaînes articulaires rigides à un axe revolute par joint, objectif de position monde, limites min/max explicites, matrices/couples angulaires/positions et erreur résiduelle/itérations/booléen reached. Calcul natif : Jacobienne colonne axe monde × bras de levier, pseudoinverse amortie Jᵀ(JJᵀ+λ²I)^-1, solve SPD par Cholesky, damping maximum adaptatif à proximité de cible, pas maximal et line search, clamp des limites et arrêt borné. Les entrées invalides (axes nuls, nonrigides, limites invalides, NaN, damping nul, chaîne vide, etc.) sont refusées. Ce noyau n'est pas le port intégral iTaSC. SDLS, caches/steps simulation, multi-effecteurs, tâches d'orientation, traitement des locks/espaces complets restent à traiter.
+
+Véritable Blender 5.2.2 iTaSC, Animation, solver DLS, 500 iterations, précision 1e-5 ; 2 bones Z-only avec limites, branches +/−, proche extension et cible hors portée. Comparaison de **qualité** (seuils fixés avant preuve native), non égalité numérique : max coordonnées joints <=0,002 m, max matrice <=0,003, résidu natif atteignable <=1,1e-7, résidu inatteignable diff <=0,001 m, longueurs exactes/limites préservées, reached correct.
+- 4/4 QUALITY_COMPARISON (aucune EXACT_MATCH/NUMERICAL_MATCH ajoutée). Max matrice 0,000663376, max positions 0,000580658, erreur longueur <=2,23e-16 ; aucun état d'accessibilité fictif.
+- Cas 0 : résidu Blender 9,87928e-6 / Rust 1,60005e-12, 6 itérations, 0,2566 ms dev.
+- Cas 1 : Blender 1,66710e-5 / Rust 9,32987e-14, 7 itérations, 0,0577 ms dev.
+- Cas 2 : Blender 3,16540e-4 / Rust 2,34691e-8, 4 itérations, 0,0357 ms dev.
+- Cas 3 hors portée : Blender 0,9000001027 / Rust 0,9000000000, reached=false, 235 itérations, 6,7183 ms dev. Pas de comparaison de vitesse Blender vs Rust revendiquée; seul temps du noyau Rust est mesuré.
+- Premier build RC0 (12,62 s) et premier oracle qualité 4/4 mais le test Rust 3D indépendant échouait : résidu 7,44295e-7 pour seuil 1e-7. L'algorithme est corrigé en diminuant damping à proximité de convergence, en remplaçant inverse affine générique par Cholesky SPD (Jacobian rank déficient) et en utilisant epsilon relative pour line search ; pas de hausse du seuil. Rebuild RC0 2,60 s, tests 5/5 RC0 en 3,99 s (4 nouveaux, un historique FABRIK déjà compté), rerun 4/4 qualité.
+Rapport final SHA 5799bbc74b0bbe7fc5f0b91941ef268a80169807ef52df7d88324657023ff465, premier rapport qualité R1 conservé séparément ; l'échec du test 3D initial est tracé dans ledger.
+
+```powershell
+cargo build --locked -j 2 --target-dir target/codex_w2_rigs -p aether_rigging --example codex_w2_task_ik
+cargo test --locked --profile dev -j 2 --target-dir target/codex_w2_rigs -p aether_rigging --lib --test codex_w2_task_ik
+python tests/differential/verify_codex_w2_rigs_dls.py --no-build
+```
+W2 : 147 mesures exactes/numériques précédentes (dont 3 replays), +4 comparaisons de qualité DLS, 31 tests Rust ciblés/historiques distincts (15 W2 et 16 de non-régression, replay FABRIK non additionné). 50 tests IO lib historiques déjà comptés A4 restent replay distinct. Scope suivant copy/limit constraints : 316 références Blender indépendantes préparées, pas de mesure native encore.

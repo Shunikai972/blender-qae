@@ -4,26 +4,26 @@
   "scope": "cold native debug graph; not Blender performance",
   "trials": [
     {
-      "all_cold_ms": 573.8511,
+      "all_cold_ms": 537.8921,
       "all_evaluations": 256,
       "matrix_evaluations": 64,
-      "matrix_only_cold_ms": 7.4634
+      "matrix_only_cold_ms": 7.8063
     },
     {
-      "all_cold_ms": 567.0303,
+      "all_cold_ms": 556.8822,
       "all_evaluations": 256,
       "matrix_evaluations": 64,
-      "matrix_only_cold_ms": 7.3315
+      "matrix_only_cold_ms": 7.944400000000001
     },
     {
-      "all_cold_ms": 472.3477,
+      "all_cold_ms": 548.8369,
       "all_evaluations": 256,
       "matrix_evaluations": 64,
-      "matrix_only_cold_ms": 7.8142000000000005
+      "matrix_only_cold_ms": 7.8961
     }
   ],
   "vertices": 65536,
   "workers": 2,
-  "native_binary_sha256": "0b453cf25fad8a5d58bd008ea4f1793853d2e2d9093fc2ac348be25a874181a4",
-  "matrix_all_native_median_ratio": 75.9747970094059
+  "native_binary_sha256": "6d125980905a979bfda6dd09a53a01403d7fb3344aeb5cf8a96b81a16deee306",
+  "matrix_all_native_median_ratio": 69.50733906612126
 }

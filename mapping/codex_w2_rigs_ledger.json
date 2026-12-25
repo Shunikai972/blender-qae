@@ -124,8 +124,8 @@
       "feature": "iTaSC solver and pole constraints, limits and multi-effector coupling",
       "evidence": "Existing FABRIK positions only, no iTaSC.",
       "acceptance": "Compare canonical chain result and controlled orientation/limits to genuine solver.",
-      "status": "PARTIAL",
-      "local_evidence": "Preflight actual Blender ITASC DLS (Animation), two revolute Z-only bones, 4 cases including unreachable and near extension, residual 9.88e-6/1.67e-5/3.17e-4/0.9000001. Native position-task DLS staged, not applied. Not equivalent full iTaSC/SDLS.",
+      "status": "QUALITY_COMPARISON",
+      "local_evidence": "R5 checked rigid revolute single-position DLS task, world Jacobian axis×lever, Cholesky solve SPD normal matrix, adaptive damping cap, limit clamping and explicit reached bool. 4/4 quality comparisons true Blender iTaSC DLS Animation: branches positive/negative, near extension, unreachable. Native residuals 1.60e-12,9.33e-14,2.35e-8,0.9000000000000252; Blender DLS residuals 9.88e-6,1.67e-5,3.17e-4,0.90000010. Worst matrix abs 6.63376e-4, joint coordinates abs 5.80657e-4; lengths/limits/branch reach preserved. This is not a full iTaSC port. Initial new Rust 3D test failed residual 7.44295e-7 >1e-7; adaptive damping + Cholesky line search correction and unchanged threshold pass. 4 new native tests + prior FABRIK regression, no false reached.",
       "next_tranche": "R5 checked rigid revolute DLS position task: arbitrary single-axis joints with rigid local rest, world Jacobian axis×lever, Jᵀ(JJᵀ+λ²I)^-1, line search/limit clamps and explicit reached flag. Oracle quality thresholds set before native test: max joints 0.002m, max matrix component 0.003, reachable 1.1e-7 native residual, unreachable residual difference <=0.001m, lengths and limits preserved. Four Blender iTaSC DLS cases + 4 Rust tests staged. No native build at this checkpoint."
     },
     {
@@ -379,6 +379,43 @@
       "unique_measurements": 95,
       "blender_differential": 95,
       "legacy_entrypoint_replays_of_same_3_reference_combinations": 3
+    },
+    {
+      "id": "W2-R5",
+      "rust_tests": {
+        "passed": 5,
+        "failed": 0,
+        "ignored": 0,
+        "new": 4,
+        "historical_replay": 1
+      },
+      "initial_rust_tests": {
+        "passed": 4,
+        "failed": 1,
+        "failed_id": "three_dimensional_revolute_task_can_reach_generated_endpoint",
+        "initial_residual": 7.442948735848589e-07,
+        "tolerance": 1e-07
+      },
+      "build_attempts": [
+        0,
+        0
+      ],
+      "diff_reports": [
+        {
+          "path": "mapping/codex_w2_rigs_dls_report.json",
+          "sha256": "5799bbc74b0bbe7fc5f0b91941ef268a80169807ef52df7d88324657023ff465",
+          "passed": 4,
+          "failed": 0,
+          "statuses": {
+            "QUALITY_COMPARISON": 4
+          }
+        }
+      ],
+      "quality_comparisons": 4,
+      "limitations": [
+        "separate from exact/numerical count",
+        "No full iTaSC SDLS/cache/multitask simulation/replay certification"
+      ]
     }
   ]
 }

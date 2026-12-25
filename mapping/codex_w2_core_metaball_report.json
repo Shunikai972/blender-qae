@@ -1,5 +1,5 @@
 {
-  "binary_sha256": "0ec43349b11bd4d9b8d37e4966c10b3a9cb258e0a54f658b5ce8a131072db787",
+  "binary_sha256": "bba203920c1798d34e5adac262bae9373240c5bf9aaca198bf0012730f1cf5c2",
   "reference": "Blender 5.2.2 d13f752e3b9c",
   "acceptance": {
     "bound_abs": 0.03,

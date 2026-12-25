@@ -108,10 +108,39 @@ impl<const N:usize> SparseGrid<N>{
         if active{mask[i/8]|=b}else{mask[i/8]&=!b};Ok(())
     }
 }
+fn typed_grid<const N:usize,T:WriteScalar>(background:[T;N],index_to_world:Matrix)->Result<SparseGrid<N,T>,AetherError>{
+    if !valid_matrix(&index_to_world)||background.iter().any(|x|!x.finite())||!T::accepts(N,std::str::from_utf8(T::tag(N)).map_err(|_|bad("type tag"))?){return Err(bad("grid type, background or affine matrix"))}
+    Ok(SparseGrid{background,index_to_world,frustum:None,voxel_size:index_to_world[0][..3].iter().map(|x|x*x).sum::<f64>().sqrt(),metadata:BTreeMap::new(),compression:0,tiles:BTreeMap::new(),leaves:BTreeMap::new()})
+}
+fn typed_tile<const N:usize,T:WriteScalar>(g:&mut SparseGrid<N,T>,origin:P,side:i32,value:[T;N],active:bool)->Result<(),AetherError>{
+    if !matches!(side,8|128|4096)||origin!=base(origin,side)||!value.iter().all(|v|v.finite())||g.tiles.len()>=262144{return Err(bad("tile alignment, limit or value"))}
+    if g.tiles.keys().any(|&(s,p)|if s>=side{base(origin,s)==p}else{base(p,side)==origin})||g.leaves.keys().any(|&p|base(p,side)==origin){return Err(bad("overlapping sparse tiles"))}
+    g.tiles.insert((side,origin),(value,active));Ok(())
+}
+fn typed_voxel<const N:usize,T:WriteScalar>(g:&mut SparseGrid<N,T>,p:P,value:[T;N],active:bool)->Result<(),AetherError>{
+    if !value.iter().all(|v|v.finite())||[8,128,4096].iter().any(|&s|g.tiles.contains_key(&(s,base(p,s)))){return Err(bad("voxel overlaps tile or invalid value"))}
+    let origin=base(p,8);if g.leaves.len()>=8192&&!g.leaves.contains_key(&origin){return Err(bad("leaf limit"))}
+    let (mask,vals)=g.leaves.entry(origin).or_insert_with(||([0;64],vec![g.background;512]));
+    let i=child_index(p,3,0);vals[i]=value;let b=1<<(i%8);if active{mask[i/8]|=b}else{mask[i/8]&=!b};Ok(())
+}
+impl<const N:usize>SparseGrid<N,f64>{
+    pub fn from_double_background(background:[f64;N],m:Matrix)->Result<Self,AetherError>{typed_grid(background,m)}
+    pub fn set_double_voxel(&mut self,p:P,value:[f64;N],active:bool)->Result<(),AetherError>{typed_voxel(self,p,value,active)}
+    pub fn insert_double_tile(&mut self,p:P,side:i32,value:[f64;N],active:bool)->Result<(),AetherError>{typed_tile(self,p,side,value,active)}
+}
+impl SparseGrid<3,i32>{
+    pub fn from_int_vector_background(background:[i32;3],m:Matrix)->Result<Self,AetherError>{typed_grid(background,m)}
+    pub fn set_int_vector_voxel(&mut self,p:P,value:[i32;3],active:bool)->Result<(),AetherError>{typed_voxel(self,p,value,active)}
+    pub fn insert_int_vector_tile(&mut self,p:P,side:i32,value:[i32;3],active:bool)->Result<(),AetherError>{typed_tile(self,p,side,value,active)}
+}
+
 pub enum SparseArchiveGrid<'a>{
     Float(&'a str,&'a SparseGrid<1>), Vec3s(&'a str,&'a SparseGrid<3>),
     /// HalfFloat quantizes background, node values and leaf buffers; root tiles retain float32 per OpenVDB.
     FloatHalf(&'a str,&'a SparseGrid<1>), Vec3sHalf(&'a str,&'a SparseGrid<3>),
+    Double(&'a str,&'a SparseGrid<1,f64>), Vec3d(&'a str,&'a SparseGrid<3,f64>),
+    DoubleHalf(&'a str,&'a SparseGrid<1,f64>), Vec3dHalf(&'a str,&'a SparseGrid<3,f64>),
+    Vec3i(&'a str,&'a SparseGrid<3,i32>),
     Int32(&'a str,&'a SparseGrid<1,i32>), Int64(&'a str,&'a SparseGrid<1,i64>), Bool(&'a str,&'a SparseGrid<1,bool>),
 }
 #[derive(Clone,Copy,Debug)]pub enum SparseEncoding{Raw, Zip, Active, ZipActive}
@@ -136,7 +165,19 @@ impl WriteScalar for f32{
 macro_rules! wi{($t:ty,$tag:expr)=>{impl WriteScalar for $t{
     fn put(self,o:&mut Vec<u8>){o.extend(self.to_le_bytes());}fn tag(_:usize)->&'static [u8]{$tag}
 }}}
-wi!(i32,b"Tree_int32_5_4_3");wi!(i64,b"Tree_int64_5_4_3");
+impl WriteScalar for i32{
+    fn put(self,o:&mut Vec<u8>){o.extend(self.to_le_bytes());}fn tag(n:usize)->&'static[u8]{if n==1{b"Tree_int32_5_4_3"}else{b"Tree_vec3i_5_4_3"}}
+}
+impl WriteScalar for f64{
+    fn put(self,o:&mut Vec<u8>){o.extend(self.to_le_bytes());}
+    fn tag(n:usize)->&'static[u8]{if n==1{b"Tree_double_5_4_3"}else{b"Tree_vec3d_5_4_3"}}
+    fn finite(self)->bool{self.is_finite()}
+    fn original(self,b:Self)->bool{self.to_bits()==b.to_bits()}
+    // OpenVDB RealToHalf<double> explicitly converts through float32.
+    fn put_node(self,o:&mut Vec<u8>,half:bool){if half{o.extend(half_bits(self as f32).expect("validated half").to_le_bytes())}else{self.put(o)}}
+    fn quantize(self)->Option<Self>{Some(super::f16_bits_to_f32(half_bits(self as f32)?) as f64)}
+}
+wi!(i64,b"Tree_int64_5_4_3");
 impl WriteScalar for bool{fn put(self,o:&mut Vec<u8>){o.push(self.into());}fn tag(_:usize)->&'static[u8]{b"Tree_bool_5_4_3"}fn bool_value(self)->bool{self}}
 fn payload<const N:usize,T:WriteScalar>(out:&mut Vec<u8>,mask:&[u8],vals:&[[T;N]],bg:[T;N],flags:u32,half:bool){
     let pack=flags&2!=0 && vals.iter().enumerate().all(|(i,&v)|bit(mask,i)||v.iter().zip(bg).all(|(&x,y)|x.original(y)));
@@ -215,6 +256,11 @@ fn grid_type(g:&SparseArchiveGrid<'_>)->&'static [u8]{
         SparseArchiveGrid::Vec3s(..)=>b"Tree_vec3s_5_4_3",
         SparseArchiveGrid::FloatHalf(..)=>b"Tree_float_5_4_3_HalfFloat",
         SparseArchiveGrid::Vec3sHalf(..)=>b"Tree_vec3s_5_4_3_HalfFloat",
+        SparseArchiveGrid::Double(..)=>b"Tree_double_5_4_3",
+        SparseArchiveGrid::Vec3d(..)=>b"Tree_vec3d_5_4_3",
+        SparseArchiveGrid::DoubleHalf(..)=>b"Tree_double_5_4_3_HalfFloat",
+        SparseArchiveGrid::Vec3dHalf(..)=>b"Tree_vec3d_5_4_3_HalfFloat",
+        SparseArchiveGrid::Vec3i(..)=>b"Tree_vec3i_5_4_3",
         SparseArchiveGrid::Int32(..)=>b"Tree_int32_5_4_3",
         SparseArchiveGrid::Int64(..)=>b"Tree_int64_5_4_3",
         SparseArchiveGrid::Bool(..)=>b"Tree_bool_5_4_3"
@@ -227,10 +273,10 @@ pub fn write_sparse_archive_with_instances(grids:&[SparseArchiveGrid<'_>],instan
     let len=out.len();out[len-4..].copy_from_slice(&((grids.len()+instances.len()) as u32).to_le_bytes());
     let mut names=BTreeSet::new();let mut types=BTreeMap::<&str,(&[u8],&str)>::new();
     for grid in grids{
-        let name=match *grid{SparseArchiveGrid::Float(n,_)|SparseArchiveGrid::Vec3s(n,_)|SparseArchiveGrid::FloatHalf(n,_)|SparseArchiveGrid::Vec3sHalf(n,_)|SparseArchiveGrid::Int32(n,_)|SparseArchiveGrid::Int64(n,_)|SparseArchiveGrid::Bool(n,_)=>n};
+        let name=match *grid{SparseArchiveGrid::Float(n,_)|SparseArchiveGrid::Vec3s(n,_)|SparseArchiveGrid::FloatHalf(n,_)|SparseArchiveGrid::Vec3sHalf(n,_)|SparseArchiveGrid::Double(n,_)|SparseArchiveGrid::Vec3d(n,_)|SparseArchiveGrid::DoubleHalf(n,_)|SparseArchiveGrid::Vec3dHalf(n,_)|SparseArchiveGrid::Vec3i(n,_)|SparseArchiveGrid::Int32(n,_)|SparseArchiveGrid::Int64(n,_)|SparseArchiveGrid::Bool(n,_)=>n};
         if name.is_empty()||name.len()>65536||name.contains('\0')||!names.insert(name){return Err(bad("grid name"))}
         types.insert(name,(grid_type(grid),name));
-        match *grid{SparseArchiveGrid::Float(n,g)=>write_grid(&mut out,n,g,enc.bits(),false)?,SparseArchiveGrid::Vec3s(n,g)=>write_grid(&mut out,n,g,enc.bits(),false)?,SparseArchiveGrid::FloatHalf(n,g)=>write_grid(&mut out,n,g,enc.bits(),true)?,SparseArchiveGrid::Vec3sHalf(n,g)=>write_grid(&mut out,n,g,enc.bits(),true)?,SparseArchiveGrid::Int32(n,g)=>write_grid(&mut out,n,g,enc.bits(),false)?,SparseArchiveGrid::Int64(n,g)=>write_grid(&mut out,n,g,enc.bits(),false)?,SparseArchiveGrid::Bool(n,g)=>write_grid(&mut out,n,g,enc.bits(),false)?}
+        match *grid{SparseArchiveGrid::Float(n,g)=>write_grid(&mut out,n,g,enc.bits(),false)?,SparseArchiveGrid::Vec3s(n,g)=>write_grid(&mut out,n,g,enc.bits(),false)?,SparseArchiveGrid::FloatHalf(n,g)=>write_grid(&mut out,n,g,enc.bits(),true)?,SparseArchiveGrid::Vec3sHalf(n,g)=>write_grid(&mut out,n,g,enc.bits(),true)?,SparseArchiveGrid::Double(n,g)=>write_grid(&mut out,n,g,enc.bits(),false)?,SparseArchiveGrid::Vec3d(n,g)=>write_grid(&mut out,n,g,enc.bits(),false)?,SparseArchiveGrid::DoubleHalf(n,g)=>write_grid(&mut out,n,g,enc.bits(),true)?,SparseArchiveGrid::Vec3dHalf(n,g)=>write_grid(&mut out,n,g,enc.bits(),true)?,SparseArchiveGrid::Vec3i(n,g)=>write_grid(&mut out,n,g,enc.bits(),false)?,SparseArchiveGrid::Int32(n,g)=>write_grid(&mut out,n,g,enc.bits(),false)?,SparseArchiveGrid::Int64(n,g)=>write_grid(&mut out,n,g,enc.bits(),false)?,SparseArchiveGrid::Bool(n,g)=>write_grid(&mut out,n,g,enc.bits(),false)?}
     }
     for i in instances{
         if i.name.is_empty()||i.name.len()>65536||i.name.contains('\0')||!names.insert(i.name)||!valid_matrix(&i.index_to_world)||i.frustum.is_some_and(|f|!f.valid()){return Err(bad("instance name or transform"))}

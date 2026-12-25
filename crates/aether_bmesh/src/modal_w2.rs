@@ -124,3 +124,42 @@ pub fn knife_plane(mesh:&Mesh,origin:[f64;3],normal:[f64;3],epsilon:f64)->Result
     if new_edges.is_empty() && splits.is_empty(){return Err("knife plane did not intersect geometry".into())}
     Ok(EditPreview{mesh:rebuild(mesh,&a)?,inserted_vertices:splits.values().copied().collect(),inserted_edges:new_edges})
 }
+
+/// Edge slide with explicit ordered side rails per selected vertex, matching the
+/// numeric edge_slide element update (not mouse-facing rail discovery).
+#[derive(Clone,Copy,Debug)]pub struct EdgeSlideOptions{pub factor:f64,pub even:bool,pub flipped:bool,pub clamp:bool,pub active_vertex:u32,pub unclamped_side:usize}
+pub fn edge_slide(mesh:&Mesh,rails:&BTreeMap<u32,[Option<u32>;2]>,opt:EdgeSlideOptions)->Result<Mesh,String>{
+    validate(mesh)?;
+    if rails.is_empty()||!opt.factor.is_finite()||opt.unclamped_side>1{return Err("invalid edge-slide context".into())}
+    let actual:BTreeSet<_>=mesh.edges.iter().map(|&[a,b]|canon_edge(a,b)).collect();
+    let mut frames=BTreeMap::new();
+    for(&v,rs)in rails{
+        let p=Vec3::from_array(*mesh.vertices.get(v as usize).ok_or("slide point index")?);
+        let mut sides=[p;2];for j in 0..2{if let Some(w)=rs[j]{if !actual.contains(&canon_edge(v,w)){return Err("non-incident slide rail".into())}
+            sides[j]=Vec3::from_array(*mesh.vertices.get(w as usize).ok_or("slide rail index")?);}}
+        if sides[0].distance_sq(sides[1])<1e-24{return Err("zero slide rail span".into())}
+        frames.insert(v,(p,sides,sides[0].distance(sides[1])));
+    }
+    let factor=if opt.clamp{opt.factor.clamp(-1.,1.)}else{opt.factor};
+    let active=frames.get(&opt.active_vertex).ok_or("active slide vertex not selected")?;
+    let current_length=active.2*((if opt.flipped{factor}else{-factor})+1.)*0.5;
+    let mut out=mesh.clone();
+    for(v,(p,side,length))in frames{
+        let q=if !opt.even{
+            let signed_side=usize::from(factor<0.);
+            let mut j=if opt.clamp{signed_side}else{opt.unclamped_side};
+            if !opt.clamp&&side[j].distance_sq(p)<1e-24{j=1-j}
+            let t=if opt.clamp||j==signed_side{factor.abs()}else{-factor.abs()};
+            p+(side[j]-p)*t
+        }else{
+            // Blender's even path uses chord distance from active element and
+            // line-point-factor for the kink at the original position.
+            let (a,b)=if opt.flipped{(side[1],side[0])}else{(side[0],side[1])};
+            let t=current_length.min(length)/length;let d=b-a;let mid=(p-a).dot(d)/d.length_sq();
+            if t<mid{if mid.abs()<f32::EPSILON as f64{p}else{a+(p-a)*(t/mid)}}
+            else if (1.-mid).abs()<f32::EPSILON as f64{p}else{p+(b-p)*((t-mid)/(1.-mid))}
+        };
+        out.vertices[v as usize]=q.to_array();
+    }
+    out.analytical_source=None;out.recompute_normals();Ok(out)
+}

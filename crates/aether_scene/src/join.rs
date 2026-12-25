@@ -6,7 +6,21 @@ use aether_core::{AetherError,MaterialId,ObjectId};
 use aether_geometry::{Mesh,AttributeValues,CustomAttribute,UvLayer,VertexGroup,ShapeKey};
 use aether_math::{Mat4,Vec3};
 use std::collections::{BTreeMap,BTreeSet};
+use serde::{Deserialize,Serialize};
 fn bad(s:impl Into<String>)->AetherError{AetherError::InvalidInput(s.into())}
+
+/// Explicit built-in attribute storage information for join. Face.material_index
+/// is always a u32 in legacy Mesh IR, so an all-zero field alone cannot tell
+/// Blender's absent FACE layer from a present (possibly invalid) layer.
+#[derive(Debug,Clone,Default,Serialize,Deserialize)]
+#[serde(default,deny_unknown_fields)]
+pub struct JoinOptions {
+    /// Source objects for which the actual FACE material_index layer is present.
+    /// A declaration applies to all selected users of the same mesh datablock.
+    /// Nonzero Face indices also imply presence. Legacy default assumes an
+    /// absent layer for all-zero indices unless explicitly marked here.
+    pub material_index_present:BTreeSet<ObjectId>,
+}
 
 fn value_kind(values:&AttributeValues)->u8{
     match values{AttributeValues::Float(_)=>0,AttributeValues::Int(_)=>1,AttributeValues::Bool(_)=>2,AttributeValues::Vec3(_)=>3}
@@ -106,7 +120,7 @@ fn per_mesh_slots(o:&SceneObject,id_mode:bool,have_slots:bool)->Result<Vec<(Slot
     }
     Ok(o.source_mesh.material_slots.iter().map(|name|(Slot::Name(name.clone()),name.clone())).collect())
 }
-fn merged_data(ops:&[(&SceneObject,Mat4)])->Result<(Mesh,Vec<MaterialId>),AetherError>{
+fn merged_data(ops:&[(&SceneObject,Mat4)],options:&JoinOptions)->Result<(Mesh,Vec<MaterialId>),AetherError>{
     let mut vertices=Vec::new();let mut edges=Vec::new();let mut faces=Vec::new();
     let mut attrs:BTreeMap<String,CustomAttribute>=BTreeMap::new();
     let mut uv:BTreeMap<String,UvLayer>=BTreeMap::new();
@@ -136,13 +150,8 @@ fn merged_data(ops:&[(&SceneObject,Mat4)])->Result<(Mesh,Vec<MaterialId>),Aether
             if !keys.iter().any(|old|old.name==k.name){keys.push(ShapeKey{name:k.name.clone(),value:k.value,offsets:vec![]});}
         }
     }
-    for (o,matrix) in ops{
-        let m=&o.source_mesh;
-        let vo=u32::try_from(vertices.len()).map_err(|_|bad("Join vertex index overflow"))?;
-        let fo=u32::try_from(faces.len()).map_err(|_|bad("Join face index overflow"))?;
-        if vertices.len().saturating_add(m.vertices.len())>u32::MAX as usize||faces.len().saturating_add(m.faces.len())>u32::MAX as usize{
-            return Err(bad("Join index budget exceeded"))
-        }
+    let mut slot_maps=Vec::new();
+    for (o,_) in ops{
         let operand_slots=per_mesh_slots(o,id_mode,have_slots)?;
         let mut slot_map=Vec::new();
         for (key,name) in operand_slots{
@@ -152,6 +161,18 @@ fn merged_data(ops:&[(&SceneObject,Mat4)])->Result<(Mesh,Vec<MaterialId>),Aether
             }else{slots.push((key,name));slots.len()-1};
             slot_map.push(i as u32);
         }
+        slot_maps.push(slot_map);
+    }
+    let presence_meshes:BTreeSet<_>=ops.iter().filter(|(o,_)|options.material_index_present.contains(&o.id)).map(|(o,_)|o.mesh_id).collect();
+    for ((o,matrix),slot_map) in ops.iter().zip(&slot_maps){
+        let m=&o.source_mesh;
+        let vo=u32::try_from(vertices.len()).map_err(|_|bad("Join vertex index overflow"))?;
+        let fo=u32::try_from(faces.len()).map_err(|_|bad("Join face index overflow"))?;
+        if vertices.len().saturating_add(m.vertices.len())>u32::MAX as usize||faces.len().saturating_add(m.faces.len())>u32::MAX as usize{
+            return Err(bad("Join index budget exceeded"))
+        }
+        let source_has_slots=if id_mode{!o.materials.is_empty()}else{!m.material_slots.is_empty()};
+        let material_index_present=presence_meshes.contains(&o.mesh_id)||m.faces.iter().any(|f| f.material_index!=0);
         for &v in &m.vertices{
             let point=matrix.transform_point(Vec3::from_array(v)).to_array();
             if point.iter().any(|v|!v.is_finite()){return Err(bad("Invalid join transform"))}
@@ -161,10 +182,20 @@ fn merged_data(ops:&[(&SceneObject,Mat4)])->Result<(Mesh,Vec<MaterialId>),Aether
         for f in &m.faces{
             let mut f=f.clone();
             for v in &mut f.vertices{*v+=vo;}
-            f.material_index=if !have_slots{
-                if f.material_index!=0{return Err(bad("Material index without slot"))}0
+            f.material_index=if slots.len()<=1{
+                // Blender doesn't construct a material_index layer if at most one
+                // destination material exists.
+                0
+            }else if !source_has_slots&&material_index_present{
+                // Even invalid explicitly stored values are intentionally retained
+                // by BKE mesh_join.cc when source totcol==0.
+                f.material_index
+            }else if !material_index_present{
+                *slot_map.first().ok_or_else(||bad("Missing first material mapping"))?
             }else{
-                *slot_map.get(f.material_index as usize).ok_or_else(||bad("Join face material index out of range"))?
+                // BKE clamps source indices to source slot bounds before mapping.
+                let last=slot_map.len().checked_sub(1).ok_or_else(||bad("Missing material slot map"))?;
+                slot_map[(f.material_index as usize).min(last)]
             };
             faces.push(f);
         }
@@ -207,6 +238,10 @@ fn merged_data(ops:&[(&SceneObject,Mat4)])->Result<(Mesh,Vec<MaterialId>),Aether
     out.edges=edges; // Mesh::new only derives face edges, never discard loose edges.
     out.custom_attributes=attrs.into_values().collect();out.uv_layers=uv.into_values().collect();
     out.vertex_colors=color;out.vertex_groups=groups.into_values().collect();out.regions=regions;out.shape_keys=keys;
+    if !id_mode&&ops[0].0.source_mesh.material_slots.is_empty()&&slots.len()==1&&slots[0].0==Slot::Name(String::new()){
+        // BKE: no new singleton NULL slot if active object originally had none.
+        slots.clear();
+    }
     let ids=slots.iter().filter_map(|(k,_)|if let Slot::Id(id)=k{Some(*id)}else{None}).collect();
     // Name-only keeps actual null slots, ID mode may have no names at all.
     out.material_slots=if id_mode&&slots.iter().all(|(_,name)|name.is_empty()){vec![]}else{slots.into_iter().map(|(_,n)|n).collect()};
@@ -238,6 +273,9 @@ pub(crate) fn exact_trs(m:Mat4)->Result<aether_math::Transform,AetherError>{
 
 impl Scene{
     pub fn join_source_meshes(&mut self,target_name:&str,other_names:&[String])->Result<(),AetherError>{
+        self.join_source_meshes_with_options(target_name,other_names,&JoinOptions::default())
+    }
+    pub fn join_source_meshes_with_options(&mut self,target_name:&str,other_names:&[String],options:&JoinOptions)->Result<(),AetherError>{
         let unique=|name:&str|->Result<ObjectId,AetherError>{
             let mut matches=self.objects.values().filter(|o|o.name==name);
             let id=matches.next().ok_or_else(||bad(format!("Missing join object '{name}'")))?.id;
@@ -246,6 +284,9 @@ impl Scene{
         let target=unique(target_name)?;
         let mut selected=BTreeSet::new();
         for name in other_names{let id=unique(name)?;if id!=target{selected.insert(id);}}
+        if options.material_index_present.iter().any(|id|*id!=target&&!selected.contains(id)){
+            return Err(bad("Material index presence supplied for object outside join selection"))
+        }
         if selected.is_empty(){return Ok(())}
         // Surviving children of deleted join operands would dangle. Their keep-world
         // unparenting requires persistent parent-inverse handling, not guessed motion.
@@ -274,7 +315,7 @@ impl Scene{
         let mut ops=vec![(active,Mat4::IDENTITY)];
         for &id in &selected{ops.push((&self.objects[&id],inv.mul_mat(self.object_world_matrix(id)?)));}
         // Complete and validate before any scene mutation.
-        let (joined,materials)=merged_data(&ops)?;
+        let (joined,materials)=merged_data(&ops,options)?;
         let mut stage=self.clone();
         for id in &selected{
             let old=stage.objects.remove(id).unwrap();

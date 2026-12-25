@@ -14,7 +14,7 @@ fn tilted_box_floor_contact_generates_rotation_and_settles(){
 fn displaced_ball_joint_and_obb_sphere_contact(){
  let fixed=body(RigidShape3D::Sphere{radius:0.2},0.,[0.,0.,2.]);
  let b=body(RigidShape3D::Box{half:[0.1,0.1,0.3]},1.,[0.4,0.,1.5]);
- let mut w=RigidWorld3D{bodies:vec![fixed,b],joints:vec![BallJoint3D{a:0,b:1,anchor_a:[0.,0.,-0.25],anchor_b:[0.,0.,0.3],compliance:0.}],gravity:[0.,0.,-9.81],ground_z:None,frame:0};
+ let mut w=RigidWorld3D{bodies:vec![fixed,b],joints:vec![BallJoint3D{a:0,b:1,anchor_a:[0.,0.,-0.25],anchor_b:[0.,0.,0.3],compliance:0.,disable_collisions_between_linked_bodies:false}],gravity:[0.,0.,-9.81],ground_z:None,frame:0};
  for _ in 0..120{w.step(RigidSettings3D{dt:1./120.,..Default::default()},&[]).unwrap();}
  let r=w.step(RigidSettings3D{dt:1./120.,..Default::default()},&[]).unwrap();
  assert!(r.max_joint_error_m<0.03,"{r:?}");
@@ -25,3 +25,14 @@ fn displaced_ball_joint_and_obb_sphere_contact(){
  for _ in 0..30{hits+=w.step(RigidSettings3D{dt:1./120.,..Default::default()},&[]).unwrap().contacts;}
  assert!(hits>0&&w.bodies[0].position[0]< -0.5);
 }
+
+#[test]
+fn same_inner_anchor_resolves_when_linked_collisions_explicitly_disabled(){
+ let fixed=body(RigidShape3D::Sphere{radius:0.2},0.,[0.,0.,2.]);
+ let b=body(RigidShape3D::Box{half:[0.1,0.1,0.3]},1.,[0.4,0.,1.5]);
+ let mut w=RigidWorld3D{bodies:vec![fixed,b],joints:vec![BallJoint3D{a:0,b:1,anchor_a:[0.,0.,-0.1],anchor_b:[0.,0.,0.3],compliance:0.,disable_collisions_between_linked_bodies:true}],gravity:[0.,0.,-9.81],ground_z:None,frame:0};
+ for _ in 0..120{let r=w.step(RigidSettings3D{dt:1./120.,..Default::default()},&[]).unwrap();assert_eq!(r.contacts,0);}
+ let r=w.step(RigidSettings3D{dt:1./120.,..Default::default()},&[]).unwrap();
+ assert!(r.max_joint_error_m<0.03,"{r:?}");
+}
+

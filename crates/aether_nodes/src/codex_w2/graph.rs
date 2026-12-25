@@ -12,15 +12,111 @@ const WORK:usize=16_000_000;
 pub const MAX_JSON:usize=8_000_000;
 
 #[derive(Clone,Copy,Debug,Serialize,Deserialize,PartialEq,Eq)]
-pub enum Kind { Float, Int, Bool, Text, Vec3, Quat, Matrix4, Color, Geometry, Grid, Instances, Bytes, Bundle, List }
+pub enum Kind { Float, Int, Bool, Text, Vec3, Quat, Matrix4, Color, Geometry, Grid, Instances, Bytes, Bundle, List, Vec2, Vec4, IntVec2, IntVec3, Menu }
 impl Kind{
     fn accepts(self,v:&V)->bool{
         matches!((self,v),(Self::Float,V::Float(_))|(Self::Int,V::Int(_))|(Self::Bool,V::Bool(_))|
         (Self::Text,V::Text(_))|(Self::List,V::List{..})|(Self::Vec3,V::Vec3(_))|(Self::Quat,V::Quat(_))|(Self::Matrix4,V::Matrix4(_))|
         (Self::Color,V::Color(_))|(Self::Geometry,V::Geometry(_))|(Self::Grid,V::Grid{..})|(Self::Instances,V::Instances{..})|
-        (Self::Bytes,V::Bytes(_))|(Self::Bundle,V::Bundle(_)))
+        (Self::Bytes,V::Bytes(_))|(Self::Bundle,V::Bundle(_))|(Self::Vec2,V::Vec2(_))|(Self::Vec4,V::Vec4(_))|
+        (Self::IntVec2,V::IntVec2(_))|(Self::IntVec3,V::IntVec3(_))|(Self::Menu,V::Menu{..}))
     }
 }
+
+/// Dynamic editor item identity is separate from the order displayed to the
+/// user. Link sockets keep \`Item_{id}\` through moves/renames/deletions.
+#[derive(Clone,Debug,Serialize,Deserialize,PartialEq,Eq)]
+pub struct SocketItem {
+    pub id:i32,pub name:String,pub kind:Kind,
+    #[serde(default)]pub socket_type:Option<String>,
+    #[serde(default)]pub structure_type:Option<String>,
+    #[serde(default)]pub domain:Option<String>,
+    /// Stable explicit identifiers for each socket side (input/output, paired
+    /// zone sockets, etc.). A field/grid item can have different prefixes.
+    #[serde(default)]pub socket_identifiers:BTreeMap<String,String>,
+}
+#[derive(Clone,Debug,Serialize,Deserialize,PartialEq,Eq)]
+pub struct SocketItemCollection {
+    #[serde(default="default_socket_prefix")]pub prefix:String,
+    pub items:Vec<SocketItem>,
+    pub next_identifier:i32,
+    pub active:Option<i32>,
+}
+fn default_socket_prefix()->String{"Item_".into()}
+impl Default for SocketItemCollection{
+    fn default()->Self{Self{prefix:default_socket_prefix(),items:Vec::new(),next_identifier:0,active:None}}
+}
+#[derive(Clone,Copy,Debug,Serialize,Deserialize,PartialEq,Eq)]
+pub enum ItemMove { Up, Down }
+impl SocketItemCollection{
+    pub fn validate(&self)->R<()>{
+        if self.items.len()>64||self.next_identifier<0{return Err(bad("socket collection capacity or identifier"));}
+        if self.prefix.len()>32||!self.prefix.ends_with('_')||!self.prefix.as_bytes().first().is_some_and(|x|x.is_ascii_alphabetic())||!self.prefix.bytes().all(|x|x.is_ascii_alphanumeric()||x==b'_'){return Err(bad("invalid dynamic socket identifier prefix"));}
+        let mut ids=BTreeSet::new();let mut names=BTreeSet::new();let mut sockets=BTreeSet::new();
+        for item in &self.items{
+            if item.id<0||item.id>=self.next_identifier||item.name.is_empty()||item.name.len()>256||item.name.contains('\0')||!ids.insert(item.id)||!names.insert(&item.name){return Err(bad("invalid/duplicate dynamic socket item"));}
+            if [&item.socket_type,&item.structure_type,&item.domain].into_iter().flatten().any(|s|s.is_empty()||s.len()>64||!s.bytes().all(|x|x.is_ascii_uppercase()||x.is_ascii_digit()||x==b'_')){return Err(bad("invalid dynamic item metadata"));}
+            if item.socket_identifiers.len()>16{return Err(bad("dynamic socket side capacity"));}
+            for(side,identifier)in &item.socket_identifiers{
+                if side.is_empty()||side.len()>64||!side.bytes().all(|x|x.is_ascii_alphanumeric()||matches!(x,b'_'|b':'|b'-'|b'.'))||identifier.len()>64||!identifier.bytes().all(|x|x.is_ascii_alphanumeric()||x==b'_')||!identifier.ends_with(&format!("_{}",item.id))||!sockets.insert((side,identifier)){return Err(bad("invalid or duplicate stable socket identity"));}
+            }
+        }
+        if self.active.is_some_and(|id|!ids.contains(&id)){return Err(bad("active socket item missing"));}
+        Ok(())
+    }
+    pub fn socket_identifier(id:i32)->String{format!("Item_{id}")}
+    pub fn identifier_for(&self,id:i32)->R<String>{
+        self.validate()?;
+        if !self.items.iter().any(|item|item.id==id){return Err(bad("unknown socket item ID"));}
+        Ok(format!("{}{id}",self.prefix))
+    }
+    pub fn identifier_for_side(&self,id:i32,side:&str)->R<&str>{
+        self.validate()?;
+        self.items.iter().find(|item|item.id==id).and_then(|item|item.socket_identifiers.get(side)).map(String::as_str).ok_or_else(||bad("unknown dynamic socket side/identity"))
+    }
+    pub fn active_index(&self)->R<Option<usize>>{
+        self.validate()?;Ok(self.active.and_then(|id|self.items.iter().position(|item|item.id==id)))
+    }
+    pub fn set_active_index(&mut self,index:Option<usize>)->R<()>{
+        self.validate()?;
+        let active=match index{None=>None,Some(i)=>Some(self.items.get(i).ok_or_else(||bad("active item index out of bounds"))?.id)};
+        self.active=active;Ok(())
+    }
+    pub fn add(&mut self,name:String,kind:Kind)->R<i32>{
+        self.validate()?;
+        if self.items.len()>=64||name.is_empty()||name.len()>256||name.contains('\0')||self.items.iter().any(|i|i.name==name){return Err(bad("invalid or duplicate socket item name"));}
+        let id=self.next_identifier;let next=id.checked_add(1).ok_or_else(||bad("socket identity exhausted"))?;
+        self.items.push(SocketItem{id,name,kind,socket_type:None,structure_type:None,domain:None,socket_identifiers:BTreeMap::new()});self.next_identifier=next;self.active=Some(id);Ok(id)
+    }
+    pub fn rename(&mut self,id:i32,name:String)->R<()>{
+        self.validate()?;
+        if name.is_empty()||name.len()>256||name.contains('\0')||self.items.iter().any(|i|i.id!=id&&i.name==name){return Err(bad("invalid or duplicate socket item name"));}
+        self.items.iter_mut().find(|i|i.id==id).ok_or_else(||bad("unknown socket item ID"))?.name=name;Ok(())
+    }
+    pub fn remove(&mut self,id:i32)->R<SocketItem>{
+        self.validate()?;
+        let i=self.items.iter().position(|item|item.id==id).ok_or_else(||bad("unknown socket item ID"))?;
+        let removed=self.items.remove(i);
+        if self.active==Some(id){self.active=self.items.get(i.min(self.items.len().saturating_sub(1))).map(|x|x.id);}
+        Ok(removed)
+    }
+    pub fn move_index(&mut self,from:usize,to:usize)->R<bool>{
+        self.validate()?;
+        if from>=self.items.len()||to>=self.items.len(){return Err(bad("socket move index out of bounds"));}
+        if from==to{return Ok(false);}
+        let item=self.items.remove(from);self.items.insert(to,item);Ok(true)
+    }
+    /// Mirrors the common Blender item move operator once an explicit node
+    /// context and collection are supplied. Boundary and absent active item
+    /// are no-ops; an absent node is a context error handled by the caller.
+    pub fn move_active(&mut self,dir:ItemMove)->R<bool>{
+        let Some(i)=self.active_index()?else{return Ok(false);};
+        let j=match dir{ItemMove::Up=>i.checked_sub(1),ItemMove::Down=>i.checked_add(1).filter(|j|*j<self.items.len())};
+        let Some(j)=j else{return Ok(false);};
+        self.items.swap(i,j);Ok(true)
+    }
+}
+
 #[derive(Clone,Debug,Serialize,Deserialize)]
 pub struct Wire{#[serde(default)]pub node:Option<String>,pub port:String}
 #[derive(Clone,Debug,Serialize,Deserialize)]
@@ -56,6 +152,9 @@ impl Budget{
         let n=match v{
             V::Float(x) if !x.is_finite()=>return Err(bad("non-finite float")),
             V::Vec3(x) if !finite(x)=>return Err(bad("non-finite vector")),
+            V::Vec2(x) if !finite(x)=>return Err(bad("non-finite vector2")),
+            V::Vec4(x) if !finite(x)=>return Err(bad("non-finite vector4")),
+            V::Menu{selected,items}=>crate::w2_dynamics::validate_menu(*selected,items).map_err(bad)?,
             V::Quat(x) if !finite(x)=>return Err(bad("non-finite rotation")),
             V::Matrix4(x) if !finite(x)=>return Err(bad("non-finite matrix")),
             V::Color(x) if !x.iter().all(|v|v.is_finite())=>return Err(bad("non-finite color")),
@@ -179,6 +278,7 @@ impl Graph{
                         let mut p=parameters.clone();
                         if let Some(s)=&desc.selector{p.insert("Output".into(),V::Text(s.clone()));}
                         let value=eval_blender_node(bl_idname,&p).ok_or_else(||bad(format!("unsupported catalog node {bl_idname}")))?;
+                        if let V::InvalidInput(reason)=&value{return Err(bad(format!("node {bl_idname}: {reason}")));}
                         if !desc.kind.accepts(&value){return Err(bad(format!("node {bl_idname} result does not match declared output {port}")))}
                         budget.value(&value)?;out.insert(port.clone(),value);
                     }
