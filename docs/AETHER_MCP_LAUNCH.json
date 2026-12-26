@@ -1,0 +1,7 @@
+{
+  "description": "Build the Rust CLI, then launch it relative to the repo root. For a live Blender connection, explicitly start the read-only add-on and pass its short-lived credentials locally; never commit them.",
+  "command": "cargo",
+  "args": ["run", "--locked", "--bin", "aether", "--", "mcp-stdio"],
+  "working_directory": ".",
+  "live_default": "read-only"
+}

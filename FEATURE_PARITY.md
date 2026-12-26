@@ -1,6 +1,7 @@
 # Parité fonctionnelle — AETHER
 
-> Archive native Rust : branche indépendante. La couche hybride et ses tests sont documentés sur `blender-hybrid`. Les compteurs de parité restent 160/200 PARITY_VERIFIED et 40 TESTED.
+> 26/12/2026 — La mission actuelle utilise Blender officiel et une couche de perception AETHER hybride. Les chiffres ci-dessous décrivent exclusivement le port natif historique. La validation de la couche hybride ne fait pas passer les fonctionnalités natives restantes en PARITY_VERIFIED. Voir [détails](docs/AETHER_HYBRID_PERCEPTION.md).
+
 
 > **Consolidation `W290` + Codex `A–D` (2026-12-26)** · **27/27 crates verts** (`599/599` défaut, `629/629` `--all-features`, `aether_nodes --lib` `18/18`, `aether_dna --lib` `11/11`, `demo` `RC=0`, Vulkan viewport `RC=0`) · **`199` rapports non-Codex : `2 124/2 124 PASS, 0 FAIL`** (`158` `wave*` = `1 028/1 028` + `41` `w27*`–`w29*` = `1 096/1 096`) · `mapping/progress.json` : **`160 PARITY_VERIFIED / 40 TESTED`** (sur `200` fonctionnalités globales suivies) · Opérateurs (`wave84_operator_audit.json`) : **`2 499` runtime, `2 439` routés (`65/77` modules), `2 225` natifs décrits, `214` refusés, `60` manquants GUI/OS/réseau/extensions, `0` non vérifiés**.
 

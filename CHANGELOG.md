@@ -1,6 +1,13 @@
 # Journal des modifications — AETHER
 
-> Archive native Rust : branche indépendante. La couche hybride et ses tests sont documentés sur `blender-hybrid`. Les compteurs de parité restent 160/200 PARITY_VERIFIED et 40 TESTED.
+## 26/12/2026 — AETHER hybrid perception 1.0.8, révision native
+
+- Perception structurée Blender officiel 5.2.2 : source/évalué, géométrie, courbes, particules, textures, graphes, défauts et temps.
+- Rendu réel Cycles officiel : PNG, masque binaire, six passes EXR échantillonnées, candidats face/brin et AOV d’entrées shader.
+- Corrections signées, export de copie locale, persistance float exacte après empaquetage et réouverture. Tests synthétiques réels STDIO + HTTP.
+- Lanceur MCP local et documentation française. L’activation de l’extension dans le Blender habituel reste volontaire.
+
+
 
 - **Wave 290 (2026-12-26)** — `aether_nodes/src/w290_levelset.rs` + `w285_grids.rs` : fermeture des **7 `PARTIAL` OpenVDB `W285`** (`LevelSetTracker::track()`, `TVD_RK1` + `HJWENO5_BIAS`, `GodunovsNormSqrd`, `LevelSetFilter`, pruning `8×8×8` `Prune.h`). `verify_w285_grids.py` : **`51/51 PASS, 0 FAIL`** (`grid_prune` `0.0`, `sdf_offset`/`mean`/`median`/`laplacian`/`mean_curvature`/`fillet` ramenés de `0.11–0.36` à **`5.6e-8`–`2.1e-7`**), `32/34 PARITY_VERIFIED` + `2 TESTED` (`0 PARTIAL`), non-régression `W284` `82/82 PASS`, `aether_nodes --lib` `18/18 PASS` (`target/` défaut). Total non-Codex : **`199` rapports, `2 124/2 124 PASS, 0 FAIL`**. [VALIDATION_W290_SDF_PARITY.md](docs/VALIDATION_W290_SDF_PARITY.md)
 - **Wave 289 (2026-12-26)** — Vérification indépendante et audit du correctif **`scene110`** (driver `SUM` + Geometry Nodes, crash `3221225477` dû aux chaînes `description`/`default_attribute_name` partagées dans `bNodeTreeInterfaceSocket`, corrigé dans `scene_ext110.rs`) : `117` blocs / `116` `old_ptr` uniques / `0` doublon, `6/6` phases Blender 5.2.2 LTS brut/Zstd exit `0` (`0` warning, `0.0`), `13/13` `aether_dna`, `44/44` `verify_codex_full_advanced.py`, `aether_dna --lib` `11/11` (`target/` défaut). [VALIDATION_W289_DNA_SCENE110.md](docs/VALIDATION_W289_DNA_SCENE110.md)

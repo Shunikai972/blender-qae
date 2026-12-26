@@ -1,0 +1,1071 @@
+{
+  "schema": "aether.blender.perception.methods.v1",
+  "methods": {
+    "scene.list": {
+      "description": "Object UID, type, world matrix and modifier stack page.",
+      "arguments": {
+        "offset": {
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        "limit": {
+          "type": "integer",
+          "required": false,
+          "default": 64
+        }
+      },
+      "scope": "read-only official Blender snapshot"
+    },
+    "scene.bounds": {
+      "description": "Evaluated world AABB and size for geometry objects.",
+      "arguments": {
+        "offset": {
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        "limit": {
+          "type": "integer",
+          "required": false,
+          "default": 64
+        }
+      },
+      "scope": "read-only official Blender snapshot"
+    },
+    "scene.nearby": {
+      "description": "Broad-phase AABB lower-bound gap, not collision.",
+      "arguments": {
+        "object_uid": {
+          "type": "integer",
+          "required": false
+        },
+        "object_name": {
+          "type": "string",
+          "required": false
+        },
+        "radius_world": {
+          "type": "number",
+          "required": false,
+          "default": 1
+        },
+        "limit": {
+          "type": "integer",
+          "required": false,
+          "default": 64
+        },
+        "visible_only": {
+          "type": "boolean",
+          "required": false,
+          "default": false
+        }
+      },
+      "scope": "read-only official Blender snapshot"
+    },
+    "mesh.page": {
+      "description": "Vertices/edges/faces/corners; exact snapshot-local indices and optional signatures.",
+      "arguments": {
+        "object_uid": {
+          "type": "integer",
+          "required": false
+        },
+        "object_name": {
+          "type": "string",
+          "required": false
+        },
+        "stage": {
+          "type": "string",
+          "required": false,
+          "default": "source",
+          "enum": [
+            "source",
+            "evaluated"
+          ]
+        },
+        "offset": {
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        "limit": {
+          "type": "integer",
+          "required": false,
+          "default": 64
+        },
+        "domain": {
+          "type": "string",
+          "required": false,
+          "default": "face",
+          "enum": [
+            "vertex",
+            "edge",
+            "face",
+            "corner"
+          ]
+        },
+        "include_topology_signature": {
+          "type": "boolean",
+          "required": false,
+          "default": false
+        }
+      },
+      "scope": "read-only official Blender snapshot"
+    },
+    "mesh.attributes": {
+      "description": "Named attributes and their values, domain-aware.",
+      "arguments": {
+        "object_uid": {
+          "type": "integer",
+          "required": false
+        },
+        "object_name": {
+          "type": "string",
+          "required": false
+        },
+        "stage": {
+          "type": "string",
+          "required": false,
+          "default": "source",
+          "enum": [
+            "source",
+            "evaluated"
+          ]
+        },
+        "offset": {
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        "limit": {
+          "type": "integer",
+          "required": false,
+          "default": 64
+        },
+        "attribute": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "scope": "read-only official Blender snapshot"
+    },
+    "mesh.weights": {
+      "description": "Vertex group weights.",
+      "arguments": {
+        "object_uid": {
+          "type": "integer",
+          "required": false
+        },
+        "object_name": {
+          "type": "string",
+          "required": false
+        },
+        "offset": {
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        "limit": {
+          "type": "integer",
+          "required": false,
+          "default": 64
+        }
+      },
+      "scope": "read-only official Blender snapshot"
+    },
+    "mesh.nearest": {
+      "description": "Nearest evaluated/source surface to explicit world points, unsigned.",
+      "arguments": {
+        "object_uid": {
+          "type": "integer",
+          "required": false
+        },
+        "object_name": {
+          "type": "string",
+          "required": false
+        },
+        "stage": {
+          "type": "string",
+          "required": false,
+          "default": "evaluated",
+          "enum": [
+            "source",
+            "evaluated"
+          ]
+        },
+        "world_points": {
+          "type": "array",
+          "required": true
+        }
+      },
+      "scope": "read-only official Blender snapshot"
+    },
+    "mesh.neighborhood": {
+      "description": "Face edge-adjacent neighborhood.",
+      "arguments": {
+        "object_uid": {
+          "type": "integer",
+          "required": false
+        },
+        "object_name": {
+          "type": "string",
+          "required": false
+        },
+        "stage": {
+          "type": "string",
+          "required": false,
+          "default": "source",
+          "enum": [
+            "source",
+            "evaluated"
+          ]
+        },
+        "offset": {
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        "limit": {
+          "type": "integer",
+          "required": false,
+          "default": 64
+        },
+        "face_index": {
+          "type": "integer",
+          "required": true
+        }
+      },
+      "scope": "read-only official Blender snapshot"
+    },
+    "mesh.shape_keys": {
+      "description": "Authored shape keys, selected coordinates and relative deltas.",
+      "arguments": {
+        "object_uid": {
+          "type": "integer",
+          "required": false
+        },
+        "object_name": {
+          "type": "string",
+          "required": false
+        },
+        "offset": {
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        "limit": {
+          "type": "integer",
+          "required": false,
+          "default": 64
+        },
+        "key_name": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "scope": "read-only official Blender snapshot"
+    },
+    "mesh.shape_state": {
+      "description": "Non-Basis relative shape coordinate fingerprint.",
+      "arguments": {
+        "object_uid": {
+          "type": "integer",
+          "required": false
+        },
+        "object_name": {
+          "type": "string",
+          "required": false
+        },
+        "key_name": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "scope": "read-only official Blender snapshot"
+    },
+    "mesh.components": {
+      "description": "Connected components and optional component vertex page.",
+      "arguments": {
+        "object_uid": {
+          "type": "integer",
+          "required": false
+        },
+        "object_name": {
+          "type": "string",
+          "required": false
+        },
+        "stage": {
+          "type": "string",
+          "required": false,
+          "default": "source",
+          "enum": [
+            "source",
+            "evaluated"
+          ]
+        },
+        "offset": {
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        "limit": {
+          "type": "integer",
+          "required": false,
+          "default": 64
+        },
+        "component_id": {
+          "type": "integer",
+          "required": false
+        }
+      },
+      "scope": "read-only official Blender snapshot"
+    },
+    "mesh.topology_report": {
+      "description": "Edge incidence, winding, loose/degenerate geometry, boundaries conditional on profile.",
+      "arguments": {
+        "object_uid": {
+          "type": "integer",
+          "required": false
+        },
+        "object_name": {
+          "type": "string",
+          "required": false
+        },
+        "stage": {
+          "type": "string",
+          "required": false,
+          "default": "evaluated",
+          "enum": [
+            "source",
+            "evaluated"
+          ]
+        },
+        "offset": {
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        "limit": {
+          "type": "integer",
+          "required": false,
+          "default": 64
+        },
+        "expect_closed": {
+          "type": "boolean",
+          "required": false,
+          "default": false
+        },
+        "edge_epsilon": {
+          "type": "number",
+          "required": false,
+          "default": 1e-08
+        },
+        "area_epsilon": {
+          "type": "number",
+          "required": false,
+          "default": 1e-12
+        }
+      },
+      "scope": "read-only official Blender snapshot"
+    },
+    "mesh.material_audit": {
+      "description": "Localized material assignment/image/UV graph findings.",
+      "arguments": {
+        "object_uid": {
+          "type": "integer",
+          "required": false
+        },
+        "object_name": {
+          "type": "string",
+          "required": false
+        },
+        "stage": {
+          "type": "string",
+          "required": false,
+          "default": "evaluated",
+          "enum": [
+            "source",
+            "evaluated"
+          ]
+        },
+        "limit": {
+          "type": "integer",
+          "required": false,
+          "default": 64
+        }
+      },
+      "scope": "read-only official Blender snapshot"
+    },
+    "mesh.edge_profile": {
+      "description": "Adjacent world geometric face-normal angles, material and crease context.",
+      "arguments": {
+        "object_uid": {
+          "type": "integer",
+          "required": false
+        },
+        "object_name": {
+          "type": "string",
+          "required": false
+        },
+        "stage": {
+          "type": "string",
+          "required": false,
+          "default": "evaluated",
+          "enum": [
+            "source",
+            "evaluated"
+          ]
+        },
+        "offset": {
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        "limit": {
+          "type": "integer",
+          "required": false,
+          "default": 64
+        },
+        "min_angle_degrees": {
+          "type": "number",
+          "required": false,
+          "default": 45
+        }
+      },
+      "scope": "read-only official Blender snapshot"
+    },
+    "mesh.self_intersections": {
+      "description": "Bounded nonadjacent triangle intersection pairs, coplanar not guaranteed.",
+      "arguments": {
+        "object_uid": {
+          "type": "integer",
+          "required": false
+        },
+        "object_name": {
+          "type": "string",
+          "required": false
+        },
+        "stage": {
+          "type": "string",
+          "required": false,
+          "default": "evaluated",
+          "enum": [
+            "source",
+            "evaluated"
+          ]
+        },
+        "limit": {
+          "type": "integer",
+          "required": false,
+          "default": 64
+        }
+      },
+      "scope": "read-only official Blender snapshot"
+    },
+    "mesh.uv_overlaps": {
+      "description": "Positive UV triangle overlaps, intentional stacking possible.",
+      "arguments": {
+        "object_uid": {
+          "type": "integer",
+          "required": false
+        },
+        "object_name": {
+          "type": "string",
+          "required": false
+        },
+        "stage": {
+          "type": "string",
+          "required": false,
+          "default": "source",
+          "enum": [
+            "source",
+            "evaluated"
+          ]
+        },
+        "layer_name": {
+          "type": "string",
+          "required": false
+        },
+        "limit": {
+          "type": "integer",
+          "required": false,
+          "default": 64
+        },
+        "area_epsilon": {
+          "type": "number",
+          "required": false,
+          "default": 1e-10
+        }
+      },
+      "scope": "read-only official Blender snapshot"
+    },
+    "mesh.texture_corners": {
+      "description": "Direct flat UV corner-to-image texel, not shader output.",
+      "arguments": {
+        "object_uid": {
+          "type": "integer",
+          "required": false
+        },
+        "object_name": {
+          "type": "string",
+          "required": false
+        },
+        "face_index": {
+          "type": "integer",
+          "required": true
+        },
+        "node_name": {
+          "type": "string",
+          "required": true
+        },
+        "limit": {
+          "type": "integer",
+          "required": false,
+          "default": 64
+        }
+      },
+      "scope": "read-only official Blender snapshot"
+    },
+    "mesh.qa": {
+      "description": "Selected topology/material/self-intersection/UV checks with explicit coverage.",
+      "arguments": {
+        "object_uid": {
+          "type": "integer",
+          "required": false
+        },
+        "object_name": {
+          "type": "string",
+          "required": false
+        },
+        "stage": {
+          "type": "string",
+          "required": false,
+          "default": "evaluated",
+          "enum": [
+            "source",
+            "evaluated"
+          ]
+        },
+        "profile": {
+          "type": "string",
+          "required": false,
+          "default": "generic",
+          "enum": [
+            "generic",
+            "closed_surface",
+            "open_surface",
+            "hair_card"
+          ]
+        },
+        "checks": {
+          "type": "array",
+          "required": false
+        },
+        "limit": {
+          "type": "integer",
+          "required": false,
+          "default": 32
+        },
+        "edge_epsilon": {
+          "type": "number",
+          "required": false,
+          "default": 1e-08
+        },
+        "area_epsilon": {
+          "type": "number",
+          "required": false,
+          "default": 1e-12
+        },
+        "uv_area_epsilon": {
+          "type": "number",
+          "required": false,
+          "default": 1e-10
+        }
+      },
+      "scope": "read-only official Blender snapshot"
+    },
+    "curves.page": {
+      "description": "Hair/curve scoped strands and individual control points, root/tip/radius.",
+      "arguments": {
+        "object_uid": {
+          "type": "integer",
+          "required": false
+        },
+        "object_name": {
+          "type": "string",
+          "required": false
+        },
+        "stage": {
+          "type": "string",
+          "required": false,
+          "default": "source",
+          "enum": [
+            "source",
+            "evaluated"
+          ]
+        },
+        "offset": {
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        "limit": {
+          "type": "integer",
+          "required": false,
+          "default": 64
+        },
+        "point_offset": {
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        "point_limit": {
+          "type": "integer",
+          "required": false,
+          "default": 64
+        },
+        "include_signature": {
+          "type": "boolean",
+          "required": false,
+          "default": false
+        }
+      },
+      "scope": "read-only official Blender snapshot"
+    },
+    "curves.attachment": {
+      "description": "Nearest actual bound support for each strand root.",
+      "arguments": {
+        "object_uid": {
+          "type": "integer",
+          "required": false
+        },
+        "object_name": {
+          "type": "string",
+          "required": false
+        },
+        "stage": {
+          "type": "string",
+          "required": false,
+          "default": "source",
+          "enum": [
+            "source",
+            "evaluated"
+          ]
+        },
+        "offset": {
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        "limit": {
+          "type": "integer",
+          "required": false,
+          "default": 64
+        },
+        "max_distance_world": {
+          "type": "number",
+          "required": false,
+          "default": 0.001
+        }
+      },
+      "scope": "read-only official Blender snapshot"
+    },
+    "material.page": {
+      "description": "Material graph node/socket/connectivity page.",
+      "arguments": {
+        "object_uid": {
+          "type": "integer",
+          "required": false
+        },
+        "object_name": {
+          "type": "string",
+          "required": false
+        },
+        "offset": {
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        "limit": {
+          "type": "integer",
+          "required": false,
+          "default": 64
+        },
+        "slot": {
+          "type": "integer",
+          "required": false,
+          "default": 0
+        }
+      },
+      "scope": "read-only official Blender snapshot"
+    },
+    "material.trace": {
+      "description": "Upstream graph dependency trace, not evaluated appearance.",
+      "arguments": {
+        "object_uid": {
+          "type": "integer",
+          "required": false
+        },
+        "object_name": {
+          "type": "string",
+          "required": false
+        },
+        "slot": {
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        "node_name": {
+          "type": "string",
+          "required": true
+        },
+        "socket_identifier": {
+          "type": "string",
+          "required": true
+        },
+        "max_depth": {
+          "type": "integer",
+          "required": false,
+          "default": 8
+        }
+      },
+      "scope": "read-only official Blender snapshot"
+    },
+    "material.image_samples": {
+      "description": "Already local loaded/embedded pixel buffer samples, zero-based x/y.",
+      "arguments": {
+        "object_uid": {
+          "type": "integer",
+          "required": false
+        },
+        "object_name": {
+          "type": "string",
+          "required": false
+        },
+        "slot": {
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        "node_name": {
+          "type": "string",
+          "required": true
+        },
+        "pixel_xy": {
+          "type": "array",
+          "required": true
+        }
+      },
+      "scope": "read-only official Blender snapshot"
+    },
+    "material.socket_state": {
+      "description": "Fingerprint and selected numeric socket default.",
+      "arguments": {
+        "object_uid": {
+          "type": "integer",
+          "required": false
+        },
+        "object_name": {
+          "type": "string",
+          "required": false
+        },
+        "slot": {
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        "node_name": {
+          "type": "string",
+          "required": true
+        },
+        "socket_identifier": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "scope": "read-only official Blender snapshot"
+    },
+    "material.image_state": {
+      "description": "Image pixel buffer fingerprint.",
+      "arguments": {
+        "object_uid": {
+          "type": "integer",
+          "required": false
+        },
+        "object_name": {
+          "type": "string",
+          "required": false
+        },
+        "slot": {
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        "node_name": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "scope": "read-only official Blender snapshot"
+    },
+    "geometry_nodes.page": {
+      "description": "Modifier group nodes, connections and inputs.",
+      "arguments": {
+        "object_uid": {
+          "type": "integer",
+          "required": false
+        },
+        "object_name": {
+          "type": "string",
+          "required": false
+        },
+        "offset": {
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        "limit": {
+          "type": "integer",
+          "required": false,
+          "default": 64
+        },
+        "modifier_name": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "scope": "read-only official Blender snapshot"
+    },
+    "rig.page": {
+      "description": "Bone hierarchy and pose/rest transforms.",
+      "arguments": {
+        "object_uid": {
+          "type": "integer",
+          "required": false
+        },
+        "object_name": {
+          "type": "string",
+          "required": false
+        },
+        "stage": {
+          "type": "string",
+          "required": false,
+          "default": "evaluated",
+          "enum": [
+            "source",
+            "evaluated"
+          ]
+        },
+        "offset": {
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        "limit": {
+          "type": "integer",
+          "required": false,
+          "default": 64
+        }
+      },
+      "scope": "read-only official Blender snapshot"
+    },
+    "particles.page": {
+      "description": "Evaluated particle system/list or individual particle records.",
+      "arguments": {
+        "object_uid": {
+          "type": "integer",
+          "required": false
+        },
+        "object_name": {
+          "type": "string",
+          "required": false
+        },
+        "offset": {
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        "limit": {
+          "type": "integer",
+          "required": false,
+          "default": 64
+        },
+        "system_name": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "scope": "read-only official Blender snapshot"
+    },
+    "particles.summary": {
+      "description": "Evaluated lifetime/speed/position summary at current frame.",
+      "arguments": {
+        "object_uid": {
+          "type": "integer",
+          "required": false
+        },
+        "object_name": {
+          "type": "string",
+          "required": false
+        },
+        "system_name": {
+          "type": "string",
+          "required": true
+        },
+        "limit": {
+          "type": "integer",
+          "required": false,
+          "default": 64
+        },
+        "max_speed_world": {
+          "type": "number",
+          "required": false
+        }
+      },
+      "scope": "read-only official Blender snapshot"
+    },
+    "particles.settings_state": {
+      "description": "Authored emitter setting fingerprint, not simulated outcome.",
+      "arguments": {
+        "object_uid": {
+          "type": "integer",
+          "required": false
+        },
+        "object_name": {
+          "type": "string",
+          "required": false
+        },
+        "system_name": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "scope": "read-only official Blender snapshot"
+    },
+    "instances.page": {
+      "description": "Dependency-graph instances and transforms.",
+      "arguments": {
+        "offset": {
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        "limit": {
+          "type": "integer",
+          "required": false,
+          "default": 64
+        },
+        "parent_uid": {
+          "type": "integer",
+          "required": false
+        }
+      },
+      "scope": "read-only official Blender snapshot"
+    },
+    "pointcloud.page": {
+      "description": "Individual evaluated/source pointcloud points.",
+      "arguments": {
+        "object_uid": {
+          "type": "integer",
+          "required": false
+        },
+        "object_name": {
+          "type": "string",
+          "required": false
+        },
+        "stage": {
+          "type": "string",
+          "required": false,
+          "default": "evaluated",
+          "enum": [
+            "source",
+            "evaluated"
+          ]
+        },
+        "offset": {
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        "limit": {
+          "type": "integer",
+          "required": false,
+          "default": 64
+        }
+      },
+      "scope": "read-only official Blender snapshot"
+    },
+    "camera.project": {
+      "description": "World points projected into full-frame camera coordinates.",
+      "arguments": {
+        "world_points": {
+          "type": "array",
+          "required": true
+        },
+        "camera_name": {
+          "type": "string",
+          "required": false
+        },
+        "epsilon": {
+          "type": "number",
+          "required": false,
+          "default": 1e-05
+        }
+      },
+      "scope": "read-only official Blender snapshot"
+    },
+    "camera.raycast_pixels": {
+      "description": "First geometric ray hit for full-frame pixel samples.",
+      "arguments": {
+        "pixel_xy": {
+          "type": "array",
+          "required": true
+        },
+        "camera_name": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "scope": "read-only official Blender snapshot"
+    },
+    "camera.visibility_grid": {
+      "description": "Approximate first-hit geometric object mask, not render segmentation.",
+      "arguments": {
+        "camera_name": {
+          "type": "string",
+          "required": false
+        },
+        "columns": {
+          "type": "integer",
+          "required": false,
+          "default": 24
+        },
+        "rows": {
+          "type": "integer",
+          "required": false,
+          "default": 24
+        }
+      },
+      "scope": "read-only official Blender snapshot"
+    },
+    "perception.methods": {
+      "description": "Discover protocol methods and field names, optional exact method detail.",
+      "arguments": {
+        "name": {
+          "type": "string",
+          "required": false
+        },
+        "offset": {
+          "type": "integer",
+          "required": false,
+          "default": 0
+        },
+        "limit": {
+          "type": "integer",
+          "required": false,
+          "default": 64
+        }
+      },
+      "scope": "read-only official Blender snapshot"
+    }
+  }
+}

@@ -1,6 +1,15 @@
 # Tâches — AETHER
 
-> Archive native Rust : branche indépendante. La couche hybride et ses tests sont documentés sur `blender-hybrid`. Les compteurs de parité restent 160/200 PARITY_VERIFIED et 40 TESTED.
+## Mission hybride actuelle (26/12/2026)
+
+- [x] Perception localisée source/évaluée et QA, matériaux, UV, textures, animation, particules, courbes, instances.
+- [x] Rendu Cycles et mesures au pixel, association face/brin et AOV matériau, ambiguïtés explicites.
+- [x] Corrections bornées, copie distincte, persistance de texture float exacte, réouverture et contrôle visuel.
+- [x] Kit de lancement MCP local et guide français.
+- [ ] Activation GUI volontaire de l’extension en lecture seule et essai sur une copie d’un actif de production.
+
+Voir [détails](docs/AETHER_HYBRID_PERCEPTION.md). La liste de portage native ci-dessous demeure indépendante de ces résultats.
+
 
 > Vague 254 (`crates/aether_render/` + `crates/aether_materials/` exclusif pendant Codex) · **`aether_render --all-features --lib` `36/36 PASS`** (`11,47 s`, `0` avertissement, `vulkan_submit_lock()`) · **`aether_materials --lib` `4/4 PASS`** · **`953/953`** contrôles dans **`148`** rapports AETHER (`0` échec) · `aether_cli --features vulkan` + `tests/verify_viewport.py` **`EXIT 0`** (`W254`).
 
@@ -39,3 +48,5 @@
 - [ ] Pont optionnel `Scene::evaluated_object_world_matrix` (à brancher quand Codex A2 R10 sera gelé).
 - [ ] `OSL` (`BLOCKED` environnement : `oslc` / `liboslexec.dll` absents sur Windows GNU) & compilation `upstream/blender` (MSVC absent).
 - [ ] Consolidation post-Codex A1–A6 (`cargo test --workspace`, `tools/audit_operators.py`, `tools/aether_mapper.py`).
+
+> Mise à jour du 26/12 : extension 1.0.8 installée et pont GUI lecture seule réel testé sur un cube dans le profil habituel. Test sur actif de production toujours à faire.

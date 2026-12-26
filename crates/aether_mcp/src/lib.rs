@@ -11,6 +11,11 @@
 //! - Cancellation notification awareness (no arbitrary script execution!)
 
 pub mod bridge;
+pub mod perception_bridge;
+pub mod perception_review;
+pub mod perception_audit;
+pub mod perception_session;
+pub mod perception_live_client;
 mod ir_selection;
 pub mod extended;
 pub mod ops_wave56;
@@ -124,6 +129,8 @@ pub struct AetherEngine {
     pub snapshots: BTreeMap<String, Scene>,
     pub tx: TransactionManager,
     pub bridge: bridge::BlenderBridgeConfig,
+    perception_session: Option<perception_session::PerceptionSession>,
+    perception_live:Option<perception_live_client::LivePerception>,
     pub cancelled_ids: BTreeSet<String>,
     pub actions: BTreeMap<String, Action>,
     pub node_trees: BTreeMap<String, NodeTree>,
@@ -164,6 +171,8 @@ impl AetherEngine {
             snapshots: BTreeMap::new(),
             tx: TransactionManager::default(),
             bridge,
+            perception_session:None,
+            perception_live:None,
             cancelled_ids: BTreeSet::new(),
             actions: BTreeMap::new(),
             node_trees: BTreeMap::new(),
@@ -1025,6 +1034,97 @@ impl AetherEngine {
                     self.meta(Some(&obj_name), rep, "exact_faces_paginated", Certainty::Exact, 0.0, "rust_native"),
                     json!({ "total": total, "offset": offset, "faces": slice }),
                 )).unwrap())
+            }
+            "blender.perception.live_connect" => {
+                let port=args.get("port").and_then(Value::as_u64).and_then(|v|u16::try_from(v).ok()).ok_or_else(||AetherError::InvalidInput("Invalid port".into()))?;
+                let token=req_str(args,"token")?;
+                let live=perception_live_client::LivePerception::connect(port,token)?;
+                let response=json!({"session_id":live.id(),"allow_repair":live.may_repair(),"backend":"blender_live_official"});
+                self.perception_live=Some(live);Ok(response)
+            }
+            "blender.perception.live_capture" => {
+                let sid=req_str(args,"session_id")?;let requests=args.get("requests").ok_or_else(||AetherError::InvalidInput("Missing requests".into()))?;
+                self.perception_live.as_ref().ok_or_else(||AetherError::InvalidInput("No live Blender connection".into()))?.capture(&sid,requests)
+            }
+            "blender.perception.live_repair" => {
+                let sid=req_str(args,"session_id")?;let params=args.get("params").ok_or_else(||AetherError::InvalidInput("Missing params".into()))?;
+                self.perception_live.as_ref().ok_or_else(||AetherError::InvalidInput("No live Blender connection".into()))?.repair(&sid,params)
+            }
+            "blender.perception.live_disconnect" => {
+                self.perception_live=None;Ok(json!({"disconnected":true,"blender_stopped":false}))
+            }
+            "blender.perception.session_open" => {
+                if self.perception_session.is_some(){return Err(AetherError::InvalidInput("close previous perception session first".into()));}
+                let blend=req_str(args,"blend_relative")?;
+                let allow=match args.get("allow_repair"){None=>false,Some(v)=>v.as_bool().ok_or_else(||AetherError::InvalidInput("allow_repair must be boolean".into()))?};
+                let session=perception_session::PerceptionSession::open(&self.repo_root,&self.bridge,&blend,allow)?;
+                let response=json!({"session_id":session.id(),"allow_repair":session.may_repair(),"backend":"blender_official","persistence":"unsaved child scene"});
+                self.perception_session=Some(session);Ok(response)
+            }
+            "blender.perception.session_capture" => {
+                let sid=req_str(args,"session_id")?;let requests=args.get("requests").ok_or_else(||AetherError::InvalidInput("Missing requests".into()))?;
+                self.perception_session.as_mut().ok_or_else(||AetherError::InvalidInput("No perception session".into()))?.capture(&sid,requests)
+            }
+            "blender.perception.session_sample_frames" => {
+                let sid=req_str(args,"session_id")?;let frames=args.get("frames").ok_or_else(|| AetherError::InvalidInput("Missing frames".into()))?;
+                let requests=args.get("requests").ok_or_else(|| AetherError::InvalidInput("Missing requests".into()))?;
+                self.perception_session.as_mut().ok_or_else(||AetherError::InvalidInput("No perception session".into()))?.sample_frames(&sid,frames,requests)
+            }
+            "blender.perception.session_deformation" => {
+                let sid=req_str(args,"session_id")?;let params=args.get("params").ok_or_else(||AetherError::InvalidInput("Missing params".into()))?;
+                self.perception_session.as_mut().ok_or_else(||AetherError::InvalidInput("No perception session".into()))?.deformation(&sid,params)
+            }
+            "blender.perception.session_trace_modifiers" => {
+                let sid=req_str(args,"session_id")?;let params=args.get("params").ok_or_else(||AetherError::InvalidInput("Missing params".into()))?;
+                self.perception_session.as_mut().ok_or_else(||AetherError::InvalidInput("No perception session".into()))?.trace_modifiers(&sid,params)
+            }
+            "blender.perception.session_repair" => {
+                let sid=req_str(args,"session_id")?;let params=args.get("params").ok_or_else(||AetherError::InvalidInput("Missing params".into()))?;
+                self.perception_session.as_mut().ok_or_else(||AetherError::InvalidInput("No perception session".into()))?.repair(&sid,params)
+            }
+            "blender.perception.session_export_copy" => {
+                let sid=req_str(args,"session_id")?;
+                if args.get("confirm_copy").and_then(Value::as_bool)!=Some(true)||args.as_object().is_some_and(|m|m.keys().any(|k|k!="session_id"&&k!="confirm_copy")){return Err(AetherError::InvalidInput("explicit confirm_copy=true; no custom destination".into()));}
+                self.perception_session.as_mut().ok_or_else(||AetherError::InvalidInput("No perception session".into()))?.export_copy(&self.repo_root,&sid)
+            }
+            "blender.perception.session_close" => {
+                let sid=req_str(args,"session_id")?;
+                let active=self.perception_session.as_ref().ok_or_else(||AetherError::InvalidInput("No perception session".into()))?;
+                if active.id()!=sid{return Err(AetherError::InvalidInput("Stale session id".into()));}
+                if let Some(mut active)=self.perception_session.take(){active.close();}
+                Ok(json!({"closed":true,"saved":false}))
+            }
+            "blender.perception.compare_pair" => {
+                let blend=req_str(args,"blend_relative")?;let a=req_str(args,"object_a")?;let b=req_str(args,"object_b")?;
+                let stage=args.get("stage").and_then(Value::as_str).unwrap_or("evaluated");
+                if stage!="source" && stage!="evaluated"{return Err(AetherError::InvalidInput("Invalid stage".into()));}
+                perception_bridge::audit(&self.repo_root,&self.bridge,&blend,&json!({"pair":[a,b],"stage":stage}),0,64,1e-12,1e-9)
+            }
+            "blender.perception.audit" => {
+                let blend=req_str(args,"blend_relative")?;let name=req_str(args,"object_name")?;
+                let stage=args.get("stage").and_then(Value::as_str).unwrap_or("source");
+                if stage!="source" && stage!="evaluated" {return Err(AetherError::InvalidInput("Invalid stage".into()));}
+                let closed=match args.get("expect_closed"){None=>false,Some(v)=>v.as_bool().ok_or_else(||AetherError::InvalidInput("expect_closed must be bool".into()))?};
+                let offset=match args.get("offset"){None=>0,Some(v)=>v.as_u64().and_then(|v|usize::try_from(v).ok()).ok_or_else(||AetherError::InvalidInput("Invalid offset".into()))?};
+                let limit=match args.get("limit"){None=>64,Some(v)=>v.as_u64().and_then(|v|usize::try_from(v).ok()).filter(|v|(1..=256).contains(v)).ok_or_else(||AetherError::InvalidInput("Invalid limit".into()))?};
+                let ae=args.get("area_epsilon").and_then(Value::as_f64).unwrap_or(1e-12);let ee=args.get("edge_epsilon").and_then(Value::as_f64).unwrap_or(1e-9);
+                perception_bridge::audit(&self.repo_root,&self.bridge,&blend,&json!({"object_name":name,"stage":stage,"expect_closed":closed}),offset,limit,ae,ee)
+            }
+            "blender.perception.methods" => {
+                let name=args.get("name").and_then(Value::as_str);
+                let offset=match args.get("offset"){None=>0,Some(v)=>v.as_u64().and_then(|v|usize::try_from(v).ok()).ok_or_else(||AetherError::InvalidInput("Invalid offset".into()))?};
+                let limit=match args.get("limit"){None=>64,Some(v)=>v.as_u64().and_then(|v|usize::try_from(v).ok()).ok_or_else(||AetherError::InvalidInput("Invalid limit".into()))?};
+                perception_review::describe(&self.repo_root,name,offset,limit)
+            }
+            "blender.perception.render_review" => {
+                let blend=req_str(args,"blend_relative")?;
+                let spec=args.get("spec").ok_or_else(||AetherError::InvalidInput("Missing review spec".into()))?;
+                perception_review::render(&self.repo_root,&self.bridge,&blend,spec)
+            }
+            "blender.perception.capture" => {
+                let blend=req_str(args,"blend_relative")?;
+                let requests=args.get("requests").ok_or_else(|| AetherError::InvalidInput("Missing requests".into()))?;
+                perception_bridge::capture(&self.repo_root,&self.bridge,&blend,requests)
             }
             "geometry.diagnose" => {
                 let obj_name = req_str(args, "object")?;
@@ -3628,11 +3728,19 @@ impl AetherEngine {
                 let name = params.get("name").and_then(|v| v.as_str()).unwrap_or("");
                 let args = params.get("arguments").cloned().unwrap_or_else(|| json!({}));
                 match self.call_tool(name, &args) {
-                    Ok(structured) => Ok(json!({
-                        "content": [{ "type": "text", "text": serde_json::to_string_pretty(&structured).unwrap_or_default() }],
-                        "structuredContent": structured,
-                        "isError": false
-                    })),
+                    Ok(structured) => (|| -> Result<Value,AetherError> {
+                        let mut content=vec![json!({"type":"text","text":serde_json::to_string_pretty(&structured).unwrap_or_default()})];
+                        if name=="blender.perception.render_review" {
+                            let rel=structured.get("image_relative").and_then(Value::as_str).ok_or_else(||AetherError::BridgeError("Missing review image path".into()))?;
+                            let png=perception_review::read_png(&self.repo_root,rel)?;
+                            content.push(json!({"type":"image","mimeType":"image/png","data":perception_review::encode_base64(&png)}));
+                            if let Some(rel)=structured.get("target_mask").and_then(|v|v.get("image_relative")).and_then(Value::as_str){
+                                let mask=perception_review::read_png(&self.repo_root,rel)?;
+                                content.push(json!({"type":"image","mimeType":"image/png","data":perception_review::encode_base64(&mask)}));
+                            }
+                        }
+                        Ok(json!({"content":content,"structuredContent":structured,"isError":false}))
+                    })(),
                     Err(e) => Ok(json!({
                         "content": [{ "type": "text", "text": format!("ERROR: {e}") }],
                         "isError": true
@@ -3899,6 +4007,23 @@ fn build_tool_specs() -> Vec<ToolSpec> {
         t("geometry.get_vertices", "GEOMETRY", "rust_native", "Paginated exact vertex positions.", json!({"type":"object","required":["object"],"properties":{"object":{"type":"string"},"stage":{"type":"string"},"offset":{"type":"integer"},"limit":{"type":"integer"}}})),
         t("geometry.get_edges", "GEOMETRY", "rust_native", "Paginated exact edge index pairs.", json!({"type":"object","required":["object"],"properties":{"object":{"type":"string"},"stage":{"type":"string"},"offset":{"type":"integer"},"limit":{"type":"integer"}}})),
         t("geometry.get_faces", "GEOMETRY", "rust_native", "Paginated exact polygon faces and normals.", json!({"type":"object","required":["object"],"properties":{"object":{"type":"string"},"stage":{"type":"string"},"offset":{"type":"integer"},"limit":{"type":"integer"}}})),
+        t("blender.perception.live_connect","GEOMETRY","blender_official","Connect to explicitly started token-authenticated local AETHER Blender add-on; loopback only.",json!({"type":"object","required":["port","token"],"properties":{"port":{"type":"integer"},"token":{"type":"string"}}})),
+        t("blender.perception.live_capture","GEOMETRY","blender_official","Read scoped geometry from connected live Blender.",json!({"type":"object","required":["session_id","requests"],"properties":{"session_id":{"type":"string"},"requests":{"type":"array","minItems":1,"maxItems":64}}})),
+        t("blender.perception.live_repair","GEOMETRY","blender_official","Bounded vertex edits only if explicitly enabled by Blender user; no saves.",json!({"type":"object","required":["session_id","params"],"properties":{"session_id":{"type":"string"},"params":{"type":"object"}}})),
+        t("blender.perception.live_disconnect","GEOMETRY","blender_official","Drop the local connection token; does not quit Blender.",json!({"type":"object","properties":{}})),
+        t("blender.perception.session_open","GEOMETRY","blender_official","Open private unsaved official Blender working session. Read-only unless explicit allow_repair true; never saves source.",json!({"type":"object","required":["blend_relative"],"properties":{"blend_relative":{"type":"string"},"allow_repair":{"type":"boolean"}}})),
+        t("blender.perception.session_capture","GEOMETRY","blender_official","Bounded typed perception in active same Blender session.",json!({"type":"object","required":["session_id","requests"],"properties":{"session_id":{"type":"string"},"requests":{"type":"array","minItems":1,"maxItems":64}}})),
+        t("blender.perception.session_sample_frames","GEOMETRY","blender_official","Temporarily sample ordered frames in the same unsaved official Blender session, restore original frame.",json!({"type":"object","required":["session_id","frames","requests"],"properties":{"session_id":{"type":"string"},"frames":{"type":"array","minItems":1,"maxItems":16},"requests":{"type":"array","minItems":1,"maxItems":8}}})),
+        t("blender.perception.session_deformation","GEOMETRY","blender_official","Compare localized edge stretch and polygon area ratios between evaluated frames; requires same ordered topology and restores original frame.",json!({"type":"object","required":["session_id","params"],"properties":{"session_id":{"type":"string"},"params":{"type":"object"}}})),
+        t("blender.perception.session_trace_modifiers","GEOMETRY","blender_official","Measure actual modifier prefixes in a disposable official Blender session, restore state.",json!({"type":"object","required":["session_id","params"],"properties":{"session_id":{"type":"string"},"params":{"type":"object"}}})),
+        t("blender.perception.session_repair","GEOMETRY","blender_official","Explicit bounded source-vertex movement in repair-enabled unsaved child scene, with signature and prior position guards.",json!({"type":"object","required":["session_id","params"],"properties":{"session_id":{"type":"string"},"params":{"type":"object","description":"Bounded repair kinds include image_pack (explicit confirm_pack=true, expected image signature; disposable worker only)."}}})),
+        t("blender.perception.session_export_copy","GEOMETRY","blender_official","Explicitly save a new local copy from repair-enabled disposable session without touching the source, then return its workspace-relative path and SHA. Dirty image buffers refused.",json!({"type":"object","required":["session_id","confirm_copy"],"additionalProperties":false,"properties":{"session_id":{"type":"string"},"confirm_copy":{"type":"boolean","const":true}}})),
+        t("blender.perception.session_close","GEOMETRY","blender_official","Close active unsaved child only; no source file save.",json!({"type":"object","required":["session_id"],"properties":{"session_id":{"type":"string"}}})),
+        t("blender.perception.compare_pair","GEOMETRY","blender_official+rust_native_spatial","Compare two explicit surfaces from same official Blender snapshot, return intersection and nearest clearance reports, not raw geometry.",json!({"type":"object","required":["blend_relative","object_a","object_b"],"properties":{"blend_relative":{"type":"string"},"object_a":{"type":"string"},"object_b":{"type":"string"},"stage":{"type":"string"}}})),
+        t("blender.perception.audit","GEOMETRY","blender_official+rust_native_audit","Local full-mesh analysis with compact bounded reports for structure, topology, UV and shape defects; raw mesh remains local.",json!({"type":"object","required":["blend_relative","object_name"],"properties":{"blend_relative":{"type":"string"},"object_name":{"type":"string"},"stage":{"type":"string"},"expect_closed":{"type":"boolean"},"offset":{"type":"integer"},"limit":{"type":"integer"},"area_epsilon":{"type":"number"},"edge_epsilon":{"type":"number"}}})),
+        t("blender.perception.methods","GEOMETRY","blender_official","Discover typed inner perception requests and arguments without launching Blender.",json!({"type":"object","properties":{"name":{"type":"string"},"offset":{"type":"integer"},"limit":{"type":"integer"}}})),
+        t("blender.perception.render_review","GEOMETRY","blender_official","Render a disposable official Blender review camera, optional geometric visibility grid, Cycles target object-index mask, rendered surface pass pixel samples (position, normal, depth, UV, diffuse/glossy), optional typed shader-input AOV probes gated by material index and image pixel projection; returns actual PNG(s) plus structured report. No original save.",json!({"type":"object","required":["blend_relative","spec"],"properties":{"blend_relative":{"type":"string"},"spec":{"type":"object","required":["object_name"],"properties":{"object_name":{"type":"string"},"width":{"type":"integer"},"height":{"type":"integer"},"view":{"type":"string"},"engine":{"type":"string"},"samples":{"type":"integer"},"studio":{"type":"boolean"},"focus_world":{"type":"array"},"extent_world":{"type":"number"},"world_points":{"type":"array"},"visibility_grid":{"type":"array"},"target_mask":{"type":"boolean"},"surface_pixels":{"type":"array","minItems":1,"maxItems":128,"items":{"type":"array","minItems":2,"maxItems":2,"items":{"type":"integer"}}},"shader_probes":{"type":"array","minItems":1,"maxItems":8,"items":{"type":"object","required":["slot","node_name","input_identifier"],"additionalProperties":false,"properties":{"slot":{"type":"integer"},"node_name":{"type":"string"},"input_identifier":{"type":"string"}}}}}}}})),
+        t("blender.perception.capture","GEOMETRY","blender_official","Read-only official Blender perception of an explicit workspace-relative .blend; scoped mesh, curves, materials, attributes, rig pages. No arbitrary Python or scene mutation.",json!({"type":"object","required":["blend_relative","requests"],"properties":{"blend_relative":{"type":"string"},"requests":{"type":"array","minItems":1,"maxItems":64,"items":{"type":"object"}}}})),
         t("geometry.diagnose", "GEOMETRY", "rust_native", "Read-only mesh diagnostics with bounded offset/limit; not exhaustive error coverage.", json!({"type":"object","required":["object"],"properties":{"object":{"type":"string"},"stage":{"type":"string","enum":["source","evaluated"],"default":"source"},"offset":{"type":"integer","minimum":0},"limit":{"type":"integer","minimum":1,"maximum":256,"default":64}}})),
         t("geometry.get_topology", "GEOMETRY", "rust_native", "Topology analysis (components, boundary, non-manifold, Euler, genus, valence).", json!({"type":"object","required":["object"],"properties":{"object":{"type":"string"},"stage":{"type":"string"}}})),
         t("geometry.get_bounds", "GEOMETRY", "rust_native", "World AABB, dimensions, surface area, and exact signed volume (when watertight).", json!({"type":"object","required":["object"],"properties":{"object":{"type":"string"},"stage":{"type":"string"}}})),

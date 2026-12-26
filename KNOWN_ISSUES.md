@@ -1,6 +1,9 @@
 # Problèmes connus et périmètre restant — AETHER
 
-> Archive native Rust : branche indépendante. La couche hybride et ses tests sont documentés sur `blender-hybrid`. Les compteurs de parité restent 160/200 PARITY_VERIFIED et 40 TESTED.
+## Limites de la couche hybride actuelle
+
+Le port Rust historique n’est pas 100 % équivalent à Blender. Les 36 requêtes de perception sont bornées et ne couvrent pas universellement tous les shaders/semantiques/liaisons. Une association par proximité n’est ni un ID rendu de face/brin, ni une source garantie. AOV = valeur de graphe échantillonnée, pas preuve de contribution à la BSDF finale. Export copie n’embarque pas implicitement les dépendances externes ; les images sales doivent être empaquetées explicitement. Les opérations live sont en lecture seule par défaut ; activation GUI et test d’un actif de production sont encore à vérifier. Aucune sauvegarde de source automatique.
+
 
 > Vague 254 (`crates/aether_render/` + `crates/aether_materials/`) · **`0`** échec `aether_render --all-features --lib` (`36/36 PASS`, `0` avertissement) · **`0`** échec `aether_materials --lib` (`4/4 PASS`) · **`0`** échec différentiel AETHER (`953/953` sur `148` rapports) · **`1`** blocage environnemental rendu (`OSL` : `oslc` / `liboslexec.dll` absents).
 
@@ -11,3 +14,5 @@
 5. **Note Blender 5.2.2 LTS (W208)** : toujours émettre les 4 canaux `Vector.X/Y/Z/W` dans les EXR MultiLayer.
 6. **Opérateurs (`W166`)** : `238` opérateurs modaux/GUI/XR/vidéo refusés + `60` OS/réseau/marketplace non routés.
 7. **Bridge opt-in** : `blender_adapter/aether_bridge.py` conservé uniquement pour comparaison explicite (`use_blender_bridge=true`).
+
+> Mise à jour du 26/12 : extension 1.0.8 installée et pont GUI lecture seule réel testé sur un cube dans le profil habituel. Test sur actif de production toujours à faire.
