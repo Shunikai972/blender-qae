@@ -10,22 +10,41 @@ pub fn write_mdd_bytes(times: &[f32], frames: &[Vec<[f64; 3]>]) -> Result<Vec<u8
     if frames.is_empty() || times.len() != frames.len() {
         return Err(AetherError::InvalidInput("MDD requires matching non-empty times and frames".into()));
     }
-    let n_frames = frames.len();
-    let n_verts = frames[0].len();
+    let nf_i32 = i32::try_from(frames.len())
+        .map_err(|_| AetherError::InvalidInput("MDD frame count exceeds i32::MAX".into()))?;
+    let nv_i32 = i32::try_from(frames[0].len())
+        .map_err(|_| AetherError::InvalidInput("MDD vertex count exceeds i32::MAX".into()))?;
+    let n_frames = nf_i32 as usize;
+    let n_verts = nv_i32 as usize;
     if frames.iter().any(|f| f.len() != n_verts) {
         return Err(AetherError::InvalidInput("MDD frames must have identical vertex counts".into()));
     }
-    let mut out = Vec::with_capacity(8 + n_frames * 4 + n_frames * n_verts * 12);
-    out.extend_from_slice(&(n_frames as i32).to_be_bytes());
-    out.extend_from_slice(&(n_verts as i32).to_be_bytes());
+    if times.iter().any(|t| !t.is_finite()) {
+        return Err(AetherError::InvalidInput("MDD timestamps must be finite".into()));
+    }
+    let cap = n_frames
+        .checked_mul(n_verts)
+        .and_then(|c| c.checked_mul(12))
+        .and_then(|c| c.checked_add(n_frames.checked_mul(4)?))
+        .and_then(|c| c.checked_add(8))
+        .ok_or_else(|| AetherError::InvalidInput("MDD payload size overflow".into()))?;
+    let mut out = Vec::with_capacity(cap);
+    out.extend_from_slice(&nf_i32.to_be_bytes());
+    out.extend_from_slice(&nv_i32.to_be_bytes());
     for &t in times {
         out.extend_from_slice(&t.to_be_bytes());
     }
     for fr in frames {
         for v in fr {
-            out.extend_from_slice(&(v[0] as f32).to_be_bytes());
-            out.extend_from_slice(&(v[1] as f32).to_be_bytes());
-            out.extend_from_slice(&(v[2] as f32).to_be_bytes());
+            let fx = v[0] as f32;
+            let fy = v[1] as f32;
+            let fz = v[2] as f32;
+            if !fx.is_finite() || !fy.is_finite() || !fz.is_finite() {
+                return Err(AetherError::InvalidInput("MDD contains non-finite vertex".into()));
+            }
+            out.extend_from_slice(&fx.to_be_bytes());
+            out.extend_from_slice(&fy.to_be_bytes());
+            out.extend_from_slice(&fz.to_be_bytes());
         }
     }
     Ok(out)
@@ -43,24 +62,36 @@ pub fn read_mdd_bytes(bytes: &[u8]) -> Result<(Vec<f32>, Vec<Vec<[f64; 3]>>), Ae
     }
     let nf = n_frames as usize;
     let nv = n_verts as usize;
-    let expected = 8 + nf * 4 + nf * nv * 12;
+    let expected = nf
+        .checked_mul(nv)
+        .and_then(|c| c.checked_mul(12))
+        .and_then(|c| c.checked_add(nf.checked_mul(4)?))
+        .and_then(|c| c.checked_add(8))
+        .ok_or_else(|| AetherError::ParseError("MDD dimensions overflow".into()))?;
     if bytes.len() < expected {
         return Err(AetherError::ParseError("Truncated MDD payload".into()));
     }
     let mut off = 8usize;
     let mut times = Vec::with_capacity(nf);
     for _ in 0..nf {
-        times.push(f32::from_be_bytes(bytes[off..off + 4].try_into().unwrap()));
+        let t = f32::from_be_bytes(bytes[off..off + 4].try_into().unwrap());
+        if !t.is_finite() {
+            return Err(AetherError::ParseError("Non-finite MDD timestamp".into()));
+        }
+        times.push(t);
         off += 4;
     }
     let mut frames = Vec::with_capacity(nf);
     for _ in 0..nf {
         let mut pts = Vec::with_capacity(nv);
         for _ in 0..nv {
-            let x = f32::from_be_bytes(bytes[off..off + 4].try_into().unwrap()) as f64;
-            let y = f32::from_be_bytes(bytes[off + 4..off + 8].try_into().unwrap()) as f64;
-            let z = f32::from_be_bytes(bytes[off + 8..off + 12].try_into().unwrap()) as f64;
-            pts.push([x, y, z]);
+            let x = f32::from_be_bytes(bytes[off..off + 4].try_into().unwrap());
+            let y = f32::from_be_bytes(bytes[off + 4..off + 8].try_into().unwrap());
+            let z = f32::from_be_bytes(bytes[off + 8..off + 12].try_into().unwrap());
+            if !x.is_finite() || !y.is_finite() || !z.is_finite() {
+                return Err(AetherError::ParseError("Non-finite MDD vertex".into()));
+            }
+            pts.push([x as f64, y as f64, z as f64]);
             off += 12;
         }
         frames.push(pts);

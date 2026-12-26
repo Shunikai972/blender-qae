@@ -1,0 +1,95 @@
+{
+  "tranche": "W273",
+  "features": [
+    "usd.comp.variant",
+    "usd.skel.remap",
+    "usd.skel.inbetween"
+  ],
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "passed": 8,
+  "failed": 0,
+  "cases": {
+    "usd.comp.variant.loaded_exact": {
+      "pass": true,
+      "actual": {
+        "/Target.from_cls": 11,
+        "/Target.from_spec": 33,
+        "/Target.from_spec_or_pay": 66,
+        "/Target.local_wins": 99,
+        "/Target.pay_only": 55,
+        "/V.choice": 1,
+        "/V.nested_val": 0.25
+      },
+      "expected": {
+        "/V.choice": 1,
+        "/V.nested_val": 0.25,
+        "/Target.from_cls": 11,
+        "/Target.from_spec": 33,
+        "/Target.from_spec_or_pay": 66,
+        "/Target.local_wins": 99,
+        "/Target.pay_only": 55
+      }
+    },
+    "usd.comp.variant.unloaded_traverse_matches_v": {
+      "pass": true,
+      "actual": {
+        "/Target.from_cls": 11,
+        "/Target.from_spec": 33,
+        "/Target.from_spec_or_pay": 77,
+        "/Target.local_wins": 99,
+        "/V.choice": 1,
+        "/V.nested_val": 0.25
+      },
+      "expected_traverse": {
+        "/V.choice": 1,
+        "/V.nested_val": 0.25
+      }
+    },
+    "usd.comp.variant.unloaded_no_payload_leak": {
+      "pass": true,
+      "actual": {
+        "/Target.from_cls": 11,
+        "/Target.from_spec": 33,
+        "/Target.from_spec_or_pay": 77,
+        "/Target.local_wins": 99,
+        "/V.choice": 1,
+        "/V.nested_val": 0.25
+      },
+      "expected": {
+        "/V.choice": 1,
+        "/V.nested_val": 0.25,
+        "/Target.from_cls": 11,
+        "/Target.from_spec": 33,
+        "/Target.from_spec_or_pay": 77,
+        "/Target.local_wins": 99
+      }
+    },
+    "usd.skel.remap.joints": {
+      "pass": true,
+      "got": [
+        "C",
+        "B"
+      ]
+    },
+    "usd.skel.remap.element_size": {
+      "pass": true,
+      "got": 2
+    },
+    "usd.skel.remap.skin_mats": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06
+    },
+    "usd.skel.remap.skinned_verts": {
+      "pass": true,
+      "max_abs_error": 1.78813930329369e-08,
+      "tolerance": 1e-06
+    },
+    "usd.skel.inbetween.samples": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06
+    }
+  }
+}

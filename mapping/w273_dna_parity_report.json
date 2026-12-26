@@ -1,0 +1,126 @@
+{
+  "tranche": "W273",
+  "feature": "dna.sdna",
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "passed": 16,
+  "failed": 0,
+  "cases": {
+    "dna.raw.fps": {
+      "pass": true,
+      "got": 30
+    },
+    "dna.raw.collection": {
+      "pass": true,
+      "got": [
+        "ChildObj",
+        "ParentObj"
+      ]
+    },
+    "dna.raw.hierarchy": {
+      "pass": true,
+      "got": {
+        "parent": "ParentObj",
+        "world_loc": [
+          1.0,
+          2.0,
+          5.5
+        ]
+      }
+    },
+    "dna.raw.parent_bevel_mod": {
+      "pass": true,
+      "got": [
+        [
+          "HeroBevel",
+          "BEVEL",
+          0.15000000596046448,
+          2
+        ]
+      ]
+    },
+    "dna.raw.child_subsurf_mod": {
+      "pass": true,
+      "got": [
+        [
+          "ChildSub",
+          "SUBSURF",
+          1,
+          2
+        ]
+      ]
+    },
+    "dna.raw.mats": {
+      "pass": true,
+      "got": [
+        "RedMat"
+      ]
+    },
+    "dna.raw.verts": {
+      "pass": true
+    },
+    "dna.zstd.fps": {
+      "pass": true,
+      "got": 30
+    },
+    "dna.zstd.collection": {
+      "pass": true,
+      "got": [
+        "ChildObj",
+        "ParentObj"
+      ]
+    },
+    "dna.zstd.hierarchy": {
+      "pass": true,
+      "got": {
+        "parent": "ParentObj",
+        "world_loc": [
+          1.0,
+          2.0,
+          5.5
+        ]
+      }
+    },
+    "dna.zstd.parent_bevel_mod": {
+      "pass": true,
+      "got": [
+        [
+          "HeroBevel",
+          "BEVEL",
+          0.15000000596046448,
+          2
+        ]
+      ]
+    },
+    "dna.zstd.child_subsurf_mod": {
+      "pass": true,
+      "got": [
+        [
+          "ChildSub",
+          "SUBSURF",
+          1,
+          2
+        ]
+      ]
+    },
+    "dna.zstd.mats": {
+      "pass": true,
+      "got": [
+        "RedMat"
+      ]
+    },
+    "dna.zstd.verts": {
+      "pass": true
+    },
+    "dna.zstd_header": {
+      "pass": true,
+      "got": "zstd"
+    },
+    "dna.live_sdna_layout_exact": {
+      "pass": true,
+      "diffs": [],
+      "live_structs": 993,
+      "embedded_structs": 993
+    }
+  }
+}

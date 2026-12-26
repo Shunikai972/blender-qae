@@ -360,7 +360,10 @@ fn exec_outliner(engine: &mut AetherEngine, idname: &str, params: &Value) -> Res
         engine.scene.memory.record_modification(format!("collection_new:{nm}"));
     } else if idname == "outliner.delete" || idname == "outliner.id_delete" {
         if let Some(nm) = params.get("name").and_then(|v| v.as_str()) {
-            engine.scene.objects.retain(|_, o| o.name != nm);
+            let gone:std::collections::BTreeSet<_>=engine.scene.objects.values().filter(|o|o.name==nm).map(|o|o.id).collect();
+            engine.scene=crate::ops_codex_w2_persistent_constraints::removed_scene(&engine.scene,&gone)?;
+            engine.w152.selected_objects.remove(nm);engine.w149.outliner.selected_objects.remove(nm);
+            engine.w142.hidden_objects.remove(nm);engine.w142.hidden_render.remove(nm);
         }
     } else if idname == "outliner.orphans_purge" {
         engine.actions.retain(|_, a| !a.fcurves.is_empty());

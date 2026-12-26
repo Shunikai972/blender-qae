@@ -1,0 +1,3225 @@
+{
+  "scope": "native FBX binary roundtrip world coordinates; not external FBX interoperability",
+  "blender_build_hash": "d13f752e3b9c",
+  "exe_sha256": "ccbf358bc8c4f4d4d4efd7f2d7ecc18487314666a23cea74b13dd80c0a1a4992",
+  "reference": {
+    "Parent": [
+      [
+        9.0,
+        -1.0,
+        -1.0
+      ],
+      [
+        9.0,
+        -1.0,
+        1.0
+      ],
+      [
+        9.0,
+        1.0,
+        -1.0
+      ],
+      [
+        9.0,
+        1.0,
+        1.0
+      ],
+      [
+        11.0,
+        -1.0,
+        -1.0
+      ],
+      [
+        11.0,
+        -1.0,
+        1.0
+      ],
+      [
+        11.0,
+        1.0,
+        -1.0
+      ],
+      [
+        11.0,
+        1.0,
+        1.0
+      ]
+    ],
+    "Child": [
+      [
+        11.0,
+        -1.0,
+        -1.0
+      ],
+      [
+        11.0,
+        -1.0,
+        1.0
+      ],
+      [
+        11.0,
+        1.0,
+        -1.0
+      ],
+      [
+        11.0,
+        1.0,
+        1.0
+      ],
+      [
+        13.0,
+        -1.0,
+        -1.0
+      ],
+      [
+        13.0,
+        -1.0,
+        1.0
+      ],
+      [
+        13.0,
+        1.0,
+        -1.0
+      ],
+      [
+        13.0,
+        1.0,
+        1.0
+      ]
+    ],
+    "Grandchild": [
+      [
+        11.0,
+        4.0,
+        -1.0
+      ],
+      [
+        11.0,
+        4.0,
+        1.0
+      ],
+      [
+        11.0,
+        6.0,
+        -1.0
+      ],
+      [
+        11.0,
+        6.0,
+        1.0
+      ],
+      [
+        13.0,
+        4.0,
+        -1.0
+      ],
+      [
+        13.0,
+        4.0,
+        1.0
+      ],
+      [
+        13.0,
+        6.0,
+        -1.0
+      ],
+      [
+        13.0,
+        6.0,
+        1.0
+      ]
+    ]
+  },
+  "native": {
+    "Parent": [
+      [
+        9.0,
+        -1.0,
+        -1.0
+      ],
+      [
+        11.0,
+        -1.0,
+        -1.0
+      ],
+      [
+        11.0,
+        1.0,
+        -1.0
+      ],
+      [
+        9.0,
+        1.0,
+        -1.0
+      ],
+      [
+        9.0,
+        -1.0,
+        1.0
+      ],
+      [
+        11.0,
+        -1.0,
+        1.0
+      ],
+      [
+        11.0,
+        1.0,
+        1.0
+      ],
+      [
+        9.0,
+        1.0,
+        1.0
+      ]
+    ],
+    "Child": [
+      [
+        11.0,
+        -1.0,
+        -1.0
+      ],
+      [
+        13.0,
+        -1.0,
+        -1.0
+      ],
+      [
+        13.0,
+        1.0,
+        -1.0
+      ],
+      [
+        11.0,
+        1.0,
+        -1.0
+      ],
+      [
+        11.0,
+        -1.0,
+        1.0
+      ],
+      [
+        13.0,
+        -1.0,
+        1.0
+      ],
+      [
+        13.0,
+        1.0,
+        1.0
+      ],
+      [
+        11.0,
+        1.0,
+        1.0
+      ]
+    ],
+    "Grandchild": [
+      [
+        11.0,
+        4.0,
+        -1.0
+      ],
+      [
+        13.0,
+        4.0,
+        -1.0
+      ],
+      [
+        13.0,
+        6.0,
+        -1.0
+      ],
+      [
+        11.0,
+        6.0,
+        -1.0
+      ],
+      [
+        11.0,
+        4.0,
+        1.0
+      ],
+      [
+        13.0,
+        4.0,
+        1.0
+      ],
+      [
+        13.0,
+        6.0,
+        1.0
+      ],
+      [
+        11.0,
+        6.0,
+        1.0
+      ]
+    ]
+  },
+  "checks": {
+    "reference_names": {
+      "pass": true,
+      "actual": [
+        "Child",
+        "Grandchild",
+        "Parent"
+      ],
+      "expected": null
+    },
+    "export_process": {
+      "pass": true,
+      "actual": 0,
+      "expected": 0
+    },
+    "export_ids": {
+      "pass": true,
+      "actual": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "expected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "export_1_mesh.create": {
+      "pass": true,
+      "actual": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    10.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Parent\",\n  \"object_id\": \"obj:2\",\n  \"primitive\": \"cube\",\n  \"revision\": 1\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "location": [
+              10.0,
+              0.0,
+              0.0
+            ],
+            "name": "Parent",
+            "object_id": "obj:2",
+            "primitive": "cube",
+            "revision": 1
+          }
+        }
+      },
+      "expected": null
+    },
+    "export_2_mesh.create": {
+      "pass": true,
+      "actual": {
+        "id": 2,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    2.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Child\",\n  \"object_id\": \"obj:4\",\n  \"primitive\": \"cube\",\n  \"revision\": 2\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "location": [
+              2.0,
+              0.0,
+              0.0
+            ],
+            "name": "Child",
+            "object_id": "obj:4",
+            "primitive": "cube",
+            "revision": 2
+          }
+        }
+      },
+      "expected": null
+    },
+    "export_3_mesh.create": {
+      "pass": true,
+      "actual": {
+        "id": 3,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    0.0,\n    5.0,\n    0.0\n  ],\n  \"name\": \"Grandchild\",\n  \"object_id\": \"obj:6\",\n  \"primitive\": \"cube\",\n  \"revision\": 3\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "location": [
+              0.0,
+              5.0,
+              0.0
+            ],
+            "name": "Grandchild",
+            "object_id": "obj:6",
+            "primitive": "cube",
+            "revision": 3
+          }
+        }
+      },
+      "expected": null
+    },
+    "export_4_operator.execute": {
+      "pass": true,
+      "actual": {
+        "id": 4,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Child\",\n  \"parent\": \"Parent\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "object": "Child",
+            "parent": "Parent"
+          }
+        }
+      },
+      "expected": null
+    },
+    "export_5_operator.execute": {
+      "pass": true,
+      "actual": {
+        "id": 5,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Grandchild\",\n  \"parent\": \"Child\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "object": "Grandchild",
+            "parent": "Child"
+          }
+        }
+      },
+      "expected": null
+    },
+    "export_6_io.export_fbx_binary": {
+      "pass": true,
+      "actual": {
+        "id": 6,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"bytes\": 4214,\n  \"exported_path\": \"REPO_ROOT\\\\tests\\\\tmpz0fhye_0\\\\s.fbx\",\n  \"format\": \"fbx_7.4_binary\",\n  \"object_count\": 3\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "bytes": 4214,
+            "exported_path": "REPO_ROOT\\tests\\tmpz0fhye_0\\s.fbx",
+            "format": "fbx_7.4_binary",
+            "object_count": 3
+          }
+        }
+      },
+      "expected": null
+    },
+    "fbx_binary_header": {
+      "pass": true,
+      "actual": "4b617964617261204642582042696e6172792020001a00",
+      "expected": "4b617964617261204642582042696e6172792020001a00"
+    },
+    "import_process": {
+      "pass": true,
+      "actual": 0,
+      "expected": 0
+    },
+    "import_ids": {
+      "pass": true,
+      "actual": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "expected": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "import_1_io.import_fbx": {
+      "pass": true,
+      "actual": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"format\": \"fbx_binary\",\n  \"imported_objects\": [\n    \"Parent\",\n    \"Child\",\n    \"Grandchild\"\n  ]\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "format": "fbx_binary",
+            "imported_objects": [
+              "Parent",
+              "Child",
+              "Grandchild"
+            ]
+          }
+        }
+      },
+      "expected": null
+    },
+    "import_2_geometry.get_vertices": {
+      "pass": true,
+      "actual": {
+        "id": 2,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\n  \"data\": {\n    \"limit\": 64,\n    \"next_offset\": null,\n    \"offset\": 0,\n    \"total\": 8,\n    \"vertices\": [\n      {\n        \"co\": [\n          9.0,\n          -1.0,\n          -1.0\n        ],\n        \"index\": 0\n      },\n      {\n        \"co\": [\n          11.0,\n          -1.0,\n          -1.0\n        ],\n        \"index\": 1\n      },\n      {\n        \"co\": [\n          11.0,\n          1.0,\n          -1.0\n        ],\n        \"index\": 2\n      },\n      {\n        \"co\": [\n          9.0,\n          1.0,\n          -1.0\n        ],\n        \"index\": 3\n      },\n      {\n        \"co\": [\n          9.0,\n          -1.0,\n          1.0\n        ],\n        \"index\": 4\n      },\n      {\n        \"co\": [\n          11.0,\n          -1.0,\n          1.0\n        ],\n        \"index\": 5\n      },\n      {\n        \"co\": [\n          11.0,\n          1.0,\n          1.0\n        ],\n        \"index\": 6\n      },\n      {\n        \"co\": [\n          9.0,\n          1.0,\n          1.0\n        ],\n        \"index\": 7\n      }\n    ]\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"exact_vertices_paginated\",\n    \"object_id\": 2,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 3,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "data": {
+              "limit": 64,
+              "next_offset": null,
+              "offset": 0,
+              "total": 8,
+              "vertices": [
+                {
+                  "co": [
+                    9.0,
+                    -1.0,
+                    -1.0
+                  ],
+                  "index": 0
+                },
+                {
+                  "co": [
+                    11.0,
+                    -1.0,
+                    -1.0
+                  ],
+                  "index": 1
+                },
+                {
+                  "co": [
+                    11.0,
+                    1.0,
+                    -1.0
+                  ],
+                  "index": 2
+                },
+                {
+                  "co": [
+                    9.0,
+                    1.0,
+                    -1.0
+                  ],
+                  "index": 3
+                },
+                {
+                  "co": [
+                    9.0,
+                    -1.0,
+                    1.0
+                  ],
+                  "index": 4
+                },
+                {
+                  "co": [
+                    11.0,
+                    -1.0,
+                    1.0
+                  ],
+                  "index": 5
+                },
+                {
+                  "co": [
+                    11.0,
+                    1.0,
+                    1.0
+                  ],
+                  "index": 6
+                },
+                {
+                  "co": [
+                    9.0,
+                    1.0,
+                    1.0
+                  ],
+                  "index": 7
+                }
+              ]
+            },
+            "meta": {
+              "backend": "rust_native",
+              "certainty": "Exact",
+              "coordinate_space": "World",
+              "frame": 1.0,
+              "method": "exact_vertices_paginated",
+              "object_id": 2,
+              "precision": "F64",
+              "representation": "Evaluated",
+              "scene_revision": 3,
+              "tolerance": 0.0,
+              "units": "Meters"
+            }
+          }
+        }
+      },
+      "expected": null
+    },
+    "import_3_geometry.get_vertices": {
+      "pass": true,
+      "actual": {
+        "id": 3,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\n  \"data\": {\n    \"limit\": 64,\n    \"next_offset\": null,\n    \"offset\": 0,\n    \"total\": 8,\n    \"vertices\": [\n      {\n        \"co\": [\n          11.0,\n          -1.0,\n          -1.0\n        ],\n        \"index\": 0\n      },\n      {\n        \"co\": [\n          13.0,\n          -1.0,\n          -1.0\n        ],\n        \"index\": 1\n      },\n      {\n        \"co\": [\n          13.0,\n          1.0,\n          -1.0\n        ],\n        \"index\": 2\n      },\n      {\n        \"co\": [\n          11.0,\n          1.0,\n          -1.0\n        ],\n        \"index\": 3\n      },\n      {\n        \"co\": [\n          11.0,\n          -1.0,\n          1.0\n        ],\n        \"index\": 4\n      },\n      {\n        \"co\": [\n          13.0,\n          -1.0,\n          1.0\n        ],\n        \"index\": 5\n      },\n      {\n        \"co\": [\n          13.0,\n          1.0,\n          1.0\n        ],\n        \"index\": 6\n      },\n      {\n        \"co\": [\n          11.0,\n          1.0,\n          1.0\n        ],\n        \"index\": 7\n      }\n    ]\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"exact_vertices_paginated\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 3,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "data": {
+              "limit": 64,
+              "next_offset": null,
+              "offset": 0,
+              "total": 8,
+              "vertices": [
+                {
+                  "co": [
+                    11.0,
+                    -1.0,
+                    -1.0
+                  ],
+                  "index": 0
+                },
+                {
+                  "co": [
+                    13.0,
+                    -1.0,
+                    -1.0
+                  ],
+                  "index": 1
+                },
+                {
+                  "co": [
+                    13.0,
+                    1.0,
+                    -1.0
+                  ],
+                  "index": 2
+                },
+                {
+                  "co": [
+                    11.0,
+                    1.0,
+                    -1.0
+                  ],
+                  "index": 3
+                },
+                {
+                  "co": [
+                    11.0,
+                    -1.0,
+                    1.0
+                  ],
+                  "index": 4
+                },
+                {
+                  "co": [
+                    13.0,
+                    -1.0,
+                    1.0
+                  ],
+                  "index": 5
+                },
+                {
+                  "co": [
+                    13.0,
+                    1.0,
+                    1.0
+                  ],
+                  "index": 6
+                },
+                {
+                  "co": [
+                    11.0,
+                    1.0,
+                    1.0
+                  ],
+                  "index": 7
+                }
+              ]
+            },
+            "meta": {
+              "backend": "rust_native",
+              "certainty": "Exact",
+              "coordinate_space": "World",
+              "frame": 1.0,
+              "method": "exact_vertices_paginated",
+              "object_id": 4,
+              "precision": "F64",
+              "representation": "Evaluated",
+              "scene_revision": 3,
+              "tolerance": 0.0,
+              "units": "Meters"
+            }
+          }
+        }
+      },
+      "expected": null
+    },
+    "import_4_geometry.get_vertices": {
+      "pass": true,
+      "actual": {
+        "id": 4,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\n  \"data\": {\n    \"limit\": 64,\n    \"next_offset\": null,\n    \"offset\": 0,\n    \"total\": 8,\n    \"vertices\": [\n      {\n        \"co\": [\n          11.0,\n          4.0,\n          -1.0\n        ],\n        \"index\": 0\n      },\n      {\n        \"co\": [\n          13.0,\n          4.0,\n          -1.0\n        ],\n        \"index\": 1\n      },\n      {\n        \"co\": [\n          13.0,\n          6.0,\n          -1.0\n        ],\n        \"index\": 2\n      },\n      {\n        \"co\": [\n          11.0,\n          6.0,\n          -1.0\n        ],\n        \"index\": 3\n      },\n      {\n        \"co\": [\n          11.0,\n          4.0,\n          1.0\n        ],\n        \"index\": 4\n      },\n      {\n        \"co\": [\n          13.0,\n          4.0,\n          1.0\n        ],\n        \"index\": 5\n      },\n      {\n        \"co\": [\n          13.0,\n          6.0,\n          1.0\n        ],\n        \"index\": 6\n      },\n      {\n        \"co\": [\n          11.0,\n          6.0,\n          1.0\n        ],\n        \"index\": 7\n      }\n    ]\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"exact_vertices_paginated\",\n    \"object_id\": 6,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 3,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "data": {
+              "limit": 64,
+              "next_offset": null,
+              "offset": 0,
+              "total": 8,
+              "vertices": [
+                {
+                  "co": [
+                    11.0,
+                    4.0,
+                    -1.0
+                  ],
+                  "index": 0
+                },
+                {
+                  "co": [
+                    13.0,
+                    4.0,
+                    -1.0
+                  ],
+                  "index": 1
+                },
+                {
+                  "co": [
+                    13.0,
+                    6.0,
+                    -1.0
+                  ],
+                  "index": 2
+                },
+                {
+                  "co": [
+                    11.0,
+                    6.0,
+                    -1.0
+                  ],
+                  "index": 3
+                },
+                {
+                  "co": [
+                    11.0,
+                    4.0,
+                    1.0
+                  ],
+                  "index": 4
+                },
+                {
+                  "co": [
+                    13.0,
+                    4.0,
+                    1.0
+                  ],
+                  "index": 5
+                },
+                {
+                  "co": [
+                    13.0,
+                    6.0,
+                    1.0
+                  ],
+                  "index": 6
+                },
+                {
+                  "co": [
+                    11.0,
+                    6.0,
+                    1.0
+                  ],
+                  "index": 7
+                }
+              ]
+            },
+            "meta": {
+              "backend": "rust_native",
+              "certainty": "Exact",
+              "coordinate_space": "World",
+              "frame": 1.0,
+              "method": "exact_vertices_paginated",
+              "object_id": 6,
+              "precision": "F64",
+              "representation": "Evaluated",
+              "scene_revision": 3,
+              "tolerance": 0.0,
+              "units": "Meters"
+            }
+          }
+        }
+      },
+      "expected": null
+    },
+    "imported_names": {
+      "pass": true,
+      "actual": [
+        "Parent",
+        "Child",
+        "Grandchild"
+      ],
+      "expected": [
+        "Parent",
+        "Child",
+        "Grandchild"
+      ]
+    },
+    "Parent_world_vertices": {
+      "pass": true,
+      "actual": [
+        [
+          9.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          11.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          11.0,
+          1.0,
+          -1.0
+        ],
+        [
+          9.0,
+          1.0,
+          -1.0
+        ],
+        [
+          9.0,
+          -1.0,
+          1.0
+        ],
+        [
+          11.0,
+          -1.0,
+          1.0
+        ],
+        [
+          11.0,
+          1.0,
+          1.0
+        ],
+        [
+          9.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "expected": [
+        [
+          9.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          9.0,
+          -1.0,
+          1.0
+        ],
+        [
+          9.0,
+          1.0,
+          -1.0
+        ],
+        [
+          9.0,
+          1.0,
+          1.0
+        ],
+        [
+          11.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          11.0,
+          -1.0,
+          1.0
+        ],
+        [
+          11.0,
+          1.0,
+          -1.0
+        ],
+        [
+          11.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    "Child_world_vertices": {
+      "pass": true,
+      "actual": [
+        [
+          11.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          13.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          13.0,
+          1.0,
+          -1.0
+        ],
+        [
+          11.0,
+          1.0,
+          -1.0
+        ],
+        [
+          11.0,
+          -1.0,
+          1.0
+        ],
+        [
+          13.0,
+          -1.0,
+          1.0
+        ],
+        [
+          13.0,
+          1.0,
+          1.0
+        ],
+        [
+          11.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "expected": [
+        [
+          11.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          11.0,
+          -1.0,
+          1.0
+        ],
+        [
+          11.0,
+          1.0,
+          -1.0
+        ],
+        [
+          11.0,
+          1.0,
+          1.0
+        ],
+        [
+          13.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          13.0,
+          -1.0,
+          1.0
+        ],
+        [
+          13.0,
+          1.0,
+          -1.0
+        ],
+        [
+          13.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    "Grandchild_world_vertices": {
+      "pass": true,
+      "actual": [
+        [
+          11.0,
+          4.0,
+          -1.0
+        ],
+        [
+          13.0,
+          4.0,
+          -1.0
+        ],
+        [
+          13.0,
+          6.0,
+          -1.0
+        ],
+        [
+          11.0,
+          6.0,
+          -1.0
+        ],
+        [
+          11.0,
+          4.0,
+          1.0
+        ],
+        [
+          13.0,
+          4.0,
+          1.0
+        ],
+        [
+          13.0,
+          6.0,
+          1.0
+        ],
+        [
+          11.0,
+          6.0,
+          1.0
+        ]
+      ],
+      "expected": [
+        [
+          11.0,
+          4.0,
+          -1.0
+        ],
+        [
+          11.0,
+          4.0,
+          1.0
+        ],
+        [
+          11.0,
+          6.0,
+          -1.0
+        ],
+        [
+          11.0,
+          6.0,
+          1.0
+        ],
+        [
+          13.0,
+          4.0,
+          -1.0
+        ],
+        [
+          13.0,
+          4.0,
+          1.0
+        ],
+        [
+          13.0,
+          6.0,
+          -1.0
+        ],
+        [
+          13.0,
+          6.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "metadata": {
+    "file_sha256": "511c2bc33945a3141c1057765dd8ed2302d289c65049edbd2adadac06b4fba38",
+    "bytes": 4214,
+    "header_hex": "4b617964617261204642582042696e6172792020001a00"
+  },
+  "raw": {
+    "blender": {
+      "returncode": 0,
+      "stdout": "Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)\n\nBlender quit\n",
+      "stderr": ""
+    },
+    "export": {
+      "returncode": 0,
+      "responses": {
+        "0": {
+          "id": 0,
+          "jsonrpc": "2.0",
+          "result": {
+            "capabilities": {
+              "resources": {
+                "listChanged": false
+              },
+              "tools": {
+                "listChanged": false
+              }
+            },
+            "instructions": "AETHER AI-Native 3D Engine MCP server. Use capabilities.search or operator.search to discover capabilities progressively. Arbitrary script execution is disabled by default.",
+            "protocolVersion": "2025-11-25",
+            "serverInfo": {
+              "name": "aether-mcp",
+              "version": "0.1.0"
+            }
+          }
+        },
+        "1": {
+          "id": 1,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    10.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Parent\",\n  \"object_id\": \"obj:2\",\n  \"primitive\": \"cube\",\n  \"revision\": 1\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "backend": "rust_native",
+              "location": [
+                10.0,
+                0.0,
+                0.0
+              ],
+              "name": "Parent",
+              "object_id": "obj:2",
+              "primitive": "cube",
+              "revision": 1
+            }
+          }
+        },
+        "2": {
+          "id": 2,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    2.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Child\",\n  \"object_id\": \"obj:4\",\n  \"primitive\": \"cube\",\n  \"revision\": 2\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "backend": "rust_native",
+              "location": [
+                2.0,
+                0.0,
+                0.0
+              ],
+              "name": "Child",
+              "object_id": "obj:4",
+              "primitive": "cube",
+              "revision": 2
+            }
+          }
+        },
+        "3": {
+          "id": 3,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    0.0,\n    5.0,\n    0.0\n  ],\n  \"name\": \"Grandchild\",\n  \"object_id\": \"obj:6\",\n  \"primitive\": \"cube\",\n  \"revision\": 3\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "backend": "rust_native",
+              "location": [
+                0.0,
+                5.0,
+                0.0
+              ],
+              "name": "Grandchild",
+              "object_id": "obj:6",
+              "primitive": "cube",
+              "revision": 3
+            }
+          }
+        },
+        "4": {
+          "id": 4,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Child\",\n  \"parent\": \"Parent\"\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "backend": "rust_native",
+              "object": "Child",
+              "parent": "Parent"
+            }
+          }
+        },
+        "5": {
+          "id": 5,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Grandchild\",\n  \"parent\": \"Child\"\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "backend": "rust_native",
+              "object": "Grandchild",
+              "parent": "Child"
+            }
+          }
+        },
+        "6": {
+          "id": 6,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"backend\": \"rust_native\",\n  \"bytes\": 4214,\n  \"exported_path\": \"REPO_ROOT\\\\tests\\\\tmpz0fhye_0\\\\s.fbx\",\n  \"format\": \"fbx_7.4_binary\",\n  \"object_count\": 3\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "backend": "rust_native",
+              "bytes": 4214,
+              "exported_path": "REPO_ROOT\\tests\\tmpz0fhye_0\\s.fbx",
+              "format": "fbx_7.4_binary",
+              "object_count": 3
+            }
+          }
+        }
+      },
+      "stderr": "",
+      "stdout": "{\"id\":0,\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"resources\":{\"listChanged\":false},\"tools\":{\"listChanged\":false}},\"instructions\":\"AETHER AI-Native 3D Engine MCP server. Use capabilities.search or operator.search to discover capabilities progressively. Arbitrary script execution is disabled by default.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"aether-mcp\",\"version\":\"0.1.0\"}}}\n{\"id\":1,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\n  \\\"backend\\\": \\\"rust_native\\\",\\n  \\\"location\\\": [\\n    10.0,\\n    0.0,\\n    0.0\\n  ],\\n  \\\"name\\\": \\\"Parent\\\",\\n  \\\"object_id\\\": \\\"obj:2\\\",\\n  \\\"primitive\\\": \\\"cube\\\",\\n  \\\"revision\\\": 1\\n}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"backend\":\"rust_native\",\"location\":[10.0,0.0,0.0],\"name\":\"Parent\",\"object_id\":\"obj:2\",\"primitive\":\"cube\",\"revision\":1}}}\n{\"id\":2,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\n  \\\"backend\\\": \\\"rust_native\\\",\\n  \\\"location\\\": [\\n    2.0,\\n    0.0,\\n    0.0\\n  ],\\n  \\\"name\\\": \\\"Child\\\",\\n  \\\"object_id\\\": \\\"obj:4\\\",\\n  \\\"primitive\\\": \\\"cube\\\",\\n  \\\"revision\\\": 2\\n}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"backend\":\"rust_native\",\"location\":[2.0,0.0,0.0],\"name\":\"Child\",\"object_id\":\"obj:4\",\"primitive\":\"cube\",\"revision\":2}}}\n{\"id\":3,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\n  \\\"backend\\\": \\\"rust_native\\\",\\n  \\\"location\\\": [\\n    0.0,\\n    5.0,\\n    0.0\\n  ],\\n  \\\"name\\\": \\\"Grandchild\\\",\\n  \\\"object_id\\\": \\\"obj:6\\\",\\n  \\\"primitive\\\": \\\"cube\\\",\\n  \\\"revision\\\": 3\\n}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"backend\":\"rust_native\",\"location\":[0.0,5.0,0.0],\"name\":\"Grandchild\",\"object_id\":\"obj:6\",\"primitive\":\"cube\",\"revision\":3}}}\n{\"id\":4,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\n  \\\"backend\\\": \\\"rust_native\\\",\\n  \\\"object\\\": \\\"Child\\\",\\n  \\\"parent\\\": \\\"Parent\\\"\\n}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"backend\":\"rust_native\",\"object\":\"Child\",\"parent\":\"Parent\"}}}\n{\"id\":5,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\n  \\\"backend\\\": \\\"rust_native\\\",\\n  \\\"object\\\": \\\"Grandchild\\\",\\n  \\\"parent\\\": \\\"Child\\\"\\n}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"backend\":\"rust_native\",\"object\":\"Grandchild\",\"parent\":\"Child\"}}}\n{\"id\":6,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\n  \\\"backend\\\": \\\"rust_native\\\",\\n  \\\"bytes\\\": 4214,\\n  \\\"exported_path\\\": \\\"REPO_ROOT\\\\\\\\tests\\\\\\\\tmpz0fhye_0\\\\\\\\s.fbx\\\",\\n  \\\"format\\\": \\\"fbx_7.4_binary\\\",\\n  \\\"object_count\\\": 3\\n}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"backend\":\"rust_native\",\"bytes\":4214,\"exported_path\":\"REPO_ROOT\\\\tests\\\\tmpz0fhye_0\\\\s.fbx\",\"format\":\"fbx_7.4_binary\",\"object_count\":3}}}\n"
+    },
+    "import": {
+      "returncode": 0,
+      "responses": {
+        "0": {
+          "id": 0,
+          "jsonrpc": "2.0",
+          "result": {
+            "capabilities": {
+              "resources": {
+                "listChanged": false
+              },
+              "tools": {
+                "listChanged": false
+              }
+            },
+            "instructions": "AETHER AI-Native 3D Engine MCP server. Use capabilities.search or operator.search to discover capabilities progressively. Arbitrary script execution is disabled by default.",
+            "protocolVersion": "2025-11-25",
+            "serverInfo": {
+              "name": "aether-mcp",
+              "version": "0.1.0"
+            }
+          }
+        },
+        "1": {
+          "id": 1,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"backend\": \"rust_native\",\n  \"format\": \"fbx_binary\",\n  \"imported_objects\": [\n    \"Parent\",\n    \"Child\",\n    \"Grandchild\"\n  ]\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "backend": "rust_native",
+              "format": "fbx_binary",
+              "imported_objects": [
+                "Parent",
+                "Child",
+                "Grandchild"
+              ]
+            }
+          }
+        },
+        "2": {
+          "id": 2,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"data\": {\n    \"limit\": 64,\n    \"next_offset\": null,\n    \"offset\": 0,\n    \"total\": 8,\n    \"vertices\": [\n      {\n        \"co\": [\n          9.0,\n          -1.0,\n          -1.0\n        ],\n        \"index\": 0\n      },\n      {\n        \"co\": [\n          11.0,\n          -1.0,\n          -1.0\n        ],\n        \"index\": 1\n      },\n      {\n        \"co\": [\n          11.0,\n          1.0,\n          -1.0\n        ],\n        \"index\": 2\n      },\n      {\n        \"co\": [\n          9.0,\n          1.0,\n          -1.0\n        ],\n        \"index\": 3\n      },\n      {\n        \"co\": [\n          9.0,\n          -1.0,\n          1.0\n        ],\n        \"index\": 4\n      },\n      {\n        \"co\": [\n          11.0,\n          -1.0,\n          1.0\n        ],\n        \"index\": 5\n      },\n      {\n        \"co\": [\n          11.0,\n          1.0,\n          1.0\n        ],\n        \"index\": 6\n      },\n      {\n        \"co\": [\n          9.0,\n          1.0,\n          1.0\n        ],\n        \"index\": 7\n      }\n    ]\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"exact_vertices_paginated\",\n    \"object_id\": 2,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 3,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "data": {
+                "limit": 64,
+                "next_offset": null,
+                "offset": 0,
+                "total": 8,
+                "vertices": [
+                  {
+                    "co": [
+                      9.0,
+                      -1.0,
+                      -1.0
+                    ],
+                    "index": 0
+                  },
+                  {
+                    "co": [
+                      11.0,
+                      -1.0,
+                      -1.0
+                    ],
+                    "index": 1
+                  },
+                  {
+                    "co": [
+                      11.0,
+                      1.0,
+                      -1.0
+                    ],
+                    "index": 2
+                  },
+                  {
+                    "co": [
+                      9.0,
+                      1.0,
+                      -1.0
+                    ],
+                    "index": 3
+                  },
+                  {
+                    "co": [
+                      9.0,
+                      -1.0,
+                      1.0
+                    ],
+                    "index": 4
+                  },
+                  {
+                    "co": [
+                      11.0,
+                      -1.0,
+                      1.0
+                    ],
+                    "index": 5
+                  },
+                  {
+                    "co": [
+                      11.0,
+                      1.0,
+                      1.0
+                    ],
+                    "index": 6
+                  },
+                  {
+                    "co": [
+                      9.0,
+                      1.0,
+                      1.0
+                    ],
+                    "index": 7
+                  }
+                ]
+              },
+              "meta": {
+                "backend": "rust_native",
+                "certainty": "Exact",
+                "coordinate_space": "World",
+                "frame": 1.0,
+                "method": "exact_vertices_paginated",
+                "object_id": 2,
+                "precision": "F64",
+                "representation": "Evaluated",
+                "scene_revision": 3,
+                "tolerance": 0.0,
+                "units": "Meters"
+              }
+            }
+          }
+        },
+        "3": {
+          "id": 3,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"data\": {\n    \"limit\": 64,\n    \"next_offset\": null,\n    \"offset\": 0,\n    \"total\": 8,\n    \"vertices\": [\n      {\n        \"co\": [\n          11.0,\n          -1.0,\n          -1.0\n        ],\n        \"index\": 0\n      },\n      {\n        \"co\": [\n          13.0,\n          -1.0,\n          -1.0\n        ],\n        \"index\": 1\n      },\n      {\n        \"co\": [\n          13.0,\n          1.0,\n          -1.0\n        ],\n        \"index\": 2\n      },\n      {\n        \"co\": [\n          11.0,\n          1.0,\n          -1.0\n        ],\n        \"index\": 3\n      },\n      {\n        \"co\": [\n          11.0,\n          -1.0,\n          1.0\n        ],\n        \"index\": 4\n      },\n      {\n        \"co\": [\n          13.0,\n          -1.0,\n          1.0\n        ],\n        \"index\": 5\n      },\n      {\n        \"co\": [\n          13.0,\n          1.0,\n          1.0\n        ],\n        \"index\": 6\n      },\n      {\n        \"co\": [\n          11.0,\n          1.0,\n          1.0\n        ],\n        \"index\": 7\n      }\n    ]\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"exact_vertices_paginated\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 3,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "data": {
+                "limit": 64,
+                "next_offset": null,
+                "offset": 0,
+                "total": 8,
+                "vertices": [
+                  {
+                    "co": [
+                      11.0,
+                      -1.0,
+                      -1.0
+                    ],
+                    "index": 0
+                  },
+                  {
+                    "co": [
+                      13.0,
+                      -1.0,
+                      -1.0
+                    ],
+                    "index": 1
+                  },
+                  {
+                    "co": [
+                      13.0,
+                      1.0,
+                      -1.0
+                    ],
+                    "index": 2
+                  },
+                  {
+                    "co": [
+                      11.0,
+                      1.0,
+                      -1.0
+                    ],
+                    "index": 3
+                  },
+                  {
+                    "co": [
+                      11.0,
+                      -1.0,
+                      1.0
+                    ],
+                    "index": 4
+                  },
+                  {
+                    "co": [
+                      13.0,
+                      -1.0,
+                      1.0
+                    ],
+                    "index": 5
+                  },
+                  {
+                    "co": [
+                      13.0,
+                      1.0,
+                      1.0
+                    ],
+                    "index": 6
+                  },
+                  {
+                    "co": [
+                      11.0,
+                      1.0,
+                      1.0
+                    ],
+                    "index": 7
+                  }
+                ]
+              },
+              "meta": {
+                "backend": "rust_native",
+                "certainty": "Exact",
+                "coordinate_space": "World",
+                "frame": 1.0,
+                "method": "exact_vertices_paginated",
+                "object_id": 4,
+                "precision": "F64",
+                "representation": "Evaluated",
+                "scene_revision": 3,
+                "tolerance": 0.0,
+                "units": "Meters"
+              }
+            }
+          }
+        },
+        "4": {
+          "id": 4,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"data\": {\n    \"limit\": 64,\n    \"next_offset\": null,\n    \"offset\": 0,\n    \"total\": 8,\n    \"vertices\": [\n      {\n        \"co\": [\n          11.0,\n          4.0,\n          -1.0\n        ],\n        \"index\": 0\n      },\n      {\n        \"co\": [\n          13.0,\n          4.0,\n          -1.0\n        ],\n        \"index\": 1\n      },\n      {\n        \"co\": [\n          13.0,\n          6.0,\n          -1.0\n        ],\n        \"index\": 2\n      },\n      {\n        \"co\": [\n          11.0,\n          6.0,\n          -1.0\n        ],\n        \"index\": 3\n      },\n      {\n        \"co\": [\n          11.0,\n          4.0,\n          1.0\n        ],\n        \"index\": 4\n      },\n      {\n        \"co\": [\n          13.0,\n          4.0,\n          1.0\n        ],\n        \"index\": 5\n      },\n      {\n        \"co\": [\n          13.0,\n          6.0,\n          1.0\n        ],\n        \"index\": 6\n      },\n      {\n        \"co\": [\n          11.0,\n          6.0,\n          1.0\n        ],\n        \"index\": 7\n      }\n    ]\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"exact_vertices_paginated\",\n    \"object_id\": 6,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 3,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "data": {
+                "limit": 64,
+                "next_offset": null,
+                "offset": 0,
+                "total": 8,
+                "vertices": [
+                  {
+                    "co": [
+                      11.0,
+                      4.0,
+                      -1.0
+                    ],
+                    "index": 0
+                  },
+                  {
+                    "co": [
+                      13.0,
+                      4.0,
+                      -1.0
+                    ],
+                    "index": 1
+                  },
+                  {
+                    "co": [
+                      13.0,
+                      6.0,
+                      -1.0
+                    ],
+                    "index": 2
+                  },
+                  {
+                    "co": [
+                      11.0,
+                      6.0,
+                      -1.0
+                    ],
+                    "index": 3
+                  },
+                  {
+                    "co": [
+                      11.0,
+                      4.0,
+                      1.0
+                    ],
+                    "index": 4
+                  },
+                  {
+                    "co": [
+                      13.0,
+                      4.0,
+                      1.0
+                    ],
+                    "index": 5
+                  },
+                  {
+                    "co": [
+                      13.0,
+                      6.0,
+                      1.0
+                    ],
+                    "index": 6
+                  },
+                  {
+                    "co": [
+                      11.0,
+                      6.0,
+                      1.0
+                    ],
+                    "index": 7
+                  }
+                ]
+              },
+              "meta": {
+                "backend": "rust_native",
+                "certainty": "Exact",
+                "coordinate_space": "World",
+                "frame": 1.0,
+                "method": "exact_vertices_paginated",
+                "object_id": 6,
+                "precision": "F64",
+                "representation": "Evaluated",
+                "scene_revision": 3,
+                "tolerance": 0.0,
+                "units": "Meters"
+              }
+            }
+          }
+        }
+      },
+      "stderr": "",
+      "stdout": "{\"id\":0,\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"resources\":{\"listChanged\":false},\"tools\":{\"listChanged\":false}},\"instructions\":\"AETHER AI-Native 3D Engine MCP server. Use capabilities.search or operator.search to discover capabilities progressively. Arbitrary script execution is disabled by default.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"aether-mcp\",\"version\":\"0.1.0\"}}}\n{\"id\":1,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\n  \\\"backend\\\": \\\"rust_native\\\",\\n  \\\"format\\\": \\\"fbx_binary\\\",\\n  \\\"imported_objects\\\": [\\n    \\\"Parent\\\",\\n    \\\"Child\\\",\\n    \\\"Grandchild\\\"\\n  ]\\n}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"backend\":\"rust_native\",\"format\":\"fbx_binary\",\"imported_objects\":[\"Parent\",\"Child\",\"Grandchild\"]}}}\n{\"id\":2,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\n  \\\"data\\\": {\\n    \\\"limit\\\": 64,\\n    \\\"next_offset\\\": null,\\n    \\\"offset\\\": 0,\\n    \\\"total\\\": 8,\\n    \\\"vertices\\\": [\\n      {\\n        \\\"co\\\": [\\n          9.0,\\n          -1.0,\\n          -1.0\\n        ],\\n        \\\"index\\\": 0\\n      },\\n      {\\n        \\\"co\\\": [\\n          11.0,\\n          -1.0,\\n          -1.0\\n        ],\\n        \\\"index\\\": 1\\n      },\\n      {\\n        \\\"co\\\": [\\n          11.0,\\n          1.0,\\n          -1.0\\n        ],\\n        \\\"index\\\": 2\\n      },\\n      {\\n        \\\"co\\\": [\\n          9.0,\\n          1.0,\\n          -1.0\\n        ],\\n        \\\"index\\\": 3\\n      },\\n      {\\n        \\\"co\\\": [\\n          9.0,\\n          -1.0,\\n          1.0\\n        ],\\n        \\\"index\\\": 4\\n      },\\n      {\\n        \\\"co\\\": [\\n          11.0,\\n          -1.0,\\n          1.0\\n        ],\\n        \\\"index\\\": 5\\n      },\\n      {\\n        \\\"co\\\": [\\n          11.0,\\n          1.0,\\n          1.0\\n        ],\\n        \\\"index\\\": 6\\n      },\\n      {\\n        \\\"co\\\": [\\n          9.0,\\n          1.0,\\n          1.0\\n        ],\\n        \\\"index\\\": 7\\n      }\\n    ]\\n  },\\n  \\\"meta\\\": {\\n    \\\"backend\\\": \\\"rust_native\\\",\\n    \\\"certainty\\\": \\\"Exact\\\",\\n    \\\"coordinate_space\\\": \\\"World\\\",\\n    \\\"frame\\\": 1.0,\\n    \\\"method\\\": \\\"exact_vertices_paginated\\\",\\n    \\\"object_id\\\": 2,\\n    \\\"precision\\\": \\\"F64\\\",\\n    \\\"representation\\\": \\\"Evaluated\\\",\\n    \\\"scene_revision\\\": 3,\\n    \\\"tolerance\\\": 0.0,\\n    \\\"units\\\": \\\"Meters\\\"\\n  }\\n}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"data\":{\"limit\":64,\"next_offset\":null,\"offset\":0,\"total\":8,\"vertices\":[{\"co\":[9.0,-1.0,-1.0],\"index\":0},{\"co\":[11.0,-1.0,-1.0],\"index\":1},{\"co\":[11.0,1.0,-1.0],\"index\":2},{\"co\":[9.0,1.0,-1.0],\"index\":3},{\"co\":[9.0,-1.0,1.0],\"index\":4},{\"co\":[11.0,-1.0,1.0],\"index\":5},{\"co\":[11.0,1.0,1.0],\"index\":6},{\"co\":[9.0,1.0,1.0],\"index\":7}]},\"meta\":{\"backend\":\"rust_native\",\"certainty\":\"Exact\",\"coordinate_space\":\"World\",\"frame\":1.0,\"method\":\"exact_vertices_paginated\",\"object_id\":2,\"precision\":\"F64\",\"representation\":\"Evaluated\",\"scene_revision\":3,\"tolerance\":0.0,\"units\":\"Meters\"}}}}\n{\"id\":3,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\n  \\\"data\\\": {\\n    \\\"limit\\\": 64,\\n    \\\"next_offset\\\": null,\\n    \\\"offset\\\": 0,\\n    \\\"total\\\": 8,\\n    \\\"vertices\\\": [\\n      {\\n        \\\"co\\\": [\\n          11.0,\\n          -1.0,\\n          -1.0\\n        ],\\n        \\\"index\\\": 0\\n      },\\n      {\\n        \\\"co\\\": [\\n          13.0,\\n          -1.0,\\n          -1.0\\n        ],\\n        \\\"index\\\": 1\\n      },\\n      {\\n        \\\"co\\\": [\\n          13.0,\\n          1.0,\\n          -1.0\\n        ],\\n        \\\"index\\\": 2\\n      },\\n      {\\n        \\\"co\\\": [\\n          11.0,\\n          1.0,\\n          -1.0\\n        ],\\n        \\\"index\\\": 3\\n      },\\n      {\\n        \\\"co\\\": [\\n          11.0,\\n          -1.0,\\n          1.0\\n        ],\\n        \\\"index\\\": 4\\n      },\\n      {\\n        \\\"co\\\": [\\n          13.0,\\n          -1.0,\\n          1.0\\n        ],\\n        \\\"index\\\": 5\\n      },\\n      {\\n        \\\"co\\\": [\\n          13.0,\\n          1.0,\\n          1.0\\n        ],\\n        \\\"index\\\": 6\\n      },\\n      {\\n        \\\"co\\\": [\\n          11.0,\\n          1.0,\\n          1.0\\n        ],\\n        \\\"index\\\": 7\\n      }\\n    ]\\n  },\\n  \\\"meta\\\": {\\n    \\\"backend\\\": \\\"rust_native\\\",\\n    \\\"certainty\\\": \\\"Exact\\\",\\n    \\\"coordinate_space\\\": \\\"World\\\",\\n    \\\"frame\\\": 1.0,\\n    \\\"method\\\": \\\"exact_vertices_paginated\\\",\\n    \\\"object_id\\\": 4,\\n    \\\"precision\\\": \\\"F64\\\",\\n    \\\"representation\\\": \\\"Evaluated\\\",\\n    \\\"scene_revision\\\": 3,\\n    \\\"tolerance\\\": 0.0,\\n    \\\"units\\\": \\\"Meters\\\"\\n  }\\n}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"data\":{\"limit\":64,\"next_offset\":null,\"offset\":0,\"total\":8,\"vertices\":[{\"co\":[11.0,-1.0,-1.0],\"index\":0},{\"co\":[13.0,-1.0,-1.0],\"index\":1},{\"co\":[13.0,1.0,-1.0],\"index\":2},{\"co\":[11.0,1.0,-1.0],\"index\":3},{\"co\":[11.0,-1.0,1.0],\"index\":4},{\"co\":[13.0,-1.0,1.0],\"index\":5},{\"co\":[13.0,1.0,1.0],\"index\":6},{\"co\":[11.0,1.0,1.0],\"index\":7}]},\"meta\":{\"backend\":\"rust_native\",\"certainty\":\"Exact\",\"coordinate_space\":\"World\",\"frame\":1.0,\"method\":\"exact_vertices_paginated\",\"object_id\":4,\"precision\":\"F64\",\"representation\":\"Evaluated\",\"scene_revision\":3,\"tolerance\":0.0,\"units\":\"Meters\"}}}}\n{\"id\":4,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\n  \\\"data\\\": {\\n    \\\"limit\\\": 64,\\n    \\\"next_offset\\\": null,\\n    \\\"offset\\\": 0,\\n    \\\"total\\\": 8,\\n    \\\"vertices\\\": [\\n      {\\n        \\\"co\\\": [\\n          11.0,\\n          4.0,\\n          -1.0\\n        ],\\n        \\\"index\\\": 0\\n      },\\n      {\\n        \\\"co\\\": [\\n          13.0,\\n          4.0,\\n          -1.0\\n        ],\\n        \\\"index\\\": 1\\n      },\\n      {\\n        \\\"co\\\": [\\n          13.0,\\n          6.0,\\n          -1.0\\n        ],\\n        \\\"index\\\": 2\\n      },\\n      {\\n        \\\"co\\\": [\\n          11.0,\\n          6.0,\\n          -1.0\\n        ],\\n        \\\"index\\\": 3\\n      },\\n      {\\n        \\\"co\\\": [\\n          11.0,\\n          4.0,\\n          1.0\\n        ],\\n        \\\"index\\\": 4\\n      },\\n      {\\n        \\\"co\\\": [\\n          13.0,\\n          4.0,\\n          1.0\\n        ],\\n        \\\"index\\\": 5\\n      },\\n      {\\n        \\\"co\\\": [\\n          13.0,\\n          6.0,\\n          1.0\\n        ],\\n        \\\"index\\\": 6\\n      },\\n      {\\n        \\\"co\\\": [\\n          11.0,\\n          6.0,\\n          1.0\\n        ],\\n        \\\"index\\\": 7\\n      }\\n    ]\\n  },\\n  \\\"meta\\\": {\\n    \\\"backend\\\": \\\"rust_native\\\",\\n    \\\"certainty\\\": \\\"Exact\\\",\\n    \\\"coordinate_space\\\": \\\"World\\\",\\n    \\\"frame\\\": 1.0,\\n    \\\"method\\\": \\\"exact_vertices_paginated\\\",\\n    \\\"object_id\\\": 6,\\n    \\\"precision\\\": \\\"F64\\\",\\n    \\\"representation\\\": \\\"Evaluated\\\",\\n    \\\"scene_revision\\\": 3,\\n    \\\"tolerance\\\": 0.0,\\n    \\\"units\\\": \\\"Meters\\\"\\n  }\\n}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"data\":{\"limit\":64,\"next_offset\":null,\"offset\":0,\"total\":8,\"vertices\":[{\"co\":[11.0,4.0,-1.0],\"index\":0},{\"co\":[13.0,4.0,-1.0],\"index\":1},{\"co\":[13.0,6.0,-1.0],\"index\":2},{\"co\":[11.0,6.0,-1.0],\"index\":3},{\"co\":[11.0,4.0,1.0],\"index\":4},{\"co\":[13.0,4.0,1.0],\"index\":5},{\"co\":[13.0,6.0,1.0],\"index\":6},{\"co\":[11.0,6.0,1.0],\"index\":7}]},\"meta\":{\"backend\":\"rust_native\",\"certainty\":\"Exact\",\"coordinate_space\":\"World\",\"frame\":1.0,\"method\":\"exact_vertices_paginated\",\"object_id\":6,\"precision\":\"F64\",\"representation\":\"Evaluated\",\"scene_revision\":3,\"tolerance\":0.0,\"units\":\"Meters\"}}}}\n"
+    }
+  },
+  "previous": {
+    "scope": "native FBX binary roundtrip world coordinates; not external FBX interoperability",
+    "blender_build_hash": "d13f752e3b9c",
+    "exe_sha256": "039ad29a42b4ff37f5e1ee1b90e7609ae8f3aca583a39a00af6d8a08bc247308",
+    "reference": {
+      "Parent": [
+        [
+          9.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          9.0,
+          -1.0,
+          1.0
+        ],
+        [
+          9.0,
+          1.0,
+          -1.0
+        ],
+        [
+          9.0,
+          1.0,
+          1.0
+        ],
+        [
+          11.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          11.0,
+          -1.0,
+          1.0
+        ],
+        [
+          11.0,
+          1.0,
+          -1.0
+        ],
+        [
+          11.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "Child": [
+        [
+          11.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          11.0,
+          -1.0,
+          1.0
+        ],
+        [
+          11.0,
+          1.0,
+          -1.0
+        ],
+        [
+          11.0,
+          1.0,
+          1.0
+        ],
+        [
+          13.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          13.0,
+          -1.0,
+          1.0
+        ],
+        [
+          13.0,
+          1.0,
+          -1.0
+        ],
+        [
+          13.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "Grandchild": [
+        [
+          11.0,
+          4.0,
+          -1.0
+        ],
+        [
+          11.0,
+          4.0,
+          1.0
+        ],
+        [
+          11.0,
+          6.0,
+          -1.0
+        ],
+        [
+          11.0,
+          6.0,
+          1.0
+        ],
+        [
+          13.0,
+          4.0,
+          -1.0
+        ],
+        [
+          13.0,
+          4.0,
+          1.0
+        ],
+        [
+          13.0,
+          6.0,
+          -1.0
+        ],
+        [
+          13.0,
+          6.0,
+          1.0
+        ]
+      ]
+    },
+    "native": {
+      "Parent": [
+        [
+          9.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          11.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          11.0,
+          1.0,
+          -1.0
+        ],
+        [
+          9.0,
+          1.0,
+          -1.0
+        ],
+        [
+          9.0,
+          -1.0,
+          1.0
+        ],
+        [
+          11.0,
+          -1.0,
+          1.0
+        ],
+        [
+          11.0,
+          1.0,
+          1.0
+        ],
+        [
+          9.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "Child": [
+        [
+          11.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          13.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          13.0,
+          1.0,
+          -1.0
+        ],
+        [
+          11.0,
+          1.0,
+          -1.0
+        ],
+        [
+          11.0,
+          -1.0,
+          1.0
+        ],
+        [
+          13.0,
+          -1.0,
+          1.0
+        ],
+        [
+          13.0,
+          1.0,
+          1.0
+        ],
+        [
+          11.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "Grandchild": [
+        [
+          11.0,
+          4.0,
+          -1.0
+        ],
+        [
+          13.0,
+          4.0,
+          -1.0
+        ],
+        [
+          13.0,
+          6.0,
+          -1.0
+        ],
+        [
+          11.0,
+          6.0,
+          -1.0
+        ],
+        [
+          11.0,
+          4.0,
+          1.0
+        ],
+        [
+          13.0,
+          4.0,
+          1.0
+        ],
+        [
+          13.0,
+          6.0,
+          1.0
+        ],
+        [
+          11.0,
+          6.0,
+          1.0
+        ]
+      ]
+    },
+    "checks": {
+      "reference_names": {
+        "pass": true,
+        "actual": [
+          "Child",
+          "Grandchild",
+          "Parent"
+        ],
+        "expected": null
+      },
+      "export_process": {
+        "pass": true,
+        "actual": 0,
+        "expected": 0
+      },
+      "export_ids": {
+        "pass": true,
+        "actual": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "expected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "export_1_mesh.create": {
+        "pass": true,
+        "actual": {
+          "id": 1,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    10.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Parent\",\n  \"object_id\": \"obj:2\",\n  \"primitive\": \"cube\",\n  \"revision\": 1\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "backend": "rust_native",
+              "location": [
+                10.0,
+                0.0,
+                0.0
+              ],
+              "name": "Parent",
+              "object_id": "obj:2",
+              "primitive": "cube",
+              "revision": 1
+            }
+          }
+        },
+        "expected": null
+      },
+      "export_2_mesh.create": {
+        "pass": true,
+        "actual": {
+          "id": 2,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    2.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Child\",\n  \"object_id\": \"obj:4\",\n  \"primitive\": \"cube\",\n  \"revision\": 2\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "backend": "rust_native",
+              "location": [
+                2.0,
+                0.0,
+                0.0
+              ],
+              "name": "Child",
+              "object_id": "obj:4",
+              "primitive": "cube",
+              "revision": 2
+            }
+          }
+        },
+        "expected": null
+      },
+      "export_3_mesh.create": {
+        "pass": true,
+        "actual": {
+          "id": 3,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    0.0,\n    5.0,\n    0.0\n  ],\n  \"name\": \"Grandchild\",\n  \"object_id\": \"obj:6\",\n  \"primitive\": \"cube\",\n  \"revision\": 3\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "backend": "rust_native",
+              "location": [
+                0.0,
+                5.0,
+                0.0
+              ],
+              "name": "Grandchild",
+              "object_id": "obj:6",
+              "primitive": "cube",
+              "revision": 3
+            }
+          }
+        },
+        "expected": null
+      },
+      "export_4_operator.execute": {
+        "pass": true,
+        "actual": {
+          "id": 4,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Child\",\n  \"parent\": \"Parent\"\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "backend": "rust_native",
+              "object": "Child",
+              "parent": "Parent"
+            }
+          }
+        },
+        "expected": null
+      },
+      "export_5_operator.execute": {
+        "pass": true,
+        "actual": {
+          "id": 5,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Grandchild\",\n  \"parent\": \"Child\"\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "backend": "rust_native",
+              "object": "Grandchild",
+              "parent": "Child"
+            }
+          }
+        },
+        "expected": null
+      },
+      "export_6_io.export_fbx_binary": {
+        "pass": true,
+        "actual": {
+          "id": 6,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"backend\": \"rust_native\",\n  \"bytes\": 4214,\n  \"exported_path\": \"REPO_ROOT\\\\tests\\\\tmp43whxtdk\\\\s.fbx\",\n  \"format\": \"fbx_7.4_binary\",\n  \"object_count\": 3\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "backend": "rust_native",
+              "bytes": 4214,
+              "exported_path": "REPO_ROOT\\tests\\tmp43whxtdk\\s.fbx",
+              "format": "fbx_7.4_binary",
+              "object_count": 3
+            }
+          }
+        },
+        "expected": null
+      },
+      "fbx_binary_header": {
+        "pass": true,
+        "actual": "4b617964617261204642582042696e6172792020001a00",
+        "expected": "4b617964617261204642582042696e6172792020001a00"
+      },
+      "import_process": {
+        "pass": true,
+        "actual": 0,
+        "expected": 0
+      },
+      "import_ids": {
+        "pass": true,
+        "actual": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "expected": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "import_1_io.import_fbx": {
+        "pass": true,
+        "actual": {
+          "id": 1,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"backend\": \"rust_native\",\n  \"format\": \"fbx_binary\",\n  \"imported_objects\": [\n    \"Parent\",\n    \"Child\",\n    \"Grandchild\"\n  ]\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "backend": "rust_native",
+              "format": "fbx_binary",
+              "imported_objects": [
+                "Parent",
+                "Child",
+                "Grandchild"
+              ]
+            }
+          }
+        },
+        "expected": null
+      },
+      "import_2_geometry.get_vertices": {
+        "pass": true,
+        "actual": {
+          "id": 2,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"data\": {\n    \"limit\": 64,\n    \"next_offset\": null,\n    \"offset\": 0,\n    \"total\": 8,\n    \"vertices\": [\n      {\n        \"co\": [\n          9.0,\n          -1.0,\n          -1.0\n        ],\n        \"index\": 0\n      },\n      {\n        \"co\": [\n          11.0,\n          -1.0,\n          -1.0\n        ],\n        \"index\": 1\n      },\n      {\n        \"co\": [\n          11.0,\n          1.0,\n          -1.0\n        ],\n        \"index\": 2\n      },\n      {\n        \"co\": [\n          9.0,\n          1.0,\n          -1.0\n        ],\n        \"index\": 3\n      },\n      {\n        \"co\": [\n          9.0,\n          -1.0,\n          1.0\n        ],\n        \"index\": 4\n      },\n      {\n        \"co\": [\n          11.0,\n          -1.0,\n          1.0\n        ],\n        \"index\": 5\n      },\n      {\n        \"co\": [\n          11.0,\n          1.0,\n          1.0\n        ],\n        \"index\": 6\n      },\n      {\n        \"co\": [\n          9.0,\n          1.0,\n          1.0\n        ],\n        \"index\": 7\n      }\n    ]\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"exact_vertices_paginated\",\n    \"object_id\": 2,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 3,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "data": {
+                "limit": 64,
+                "next_offset": null,
+                "offset": 0,
+                "total": 8,
+                "vertices": [
+                  {
+                    "co": [
+                      9.0,
+                      -1.0,
+                      -1.0
+                    ],
+                    "index": 0
+                  },
+                  {
+                    "co": [
+                      11.0,
+                      -1.0,
+                      -1.0
+                    ],
+                    "index": 1
+                  },
+                  {
+                    "co": [
+                      11.0,
+                      1.0,
+                      -1.0
+                    ],
+                    "index": 2
+                  },
+                  {
+                    "co": [
+                      9.0,
+                      1.0,
+                      -1.0
+                    ],
+                    "index": 3
+                  },
+                  {
+                    "co": [
+                      9.0,
+                      -1.0,
+                      1.0
+                    ],
+                    "index": 4
+                  },
+                  {
+                    "co": [
+                      11.0,
+                      -1.0,
+                      1.0
+                    ],
+                    "index": 5
+                  },
+                  {
+                    "co": [
+                      11.0,
+                      1.0,
+                      1.0
+                    ],
+                    "index": 6
+                  },
+                  {
+                    "co": [
+                      9.0,
+                      1.0,
+                      1.0
+                    ],
+                    "index": 7
+                  }
+                ]
+              },
+              "meta": {
+                "backend": "rust_native",
+                "certainty": "Exact",
+                "coordinate_space": "World",
+                "frame": 1.0,
+                "method": "exact_vertices_paginated",
+                "object_id": 2,
+                "precision": "F64",
+                "representation": "Evaluated",
+                "scene_revision": 3,
+                "tolerance": 0.0,
+                "units": "Meters"
+              }
+            }
+          }
+        },
+        "expected": null
+      },
+      "import_3_geometry.get_vertices": {
+        "pass": true,
+        "actual": {
+          "id": 3,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"data\": {\n    \"limit\": 64,\n    \"next_offset\": null,\n    \"offset\": 0,\n    \"total\": 8,\n    \"vertices\": [\n      {\n        \"co\": [\n          11.0,\n          -1.0,\n          -1.0\n        ],\n        \"index\": 0\n      },\n      {\n        \"co\": [\n          13.0,\n          -1.0,\n          -1.0\n        ],\n        \"index\": 1\n      },\n      {\n        \"co\": [\n          13.0,\n          1.0,\n          -1.0\n        ],\n        \"index\": 2\n      },\n      {\n        \"co\": [\n          11.0,\n          1.0,\n          -1.0\n        ],\n        \"index\": 3\n      },\n      {\n        \"co\": [\n          11.0,\n          -1.0,\n          1.0\n        ],\n        \"index\": 4\n      },\n      {\n        \"co\": [\n          13.0,\n          -1.0,\n          1.0\n        ],\n        \"index\": 5\n      },\n      {\n        \"co\": [\n          13.0,\n          1.0,\n          1.0\n        ],\n        \"index\": 6\n      },\n      {\n        \"co\": [\n          11.0,\n          1.0,\n          1.0\n        ],\n        \"index\": 7\n      }\n    ]\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"exact_vertices_paginated\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 3,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "data": {
+                "limit": 64,
+                "next_offset": null,
+                "offset": 0,
+                "total": 8,
+                "vertices": [
+                  {
+                    "co": [
+                      11.0,
+                      -1.0,
+                      -1.0
+                    ],
+                    "index": 0
+                  },
+                  {
+                    "co": [
+                      13.0,
+                      -1.0,
+                      -1.0
+                    ],
+                    "index": 1
+                  },
+                  {
+                    "co": [
+                      13.0,
+                      1.0,
+                      -1.0
+                    ],
+                    "index": 2
+                  },
+                  {
+                    "co": [
+                      11.0,
+                      1.0,
+                      -1.0
+                    ],
+                    "index": 3
+                  },
+                  {
+                    "co": [
+                      11.0,
+                      -1.0,
+                      1.0
+                    ],
+                    "index": 4
+                  },
+                  {
+                    "co": [
+                      13.0,
+                      -1.0,
+                      1.0
+                    ],
+                    "index": 5
+                  },
+                  {
+                    "co": [
+                      13.0,
+                      1.0,
+                      1.0
+                    ],
+                    "index": 6
+                  },
+                  {
+                    "co": [
+                      11.0,
+                      1.0,
+                      1.0
+                    ],
+                    "index": 7
+                  }
+                ]
+              },
+              "meta": {
+                "backend": "rust_native",
+                "certainty": "Exact",
+                "coordinate_space": "World",
+                "frame": 1.0,
+                "method": "exact_vertices_paginated",
+                "object_id": 4,
+                "precision": "F64",
+                "representation": "Evaluated",
+                "scene_revision": 3,
+                "tolerance": 0.0,
+                "units": "Meters"
+              }
+            }
+          }
+        },
+        "expected": null
+      },
+      "import_4_geometry.get_vertices": {
+        "pass": true,
+        "actual": {
+          "id": 4,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"data\": {\n    \"limit\": 64,\n    \"next_offset\": null,\n    \"offset\": 0,\n    \"total\": 8,\n    \"vertices\": [\n      {\n        \"co\": [\n          11.0,\n          4.0,\n          -1.0\n        ],\n        \"index\": 0\n      },\n      {\n        \"co\": [\n          13.0,\n          4.0,\n          -1.0\n        ],\n        \"index\": 1\n      },\n      {\n        \"co\": [\n          13.0,\n          6.0,\n          -1.0\n        ],\n        \"index\": 2\n      },\n      {\n        \"co\": [\n          11.0,\n          6.0,\n          -1.0\n        ],\n        \"index\": 3\n      },\n      {\n        \"co\": [\n          11.0,\n          4.0,\n          1.0\n        ],\n        \"index\": 4\n      },\n      {\n        \"co\": [\n          13.0,\n          4.0,\n          1.0\n        ],\n        \"index\": 5\n      },\n      {\n        \"co\": [\n          13.0,\n          6.0,\n          1.0\n        ],\n        \"index\": 6\n      },\n      {\n        \"co\": [\n          11.0,\n          6.0,\n          1.0\n        ],\n        \"index\": 7\n      }\n    ]\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"exact_vertices_paginated\",\n    \"object_id\": 6,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 3,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "data": {
+                "limit": 64,
+                "next_offset": null,
+                "offset": 0,
+                "total": 8,
+                "vertices": [
+                  {
+                    "co": [
+                      11.0,
+                      4.0,
+                      -1.0
+                    ],
+                    "index": 0
+                  },
+                  {
+                    "co": [
+                      13.0,
+                      4.0,
+                      -1.0
+                    ],
+                    "index": 1
+                  },
+                  {
+                    "co": [
+                      13.0,
+                      6.0,
+                      -1.0
+                    ],
+                    "index": 2
+                  },
+                  {
+                    "co": [
+                      11.0,
+                      6.0,
+                      -1.0
+                    ],
+                    "index": 3
+                  },
+                  {
+                    "co": [
+                      11.0,
+                      4.0,
+                      1.0
+                    ],
+                    "index": 4
+                  },
+                  {
+                    "co": [
+                      13.0,
+                      4.0,
+                      1.0
+                    ],
+                    "index": 5
+                  },
+                  {
+                    "co": [
+                      13.0,
+                      6.0,
+                      1.0
+                    ],
+                    "index": 6
+                  },
+                  {
+                    "co": [
+                      11.0,
+                      6.0,
+                      1.0
+                    ],
+                    "index": 7
+                  }
+                ]
+              },
+              "meta": {
+                "backend": "rust_native",
+                "certainty": "Exact",
+                "coordinate_space": "World",
+                "frame": 1.0,
+                "method": "exact_vertices_paginated",
+                "object_id": 6,
+                "precision": "F64",
+                "representation": "Evaluated",
+                "scene_revision": 3,
+                "tolerance": 0.0,
+                "units": "Meters"
+              }
+            }
+          }
+        },
+        "expected": null
+      },
+      "imported_names": {
+        "pass": true,
+        "actual": [
+          "Parent",
+          "Child",
+          "Grandchild"
+        ],
+        "expected": [
+          "Parent",
+          "Child",
+          "Grandchild"
+        ]
+      },
+      "Parent_world_vertices": {
+        "pass": true,
+        "actual": [
+          [
+            9.0,
+            -1.0,
+            -1.0
+          ],
+          [
+            11.0,
+            -1.0,
+            -1.0
+          ],
+          [
+            11.0,
+            1.0,
+            -1.0
+          ],
+          [
+            9.0,
+            1.0,
+            -1.0
+          ],
+          [
+            9.0,
+            -1.0,
+            1.0
+          ],
+          [
+            11.0,
+            -1.0,
+            1.0
+          ],
+          [
+            11.0,
+            1.0,
+            1.0
+          ],
+          [
+            9.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "expected": [
+          [
+            9.0,
+            -1.0,
+            -1.0
+          ],
+          [
+            9.0,
+            -1.0,
+            1.0
+          ],
+          [
+            9.0,
+            1.0,
+            -1.0
+          ],
+          [
+            9.0,
+            1.0,
+            1.0
+          ],
+          [
+            11.0,
+            -1.0,
+            -1.0
+          ],
+          [
+            11.0,
+            -1.0,
+            1.0
+          ],
+          [
+            11.0,
+            1.0,
+            -1.0
+          ],
+          [
+            11.0,
+            1.0,
+            1.0
+          ]
+        ]
+      },
+      "Child_world_vertices": {
+        "pass": true,
+        "actual": [
+          [
+            11.0,
+            -1.0,
+            -1.0
+          ],
+          [
+            13.0,
+            -1.0,
+            -1.0
+          ],
+          [
+            13.0,
+            1.0,
+            -1.0
+          ],
+          [
+            11.0,
+            1.0,
+            -1.0
+          ],
+          [
+            11.0,
+            -1.0,
+            1.0
+          ],
+          [
+            13.0,
+            -1.0,
+            1.0
+          ],
+          [
+            13.0,
+            1.0,
+            1.0
+          ],
+          [
+            11.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "expected": [
+          [
+            11.0,
+            -1.0,
+            -1.0
+          ],
+          [
+            11.0,
+            -1.0,
+            1.0
+          ],
+          [
+            11.0,
+            1.0,
+            -1.0
+          ],
+          [
+            11.0,
+            1.0,
+            1.0
+          ],
+          [
+            13.0,
+            -1.0,
+            -1.0
+          ],
+          [
+            13.0,
+            -1.0,
+            1.0
+          ],
+          [
+            13.0,
+            1.0,
+            -1.0
+          ],
+          [
+            13.0,
+            1.0,
+            1.0
+          ]
+        ]
+      },
+      "Grandchild_world_vertices": {
+        "pass": true,
+        "actual": [
+          [
+            11.0,
+            4.0,
+            -1.0
+          ],
+          [
+            13.0,
+            4.0,
+            -1.0
+          ],
+          [
+            13.0,
+            6.0,
+            -1.0
+          ],
+          [
+            11.0,
+            6.0,
+            -1.0
+          ],
+          [
+            11.0,
+            4.0,
+            1.0
+          ],
+          [
+            13.0,
+            4.0,
+            1.0
+          ],
+          [
+            13.0,
+            6.0,
+            1.0
+          ],
+          [
+            11.0,
+            6.0,
+            1.0
+          ]
+        ],
+        "expected": [
+          [
+            11.0,
+            4.0,
+            -1.0
+          ],
+          [
+            11.0,
+            4.0,
+            1.0
+          ],
+          [
+            11.0,
+            6.0,
+            -1.0
+          ],
+          [
+            11.0,
+            6.0,
+            1.0
+          ],
+          [
+            13.0,
+            4.0,
+            -1.0
+          ],
+          [
+            13.0,
+            4.0,
+            1.0
+          ],
+          [
+            13.0,
+            6.0,
+            -1.0
+          ],
+          [
+            13.0,
+            6.0,
+            1.0
+          ]
+        ]
+      }
+    },
+    "metadata": {
+      "file_sha256": "511c2bc33945a3141c1057765dd8ed2302d289c65049edbd2adadac06b4fba38",
+      "bytes": 4214,
+      "header_hex": "4b617964617261204642582042696e6172792020001a00"
+    },
+    "raw": {
+      "blender": {
+        "returncode": 0,
+        "stdout": "Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)\n\nBlender quit\n",
+        "stderr": ""
+      },
+      "export": {
+        "returncode": 0,
+        "responses": {
+          "0": {
+            "id": 0,
+            "jsonrpc": "2.0",
+            "result": {
+              "capabilities": {
+                "resources": {
+                  "listChanged": false
+                },
+                "tools": {
+                  "listChanged": false
+                }
+              },
+              "instructions": "AETHER AI-Native 3D Engine MCP server. Use capabilities.search or operator.search to discover capabilities progressively. Arbitrary script execution is disabled by default.",
+              "protocolVersion": "2025-11-25",
+              "serverInfo": {
+                "name": "aether-mcp",
+                "version": "0.1.0"
+              }
+            }
+          },
+          "1": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    10.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Parent\",\n  \"object_id\": \"obj:2\",\n  \"primitive\": \"cube\",\n  \"revision\": 1\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "backend": "rust_native",
+                "location": [
+                  10.0,
+                  0.0,
+                  0.0
+                ],
+                "name": "Parent",
+                "object_id": "obj:2",
+                "primitive": "cube",
+                "revision": 1
+              }
+            }
+          },
+          "2": {
+            "id": 2,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    2.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Child\",\n  \"object_id\": \"obj:4\",\n  \"primitive\": \"cube\",\n  \"revision\": 2\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "backend": "rust_native",
+                "location": [
+                  2.0,
+                  0.0,
+                  0.0
+                ],
+                "name": "Child",
+                "object_id": "obj:4",
+                "primitive": "cube",
+                "revision": 2
+              }
+            }
+          },
+          "3": {
+            "id": 3,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    0.0,\n    5.0,\n    0.0\n  ],\n  \"name\": \"Grandchild\",\n  \"object_id\": \"obj:6\",\n  \"primitive\": \"cube\",\n  \"revision\": 3\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "backend": "rust_native",
+                "location": [
+                  0.0,
+                  5.0,
+                  0.0
+                ],
+                "name": "Grandchild",
+                "object_id": "obj:6",
+                "primitive": "cube",
+                "revision": 3
+              }
+            }
+          },
+          "4": {
+            "id": 4,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Child\",\n  \"parent\": \"Parent\"\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "backend": "rust_native",
+                "object": "Child",
+                "parent": "Parent"
+              }
+            }
+          },
+          "5": {
+            "id": 5,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Grandchild\",\n  \"parent\": \"Child\"\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "backend": "rust_native",
+                "object": "Grandchild",
+                "parent": "Child"
+              }
+            }
+          },
+          "6": {
+            "id": 6,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"backend\": \"rust_native\",\n  \"bytes\": 4214,\n  \"exported_path\": \"REPO_ROOT\\\\tests\\\\tmp43whxtdk\\\\s.fbx\",\n  \"format\": \"fbx_7.4_binary\",\n  \"object_count\": 3\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "backend": "rust_native",
+                "bytes": 4214,
+                "exported_path": "REPO_ROOT\\tests\\tmp43whxtdk\\s.fbx",
+                "format": "fbx_7.4_binary",
+                "object_count": 3
+              }
+            }
+          }
+        },
+        "stderr": "",
+        "stdout": "{\"id\":0,\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"resources\":{\"listChanged\":false},\"tools\":{\"listChanged\":false}},\"instructions\":\"AETHER AI-Native 3D Engine MCP server. Use capabilities.search or operator.search to discover capabilities progressively. Arbitrary script execution is disabled by default.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"aether-mcp\",\"version\":\"0.1.0\"}}}\n{\"id\":1,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\n  \\\"backend\\\": \\\"rust_native\\\",\\n  \\\"location\\\": [\\n    10.0,\\n    0.0,\\n    0.0\\n  ],\\n  \\\"name\\\": \\\"Parent\\\",\\n  \\\"object_id\\\": \\\"obj:2\\\",\\n  \\\"primitive\\\": \\\"cube\\\",\\n  \\\"revision\\\": 1\\n}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"backend\":\"rust_native\",\"location\":[10.0,0.0,0.0],\"name\":\"Parent\",\"object_id\":\"obj:2\",\"primitive\":\"cube\",\"revision\":1}}}\n{\"id\":2,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\n  \\\"backend\\\": \\\"rust_native\\\",\\n  \\\"location\\\": [\\n    2.0,\\n    0.0,\\n    0.0\\n  ],\\n  \\\"name\\\": \\\"Child\\\",\\n  \\\"object_id\\\": \\\"obj:4\\\",\\n  \\\"primitive\\\": \\\"cube\\\",\\n  \\\"revision\\\": 2\\n}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"backend\":\"rust_native\",\"location\":[2.0,0.0,0.0],\"name\":\"Child\",\"object_id\":\"obj:4\",\"primitive\":\"cube\",\"revision\":2}}}\n{\"id\":3,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\n  \\\"backend\\\": \\\"rust_native\\\",\\n  \\\"location\\\": [\\n    0.0,\\n    5.0,\\n    0.0\\n  ],\\n  \\\"name\\\": \\\"Grandchild\\\",\\n  \\\"object_id\\\": \\\"obj:6\\\",\\n  \\\"primitive\\\": \\\"cube\\\",\\n  \\\"revision\\\": 3\\n}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"backend\":\"rust_native\",\"location\":[0.0,5.0,0.0],\"name\":\"Grandchild\",\"object_id\":\"obj:6\",\"primitive\":\"cube\",\"revision\":3}}}\n{\"id\":4,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\n  \\\"backend\\\": \\\"rust_native\\\",\\n  \\\"object\\\": \\\"Child\\\",\\n  \\\"parent\\\": \\\"Parent\\\"\\n}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"backend\":\"rust_native\",\"object\":\"Child\",\"parent\":\"Parent\"}}}\n{\"id\":5,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\n  \\\"backend\\\": \\\"rust_native\\\",\\n  \\\"object\\\": \\\"Grandchild\\\",\\n  \\\"parent\\\": \\\"Child\\\"\\n}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"backend\":\"rust_native\",\"object\":\"Grandchild\",\"parent\":\"Child\"}}}\n{\"id\":6,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\n  \\\"backend\\\": \\\"rust_native\\\",\\n  \\\"bytes\\\": 4214,\\n  \\\"exported_path\\\": \\\"REPO_ROOT\\\\\\\\tests\\\\\\\\tmp43whxtdk\\\\\\\\s.fbx\\\",\\n  \\\"format\\\": \\\"fbx_7.4_binary\\\",\\n  \\\"object_count\\\": 3\\n}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"backend\":\"rust_native\",\"bytes\":4214,\"exported_path\":\"REPO_ROOT\\\\tests\\\\tmp43whxtdk\\\\s.fbx\",\"format\":\"fbx_7.4_binary\",\"object_count\":3}}}\n"
+      },
+      "import": {
+        "returncode": 0,
+        "responses": {
+          "0": {
+            "id": 0,
+            "jsonrpc": "2.0",
+            "result": {
+              "capabilities": {
+                "resources": {
+                  "listChanged": false
+                },
+                "tools": {
+                  "listChanged": false
+                }
+              },
+              "instructions": "AETHER AI-Native 3D Engine MCP server. Use capabilities.search or operator.search to discover capabilities progressively. Arbitrary script execution is disabled by default.",
+              "protocolVersion": "2025-11-25",
+              "serverInfo": {
+                "name": "aether-mcp",
+                "version": "0.1.0"
+              }
+            }
+          },
+          "1": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"backend\": \"rust_native\",\n  \"format\": \"fbx_binary\",\n  \"imported_objects\": [\n    \"Parent\",\n    \"Child\",\n    \"Grandchild\"\n  ]\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "backend": "rust_native",
+                "format": "fbx_binary",
+                "imported_objects": [
+                  "Parent",
+                  "Child",
+                  "Grandchild"
+                ]
+              }
+            }
+          },
+          "2": {
+            "id": 2,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"data\": {\n    \"limit\": 64,\n    \"next_offset\": null,\n    \"offset\": 0,\n    \"total\": 8,\n    \"vertices\": [\n      {\n        \"co\": [\n          9.0,\n          -1.0,\n          -1.0\n        ],\n        \"index\": 0\n      },\n      {\n        \"co\": [\n          11.0,\n          -1.0,\n          -1.0\n        ],\n        \"index\": 1\n      },\n      {\n        \"co\": [\n          11.0,\n          1.0,\n          -1.0\n        ],\n        \"index\": 2\n      },\n      {\n        \"co\": [\n          9.0,\n          1.0,\n          -1.0\n        ],\n        \"index\": 3\n      },\n      {\n        \"co\": [\n          9.0,\n          -1.0,\n          1.0\n        ],\n        \"index\": 4\n      },\n      {\n        \"co\": [\n          11.0,\n          -1.0,\n          1.0\n        ],\n        \"index\": 5\n      },\n      {\n        \"co\": [\n          11.0,\n          1.0,\n          1.0\n        ],\n        \"index\": 6\n      },\n      {\n        \"co\": [\n          9.0,\n          1.0,\n          1.0\n        ],\n        \"index\": 7\n      }\n    ]\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"exact_vertices_paginated\",\n    \"object_id\": 2,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 3,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "data": {
+                  "limit": 64,
+                  "next_offset": null,
+                  "offset": 0,
+                  "total": 8,
+                  "vertices": [
+                    {
+                      "co": [
+                        9.0,
+                        -1.0,
+                        -1.0
+                      ],
+                      "index": 0
+                    },
+                    {
+                      "co": [
+                        11.0,
+                        -1.0,
+                        -1.0
+                      ],
+                      "index": 1
+                    },
+                    {
+                      "co": [
+                        11.0,
+                        1.0,
+                        -1.0
+                      ],
+                      "index": 2
+                    },
+                    {
+                      "co": [
+                        9.0,
+                        1.0,
+                        -1.0
+                      ],
+                      "index": 3
+                    },
+                    {
+                      "co": [
+                        9.0,
+                        -1.0,
+                        1.0
+                      ],
+                      "index": 4
+                    },
+                    {
+                      "co": [
+                        11.0,
+                        -1.0,
+                        1.0
+                      ],
+                      "index": 5
+                    },
+                    {
+                      "co": [
+                        11.0,
+                        1.0,
+                        1.0
+                      ],
+                      "index": 6
+                    },
+                    {
+                      "co": [
+                        9.0,
+                        1.0,
+                        1.0
+                      ],
+                      "index": 7
+                    }
+                  ]
+                },
+                "meta": {
+                  "backend": "rust_native",
+                  "certainty": "Exact",
+                  "coordinate_space": "World",
+                  "frame": 1.0,
+                  "method": "exact_vertices_paginated",
+                  "object_id": 2,
+                  "precision": "F64",
+                  "representation": "Evaluated",
+                  "scene_revision": 3,
+                  "tolerance": 0.0,
+                  "units": "Meters"
+                }
+              }
+            }
+          },
+          "3": {
+            "id": 3,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"data\": {\n    \"limit\": 64,\n    \"next_offset\": null,\n    \"offset\": 0,\n    \"total\": 8,\n    \"vertices\": [\n      {\n        \"co\": [\n          11.0,\n          -1.0,\n          -1.0\n        ],\n        \"index\": 0\n      },\n      {\n        \"co\": [\n          13.0,\n          -1.0,\n          -1.0\n        ],\n        \"index\": 1\n      },\n      {\n        \"co\": [\n          13.0,\n          1.0,\n          -1.0\n        ],\n        \"index\": 2\n      },\n      {\n        \"co\": [\n          11.0,\n          1.0,\n          -1.0\n        ],\n        \"index\": 3\n      },\n      {\n        \"co\": [\n          11.0,\n          -1.0,\n          1.0\n        ],\n        \"index\": 4\n      },\n      {\n        \"co\": [\n          13.0,\n          -1.0,\n          1.0\n        ],\n        \"index\": 5\n      },\n      {\n        \"co\": [\n          13.0,\n          1.0,\n          1.0\n        ],\n        \"index\": 6\n      },\n      {\n        \"co\": [\n          11.0,\n          1.0,\n          1.0\n        ],\n        \"index\": 7\n      }\n    ]\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"exact_vertices_paginated\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 3,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "data": {
+                  "limit": 64,
+                  "next_offset": null,
+                  "offset": 0,
+                  "total": 8,
+                  "vertices": [
+                    {
+                      "co": [
+                        11.0,
+                        -1.0,
+                        -1.0
+                      ],
+                      "index": 0
+                    },
+                    {
+                      "co": [
+                        13.0,
+                        -1.0,
+                        -1.0
+                      ],
+                      "index": 1
+                    },
+                    {
+                      "co": [
+                        13.0,
+                        1.0,
+                        -1.0
+                      ],
+                      "index": 2
+                    },
+                    {
+                      "co": [
+                        11.0,
+                        1.0,
+                        -1.0
+                      ],
+                      "index": 3
+                    },
+                    {
+                      "co": [
+                        11.0,
+                        -1.0,
+                        1.0
+                      ],
+                      "index": 4
+                    },
+                    {
+                      "co": [
+                        13.0,
+                        -1.0,
+                        1.0
+                      ],
+                      "index": 5
+                    },
+                    {
+                      "co": [
+                        13.0,
+                        1.0,
+                        1.0
+                      ],
+                      "index": 6
+                    },
+                    {
+                      "co": [
+                        11.0,
+                        1.0,
+                        1.0
+                      ],
+                      "index": 7
+                    }
+                  ]
+                },
+                "meta": {
+                  "backend": "rust_native",
+                  "certainty": "Exact",
+                  "coordinate_space": "World",
+                  "frame": 1.0,
+                  "method": "exact_vertices_paginated",
+                  "object_id": 4,
+                  "precision": "F64",
+                  "representation": "Evaluated",
+                  "scene_revision": 3,
+                  "tolerance": 0.0,
+                  "units": "Meters"
+                }
+              }
+            }
+          },
+          "4": {
+            "id": 4,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"data\": {\n    \"limit\": 64,\n    \"next_offset\": null,\n    \"offset\": 0,\n    \"total\": 8,\n    \"vertices\": [\n      {\n        \"co\": [\n          11.0,\n          4.0,\n          -1.0\n        ],\n        \"index\": 0\n      },\n      {\n        \"co\": [\n          13.0,\n          4.0,\n          -1.0\n        ],\n        \"index\": 1\n      },\n      {\n        \"co\": [\n          13.0,\n          6.0,\n          -1.0\n        ],\n        \"index\": 2\n      },\n      {\n        \"co\": [\n          11.0,\n          6.0,\n          -1.0\n        ],\n        \"index\": 3\n      },\n      {\n        \"co\": [\n          11.0,\n          4.0,\n          1.0\n        ],\n        \"index\": 4\n      },\n      {\n        \"co\": [\n          13.0,\n          4.0,\n          1.0\n        ],\n        \"index\": 5\n      },\n      {\n        \"co\": [\n          13.0,\n          6.0,\n          1.0\n        ],\n        \"index\": 6\n      },\n      {\n        \"co\": [\n          11.0,\n          6.0,\n          1.0\n        ],\n        \"index\": 7\n      }\n    ]\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"exact_vertices_paginated\",\n    \"object_id\": 6,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 3,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "data": {
+                  "limit": 64,
+                  "next_offset": null,
+                  "offset": 0,
+                  "total": 8,
+                  "vertices": [
+                    {
+                      "co": [
+                        11.0,
+                        4.0,
+                        -1.0
+                      ],
+                      "index": 0
+                    },
+                    {
+                      "co": [
+                        13.0,
+                        4.0,
+                        -1.0
+                      ],
+                      "index": 1
+                    },
+                    {
+                      "co": [
+                        13.0,
+                        6.0,
+                        -1.0
+                      ],
+                      "index": 2
+                    },
+                    {
+                      "co": [
+                        11.0,
+                        6.0,
+                        -1.0
+                      ],
+                      "index": 3
+                    },
+                    {
+                      "co": [
+                        11.0,
+                        4.0,
+                        1.0
+                      ],
+                      "index": 4
+                    },
+                    {
+                      "co": [
+                        13.0,
+                        4.0,
+                        1.0
+                      ],
+                      "index": 5
+                    },
+                    {
+                      "co": [
+                        13.0,
+                        6.0,
+                        1.0
+                      ],
+                      "index": 6
+                    },
+                    {
+                      "co": [
+                        11.0,
+                        6.0,
+                        1.0
+                      ],
+                      "index": 7
+                    }
+                  ]
+                },
+                "meta": {
+                  "backend": "rust_native",
+                  "certainty": "Exact",
+                  "coordinate_space": "World",
+                  "frame": 1.0,
+                  "method": "exact_vertices_paginated",
+                  "object_id": 6,
+                  "precision": "F64",
+                  "representation": "Evaluated",
+                  "scene_revision": 3,
+                  "tolerance": 0.0,
+                  "units": "Meters"
+                }
+              }
+            }
+          }
+        },
+        "stderr": "",
+        "stdout": "{\"id\":0,\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"resources\":{\"listChanged\":false},\"tools\":{\"listChanged\":false}},\"instructions\":\"AETHER AI-Native 3D Engine MCP server. Use capabilities.search or operator.search to discover capabilities progressively. Arbitrary script execution is disabled by default.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"aether-mcp\",\"version\":\"0.1.0\"}}}\n{\"id\":1,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\n  \\\"backend\\\": \\\"rust_native\\\",\\n  \\\"format\\\": \\\"fbx_binary\\\",\\n  \\\"imported_objects\\\": [\\n    \\\"Parent\\\",\\n    \\\"Child\\\",\\n    \\\"Grandchild\\\"\\n  ]\\n}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"backend\":\"rust_native\",\"format\":\"fbx_binary\",\"imported_objects\":[\"Parent\",\"Child\",\"Grandchild\"]}}}\n{\"id\":2,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\n  \\\"data\\\": {\\n    \\\"limit\\\": 64,\\n    \\\"next_offset\\\": null,\\n    \\\"offset\\\": 0,\\n    \\\"total\\\": 8,\\n    \\\"vertices\\\": [\\n      {\\n        \\\"co\\\": [\\n          9.0,\\n          -1.0,\\n          -1.0\\n        ],\\n        \\\"index\\\": 0\\n      },\\n      {\\n        \\\"co\\\": [\\n          11.0,\\n          -1.0,\\n          -1.0\\n        ],\\n        \\\"index\\\": 1\\n      },\\n      {\\n        \\\"co\\\": [\\n          11.0,\\n          1.0,\\n          -1.0\\n        ],\\n        \\\"index\\\": 2\\n      },\\n      {\\n        \\\"co\\\": [\\n          9.0,\\n          1.0,\\n          -1.0\\n        ],\\n        \\\"index\\\": 3\\n      },\\n      {\\n        \\\"co\\\": [\\n          9.0,\\n          -1.0,\\n          1.0\\n        ],\\n        \\\"index\\\": 4\\n      },\\n      {\\n        \\\"co\\\": [\\n          11.0,\\n          -1.0,\\n          1.0\\n        ],\\n        \\\"index\\\": 5\\n      },\\n      {\\n        \\\"co\\\": [\\n          11.0,\\n          1.0,\\n          1.0\\n        ],\\n        \\\"index\\\": 6\\n      },\\n      {\\n        \\\"co\\\": [\\n          9.0,\\n          1.0,\\n          1.0\\n        ],\\n        \\\"index\\\": 7\\n      }\\n    ]\\n  },\\n  \\\"meta\\\": {\\n    \\\"backend\\\": \\\"rust_native\\\",\\n    \\\"certainty\\\": \\\"Exact\\\",\\n    \\\"coordinate_space\\\": \\\"World\\\",\\n    \\\"frame\\\": 1.0,\\n    \\\"method\\\": \\\"exact_vertices_paginated\\\",\\n    \\\"object_id\\\": 2,\\n    \\\"precision\\\": \\\"F64\\\",\\n    \\\"representation\\\": \\\"Evaluated\\\",\\n    \\\"scene_revision\\\": 3,\\n    \\\"tolerance\\\": 0.0,\\n    \\\"units\\\": \\\"Meters\\\"\\n  }\\n}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"data\":{\"limit\":64,\"next_offset\":null,\"offset\":0,\"total\":8,\"vertices\":[{\"co\":[9.0,-1.0,-1.0],\"index\":0},{\"co\":[11.0,-1.0,-1.0],\"index\":1},{\"co\":[11.0,1.0,-1.0],\"index\":2},{\"co\":[9.0,1.0,-1.0],\"index\":3},{\"co\":[9.0,-1.0,1.0],\"index\":4},{\"co\":[11.0,-1.0,1.0],\"index\":5},{\"co\":[11.0,1.0,1.0],\"index\":6},{\"co\":[9.0,1.0,1.0],\"index\":7}]},\"meta\":{\"backend\":\"rust_native\",\"certainty\":\"Exact\",\"coordinate_space\":\"World\",\"frame\":1.0,\"method\":\"exact_vertices_paginated\",\"object_id\":2,\"precision\":\"F64\",\"representation\":\"Evaluated\",\"scene_revision\":3,\"tolerance\":0.0,\"units\":\"Meters\"}}}}\n{\"id\":3,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\n  \\\"data\\\": {\\n    \\\"limit\\\": 64,\\n    \\\"next_offset\\\": null,\\n    \\\"offset\\\": 0,\\n    \\\"total\\\": 8,\\n    \\\"vertices\\\": [\\n      {\\n        \\\"co\\\": [\\n          11.0,\\n          -1.0,\\n          -1.0\\n        ],\\n        \\\"index\\\": 0\\n      },\\n      {\\n        \\\"co\\\": [\\n          13.0,\\n          -1.0,\\n          -1.0\\n        ],\\n        \\\"index\\\": 1\\n      },\\n      {\\n        \\\"co\\\": [\\n          13.0,\\n          1.0,\\n          -1.0\\n        ],\\n        \\\"index\\\": 2\\n      },\\n      {\\n        \\\"co\\\": [\\n          11.0,\\n          1.0,\\n          -1.0\\n        ],\\n        \\\"index\\\": 3\\n      },\\n      {\\n        \\\"co\\\": [\\n          11.0,\\n          -1.0,\\n          1.0\\n        ],\\n        \\\"index\\\": 4\\n      },\\n      {\\n        \\\"co\\\": [\\n          13.0,\\n          -1.0,\\n          1.0\\n        ],\\n        \\\"index\\\": 5\\n      },\\n      {\\n        \\\"co\\\": [\\n          13.0,\\n          1.0,\\n          1.0\\n        ],\\n        \\\"index\\\": 6\\n      },\\n      {\\n        \\\"co\\\": [\\n          11.0,\\n          1.0,\\n          1.0\\n        ],\\n        \\\"index\\\": 7\\n      }\\n    ]\\n  },\\n  \\\"meta\\\": {\\n    \\\"backend\\\": \\\"rust_native\\\",\\n    \\\"certainty\\\": \\\"Exact\\\",\\n    \\\"coordinate_space\\\": \\\"World\\\",\\n    \\\"frame\\\": 1.0,\\n    \\\"method\\\": \\\"exact_vertices_paginated\\\",\\n    \\\"object_id\\\": 4,\\n    \\\"precision\\\": \\\"F64\\\",\\n    \\\"representation\\\": \\\"Evaluated\\\",\\n    \\\"scene_revision\\\": 3,\\n    \\\"tolerance\\\": 0.0,\\n    \\\"units\\\": \\\"Meters\\\"\\n  }\\n}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"data\":{\"limit\":64,\"next_offset\":null,\"offset\":0,\"total\":8,\"vertices\":[{\"co\":[11.0,-1.0,-1.0],\"index\":0},{\"co\":[13.0,-1.0,-1.0],\"index\":1},{\"co\":[13.0,1.0,-1.0],\"index\":2},{\"co\":[11.0,1.0,-1.0],\"index\":3},{\"co\":[11.0,-1.0,1.0],\"index\":4},{\"co\":[13.0,-1.0,1.0],\"index\":5},{\"co\":[13.0,1.0,1.0],\"index\":6},{\"co\":[11.0,1.0,1.0],\"index\":7}]},\"meta\":{\"backend\":\"rust_native\",\"certainty\":\"Exact\",\"coordinate_space\":\"World\",\"frame\":1.0,\"method\":\"exact_vertices_paginated\",\"object_id\":4,\"precision\":\"F64\",\"representation\":\"Evaluated\",\"scene_revision\":3,\"tolerance\":0.0,\"units\":\"Meters\"}}}}\n{\"id\":4,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\n  \\\"data\\\": {\\n    \\\"limit\\\": 64,\\n    \\\"next_offset\\\": null,\\n    \\\"offset\\\": 0,\\n    \\\"total\\\": 8,\\n    \\\"vertices\\\": [\\n      {\\n        \\\"co\\\": [\\n          11.0,\\n          4.0,\\n          -1.0\\n        ],\\n        \\\"index\\\": 0\\n      },\\n      {\\n        \\\"co\\\": [\\n          13.0,\\n          4.0,\\n          -1.0\\n        ],\\n        \\\"index\\\": 1\\n      },\\n      {\\n        \\\"co\\\": [\\n          13.0,\\n          6.0,\\n          -1.0\\n        ],\\n        \\\"index\\\": 2\\n      },\\n      {\\n        \\\"co\\\": [\\n          11.0,\\n          6.0,\\n          -1.0\\n        ],\\n        \\\"index\\\": 3\\n      },\\n      {\\n        \\\"co\\\": [\\n          11.0,\\n          4.0,\\n          1.0\\n        ],\\n        \\\"index\\\": 4\\n      },\\n      {\\n        \\\"co\\\": [\\n          13.0,\\n          4.0,\\n          1.0\\n        ],\\n        \\\"index\\\": 5\\n      },\\n      {\\n        \\\"co\\\": [\\n          13.0,\\n          6.0,\\n          1.0\\n        ],\\n        \\\"index\\\": 6\\n      },\\n      {\\n        \\\"co\\\": [\\n          11.0,\\n          6.0,\\n          1.0\\n        ],\\n        \\\"index\\\": 7\\n      }\\n    ]\\n  },\\n  \\\"meta\\\": {\\n    \\\"backend\\\": \\\"rust_native\\\",\\n    \\\"certainty\\\": \\\"Exact\\\",\\n    \\\"coordinate_space\\\": \\\"World\\\",\\n    \\\"frame\\\": 1.0,\\n    \\\"method\\\": \\\"exact_vertices_paginated\\\",\\n    \\\"object_id\\\": 6,\\n    \\\"precision\\\": \\\"F64\\\",\\n    \\\"representation\\\": \\\"Evaluated\\\",\\n    \\\"scene_revision\\\": 3,\\n    \\\"tolerance\\\": 0.0,\\n    \\\"units\\\": \\\"Meters\\\"\\n  }\\n}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"data\":{\"limit\":64,\"next_offset\":null,\"offset\":0,\"total\":8,\"vertices\":[{\"co\":[11.0,4.0,-1.0],\"index\":0},{\"co\":[13.0,4.0,-1.0],\"index\":1},{\"co\":[13.0,6.0,-1.0],\"index\":2},{\"co\":[11.0,6.0,-1.0],\"index\":3},{\"co\":[11.0,4.0,1.0],\"index\":4},{\"co\":[13.0,4.0,1.0],\"index\":5},{\"co\":[13.0,6.0,1.0],\"index\":6},{\"co\":[11.0,6.0,1.0],\"index\":7}]},\"meta\":{\"backend\":\"rust_native\",\"certainty\":\"Exact\",\"coordinate_space\":\"World\",\"frame\":1.0,\"method\":\"exact_vertices_paginated\",\"object_id\":6,\"precision\":\"F64\",\"representation\":\"Evaluated\",\"scene_revision\":3,\"tolerance\":0.0,\"units\":\"Meters\"}}}}\n"
+      }
+    },
+    "previous": null,
+    "ok": true
+  },
+  "ok": true
+}

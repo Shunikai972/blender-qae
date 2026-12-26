@@ -81,9 +81,8 @@
     "world": 2
   },
   "statuses": {
-    "UNTESTED": 2174,
-    "PARTIAL": 15,
-    "CONTEXT_REQUIRED": 1
+    "UNTESTED": 2165,
+    "PARTIAL": 25
   },
   "operators": [
     {
@@ -2161,9 +2160,35 @@
     {
       "id": "constraint.copy",
       "module": "constraint",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "historical_description": "IMPLEMENTED",
-      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2."
+      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
+      "proof": {
+        "report": "mapping/codex_w2_r11_persistent_constraints_mcp_parity_report.json",
+        "report_sha256": "0ea03983da8b31c9aae4d850b6a4f16e530e64763f149f4b3d45a1981b3e6fb1",
+        "native_binary_sha256": "864f00c1877f584a45a28874cda3d2d89c9e105d8851b0de92b7cbe9f319a728",
+        "case_ids": [
+          "copy"
+        ],
+        "statuses": [
+          "NUMERICAL_MATCH"
+        ],
+        "declared_route_verified": true
+      },
+      "limitations": "Canonical explicit OBJECT WORLD COPY_LOCATION stack only; actual ordered records and settings, target, stable identity, raw/evaluated transform, native Scene transaction. No pose/other constraint kinds or broad object editor/UI claim.",
+      "next_action": "Revalidate scoped persistent Scene lifecycle and expand context only with actual reference.",
+      "proof_R10": {
+        "report": "mapping/codex_w2_persistent_constraints_mcp_parity_report.json",
+        "report_sha256": "cb035bd0bdaeda2372755e02a26ef807ebfb7170281b450fb3cc32bf1f4ffce9",
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0",
+        "case_ids": [
+          "copy"
+        ],
+        "statuses": [
+          "NUMERICAL_MATCH"
+        ],
+        "declared_route_verified": true
+      }
     },
     {
       "id": "constraint.copy_to_selected",
@@ -2175,9 +2200,35 @@
     {
       "id": "constraint.delete",
       "module": "constraint",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "historical_description": "IMPLEMENTED",
-      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2."
+      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
+      "proof": {
+        "report": "mapping/codex_w2_r11_persistent_constraints_mcp_parity_report.json",
+        "report_sha256": "0ea03983da8b31c9aae4d850b6a4f16e530e64763f149f4b3d45a1981b3e6fb1",
+        "native_binary_sha256": "864f00c1877f584a45a28874cda3d2d89c9e105d8851b0de92b7cbe9f319a728",
+        "case_ids": [
+          "delete"
+        ],
+        "statuses": [
+          "NUMERICAL_MATCH"
+        ],
+        "declared_route_verified": true
+      },
+      "limitations": "Canonical explicit OBJECT WORLD COPY_LOCATION stack only; actual ordered records and settings, target, stable identity, raw/evaluated transform, native Scene transaction. No pose/other constraint kinds or broad object editor/UI claim.",
+      "next_action": "Revalidate scoped persistent Scene lifecycle and expand context only with actual reference.",
+      "proof_R10": {
+        "report": "mapping/codex_w2_persistent_constraints_mcp_parity_report.json",
+        "report_sha256": "cb035bd0bdaeda2372755e02a26ef807ebfb7170281b450fb3cc32bf1f4ffce9",
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0",
+        "case_ids": [
+          "delete"
+        ],
+        "statuses": [
+          "NUMERICAL_MATCH"
+        ],
+        "declared_route_verified": true
+      }
     },
     {
       "id": "constraint.disable_keep_transform",
@@ -2203,23 +2254,117 @@
     {
       "id": "constraint.move_down",
       "module": "constraint",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "historical_description": "IMPLEMENTED",
-      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2."
+      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
+      "proof": {
+        "report": "mapping/codex_w2_r11_persistent_constraints_mcp_parity_report.json",
+        "report_sha256": "0ea03983da8b31c9aae4d850b6a4f16e530e64763f149f4b3d45a1981b3e6fb1",
+        "native_binary_sha256": "864f00c1877f584a45a28874cda3d2d89c9e105d8851b0de92b7cbe9f319a728",
+        "case_ids": [
+          "move_down",
+          "move_down_boundary"
+        ],
+        "statuses": [
+          "NUMERICAL_MATCH",
+          "NUMERICAL_MATCH"
+        ],
+        "declared_route_verified": true
+      },
+      "limitations": "Canonical explicit OBJECT WORLD COPY_LOCATION stack only; actual ordered records and settings, target, stable identity, raw/evaluated transform, native Scene transaction. No pose/other constraint kinds or broad object editor/UI claim.",
+      "next_action": "Revalidate scoped persistent Scene lifecycle and expand context only with actual reference.",
+      "proof_R10": {
+        "report": "mapping/codex_w2_persistent_constraints_mcp_parity_report.json",
+        "report_sha256": "cb035bd0bdaeda2372755e02a26ef807ebfb7170281b450fb3cc32bf1f4ffce9",
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0",
+        "case_ids": [
+          "move_down",
+          "move_down_boundary"
+        ],
+        "statuses": [
+          "NUMERICAL_MATCH",
+          "NUMERICAL_MATCH"
+        ],
+        "declared_route_verified": true
+      }
     },
     {
       "id": "constraint.move_to_index",
       "module": "constraint",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "historical_description": "IMPLEMENTED",
-      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2."
+      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
+      "proof": {
+        "report": "mapping/codex_w2_r11_persistent_constraints_mcp_parity_report.json",
+        "report_sha256": "0ea03983da8b31c9aae4d850b6a4f16e530e64763f149f4b3d45a1981b3e6fb1",
+        "native_binary_sha256": "864f00c1877f584a45a28874cda3d2d89c9e105d8851b0de92b7cbe9f319a728",
+        "case_ids": [
+          "same_index",
+          "index_zero",
+          "index_oob"
+        ],
+        "statuses": [
+          "NUMERICAL_MATCH",
+          "NUMERICAL_MATCH",
+          "NUMERICAL_MATCH"
+        ],
+        "declared_route_verified": true
+      },
+      "limitations": "Canonical explicit OBJECT WORLD COPY_LOCATION stack only; actual ordered records and settings, target, stable identity, raw/evaluated transform, native Scene transaction. No pose/other constraint kinds or broad object editor/UI claim.",
+      "next_action": "Revalidate scoped persistent Scene lifecycle and expand context only with actual reference.",
+      "proof_R10": {
+        "report": "mapping/codex_w2_persistent_constraints_mcp_parity_report.json",
+        "report_sha256": "cb035bd0bdaeda2372755e02a26ef807ebfb7170281b450fb3cc32bf1f4ffce9",
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0",
+        "case_ids": [
+          "same_index",
+          "index_zero",
+          "index_oob"
+        ],
+        "statuses": [
+          "NUMERICAL_MATCH",
+          "NUMERICAL_MATCH",
+          "NUMERICAL_MATCH"
+        ],
+        "declared_route_verified": true
+      }
     },
     {
       "id": "constraint.move_up",
       "module": "constraint",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "historical_description": "IMPLEMENTED",
-      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2."
+      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
+      "proof": {
+        "report": "mapping/codex_w2_r11_persistent_constraints_mcp_parity_report.json",
+        "report_sha256": "0ea03983da8b31c9aae4d850b6a4f16e530e64763f149f4b3d45a1981b3e6fb1",
+        "native_binary_sha256": "864f00c1877f584a45a28874cda3d2d89c9e105d8851b0de92b7cbe9f319a728",
+        "case_ids": [
+          "move_up",
+          "move_up_boundary"
+        ],
+        "statuses": [
+          "NUMERICAL_MATCH",
+          "NUMERICAL_MATCH"
+        ],
+        "declared_route_verified": true
+      },
+      "limitations": "Canonical explicit OBJECT WORLD COPY_LOCATION stack only; actual ordered records and settings, target, stable identity, raw/evaluated transform, native Scene transaction. No pose/other constraint kinds or broad object editor/UI claim.",
+      "next_action": "Revalidate scoped persistent Scene lifecycle and expand context only with actual reference.",
+      "proof_R10": {
+        "report": "mapping/codex_w2_persistent_constraints_mcp_parity_report.json",
+        "report_sha256": "cb035bd0bdaeda2372755e02a26ef807ebfb7170281b450fb3cc32bf1f4ffce9",
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0",
+        "case_ids": [
+          "move_up",
+          "move_up_boundary"
+        ],
+        "statuses": [
+          "NUMERICAL_MATCH",
+          "NUMERICAL_MATCH"
+        ],
+        "declared_route_verified": true
+      }
     },
     {
       "id": "constraint.normalize_target_weights",
@@ -4302,11 +4447,11 @@
       "certainty": "Actual whole POLY stroke duplicate operation on native explicit drawing store compared to Blender; no unsupported selection/context parity claims.",
       "proof": {
         "report": "mapping/codex_w2_gp_parity_report.json",
-        "report_sha256": "90552a697c7e50a035ad5e1c686d9a4fe9ddadf704487d24c82b628a1f136ff2",
+        "report_sha256": "1891fd1fcfb352f14d11d6e9d23b21636d144353a5e176d56b353f949f6f1f9d",
         "case_ids": [
           "duplicate_only"
         ],
-        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894"
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0"
       },
       "finding": "FORMER_EMPTY_SELECTION_COPIED_ALL_AND_NO_SELECTION_UPDATE",
       "detail": "R5 routes explicit frame context, clone selected strokes preserving attrs, deselect originals and select copies. No-op preserves history."
@@ -5063,9 +5208,38 @@
     {
       "id": "image.open",
       "module": "image",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "historical_description": "IMPLEMENTED",
-      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2."
+      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
+      "proof": {
+        "report": "mapping/codex_w2_postroute_image_media_parity_report.json",
+        "report_sha256": "44d45e68b233b9e8116882cdf1a3f9ac86ae2e2f94b476d9b9ccacba42e8068f",
+        "case_ids": [
+          "single_open"
+        ],
+        "statuses": [
+          "EXACT_MATCH"
+        ],
+        "native_binary_sha256": "7009619239629e9f0b095bbc6a14404da3fffca68de9942325f577b164e264e4",
+        "declared_route_verified": true,
+        "description_status": "IMPLEMENTED",
+        "audit": "mapping/codex_w2_postroute_live_operator_audit.json"
+      },
+      "finding": "Authenticated editor pixel/identity comparison from a synthetic PNG via actual operator.execute.",
+      "limitations": "Standalone workspace PNG RGB/RGBA8 non-interlaced, session file references, Wave142 canonical pixels. No color-managed rendering, sequences, UDIM, linked users, packing or arbitrary file format claim.",
+      "next_action": "Exercise larger multi-image cases and linked users in explicit editor contexts.",
+      "proof_R11": {
+        "report": "mapping/codex_w2_r11_image_media_parity_report.json",
+        "report_sha256": "eba199d2b915ac040ecb2470628c078ae61819f23aa86f908d2a82ce3dd6ce49",
+        "native_binary_sha256": "864f00c1877f584a45a28874cda3d2d89c9e105d8851b0de92b7cbe9f319a728",
+        "case_ids": [
+          "single_open"
+        ],
+        "statuses": [
+          "EXACT_MATCH"
+        ],
+        "declared_route_verified": true
+      }
     },
     {
       "id": "image.pack",
@@ -5754,11 +5928,11 @@
       "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
       "proof": {
         "report": "mapping/codex_w2_checked_geom_mcp_parity_report.json",
-        "report_sha256": "b48d61559753a27ae119d2fa6196b8c7feba974ad56bbb9fe6e2ef815f770342",
+        "report_sha256": "f9dbd5684590e3551adc61d2ebd21dd2eb182771abb14993f85a28db1f911e4f",
         "case_ids": [
           "bisect"
         ],
-        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894"
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0"
       },
       "certainty": "Actual bpy numeric mesh/transform operator, source topology/positions/selected vertex and edge coordinates compared, native explicit edit selection and atomic generation.",
       "detail": "Former generic/fake result replaced by explicit checked A1 mesh preview, no mouse projection."
@@ -6230,11 +6404,11 @@
       "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
       "proof": {
         "report": "mapping/codex_w2_checked_geom_mcp_parity_report.json",
-        "report_sha256": "b48d61559753a27ae119d2fa6196b8c7feba974ad56bbb9fe6e2ef815f770342",
+        "report_sha256": "f9dbd5684590e3551adc61d2ebd21dd2eb182771abb14993f85a28db1f911e4f",
         "case_ids": [
           "loopcut"
         ],
-        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894"
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0"
       },
       "certainty": "Actual bpy numeric mesh/transform operator, source topology/positions/selected vertex and edge coordinates compared, native explicit edit selection and atomic generation.",
       "detail": "Former generic/fake result replaced by explicit checked A1 mesh preview, no mouse projection."
@@ -6247,11 +6421,11 @@
       "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
       "proof": {
         "report": "mapping/codex_w2_checked_geom_mcp_parity_report.json",
-        "report_sha256": "b48d61559753a27ae119d2fa6196b8c7feba974ad56bbb9fe6e2ef815f770342",
+        "report_sha256": "f9dbd5684590e3551adc61d2ebd21dd2eb182771abb14993f85a28db1f911e4f",
         "case_ids": [
           "loopcut_slide"
         ],
-        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894"
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0"
       },
       "certainty": "Actual bpy numeric mesh/transform operator, source topology/positions/selected vertex and edge coordinates compared, native explicit edit selection and atomic generation.",
       "detail": "Former generic/fake result replaced by explicit checked A1 mesh preview, no mouse projection. Only loopcut macro with explicit zero slide; nonzero mouse/rail macro unknown."
@@ -8085,7 +8259,7 @@
       "detail": "Current dispatch returns node_count only; historical wave97 test asserts count, not actual node selection. Requires selected flags for active node tree and undo.",
       "proof": {
         "report": "mapping/codex_w2_selection_parity_report.json",
-        "report_sha256": "02ee5f2d67de301ab6f5badb75cfcec05c79812057c5cdd0fa8728cc4cd304c2",
+        "report_sha256": "d6a97979e136d930f9f12fe2f620cb4c2454faade13c90bdde98f426f18fca9e",
         "case_ids": [
           "node_select",
           "node_deselect",
@@ -8094,7 +8268,7 @@
           "node_toggle_empty",
           "node_noop"
         ],
-        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894"
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0"
       }
     },
     {
@@ -8359,11 +8533,27 @@
     {
       "id": "object.constraint_add",
       "module": "object",
-      "status": "CONTEXT_REQUIRED",
+      "status": "PARTIAL",
       "historical_description": "IMPLEMENTED",
       "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
-      "finding": "Historical direct MCP alias was a one-shot transform change, not the persistent object constraint datablock Blender creates; now explicit fail-closed and audit UNSUPPORTED. Actual Blender creates target=None COPY_LOCATION stack entry with unchanged world matrix.",
+      "finding": "R11 canonical WORLD COPY_LOCATION label and successful creation verified on the same live binary. Base transform unchanged, no legacy one-shot alias.",
       "proof": {
+        "report": "mapping/codex_w2_r11_persistent_constraints_mcp_parity_report.json",
+        "report_sha256": "0ea03983da8b31c9aae4d850b6a4f16e530e64763f149f4b3d45a1981b3e6fb1",
+        "native_binary_sha256": "864f00c1877f584a45a28874cda3d2d89c9e105d8851b0de92b7cbe9f319a728",
+        "case_ids": [
+          "add_default",
+          "add_second"
+        ],
+        "statuses": [
+          "NUMERICAL_MATCH",
+          "NUMERICAL_MATCH"
+        ],
+        "declared_route_verified": true
+      },
+      "next_action": "Test other persistent types only after canonical Scene support.",
+      "limitations": "Canonical explicit OBJECT WORLD COPY_LOCATION stack only; actual ordered records and settings, target, stable identity, raw/evaluated transform, native Scene transaction. No pose/other constraint kinds or broad object editor/UI claim.",
+      "prior_fail_closed_proof_R9": {
         "report": "mapping/codex_w2_copy_limits_r9_mcp_parity_report.json",
         "report_sha256": "376dfef0f87d63f0542480f173b8795693d9861ed82316bea01015b9574ea6d3",
         "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894",
@@ -8371,15 +8561,53 @@
         "status": "FAIL_CLOSED_GAP",
         "declared_route_verified": false
       },
-      "next_action": "A2 canonical Scene ObjectConstraintRecord ordered COPY_LOCATION stack, stable ConstraintId, dependency graph evaluation and mutation APIs with A6 operator MCP actual tests; then controlled promotion, no side table.",
-      "limitations": "Native rejection safety/truthfulness proof only, not a Blender operation match."
+      "proof_R10": {
+        "report": "mapping/codex_w2_persistent_constraints_mcp_parity_report.json",
+        "report_sha256": "cb035bd0bdaeda2372755e02a26ef807ebfb7170281b450fb3cc32bf1f4ffce9",
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0",
+        "case_ids": [
+          "add_default",
+          "add_second"
+        ],
+        "statuses": [
+          "NUMERICAL_MATCH",
+          "NUMERICAL_MATCH"
+        ],
+        "declared_route_verified": false
+      }
     },
     {
       "id": "object.constraint_add_with_targets",
       "module": "object",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "historical_description": "IMPLEMENTED",
-      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2."
+      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
+      "proof": {
+        "report": "mapping/codex_w2_r11_persistent_constraints_mcp_parity_report.json",
+        "report_sha256": "0ea03983da8b31c9aae4d850b6a4f16e530e64763f149f4b3d45a1981b3e6fb1",
+        "native_binary_sha256": "864f00c1877f584a45a28874cda3d2d89c9e105d8851b0de92b7cbe9f319a728",
+        "case_ids": [
+          "with_targets"
+        ],
+        "statuses": [
+          "NUMERICAL_MATCH"
+        ],
+        "declared_route_verified": true
+      },
+      "limitations": "Canonical explicit OBJECT WORLD COPY_LOCATION stack only; actual ordered records and settings, target, stable identity, raw/evaluated transform, native Scene transaction. No pose/other constraint kinds or broad object editor/UI claim.",
+      "next_action": "Revalidate scoped persistent Scene lifecycle and expand context only with actual reference.",
+      "proof_R10": {
+        "report": "mapping/codex_w2_persistent_constraints_mcp_parity_report.json",
+        "report_sha256": "cb035bd0bdaeda2372755e02a26ef807ebfb7170281b450fb3cc32bf1f4ffce9",
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0",
+        "case_ids": [
+          "with_targets"
+        ],
+        "statuses": [
+          "NUMERICAL_MATCH"
+        ],
+        "declared_route_verified": true
+      }
     },
     {
       "id": "object.constraints_clear",
@@ -8461,9 +8689,35 @@
     {
       "id": "object.delete",
       "module": "object",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "historical_description": "IMPLEMENTED",
-      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2."
+      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
+      "proof": {
+        "report": "mapping/codex_w2_r11_persistent_constraints_mcp_parity_report.json",
+        "report_sha256": "0ea03983da8b31c9aae4d850b6a4f16e530e64763f149f4b3d45a1981b3e6fb1",
+        "native_binary_sha256": "864f00c1877f584a45a28874cda3d2d89c9e105d8851b0de92b7cbe9f319a728",
+        "case_ids": [
+          "delete_target"
+        ],
+        "statuses": [
+          "NUMERICAL_MATCH"
+        ],
+        "declared_route_verified": true
+      },
+      "limitations": "Canonical explicit OBJECT WORLD COPY_LOCATION stack only; actual ordered records and settings, target, stable identity, raw/evaluated transform, native Scene transaction. No pose/other constraint kinds or broad object editor/UI claim.",
+      "next_action": "Revalidate scoped persistent Scene lifecycle and expand context only with actual reference.",
+      "proof_R10": {
+        "report": "mapping/codex_w2_persistent_constraints_mcp_parity_report.json",
+        "report_sha256": "cb035bd0bdaeda2372755e02a26ef807ebfb7170281b450fb3cc32bf1f4ffce9",
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0",
+        "case_ids": [
+          "delete_target"
+        ],
+        "statuses": [
+          "NUMERICAL_MATCH"
+        ],
+        "declared_route_verified": true
+      }
     },
     {
       "id": "object.delete_fix_to_camera_keys",
@@ -8475,9 +8729,35 @@
     {
       "id": "object.duplicate",
       "module": "object",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "historical_description": "IMPLEMENTED",
-      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2."
+      "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
+      "proof": {
+        "report": "mapping/codex_w2_r11_persistent_constraints_mcp_parity_report.json",
+        "report_sha256": "0ea03983da8b31c9aae4d850b6a4f16e530e64763f149f4b3d45a1981b3e6fb1",
+        "native_binary_sha256": "864f00c1877f584a45a28874cda3d2d89c9e105d8851b0de92b7cbe9f319a728",
+        "case_ids": [
+          "duplicate_owner"
+        ],
+        "statuses": [
+          "NUMERICAL_MATCH"
+        ],
+        "declared_route_verified": true
+      },
+      "limitations": "Canonical explicit OBJECT WORLD COPY_LOCATION stack only; actual ordered records and settings, target, stable identity, raw/evaluated transform, native Scene transaction. No pose/other constraint kinds or broad object editor/UI claim.",
+      "next_action": "Revalidate scoped persistent Scene lifecycle and expand context only with actual reference.",
+      "proof_R10": {
+        "report": "mapping/codex_w2_persistent_constraints_mcp_parity_report.json",
+        "report_sha256": "cb035bd0bdaeda2372755e02a26ef807ebfb7170281b450fb3cc32bf1f4ffce9",
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0",
+        "case_ids": [
+          "duplicate_owner"
+        ],
+        "statuses": [
+          "NUMERICAL_MATCH"
+        ],
+        "declared_route_verified": true
+      }
     },
     {
       "id": "object.duplicate_move",
@@ -8663,13 +8943,13 @@
       "certainty": "Proven exact explicit-context mutations and native undo/reply status; untested UI contexts remain.",
       "proof": {
         "report": "mapping/codex_w2_selection_parity_report.json",
-        "report_sha256": "02ee5f2d67de301ab6f5badb75cfcec05c79812057c5cdd0fa8728cc4cd304c2",
+        "report_sha256": "d6a97979e136d930f9f12fe2f620cb4c2454faade13c90bdde98f426f18fca9e",
         "case_ids": [
           "reveal_select",
           "reveal_without_select",
           "reveal_no_hidden"
         ],
-        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894"
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0"
       }
     },
     {
@@ -8688,13 +8968,13 @@
       "detail": "Current dispatch obtains object and returns requested hidden flag without updating actual hidden state. Verify selected/unselected visibility and undo against Blender.",
       "proof": {
         "report": "mapping/codex_w2_selection_parity_report.json",
-        "report_sha256": "02ee5f2d67de301ab6f5badb75cfcec05c79812057c5cdd0fa8728cc4cd304c2",
+        "report_sha256": "d6a97979e136d930f9f12fe2f620cb4c2454faade13c90bdde98f426f18fca9e",
         "case_ids": [
           "hide_selected",
           "hide_unselected",
           "hide_no_selection"
         ],
-        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894"
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0"
       }
     },
     {
@@ -9371,7 +9651,7 @@
       "detail": "Current dispatch returns object_count; does not mutate object selection. Verify selected IDs under SELECT/DESELECT/INVERT/TOGGLE and hidden/active handling.",
       "proof": {
         "report": "mapping/codex_w2_selection_parity_report.json",
-        "report_sha256": "02ee5f2d67de301ab6f5badb75cfcec05c79812057c5cdd0fa8728cc4cd304c2",
+        "report_sha256": "d6a97979e136d930f9f12fe2f620cb4c2454faade13c90bdde98f426f18fca9e",
         "case_ids": [
           "object_select",
           "object_deselect",
@@ -9381,7 +9661,7 @@
           "object_cancel_already_selected",
           "object_no_visible"
         ],
-        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894"
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0"
       }
     },
     {
@@ -12444,13 +12724,13 @@
       "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
       "proof": {
         "report": "mapping/codex_w2_checked_geom_mcp_parity_report.json",
-        "report_sha256": "b48d61559753a27ae119d2fa6196b8c7feba974ad56bbb9fe6e2ef815f770342",
+        "report_sha256": "f9dbd5684590e3551adc61d2ebd21dd2eb182771abb14993f85a28db1f911e4f",
         "case_ids": [
           "resolution4",
           "resolution8",
           "resolution12"
         ],
-        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894"
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0"
       },
       "certainty": "Actual Blender constant detail and independent checked native schedule real closed manifold/area/edge/sampled deviation QUALITY only (non-identical triangle counts).",
       "detail": "Former voxel/no-op route replaced by explicit constant-detail native context. No PBVH identity."
@@ -12463,13 +12743,13 @@
       "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
       "proof": {
         "report": "mapping/codex_w2_checked_geom_mcp_parity_report.json",
-        "report_sha256": "b48d61559753a27ae119d2fa6196b8c7feba974ad56bbb9fe6e2ef815f770342",
+        "report_sha256": "f9dbd5684590e3551adc61d2ebd21dd2eb182771abb14993f85a28db1f911e4f",
         "case_ids": [
           "resolution4",
           "resolution8",
           "resolution12"
         ],
-        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894"
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0"
       },
       "certainty": "Actual Blender mode entry/exit status or Dyntopo enable in fixture, native unique active object context, mode gate true; geometry proof separately measured, no general transition or PBVH identity.",
       "detail": "Former global bool/fake singleton POINT attribute replaced by actual object-scoped native context. Scene data state remains separate from interactive viewport."
@@ -12573,7 +12853,7 @@
       "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
       "proof": {
         "report": "mapping/codex_w2_checked_geom_mcp_parity_report.json",
-        "report_sha256": "b48d61559753a27ae119d2fa6196b8c7feba974ad56bbb9fe6e2ef815f770342",
+        "report_sha256": "f9dbd5684590e3551adc61d2ebd21dd2eb182771abb14993f85a28db1f911e4f",
         "case_ids": [
           "SMOOTH",
           "SMOOTH_hidden",
@@ -12588,7 +12868,7 @@
           "CONTRAST_DECREASE",
           "CONTRAST_DECREASE_hidden"
         ],
-        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894"
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0"
       },
       "certainty": "Actual 12 Blender mask_filter cases, numerical threshold and real native mask/hide arrays, transaction undo/redo.",
       "detail": "Former constant .5 result replaced by A1 checked mesh filter with real authored mask and hidden domains."
@@ -12664,7 +12944,7 @@
       "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
       "proof": {
         "report": "mapping/codex_w2_checked_geom_mcp_parity_report.json",
-        "report_sha256": "b48d61559753a27ae119d2fa6196b8c7feba974ad56bbb9fe6e2ef815f770342",
+        "report_sha256": "f9dbd5684590e3551adc61d2ebd21dd2eb182771abb14993f85a28db1f911e4f",
         "case_ids": [
           "SMOOTH",
           "SMOOTH_hidden",
@@ -12682,7 +12962,7 @@
           "resolution8",
           "resolution12"
         ],
-        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894"
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0"
       },
       "certainty": "Actual Blender mode entry/exit status or Dyntopo enable in fixture, native unique active object context, mode gate true; geometry proof separately measured, no general transition or PBVH identity.",
       "detail": "Former global bool/fake singleton POINT attribute replaced by actual object-scoped native context. Scene data state remains separate from interactive viewport."
@@ -13137,7 +13417,7 @@
       "detail": "Current dispatch returns strip_count/cuts only. Correct with true sequence + handle selection flags and compare RNA actions.",
       "proof": {
         "report": "mapping/codex_w2_operators_parity_report.json",
-        "report_sha256": "a6e7a7d97e0a3023ddd440bc76d0dc450c6fd33937e5314b8c6a60320b523a9f",
+        "report_sha256": "d4c1bd4706d5436350facad5bf6f6d5257eb7172eec591f9b29151239d543613",
         "case_ids": [
           "select_all_select",
           "select_all_deselect",
@@ -13145,7 +13425,7 @@
           "select_all_toggle",
           "select_all_toggle_empty"
         ],
-        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894"
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0"
       }
     },
     {
@@ -13968,14 +14248,14 @@
       "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
       "proof": {
         "report": "mapping/codex_w2_checked_geom_mcp_parity_report.json",
-        "report_sha256": "b48d61559753a27ae119d2fa6196b8c7feba974ad56bbb9fe6e2ef815f770342",
+        "report_sha256": "f9dbd5684590e3551adc61d2ebd21dd2eb182771abb14993f85a28db1f911e4f",
         "case_ids": [
           "edge_slide_positive",
           "edge_slide_negative",
           "edge_slide_even",
           "edge_slide_even_flipped"
         ],
-        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894"
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0"
       },
       "certainty": "Actual bpy numeric mesh/transform operator, source topology/positions/selected vertex and edge coordinates compared, native explicit edit selection and atomic generation.",
       "detail": "Former generic/fake result replaced by explicit checked A1 mesh preview, no mouse projection."
@@ -14107,14 +14387,21 @@
       "planned_gate": "Source poll/exec, initial and final actual scene/editor state, RNA defaults, error and undo; compare to Blender 5.2.2.",
       "proof": {
         "report": "mapping/codex_w2_checked_geom_mcp_parity_report.json",
-        "report_sha256": "b48d61559753a27ae119d2fa6196b8c7feba974ad56bbb9fe6e2ef815f770342",
+        "report_sha256": "f9dbd5684590e3551adc61d2ebd21dd2eb182771abb14993f85a28db1f911e4f",
         "case_ids": [
           "vert_slide"
         ],
-        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894"
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0"
       },
       "certainty": "Actual bpy numeric mesh/transform operator, source topology/positions/selected vertex and edge coordinates compared, native explicit edit selection and atomic generation.",
-      "detail": "Former generic/fake result replaced by explicit checked A1 mesh preview, no mouse projection. Explicit positive-first rails adapter maps to A1 legacy positive-second kernel, factor [0,1] only. Negative/unproven even/flip refused."
+      "detail": "Dual-rail legacy subset restricted to [0,1] proportional. Explicit single destination [endpoint,null] with active vertex additionally supports signed, extrapolated, even and flipped values. No picking, snapping, mirror, UV correction or shape keys.",
+      "single_destination_proof": {
+        "report": "mapping/codex_w2_mcp_vertex_slide_report.json",
+        "sha256": "4259f0f7e93117d063249e4e6daef85bc2a1be89c49dfd01e24a5905ad08a03c",
+        "EXACT_MATCH": 4,
+        "NUMERICAL_MATCH": 4,
+        "rc": 0
+      }
     },
     {
       "id": "transform.vertex_random",

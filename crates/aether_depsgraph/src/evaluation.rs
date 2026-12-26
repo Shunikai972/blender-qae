@@ -64,21 +64,24 @@ impl<K: Ord+Clone+Send+Sync, V: Send+Sync> EvaluationGraph<K,V> {
         self.values.retain(|k,_|self.dependencies.contains_key(k));
         self.versions.retain(|k,_|self.dependencies.contains_key(k));
         self.dirty.retain(|k|self.dependencies.contains_key(k));
-        for k in &changed { self.invalidate(k); }
+        self.invalidate_many(changed);
         Ok(())
     }
     pub fn invalidate(&mut self, root:&K)->usize {
-        if !self.dependencies.contains_key(root) {return 0}
-        let mut queue=VecDeque::from([root.clone()]);
+        self.invalidate_many(vec![root.clone()])
+    }
+    fn invalidate_many(&mut self, roots:Vec<K>)->usize {
+        let mut queue=VecDeque::from(roots);
         let mut seen=BTreeSet::new();
         let mut n=0;
         while let Some(k)=queue.pop_front() {
-            if !seen.insert(k.clone()) {continue}
+            if !self.dependencies.contains_key(&k) || !seen.insert(k.clone()) {continue}
             if self.dirty.insert(k.clone()) { n+=1; }
             queue.extend(self.reverse[&k].iter().cloned());
         }
         n
     }
+    pub fn levels(&self) -> &[Vec<K>] { &self.levels }
     pub fn dirty(&self)->&BTreeSet<K> { &self.dirty }
     /// Latest successfully evaluated value (even while dirty); caller may retain it after
     /// reevaluation or deletion. A failed evaluation never invalidates existing snapshots.
@@ -88,15 +91,35 @@ impl<K: Ord+Clone+Send+Sync, V: Send+Sync> EvaluationGraph<K,V> {
     /// most workers callbacks concurrently, and publishes ALL staged results only on success.
     pub fn evaluate<F>(&mut self, workers:usize, f:F)->Result<Vec<K>,AetherError>
     where F: Fn(&K,&BTreeMap<K,Arc<V>>)->Result<V,AetherError> + Sync {
+        self.evaluate_subset(workers,None,f)
+    }
+    /// Evaluate only dirty ancestors of the requested outputs, including the outputs.
+    /// Other branches keep both their last snapshot and their pending invalidations.
+    pub fn evaluate_targets<F>(&mut self, targets:&[K], workers:usize, f:F)->Result<Vec<K>,AetherError>
+    where F: Fn(&K,&BTreeMap<K,Arc<V>>)->Result<V,AetherError> + Sync {
+        let mut pending=targets.to_vec();
+        let mut needed=BTreeSet::new();
+        while let Some(k)=pending.pop() {
+            let deps=self.dependencies.get(&k).ok_or_else(||invalid("Unknown output"))?;
+            if self.dirty.contains(&k) && needed.insert(k) {
+                pending.extend(deps.iter().cloned());
+            }
+        }
+        self.evaluate_subset(workers,Some(needed),f)
+    }
+    fn evaluate_subset<F>(&mut self,workers:usize,subset:Option<BTreeSet<K>>,f:F)->Result<Vec<K>,AetherError>
+    where F: Fn(&K,&BTreeMap<K,Arc<V>>)->Result<V,AetherError> + Sync {
         if workers==0 || workers>256 {return Err(invalid("Evaluation worker count must be 1..=256"))}
-        let mut staged=self.values.clone();
+        let requested=subset.as_ref().unwrap_or(&self.dirty);
+        if requested.is_empty() {return Ok(Vec::new())}
+        let mut staged=BTreeMap::new();
         let mut done=Vec::new();
         for level in &self.levels {
-            let active:Vec<&K> = level.iter().filter(|k|self.dirty.contains(*k)).collect();
+            let active:Vec<&K> = level.iter().filter(|k|requested.contains(*k)).collect();
             for group in active.chunks(workers) {
                 let jobs=group.iter().map(|&k|{
                     let deps=self.dependencies[k].iter().map(|d|
-                        staged.get(d).cloned().map(|v|(d.clone(),v)).ok_or_else(||invalid("Missing evaluated dependency"))
+                        staged.get(d).or_else(||self.values.get(d)).cloned().map(|v|(d.clone(),v)).ok_or_else(||invalid("Missing evaluated dependency"))
                     ).collect::<Result<BTreeMap<_,_>,_>>()?;
                     Ok((k,deps))
                 }).collect::<Result<Vec<_>,AetherError>>()?;
@@ -122,7 +145,7 @@ impl<K: Ord+Clone+Send+Sync, V: Send+Sync> EvaluationGraph<K,V> {
         for k in &done {
             if self.versions.get(k)==Some(&u64::MAX) {return Err(invalid("Evaluation version exhausted"))}
         }
-        self.values=staged;
+        self.values.extend(staged);
         for k in &done {
             self.dirty.remove(k);
             *self.versions.entry(k.clone()).or_default()+=1;
@@ -166,4 +189,42 @@ mod tests {
         // Both workers have to arrive before either may return.
         g.evaluate(2,|k,_|{barrier.wait(); Ok(*k)}).unwrap();
     }
+    #[test] fn rejects_self_loop_missing_edge_and_deep_cycle() {
+        let mut g=EvaluationGraph::<u8,i32>::default();
+        let base=BTreeMap::from([(1,BTreeSet::new()),(2,BTreeSet::from([1])),(3,BTreeSet::from([2]))]);
+        g.replace_topology(base.clone()).unwrap();
+        g.evaluate(2,|k,_|Ok(i32::from(*k))).unwrap();
+        // Self-loop rejected, committed state untouched.
+        let mut self_loop=base.clone();
+        self_loop.get_mut(&1).unwrap().insert(1);
+        assert!(g.replace_topology(self_loop).is_err());
+        // Missing dependency rejected.
+        let mut missing=base.clone();
+        missing.get_mut(&3).unwrap().insert(99);
+        assert!(g.replace_topology(missing).is_err());
+        // Deep 3-cycle rejected.
+        let mut cyc=base;
+        cyc.get_mut(&1).unwrap().insert(3);
+        assert!(g.replace_topology(cyc).is_err());
+        assert_eq!(g.levels().len(),3);
+        assert_eq!(**g.get(&3).unwrap(),3);
+    }
+}
+
+#[test]
+fn codex_lazy_atomic_branches() {
+    let mut g=EvaluationGraph::<u8,u8>::default();
+    g.replace_topology([(0,[].into()),(1,[0].into()),(2,[0].into())].into()).unwrap();
+    assert_eq!(g.evaluate_targets(&[1],1,|k,_|Ok(*k)).unwrap(),[0,1]);
+    assert!(g.dirty().contains(&2));
+    assert_eq!(g.evaluate_targets(&[2],1,|_,d|Ok(*d[&0])).unwrap(),[2]);
+    let old=g.get(&0).unwrap().clone();
+    assert_eq!(g.invalidate(&0),3);
+    assert!(g.evaluate_targets(&[1],1,|k,_|if *k==1 {Err(invalid("fail"))} else {Ok(9)}).is_err());
+    assert!(Arc::ptr_eq(&old,g.get(&0).unwrap()));
+    assert_eq!(g.dirty().len(),3);
+    assert!(g.evaluate_targets(&[9],1,|_,_|Ok(1)).is_err());
+    assert_eq!(g.evaluate_targets(&[2],1,|_,_|Ok(9)).unwrap(),[0,2]);
+    assert_eq!(g.dirty(),&[1].into());
+    assert!(g.evaluate_targets(&[2],1,|_,_|panic!()).unwrap().is_empty());
 }

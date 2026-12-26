@@ -1,0 +1,114 @@
+{
+  "wave": 264,
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "passed": 21,
+  "failed": 0,
+  "cases": {
+    "import.vert_count": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "import.face_count": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "import.sorted_verts": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "import.has_uv": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "import.material_slots": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "import.smooth_count": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "import.sorted_colors": {
+      "pass": true,
+      "max_abs_error": 0.0001417313303265777,
+      "tolerance": 0.0002
+    },
+    "import.mtl_red_kd": {
+      "pass": true,
+      "max_abs_error": 2.384185793236071e-08,
+      "tolerance": 0.001
+    },
+    "import.mtl_blue_alpha": {
+      "pass": true,
+      "max_abs_error": 1.1920928910669204e-08,
+      "tolerance": 0.001
+    },
+    "reimport.vert_count": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "reimport.face_count": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "reimport.sorted_verts": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "reimport.has_uv": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "reimport.has_vcol": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "reimport.material_names": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "reimport.face_material_counts": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "reimport.smooth_count": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "reimport.sorted_colors": {
+      "pass": true,
+      "max_abs_error": 0.00014161212103702692,
+      "tolerance": 0.0002
+    },
+    "roundtrip.rust_vs_blender_colors": {
+      "pass": true,
+      "max_abs_error": 1.1920928955078125e-07,
+      "tolerance": 1e-06
+    },
+    "reimport.mtl_red_kd": {
+      "pass": true,
+      "max_abs_error": 2.384185793236071e-08,
+      "tolerance": 0.001
+    },
+    "reimport.mtl_blue_alpha": {
+      "pass": true,
+      "max_abs_error": 1.1920928910669204e-08,
+      "tolerance": 0.001
+    }
+  }
+}

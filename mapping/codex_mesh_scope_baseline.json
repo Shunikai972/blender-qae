@@ -1,0 +1,27 @@
+{
+  "status": "FAIL",
+  "fixture": "codex_scene: Hero 2m cube and Tile 1m cube, Blender frame 11",
+  "scope": "historical direct binary before mesh-local DATA reader",
+  "binary_sha256": "73b463651a445843026ada3c5217116b44d685c08d59cf930105d98c74df287d",
+  "blender": "5.2.2 LTS",
+  "blender_build_hash": "d13f752e3b9c",
+  "input_writer": "AETHER",
+  "expected_hero_vertex_0": [
+    -1.0,
+    -1.0,
+    -1.0
+  ],
+  "actual_hero_vertex_0": [
+    -0.5,
+    -0.5,
+    -0.5
+  ],
+  "max_abs_vertex_error": 0.5,
+  "tolerance": 0,
+  "observations": [
+    "Compressed Blender resave fails Rust vertex equality.",
+    "Separate uncompressed resave fails identically; Blender itself reopens Hero with -1 and Tile with -0.5 at vertex 0.",
+    "Five duplicate original DATA addresses spanned two distinct ME owners in that uncompressed file. Owner-local record lengths: 168 vs 120 bytes, plus 4 pairs of 32-byte blocks."
+  ],
+  "temporary_inputs_retained": false
+}

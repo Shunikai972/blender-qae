@@ -1,0 +1,201 @@
+{
+  "wave": 230,
+  "blender_version": "5.2.2 LTS",
+  "passed": 12,
+  "total": 12,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "tex_linear_repeat",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.583522,
+        0.464439,
+        0.413098
+      ],
+      "blender": [
+        0.583521,
+        0.464439,
+        0.413098
+      ]
+    },
+    {
+      "name": "tex_linear_extend",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.058824,
+        0.921569,
+        0.960784
+      ],
+      "blender": [
+        0.058824,
+        0.921569,
+        0.960784
+      ]
+    },
+    {
+      "name": "tex_linear_clip_edge",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.245114,
+        0.089726,
+        0.149883
+      ],
+      "blender": [
+        0.245114,
+        0.089726,
+        0.149882
+      ]
+    },
+    {
+      "name": "tex_linear_clip_out",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0,
+        0,
+        0
+      ],
+      "blender": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "tex_linear_mirror",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.308416,
+        0.40291,
+        0.683208
+      ],
+      "blender": [
+        0.308416,
+        0.40291,
+        0.683208
+      ]
+    },
+    {
+      "name": "tex_closest_repeat",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.941177,
+        0.117647,
+        0.235294
+      ],
+      "blender": [
+        0.941177,
+        0.117647,
+        0.235294
+      ]
+    },
+    {
+      "name": "tex_closest_mirror",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.098039,
+        0.784314,
+        0.156863
+      ],
+      "blender": [
+        0.098039,
+        0.784314,
+        0.156863
+      ]
+    },
+    {
+      "name": "tex_cubic_repeat",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.461498,
+        0.583041,
+        0.49175
+      ],
+      "blender": [
+        0.461498,
+        0.583041,
+        0.49175
+      ]
+    },
+    {
+      "name": "tex_cubic_extend",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.05913,
+        0.920768,
+        0.960593
+      ],
+      "blender": [
+        0.05913,
+        0.920767,
+        0.960593
+      ]
+    },
+    {
+      "name": "tex_cubic_clip_edge",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.043986,
+        0.276674,
+        0.304634
+      ],
+      "blender": [
+        0.043986,
+        0.276674,
+        0.304634
+      ]
+    },
+    {
+      "name": "tex_cubic_mirror",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.473909,
+        0.498254,
+        0.519262
+      ],
+      "blender": [
+        0.473909,
+        0.498254,
+        0.519262
+      ]
+    },
+    {
+      "name": "tex_srgb_linear",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.051434,
+        0.816479,
+        0.428016
+      ],
+      "blender": [
+        0.051434,
+        0.816479,
+        0.428016
+      ]
+    }
+  ]
+}

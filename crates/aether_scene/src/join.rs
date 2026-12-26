@@ -288,6 +288,12 @@ impl Scene{
             return Err(bad("Material index presence supplied for object outside join selection"))
         }
         if selected.is_empty(){return Ok(())}
+        if !self.object_constraints.is_empty(){
+            self.validate_object_constraints()?;
+            for id in std::iter::once(&target).chain(selected.iter()){
+                if self.has_effective_object_constraints_in_ancestry(*id)?{return Err(bad("Constrained join operand requires evaluated geometry context"))}
+            }
+        }
         // Surviving children of deleted join operands would dangle. Their keep-world
         // unparenting requires persistent parent-inverse handling, not guessed motion.
         if self.objects.values().any(|o|!selected.contains(&o.id)&&o.parent.is_some_and(|id|selected.contains(&id))){
@@ -323,6 +329,8 @@ impl Scene{
             stage.semantics.relations.retain(|r|r.from!=*id&&r.to!=*id);
             stage.memory.geometry_refs.remove(&old.name);
         }
+        stage.unlink_deleted_object_constraints(&selected);
+        stage.validate_object_constraints()?;
         let revision=stage.revision.0+1;
         for o in stage.objects.values_mut().filter(|o|o.mesh_id==active_mesh_id){
             o.source_mesh=joined.clone();o.materials=materials.clone();

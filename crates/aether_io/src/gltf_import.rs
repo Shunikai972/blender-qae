@@ -4,7 +4,7 @@
 //! and PBR `pbrMetallicRoughness` materials.
 
 use aether_core::AetherError;
-use aether_geometry::{Face, Mesh, ShapeKey, UvLayer};
+use aether_geometry::{AttributeValues,CustomAttribute,Face, Mesh, ShapeKey, UvLayer};
 use aether_math::Mat4;
 use serde_json::Value;
 
@@ -15,6 +15,26 @@ pub struct GlbImage {
     pub bytes: Vec<u8>,
 }
 
+#[derive(Debug, Clone, PartialEq)]
+pub struct GlbTextureTransform {
+    pub offset: [f32; 2],
+    pub rotation: f32,
+    pub scale: [f32; 2],
+    pub tex_coord: Option<usize>,
+}
+
+#[derive(Debug, Clone)]
+pub struct GlbPunctualLight {
+    pub name: String,
+    pub kind: String,
+    pub color: [f32; 3],
+    pub intensity: f32,
+    pub range: Option<f32>,
+    pub inner_cone_angle: f32,
+    pub outer_cone_angle: f32,
+    pub world_matrix: Mat4,
+}
+
 #[derive(Debug, Clone)]
 pub struct GlbMaterial {
     pub name: String,
@@ -22,6 +42,13 @@ pub struct GlbMaterial {
     pub metallic: f32,
     pub roughness: f32,
     pub base_color_image_index: Option<usize>,
+    pub emissive_factor: [f32; 3],
+    pub emissive_strength: f32,
+    pub clearcoat_factor: f32,
+    pub clearcoat_roughness_factor: f32,
+    pub transmission_factor: f32,
+    pub ior: f32,
+    pub base_color_tex_transform: Option<GlbTextureTransform>,
 }
 
 #[derive(Debug, Clone)]
@@ -68,6 +95,9 @@ pub struct GlbScene {
     pub images: Vec<GlbImage>,
     pub skins: Vec<GlbSkin>,
     pub animations: Vec<GlbAnimation>,
+    pub lights: Vec<GlbPunctualLight>,
+    pub extensions_used: Vec<String>,
+    pub extensions_required: Vec<String>,
 }
 
 fn accessor_error(msg:&str)->AetherError{AetherError::ParseError(msg.into())}
@@ -118,29 +148,102 @@ fn read_accessor_bytes<'a>(doc: &Value, bin: &'a [u8], acc_idx: usize) -> Result
     Ok((Cow::Owned(data),count,width,ty))
 }
 fn read_float_components(doc:&Value,bin:&[u8],acc_idx:usize,comps:usize,normalized_allowed:bool)->Result<Vec<f32>,AetherError>{
+    read_float_components_mode(doc,bin,acc_idx,comps,normalized_allowed,false)
+}
+fn read_float_components_mode(doc:&Value,bin:&[u8],acc_idx:usize,comps:usize,normalized_allowed:bool,raw_allowed:bool)->Result<Vec<f32>,AetherError>{
     let acc=doc.get("accessors").and_then(|v|v.get(acc_idx)).ok_or_else(||accessor_error("Missing accessor"))?;
     let actual=match acc.get("type").and_then(Value::as_str){Some("SCALAR")=>1,Some("VEC2")=>2,Some("VEC3")=>3,Some("VEC4")=>4,Some("MAT4")=>16,_=>return Err(accessor_error("Unsupported accessor type"))};
     if actual!=comps{return Err(accessor_error("Unexpected accessor cardinality"));}
     let (b,count,stride,ty)=read_accessor_bytes(doc,bin,acc_idx)?;
-    let norm=acc.get("normalized").and_then(Value::as_bool).unwrap_or(false);
-    let sz=match ty{5126=>4,5120|5121 if norm&&normalized_allowed=>1,5122|5123 if norm&&normalized_allowed=>2,_=>return Err(accessor_error("Expected floating or normalized integer accessor"))};
+    let norm=match acc.get("normalized") {
+        None => false,
+        Some(Value::Bool(v)) => *v,
+        _ => return Err(accessor_error("Expected boolean normalized accessor flag")),
+    };
+    let allowed=(norm&&normalized_allowed)||(!norm&&raw_allowed);
+    let sz=match ty{5126 if !norm=>4,5120|5121 if allowed=>1,5122|5123 if allowed=>2,_=>return Err(accessor_error("Expected supported floating or integer accessor"))};
     let mut out=Vec::with_capacity(count*comps);
     for i in 0..count{for j in 0..comps{
         let at=i*stride+j*sz;let c=&b[at..at+sz];
-        let x=match ty{5126=>f32::from_le_bytes(c.try_into().unwrap()),5120=>(c[0] as i8 as f32/127.).max(-1.),5121=>c[0] as f32/255.,
-            5122=>(i16::from_le_bytes(c.try_into().unwrap()) as f32/32767.).max(-1.),5123=>u16::from_le_bytes(c.try_into().unwrap()) as f32/65535.,_=>unreachable!()};
+        let x=match ty{
+            5126=>f32::from_le_bytes(c.try_into().unwrap()),
+            5120=>{let v=c[0] as i8 as f32;if norm{(v/127.).max(-1.)}else{v}},
+            5121=>{let v=c[0] as f32;if norm{v/255.}else{v}},
+            5122=>{let v=i16::from_le_bytes(c.try_into().unwrap()) as f32;if norm{(v/32767.).max(-1.)}else{v}},
+            5123=>{let v=u16::from_le_bytes(c.try_into().unwrap()) as f32;if norm{v/65535.}else{v}},
+            _=>unreachable!()};
         if !x.is_finite(){return Err(accessor_error("Nonfinite accessor component"));}
         out.push(x);
     }}
     Ok(out)
 }
 
+// KHR_mesh_quantization: explicitly required extension; geometry is decoded in source
+// coordinate space. Existing node/bind transforms carry position dequantization.
+// https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_mesh_quantization
+fn quantized(doc:&Value)->bool{
+    doc.get("extensionsRequired").and_then(Value::as_array).is_some_and(|a|a.iter().any(|v|v.as_str()==Some("KHR_mesh_quantization")))
+}
+fn descriptor(doc:&Value,idx:usize)->Result<(usize,bool,usize),AetherError>{
+    let a=doc.get("accessors").and_then(|v|v.get(idx)).ok_or_else(||accessor_error("Missing mesh accessor"))?;
+    let comps=match a.get("type").and_then(Value::as_str){Some("VEC2")=>2,Some("VEC3")=>3,Some("VEC4")=>4,
+        _=>return Err(accessor_error("Unexpected mesh accessor cardinality"))};
+    Ok((num(a,"componentType")?,a.get("normalized").and_then(Value::as_bool).unwrap_or(false),comps))
+}
 fn read_f32_vec2(doc:&Value,bin:&[u8],acc_idx:usize)->Result<Vec<[f32;2]>,AetherError>{
-    Ok(read_float_components(doc,bin,acc_idx,2,true)?.chunks_exact(2).map(|p|[p[0],p[1]]).collect())
+    let(ty,norm,c)=descriptor(doc,acc_idx)?;
+    if c!=2||!(ty==5126&&!norm||matches!(ty,5121|5123)&&norm||quantized(doc)&&matches!(ty,5120..=5123)){
+        return Err(accessor_error("Invalid TEXCOORD accessor (quantization extension required for raw/signed integers)"));
+    }
+    Ok(read_float_components_mode(doc,bin,acc_idx,2,true,quantized(doc))?.chunks_exact(2).map(|p|[p[0],p[1]]).collect())
+}
+fn geom_vec3(doc:&Value,bin:&[u8],idx:usize,morph:bool)->Result<Vec<[f64;3]>,AetherError>{
+    let(ty,norm,c)=descriptor(doc,idx)?;
+    if c!=3||!(ty==5126&&!norm||quantized(doc)&&matches!(ty,5120..=5123)&&(!morph||matches!(ty,5120|5122))){
+        return Err(accessor_error("Invalid POSITION accessor (quantization extension required for integer positions/morphs)"));
+    }
+    Ok(read_float_components_mode(doc,bin,idx,3,quantized(doc),quantized(doc))?.chunks_exact(3).map(|p|[p[0] as f64,p[1] as f64,p[2] as f64]).collect())
 }
 fn read_f32_vec3(doc:&Value,bin:&[u8],acc_idx:usize)->Result<Vec<[f64;3]>,AetherError>{
-    Ok(read_float_components(doc,bin,acc_idx,3,false)?.chunks_exact(3).map(|p|[p[0] as f64,p[1] as f64,p[2] as f64]).collect())
+    geom_vec3(doc,bin,acc_idx,false)
 }
+fn normal_or_tangent(doc:&Value,bin:&[u8],idx:usize,comps:usize)->Result<Vec<f32>,AetherError>{
+    let(ty,norm,c)=descriptor(doc,idx)?;
+    if c!=comps||!(ty==5126&&!norm||quantized(doc)&&norm&&matches!(ty,5120|5122)){
+        return Err(accessor_error("Invalid normal/tangent accessor type"));
+    }
+    let mut a=read_float_components(doc,bin,idx,comps,quantized(doc))?;
+    for p in a.chunks_exact_mut(comps){
+        let n=(p[0]*p[0]+p[1]*p[1]+p[2]*p[2]).sqrt();
+        if n<=0.||!n.is_finite(){return Err(accessor_error("Invalid zero mesh normal/tangent"));}
+        for v in &mut p[..3]{*v/=n;}
+        if comps==4&&p[3].abs()!=1.{return Err(accessor_error("Invalid tangent handedness"));}
+    }
+    Ok(a)
+}
+fn read_vertex_colors(doc:&Value,bin:&[u8],idx:usize)->Result<Vec<[f32;4]>,AetherError>{
+    let(ty,norm,c)=descriptor(doc,idx)?;
+    if !matches!(c,3|4)||!(ty==5126&&!norm||norm&&matches!(ty,5121|5123)){
+        return Err(accessor_error("Invalid COLOR accessor"));
+    }
+    let a=read_float_components(doc,bin,idx,c,true)?;
+    if a.iter().any(|v|!(0.0..=1.0).contains(v)){return Err(accessor_error("COLOR component outside 0..1"));}
+    Ok(a.chunks_exact(c).map(|v|[v[0],v[1],v[2],*v.get(3).unwrap_or(&1.)]).collect())
+}
+/// Blender 5.2 importer projects glTF linear color to BYTE_COLOR and reads back
+/// scene-linear values. Native Mesh retains authored linear floats; this operation
+/// is explicit (RGB sRGB byte rounding, alpha linear byte rounding).
+pub fn blender_byte_color(linear:[f32;4])->[f32;4]{
+    let mut result=linear;
+    for v in &mut result[..3]{
+        let x=v.clamp(0.,1.);let s=if x<=0.0031308{12.92*x}else{1.055*x.powf(1./2.4)-0.055};
+        let q=(s*255.).round()/255.;
+        *v=if q<=0.04045{q/12.92}else{((q+0.055)/1.055).powf(2.4)};
+    }
+    result[3]=(linear[3].clamp(0.,1.)*255.).round()/255.;
+    result
+}
+
 fn read_f32_scalars(doc:&Value,bin:&[u8],acc_idx:usize,comps:usize)->Result<Vec<f32>,AetherError>{
     read_float_components(doc,bin,acc_idx,comps,false)
 }
@@ -289,6 +392,36 @@ pub fn import_glb_scene(bytes: &[u8]) -> Result<GlbScene, AetherError> {
     let doc: Value = serde_json::from_slice(json_slice.ok_or_else(|| AetherError::ParseError("GLB missing JSON chunk".into()))?)
         .map_err(|e| AetherError::ParseError(format!("GLB JSON parse error: {e}")))?;
 
+    let extensions_used: Vec<String> = doc
+        .get("extensionsUsed")
+        .and_then(Value::as_array)
+        .map(|a| a.iter().filter_map(|v| v.as_str().map(String::from)).collect())
+        .unwrap_or_default();
+    let mut extensions_required = Vec::new();
+    if let Some(required) = doc.get("extensionsRequired") {
+        let names = required.as_array().ok_or_else(|| accessor_error("Expected extensionsRequired array"))?;
+        for name in names {
+            let s = name.as_str().ok_or_else(|| accessor_error("Expected string in extensionsRequired"))?;
+            let supported = matches!(
+                s,
+                "KHR_mesh_quantization"
+                    | "KHR_lights_punctual"
+                    | "KHR_texture_transform"
+                    | "KHR_materials_emissive_strength"
+                    | "KHR_materials_clearcoat"
+                    | "KHR_materials_transmission"
+                    | "KHR_materials_ior"
+            );
+            if !supported {
+                return Err(accessor_error("Unsupported required GLB extension"));
+            }
+            if !extensions_used.iter().any(|u| u == s) {
+                return Err(accessor_error("Required extension missing from extensionsUsed"));
+            }
+            extensions_required.push(s.to_string());
+        }
+    }
+
     let mut images = Vec::new();
     if let Some(imgs) = doc.get("images").and_then(|v| v.as_array()) {
         for (i, im) in imgs.iter().enumerate() {
@@ -317,20 +450,57 @@ pub fn import_glb_scene(bytes: &[u8]) -> Result<GlbScene, AetherError> {
                 .filter(|a| a.len() == 4)
                 .map(|a| [a[0].as_f64().unwrap_or(1.0) as f32, a[1].as_f64().unwrap_or(1.0) as f32, a[2].as_f64().unwrap_or(1.0) as f32, a[3].as_f64().unwrap_or(1.0) as f32])
                 .unwrap_or([1.0, 1.0, 1.0, 1.0]);
-            let base_color_image_index = pbr
-                .and_then(|p| p.get("baseColorTexture"))
+            let base_color_tex = pbr.and_then(|p| p.get("baseColorTexture"));
+            let base_color_image_index = base_color_tex
                 .and_then(|t| t.get("index"))
                 .and_then(|v| v.as_u64())
                 .and_then(|ti| textures.get(ti as usize))
                 .and_then(|tex| tex.get("source"))
                 .and_then(|v| v.as_u64())
                 .map(|si| si as usize);
+            let base_color_tex_transform = base_color_tex
+                .and_then(|t| t.get("extensions"))
+                .and_then(|e| e.get("KHR_texture_transform"))
+                .map(|tt| {
+                    let off = tt.get("offset").and_then(Value::as_array).filter(|a| a.len() == 2)
+                        .map(|a| [a[0].as_f64().unwrap_or(0.0) as f32, a[1].as_f64().unwrap_or(0.0) as f32])
+                        .unwrap_or([0.0, 0.0]);
+                    let scl = tt.get("scale").and_then(Value::as_array).filter(|a| a.len() == 2)
+                        .map(|a| [a[0].as_f64().unwrap_or(1.0) as f32, a[1].as_f64().unwrap_or(1.0) as f32])
+                        .unwrap_or([1.0, 1.0]);
+                    GlbTextureTransform {
+                        offset: off,
+                        rotation: tt.get("rotation").and_then(Value::as_f64).unwrap_or(0.0) as f32,
+                        scale: scl,
+                        tex_coord: tt.get("texCoord").and_then(Value::as_u64).map(|u| u as usize),
+                    }
+                });
+            let emissive_factor = m.get("emissiveFactor").and_then(Value::as_array).filter(|a| a.len() == 3)
+                .map(|a| [a[0].as_f64().unwrap_or(0.0) as f32, a[1].as_f64().unwrap_or(0.0) as f32, a[2].as_f64().unwrap_or(0.0) as f32])
+                .unwrap_or([0.0, 0.0, 0.0]);
+            let mext = m.get("extensions");
+            let emissive_strength = mext.and_then(|e| e.get("KHR_materials_emissive_strength"))
+                .and_then(|x| x.get("emissiveStrength")).and_then(Value::as_f64).unwrap_or(1.0) as f32;
+            let clearcoat = mext.and_then(|e| e.get("KHR_materials_clearcoat"));
+            let clearcoat_factor = clearcoat.and_then(|x| x.get("clearcoatFactor")).and_then(Value::as_f64).unwrap_or(0.0) as f32;
+            let clearcoat_roughness_factor = clearcoat.and_then(|x| x.get("clearcoatRoughnessFactor")).and_then(Value::as_f64).unwrap_or(0.0) as f32;
+            let transmission_factor = mext.and_then(|e| e.get("KHR_materials_transmission"))
+                .and_then(|x| x.get("transmissionFactor")).and_then(Value::as_f64).unwrap_or(0.0) as f32;
+            let ior = mext.and_then(|e| e.get("KHR_materials_ior"))
+                .and_then(|x| x.get("ior")).and_then(Value::as_f64).unwrap_or(1.5) as f32;
             materials.push(GlbMaterial {
                 name: m.get("name").and_then(|v| v.as_str()).map(String::from).unwrap_or_else(|| format!("Mat_{i}")),
                 base_color,
                 metallic: pbr.and_then(|p| p.get("metallicFactor")).and_then(|v| v.as_f64()).unwrap_or(1.0) as f32,
                 roughness: pbr.and_then(|p| p.get("roughnessFactor")).and_then(|v| v.as_f64()).unwrap_or(1.0) as f32,
                 base_color_image_index,
+                emissive_factor,
+                emissive_strength,
+                clearcoat_factor,
+                clearcoat_roughness_factor,
+                transmission_factor,
+                ior,
+                base_color_tex_transform,
             });
         }
     }
@@ -419,6 +589,14 @@ pub fn import_glb_scene(bytes: &[u8]) -> Result<GlbScene, AetherError> {
         }
     }
 
+    let light_defs = doc
+        .get("extensions")
+        .and_then(|e| e.get("KHR_lights_punctual"))
+        .and_then(|l| l.get("lights"))
+        .and_then(Value::as_array)
+        .cloned()
+        .unwrap_or_default();
+    let mut lights = Vec::new();
     let mut objects = Vec::new();
     let mut stack: Vec<(usize, Mat4)> = (0..nodes.len()).filter(|&i| !is_child[i]).map(|i| (i, Mat4::IDENTITY)).collect();
     let mut visited = vec![false; nodes.len()];
@@ -427,6 +605,32 @@ pub fn import_glb_scene(bytes: &[u8]) -> Result<GlbScene, AetherError> {
         visited[ni] = true;
         let node = &nodes[ni];
         let world_m = parent_m.mul_mat(node_local_matrix(node));
+        if let Some(li) = node
+            .get("extensions")
+            .and_then(|e| e.get("KHR_lights_punctual"))
+            .and_then(|x| x.get("light"))
+            .and_then(Value::as_u64)
+            .map(|u| u as usize)
+        {
+            if let Some(ld) = light_defs.get(li) {
+                let kind = ld.get("type").and_then(Value::as_str).unwrap_or("point").to_string();
+                let color = ld.get("color").and_then(Value::as_array).filter(|a| a.len() == 3)
+                    .map(|a| [a[0].as_f64().unwrap_or(1.0) as f32, a[1].as_f64().unwrap_or(1.0) as f32, a[2].as_f64().unwrap_or(1.0) as f32])
+                    .unwrap_or([1.0, 1.0, 1.0]);
+                let spot = ld.get("spot");
+                lights.push(GlbPunctualLight {
+                    name: ld.get("name").or_else(|| node.get("name")).and_then(Value::as_str)
+                        .map(String::from).unwrap_or_else(|| format!("Light_{li}")),
+                    kind,
+                    color,
+                    intensity: ld.get("intensity").and_then(Value::as_f64).unwrap_or(1.0) as f32,
+                    range: ld.get("range").and_then(Value::as_f64).map(|x| x as f32),
+                    inner_cone_angle: spot.and_then(|s| s.get("innerConeAngle")).and_then(Value::as_f64).unwrap_or(0.0) as f32,
+                    outer_cone_angle: spot.and_then(|s| s.get("outerConeAngle")).and_then(Value::as_f64).unwrap_or(std::f64::consts::FRAC_PI_4) as f32,
+                    world_matrix: world_m,
+                });
+            }
+        }
         if let Some(mi) = node.get("mesh").and_then(|v| v.as_u64()) {
             if let Some(mesh_j) = doc.get("meshes").and_then(|v| v.get(mi as usize)) {
                 let obj_name = node.get("name").or_else(|| mesh_j.get("name")).and_then(|v| v.as_str()).unwrap_or("GlbObject").to_string();
@@ -435,6 +639,9 @@ pub fn import_glb_scene(bytes: &[u8]) -> Result<GlbScene, AetherError> {
                 let mut all_uv: std::collections::BTreeMap<usize,Vec<Vec<[f32;2]>>>=std::collections::BTreeMap::new();
                 let mut all_joints: Vec<[u16; 4]> = Vec::new();
                 let mut all_weights: Vec<[f32; 4]> = Vec::new();
+                let mut all_normals:Vec<Option<[f64;3]>>=vec![];
+                let mut all_tangents:Vec<Option<[f32;4]>>=vec![];
+                let mut all_colors=std::collections::BTreeMap::<usize,Vec<[f32;4]>>::new();
                 let target_names: Vec<String> = mesh_j.get("extras").and_then(|e| e.get("targetNames")).and_then(|v| v.as_array())
                     .map(|arr| arr.iter().enumerate().map(|(ti, x)| x.as_str().map(String::from).unwrap_or_else(|| format!("Key_{ti}"))).collect())
                     .unwrap_or_default();
@@ -449,7 +656,35 @@ pub fn import_glb_scene(bytes: &[u8]) -> Result<GlbScene, AetherError> {
                     for prim in prims {
                         let Some(pos_idx) = prim.get("attributes").and_then(|a| a.get("POSITION")).and_then(|v| v.as_u64()) else { continue };
                         let vs = read_f32_vec3(&doc, bin_slice, pos_idx as usize)?;
-                        let base_v = all_v.len() as u32;
+                        let base_v = u32::try_from(all_v.len()).map_err(|_|accessor_error("Mesh vertex count overflow"))?;
+                        if (base_v as usize).checked_add(vs.len()).ok_or_else(||accessor_error("Mesh vertex count overflow"))?>u32::MAX as usize{return Err(accessor_error("Mesh vertex count overflow"));}
+                        let attrs=prim.get("attributes").and_then(Value::as_object).ok_or_else(||accessor_error("Missing mesh attributes"))?;
+                        let idx=|name:&str|->Result<Option<usize>,AetherError>{attrs.get(name).map(|v|v.as_u64().and_then(|i|usize::try_from(i).ok()).ok_or_else(||accessor_error("Bad mesh accessor index"))).transpose()};
+                        let has_normals=idx("NORMAL")?.is_some();
+                        if let Some(n)=idx("NORMAL")?{
+                            let a=normal_or_tangent(&doc,bin_slice,n,3)?;
+                            if a.len()!=3*vs.len(){return Err(accessor_error("Normal vertex count mismatch"));}
+                            all_normals.extend(a.chunks_exact(3).map(|v|Some([v[0] as f64,v[1] as f64,v[2] as f64])));
+                        }else{all_normals.resize(all_normals.len()+vs.len(),None);}
+                        if let Some(n)=idx("TANGENT")?{
+                            let a=normal_or_tangent(&doc,bin_slice,n,4)?;
+                            if a.len()!=4*vs.len(){return Err(accessor_error("Tangent vertex count mismatch"));}
+                            all_tangents.extend(a.chunks_exact(4).map(|v|Some([v[0],v[1],v[2],v[3]])));
+                        }else{all_tangents.resize(all_tangents.len()+vs.len(),None);}
+                        let mut colors=std::collections::BTreeMap::new();
+                        for (name,i) in attrs{
+                            if let Some(k)=name.strip_prefix("COLOR_"){
+                                let k:usize=k.parse().map_err(|_|accessor_error("Bad COLOR semantic"))?;
+                                if k>63{return Err(accessor_error("Too many COLOR layers"));}
+                                let a=read_vertex_colors(&doc,bin_slice,i.as_u64().ok_or_else(||accessor_error("Bad COLOR accessor"))? as usize)?;
+                                if a.len()!=vs.len(){return Err(accessor_error("Color vertex count mismatch"));}
+                                if colors.insert(k,a).is_some(){return Err(accessor_error("Duplicate COLOR layer"));}
+                                all_colors.entry(k).or_insert_with(||vec![[1.;4];base_v as usize]);
+                            }
+                        }
+                        for (k,c) in &mut all_colors{
+                            if let Some(v)=colors.remove(k){c.extend(v);}else{c.resize(c.len()+vs.len(),[1.;4]);}
+                        }
                         let mut uvs=std::collections::BTreeMap::new();
                         for (name,idx) in prim.get("attributes").and_then(Value::as_object).into_iter().flatten(){
                             let Some(k)=name.strip_prefix("TEXCOORD_") else{continue};
@@ -476,7 +711,7 @@ pub fn import_glb_scene(bytes: &[u8]) -> Result<GlbScene, AetherError> {
                             }
                             for (ti, tg) in tgs.iter().enumerate() {
                                 if let Some(tp) = tg.get("POSITION").and_then(|v| v.as_u64()) {
-                                    let ds = read_f32_vec3(&doc, bin_slice, tp as usize)?;
+                                    let ds = geom_vec3(&doc, bin_slice, tp as usize,true)?;
                                     if ds.len()!=vs.len(){return Err(accessor_error("Morph count mismatch"));}
                                     morph_offsets[ti].extend(ds);
                                 } else {
@@ -510,7 +745,7 @@ pub fn import_glb_scene(bytes: &[u8]) -> Result<GlbScene, AetherError> {
                             all_f.push(Face {
                                 vertices: vec![base_v + tri[0], base_v + tri[1], base_v + tri[2]],
                                 material_index: slot_idx,
-                                smooth: false,
+                                smooth: has_normals,
                             });
                             for (i,layer) in &mut all_uv{
                                 layer.push(if let Some(p)=uvs.get(i){tri.iter().map(|&j|p[j as usize]).collect()}else{vec![[0.;2];3]});
@@ -521,6 +756,24 @@ pub fn import_glb_scene(bytes: &[u8]) -> Result<GlbScene, AetherError> {
                 if !all_v.is_empty() && !all_f.is_empty() {
                     let mut mesh = Mesh::new(&obj_name, all_v, all_f);
                     mesh.material_slots = mat_slots;
+                    if all_normals.iter().any(Option::is_some){
+                        for (p,n) in mesh.vertex_normals.iter_mut().zip(all_normals.iter()){if let Some(n)=n{*p=*n;}}
+                        mesh.custom_attributes.push(CustomAttribute{name:"gltf_normal".into(),domain:"POINT".into(),
+                            values:AttributeValues::Vec3(mesh.vertex_normals.iter().map(|p|p.map(|x|x as f32)).collect())});
+                        mesh.custom_attributes.push(CustomAttribute{name:"gltf_normal_valid".into(),domain:"POINT".into(),
+                            values:AttributeValues::Bool(all_normals.iter().map(Option::is_some).collect())});
+                    }
+                    if all_tangents.iter().any(Option::is_some){
+                        mesh.custom_attributes.push(CustomAttribute{name:"gltf_tangent".into(),domain:"POINT".into(),
+                            values:AttributeValues::Vec3(all_tangents.iter().map(|x|x.map_or([0.;3],|v|[v[0],v[1],v[2]])).collect())});
+                        mesh.custom_attributes.push(CustomAttribute{name:"gltf_tangent_sign".into(),domain:"POINT".into(),
+                            values:AttributeValues::Float(all_tangents.iter().map(|x|x.map_or(0.,|v|v[3])).collect())});
+                        mesh.custom_attributes.push(CustomAttribute{name:"gltf_tangent_valid".into(),domain:"POINT".into(),
+                            values:AttributeValues::Bool(all_tangents.iter().map(Option::is_some).collect())});
+                    }
+                    for (k,v) in all_colors{
+                        mesh.vertex_colors.insert(if k==0{"Color".into()}else{format!("Color.{k:03}")},v);
+                    }
                     for (i,face_corner_uvs) in all_uv {
                         mesh.uv_layers.push(UvLayer{name:if i==0{"UVMap".into()}else{format!("UVMap.{i:03}")},face_corner_uvs});
                     }
@@ -554,5 +807,43 @@ pub fn import_glb_scene(bytes: &[u8]) -> Result<GlbScene, AetherError> {
             }
         }
     }
-    Ok(GlbScene { objects, materials, images, skins, animations })
+    Ok(GlbScene { objects, materials, images, skins, animations, lights, extensions_used, extensions_required })
+}
+
+#[cfg(test)]
+mod codex_w2_quant_tests {
+    use super::*;
+    use serde_json::json;
+    #[test]
+    fn signed_geometry_quantization_is_explicit() {
+        let q = json!({
+            "extensionsRequired":["KHR_mesh_quantization"],
+            "bufferViews":[{"buffer":0,"byteLength":8,"byteStride":8}],
+            "accessors":[{"bufferView":0,"count":1,"componentType":5122,"type":"VEC3"}]
+        });
+        let bin=[255,255,1,128,255,127,99,88];
+        assert_eq!(geom_vec3(&q,&bin,0,false).unwrap(),vec![[-1.,-32767.,32767.]]);
+        let mut no=q.clone();
+        no.as_object_mut().unwrap().remove("extensionsRequired");
+        assert!(geom_vec3(&no,&bin,0,false).is_err());
+    }
+    #[test]
+    fn signed_normalization_and_tangent_handedness() {
+        let mut q=json!({
+            "extensionsRequired":["KHR_mesh_quantization"],
+            "bufferViews":[{"buffer":0,"byteLength":4}],
+            "accessors":[{"bufferView":0,"count":1,"componentType":5120,"type":"VEC4","normalized":true}]
+        });
+        assert_eq!(normal_or_tangent(&q,&[128,0,0,127],0,4).unwrap(),vec![-1.,0.,0.,1.]);
+        assert!(normal_or_tangent(&q,&[0,0,0,127],0,4).is_err());
+        assert!(normal_or_tangent(&q,&[127,0,0,64],0,4).is_err());
+        q["accessors"][0]["normalized"]=json!(false);
+        assert!(normal_or_tangent(&q,&[127,0,0,127],0,4).is_err());
+    }
+    #[test]
+    fn byte_color_projection_explicitly_quantizes_alpha_and_rgb_differently() {
+        let c=blender_byte_color([0.,0.5,1.,0.5]);
+        assert_eq!(c[0],0.);assert_eq!(c[2],1.);assert_eq!(c[3],128./255.);
+        assert!((c[1]-0.50288646).abs()<2e-7);
+    }
 }

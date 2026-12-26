@@ -1,0 +1,120 @@
+{
+  "wave": "272_tex",
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "passed": 18,
+  "failed": 0,
+  "notes": "TextureNodeCompose and TextureNodeDecompose are unregistered in Blender 5.2.2 LTS; the other 16 nodes are verified live via tex.evaluate().",
+  "nodes": [
+    "TextureNodeChecker",
+    "TextureNodeBricks",
+    "TextureNodeDistance",
+    "TextureNodeInvert",
+    "TextureNodeMath",
+    "TextureNodeMixRGB",
+    "TextureNodeRGBToBW",
+    "TextureNodeHueSaturation",
+    "TextureNodeCombineColor",
+    "TextureNodeSeparateColor",
+    "TextureNodeCompose",
+    "TextureNodeDecompose",
+    "TextureNodeValToRGB",
+    "TextureNodeTranslate",
+    "TextureNodeScale",
+    "TextureNodeRotate",
+    "TextureNodeCoordinates",
+    "TextureNodeValToNor"
+  ],
+  "cases": {
+    "checker_rgb": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "bricks_rgb": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "distance": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "invert_rgb": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "math": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "mix_rgb": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "rgb_to_bw": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "hue_sat_rgb": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "combine_hsv_rgb": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "separate_hsv": {
+      "pass": true,
+      "max_abs_error": 5.960464477539063e-08,
+      "tolerance": 1e-05
+    },
+    "val_to_rgb_rgb": {
+      "pass": true,
+      "max_abs_error": 5.960464477539063e-08,
+      "tolerance": 1e-05
+    },
+    "translate_rgb": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "scale_rgb": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "rotate_rgb": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "coordinates_rgb": {
+      "pass": true,
+      "max_abs_error": 2.9802322387695312e-08,
+      "tolerance": 1e-05
+    },
+    "val_to_nor_rgb": {
+      "pass": true,
+      "max_abs_error": 2.9802322387695312e-08,
+      "tolerance": 1e-05
+    },
+    "compose_identity": {
+      "pass": true,
+      "max_abs_error": 2.8610229518832853e-08,
+      "tolerance": 1e-05
+    },
+    "decompose_identity": {
+      "pass": true,
+      "max_abs_error": 2.8610229518832853e-08,
+      "tolerance": 1e-05
+    }
+  }
+}

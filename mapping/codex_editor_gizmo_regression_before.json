@@ -1,0 +1,62 @@
+{
+  "scope": "actual headless Edge pointer regression before fix; same control and coordinates as post-fix test",
+  "build_html_sha256": "3512370745458ae2c44e21dba01bf0619de63df26db162520c01fc677054ea96",
+  "status": "FAIL_BEFORE_FIX",
+  "error": "Browser predicate not met: !document.querySelector('#editor').inert && document.querySelector('#editor pre').textContent.startsWith('x/obj:')",
+  "http_transport_status": "PASS",
+  "checks_before_failure": 37,
+  "drag_hit_test": {
+    "x": 559,
+    "y": 384,
+    "target": "<line x1=\"84\" y1=\"72\" x2=\"150\" y2=\"72\" stroke=\"#fe747a\" data-axis=\"x\"></line>",
+    "rect": {
+      "x": 526,
+      "y": 384,
+      "width": 66,
+      "height": 0,
+      "top": 384,
+      "right": 592,
+      "bottom": 384,
+      "left": 526
+    },
+    "step": "0.5",
+    "valid": true,
+    "page": [
+      0,
+      0,
+      1280,
+      960
+    ]
+  },
+  "drag_events": [
+    [
+      "pointermove",
+      "line",
+      "x",
+      559,
+      384
+    ],
+    [
+      "pointerdown",
+      "line",
+      "x",
+      559,
+      384
+    ],
+    [
+      "pointermove",
+      "text",
+      null,
+      609,
+      384
+    ],
+    [
+      "pointerup",
+      "text",
+      null,
+      609,
+      384
+    ]
+  ],
+  "expected_translation_m": 0.25
+}

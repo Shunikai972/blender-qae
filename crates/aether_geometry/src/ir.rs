@@ -102,7 +102,99 @@ enum Token {
     Op(CompareOp),
 }
 
+const MAX_QUERY_BYTES: usize = 1024 * 1024;
+const MAX_TOKENS: usize = 4096;
+
+fn is_number_start(chars: &[char], i: usize) -> bool {
+    let c = chars[i];
+    if c.is_ascii_digit() {
+        return true;
+    }
+    if c == '.' {
+        return i + 1 < chars.len() && chars[i + 1].is_ascii_digit();
+    }
+    if c == '+' || c == '-' {
+        if i + 1 < chars.len() && chars[i + 1].is_ascii_digit() {
+            return true;
+        }
+        return i + 2 < chars.len()
+            && chars[i + 1] == '.'
+            && chars[i + 2].is_ascii_digit();
+    }
+    false
+}
+
+fn scan_number(chars: &[char], start: usize) -> Result<(f64, usize), AetherError> {
+    let mut i = start;
+    if chars[i] == '+' || chars[i] == '-' {
+        i += 1;
+    }
+
+    let mut integer_digits = 0;
+    while i < chars.len() && chars[i].is_ascii_digit() {
+        integer_digits += 1;
+        i += 1;
+    }
+
+    if i < chars.len()
+        && chars[i] == '.'
+        && (integer_digits > 0
+            || (i + 1 < chars.len() && chars[i + 1].is_ascii_digit()))
+    {
+        i += 1;
+        while i < chars.len() && chars[i].is_ascii_digit() {
+            i += 1;
+        }
+    } else if integer_digits == 0 {
+        return Err(AetherError::ParseError(format!(
+            "Invalid number starting at character {start}"
+        )));
+    }
+
+    if i < chars.len() && (chars[i] == 'e' || chars[i] == 'E') {
+        i += 1;
+        if i < chars.len() && (chars[i] == '+' || chars[i] == '-') {
+            i += 1;
+        }
+        let exponent_start = i;
+        while i < chars.len() && chars[i].is_ascii_digit() {
+            i += 1;
+        }
+        if i == exponent_start {
+            let num_s: String = chars[start..i].iter().collect();
+            return Err(AetherError::ParseError(format!(
+                "Invalid number: missing exponent digits in {num_s}"
+            )));
+        }
+    }
+
+    if i < chars.len()
+        && (chars[i].is_alphanumeric() || chars[i] == '_' || chars[i] == '.')
+    {
+        return Err(AetherError::ParseError(format!(
+            "Invalid number: identifier-like suffix starting with '{}'",
+            chars[i]
+        )));
+    }
+
+    let num_s: String = chars[start..i].iter().collect();
+    let val = num_s
+        .parse::<f64>()
+        .map_err(|_| AetherError::ParseError(format!("Invalid number: {num_s}")))?;
+    if !val.is_finite() {
+        return Err(AetherError::ParseError(format!(
+            "Non-finite or overflowing number: {num_s}"
+        )));
+    }
+    Ok((val, i))
+}
+
 fn tokenize(input: &str) -> Result<Vec<Token>, AetherError> {
+    if input.len() > MAX_QUERY_BYTES {
+        return Err(AetherError::ParseError(format!(
+            "Query exceeds {MAX_QUERY_BYTES}-byte length budget"
+        )));
+    }
     let mut tokens = Vec::new();
     let chars: Vec<char> = input.chars().collect();
     let mut i = 0;
@@ -112,19 +204,52 @@ fn tokenize(input: &str) -> Result<Vec<Token>, AetherError> {
             i += 1;
             continue;
         }
+        if tokens.len() >= MAX_TOKENS {
+            return Err(AetherError::ParseError(format!(
+                "Token budget exceeded ({MAX_TOKENS} tokens)"
+            )));
+        }
         if c == '"' {
             i += 1;
-            let start = i;
-            while i < chars.len() && chars[i] != '"' {
+            let mut s = String::new();
+            loop {
+                if i >= chars.len() {
+                    return Err(AetherError::ParseError(
+                        "Unterminated string literal".into(),
+                    ));
+                }
+                let c = chars[i];
+                if c == '"' {
+                    i += 1;
+                    break;
+                }
+                if c == '\\' {
+                    i += 1;
+                    if i >= chars.len() {
+                        return Err(AetherError::ParseError(
+                            "Dangling escape in string literal".into(),
+                        ));
+                    }
+                    match chars[i] {
+                        '"' => s.push('"'),
+                        '\\' => s.push('\\'),
+                        other => {
+                            return Err(AetherError::ParseError(format!(
+                                "Unsupported escape '\\{other}' in string literal"
+                            )))
+                        }
+                    }
+                    i += 1;
+                    continue;
+                }
+                if c.is_control() {
+                    return Err(AetherError::ParseError(
+                        "Control character in string literal".into(),
+                    ));
+                }
+                s.push(c);
                 i += 1;
             }
-            if i >= chars.len() {
-                return Err(AetherError::ParseError(
-                    "Unterminated string literal".into(),
-                ));
-            }
-            let s: String = chars[start..i].iter().collect();
-            i += 1;
             tokens.push(Token::Str(s));
             continue;
         }
@@ -162,26 +287,9 @@ fn tokenize(input: &str) -> Result<Vec<Token>, AetherError> {
             i += 2;
             continue;
         }
-        if c.is_ascii_digit() || (c == '-' && i + 1 < chars.len() && chars[i + 1].is_ascii_digit())
-        {
-            let start = i;
-            i += 1;
-            while i < chars.len()
-                && (chars[i].is_ascii_digit()
-                    || chars[i] == '.'
-                    || chars[i] == 'e'
-                    || chars[i] == 'E'
-                    || chars[i] == '-' && (chars[i - 1] == 'e' || chars[i - 1] == 'E'))
-            {
-                i += 1;
-            }
-            let num_s: String = chars[start..i].iter().collect();
-            let val = num_s
-                .parse::<f64>()
-                .map_err(|_| AetherError::ParseError(format!("Invalid number: {num_s}")))?;
-            if !val.is_finite() {
-                return Err(AetherError::ParseError("Non-finite number".into()));
-            }
+        if is_number_start(&chars, i) {
+            let (val, next_i) = scan_number(&chars, i)?;
+            i = next_i;
             tokens.push(Token::Num(val));
             continue;
         }
@@ -596,5 +704,96 @@ mod tests {
     fn rejects_invalid_or_unterminated_input() {
         assert!(parse_query(r#"DROP TABLE users;"#).is_err());
         assert!(parse_query(r#"SELECT faces WHERE name = "unterminated"#).is_err());
+    }
+
+    #[test]
+    fn parses_signed_decimal_and_exponent_numbers() {
+        for (literal, expected) in [
+            ("+1", 1.0),
+            (".5", 0.5),
+            ("-.5", -0.5),
+            ("1e+3", 1000.0),
+            ("1.", 1.0),
+            ("1.e3", 1000.0),
+            ("-2.25E-2", -0.0225),
+        ] {
+            let query = format!("SELECT vertices WHERE x = {literal}");
+            let parsed = parse_query(&query).unwrap();
+            match parsed.command {
+                QueryCommand::Select { predicates, .. } => {
+                    assert_eq!(predicates[0].value, Literal::Number(expected));
+                }
+                other => panic!("unexpected command: {other:?}"),
+            }
+        }
+    }
+
+    #[test]
+    fn unescapes_supported_quoted_name_escapes_and_preserves_unicode() {
+        let parsed = parse_query(r#"MEASURE volume OF "Cube \"Quoted\" \\ Ω;""#).unwrap();
+        match parsed.command {
+            QueryCommand::Measure { target_a, .. } => {
+                assert_eq!(target_a, "Cube \"Quoted\" \\ Ω;");
+            }
+            other => panic!("unexpected command: {other:?}"),
+        }
+
+        let parsed = parse_query("MEASURE volume OF \"\u{6771}\u{4eac}\"").unwrap();
+        match parsed.command {
+            QueryCommand::Measure { target_a, .. } => {
+                assert_eq!(target_a, "\u{6771}\u{4eac}");
+            }
+            other => panic!("unexpected command: {other:?}"),
+        }
+
+        let dotted = parse_query("MEASURE volume OF Cube.001").unwrap();
+        match dotted.command {
+            QueryCommand::Measure { target_a, .. } => assert_eq!(target_a, "Cube.001"),
+            other => panic!("unexpected command: {other:?}"),
+        }
+    }
+
+    #[test]
+    fn preserves_nan_as_an_object_name() {
+        let parsed = parse_query("MEASURE volume OF NaN").unwrap();
+        match parsed.command {
+            QueryCommand::Measure { target_a, .. } => assert_eq!(target_a, "NaN"),
+            other => panic!("unexpected command: {other:?}"),
+        }
+    }
+
+    #[test]
+    fn rejects_malformed_numbers_and_string_escapes() {
+        for query in [
+            "SELECT vertices WHERE x = 1e+",
+            "SELECT vertices WHERE x = --1",
+            "SELECT vertices WHERE x = 1..2",
+            "SELECT vertices WHERE x = NaN",
+            "SELECT vertices WHERE x = 1e999",
+            "SELECT vertices WHERE x = 1foo",
+            "SELECT vertices WHERE x = 1.2.3",
+        ] {
+            assert!(parse_query(query).is_err(), "{query}");
+        }
+
+        assert!(parse_query(r#"MEASURE volume OF "bad\n""#).is_err());
+        assert!(parse_query(r#"MEASURE volume OF "bad\"#).is_err());
+        assert!(parse_query("MEASURE volume OF \"bad\nname\"").is_err());
+        assert!(parse_query("MEASURE volume OF \"bad\0name\"").is_err());
+    }
+
+    #[test]
+    fn enforces_query_budgets_and_rejects_injection() {
+        let too_long = " ".repeat(MAX_QUERY_BYTES + 1);
+        assert!(parse_query(&too_long).is_err());
+
+        assert_eq!(
+            tokenize(&"1 ".repeat(MAX_TOKENS)).unwrap().len(),
+            MAX_TOKENS
+        );
+        assert!(tokenize(&"1 ".repeat(MAX_TOKENS + 1)).is_err());
+
+        assert!(parse_query("DROP TABLE users;").is_err());
+        assert!(parse_query("MEASURE volume OF Cube; DROP TABLE users").is_err());
     }
 }

@@ -2,12 +2,14 @@
 //! Sparse 3D Signed Distance Fields (SDF), Surface Nets iso-surface extraction (`REMESH` voxel),
 //! and Eulerian Smoke/Fire volumetric fluid grids (`Density`, `Temperature`, `Velocity`, `Vorticity`).
 
+mod codex_surface_nets;
+pub mod grid;
 pub mod mac;
 pub mod gas;
 pub mod liquid_surface;
 
 use aether_core::Certainty;
-use aether_geometry::{Bvh, Face, Mesh, TopologyGraph};
+use aether_geometry::{Bvh, Mesh, TopologyGraph};
 use aether_math::{Aabb, Vec3};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -133,92 +135,11 @@ impl SparseSdfGrid {
         }
     }
 
-    /// Naive Surface Nets iso-surface extraction (`iso = 0.0`) producing a clean quad remesh!
+    /// Extract oriented Surface Nets quads on complete cells of the active sample band.
+    /// Checkerboard faces use a shared bilinear saddle test; independent contour
+    /// loops within a cell get separate vertices.
     pub fn extract_surface_nets(&self, name: &str, iso: f32) -> Mesh {
-        let mut cell_vert: BTreeMap<(usize, usize, usize), u32> = BTreeMap::new();
-        let mut verts: Vec<[f64; 3]> = Vec::new();
-        let corners = [
-            (0, 0, 0), (1, 0, 0), (0, 1, 0), (1, 1, 0),
-            (0, 0, 1), (1, 0, 1), (0, 1, 1), (1, 1, 1),
-        ];
-        let edges = [
-            (0, 1), (2, 3), (4, 5), (6, 7),
-            (0, 2), (1, 3), (4, 6), (5, 7),
-            (0, 4), (1, 5), (2, 6), (3, 7),
-        ];
-        let vs = self.voxel_size;
-        for iz in 0..self.dims[2].saturating_sub(1) {
-            for iy in 0..self.dims[1].saturating_sub(1) {
-                for ix in 0..self.dims[0].saturating_sub(1) {
-                    let vals: [f32; 8] = corners.map(|(dx, dy, dz)| self.get(ix + dx, iy + dy, iz + dz));
-                    let mut sum = Vec3::ZERO;
-                    let mut hits = 0usize;
-                    for &(a, b) in &edges {
-                        let va = vals[a] - iso;
-                        let vb = vals[b] - iso;
-                        if (va < 0.0 && vb >= 0.0) || (va >= 0.0 && vb < 0.0) {
-                            let t = (va / (va - vb)) as f64;
-                            let pa = Vec3::new(corners[a].0 as f64, corners[a].1 as f64, corners[a].2 as f64);
-                            let pb = Vec3::new(corners[b].0 as f64, corners[b].1 as f64, corners[b].2 as f64);
-                            sum = sum + pa + (pb - pa) * t;
-                            hits += 1;
-                        }
-                    }
-                    if hits > 0 {
-                        let p = sum / (hits as f64);
-                        let id = verts.len() as u32;
-                        verts.push([
-                            self.origin[0] + (ix as f64 + p.x) * vs,
-                            self.origin[1] + (iy as f64 + p.y) * vs,
-                            self.origin[2] + (iz as f64 + p.z) * vs,
-                        ]);
-                        cell_vert.insert((ix, iy, iz), id);
-                    }
-                }
-            }
-        }
-        let mut faces = Vec::new();
-        for &(x, y, z) in cell_vert.keys() {
-            if x == 0 || y == 0 || z == 0 {
-                continue;
-            }
-            let v0 = self.get(x, y, z) - iso;
-            // Check 3 grid edges meeting at (x, y, z)
-            if (v0 < 0.0) != (self.get(x + 1, y, z) - iso < 0.0) {
-                if let (Some(&a), Some(&b), Some(&c), Some(&d)) = (
-                    cell_vert.get(&(x, y - 1, z - 1)),
-                    cell_vert.get(&(x, y, z - 1)),
-                    cell_vert.get(&(x, y, z)),
-                    cell_vert.get(&(x, y - 1, z)),
-                ) {
-                    let fv = if v0 < 0.0 { vec![a, b, c, d] } else { vec![a, d, c, b] };
-                    faces.push(Face { vertices: fv, material_index: 0, smooth: true });
-                }
-            }
-            if (v0 < 0.0) != (self.get(x, y + 1, z) - iso < 0.0) {
-                if let (Some(&a), Some(&b), Some(&c), Some(&d)) = (
-                    cell_vert.get(&(x - 1, y, z - 1)),
-                    cell_vert.get(&(x - 1, y, z)),
-                    cell_vert.get(&(x, y, z)),
-                    cell_vert.get(&(x, y, z - 1)),
-                ) {
-                    let fv = if v0 < 0.0 { vec![a, b, c, d] } else { vec![a, d, c, b] };
-                    faces.push(Face { vertices: fv, material_index: 0, smooth: true });
-                }
-            }
-            if (v0 < 0.0) != (self.get(x, y, z + 1) - iso < 0.0) {
-                if let (Some(&a), Some(&b), Some(&c), Some(&d)) = (
-                    cell_vert.get(&(x - 1, y - 1, z)),
-                    cell_vert.get(&(x, y - 1, z)),
-                    cell_vert.get(&(x, y, z)),
-                    cell_vert.get(&(x - 1, y, z)),
-                ) {
-                    let fv = if v0 < 0.0 { vec![a, b, c, d] } else { vec![a, d, c, b] };
-                    faces.push(Face { vertices: fv, material_index: 0, smooth: true });
-                }
-            }
-        }
-        Mesh::new(name, verts, faces)
+        codex_surface_nets::extract(self, name, iso)
     }
 }
 

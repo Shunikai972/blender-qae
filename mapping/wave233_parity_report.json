@@ -1,0 +1,217 @@
+{
+  "wave": 233,
+  "blender_version": "5.2.2 LTS",
+  "passed": 13,
+  "total": 13,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "n1d_multifractal",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        4.429657,
+        4.429657,
+        4.429657
+      ],
+      "blender": [
+        4.429657,
+        4.429657,
+        4.429657
+      ]
+    },
+    {
+      "name": "n1d_ridged",
+      "pass": true,
+      "max_error": 1e-06,
+      "tolerance": 0.0005,
+      "aether": [
+        4.743894,
+        4.743894,
+        4.743894
+      ],
+      "blender": [
+        4.743894,
+        4.743894,
+        4.743894
+      ]
+    },
+    {
+      "name": "n1d_hybrid",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        4.150837,
+        4.150837,
+        4.150837
+      ],
+      "blender": [
+        4.150837,
+        4.150837,
+        4.150837
+      ]
+    },
+    {
+      "name": "n1d_hetero",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        3.917761,
+        3.917761,
+        3.917761
+      ],
+      "blender": [
+        3.917761,
+        3.917761,
+        3.917761
+      ]
+    },
+    {
+      "name": "n2d_multifractal",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        4.628427,
+        4.628427,
+        4.628427
+      ],
+      "blender": [
+        4.628428,
+        4.628428,
+        4.628428
+      ]
+    },
+    {
+      "name": "n2d_ridged",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        5.125762,
+        5.125762,
+        5.125762
+      ],
+      "blender": [
+        5.125762,
+        5.125762,
+        5.125762
+      ]
+    },
+    {
+      "name": "n2d_hybrid",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        4.308439,
+        4.308439,
+        4.308439
+      ],
+      "blender": [
+        4.30844,
+        4.30844,
+        4.30844
+      ]
+    },
+    {
+      "name": "n2d_hetero",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        4.043139,
+        4.043139,
+        4.043139
+      ],
+      "blender": [
+        4.043139,
+        4.043139,
+        4.043139
+      ]
+    },
+    {
+      "name": "tip_sphere",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        4.682947,
+        4.222317,
+        4.803524
+      ],
+      "blender": [
+        4.682947,
+        4.222317,
+        4.803524
+      ]
+    },
+    {
+      "name": "tip_tube",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        4.66387,
+        4.240714,
+        4.782032
+      ],
+      "blender": [
+        4.66387,
+        4.240714,
+        4.782032
+      ]
+    },
+    {
+      "name": "tip_box_1way_z",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        4.543027,
+        4.321702,
+        4.34251
+      ],
+      "blender": [
+        4.543027,
+        4.321702,
+        4.34251
+      ]
+    },
+    {
+      "name": "tip_box_2way_xz",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        4.439775,
+        4.342507,
+        4.480415
+      ],
+      "blender": [
+        4.439775,
+        4.342507,
+        4.480415
+      ]
+    },
+    {
+      "name": "tip_box_3way_xyz",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        4.39783,
+        4.360823,
+        4.544387
+      ],
+      "blender": [
+        4.39783,
+        4.360823,
+        4.544387
+      ]
+    }
+  ]
+}

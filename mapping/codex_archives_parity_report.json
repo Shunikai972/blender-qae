@@ -1,0 +1,113 @@
+{
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "passed": 21,
+  "failed": 0,
+  "cases": {
+    "smoke_density": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06
+    },
+    "smoke_velocity": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06
+    },
+    "density": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06
+    },
+    "velocity": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06
+    },
+    "abc_uv": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06
+    },
+    "abc_color": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06
+    },
+    "curves": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06
+    },
+    "points": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06
+    },
+    "fbx_hierarchy": {
+      "pass": true,
+      "max_abs_error": 0,
+      "tolerance": 1e-06
+    },
+    "fbx_materials": {
+      "pass": true,
+      "max_abs_error": 0,
+      "tolerance": 1e-06
+    },
+    "fbx_skin": {
+      "pass": true,
+      "max_abs_error": 0,
+      "tolerance": 1e-06
+    },
+    "fbx_shape": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06
+    },
+    "fbx_connected_pose": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06
+    },
+    "fbx_connected_channels": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06
+    },
+    "usd_hierarchy": {
+      "pass": true,
+      "max_abs_error": 0,
+      "tolerance": 1e-06
+    },
+    "usd_materials": {
+      "pass": true,
+      "max_abs_error": 0,
+      "tolerance": 1e-06
+    },
+    "usd_skin": {
+      "pass": true,
+      "max_abs_error": 0,
+      "tolerance": 1e-06
+    },
+    "usd_shape": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06
+    },
+    "usd_animation": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06
+    },
+    "fbx_axes": {
+      "pass": true,
+      "max_abs_error": 7.027830462025264e-08,
+      "tolerance": 1e-06
+    },
+    "fbx_animation": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06
+    }
+  }
+}

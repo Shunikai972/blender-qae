@@ -26,7 +26,7 @@ impl<'a> OgawaProperty<'a>{
     /// Payload in original Alembic POD encoding, without the 16-byte digest.
     pub fn payload(&self,i:usize)->Option<&'a[u8]> {if i>=self.count{return None}let k=if self.samples.len()<=1 || i<self.first{0}else{i.min(self.last)-self.first+1};self.samples.get(k).copied()}
 }
-pub struct OgawaObject<'a>{pub path:String,pub metadata:String,pub properties:BTreeMap<String,OgawaProperty<'a>>,pub compound_metadata:BTreeMap<String,String>}
+pub struct OgawaObject<'a>{pub path:String,pub metadata:String,pub is_instance:bool,pub instance_source:Option<String>,pub properties:BTreeMap<String,OgawaProperty<'a>>,pub compound_metadata:BTreeMap<String,String>}
 pub struct OgawaIndex<'a>{pub clocks:Vec<OgawaClock>,pub objects:Vec<OgawaObject<'a>>}
 
 pub fn inspect_ogawa(data:&[u8])->Res<OgawaIndex<'_>>{
@@ -62,7 +62,15 @@ pub fn inspect_ogawa(data:&[u8])->Res<OgawaIndex<'_>>{
     }
     fn objects<'a>(d:&'a[u8],entry:u64,table:&[String],path:String,metadata:String,out:&mut Vec<OgawaObject<'a>>,nt:usize)->Res<()>{
         let group=read_group(d,entry)?;if group.len()<2||out.len()>=65536||path.len()>8192{return Err(err())}
-        let mut obj=OgawaObject{path:path.clone(),metadata,properties:BTreeMap::new(),compound_metadata:BTreeMap::new()};props(d,group[0],table,"",&mut obj,nt)?;
+        let is_instance=metadata.split(';').any(|kv|kv=="isInstance=1");
+        let mut obj=OgawaObject{path:path.clone(),metadata,is_instance,instance_source:None,properties:BTreeMap::new(),compound_metadata:BTreeMap::new()};props(d,group[0],table,"",&mut obj,nt)?;
+        if let Some(prop)=obj.properties.get("/.instanceSource"){
+            if let Some(raw)=prop.payload(0){
+                let slice=if raw.len()>=4 && u32::from_le_bytes([raw[0],raw[1],raw[2],raw[3]]) as usize == raw.len()-4 { &raw[4..] } else { raw };
+                let s=std::str::from_utf8(slice).map_err(|_|err())?.trim_end_matches('\0');
+                if !s.is_empty(){obj.instance_source=Some(s.to_owned());obj.is_instance=true;}
+            }
+        }
         out.push(obj);let mut h=read_data(d,*group.last().ok_or_else(err)?)?;
         for &child in &group[1..group.len()-1]{
             let name=string(&mut h,4)?;if name.is_empty()||name.contains('/'){return Err(err())}
@@ -209,6 +217,45 @@ impl<'a> OgawaIndex<'a>{
         let mut seen=BTreeMap::<i32,bool>::new();
         for v in out.values(){for &f in &v.faces{if let Some(old)=seen.insert(f,v.exclusive){if old||v.exclusive{return Err(err())}}}}
         Ok(out)
+    }
+    /// Return validated `(instance_path, prototype_path)` pairs declared via Alembic
+    /// `isInstance=1` / `.instanceSource` metadata. Rejects dangling or cyclic chains.
+    pub fn resolved_instances(&self)->Res<Vec<(&str,&str)>>{
+        let paths=self.unique_paths()?;
+        self.objects.iter().filter(|o|o.is_instance).map(|o|{
+            Ok((o.path.as_str(), Self::source(&paths, &o.path)?.path.as_str()))
+        }).collect()
+    }
+
+    fn unique_paths(&self)->Res<BTreeMap<&str,&OgawaObject<'a>>> {
+        let paths:BTreeMap<_,_>=self.objects.iter().map(|o|(o.path.as_str(),o)).collect();
+        if paths.len()!=self.objects.len(){return Err(err())}
+        Ok(paths)
+    }
+
+    fn source<'b>(paths:&BTreeMap<&str,&'b OgawaObject<'a>>,path:&str)->Res<&'b OgawaObject<'a>> {
+        let mut obj=*paths.get(path).ok_or_else(err)?;
+        let mut visited=std::collections::BTreeSet::new();
+        while obj.is_instance {
+            if visited.len()>=64 || !visited.insert(obj.path.as_str()) {
+                return Err(AetherError::ParseError(format!("Cyclic or too deep Alembic instance chain at {}",obj.path)))
+            }
+            let target=obj.instance_source.as_deref().ok_or_else(err)?;
+            obj=*paths.get(target).ok_or_else(||AetherError::ParseError(format!("Dangling Alembic instance source '{target}' on '{}'",obj.path)))?;
+        }
+        Ok(obj)
+    }
+
+    /// Borrow the shape prototype's property and resolve its own clock. Local
+    /// transforms continue to use the instance's path in world_xform_at.
+    pub fn shape_property_at(&self,path:&str,property:&str,seconds:f64,select:OgawaTimeSelect)
+        ->Res<Option<(&OgawaProperty<'a>,usize)>> {
+        if !seconds.is_finite() || !property.starts_with('/') {return Err(err())}
+        let shape=Self::source(&self.unique_paths()?,path)?;
+        shape.properties.get(property).map(|p|{
+            Ok((p,xform::choose(p,&self.clocks,seconds,select)?))
+        }).transpose()
+
     }
 }
 

@@ -2687,7 +2687,7 @@
       "limits": "Single visible layer and top-level NodeTree only; no viewport draw order/socket sub-selection or UI sync claim"
     }
   ],
-  "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894",
+  "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0",
   "viewport_context_probe": {
     "status": "CONTEXT_REQUIRED",
     "evidence": "Earlier isolated reference run RegionView3D.update hit GPU_matrix_ortho_set 0xc0000005 without context; deliberately not retried"

@@ -1,0 +1,179 @@
+{
+  "wave": "271_d",
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "passed": 34,
+  "failed": 0,
+  "cases": {
+    "blank_image": {
+      "pass": true,
+      "max_abs_error": 2.384185793236071e-08,
+      "tolerance": 3e-06
+    },
+    "rgb_node": {
+      "pass": true,
+      "max_abs_error": 2.8610229518832853e-08,
+      "tolerance": 3e-06
+    },
+    "rel_to_px_scalars": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 3e-06
+    },
+    "rel_to_px_diag_per_dim": {
+      "pass": true,
+      "max_abs_error": 2.066040050152651e-08,
+      "tolerance": 3e-06
+    },
+    "levels_combined": {
+      "pass": true,
+      "max_abs_error": 3.6654663304602764e-08,
+      "tolerance": 3e-06
+    },
+    "levels_red": {
+      "pass": true,
+      "max_abs_error": 4.7683715642676816e-08,
+      "tolerance": 3e-06
+    },
+    "levels_green": {
+      "pass": true,
+      "max_abs_error": 4.7683715642676816e-08,
+      "tolerance": 3e-06
+    },
+    "levels_blue": {
+      "pass": true,
+      "max_abs_error": 5.473480224615912e-08,
+      "tolerance": 3e-06
+    },
+    "levels_luminance": {
+      "pass": true,
+      "max_abs_error": 3.6654663304602764e-08,
+      "tolerance": 3e-06
+    },
+    "curve_rgb_standard": {
+      "pass": true,
+      "max_abs_error": 2.9579391480627493e-07,
+      "tolerance": 3e-06
+    },
+    "curve_rgb_filmlike": {
+      "pass": true,
+      "max_abs_error": 2.339500426717933e-07,
+      "tolerance": 3e-06
+    },
+    "hue_correct_modified": {
+      "pass": true,
+      "max_abs_error": 3.842059326242264e-07,
+      "tolerance": 3e-06
+    },
+    "glare_bloom_high_img": {
+      "pass": true,
+      "max_abs_error": 1.48925781040532e-07,
+      "tolerance": 3e-06
+    },
+    "glare_bloom_high_glare": {
+      "pass": true,
+      "max_abs_error": 6.220382689492432e-08,
+      "tolerance": 3e-06
+    },
+    "glare_bloom_high_hl": {
+      "pass": true,
+      "max_abs_error": 9.536743172944284e-08,
+      "tolerance": 3e-06
+    },
+    "glare_bloom_med": {
+      "pass": true,
+      "max_abs_error": 2.055709839021702e-07,
+      "tolerance": 3e-06
+    },
+    "glare_bloom_low": {
+      "pass": true,
+      "max_abs_error": 2.2192382775898523e-07,
+      "tolerance": 3e-06
+    },
+    "glare_fog_glow": {
+      "pass": true,
+      "max_abs_error": 3.5943603471366714e-07,
+      "tolerance": 3e-06
+    },
+    "glare_star_diag": {
+      "pass": true,
+      "max_abs_error": 1.8627929687653477e-07,
+      "tolerance": 3e-06
+    },
+    "glare_star_axis": {
+      "pass": true,
+      "max_abs_error": 2.8811950691931543e-07,
+      "tolerance": 3e-06
+    },
+    "glare_streaks": {
+      "pass": true,
+      "max_abs_error": 2.9446182248094033e-07,
+      "tolerance": 3e-06
+    },
+    "glare_ghosts": {
+      "pass": true,
+      "max_abs_error": 2.9481506347295294e-07,
+      "tolerance": 3e-06
+    },
+    "glare_sun_beams": {
+      "pass": true,
+      "max_abs_error": 2.4421081534775624e-07,
+      "tolerance": 3e-06
+    },
+    "glare_kernel_float": {
+      "pass": true,
+      "max_abs_error": 2.4023132327855024e-07,
+      "tolerance": 3e-06
+    },
+    "glare_kernel_color": {
+      "pass": true,
+      "max_abs_error": 7.328155517960511e-07,
+      "tolerance": 3e-06
+    },
+    "dblur_full": {
+      "pass": true,
+      "max_abs_error": 1.8848419192085686e-07,
+      "tolerance": 3e-06
+    },
+    "displace_bilinear_clip": {
+      "pass": true,
+      "max_abs_error": 1.8617858885683347e-06,
+      "tolerance": 3e-06
+    },
+    "displace_nearest_repeat": {
+      "pass": true,
+      "max_abs_error": 9.536743172944284e-08,
+      "tolerance": 3e-06
+    },
+    "displace_bilinear_extend": {
+      "pass": true,
+      "max_abs_error": 1.8617858885683347e-06,
+      "tolerance": 3e-06
+    },
+    "corner_pin_bilinear_clip_img": {
+      "pass": true,
+      "max_abs_error": 3.695582427964972e-06,
+      "tolerance": 5e-06
+    },
+    "corner_pin_bilinear_clip_plane": {
+      "pass": true,
+      "max_abs_error": 2.944335941723608e-08,
+      "tolerance": 3e-06
+    },
+    "corner_pin_nearest_repeat_img": {
+      "pass": true,
+      "max_abs_error": 9.536743172944284e-08,
+      "tolerance": 3e-06
+    },
+    "corner_pin_non_convex": {
+      "pass": true,
+      "max_abs_error": 9.536743172944284e-08,
+      "tolerance": 3e-06
+    },
+    "inpaint_hole_size4": {
+      "pass": true,
+      "max_abs_error": 9.812469481396136e-08,
+      "tolerance": 3e-06
+    }
+  }
+}

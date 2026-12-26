@@ -3,6 +3,7 @@
 
 pub mod modal_w2;
 pub mod avi_w2;
+pub mod compositor_w287;
 
 use serde::{Deserialize, Serialize};
 

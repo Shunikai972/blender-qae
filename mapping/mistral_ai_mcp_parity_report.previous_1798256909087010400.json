@@ -1,0 +1,22 @@
+{
+  "scope": "native-only AI MCP; no Blender differential claim",
+  "blender_differential": false,
+  "build_command": [
+    "cargo",
+    "build",
+    "--locked",
+    "--offline",
+    "-j1",
+    "--target-dir",
+    "target/mistral_supervisor/build",
+    "-p",
+    "aether_cli",
+    "--bin",
+    "aether"
+  ],
+  "build_exit": 101,
+  "build_stderr": "error: failed to download `libdeflate_nrp v0.4.0`\n\nCaused by:\n  attempting to make an HTTP request, but --offline was specified\n",
+  "errors": [
+    "build failed with exit 101"
+  ]
+}

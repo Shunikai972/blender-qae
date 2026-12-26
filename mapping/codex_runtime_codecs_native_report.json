@@ -1,0 +1,46 @@
+{
+  "version": "5.2.2 LTS",
+  "commit": "d13f752e3b9c",
+  "formats": {
+    "AVIF": {
+      "bytes": 412,
+      "size": [
+        32,
+        32
+      ],
+      "native_samples_linear": [
+        0.0,
+        1.0
+      ]
+    },
+    "JPEG2000": {
+      "bytes": 271,
+      "size": [
+        32,
+        32
+      ],
+      "native_samples_linear": [
+        0.011764707043766975,
+        1.0
+      ]
+    },
+    "WEBP": {
+      "bytes": 62,
+      "size": [
+        32,
+        32
+      ],
+      "native_samples_linear": [
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "scope": "Blender 5.2.2 native encode + reopen only. Not Rust parity, independent decoder reported separately.",
+  "hashes": {
+    "codex_strip.avif": "fd0078a32b6714942630dd859281a91ebb0e94e4d9b8a96a27df173fcbb91403",
+    "codex_strip.jp2": "0b9c0a8faf887fbb8de7039c318db11a3a065dbaced549a142d35150ecacfe3a",
+    "codex_strip.webp": "a48e3675584157e560c71acd522653ed2655a2a303d7fd35a14fd7bfbd9d9c0d"
+  },
+  "status": "PASS"
+}

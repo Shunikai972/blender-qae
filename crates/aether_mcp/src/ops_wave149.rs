@@ -244,7 +244,7 @@ pub fn execute(engine: &mut AetherEngine, idname: &str, params: &Value) -> Resul
                 Ok(json!({ "op": idname, "copied": cnt, "backend": "rust_native" }))
             }
             "object.visual_geometry_to_objects" => {
-                let (ev, _) = engine.scene.find_by_name(obj_n).ok_or_else(|| AetherError::NotFound(obj_n.into()))?.evaluate_world_mesh();
+                let ev = engine.mesh_for_stage(obj_n, "evaluated")?.0;
                 let id = engine.scene.add_object(format!("{obj_n}_Visual"), ev, Transform::default());
                 Ok(json!({ "op": idname, "object_id": id.to_string(), "backend": "rust_native" }))
             }
@@ -258,8 +258,8 @@ pub fn execute(engine: &mut AetherEngine, idname: &str, params: &Value) -> Resul
             "object.vertex_parent_set" => {
                 let pn = opt_str(params, "parent").ok_or_else(|| AetherError::InvalidInput("requires 'parent'".into()))?;
                 let pid = engine.scene.find_by_name(pn).ok_or_else(|| AetherError::NotFound(pn.into()))?.id;
-                let obj = engine.scene.find_by_name_mut(obj_n).ok_or_else(|| AetherError::NotFound(obj_n.into()))?;
-                obj.parent = Some(pid);
+                let cid = engine.scene.find_by_name(obj_n).ok_or_else(|| AetherError::NotFound(obj_n.into()))?.id;
+                engine.scene.set_parent(cid, Some(pid))?;
                 Ok(json!({ "op": idname, "parent": pn, "backend": "rust_native" }))
             }
             _ => Err(AetherError::InvalidInput(format!("No headless implementation: {idname}"))),

@@ -1,0 +1,121 @@
+{
+  "wave": 227,
+  "blender_version": "5.2.2 LTS",
+  "passed": 7,
+  "total": 7,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "voronoi_4d_f1",
+      "pass": true,
+      "max_error": 8e-06,
+      "tolerance": 0.0005,
+      "aether": [
+        0.613116,
+        0.613116,
+        0.613116
+      ],
+      "blender": [
+        0.613124,
+        0.613124,
+        0.613124
+      ]
+    },
+    {
+      "name": "voronoi_4d_f2",
+      "pass": true,
+      "max_error": 6e-06,
+      "tolerance": 0.0005,
+      "aether": [
+        0.696158,
+        0.696158,
+        0.696158
+      ],
+      "blender": [
+        0.696152,
+        0.696152,
+        0.696152
+      ]
+    },
+    {
+      "name": "voronoi_4d_dte",
+      "pass": true,
+      "max_error": 1.7e-05,
+      "tolerance": 0.0005,
+      "aether": [
+        0.026318,
+        0.026318,
+        0.026318
+      ],
+      "blender": [
+        0.026301,
+        0.026301,
+        0.026301
+      ]
+    },
+    {
+      "name": "voronoi_4d_smooth",
+      "pass": true,
+      "max_error": 4e-06,
+      "tolerance": 0.0005,
+      "aether": [
+        0.616859,
+        0.616859,
+        0.616859
+      ],
+      "blender": [
+        0.616863,
+        0.616863,
+        0.616863
+      ]
+    },
+    {
+      "name": "voronoi_4d_nsphere",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.403947,
+        0.403947,
+        0.403947
+      ],
+      "blender": [
+        0.403947,
+        0.403947,
+        0.403947
+      ]
+    },
+    {
+      "name": "voronoi_4d_color",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.592422,
+        0.185348,
+        0.82077
+      ],
+      "blender": [
+        0.592421,
+        0.185348,
+        0.82077
+      ]
+    },
+    {
+      "name": "voronoi_4d_position",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.757575,
+        1.015369,
+        0.422074
+      ],
+      "blender": [
+        0.757575,
+        1.015369,
+        0.422074
+      ]
+    }
+  ]
+}

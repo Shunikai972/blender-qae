@@ -158,7 +158,9 @@
       "feature": "KHR materials properties, quantization, tex transforms, lights and punctual",
       "evidence": "Baseline PBR and textures only; exact support per extension to inspect.",
       "acceptance": "Authentic GLB extension fixtures; unknown required extension rejects rather than pretending.",
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "local_evidence": "R10 GLB KHR_mesh_quantization: 11 comparisons against Blender (7 exact, 4 numerical), 6 native guards. Signed POSITION/UV/morph, normalized normals and tangents, COLOR_0 with explicit BYTE_COLOR projection. Missing and unknown required extension checks. Materials, lights and texture transforms remain open.",
+      "report": "mapping/codex_w2_rigs_gltf_quant_report.json"
     },
     {
       "id": "dna.legacy",
@@ -188,14 +190,16 @@
       "feature": "OpenEXR advanced deep/multipart tiled & compression families",
       "evidence": "Existing EXR modules; audit broad writer/read gaps not exhaustive.",
       "acceptance": "Actual independent codec fixtures with known channel arrays/quantization.",
-      "status": "PARTIAL"
+      "status": "EXACT_MATCH",
+      "local_evidence": "R9 actual HALF single-part RGBA scanline: binary16 nearest/ties-even incl signs, subnormals, NaN and overflow; explicit ScanlineOrder TopDown/BottomUp, legacy raw writer top-down (renderer contract) and import bottom-up unchanged, no renderer edits. Raw/RLE/ZIPS/ZIP native import and strict RLE decoder (negative128 safely, no truncation/overrun/underrun/trailing bytes), bounded dimensions/offset spans. Existing PIZ pure-Rust tinyexr codec reverified actual raw fallback and genuinely compressed blocks. 16 native-Blender dims/pixels plus2 native guards all exact; separate10 Blender fixture-only checks (6 self-check,4 actual compressed payload). 48x19 HDR/ties/subnormal/alpha and128x64 PIZ actual compressed2 blocks; RLE19/ZIPS19/ZIP2. Three new Rust tests incl exhaustive65536 half patterns, 64 IO full lib passes; 61 replays. No broad EXR tiles/deep/AOV/DWA or arbitrary image formats claim."
     },
     {
       "id": "io.images",
       "feature": "AVIF, JPEG2000, WEBP, DPX, image metadata and import/export",
-      "evidence": "Audit imbuf formats incomplete; no assumption implementation.",
+      "evidence": "DPX v2 XPDS RGB10 linear packing A: 3 Blender imports and 3 exports, exact samples, dimensions and row order. AVIF, JPEG2000, WebP, general metadata untested.",
       "acceptance": "Use native safe codec implementations with independent Blender reference.",
-      "status": "UNTESTED"
+      "status": "PARTIAL",
+      "report": "mapping/codex_w2_rigs_dpx10_report.json"
     },
     {
       "id": "io.obj_mtl",
@@ -533,6 +537,77 @@
         "weighted/user auto and TCB, no all FBX layer mixing",
         "wrapper native 90 checks count as one Rust test, not Blender comparisons"
       ]
+    },
+    {
+      "id": "W2-R9",
+      "rust_tests": {
+        "passed": 64,
+        "failed": 0,
+        "ignored": 0,
+        "new": 3,
+        "historical_replay": 61
+      },
+      "build_attempts": [
+        0
+      ],
+      "diff_reports": [
+        {
+          "path": "mapping/codex_w2_rigs_exr_half_report.json",
+          "sha256": "817f22f6d4bd675b44ce76d94e48d9c98e57e5eb6cef5251750259e719ab5d32",
+          "bytes": 4412372,
+          "passed": 28,
+          "failed": 0,
+          "statuses": {
+            "EXACT_MATCH": 28
+          },
+          "duration_s": 7.358999999938533,
+          "max_error": 0
+        }
+      ],
+      "unique_measurements": 18,
+      "blender_differential": 16,
+      "native_guards": 2,
+      "fixture_only_checks": 10,
+      "fixture_only_breakdown": {
+        "blender_self_check": 6,
+        "blender_compression_check": 4
+      },
+      "limits": "HALF RGBA scanline raw/RLE/ZIPS/ZIP/PIZ plus explicit row order, existing PIZ decoder reverified; no broader tile/deep/lossy claims."
+    },
+    {
+      "id": "post_w251_dpx10",
+      "report": "mapping/codex_w2_rigs_dpx10_report.json",
+      "unique_measurements": 6,
+      "blender_differential": 6,
+      "rust_lib_passed": 69,
+      "exit_code": 0,
+      "limits": "DPX v2 XPDS RGB10 linear packing A: 3 Blender imports and 3 exports, exact samples, dimensions and row order. AVIF, JPEG2000, WebP, general metadata untested."
+    },
+    {
+      "id": "post_w258_gltf_quantization",
+      "report": "mapping/codex_w2_rigs_gltf_quant_report.json",
+      "sha256": "fac0acfecb9d2f49bb09b39786ec15384e4d3ff5d35f6ae1371079af5c5d7bd6",
+      "unique_measurements": 17,
+      "blender_differential": 11,
+      "native_guards": 6,
+      "isolated_rust_tests": 3,
+      "exit_code": 0,
+      "limits": "Required KHR_mesh_quantization signed integer POSITION/morph/UV, normalized normals/tangents, authored linear COLOR_0; explicit Blender byte-color projection. No material transforms, general KHR, or full glTF skin claim."
     }
-  ]
+  ],
+  "checkpoint_a3_r11_curves": {
+    "status_counts": {
+      "NUMERICAL_MATCH": 9,
+      "PARTIAL": 13,
+      "EXACT_MATCH": 5,
+      "QUALITY_COMPARISON": 1
+    },
+    "scope": "Inventory recount only. Earlier evidence retained."
+  },
+  "post258_recount": {
+    "NUMERICAL_MATCH": 9,
+    "PARTIAL": 13,
+    "EXACT_MATCH": 5,
+    "QUALITY_COMPARISON": 1
+  }
 }

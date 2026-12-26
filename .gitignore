@@ -4,3 +4,13 @@ tests/*.aether.json
 tests/*.blend
 *.tmp
 mapping/blender_runtime_introspection.json
+
+__pycache__/
+*.pyc
+*.bak
+*.log
+.env
+.env.*
+*.blend
+*.blend1
+*.blend2

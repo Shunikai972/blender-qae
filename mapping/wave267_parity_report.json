@@ -1,0 +1,64 @@
+{
+  "wave": 267,
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "passed": 11,
+  "failed": 0,
+  "cases": {
+    "sep_green": {
+      "pass": true,
+      "max_abs_error": 2.384185793236071e-08,
+      "tolerance": 2e-06
+    },
+    "combine_brga": {
+      "pass": true,
+      "max_abs_error": 2.384185793236071e-08,
+      "tolerance": 2e-06
+    },
+    "switch_on": {
+      "pass": true,
+      "max_abs_error": 2.384185793236071e-08,
+      "tolerance": 2e-06
+    },
+    "switch_off": {
+      "pass": true,
+      "max_abs_error": 2.384185793236071e-08,
+      "tolerance": 2e-06
+    },
+    "pixelate_2": {
+      "pass": true,
+      "max_abs_error": 2.384185793236071e-08,
+      "tolerance": 2e-06
+    },
+    "pixelate_3": {
+      "pass": true,
+      "max_abs_error": 1.3465118353650496e-08,
+      "tolerance": 2e-06
+    },
+    "box_mask_add": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 2e-06
+    },
+    "ellipse_mask_add": {
+      "pass": true,
+      "max_abs_error": 1.1920928910669204e-08,
+      "tolerance": 2e-06
+    },
+    "split_rot": {
+      "pass": true,
+      "max_abs_error": 2.384185793236071e-08,
+      "tolerance": 2e-06
+    },
+    "luma_matte_img": {
+      "pass": true,
+      "max_abs_error": 2.8474426261304586e-08,
+      "tolerance": 2e-06
+    },
+    "luma_matte_mask": {
+      "pass": true,
+      "max_abs_error": 2.8474426261304586e-08,
+      "tolerance": 2e-06
+    }
+  }
+}

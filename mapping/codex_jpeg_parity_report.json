@@ -1,0 +1,14 @@
+[
+  {
+    "encoder": "rust",
+    "error": 2,
+    "tolerance": 3,
+    "status": "PASS"
+  },
+  {
+    "encoder": "blender",
+    "error": 1,
+    "tolerance": 1,
+    "status": "PASS"
+  }
+]

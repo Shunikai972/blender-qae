@@ -27,14 +27,18 @@ pub fn apply(e:&mut AetherEngine,owner_name:&str,p:&Value)->Result<Value,AetherE
     let owners:Vec<_>=e.scene.objects.values().filter(|o|o.name==owner_name).collect();
     if owners.len()!=1{return Err(err("Owner missing or ambiguous"))}
     let owner=owners[0];let id=owner.id;
-    if owner.parent.is_some(){return Err(err("Parent-relative Track To application requires a checked world-to-local TRS context"))}
+    if owner.parent.is_some()||e.scene.has_effective_object_constraints_in_ancestry(id)?{
+        return Err(err("Track To one-shot application requires explicit unparented TRS without effective persistent constraint stack"))
+    }
     let tz=match p.get("use_target_z"){None=>false,Some(v)=>v.as_bool().ok_or_else(||err("use_target_z must be bool"))?};
     let target=if let Some(v)=p.get("target_object"){
         if p.get("target_location").is_some()||p.get("target_rotation_euler").is_some(){return Err(err("Conflicting Track To target contexts"))}
         let n=v.as_str().ok_or_else(||err("target_object must be object name"))?;
         let rows:Vec<_>=e.scene.objects.values().filter(|o|o.name==n).collect();
         if rows.len()!=1{return Err(err("Target absent or ambiguous"))}
-        if rows[0].id==id||rows[0].parent.is_some(){return Err(err("Self-target and parent-relative target require a different context"))}
+        if rows[0].id==id||rows[0].parent.is_some()||e.scene.has_effective_object_constraints_in_ancestry(rows[0].id)?{
+            return Err(err("Self-target, parent-relative or effective persistent constrained target requires a different Track To context"))
+        }
         rows[0].transform
     }else{
         let location=vec3(p.get("target_location").ok_or_else(||err("Explicit Track To target location or object required"))?)?;

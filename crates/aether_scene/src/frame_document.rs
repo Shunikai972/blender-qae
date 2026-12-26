@@ -92,7 +92,8 @@ impl FrameDocument {
         let before=self.evaluated_matrices()?;
         let obj=self.scene.objects.get(&active).ok_or_else(||bad("Missing active object"))?;
         if self.options.tracks.get(&active).is_some_and(|k|!k.is_empty())||
-           self.options.copy_location.get(&active).is_some_and(|c|!c.is_empty()){
+           self.options.copy_location.get(&active).is_some_and(|c|!c.is_empty())||
+           self.scene.has_effective_object_constraints_in_ancestry(active)?{
             return Err(bad("Active animated/constrained apply transform requires explicit bake"))
         }
         let basis=obj.transform.to_matrix();

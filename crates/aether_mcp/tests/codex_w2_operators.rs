@@ -642,7 +642,9 @@ fn checked_copy_limits_mcp_is_explicit_atomic_and_never_implicit_floor(){
         assert!(apply(&mut e,p).is_err());
         assert_eq!(serde_json::to_value(&e.scene).unwrap(),initial);
     }
-    assert!(op(&mut e,"object.constraint_add",json!({"object":"Owner","type":"COPY_LOCATION"})).is_err());
+    // Persistent COPY_LOCATION is now supported by R10 canonical Scene;
+    // R9 remaining unsupported stack type and legacy faux alias must still fail.
+    assert!(op(&mut e,"object.constraint_add",json!({"object":"Owner","type":"COPY_ROTATION"})).is_err());
     assert!(op(&mut e,"object.constraint_add",json!({"object":"Owner","kind":"COPY_LOCATION","target_location":[1,2,3]})).is_err());
     assert_eq!(serde_json::to_value(&e.scene).unwrap(),initial);
     let r=apply(&mut e,json!({"object":"Owner","kind":"COPY_LOCATION","target_object":"Target","axes":[true,false,true],"invert":[true,false,true],"influence":0.5})).unwrap();
@@ -667,4 +669,131 @@ fn checked_copy_limits_mcp_is_explicit_atomic_and_never_implicit_floor(){
     apply(&mut e,json!({"object":"Owner","kind":"COPY_ROTATION","target_object":"Target","mix_mode":"BEFORE","euler_order":"YZX","influence":0.37})).unwrap();
     assert_ne!(serde_json::to_value(&e.scene).unwrap(),baseline);
     e.call_tool("transaction.rollback",&json!({})).unwrap();assert_eq!(serde_json::to_value(&e.scene).unwrap(),baseline);
+}
+
+
+#[test]
+fn persistent_constraint_mcp_lifecycle_evaluates_canonical_scene_and_guards_raw_tools(){
+    use aether_math::Transform;
+    let mut e=fixture();let mesh=aether_geometry::Mesh::create_box("Constraint",[2.,2.,2.]);
+    let owner=e.scene.add_object("Owner",mesh.clone(),Transform{location:[1.,0.,0.],..Default::default()});
+    let target=e.scene.add_object("Target",mesh,Transform{location:[4.,2.,-1.],..Default::default()});
+    let inspect=|e:&mut AetherEngine,name:&str| e.call_tool("constraint.inspect",&json!({"object":name})).unwrap();
+    let raw=e.scene.objects[&owner].transform;
+    let added=op(&mut e,"object.constraint_add",json!({"object":"Owner","type":"COPY_LOCATION"})).unwrap();
+    let id=added["affected_id"].as_str().unwrap().to_string();let s=inspect(&mut e,"Owner");
+    assert_eq!(s["stack"][0]["id"],id);assert_eq!(s["stack"][0]["target"],Value::Null);
+    assert_eq!(s["evaluated_matrix"][0][3],1.);assert_eq!(e.scene.objects[&owner].transform,raw);
+    e.call_tool("constraint.configure",&json!({"object":"Owner","constraint_id":id,"target_object":"Target","influence":0.5})).unwrap();
+    let s=inspect(&mut e,"Owner");assert_eq!(s["stack"][0]["target"],"Target");assert_eq!(s["evaluated_matrix"][0][3],2.5);
+    assert_eq!(e.scene.objects[&owner].transform,raw);
+    let frame=e.call_tool("scene.evaluate_frame",&json!({"frame":1.0})).unwrap();
+    let actual=frame["objects"].as_array().unwrap().iter().find(|o|o["name"]=="Owner").unwrap();
+    assert_eq!(actual["matrix"][0][3],2.5);assert_eq!(actual["world_bounds"]["min"][0],1.5);
+    let all=e.call_tool("scene.inspect",&json!({})).unwrap();let inspected=all["data"]["objects"].as_array().unwrap().iter().find(|o|o["name"]=="Owner").unwrap();
+    assert_eq!(inspected["world_location_m"][0],2.5);assert_eq!(inspected["location"][0],1.0);assert_eq!(inspected["world_matrix_context"],"canonical_constraint_graph");
+    let before=serde_json::to_value(&e.scene).unwrap();
+    assert!(e.call_tool("rig.apply_constraint",&json!({"object":"Owner","kind":"COPY_LOCATION","target_object":"Target"})).is_err());
+    assert!(e.call_tool("rig.apply_constraint",&json!({"object":"Target","kind":"COPY_LOCATION","target_object":"Owner"})).is_err());
+    assert!(e.call_tool("rig.apply_constraint",&json!({"object":"Target","kind":"TRACK_TO","target_object":"Owner"})).is_err());
+    assert!(e.call_tool("goal.solve_clearance",&json!({"movable":"Owner","fixed":"Target"})).is_err());
+    let mut options=serde_json::Map::new();options.insert(owner.0.to_string(),json!([{"target":target.0,"axes":[true,true,true],"invert":[false,false,false],"use_offset":false,"influence":1.}]));
+    assert!(e.call_tool("scene.evaluate_frame",&json!({"frame":1.0,"options":{"copy_location":options}})).is_err());
+    assert_eq!(serde_json::to_value(&e.scene).unwrap(),before);
+    // Native cycle preflight, cross-owner stable ID and unsupported types.
+    let r=op(&mut e,"object.constraint_add",json!({"object":"Target","type":"COPY_LOCATION"})).unwrap();
+    let other_id=r["affected_id"].as_str().unwrap().to_string();let stage=serde_json::to_value(&e.scene).unwrap();
+    assert!(e.call_tool("constraint.configure",&json!({"object":"Target","constraint_id":other_id,"target_object":"Owner"})).is_err());
+    assert!(e.call_tool("constraint.configure",&json!({"object":"Owner","constraint_id":other_id,"target_object":"Target"})).is_err());
+    assert!(op(&mut e,"object.constraint_add",json!({"object":"Owner","type":"COPY_ROTATION"})).is_err());
+    assert!(op(&mut e,"constraint.copy",json!({"object":"Owner","constraint":"Copy Location","owner":"BONE"})).is_err());
+    assert_eq!(serde_json::to_value(&e.scene).unwrap(),stage);
+    let r=e.call_tool("constraint.configure",&json!({"object":"Owner","constraint_id":id,"target_object":"Owner"})).unwrap();
+    assert_eq!(r["target_applied"],false);assert_eq!(inspect(&mut e,"Owner")["stack"][0]["target"],Value::Null);
+    e.call_tool("transaction.undo",&json!({})).unwrap();assert_eq!(inspect(&mut e,"Owner")["stack"][0]["target"],"Target");
+    let r=e.call_tool("constraint.configure",&json!({"object":"Owner","constraint_id":id,"influence":2.0})).unwrap();
+    assert_eq!(r["state"]["stack"][0]["influence"],1.);
+    let r=op(&mut e,"object.duplicate",json!({"object":"Owner","new_name":"Owner.001","linked":false})).unwrap();assert_eq!(r["status"],"FINISHED");
+    let duplicate=inspect(&mut e,"Owner.001");assert_eq!(duplicate["stack"][0]["target"],"Target");assert_ne!(duplicate["stack"][0]["id"],id);
+    let before_delete=serde_json::to_value(&e.scene).unwrap();
+    let r=op(&mut e,"object.delete",json!({"object":"Target"})).unwrap();assert_eq!(r["status"],"FINISHED");
+    assert_eq!(inspect(&mut e,"Owner")["stack"][0]["target"],Value::Null);assert_eq!(inspect(&mut e,"Owner.001")["stack"][0]["target"],Value::Null);
+    assert!(!e.scene.objects.contains_key(&target));assert_eq!(e.scene.objects[&owner].transform,raw);
+    e.call_tool("transaction.undo",&json!({})).unwrap();assert_eq!(serde_json::to_value(&e.scene).unwrap(),before_delete);
+    assert_eq!(inspect(&mut e,"Owner.001")["stack"][0]["target"],"Target");
+    e.call_tool("transaction.redo",&json!({})).unwrap();assert_eq!(inspect(&mut e,"Owner.001")["stack"][0]["target"],Value::Null);
+    e.scene.validate_object_constraints().unwrap();
+}
+
+#[test]
+fn persistent_constraint_legacy_delete_routes_unlink_every_target_without_dangling(){
+    use aether_math::Transform;
+    for (operator,p) in [
+        ("ed.lib_id_unlink",json!({"id":"Target"})),
+        ("outliner.collection_hierarchy_delete",json!({"collection":"DeleteMe"})),
+        ("outliner.id_operation",json!({"name":"Target","type":"DELETE"})),
+        ("outliner.object_operation",json!({"name":"Target","type":"DELETE"})),
+        ("outliner.delete",json!({"name":"Target"})),
+        ("outliner.id_delete",json!({"name":"Target"})),
+    ]{
+        let mut e=fixture();let m=aether_geometry::Mesh::create_box("Constraint",[1.,1.,1.]);
+        let owner=e.scene.add_object("Owner",m.clone(),Transform::default());
+        let target=e.scene.add_object("Target",m,Transform{location:[2.,0.,0.],..Default::default()});
+        e.scene.objects.get_mut(&target).unwrap().collection="DeleteMe".into();
+        op(&mut e,"object.constraint_add",json!({"object":"Owner","type":"COPY_LOCATION"})).unwrap();
+        e.call_tool("constraint.configure",&json!({"object":"Owner","constraint":"Copy Location","target_object":"Target"})).unwrap();
+        assert_eq!(e.scene.evaluated_object_world_matrix(owner).unwrap().m[0][3],2.0);
+        let r=op(&mut e,operator,p);assert!(r.is_ok(),"{operator}: {r:?}");
+        assert!(!e.scene.objects.contains_key(&target),"{operator} did not delete target");
+        assert_eq!(e.scene.constraints_for(owner).unwrap()[0].target(),None,"{operator} left dangling target");
+        assert_eq!(e.scene.evaluated_object_world_matrix(owner).unwrap().m[0][3],0.0);
+        e.scene.validate_object_constraints().unwrap();
+    }
+    let mut e=fixture();let m=aether_geometry::Mesh::create_box("Constraint",[1.,1.,1.]);
+    let owner=e.scene.add_object("Owner",m.clone(),Transform::default());
+    let target=e.scene.add_object("Target",m,Transform{location:[2.,0.,0.],..Default::default()});
+    op(&mut e,"object.constraint_add",json!({"object":"Owner","type":"COPY_LOCATION"})).unwrap();
+    e.call_tool("constraint.configure",&json!({"object":"Owner","constraint":"Copy Location","target_object":"Target"})).unwrap();
+    op(&mut e,"outliner.object_operation",json!({"name":"Owner","type":"DUPLICATE"})).unwrap();
+    let dup=e.scene.find_by_name("Owner.001").unwrap().id;
+    let x=e.scene.constraints_for(dup).unwrap();assert_eq!(x[0].target(),Some(target));
+    assert_ne!(x[0].id,e.scene.constraints_for(owner).unwrap()[0].id);
+    e.scene.validate_object_constraints().unwrap();
+}
+
+#[test]
+fn png_truncation_crc_and_atomic_file_history() {
+    let png: &[u8] = &[137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82, 0, 0, 0, 1, 0, 0, 0, 1, 8, 6, 0, 0, 0, 31, 21, 196, 137, 0, 0, 0, 13, 73, 68, 65, 84, 120, 156, 99, 248, 207, 240, 255, 63, 0, 6, 254, 2, 254, 12, 117, 137, 222, 0, 0, 0, 0, 73, 69, 78, 68, 174, 66, 96, 130];
+    let mut e = fixture();
+    struct TempFile(std::path::PathBuf);
+    impl Drop for TempFile {
+        fn drop(&mut self) { let _ = std::fs::remove_file(&self.0); }
+    }
+    let path = e.repo_root.join("tests").join(format!("one_{}_{}.png", std::process::id(),
+        std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos()));
+    std::fs::File::create_new(&path).unwrap();
+    let _guard = TempFile(path.clone());
+    let relative = path.strip_prefix(&e.repo_root).unwrap();
+    let params = json!({"filepath":relative});
+    let snapshot = e.call_tool("image.file_info",&json!({})).unwrap();
+    for n in [0,7,8,17,33,png.len()-1] {
+        std::fs::write(&path,&png[..n]).unwrap();
+        assert!(op(&mut e,"image.open",params.clone()).is_err());
+    }
+    let mut bad = png.to_vec();
+    bad[45] ^= 1;
+    std::fs::write(&path,bad).unwrap();
+    assert!(op(&mut e,"image.open",params.clone()).is_err());
+    assert_eq!(e.call_tool("image.file_info",&json!({})).unwrap(),snapshot);
+    std::fs::write(&path,png).unwrap();
+    op(&mut e,"image.open",params).unwrap();
+    let pixels = e.call_tool("image.file_pixels",&json!({})).unwrap();
+    assert_eq!(pixels["pixels"],json!([[1.0,0.0,1.0,1.0]]));
+    std::fs::write(&path,[]).unwrap();
+    assert!(op(&mut e,"image.reload",json!({})).is_err());
+    assert_eq!(e.call_tool("image.file_pixels",&json!({})).unwrap(),pixels);
+    op(&mut e,"ed.undo",json!({"editor":"IMAGE_EDITOR"})).unwrap();
+    assert!(e.w142.images.is_empty());
+    op(&mut e,"ed.redo",json!({"editor":"IMAGE_EDITOR"})).unwrap();
+    assert_eq!(e.call_tool("image.file_pixels",&json!({})).unwrap(),pixels);
 }

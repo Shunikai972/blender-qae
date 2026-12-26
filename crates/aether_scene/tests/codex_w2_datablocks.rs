@@ -359,3 +359,47 @@ fn frame_document_keeps_world_and_rejects_bad_persisted_context(){
     assert!(doc.save_json_atomic(&path).is_err());assert_eq!(first,std::fs::read(&path).unwrap());
     std::fs::remove_file(path).unwrap();
 }
+
+
+#[test]
+fn canonical_object_constraints_persist_edit_and_transaction_lifecycle(){
+    use aether_scene::object_constraints::ObjectConstraintKind;
+    use aether_core::{ConstraintId,ObjectId};
+    fn edit(s:&mut Scene,o:ObjectId,id:ConstraintId,update:impl FnOnce(&mut aether_scene::object_constraints::ObjectConstraintRecord)){
+        let mut c=s.constraints_for(o).unwrap().iter().find(|c|c.id==id).unwrap().clone();update(&mut c);s.replace_object_constraint(o,id,c).unwrap();
+    }
+    let mut s=Scene::new("Persistent constraints");let a=s.add_object("A",Mesh::create_box("A",[1.;3]),Transform{location:[1.,2.,3.],..Default::default()});let b=s.add_object("B",Mesh::create_box("B",[1.;3]),Transform{location:[4.,-2.,7.],..Default::default()});
+    // Legacy JSON has no registry and round-trips with the same field set.
+    let original=serde_json::to_value(&s).unwrap();assert!(original.get("object_constraints").is_none());let old:Scene=serde_json::from_value(original.clone()).unwrap();assert_eq!(original,serde_json::to_value(old).unwrap());
+    let old=s.clone();let mut tx=TransactionManager::default();tx.begin("add canonical",&s).unwrap();let id=s.add_copy_location_constraint(a).unwrap();assert_eq!(s.constraints_for(a).unwrap().len(),1);assert_eq!(s.constraints_for(a).unwrap()[0].target(),None);assert_eq!(s.evaluated_object_world_matrix(a).unwrap(),s.object_world_matrix(a).unwrap());
+    assert!(tx.preview(&s).unwrap().entries.iter().any(|e|e.details.iter().any(|d|d=="object constraints changed")));tx.commit(&s).unwrap();let with_add=s.clone();s=tx.undo(&s).unwrap();assert_eq!(serde_json::to_vec(&s).unwrap(),serde_json::to_vec(&old).unwrap());s=tx.redo(&s).unwrap();assert_eq!(serde_json::to_vec(&s).unwrap(),serde_json::to_vec(&with_add).unwrap());
+    tx.begin("edit canonical",&s).unwrap();edit(&mut s,a,id,|c|{let ObjectConstraintKind::CopyLocation(settings)=&mut c.kind;settings.target=Some(b);c.influence=0.25;});assert!(tx.preview(&s).unwrap().entries.iter().any(|e|e.details.iter().any(|d|d=="object constraints changed")));tx.commit(&s).unwrap();
+    assert_eq!(s.constraints_for(a).unwrap()[0].id,id);assert_eq!(s.object_world_matrix(a).unwrap().m[0][3],1.);assert_eq!(s.evaluated_object_world_matrix(a).unwrap().m[0][3],1.75);let world=s.evaluated_object_world_mesh(a).unwrap().0;assert_eq!(world.vertices[0][0],s.objects[&a].source_mesh.vertices[0][0]+1.75);
+    let second=s.duplicate_object_constraint(a,id).unwrap();assert_ne!(id,second);assert_eq!(s.constraints_for(a).unwrap().iter().map(|c|c.id).collect::<Vec<_>>(),vec![id,second]);assert_eq!(s.constraints_for(a).unwrap()[1].name,"Copy Location.001");assert_eq!(s.constraints_for(a).unwrap()[1].target(),Some(b));
+    let old=s.clone();assert!(s.move_object_constraint(a,second,0).unwrap());assert_eq!(s.constraints_for(a).unwrap()[0].id,second);assert!(!s.move_object_constraint(a,second,0).unwrap());let same=s.clone();assert!(!s.move_object_constraint(a,second,99).unwrap());assert_eq!(serde_json::to_vec(&same).unwrap(),serde_json::to_vec(&s).unwrap());assert!(old.diff(&s).entries.iter().any(|e|e.details.iter().any(|d|d=="object constraints changed")));
+    let linked=s.duplicate_object(a,"LinkedConstraint",true).unwrap();let direct=s.duplicate_object(a,"DirectConstraint",false).unwrap();assert_eq!(s.objects[&a].mesh_id,s.objects[&linked].mesh_id);assert_ne!(s.objects[&a].mesh_id,s.objects[&direct].mesh_id);
+    assert_ne!(s.constraints_for(a).unwrap()[0].id,s.constraints_for(linked).unwrap()[0].id);assert_ne!(s.constraints_for(direct).unwrap()[0].id,s.constraints_for(linked).unwrap()[0].id);let lid=s.constraints_for(linked).unwrap()[0].id;edit(&mut s,linked,lid,|c|c.influence=0.9);assert_eq!(s.constraints_for(a).unwrap()[0].influence,0.25);
+    let before=serde_json::to_vec(&s).unwrap();let path=std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(format!("../../target/codex_w2_core/constraints_test_{}.json",std::process::id()));s.save_json_atomic(&path).unwrap();let first=std::fs::read(&path).unwrap();let restored=Scene::load_json_checked(&path,10_000_000).unwrap();assert_eq!(before,serde_json::to_vec(&restored).unwrap());
+    let mut invalid=s.clone();invalid.object_constraints.get_mut(&a).unwrap()[0].id=ConstraintId(a.0);assert!(invalid.save_json_atomic(&path).is_err());assert_eq!(first,std::fs::read(&path).unwrap());std::fs::remove_file(path).unwrap();
+    let invalid={let mut v=serde_json::to_value(&s).unwrap();v["object_constraints"][a.0.to_string()][0]["influence"]=serde_json::json!(2.0);v};assert!(serde_json::from_value::<Scene>(invalid).is_err());
+    s.remove_object_checked(b).unwrap();assert!(s.constraints_for(a).unwrap().iter().all(|c|c.target().is_none()));assert!(s.constraints_for(linked).unwrap().iter().all(|c|c.target().is_none()));assert!(s.constraints_for(direct).unwrap().iter().all(|c|c.target().is_none()));
+    s.remove_object_constraint(a,second).unwrap();s.remove_object_constraint(a,id).unwrap();assert!(!s.object_constraints.contains_key(&a));s.validate_datablocks().unwrap();
+}
+
+#[test]
+fn canonical_constraint_dependency_cache_and_atomic_invalid_graph(){
+    use aether_scene::{object_constraints::ObjectConstraintKind,frame::{FrameRuntime,FrameOptions,FrameDemand,FrameKey,CopyLocation}};
+    use std::sync::Arc;
+    let mut s=Scene::new("Constraint graph");let owner=s.add_object("Owner",Mesh::create_box("o",[1.;3]),Transform::default());let target=s.add_object("Target",Mesh::create_box("t",[1.;3]),Transform{location:[1.,2.,3.],..Default::default()});let child=s.add_object("Child",Mesh::create_box("c",[1.;3]),Transform::default());let clean=s.add_object("Clean",Mesh::create_box("cl",[1.;3]),Transform::default());s.set_parent(child,Some(owner)).unwrap();
+    let id=s.add_copy_location_constraint_with_target(owner,Some(target)).unwrap();let mut rt=FrameRuntime::default();let demand=FrameDemand::all(&s);rt.evaluate_demand(&s,&FrameOptions::default(),&demand,2).unwrap();let before=rt.world_mesh(owner).unwrap().clone();let clean_arc=rt.world_mesh(clean).unwrap().clone();let child_arc=rt.world_mesh(child).unwrap().clone();
+    s.set_location("Target",[3.,2.,4.]).unwrap();let done=rt.evaluate_demand(&s,&FrameOptions::default(),&demand,2).unwrap();assert!(done.contains(&FrameKey::Matrix(owner))&&done.contains(&FrameKey::Matrix(child)));assert!(!Arc::ptr_eq(&before,rt.world_mesh(owner).unwrap()));assert!(!Arc::ptr_eq(&child_arc,rt.world_mesh(child).unwrap()));assert!(Arc::ptr_eq(&clean_arc,rt.world_mesh(clean).unwrap()));assert!(rt.evaluate_demand(&s,&FrameOptions::default(),&demand,2).unwrap().is_empty());
+    s.refresh_spatial_semantics_checked(0.001).unwrap();
+    assert!(s.semantics.relations.iter().any(|r|r.from==owner&&r.to==clean&&r.relation==aether_semantics::SemanticRelationKind::Above));
+    let before=serde_json::to_vec(&s).unwrap();let mut invalid=s.constraints_for(owner).unwrap()[0].clone();let ObjectConstraintKind::CopyLocation(c)=&mut invalid.kind;c.target=Some(child);assert!(s.replace_object_constraint(owner,id,invalid.clone()).is_err());assert_eq!(before,serde_json::to_vec(&s).unwrap());assert!(s.set_parent(target,Some(owner)).is_err());assert_eq!(before,serde_json::to_vec(&s).unwrap());
+    let mut options=FrameOptions::default();options.copy_location.insert(owner,vec![CopyLocation{target,axes:[true;3],invert:[false;3],use_offset:false,influence:1.}]);let owner_arc=rt.world_mesh(owner).unwrap().clone();assert!(rt.evaluate_demand(&s,&options,&demand,2).is_err());assert!(Arc::ptr_eq(&owner_arc,rt.world_mesh(owner).unwrap()));
+    assert!(s.apply_transform("Owner").is_err());assert!(s.join_source_meshes("Owner",&["Clean".into()]).is_err());assert_eq!(before,serde_json::to_vec(&s).unwrap());
+    // Actual self-target clears the reference; disabled cyclic target is retained
+    // but re-enabling a native dependency cycle is an atomic explicit refusal.
+    invalid.mute=true;s.replace_object_constraint(owner,id,invalid.clone()).unwrap();assert_eq!(s.constraints_for(owner).unwrap()[0].target(),Some(child));invalid.mute=false;let before=serde_json::to_vec(&s).unwrap();assert!(s.replace_object_constraint(owner,id,invalid).is_err());assert_eq!(before,serde_json::to_vec(&s).unwrap());
+    let mut own=s.constraints_for(owner).unwrap()[0].clone();let ObjectConstraintKind::CopyLocation(c)=&mut own.kind;c.target=Some(owner);let out=s.replace_object_constraint(owner,id,own).unwrap();assert!(!out.target_applied&&out.record.target().is_none());assert!(!s.has_effective_object_constraints_in_ancestry(child).unwrap());
+}

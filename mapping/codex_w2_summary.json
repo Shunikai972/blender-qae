@@ -1,12 +1,12 @@
 {
-  "status": "EIGHTH_CYCLE_CHECKPOINT_VALIDATED_NOT_FULL_PARITY",
-  "updated_utc": "2026-12-25T03:49:57.596129+00:00",
+  "status": "POST_W251_PARTIAL_CHECKPOINT",
+  "updated_utc": "2026-12-25T18:00:56.911634+00:00",
   "agent_count": 6,
   "model": "gpt-6.2-astra",
   "effort": "ultra",
   "first_wave_verified_commit": "182600aac2d125239d8029b599d26f445d6458b5",
   "plan": "docs/CODEX_GEMINI_COORDINATION_W2.md",
-  "queue": "A6 R9 frozen for eighth snapshot; next A5 R9 -> A2 R10 -> A1 R9 -> A4 R9 -> A3 R10 -> A6 R10",
+  "queue": "Workspace --locked --offline --no-fail-fast active on target/codex_w2_operators. Earlier build predates route and Ico fixes. Final --workspace --lib --tests and updated examples queued. Recheck reports before claiming full workspace.",
   "gemini": {
     "existing_session": "Gemini Helium Extra High in Antigravity",
     "direct_message_queued": true,
@@ -16,7 +16,7 @@
     "direct_message_delivered": true,
     "observed_working": true,
     "ack_file": "docs/CODEX_GEMINI_ACK_W2.md",
-    "latest_verified_scope": "W202 4/4 Cryptomatte/Motion Blur/Motion Vectors, 27/27 render lib; W203 Huang ongoing. W200 renderer still published, W201/202 local. Persistent Scene proposal transmitted through app, root read-only audit found no renderer direct literal/raw calls, ACK pending.",
+    "latest_verified_scope": "W204 6/6 VDB sparse V2 trilinear and GPU raymarch light, W203 Huang 3/3, W202 Cryptomatte/Motion Blur4/4. W205 active; W200 published. Persistent Scene proposal and request for W204 snapshot delivered in actual app via Send now at W204 close, Working observed; ACK pending.",
     "sparse_interface": "docs/CODEX_GEMINI_VDB_INTERFACE_W2.md",
     "g7_acknowledged": true,
     "validated_snapshot_requested_in_app": true,
@@ -27,7 +27,8 @@
       "files": 102,
       "check": "cargo check --workspace --all-targets --locked --offline --features aether_cli/vulkan RC0 (189s)"
     },
-    "last_check": "04:40 CET quota retry via app successfully resumed; 04:47 CET ACK W202 read."
+    "last_check": "04:58 CET active app, new user turn received and working; quota recovered.",
+    "post_w251": "W254 read-only manifest observed. Static A2 R10 contract in docs/CODEX_W2_CORE_RENDER_INTERFACE_R10.md. Renderer integration not tested by Codex."
   },
   "progress": {
     "A1": "48 Rust tests, quad 7 QUALITY+5 PARTIAL, R2 diagonal collapse rejected and restored, real Multires/stack/cage 5 NUMERICAL_MATCH. Dyntopo true crash remains CONTEXT_REQUIRED.",
@@ -40,36 +41,79 @@
   "ledgers": [
     {
       "path": "mapping/codex_w2_core_ledger.json",
-      "sha256": "4c76d99a7d015659c2b1bbf3f01cb9d7c9f3b15e997c64712a0a043fff1d691e"
+      "sha256": "d9f1b36ffd4a4b6a7265e402b75625c53346524d37c4b6b0a69c4d7c16fb8974",
+      "total": 48,
+      "status_counts": {
+        "PARTIAL": 32,
+        "NUMERICAL_MATCH": 7,
+        "CONTEXT_REQUIRED": 6,
+        "QUALITY_COMPARISON": 1,
+        "EXACT_MATCH": 2
+      }
     },
     {
       "path": "mapping/codex_w2_geometry_ledger.json",
-      "sha256": "2f96907decc063d5cb3f007f1b171adaa7e8913fdbde981898c7d01a0df99e0c"
+      "sha256": "c2c73bec82cd1f691103673a70b524c93deb4a5b142a72d8ef0efe9e59f81315",
+      "total": 57,
+      "status_counts": {
+        "PARTIAL": 39,
+        "QUALITY_COMPARISON": 1,
+        "NUMERICAL_MATCH": 4,
+        "UNTESTED": 10,
+        "FAILED": 1,
+        "CONTEXT_REQUIRED": 2
+      }
     },
     {
       "path": "mapping/codex_w2_nodes_ledger.json",
-      "sha256": "b50dc85ad661af01da68d92c8bfde13106fdbd7154f46a8b47b9a52d9924a2c0"
+      "sha256": "d2321388fdec202c998191886b1a9ebde965ee35a7571559d5dea42c2b45e585",
+      "total": 564,
+      "status_counts": {
+        "PARTIAL": 141,
+        "UNTESTED": 414,
+        "CONTEXT_REQUIRED": 9
+      }
     },
     {
       "path": "mapping/codex_w2_operators_ledger.json",
-      "sha256": "6f767e1b01cabfd165d45e79c7cfa1e84c9f5fe182104ab70f841124114d196c"
+      "sha256": "6ba2ba0523b4a7891c549421f5fd773c0c9a9167d746a523cae4ea8c3ada8687",
+      "total": 299,
+      "status_counts": {
+        "UNTESTED": 69,
+        "PARTIAL": 21,
+        "CONTEXT_REQUIRED": 209
+      }
     },
     {
       "path": "mapping/codex_w2_rigs_ledger.json",
-      "sha256": "c74be5c05f43580c2507b2e719a4fd4cb67fe60f78935d728f0af89b86a33185"
+      "sha256": "879babd2deeb4af3ef3a7d5ff63bdb75908e541b46bd67c2b3b5c5fa53b86107",
+      "total": 28,
+      "status_counts": {
+        "NUMERICAL_MATCH": 9,
+        "PARTIAL": 13,
+        "EXACT_MATCH": 5,
+        "QUALITY_COMPARISON": 1
+      }
     },
     {
       "path": "mapping/codex_w2_volumes_ledger.json",
-      "sha256": "66c429c19c6a2a94dd6ba71ec52ecd3b9fb0fd25c27165504639d211ede4b989"
+      "sha256": "b7968978964e91df2d86519d5902d8bcdbddc9fe7c6a7511f03a8383606bf8e3",
+      "total": 44,
+      "status_counts": {
+        "EXACT_MATCH": 9,
+        "NUMERICAL_MATCH": 2,
+        "PARTIAL": 27,
+        "QUALITY_COMPARISON": 6
+      }
     }
   ],
   "validation_policy": "No global percentage; keep failure/partial/context-required; implement real functionality, safely reject unavailable context, no simulated false success.",
   "publication": {
-    "commit": "28a5a28e04cbc7dbb4c10f6479fc7b85baf0e0a3",
+    "commit": "c4369a6889492527e64cb1109d3f7854529da094",
     "remote_verified": true,
-    "files": 75,
-    "check": "cargo check --workspace --all-targets --locked --offline --features aether_cli/vulkan RC0 (55.62s)",
-    "status": "seventh checkpoint, not final"
+    "files": 87,
+    "check": "cargo check --workspace --all-targets --locked --offline --features aether_cli/vulkan RC0 (59s)",
+    "status": "eighth checkpoint, not final"
   },
   "third_cycle_progress": {
     "A1": "51 Rust tests; checked BSP 12 NUMERICAL, 3 PARTIAL open inputs with explicit error. R4 real Blender mask/Dyntopo references now work after honest undo initialization.",
@@ -119,11 +163,48 @@
     "A3": "R9 38/38 (34 exact4 numerical max1.192e-7), 29 Rust, R2 49/49 and R3 39/39 replay, UV real graph import/store. GN69 PARTIAL188 UNTESTED9 CONTEXT_REQUIRED, Function55 PARTIAL.",
     "A6": "R9 146/146 (117 replays+29 numerical max5.617915e-7, 143 exact/num+3 QUALITY); 32 Rust unique. 2499 actual descriptions 2220/219/60; clip open/reload promoted, old false object.constraint_add baking explicitly unsupported without persistent context. Ledger299 21 PARTIAL/69 UNTESTED/209 CONTEXT_REQUIRED, historical2190 15 PARTIAL/2174 UNTESTED/1 CONTEXT_REQUIRED. Original gap RC1 preserved. R10 canonical Scene API proposal prepared, no production yet."
   },
-  "snapshot_validation": {
-    "files": 87,
-    "check": "cargo check --workspace --all-targets --locked --offline --features aether_cli/vulkan",
-    "exit_code": 0,
-    "duration_seconds": 59.0,
-    "scope": "staged Codex snapshot plus latest separately published Gemini renderer; no full integrated test or global parity claim; later local work not included"
+  "ninth_cycle_progress": {
+    "A5": "R9 28/28 EXACT max0; 16 actual native-Blender import/export all pixels +2 native guards and 10 fixture-only (6 Blender IEEE half,4 compressed payload). 64/64 full IO (3 new,61 replays); 531 cumulative measures native/refs/guards (+10 fixture-only +4 QUALITY DLS), 47 Rust distinct.",
+    "A2": "R10 canonical Scene 653/653 (648 exact5 NUM max1.192093e-7), 38 transient is_valid excluded,17/17 Rust incl2 new; 5 examples,10/10 scripts RC0 (frame51/cross90/FrameDoc2NUM+2QUALITY/join1292/apply61 unchanged), A6 API delivered; renderer, .blend import and other types remain PARTIAL.",
+    "A1": "R9 63/63 Rust; vertex slide9/9 real NUM max4.768e-8, legacy helper untouched, signed/clamp/even/flip real.",
+    "A4": "R9 BPHYS25/25 (24 EXACT, 1 consumption negative NUM), 12 native payloads vs official Zstd,12 real cloth/soft .blend reopen positions exact, modified vertex z+.125 in cache only confirmed; 109 campaign RC0 including shared IO,2 new A4. Rigid type6 crash UNTESTED.",
+    "A3": "R10 sources applied and cargo check RC0, PC transient disconnect during link, no binary result confirmed; token remains A3 for controlled retry then 39 diff.",
+    "A6": "R10 MCP canonical adapter and tests prepared, hashes unchanged after reconnect; awaits A3 transfer; no native proof yet."
+  },
+  "post_w251": {
+    "A1": "Torus isolated candidate rustc RC0, rejected first trial RC1, final 1 QUALITY RC0. 12 gates, 240 faces, zero opposing normals, volume error 1.286e-7 vs source. Production unchanged. Cargo test-profile example also built RC0.",
+    "A2": "No Cargo. Verified Rust binaries. Scene replay RC0 648 EXACT 97 NUM 2 QUALITY. RNA order RC0 76856 declarations in 4012 groups, not compiled index introspection. Contract in docs/VALIDATION_CODEX_W2_CORE.md.",
+    "A3": "Cargo RC0 38/38. R10 initial 35/39, FMA rejected RC1 37/39, default graph fix 38/39 RC1. Newell final 39/39 RC0 (25 EXACT 14 NUM), extra 24/24 RC0 (6 EXACT 18 NUM), R9 38/38 RC0 (34 EXACT 4 NUM). Four FAILED now PARTIAL.",
+    "A4": "Rust isolated 2/2 RC0. R9 25/25 RC0, R10 rigid type 6 6 EXACT 1 NUM RC0 after explicit cache name/index. Default Blender crash 3221225477 unresolved. Cargo test-profile example RC0 and same 7/7 RC0 integrated replay.",
+    "A5": "Cargo aether_io lib 69/69 RC0. DPX 6 EXACT RC0. EXR HALF replay 16 Blender + 2 native guards + 10 fixture checks RC0. io.images PARTIAL.",
+    "A6": "Cargo 35/35 RC0. 7 EXACT PNG 48 NUM constraints RC0. Audits RC0. Historical 2190 = 25 PARTIAL 2165 UNTESTED. 60 unrouted."
+  },
+  "r11_curves": {
+    "rust_before_kite_fix": 109,
+    "rust_after_kite_fix_targeted": 16,
+    "rust_rc": 0,
+    "regression_before_kite_fix": {
+      "R9": 38,
+      "R10": 39,
+      "holdout": 24,
+      "rc": 0
+    },
+    "initial_expanded_rc": 1,
+    "final_rc": 0,
+    "report": "mapping/codex_w2_nodes_r11_curves_report.json",
+    "sha256": "27742804b7294e78e13274e929ccdaffcf8127d7b0d52699ce1b54d52f8c1790",
+    "EXACT_MATCH": 13,
+    "NUMERICAL_MATCH": 35,
+    "FAILED": 0
+  },
+  "post258": {
+    "A1": "4 isolated Rust tests and 9 Blender brush checks RC0. 7 EXACT 2 NUM. POINT FLOAT_COLOR scope.",
+    "A2": "12 RNA EXACT RC0. 9 CDF fixture checks separate. Asset Browser live reload CONTEXT_REQUIRED.",
+    "A3": "Ico Sphere 11/11 rustc binary vs Blender, 2 EXACT 9 NUM RC0. Stale Cargo rlib 6/11 RC1 separately archived. Await current Cargo example.",
+    "A4": "6 EXACT Alembic instance comparisons, 12 NUM parent hair, 1 isolated Rust hair test RC0.",
+    "A5": "3 isolated Rust tests, 11 Blender glTF KHR_mesh_quantization (7 EXACT 4 NUM), 6 native gates RC0.",
+    "A6": "Final rustc: Wave83 2/2, Wave96 1/1, Wave98 1/1, 4/4 context guards RC0. Earlier Cargo 27/27 A6 and 3/3 guards. Live 2225/214/60, 7 PNG EXACT plus 7 guards, 8 vertex slides (4 EXACT,4 NUM) RC0.",
+    "workspace": "RUNNING",
+    "render": "Antigravity-owned, no changes. Last reported non-Codex count by owner 1005/1005, not replayed here."
   }
 }

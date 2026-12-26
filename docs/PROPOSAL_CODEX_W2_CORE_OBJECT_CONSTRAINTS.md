@@ -1,6 +1,6 @@
 # Proposal only — canonical persistent object constraints (A2 / A5 / A6)
 
-**Status: reference-only + design; not deployed, no Rust or MCP result yet.** Root prioritized this after validated R9 cross-object Lattice, before the previously staged asset-catalog overlay. A5 agrees to retain ownership of calculation kernels; A6 agrees to expose actual persisted Scene state through MCP rather than continue the old bake-on-add behavior. Shared schema deployment requires explicit coordinator/Gemini agreement and the next linker lease.
+**Historical proposal, initial WORLD Copy Location canonical Scene implementation validated in R10 (17/17 Rust, 653/653 scoped actual Blender comparison).** See `VALIDATION_CODEX_W2_CORE.md`; actual A6 MCP adoption/renderer/IO/other types remain separate. Original reference-only report retained. Root prioritized this after validated R9 cross-object Lattice, before the previously staged asset-catalog overlay. A5 agrees to retain ownership of calculation kernels; A6 agrees to expose actual persisted Scene state through MCP rather than continue the old bake-on-add behavior. Coordinator approved shared initial scope at the R10 linker lease, after renderer/viewport call-site audit; no renderer/Gemini source changes.
 
 ## Why a real registry is needed
 

@@ -55,8 +55,8 @@
       "id": "depsgraph.constraints_general",
       "track": "P0",
       "status": "PARTIAL",
-      "evidence": "Only world copy-location in W2 FrameRuntime",
-      "next": "Connect native A5 evaluated constraint results; extend space/constraint semantics"
+      "evidence": "Only world copy-location in W2 FrameRuntime | R10 canonical persistent ordered COPY_LOCATION WORLD records, graph/cache and true lifecycle tested. No identity claim for other constraint types and stale Blender is_valid not counted.",
+      "next": "Integrate A5 world kernels with checked supported TRS and typed spaces; MCP entrypoint A6 and renderer/IO integration."
     },
     {
       "id": "depsgraph.modifier_chain_source_eval",
@@ -159,9 +159,9 @@
     {
       "id": "rna.pointer_collections_enum_flags",
       "track": "P1",
-      "status": "UNTESTED",
-      "evidence": "Runtime typed scalar and float arrays only",
-      "next": "Object identity resolution, pointer/collection callbacks, enum flags"
+      "status": "PARTIAL",
+      "evidence": "12/12 EXACT_MATCH vs live Blender 5.2.2. Object.parent assign/replace/clear, ToolSettings.snap_elements flags and invalid item rollback, Collection.objects link/duplicate/unlink. Fixture bound callbacks only.",
+      "next": "Verify scalar enum vs flag distinction, pointer target constraints, empty serialized collections, wider integrated Scene/MCP callbacks."
     },
     {
       "id": "rna.dynamic_array_shapes",
@@ -292,30 +292,30 @@
     {
       "id": "rna.lazy_first_match_registry_index",
       "track": "P0",
-      "status": "UNTESTED",
-      "evidence": "R7 lazy std OnceLock grouped index staged (first occurrence and order retained); no production writes yet.",
-      "next": "Compile same-match/order all registry values and 771-query native linear-vs-index benchmark; no Blender performance claim."
+      "status": "PARTIAL",
+      "evidence": "Live Blender ordered metadata + first-lookup verification across 4012 groups, 76856 property declarations, zero mismatches. R7 native all-entry first/index order test previously passed with unchanged library SHA; native debug benchmark replay RC0 (3 x 771 queries). No direct Rust runtime dump compared to bpy.",
+      "next": "Compare a compiled native lookup dump with bpy including missing IDs and synthetic duplicate keys."
     },
     {
       "id": "depsgraph.frame_document_persistence",
       "track": "P0",
-      "status": "UNTESTED",
-      "evidence": "FrameOptions serializable standalone, but not persisted alongside Scene by existing save.",
-      "next": "Add FrameDocument with dedicated validated JSON schema and atomic write/read, explicit parent inverse/constraint tracks & demand; Blender scene replay plus native reload."
+      "status": "PARTIAL",
+      "evidence": "R10 verified binary post-W251 replay: 2 NUMERICAL_MATCH, 2 QUALITY_COMPARISON (shear), native JSON round-trip matrix delta zero on 4 cases. No Blender .blend persistence parity.",
+      "next": "Extend animation/action tracks and shear cases; separate authored JSON preservation from Blender operator parity."
     },
     {
       "id": "depsgraph.cross_object_lattice_modifier",
       "track": "P0",
-      "status": "UNTESTED",
-      "evidence": "Actual BKE lattice kernel 8/8, not integrated into scene frame dependency stack.",
-      "next": "Explicit cross-object LatticeModifierBinding with matrix dependencies/source control revisions and ordered local modifier stages; real Blender cross-frame mutation fixture."
+      "status": "PARTIAL",
+      "evidence": "R10 verified binary post-W251 replay: 90 NUMERICAL_MATCH across 2700 coordinates, max abs 4.326125e-7, ordered Array, group/invert, control edits and shared-source invariants.",
+      "next": "Extend shape-key and animation contexts plus multiple interacting lattice owners."
     },
     {
       "id": "assets.catalog_reload_overlays",
       "track": "P1",
-      "status": "UNTESTED",
-      "evidence": "CDF parse/service + filter done; reload unsaved overlays and deletion persistence missing.",
-      "next": "Read pinned asset_catalog_test.cc reload fixture; pure service state merge and explicit conflict/deletion diagnostics, preserve first-loaded."
+      "status": "CONTEXT_REQUIRED",
+      "evidence": "9/9 native checks against pinned asset_catalog_test.cc refresh_catalogs_with_modification expectations on both real CDF fixtures. No Blender reload executed. Background poll false for catalog_delete, catalog_new, catalogs_save, library_refresh.",
+      "next": "Use a writable temporary Asset Browser library in interactive Blender. Repeat local rename and subtree deletion before external CDF swap, refresh and save. Compare saved UUID/path/simple name."
     },
     {
       "id": "rna.registry_lookup_index",
@@ -331,9 +331,16 @@
       "status": "NUMERICAL_MATCH",
       "evidence": "R9 actual Blender 90/90 groups, 2700 scalar, max4.326125e-7 <=3e-6 (original36/1080, holdout54/1620). Independent owner animation + target parent + Array before/after, real sparse vertex group/invert, missing group unrestricted with invert ignored, actual control mutation and shared source; native COW/failed frame rollback validated. Explicit FrameDeformOptions, not arbitrary modifier/GN or active shape-key animation.",
       "next": "MCP explicit context adoption A6, cross-object multiple lattice owner/relative group stages, full shape-key/animation evaluation and lattice datablock persistence separate."
+    },
+    {
+      "id": "scene.object_constraints_canonical_lifecycle",
+      "track": "P0",
+      "status": "PARTIAL",
+      "evidence": "COPY_LOCATION WORLD canonical ordered record, stable ConstraintId, default target None record no transform bake, add/copy/replace/move/remove, duplicate, actual target unlink delete/join, serde default empty/persistence/transaction and active graph validation. Actual pinned Blender lifecycle 653/653 leaf checks (648 exact,5 numeric max1.192093e-7 at 3e-6); 38 transient is_valid flags excluded. Two new native integration tests cover ID/diff/undo/reload/graph cache/semantic Above and atomic errors. A6 actual MCP implementation next under own scope; no other constraint types/space, renderer or constrained join geometry claim.",
+      "next": "A6 real MCP lifecycle; supported A5 kernels later with explicit spaces/TRS; renderer/A5 .blend integration and unsupported constraints separate. No fake object.constraint_add for unsupported types."
     }
   ],
-  "updated": "2026-12-25T03:38:55.166700+00:00",
+  "updated": "2026-12-25T17:48:32.152335+00:00",
   "rust_tests": 39,
   "differentials": {
     "frame": {
@@ -480,6 +487,16 @@
       "max_abs": 4.326124525277919e-07,
       "report": "mapping/codex_w2_cross_lattice_report.json",
       "scope": "actual Blender world/local mesh arrays and shared control mesh positions, not all modifier stacks"
+    },
+    "object_constraints_R10": {
+      "passed": 653,
+      "failed": 0,
+      "exact": 648,
+      "numerical": 5,
+      "max_abs": 1.1920928955078125e-07,
+      "excluded_transient_is_valid": 38,
+      "scope": "actual pinned Blender COPY_LOCATION WORLD lifecycle and overlap/assignment, native canonical Scene record/graph and AETHER JSON reload vs actual Blender .blend reopen; no other types or constrained join geometry claimed; actual MCP A6 pending",
+      "report": "mapping/codex_w2_core_object_constraints_report.json"
     }
   },
   "cross_lane_rna_mcp": {
@@ -499,7 +516,7 @@
     "count_only_under_A6": true,
     "note": "A6 R5 replay after FrameDemand/R5 source updates, still request-local fixture."
   },
-  "rust_test_scope": "39 R6 broad (25 lib +14 scene integration), R7 targeted RNA 5/5 overlaps four prior and adds one, R8 targeted scene integration 15/15 overlaps 14 prior and adds one. Do not sum runs as independent cases.",
+  "rust_test_scope": "39 R6 broad (25 lib +14 scene integration), R7 targeted RNA 5/5 overlaps four prior and adds one, R8 targeted scene integration15/15 overlaps14 and adds one, R9 same15 replay plus native example assertions, R10 targeted scene17/17 overlaps15 and adds two. Replays not independent totals.",
   "cross_lane_clip_mcp": {
     "owner": "A6",
     "report": "mapping/codex_w2_clip_parity_report.json",
@@ -560,5 +577,85 @@
       "tests/differential/verify_codex_w2_core_cross_lattice.py": "bf7cc4e36a73d433684214c23687ae1af868fe7bb7ef08da5590658f39260167",
       "target/codex_w2_core/debug/examples/codex_w2_cross_lattice.exe": "b23b5fa6f828241a5d0b4ee78ab4e30b95b8106c4290c5d666c01bef59d4a5f0"
     }
+  },
+  "R10_targeted_replay": {
+    "rust_tests": 17,
+    "new_native_tests": 2,
+    "failed": 0,
+    "scope": "aether_scene codex_w2_datablocks 15 previous +2 new canonical lifecycle/graph/semantics; five examples rebuilt --locked",
+    "example_builds": 5,
+    "differential_scripts": 10,
+    "failed_scripts": 0,
+    "legacy_replays": {
+      "frame": 51,
+      "cross_lattice": 90,
+      "frame_document_numerical": 2,
+      "frame_document_quality": 2,
+      "join_scalar_values": 1292,
+      "apply_transform_scalar_values": 61
+    },
+    "hashes": {
+      "crates/aether_scene/src/object_constraints.rs": "1594fe8210e3ab1a48cb281e362a843f7f0337f91c9eaeac0ac1f13b47888f20",
+      "crates/aether_scene/src/lib.rs": "fe4b5306cffc6fb71619f25829ab480aa9fd141c69385a924532e0ed3aa7c6ae",
+      "crates/aether_scene/src/datablocks.rs": "2e8ea27ea768bb9199bd7da1166a1dc26ce9f58e77a0bb126fd430b3d286f72d",
+      "crates/aether_scene/src/frame.rs": "672c5676aa073c383ee4320632c5abb3ed529f86850f4c1bea6ea4be0cc042de",
+      "crates/aether_scene/src/frame_document.rs": "20e115359cd370bb1d6822a137258b6fd9e6c92e40798ce806297d0e69023e93",
+      "crates/aether_scene/src/join.rs": "5607a2392b43cb02cb950de74c5f90a982c1f35e30de45b448535a84c0de9a48",
+      "crates/aether_scene/src/persistence.rs": "2b4929177be3a57b63f68734500244ef78e13f9db07d39e2e61ea0c8e094ba0e",
+      "crates/aether_scene/examples/codex_w2_object_constraints.rs": "bdd92756d260fa99b885e351d16513c8fed8839ec860e51522f1c8b2b30afc03",
+      "crates/aether_scene/tests/codex_w2_datablocks.rs": "effdd78606c625435524622a077657369d3e9285bcedbdf8e53d1c23c4846475",
+      "tests/differential/verify_codex_w2_core_constraints.py": "70f12946364660f3f4799375eddb580372020c89c171e3d26ef57477c4678e9e",
+      "target/codex_w2_core/debug/examples/codex_w2_object_constraints.exe": "69541ce664eb2b782c08d9f5230097390490b0f42340c730ec720f2320aead12"
+    }
+  },
+  "post_W251_replay": {
+    "native_rust_tests_run": 0,
+    "existing_rust_examples": 4,
+    "report": "mapping/codex_w2_core_post_w251_replay.json",
+    "replay_rc": 0,
+    "registry_report": "mapping/codex_w2_core_rna_order_report.json",
+    "registry_rc": 0,
+    "counts": {
+      "PARTIAL": 31,
+      "NUMERICAL_MATCH": 7,
+      "CONTEXT_REQUIRED": 5,
+      "QUALITY_COMPARISON": 1,
+      "EXACT_MATCH": 2,
+      "UNTESTED": 2
+    }
+  },
+  "checkpoint_a3_r11_curves": {
+    "status_counts": {
+      "PARTIAL": 31,
+      "NUMERICAL_MATCH": 7,
+      "CONTEXT_REQUIRED": 5,
+      "QUALITY_COMPARISON": 1,
+      "EXACT_MATCH": 2,
+      "UNTESTED": 2
+    },
+    "scope": "Inventory recount only. Earlier evidence retained."
+  },
+  "A2_callbacks_replay": {
+    "rustc_rc": 0,
+    "existing_rlibs": "target/codex_w2_operators/debug/build",
+    "differential_rc": 0,
+    "report": "mapping/codex_w2_core_callbacks_report.json",
+    "rna_exact": 12,
+    "cdf_source_fixture_only": 9,
+    "cdf_live_reload": false,
+    "status_counts": {
+      "PARTIAL": 32,
+      "NUMERICAL_MATCH": 7,
+      "CONTEXT_REQUIRED": 6,
+      "QUALITY_COMPARISON": 1,
+      "EXACT_MATCH": 2
+    }
+  },
+  "post258_recount": {
+    "PARTIAL": 32,
+    "NUMERICAL_MATCH": 7,
+    "CONTEXT_REQUIRED": 6,
+    "QUALITY_COMPARISON": 1,
+    "EXACT_MATCH": 2
   }
 }

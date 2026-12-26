@@ -1,0 +1,1547 @@
+{
+  "build": "d13f752e3b9c",
+  "version": "5.2.2 LTS",
+  "tolerance_m": 1e-05,
+  "cases": [
+    {
+      "selected": "all",
+      "seg": 1,
+      "mark_seam": false,
+      "mark_sharp": false,
+      "rust_counts": [
+        24,
+        26
+      ],
+      "blender_counts": [
+        24,
+        26
+      ],
+      "max_vertex_error": 1.6858739341553915e-08,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 6,
+        "blender": 6,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "all",
+      "seg": 1,
+      "mark_seam": true,
+      "mark_sharp": false,
+      "rust_counts": [
+        24,
+        26
+      ],
+      "blender_counts": [
+        24,
+        26
+      ],
+      "max_vertex_error": 1.6858739341553915e-08,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 7,
+        "blender": 7,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "all",
+      "seg": 1,
+      "mark_seam": false,
+      "mark_sharp": true,
+      "rust_counts": [
+        24,
+        26
+      ],
+      "blender_counts": [
+        24,
+        26
+      ],
+      "max_vertex_error": 1.6858739341553915e-08,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 6,
+        "blender": 6,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 5,
+        "blender": 5,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "all",
+      "seg": 1,
+      "mark_seam": true,
+      "mark_sharp": true,
+      "rust_counts": [
+        24,
+        26
+      ],
+      "blender_counts": [
+        24,
+        26
+      ],
+      "max_vertex_error": 1.6858739341553915e-08,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 7,
+        "blender": 7,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 5,
+        "blender": 5,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "all",
+      "seg": 2,
+      "mark_seam": false,
+      "mark_sharp": false,
+      "rust_counts": [
+        56,
+        54
+      ],
+      "blender_counts": [
+        56,
+        54
+      ],
+      "max_vertex_error": 8.618026493804035e-08,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 6,
+        "blender": 6,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "all",
+      "seg": 2,
+      "mark_seam": true,
+      "mark_sharp": false,
+      "rust_counts": [
+        56,
+        54
+      ],
+      "blender_counts": [
+        56,
+        54
+      ],
+      "max_vertex_error": 8.618026493804035e-08,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 8,
+        "blender": 8,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "all",
+      "seg": 2,
+      "mark_seam": false,
+      "mark_sharp": true,
+      "rust_counts": [
+        56,
+        54
+      ],
+      "blender_counts": [
+        56,
+        54
+      ],
+      "max_vertex_error": 8.618026493804035e-08,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 6,
+        "blender": 6,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 6,
+        "blender": 6,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "all",
+      "seg": 2,
+      "mark_seam": true,
+      "mark_sharp": true,
+      "rust_counts": [
+        56,
+        54
+      ],
+      "blender_counts": [
+        56,
+        54
+      ],
+      "max_vertex_error": 8.618026493804035e-08,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 8,
+        "blender": 8,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 6,
+        "blender": 6,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "all",
+      "seg": 3,
+      "mark_seam": false,
+      "mark_sharp": false,
+      "rust_counts": [
+        96,
+        98
+      ],
+      "blender_counts": [
+        96,
+        98
+      ],
+      "max_vertex_error": 8.971071051205968e-08,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 6,
+        "blender": 6,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "all",
+      "seg": 3,
+      "mark_seam": true,
+      "mark_sharp": false,
+      "rust_counts": [
+        96,
+        98
+      ],
+      "blender_counts": [
+        96,
+        98
+      ],
+      "max_vertex_error": 8.971071051205968e-08,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 9,
+        "blender": 9,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "all",
+      "seg": 3,
+      "mark_seam": false,
+      "mark_sharp": true,
+      "rust_counts": [
+        96,
+        98
+      ],
+      "blender_counts": [
+        96,
+        98
+      ],
+      "max_vertex_error": 8.971071051205968e-08,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 6,
+        "blender": 6,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 7,
+        "blender": 7,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "all",
+      "seg": 3,
+      "mark_seam": true,
+      "mark_sharp": true,
+      "rust_counts": [
+        96,
+        98
+      ],
+      "blender_counts": [
+        96,
+        98
+      ],
+      "max_vertex_error": 8.971071051205968e-08,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 9,
+        "blender": 9,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 7,
+        "blender": 7,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "single",
+      "seg": 1,
+      "mark_seam": false,
+      "mark_sharp": false,
+      "rust_counts": [
+        10,
+        7
+      ],
+      "blender_counts": [
+        10,
+        7
+      ],
+      "max_vertex_error": 1.1920928910669204e-08,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 3,
+        "blender": 3,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "single",
+      "seg": 1,
+      "mark_seam": true,
+      "mark_sharp": false,
+      "rust_counts": [
+        10,
+        7
+      ],
+      "blender_counts": [
+        10,
+        7
+      ],
+      "max_vertex_error": 1.1920928910669204e-08,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 3,
+        "blender": 3,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "single",
+      "seg": 1,
+      "mark_seam": false,
+      "mark_sharp": true,
+      "rust_counts": [
+        10,
+        7
+      ],
+      "blender_counts": [
+        10,
+        7
+      ],
+      "max_vertex_error": 1.1920928910669204e-08,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 3,
+        "blender": 3,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "single",
+      "seg": 1,
+      "mark_seam": true,
+      "mark_sharp": true,
+      "rust_counts": [
+        10,
+        7
+      ],
+      "blender_counts": [
+        10,
+        7
+      ],
+      "max_vertex_error": 1.1920928910669204e-08,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 3,
+        "blender": 3,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "single",
+      "seg": 2,
+      "mark_seam": false,
+      "mark_sharp": false,
+      "rust_counts": [
+        12,
+        8
+      ],
+      "blender_counts": [
+        12,
+        8
+      ],
+      "max_vertex_error": 1.2143403001993312e-07,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "single",
+      "seg": 2,
+      "mark_seam": true,
+      "mark_sharp": false,
+      "rust_counts": [
+        12,
+        8
+      ],
+      "blender_counts": [
+        12,
+        8
+      ],
+      "max_vertex_error": 1.2143403001993312e-07,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "single",
+      "seg": 2,
+      "mark_seam": false,
+      "mark_sharp": true,
+      "rust_counts": [
+        12,
+        8
+      ],
+      "blender_counts": [
+        12,
+        8
+      ],
+      "max_vertex_error": 1.2143403001993312e-07,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "single",
+      "seg": 2,
+      "mark_seam": true,
+      "mark_sharp": true,
+      "rust_counts": [
+        12,
+        8
+      ],
+      "blender_counts": [
+        12,
+        8
+      ],
+      "max_vertex_error": 1.2143403001993312e-07,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "single",
+      "seg": 3,
+      "mark_seam": false,
+      "mark_sharp": false,
+      "rust_counts": [
+        14,
+        9
+      ],
+      "blender_counts": [
+        14,
+        9
+      ],
+      "max_vertex_error": 5.610976939633403e-08,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 5,
+        "blender": 5,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "single",
+      "seg": 3,
+      "mark_seam": true,
+      "mark_sharp": false,
+      "rust_counts": [
+        14,
+        9
+      ],
+      "blender_counts": [
+        14,
+        9
+      ],
+      "max_vertex_error": 5.610976939633403e-08,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 5,
+        "blender": 5,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "single",
+      "seg": 3,
+      "mark_seam": false,
+      "mark_sharp": true,
+      "rust_counts": [
+        14,
+        9
+      ],
+      "blender_counts": [
+        14,
+        9
+      ],
+      "max_vertex_error": 5.610976939633403e-08,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 5,
+        "blender": 5,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "single",
+      "seg": 3,
+      "mark_seam": true,
+      "mark_sharp": true,
+      "rust_counts": [
+        14,
+        9
+      ],
+      "blender_counts": [
+        14,
+        9
+      ],
+      "max_vertex_error": 5.610976939633403e-08,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 5,
+        "blender": 5,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "corner",
+      "seg": 1,
+      "mark_seam": false,
+      "mark_sharp": false,
+      "rust_counts": [
+        13,
+        10
+      ],
+      "blender_counts": [
+        13,
+        10
+      ],
+      "max_vertex_error": 1.6858739341553915e-08,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 5,
+        "blender": 5,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "corner",
+      "seg": 1,
+      "mark_seam": true,
+      "mark_sharp": false,
+      "rust_counts": [
+        13,
+        10
+      ],
+      "blender_counts": [
+        13,
+        10
+      ],
+      "max_vertex_error": 1.6858739341553915e-08,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 6,
+        "blender": 6,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "corner",
+      "seg": 1,
+      "mark_seam": false,
+      "mark_sharp": true,
+      "rust_counts": [
+        13,
+        10
+      ],
+      "blender_counts": [
+        13,
+        10
+      ],
+      "max_vertex_error": 1.6858739341553915e-08,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 5,
+        "blender": 5,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 5,
+        "blender": 5,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "corner",
+      "seg": 1,
+      "mark_seam": true,
+      "mark_sharp": true,
+      "rust_counts": [
+        13,
+        10
+      ],
+      "blender_counts": [
+        13,
+        10
+      ],
+      "max_vertex_error": 1.6858739341553915e-08,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 6,
+        "blender": 6,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 5,
+        "blender": 5,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "corner",
+      "seg": 2,
+      "mark_seam": false,
+      "mark_sharp": false,
+      "rust_counts": [
+        20,
+        15
+      ],
+      "blender_counts": [
+        20,
+        15
+      ],
+      "max_vertex_error": 1.2143403001993312e-07,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 5,
+        "blender": 5,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "corner",
+      "seg": 2,
+      "mark_seam": true,
+      "mark_sharp": false,
+      "rust_counts": [
+        20,
+        15
+      ],
+      "blender_counts": [
+        20,
+        15
+      ],
+      "max_vertex_error": 1.2143403001993312e-07,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 7,
+        "blender": 7,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "corner",
+      "seg": 2,
+      "mark_seam": false,
+      "mark_sharp": true,
+      "rust_counts": [
+        20,
+        15
+      ],
+      "blender_counts": [
+        20,
+        15
+      ],
+      "max_vertex_error": 1.2143403001993312e-07,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 5,
+        "blender": 5,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 6,
+        "blender": 6,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "corner",
+      "seg": 2,
+      "mark_seam": true,
+      "mark_sharp": true,
+      "rust_counts": [
+        20,
+        15
+      ],
+      "blender_counts": [
+        20,
+        15
+      ],
+      "max_vertex_error": 1.2143403001993312e-07,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 7,
+        "blender": 7,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 6,
+        "blender": 6,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "corner",
+      "seg": 3,
+      "mark_seam": false,
+      "mark_sharp": false,
+      "rust_counts": [
+        28,
+        22
+      ],
+      "blender_counts": [
+        28,
+        22
+      ],
+      "max_vertex_error": 8.971071051205968e-08,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 5,
+        "blender": 5,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "corner",
+      "seg": 3,
+      "mark_seam": true,
+      "mark_sharp": false,
+      "rust_counts": [
+        28,
+        22
+      ],
+      "blender_counts": [
+        28,
+        22
+      ],
+      "max_vertex_error": 8.971071051205968e-08,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 8,
+        "blender": 8,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "corner",
+      "seg": 3,
+      "mark_seam": false,
+      "mark_sharp": true,
+      "rust_counts": [
+        28,
+        22
+      ],
+      "blender_counts": [
+        28,
+        22
+      ],
+      "max_vertex_error": 8.971071051205968e-08,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 5,
+        "blender": 5,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 7,
+        "blender": 7,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "corner",
+      "seg": 3,
+      "mark_seam": true,
+      "mark_sharp": true,
+      "rust_counts": [
+        28,
+        22
+      ],
+      "blender_counts": [
+        28,
+        22
+      ],
+      "max_vertex_error": 8.971071051205968e-08,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 8,
+        "blender": 8,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 7,
+        "blender": 7,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "loop",
+      "seg": 1,
+      "mark_seam": false,
+      "mark_sharp": false,
+      "rust_counts": [
+        12,
+        10
+      ],
+      "blender_counts": [
+        12,
+        10
+      ],
+      "max_vertex_error": 1.6858739341553915e-08,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "loop",
+      "seg": 1,
+      "mark_seam": true,
+      "mark_sharp": false,
+      "rust_counts": [
+        12,
+        10
+      ],
+      "blender_counts": [
+        12,
+        10
+      ],
+      "max_vertex_error": 1.6858739341553915e-08,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 5,
+        "blender": 5,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "loop",
+      "seg": 1,
+      "mark_seam": false,
+      "mark_sharp": true,
+      "rust_counts": [
+        12,
+        10
+      ],
+      "blender_counts": [
+        12,
+        10
+      ],
+      "max_vertex_error": 1.6858739341553915e-08,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "loop",
+      "seg": 1,
+      "mark_seam": true,
+      "mark_sharp": true,
+      "rust_counts": [
+        12,
+        10
+      ],
+      "blender_counts": [
+        12,
+        10
+      ],
+      "max_vertex_error": 1.6858739341553915e-08,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 5,
+        "blender": 5,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "loop",
+      "seg": 2,
+      "mark_seam": false,
+      "mark_sharp": false,
+      "rust_counts": [
+        16,
+        14
+      ],
+      "blender_counts": [
+        16,
+        14
+      ],
+      "max_vertex_error": 1.4872570547932538e-07,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "loop",
+      "seg": 2,
+      "mark_seam": true,
+      "mark_sharp": false,
+      "rust_counts": [
+        16,
+        14
+      ],
+      "blender_counts": [
+        16,
+        14
+      ],
+      "max_vertex_error": 1.4872570547932538e-07,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 6,
+        "blender": 6,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "loop",
+      "seg": 2,
+      "mark_seam": false,
+      "mark_sharp": true,
+      "rust_counts": [
+        16,
+        14
+      ],
+      "blender_counts": [
+        16,
+        14
+      ],
+      "max_vertex_error": 1.4872570547932538e-07,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "loop",
+      "seg": 2,
+      "mark_seam": true,
+      "mark_sharp": true,
+      "rust_counts": [
+        16,
+        14
+      ],
+      "blender_counts": [
+        16,
+        14
+      ],
+      "max_vertex_error": 1.4872570547932538e-07,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 6,
+        "blender": 6,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "loop",
+      "seg": 3,
+      "mark_seam": false,
+      "mark_sharp": false,
+      "rust_counts": [
+        20,
+        18
+      ],
+      "blender_counts": [
+        20,
+        18
+      ],
+      "max_vertex_error": 7.568472932998237e-08,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "loop",
+      "seg": 3,
+      "mark_seam": true,
+      "mark_sharp": false,
+      "rust_counts": [
+        20,
+        18
+      ],
+      "blender_counts": [
+        20,
+        18
+      ],
+      "max_vertex_error": 7.568472932998237e-08,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 7,
+        "blender": 7,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "loop",
+      "seg": 3,
+      "mark_seam": false,
+      "mark_sharp": true,
+      "rust_counts": [
+        20,
+        18
+      ],
+      "blender_counts": [
+        20,
+        18
+      ],
+      "max_vertex_error": 7.568472932998237e-08,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    },
+    {
+      "selected": "loop",
+      "seg": 3,
+      "mark_seam": true,
+      "mark_sharp": true,
+      "rust_counts": [
+        20,
+        18
+      ],
+      "blender_counts": [
+        20,
+        18
+      ],
+      "max_vertex_error": 7.568472932998237e-08,
+      "bijective_geometry": true,
+      "face_connectivity_exact": true,
+      "seam": {
+        "rust": 7,
+        "blender": 7,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "sharp": {
+        "rust": 4,
+        "blender": 4,
+        "exact": true,
+        "missing": [],
+        "extra": []
+      },
+      "status": "PASS"
+    }
+  ],
+  "passed": 48,
+  "failed": 0,
+  "cargo_warnings": [],
+  "scope": "Geometry bijection, unordered face topology, Boolean seam/sharp edge layers. No UV coordinates/harden normals."
+}

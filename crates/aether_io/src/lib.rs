@@ -5,12 +5,14 @@
 //! - ASCII `.ply` export/import
 //! - Pure-Rust `.blend` mesh/object loader via `aether_dna`
 
+pub mod codex_jpeg;
 pub mod alembic;
 pub mod alembic_seq;
 pub use alembic_seq::{import_alembic_ogawa_sequences, import_alembic_ogawa_xforms, AbcCurveSample, AbcCurveSequence, AbcMeshSequence, AbcPointsSample, AbcPointsSequence, AbcSceneSequences, AbcXformTrack};
 pub mod blosc;
 mod inline;
 pub use inline::{import_csv_points,import_stl_ascii};
+pub mod dpx_rgb10;
 pub mod exr;
 pub mod exr_codec;
 pub mod exr_rle;
@@ -25,8 +27,10 @@ pub mod gltf_import;
 pub mod gltf_pbr;
 pub mod gltf_skin;
 pub mod gltf_tex;
+pub mod image_codecs;
 pub mod inflate;
 pub mod mdd;
+pub mod obj_mtl;
 pub mod openvdb;
 pub mod vdb_dense;
 pub mod ogawa_scene;
@@ -51,6 +55,10 @@ pub use gltf_import::{import_glb_scene, GlbAnimChannel, GlbAnimation, GlbImage, 
 pub use gltf_pbr::{export_scene_glb_pbr_anim, GlbPbrItem};
 pub use gltf_skin::{export_morph_glb, export_skinned_glb, GlbSkinItem};
 pub use gltf_tex::{encode_png_rgba8, export_textured_glb};
+pub use image_codecs::{
+    decode_bmp, decode_hdr, decode_png, decode_tga, encode_bmp, encode_hdr, encode_png,
+    encode_tga_raw, encode_tga_rle, rgbe_decode_pixel, rgbe_encode_pixel, Image8, ImageF32,
+};
 pub use inflate::{inflate_raw, zlib_decompress};
 pub use mdd::{read_mdd_bytes, write_mdd_bytes};
 pub use openvdb::{parse_vdb_header, write_vdb_header_only, write_vdb_multi_leaf_float_grid, write_vdb_sparse_float_grid, VdbGridDescriptor, VdbHeader};
@@ -181,27 +189,53 @@ pub fn export_stl_binary(mesh: &Mesh) -> Vec<u8> {
     out
 }
 
+pub fn export_stl_ascii(mesh: &Mesh) -> String {
+    let tri = mesh.triangulate();
+    let label: String = mesh.name.chars().map(|c| if c.is_ascii_whitespace() { '_' } else { c }).collect();
+    let mut s = String::with_capacity(64 + tri.triangles.len() * 180);
+    let _ = writeln!(s, "solid {label}");
+    for &[i0, i1, i2] in &tri.triangles {
+        let p = mesh.triangle_positions([i0, i1, i2]);
+        let n = (p[1] - p[0]).cross(p[2] - p[0]).try_normalize().unwrap_or(aether_math::Vec3::new(0.0, 0.0, 0.0));
+        let _ = writeln!(s, "facet normal {} {} {}", n.x, n.y, n.z);
+        let _ = writeln!(s, "  outer loop");
+        for v in p {
+            let _ = writeln!(s, "    vertex {} {} {}", v.x, v.y, v.z);
+        }
+        let _ = writeln!(s, "  endloop");
+        let _ = writeln!(s, "endfacet");
+    }
+    let _ = writeln!(s, "endsolid {label}");
+    s
+}
+
 pub fn import_stl_binary(bytes: &[u8], name: &str) -> Result<Mesh, AetherError> {
     if bytes.len() < 84 {
         return Err(AetherError::ParseError("Truncated binary STL header".into()));
     }
     let tri_count = u32::from_le_bytes([bytes[80], bytes[81], bytes[82], bytes[83]]) as usize;
-    let expected = 84 + tri_count * 50;
+    let expected = tri_count
+        .checked_mul(50)
+        .and_then(|c| c.checked_add(84))
+        .ok_or_else(|| AetherError::ParseError("Binary STL triangle count overflow".into()))?;
     if bytes.len() < expected {
         return Err(AetherError::ParseError("Truncated binary STL body".into()));
     }
-    let mut verts = Vec::with_capacity(tri_count * 3);
+    let mut verts = Vec::with_capacity(tri_count.saturating_mul(3));
     let mut faces = Vec::with_capacity(tri_count);
     let mut off = 84usize;
     for _ in 0..tri_count {
         off += 12; // skip stored normal (recomputed)
         let base = verts.len() as u32;
         for _ in 0..3 {
-            let x = f32::from_le_bytes(bytes[off..off + 4].try_into().unwrap()) as f64;
-            let y = f32::from_le_bytes(bytes[off + 4..off + 8].try_into().unwrap()) as f64;
-            let z = f32::from_le_bytes(bytes[off + 8..off + 12].try_into().unwrap()) as f64;
+            let x = f32::from_le_bytes(bytes[off..off + 4].try_into().unwrap());
+            let y = f32::from_le_bytes(bytes[off + 4..off + 8].try_into().unwrap());
+            let z = f32::from_le_bytes(bytes[off + 8..off + 12].try_into().unwrap());
+            if !x.is_finite() || !y.is_finite() || !z.is_finite() {
+                return Err(AetherError::ParseError("Non-finite binary STL vertex".into()));
+            }
             off += 12;
-            verts.push([x, y, z]);
+            verts.push([x as f64, y as f64, z as f64]);
         }
         off += 2; // attribute byte count
         faces.push(Face { vertices: vec![base, base + 1, base + 2], material_index: 0, smooth: false });
@@ -464,37 +498,308 @@ pub fn import_glb_binary(bytes: &[u8]) -> Result<Mesh, AetherError> {
     Ok(Mesh::new(name, vertices, faces))
 }
 
-/// ASCII `.ply` importer (vertices + polygon faces).
-pub fn import_ply_ascii(text: &str, default_name: &str) -> Result<Mesh, AetherError> {
-    let mut n_verts = 0usize;
-    let mut n_faces = 0usize;
-    let mut in_header = true;
-    let mut verts = Vec::new();
-    let mut faces = Vec::new();
-    for line in text.lines() {
-        let t = line.trim();
-        if t.is_empty() { continue; }
-        if in_header {
-            if let Some(rest) = t.strip_prefix("element vertex ") {
-                n_verts = rest.trim().parse().unwrap_or(0);
-            } else if let Some(rest) = t.strip_prefix("element face ") {
-                n_faces = rest.trim().parse().unwrap_or(0);
-            } else if t == "end_header" {
-                in_header = false;
-            }
+/// Export mesh to binary little-endian `.ply` matching Blender `ply_export_header.cc`.
+pub fn export_ply_binary_le(mesh: &Mesh) -> Vec<u8> {
+    let mut hdr = String::new();
+    let _ = writeln!(hdr, "ply");
+    let _ = writeln!(hdr, "format binary_little_endian 1.0");
+    let _ = writeln!(hdr, "comment Exported by AETHER aether_io");
+    let _ = writeln!(hdr, "element vertex {}", mesh.vertices.len());
+    let _ = writeln!(hdr, "property float x\nproperty float y\nproperty float z");
+    let _ = writeln!(hdr, "element face {}", mesh.faces.len());
+    let _ = writeln!(hdr, "property list uchar uint vertex_indices");
+    let _ = writeln!(hdr, "end_header");
+    let mut out = hdr.into_bytes();
+    out.reserve(mesh.vertices.len() * 12 + mesh.faces.len() * 17);
+    for v in &mesh.vertices {
+        out.extend_from_slice(&(v[0] as f32).to_le_bytes());
+        out.extend_from_slice(&(v[1] as f32).to_le_bytes());
+        out.extend_from_slice(&(v[2] as f32).to_le_bytes());
+    }
+    for f in &mesh.faces {
+        let cnt = f.vertices.len().min(u8::MAX as usize);
+        out.push(cnt as u8);
+        for &vi in f.vertices.iter().take(cnt) {
+            out.extend_from_slice(&vi.to_le_bytes());
+        }
+    }
+    out
+}
+
+#[derive(Clone, Copy)]
+enum PlyScalar { I8, U8, I16, U16, I32, U32, F32, F64 }
+
+impl PlyScalar {
+    fn parse(tok: &str) -> Option<Self> {
+        Some(match tok {
+            "char" | "int8" => Self::I8,
+            "uchar" | "uint8" => Self::U8,
+            "short" | "int16" => Self::I16,
+            "ushort" | "uint16" => Self::U16,
+            "int" | "int32" => Self::I32,
+            "uint" | "uint32" => Self::U32,
+            "float" | "float32" => Self::F32,
+            "double" | "float64" => Self::F64,
+            _ => return None,
+        })
+    }
+    fn size(self) -> usize {
+        match self { Self::I8 | Self::U8 => 1, Self::I16 | Self::U16 => 2, Self::I32 | Self::U32 | Self::F32 => 4, Self::F64 => 8 }
+    }
+    fn read_f64(self, bytes: &[u8], off: &mut usize, le: bool) -> Result<f64, AetherError> {
+        let n = self.size();
+        let sl = bytes.get(*off..off.checked_add(n).ok_or_else(|| AetherError::ParseError("PLY offset overflow".into()))?)
+            .ok_or_else(|| AetherError::ParseError("Truncated PLY binary payload".into()))?;
+        *off += n;
+        let v = match self {
+            Self::I8 => sl[0] as i8 as f64,
+            Self::U8 => sl[0] as f64,
+            Self::I16 => (if le { i16::from_le_bytes(sl.try_into().unwrap()) } else { i16::from_be_bytes(sl.try_into().unwrap()) }) as f64,
+            Self::U16 => (if le { u16::from_le_bytes(sl.try_into().unwrap()) } else { u16::from_be_bytes(sl.try_into().unwrap()) }) as f64,
+            Self::I32 => (if le { i32::from_le_bytes(sl.try_into().unwrap()) } else { i32::from_be_bytes(sl.try_into().unwrap()) }) as f64,
+            Self::U32 => (if le { u32::from_le_bytes(sl.try_into().unwrap()) } else { u32::from_be_bytes(sl.try_into().unwrap()) }) as f64,
+            Self::F32 => (if le { f32::from_le_bytes(sl.try_into().unwrap()) } else { f32::from_be_bytes(sl.try_into().unwrap()) }) as f64,
+            Self::F64 => if le { f64::from_le_bytes(sl.try_into().unwrap()) } else { f64::from_be_bytes(sl.try_into().unwrap()) },
+        };
+        Ok(v)
+    }
+    fn read_usize(self, bytes: &[u8], off: &mut usize, le: bool) -> Result<usize, AetherError> {
+        let v = self.read_f64(bytes, off, le)?;
+        if !v.is_finite() || v < 0.0 || v.fract() != 0.0 || v > u32::MAX as f64 {
+            return Err(AetherError::ParseError("Invalid PLY binary integer index".into()));
+        }
+        Ok(v as usize)
+    }
+}
+
+enum PlyProp { Scalar(PlyScalar, String), List(PlyScalar, PlyScalar, String) }
+struct PlyElem { name: String, count: usize, props: Vec<PlyProp> }
+
+fn parse_ply_header_lines(lines: &[&str]) -> Result<(&'static str, Vec<PlyElem>), AetherError> {
+    if lines.first().map(|s| s.trim()) != Some("ply") {
+        return Err(AetherError::ParseError("Invalid PLY magic".into()));
+    }
+    let mut format: Option<&'static str> = None;
+    let mut elems: Vec<PlyElem> = Vec::new();
+    for &raw in &lines[1..] {
+        let t = raw.trim();
+        if t.is_empty() || t.starts_with("comment ") || t == "comment" || t.starts_with("obj_info ") {
             continue;
         }
-        let parts: Vec<&str> = t.split_whitespace().collect();
-        if verts.len() < n_verts && parts.len() >= 3 {
-            if let (Ok(x), Ok(y), Ok(z)) = (parts[0].parse(), parts[1].parse(), parts[2].parse()) {
+        let toks: Vec<&str> = t.split_whitespace().collect();
+        match toks.first().copied() {
+            Some("format") if toks.len() == 3 && toks[2] == "1.0" => {
+                format = Some(match toks[1] {
+                    "ascii" => "ascii",
+                    "binary_little_endian" => "binary_little_endian",
+                    "binary_big_endian" => "binary_big_endian",
+                    other => return Err(AetherError::ParseError(format!("Unsupported PLY format '{other}'"))),
+                });
+            }
+            Some("element") if toks.len() == 3 => {
+                let count = toks[2].parse::<usize>().map_err(|_| AetherError::ParseError("Bad PLY element count".into()))?;
+                elems.push(PlyElem { name: toks[1].into(), count, props: Vec::new() });
+            }
+            Some("property") if !elems.is_empty() => {
+                let cur = elems.last_mut().unwrap();
+                if toks.len() == 5 && toks[1] == "list" {
+                    let ct = PlyScalar::parse(toks[2]).ok_or_else(|| AetherError::ParseError("Bad PLY list count type".into()))?;
+                    let it = PlyScalar::parse(toks[3]).ok_or_else(|| AetherError::ParseError("Bad PLY list item type".into()))?;
+                    cur.props.push(PlyProp::List(ct, it, toks[4].into()));
+                } else if toks.len() == 3 {
+                    let st = PlyScalar::parse(toks[1]).ok_or_else(|| AetherError::ParseError("Bad PLY scalar type".into()))?;
+                    cur.props.push(PlyProp::Scalar(st, toks[2].into()));
+                } else {
+                    return Err(AetherError::ParseError("Malformed PLY property line".into()));
+                }
+            }
+            Some("end_header") => break,
+            _ => return Err(AetherError::ParseError(format!("Invalid PLY header line '{t}'"))),
+        }
+    }
+    let fmt = format.ok_or_else(|| AetherError::ParseError("Missing PLY format header".into()))?;
+    Ok((fmt, elems))
+}
+
+fn ply_xyz_indices(el: &PlyElem) -> Result<[usize; 3], AetherError> {
+    let find = |k: &str| el.props.iter().position(|p| matches!(p, PlyProp::Scalar(_, n) if n == k));
+    match (find("x"), find("y"), find("z")) {
+        (Some(ix), Some(iy), Some(iz)) => Ok([ix, iy, iz]),
+        _ => Err(AetherError::ParseError("PLY vertex element missing x/y/z".into())),
+    }
+}
+
+/// Binary `.ply` importer supporting `binary_little_endian 1.0` and `binary_big_endian 1.0`,
+/// arbitrary extra vertex properties (normals/UVs/colors), and strict bounds/truncation checks.
+pub fn import_ply_binary(bytes: &[u8], default_name: &str) -> Result<Mesh, AetherError> {
+    let marker = b"end_header";
+    let mut header_end = None;
+    let mut body_off = 0usize;
+    let scan_lim = bytes.len().min(65_536);
+    let mut pos = 0usize;
+    while pos < scan_lim {
+        let nl = bytes[pos..scan_lim].iter().position(|&b| b == b'\n').ok_or_else(|| AetherError::ParseError("Unterminated PLY header".into()))?;
+        let line_end = pos + nl;
+        let line = &bytes[pos..line_end];
+        let trimmed = line.strip_suffix(b"\r").unwrap_or(line);
+        if trimmed == marker {
+            header_end = Some(line_end);
+            body_off = line_end + 1;
+            break;
+        }
+        pos = line_end + 1;
+    }
+    let h_end = header_end.ok_or_else(|| AetherError::ParseError("Missing PLY end_header".into()))?;
+    let h_str = std::str::from_utf8(&bytes[..h_end]).map_err(|_| AetherError::ParseError("Invalid UTF-8 PLY header".into()))?;
+    let lines: Vec<&str> = h_str.lines().collect();
+    let (fmt, elems) = parse_ply_header_lines(&lines)?;
+    if fmt == "ascii" {
+        let body = std::str::from_utf8(bytes).map_err(|_| AetherError::ParseError("Invalid UTF-8 ASCII PLY".into()))?;
+        return import_ply_ascii(body, default_name);
+    }
+    let le = fmt == "binary_little_endian";
+    let mut off = body_off;
+    let mut verts = Vec::new();
+    let mut faces = Vec::new();
+    for el in &elems {
+        if el.name == "vertex" {
+            let [ix, iy, iz] = ply_xyz_indices(el)?;
+            if el.count > 16_000_000 {
+                return Err(AetherError::ParseError("PLY vertex count exceeds limit".into()));
+            }
+            verts.reserve(el.count);
+            for _ in 0..el.count {
+                let mut xyz = [0.0f64; 3];
+                for (pi, prop) in el.props.iter().enumerate() {
+                    match prop {
+                        PlyProp::Scalar(st, _) => {
+                            let val = st.read_f64(bytes, &mut off, le)?;
+                            if pi == ix { xyz[0] = val; } else if pi == iy { xyz[1] = val; } else if pi == iz { xyz[2] = val; }
+                        }
+                        PlyProp::List(ct, it, _) => {
+                            let n = ct.read_usize(bytes, &mut off, le)?;
+                            let skip = n.checked_mul(it.size()).ok_or_else(|| AetherError::ParseError("PLY list overflow".into()))?;
+                            off = off.checked_add(skip).ok_or_else(|| AetherError::ParseError("PLY offset overflow".into()))?;
+                            if off > bytes.len() { return Err(AetherError::ParseError("Truncated PLY binary payload".into())); }
+                        }
+                    }
+                }
+                if xyz.iter().any(|v| !v.is_finite()) {
+                    return Err(AetherError::ParseError("Non-finite PLY vertex".into()));
+                }
+                verts.push(xyz);
+            }
+        } else if el.name == "face" {
+            if el.count > 16_000_000 {
+                return Err(AetherError::ParseError("PLY face count exceeds limit".into()));
+            }
+            let list_idx = el.props.iter().position(|p| matches!(p, PlyProp::List(_, _, n) if n == "vertex_indices" || n == "vertex_index"))
+                .ok_or_else(|| AetherError::ParseError("PLY face element missing vertex_indices list".into()))?;
+            faces.reserve(el.count);
+            for _ in 0..el.count {
+                for (pi, prop) in el.props.iter().enumerate() {
+                    match prop {
+                        PlyProp::Scalar(st, _) => { let _ = st.read_f64(bytes, &mut off, le)?; }
+                        PlyProp::List(ct, it, _) => {
+                            let cnt = ct.read_usize(bytes, &mut off, le)?;
+                            if pi == list_idx {
+                                if cnt < 3 || cnt > verts.len().max(3) {
+                                    return Err(AetherError::ParseError("Invalid PLY face vertex count".into()));
+                                }
+                                let mut fverts = Vec::with_capacity(cnt);
+                                for _ in 0..cnt {
+                                    let idx = it.read_usize(bytes, &mut off, le)?;
+                                    if idx >= verts.len() {
+                                        return Err(AetherError::ParseError("PLY index out of bounds".into()));
+                                    }
+                                    fverts.push(idx as u32);
+                                }
+                                faces.push(Face { vertices: fverts, material_index: 0, smooth: false });
+                            } else {
+                                let skip = cnt.checked_mul(it.size()).ok_or_else(|| AetherError::ParseError("PLY list overflow".into()))?;
+                                off = off.checked_add(skip).ok_or_else(|| AetherError::ParseError("PLY offset overflow".into()))?;
+                                if off > bytes.len() { return Err(AetherError::ParseError("Truncated PLY binary payload".into())); }
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            for _ in 0..el.count {
+                for prop in &el.props {
+                    match prop {
+                        PlyProp::Scalar(st, _) => { let _ = st.read_f64(bytes, &mut off, le)?; }
+                        PlyProp::List(ct, it, _) => {
+                            let cnt = ct.read_usize(bytes, &mut off, le)?;
+                            let skip = cnt.checked_mul(it.size()).ok_or_else(|| AetherError::ParseError("PLY list overflow".into()))?;
+                            off = off.checked_add(skip).ok_or_else(|| AetherError::ParseError("PLY offset overflow".into()))?;
+                            if off > bytes.len() { return Err(AetherError::ParseError("Truncated PLY binary payload".into())); }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if verts.is_empty() {
+        return Err(AetherError::ParseError("PLY contains no vertices".into()));
+    }
+    Ok(Mesh::new(default_name, verts, faces))
+}
+
+/// ASCII `.ply` importer (vertices + polygon faces, arbitrary vertex property ordering, strict validation).
+pub fn import_ply_ascii(text: &str, default_name: &str) -> Result<Mesh, AetherError> {
+    let all_lines: Vec<&str> = text.lines().collect();
+    let end_pos = all_lines.iter().position(|l| l.trim() == "end_header")
+        .ok_or_else(|| AetherError::ParseError("Missing PLY end_header".into()))?;
+    let (fmt, elems) = parse_ply_header_lines(&all_lines[..=end_pos])?;
+    if fmt != "ascii" {
+        return Err(AetherError::ParseError(format!("Expected ASCII PLY, got '{fmt}'")));
+    }
+    let mut rows = all_lines[end_pos + 1..].iter().map(|s| s.trim()).filter(|s| !s.is_empty());
+    let mut verts = Vec::new();
+    let mut faces = Vec::new();
+    for el in &elems {
+        if el.name == "vertex" {
+            let [ix, iy, iz] = ply_xyz_indices(el)?;
+            let need = ix.max(iy).max(iz) + 1;
+            verts.reserve(el.count);
+            for _ in 0..el.count {
+                let line = rows.next().ok_or_else(|| AetherError::ParseError("Truncated PLY vertex section".into()))?;
+                let parts: Vec<&str> = line.split_whitespace().collect();
+                if parts.len() < need {
+                    return Err(AetherError::ParseError("Truncated PLY vertex row".into()));
+                }
+                let x: f64 = parts[ix].parse().map_err(|_| AetherError::ParseError("Bad PLY x coord".into()))?;
+                let y: f64 = parts[iy].parse().map_err(|_| AetherError::ParseError("Bad PLY y coord".into()))?;
+                let z: f64 = parts[iz].parse().map_err(|_| AetherError::ParseError("Bad PLY z coord".into()))?;
+                if !x.is_finite() || !y.is_finite() || !z.is_finite() {
+                    return Err(AetherError::ParseError("Non-finite PLY vertex".into()));
+                }
                 verts.push([x, y, z]);
             }
-        } else if faces.len() < n_faces && parts.len() >= 4 {
-            let cnt: usize = parts[0].parse().unwrap_or(0);
-            let fverts: Vec<u32> = parts[1..].iter().take(cnt).filter_map(|s| s.parse().ok()).collect();
-            if fverts.iter().any(|&i| i as usize >= verts.len()) {return Err(AetherError::ParseError("PLY index out of bounds".into()));}
-            if fverts.len() >= 3 {
+        } else if el.name == "face" {
+            faces.reserve(el.count);
+            for _ in 0..el.count {
+                let line = rows.next().ok_or_else(|| AetherError::ParseError("Truncated PLY face section".into()))?;
+                let parts: Vec<&str> = line.split_whitespace().collect();
+                let cnt: usize = parts.first().ok_or_else(|| AetherError::ParseError("Empty PLY face row".into()))?
+                    .parse().map_err(|_| AetherError::ParseError("Bad PLY face count".into()))?;
+                if cnt < 3 || parts.len() < 1 + cnt {
+                    return Err(AetherError::ParseError("Invalid or truncated PLY face row".into()));
+                }
+                let mut fverts = Vec::with_capacity(cnt);
+                for s in &parts[1..1 + cnt] {
+                    let idx: usize = s.parse().map_err(|_| AetherError::ParseError("Bad PLY face index".into()))?;
+                    if idx >= verts.len() {
+                        return Err(AetherError::ParseError("PLY index out of bounds".into()));
+                    }
+                    fverts.push(idx as u32);
+                }
                 faces.push(Face { vertices: fverts, material_index: 0, smooth: false });
+            }
+        } else {
+            for _ in 0..el.count {
+                let _ = rows.next();
             }
         }
     }

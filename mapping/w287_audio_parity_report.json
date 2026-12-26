@@ -1,0 +1,182 @@
+{
+  "wave": 287,
+  "domain": "aether_audio",
+  "timestamp": "2026-12-25T22:51:45.581486+00:00",
+  "blender_version": "5.2.2 LTS",
+  "blender_hash": "d13f752e3b9c",
+  "total": 24,
+  "passed": 24,
+  "failed": 0,
+  "max_abs_error": 0.001160822,
+  "note": "Panning/resampling/mixing verified against exact Audaspace source formulas plus live Blender 5.2.2 LTS aud.Sound.resample/fade/write checks; bpy.ops.sound.mixdown is asynchronous in --background mode.",
+  "tests": [
+    {
+      "section": "panning",
+      "name": "audaspace_mono_constant_power_law",
+      "max_abs_error": 2.9403230406011005e-08,
+      "tol": 1e-06,
+      "pass": true
+    },
+    {
+      "section": "panning",
+      "name": "mono_energy_conservation",
+      "max_abs_error": 5.755361653925206e-08,
+      "tol": 1e-06,
+      "pass": true
+    },
+    {
+      "section": "panning",
+      "name": "stereo_balance_taper_law",
+      "max_abs_error": 2.8511286775945166e-08,
+      "tol": 1e-06,
+      "pass": true
+    },
+    {
+      "section": "resampling",
+      "name": "linear_24k_to_48k_oracle",
+      "max_abs_error": 1.383326211426561e-07,
+      "tol": 1e-06,
+      "pass": true
+    },
+    {
+      "section": "resampling",
+      "name": "linear_48k_to_32k_oracle",
+      "max_abs_error": 1.7174955863064056e-07,
+      "tol": 1e-06,
+      "pass": true
+    },
+    {
+      "section": "resampling",
+      "name": "blender_aud_resample_get_length",
+      "max_abs_error": 0.0,
+      "tol": 0.0,
+      "pass": true
+    },
+    {
+      "section": "resampling",
+      "name": "blender_aud_resample_data_len_m_cache_pad",
+      "max_abs_error": 0.0,
+      "tol": 0.0,
+      "pass": true
+    },
+    {
+      "section": "resampling",
+      "name": "sine_err_lin_48k",
+      "max_abs_error": 0.001160822,
+      "tol": 0.005,
+      "pass": true
+    },
+    {
+      "section": "resampling",
+      "name": "sine_err_cub_48k",
+      "max_abs_error": 8.472e-06,
+      "tol": 0.0005,
+      "pass": true
+    },
+    {
+      "section": "resampling",
+      "name": "sine_err_sinc_48k",
+      "max_abs_error": 4.3602e-05,
+      "tol": 0.001,
+      "pass": true
+    },
+    {
+      "section": "resampling",
+      "name": "sine_err_sinc_32k",
+      "max_abs_error": 1.6277e-05,
+      "tol": 0.001,
+      "pass": true
+    },
+    {
+      "section": "mixing",
+      "name": "fade_envelope_fader_reader",
+      "max_abs_error": 8.333333302926182e-09,
+      "tol": 1e-06,
+      "pass": true
+    },
+    {
+      "section": "mixing",
+      "name": "blender_aud_fadein_midpoint",
+      "max_abs_error": 3.494099104495163e-08,
+      "tol": 0.02,
+      "pass": true
+    },
+    {
+      "section": "mixing",
+      "name": "multi_strip_none_oracle",
+      "max_abs_error": 1.4129733894030494e-07,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "mixing",
+      "name": "multi_strip_clamp_oracle",
+      "max_abs_error": 1.4129733894030494e-07,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "mixing",
+      "name": "multi_strip_tanh_oracle",
+      "max_abs_error": 1.288548886480001e-07,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "mixing",
+      "name": "clip_clamp_bounded",
+      "max_abs_error": 0.0,
+      "tol": 0.0,
+      "pass": true
+    },
+    {
+      "section": "mixing",
+      "name": "clip_tanh_bounded",
+      "max_abs_error": 0.0,
+      "tol": 0.0,
+      "pass": true
+    },
+    {
+      "section": "mixing",
+      "name": "clip_none_preserves_headroom",
+      "max_abs_error": 0.0,
+      "tol": 0.0,
+      "pass": true
+    },
+    {
+      "section": "wav",
+      "name": "pcm16_roundtrip",
+      "max_abs_error": 2.9504e-05,
+      "tol": 4.0517578125e-05,
+      "pass": true
+    },
+    {
+      "section": "wav",
+      "name": "f32_roundtrip_exact",
+      "max_abs_error": 0.0,
+      "tol": 0.0,
+      "pass": true
+    },
+    {
+      "section": "wav",
+      "name": "blender_aud_f32_header_match",
+      "max_abs_error": 0.0,
+      "tol": 0.0,
+      "pass": true
+    },
+    {
+      "section": "wav",
+      "name": "blender_aud_f32_roundtrip",
+      "max_abs_error": 0.0,
+      "tol": 1e-06,
+      "pass": true
+    },
+    {
+      "section": "wav",
+      "name": "blender_aud_s16_roundtrip",
+      "max_abs_error": 3.045797348022461e-05,
+      "tol": 3.5e-05,
+      "pass": true
+    }
+  ]
+}

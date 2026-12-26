@@ -1,0 +1,135 @@
+{
+  "generated_at": "2026-12-25T21:55:52.116033+00:00",
+  "blender_version": "5.2.2 LTS",
+  "blender_hash": "d13f752e3b9c",
+  "mixdown_probe": {
+    "status": [
+      "FINISHED"
+    ],
+    "exists_immediately": false
+  },
+  "passed": 16,
+  "failed": 0,
+  "max_abs_error": 0.0013300535932737056,
+  "cases": [
+    {
+      "id": "wav.differential.pcm8_mono.wav",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 1e-07,
+      "passed": true
+    },
+    {
+      "id": "wav.differential.pcm8_stereo_odd.wav",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 1e-07,
+      "passed": true
+    },
+    {
+      "id": "wav.differential.pcm16_bounds.wav",
+      "type": "differential",
+      "max_abs_error": 3.0517999999979395e-05,
+      "tolerance": 3.1e-05,
+      "passed": true
+    },
+    {
+      "id": "wav.differential.pcm24_bounds.wav",
+      "type": "differential",
+      "max_abs_error": 2.0928958566202027e-10,
+      "tolerance": 1e-07,
+      "passed": true
+    },
+    {
+      "id": "wav.differential.pcm32_bounds.wav",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 1e-07,
+      "passed": true
+    },
+    {
+      "id": "wav.differential.f32_bounds.wav",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true
+    },
+    {
+      "id": "wav.differential.ext_pcm16_stereo.wav",
+      "type": "differential",
+      "max_abs_error": 3.0517999999979395e-05,
+      "tolerance": 3.1e-05,
+      "passed": true
+    },
+    {
+      "id": "wav.differential.ext_f32_stereo.wav",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true
+    },
+    {
+      "id": "wav.differential.rust_sine.wav",
+      "type": "differential",
+      "max_abs_error": 1.52587890625e-05,
+      "tolerance": 3.1e-05,
+      "passed": true
+    },
+    {
+      "id": "wav.differential.blender_aud_s16.wav",
+      "type": "differential",
+      "max_abs_error": 1.52587890625e-05,
+      "tolerance": 3.1e-05,
+      "passed": true
+    },
+    {
+      "id": "wav.differential.blender_aud_f32.wav",
+      "type": "differential",
+      "max_abs_error": 4.706497136464094e-10,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "id": "analytic.sine_duration_seconds",
+      "type": "analytic",
+      "max_abs_error": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "id": "analytic.wav_pcm16_roundtrip_bound",
+      "type": "analytic",
+      "max_abs_error": 3.0488e-05,
+      "tolerance": 4.0517578125e-05,
+      "passed": true
+    },
+    {
+      "id": "analytic.lipsync_rms_mono_and_tail",
+      "type": "analytic",
+      "max_abs_error": 0.0013300535932737056,
+      "tolerance": 0.002,
+      "passed": true
+    },
+    {
+      "id": "analytic.lipsync_rms_stereo_exact_period",
+      "type": "analytic",
+      "max_abs_error": 3.4288071548704835e-08,
+      "tolerance": 1e-05,
+      "passed": true
+    },
+    {
+      "id": "guard.wav_reject_malformed_inputs",
+      "type": "guard",
+      "max_abs_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true
+    }
+  ],
+  "bugs_fixed": [],
+  "remaining_gaps": [
+    "aether_audio does not implement resampling, panning, or multi-strip mixing/volume envelopes",
+    "pcm_w2::decode_wav normalizes PCM16 by 32768.0 (strictly inside [-1.0, 1.0]) whereas Blender aud/FFmpeg divides by 32767.0 (max diff 3.052e-5 at full scale)",
+    "bpy.ops.sound.mixdown runs asynchronously in --background mode (returns FINISHED before output file flush), so synchronous aud.Sound.write was used for Blender WAV export verification",
+    "Non-PCM/compressed audio codecs (MP3/AAC/FLAC/OGG/OPUS) and >1.0 float32 headroom are not supported"
+  ]
+}

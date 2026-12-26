@@ -168,6 +168,21 @@ fn slide(e:&mut AetherEngine,idname:&str,id:ObjectId,p:&Value,sel:MeshSelection)
         if sel.active_vert.is_some_and(|x|x!=v){return Err(err("Active slide vertex conflicts with selection"))}
         let side=match p.get("unclamped_side"){None=>0,Some(v)=>v.as_u64().filter(|v|*v<=1).ok_or_else(||err("Invalid slide side"))? as usize};
         edge_slide(m,&rails,EdgeSlideOptions{factor,even,flipped,clamp,active_vertex:v,unclamped_side:side}).map_err(err)?
+    }else if sel.active_vert.is_some() && rails.values().all(|pair| matches!(pair, [Some(_), None])) {
+        // With a single chosen rail Blender extrapolates along its axis.
+        // Never reinterpret the second rail of an older two-sided request.
+        use aether_bmesh::modal_w2::{transform_vertex_slide,VertSlideOptions};
+        if p.get("unclamped_side").is_some(){
+            return Err(err("Vertex slide has no edge-slide side selector"));
+        }
+        let active_vertex=sel.active_vert.ok_or_else(||err("Explicit active vertex required for single-rail slide"))?;
+        if let Some(value)=p.get("active_vertex"){
+            if index(value)?!=active_vertex{return Err(err("Explicit vertex slide active vertex conflicts with context"))}
+        }
+        let destinations=rails.iter().map(|(&v,pair)|(v,pair[0].unwrap())).collect();
+        transform_vertex_slide(m,&destinations,VertSlideOptions{
+            factor,even,flipped,clamp,active_vertex
+        }).map_err(err)?
     }else{
         if !(0.0..=1.0).contains(&factor){
             return Err(err("Only proven proportional vertex slide factor [0,1] supported; signed extrapolation/clamp differs from Blender"))

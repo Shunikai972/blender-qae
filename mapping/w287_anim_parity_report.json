@@ -1,0 +1,453 @@
+{
+  "wave": 287,
+  "domain": "aether_animation",
+  "timestamp": "2026-12-25T22:41:18.838551+00:00",
+  "blender_version": "5.2.2 LTS",
+  "blender_hash": "d13f752e3b9c",
+  "total": 55,
+  "passed": 55,
+  "failed": 0,
+  "max_abs_error": 4.9047876871100016e-11,
+  "tests": [
+    {
+      "section": "easings",
+      "name": "SINE__AUTO",
+      "samples": 9,
+      "max_abs_error": 3.9599434842330083e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "SINE__EASE_IN",
+      "samples": 9,
+      "max_abs_error": 3.9599434842330083e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "SINE__EASE_OUT",
+      "samples": 9,
+      "max_abs_error": 4.75095518481794e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "SINE__EASE_IN_OUT",
+      "samples": 9,
+      "max_abs_error": 4.199129932658252e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "QUAD__AUTO",
+      "samples": 9,
+      "max_abs_error": 4.5508485868595017e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "QUAD__EASE_IN",
+      "samples": 9,
+      "max_abs_error": 4.5508485868595017e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "QUAD__EASE_OUT",
+      "samples": 9,
+      "max_abs_error": 4.5508485868595017e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "QUAD__EASE_IN_OUT",
+      "samples": 9,
+      "max_abs_error": 4.697220390426082e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "CUBIC__AUTO",
+      "samples": 9,
+      "max_abs_error": 2.333999660208974e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "CUBIC__EASE_IN",
+      "samples": 9,
+      "max_abs_error": 2.333999660208974e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "CUBIC__EASE_OUT",
+      "samples": 9,
+      "max_abs_error": 4.60929072687577e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "CUBIC__EASE_IN_OUT",
+      "samples": 9,
+      "max_abs_error": 3.574207596557244e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "QUART__AUTO",
+      "samples": 9,
+      "max_abs_error": 4.511768736392696e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "QUART__EASE_IN",
+      "samples": 9,
+      "max_abs_error": 4.511768736392696e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "QUART__EASE_OUT",
+      "samples": 9,
+      "max_abs_error": 4.746070203509589e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "QUART__EASE_IN_OUT",
+      "samples": 9,
+      "max_abs_error": 3.652367297490855e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "QUINT__AUTO",
+      "samples": 9,
+      "max_abs_error": 4.8681503272973714e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "QUINT__EASE_IN",
+      "samples": 9,
+      "max_abs_error": 4.8681503272973714e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "QUINT__EASE_OUT",
+      "samples": 9,
+      "max_abs_error": 4.863309754910006e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "QUINT__EASE_IN_OUT",
+      "samples": 9,
+      "max_abs_error": 3.2812863537401427e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "EXPO__AUTO",
+      "samples": 9,
+      "max_abs_error": 4.9047876871100016e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "EXPO__EASE_IN",
+      "samples": 9,
+      "max_abs_error": 4.9047876871100016e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "EXPO__EASE_OUT",
+      "samples": 9,
+      "max_abs_error": 4.462918923309189e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "EXPO__EASE_IN_OUT",
+      "samples": 9,
+      "max_abs_error": 2.3144597349755713e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "CIRC__AUTO",
+      "samples": 9,
+      "max_abs_error": 2.9833913117727207e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "CIRC__EASE_IN",
+      "samples": 9,
+      "max_abs_error": 2.9833913117727207e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "CIRC__EASE_OUT",
+      "samples": 9,
+      "max_abs_error": 4.204103731808573e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "CIRC__EASE_IN_OUT",
+      "samples": 9,
+      "max_abs_error": 4.885247761876599e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "BACK__AUTO",
+      "samples": 9,
+      "max_abs_error": 4.4922288111592934e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "BACK__EASE_IN",
+      "samples": 9,
+      "max_abs_error": 4.721689705888821e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "BACK__EASE_OUT",
+      "samples": 9,
+      "max_abs_error": 4.4922288111592934e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "BACK__EASE_IN_OUT",
+      "samples": 9,
+      "max_abs_error": 4.4140691102256824e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "BOUNCE__AUTO",
+      "samples": 9,
+      "max_abs_error": 4.5508485868595017e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "BOUNCE__EASE_IN",
+      "samples": 9,
+      "max_abs_error": 4.091837979558477e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "BOUNCE__EASE_OUT",
+      "samples": 9,
+      "max_abs_error": 4.5508485868595017e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "BOUNCE__EASE_IN_OUT",
+      "samples": 9,
+      "max_abs_error": 4.843769829676603e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "ELASTIC__AUTO",
+      "samples": 9,
+      "max_abs_error": 0.0,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "ELASTIC__EASE_IN",
+      "samples": 9,
+      "max_abs_error": 4.511724327471711e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "ELASTIC__EASE_OUT",
+      "samples": 9,
+      "max_abs_error": 0.0,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "ELASTIC__EASE_IN_OUT",
+      "samples": 9,
+      "max_abs_error": 0.0,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "BACK_CUSTOM_IN",
+      "samples": 9,
+      "max_abs_error": 4.185785051902258e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "BACK_CUSTOM_OUT",
+      "samples": 9,
+      "max_abs_error": 3.4862779330069316e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "BACK_CUSTOM_INOUT",
+      "samples": 9,
+      "max_abs_error": 3.6621372601075564e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "ELASTIC_AMP_GT_IN",
+      "samples": 9,
+      "max_abs_error": 3.728017894388813e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "ELASTIC_AMP_GT_OUT",
+      "samples": 9,
+      "max_abs_error": 4.4726888859258906e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "ELASTIC_AMP_GT_INOUT",
+      "samples": 9,
+      "max_abs_error": 4.8290926812910584e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "ELASTIC_AMP_LT_BLEND_IN",
+      "samples": 9,
+      "max_abs_error": 4.4067416382631563e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "ELASTIC_AMP_LT_BLEND_OUT",
+      "samples": 9,
+      "max_abs_error": 3.0468072509393096e-11,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "easings",
+      "name": "ELASTIC_AMP_LT_BLEND_INOUT",
+      "samples": 9,
+      "max_abs_error": 0.0,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "cycles",
+      "name": "REPEAT_INF",
+      "samples": 20,
+      "max_abs_error": 0.0,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "cycles",
+      "name": "REPEAT_OFFSET_INF",
+      "samples": 20,
+      "max_abs_error": 0.0,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "cycles",
+      "name": "MIRROR_INF",
+      "samples": 20,
+      "max_abs_error": 0.0,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "cycles",
+      "name": "MIX_OFFSET_BEFORE_MIRROR_AFTER_FINITE",
+      "samples": 20,
+      "max_abs_error": 0.0,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "cycles",
+      "name": "REPEAT_FINITE_1_2",
+      "samples": 20,
+      "max_abs_error": 0.0,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "section": "cycles",
+      "name": "NONE_BEFORE_MIRROR_AFTER",
+      "samples": 20,
+      "max_abs_error": 0.0,
+      "tol": 1e-05,
+      "pass": true
+    }
+  ]
+}

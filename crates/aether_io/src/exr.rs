@@ -27,23 +27,22 @@ fn push_channel(chlist: &mut Vec<u8>, name: &str) {
     chlist.extend_from_slice(&1i32.to_le_bytes());
 }
 
+/// IEEE binary16 nearest/ties-even, including denormals and carry to infinity.
 fn f32_to_f16_bits(val: f32) -> u16 {
-    let bits = val.to_bits();
-    let sign = ((bits >> 16) & 0x8000) as u16;
-    let exp = ((bits >> 23) & 0xFF) as i32;
-    let mant = bits & 0x007F_FFFF;
-    if exp == 255 {
-        return sign | 0x7C00 | if mant != 0 { 0x0200 } else { 0 };
-    }
-    let half_exp = exp - 127 + 15;
-    if half_exp >= 31 {
-        return sign | 0x7C00;
-    }
-    if half_exp <= 0 {
-        return sign;
-    }
-    sign | ((half_exp as u16) << 10) | ((mant >> 13) as u16)
+    let v=val.to_bits();let sign=((v>>16)&0x8000) as u16;
+    let e=((v>>23)&255) as i32;let m=v&0x7fffff;
+    if e==255{return sign|0x7c00|if m==0{0}else{(m>>13) as u16|0x0200};}
+    if e==0{return sign;}
+    let exp=e-112;
+    if exp>=31{return sign|0x7c00;}
+    if exp< -10{return sign;}
+    let rounded=|n:u32,shift:u32|{let high=n>>shift;let low=n&((1u32<<shift)-1);let halfway=1u32<<(shift-1);
+        high+u32::from(low>halfway||low==halfway&&high&1!=0)};
+    if exp<=0{sign|rounded(0x800000|m,(14-exp) as u32) as u16}
+    else{sign|(((exp as u32)<<10)+rounded(m,13)) as u16}
 }
+#[derive(Debug,Clone,Copy,PartialEq,Eq)]
+pub enum ScanlineOrder {TopDown,BottomUp}
 
 fn push_channel_half(chlist: &mut Vec<u8>, name: &str) {
     chlist.extend_from_slice(name.as_bytes());
@@ -55,9 +54,13 @@ fn push_channel_half(chlist: &mut Vec<u8>, name: &str) {
     chlist.extend_from_slice(&1i32.to_le_bytes());
 }
 
-/// Export linear HDR RGBA image as uncompressed OpenEXR v2 half-float (`f16`, Blender default!).
+/// Legacy renderer ABI: source pixels are top scanline first. For Blender image.pixels
+/// order (bottom row first), call export_exr_rgba_f16_ordered with BottomUp.
 pub fn export_exr_rgba_f16(width: u32, height: u32, pixels: &[[f32; 4]]) -> Result<Vec<u8>, AetherError> {
-    if width == 0 || height == 0 || pixels.len() != (width as usize * height as usize) {
+    export_exr_rgba_f16_ordered(width,height,pixels,ScanlineOrder::TopDown)
+}
+pub fn export_exr_rgba_f16_ordered(width: u32, height: u32, pixels: &[[f32; 4]],order:ScanlineOrder) -> Result<Vec<u8>, AetherError> {
+    if width == 0 || height == 0 || width as u64*height as u64 != pixels.len() as u64 || pixels.len()>67_108_864 {
         return Err(AetherError::InvalidInput("EXR dimensions do not match RGBA buffer length".into()));
     }
     let mut out = Vec::with_capacity(512 + pixels.len() * 8 + height as usize * 16);
@@ -87,7 +90,8 @@ pub fn export_exr_rgba_f16(width: u32, height: u32, pixels: &[[f32; 4]]) -> Resu
         out[t_off..t_off + 8].copy_from_slice(&chunk_off.to_le_bytes());
         out.extend_from_slice(&(y as i32).to_le_bytes());
         out.extend_from_slice(&payload_size.to_le_bytes());
-        let row = &pixels[(y * width) as usize..((y + 1) * width) as usize];
+        let src_y=if order==ScanlineOrder::BottomUp{height-1-y}else{y};
+        let row = &pixels[(src_y * width) as usize..((src_y + 1) * width) as usize];
         // Alphabetical channel order: A, B, G, R
         for ch in [3usize, 2, 1, 0] {
             for px in row {
@@ -320,7 +324,7 @@ pub fn f16_bits_to_f32(h: u16) -> f32 {
     f32::from_bits(sign | (((exp - 15 + 127) as u32) << 23) | (mant << 13))
 }
 
-/// Scanline half RGBA, raw, ZIP, PIZ, DWAA or DWAB. Bottom row first.
+/// Scanline HALF RGBA, raw/RLE/ZIPS/ZIP/PIZ/DWAA/DWAB. Bottom row first (Blender image.pixels).
 pub fn import_exr_rgba_f16(bytes: &[u8]) -> Result<(u32, u32, Vec<[f32; 4]>), AetherError> {
     let bad = || AetherError::ParseError("Invalid RGBA half scanline EXR".into());
     let uint = |b: &[u8]| u32::from_le_bytes(b.try_into().unwrap());
@@ -361,7 +365,7 @@ pub fn import_exr_rgba_f16(bytes: &[u8]) -> Result<(u32, u32, Vec<[f32; 4]>), Ae
         }
     }
     let block = match codec {
-        Some(0) => 1,
+        Some(0|1|2) => 1,
         Some(3) => 16,
         Some(4 | 8 | 9) => 32,
         _ => return Err(bad()),
@@ -377,8 +381,11 @@ pub fn import_exr_rgba_f16(bytes: &[u8]) -> Result<(u32, u32, Vec<[f32; 4]>), Ae
     let table = rest.get(1..1 + 8 * h.div_ceil(block)).ok_or_else(bad)?;
     let mut pixels = vec![[0.0; 4]; count];
     let mut seen = vec![false; table.len() / 8];
+    let payload_start=bytes.len()-rest.len()+1+table.len();
+    let mut spans=Vec::with_capacity(table.len()/8);
     for entry in table.chunks_exact(8) {
-        let offset = u64::from_le_bytes(entry.try_into().unwrap()) as usize;
+        let offset = usize::try_from(u64::from_le_bytes(entry.try_into().unwrap())).map_err(|_|bad())?;
+        if offset<payload_start{return Err(bad());}
         let chunk = bytes.get(offset..).filter(|c| c.len() >= 8).ok_or_else(bad)?;
         let y = (i64::from(int(&chunk[..4])) - i64::from(y0)) as usize;
         if y >= h || y % block != 0 || std::mem::replace(&mut seen[y / block], true) {
@@ -386,15 +393,15 @@ pub fn import_exr_rgba_f16(bytes: &[u8]) -> Result<(u32, u32, Vec<[f32; 4]>), Ae
         }
         let n = uint(&chunk[4..8]) as usize;
         let payload = chunk.get(8..8 + n).ok_or_else(bad)?;
+        spans.push((offset,offset+8+n));
         let expected = (h - y).min(block) * w * 8;
         let decoded;
         let raw = if n == expected {
             payload
-        } else if block == 16 && n < expected {
-            let data = crate::zlib_decompress(payload, expected)?;
-            if data.len() != expected {
-                return Err(bad());
-            }
+        } else if matches!(codec,Some(1|2|3)) && n < expected {
+            let data=if codec==Some(1){crate::exr_rle::rle_decompress_exr(payload,expected)?}
+                else{crate::zlib_decompress(payload,expected)?};
+            if data.len() != expected {return Err(bad());}
             decoded = crate::exr_zip::exr_unpredict_unreorder(&data);
             &decoded[..]
         } else {
@@ -409,7 +416,17 @@ pub fn import_exr_rgba_f16(bytes: &[u8]) -> Result<(u32, u32, Vec<[f32; 4]>), Ae
             }
         }
     }
+    spans.sort_unstable();
+    if spans.windows(2).any(|p|p[0].1>p[1].0)||seen.iter().any(|&v|!v){return Err(bad());}
     Ok((w as u32, h as u32, pixels))
+}
+pub fn import_exr_rgba_f16_ordered(bytes:&[u8],order:ScanlineOrder)->Result<(u32,u32,Vec<[f32;4]>),AetherError>{
+    let(w,h,mut p)=import_exr_rgba_f16(bytes)?;
+    if order==ScanlineOrder::TopDown{
+        let w=w as usize;let h=h as usize;
+        for y in 0..h/2{let j=h-1-y;for x in 0..w{p.swap(y*w+x,j*w+x);}}
+    }
+    Ok((w,h,p))
 }
 
 #[test]
@@ -456,4 +473,39 @@ mod f16_tests {
         assert!((c01[0] - 0.0).abs() < 1e-2 && (c01[1] - 1.0).abs() < 1e-2 && (c01[2] - 1.5).abs() < 1e-2 && (c01[3] - 0.75).abs() < 1e-2, "c01={c01:?}");
         assert!((c11[0] - 1.0).abs() < 1e-2 && (c11[1] - 1.0).abs() < 1e-2 && (c11[2] - 1.5).abs() < 1e-2 && (c11[3] - 0.75).abs() < 1e-2, "c11={c11:?}");
     }
+}
+
+#[cfg(test)]
+mod codex_w2_half_precision{
+ use super::*;
+ #[test]
+ fn every_finite_half_roundtrips_with_sign_and_subnormals(){
+    for bits in 0u16..=u16::MAX{
+        let f=f16_bits_to_f32(bits);let r=f32_to_f16_bits(f);
+        if f.is_nan(){assert_eq!(r&0x7c00,0x7c00);assert_ne!(r&0x3ff,0);}
+        else{assert_eq!(r,bits,"half {bits:#06x}");}
+    }
+    for (f,b) in [(2f32.powi(-25),0),(3.*2f32.powi(-25),2),(1.+2f32.powi(-11),0x3c00),
+        (1.+3.*2f32.powi(-11),0x3c02),(65520.,0x7c00),(-0.,0x8000)]{
+        assert_eq!(f32_to_f16_bits(f),b);
+    }
+ }
+ #[test]
+ fn explicit_scanline_order_preserves_legacy_writer(){
+    let bottom=[[0.,0.25,0.,1.],[1.,0.5,0.,1.]];let top=[bottom[1],bottom[0]];
+    let old=export_exr_rgba_f16(1,2,&top).unwrap();
+    let b=export_exr_rgba_f16_ordered(1,2,&bottom,ScanlineOrder::BottomUp).unwrap();
+    assert_eq!(old,b);
+    assert_eq!(import_exr_rgba_f16(&b).unwrap().2,bottom);
+    assert_eq!(import_exr_rgba_f16_ordered(&b,ScanlineOrder::TopDown).unwrap().2,top);
+    assert!(export_exr_rgba_f16(u32::MAX,2,&[]).is_err());
+ }
+ #[test]
+ fn bounded_rle_decoder_rejects_malformed_and_handles_negative_128(){
+    use crate::exr_rle::rle_decompress_exr as dec;
+    let mut b=vec![0x80];b.extend(0u8..128);
+    assert_eq!(dec(&b,128).unwrap(),(0u8..128).collect::<Vec<_>>());
+    assert!(dec(&[2,5],1).is_err());assert!(dec(&[0,5,0,6],1).is_err());
+    assert!(dec(&[0x80,1],128).is_err());assert!(dec(&[0,1],2).is_err());
+ }
 }

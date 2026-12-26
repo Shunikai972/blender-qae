@@ -1,0 +1,50 @@
+{
+  "isolated_rustc": false,
+  "scope": "all coordinates, all triangle normals on parented indexed relief meshes; no GPU or animated deformers",
+  "limits": {
+    "position": 0.0,
+    "normal_component": 1e-06
+  },
+  "tolerance_basis": "Dyadic scale/translation/positions are exactly representable. Direction normalization uses Blender float32 vs Rust float64; fixed budget of about eight float32 epsilons at unit magnitude.",
+  "rows": [
+    {
+      "size": 10000,
+      "script_sha256": "8acd88ab62b03fb1718de5e95d680f553f72b7e38611fc41813e88b8aeb32df9",
+      "data_sha256": "def9be3a1c2463b9e488642c07cf5565acddf80bf154db4c166bdd2e1b1daa69",
+      "reference": {
+        "version": "5.2.2 LTS",
+        "commit": "d13f752e3b9c",
+        "objects": 10,
+        "frames": 2,
+        "faces_per_object": 1782,
+        "vertices_per_object": 1000
+      }
+    },
+    {
+      "size": 100000,
+      "script_sha256": "8acd88ab62b03fb1718de5e95d680f553f72b7e38611fc41813e88b8aeb32df9",
+      "data_sha256": "dcd9da095ab9a8778aebb79d402768fbabaf9096b1196d4442c7b1dbe0d05528",
+      "reference": {
+        "version": "5.2.2 LTS",
+        "commit": "d13f752e3b9c",
+        "objects": 10,
+        "frames": 2,
+        "faces_per_object": 19602,
+        "vertices_per_object": 10000
+      }
+    },
+    {
+      "size": 1000000,
+      "script_sha256": "8acd88ab62b03fb1718de5e95d680f553f72b7e38611fc41813e88b8aeb32df9",
+      "data_sha256": "ad5a037031724733cc2eacb95fea58a0a4a22c7c24c59dcff45e1dbefb600b1f",
+      "reference": {
+        "version": "5.2.2 LTS",
+        "commit": "d13f752e3b9c",
+        "objects": 10,
+        "frames": 2,
+        "faces_per_object": 197802,
+        "vertices_per_object": 100000
+      }
+    }
+  ]
+}

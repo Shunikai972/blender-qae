@@ -1,0 +1,4353 @@
+{
+  "exe": "REPO_ROOT\\target\\mistral_supervisor\\build\\debug\\aether.exe",
+  "exe_sha256": "ccbf358bc8c4f4d4d4efd7f2d7ecc18487314666a23cea74b13dd80c0a1a4992",
+  "raw_replies": [
+    {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "capabilities": {
+          "resources": {
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "instructions": "AETHER AI-Native 3D Engine MCP server. Use capabilities.search or operator.search to discover capabilities progressively. Arbitrary script execution is disabled by default.",
+        "protocolVersion": "2025-11-25",
+        "serverInfo": {
+          "name": "aether-mcp",
+          "version": "0.1.0"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    10.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Parent\",\n  \"object_id\": \"obj:2\",\n  \"primitive\": \"cube\",\n  \"revision\": 1\n}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "backend": "rust_native",
+          "location": [
+            10.0,
+            0.0,
+            0.0
+          ],
+          "name": "Parent",
+          "object_id": "obj:2",
+          "primitive": "cube",
+          "revision": 1
+        }
+      }
+    },
+    {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    2.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Child\",\n  \"object_id\": \"obj:4\",\n  \"primitive\": \"cube\",\n  \"revision\": 2\n}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "backend": "rust_native",
+          "location": [
+            2.0,
+            0.0,
+            0.0
+          ],
+          "name": "Child",
+          "object_id": "obj:4",
+          "primitive": "cube",
+          "revision": 2
+        }
+      }
+    },
+    {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    0.0,\n    5.0,\n    0.0\n  ],\n  \"name\": \"Grandchild\",\n  \"object_id\": \"obj:6\",\n  \"primitive\": \"cube\",\n  \"revision\": 3\n}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "backend": "rust_native",
+          "location": [
+            0.0,
+            5.0,
+            0.0
+          ],
+          "name": "Grandchild",
+          "object_id": "obj:6",
+          "primitive": "cube",
+          "revision": 3
+        }
+      }
+    },
+    {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Child\",\n  \"parent\": \"Parent\"\n}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "backend": "rust_native",
+          "object": "Child",
+          "parent": "Parent"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Grandchild\",\n  \"parent\": \"Child\"\n}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "backend": "rust_native",
+          "object": "Grandchild",
+          "parent": "Child"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"backend\": \"rust_native\",\n  \"bytes\": 3208,\n  \"exported_path\": \"REPO_ROOT\\\\tests\\\\tmp589r8ahj\\\\world.glb\",\n  \"format\": \"glb_2.0_pbr\",\n  \"object_count\": 3\n}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "backend": "rust_native",
+          "bytes": 3208,
+          "exported_path": "REPO_ROOT\\tests\\tmp589r8ahj\\world.glb",
+          "format": "glb_2.0_pbr",
+          "object_count": 3
+        }
+      }
+    },
+    {
+      "id": 8,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"backend\": \"rust_native\",\n  \"bytes\": 3144,\n  \"exported_path\": \"REPO_ROOT\\\\tests\\\\tmp589r8ahj\\\\world.usda\",\n  \"format\": \"usda_1.0_usdpreviewsurface\",\n  \"object_count\": 3\n}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "backend": "rust_native",
+          "bytes": 3144,
+          "exported_path": "REPO_ROOT\\tests\\tmp589r8ahj\\world.usda",
+          "format": "usda_1.0_usdpreviewsurface",
+          "object_count": 3
+        }
+      }
+    },
+    {
+      "id": 9,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"backend\": \"rust_native\",\n  \"bytes\": 1684,\n  \"exported_path\": \"REPO_ROOT\\\\tests\\\\tmp589r8ahj\\\\child.glb\",\n  \"format\": \"glb_2.0_textured\",\n  \"texture\": \"2x2_png_rgba8\"\n}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "backend": "rust_native",
+          "bytes": 1684,
+          "exported_path": "REPO_ROOT\\tests\\tmp589r8ahj\\child.glb",
+          "format": "glb_2.0_textured",
+          "texture": "2x2_png_rgba8"
+        }
+      }
+    }
+  ],
+  "reference": {
+    "vertices": {
+      "Parent": [
+        [
+          9.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          9.0,
+          -1.0,
+          1.0
+        ],
+        [
+          9.0,
+          1.0,
+          -1.0
+        ],
+        [
+          9.0,
+          1.0,
+          1.0
+        ],
+        [
+          11.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          11.0,
+          -1.0,
+          1.0
+        ],
+        [
+          11.0,
+          1.0,
+          -1.0
+        ],
+        [
+          11.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "Child": [
+        [
+          11.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          11.0,
+          -1.0,
+          1.0
+        ],
+        [
+          11.0,
+          1.0,
+          -1.0
+        ],
+        [
+          11.0,
+          1.0,
+          1.0
+        ],
+        [
+          13.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          13.0,
+          -1.0,
+          1.0
+        ],
+        [
+          13.0,
+          1.0,
+          -1.0
+        ],
+        [
+          13.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "Grandchild": [
+        [
+          11.0,
+          4.0,
+          -1.0
+        ],
+        [
+          11.0,
+          4.0,
+          1.0
+        ],
+        [
+          11.0,
+          6.0,
+          -1.0
+        ],
+        [
+          11.0,
+          6.0,
+          1.0
+        ],
+        [
+          13.0,
+          4.0,
+          -1.0
+        ],
+        [
+          13.0,
+          4.0,
+          1.0
+        ],
+        [
+          13.0,
+          6.0,
+          -1.0
+        ],
+        [
+          13.0,
+          6.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "checks": {
+    "protocol": {
+      "pass": true,
+      "actual": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "reference": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "file_hashes": {
+        "world.glb": "24fed1b0e6aa5669dcf6ed23720ba3d080577f7365bc4095a284d47c810990e9",
+        "world.usda": "f654c38f0de42be76e3b01880c8bcf6cda264ccd56b28f7502506b6aa0f36066",
+        "child.glb": "fedaf9c6449973268efac46a5528df93823d242065befee456a1762a7ccd2ca6"
+      }
+    },
+    "glb_world_vertices": {
+      "pass": true,
+      "actual": {
+        "Parent": [
+          [
+            9.0,
+            -1.0,
+            -1.0
+          ],
+          [
+            9.0,
+            -1.0,
+            1.0
+          ],
+          [
+            9.0,
+            1.0,
+            -1.0
+          ],
+          [
+            9.0,
+            1.0,
+            1.0
+          ],
+          [
+            11.0,
+            -1.0,
+            -1.0
+          ],
+          [
+            11.0,
+            -1.0,
+            1.0
+          ],
+          [
+            11.0,
+            1.0,
+            -1.0
+          ],
+          [
+            11.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "Child": [
+          [
+            11.0,
+            -1.0,
+            -1.0
+          ],
+          [
+            11.0,
+            -1.0,
+            1.0
+          ],
+          [
+            11.0,
+            1.0,
+            -1.0
+          ],
+          [
+            11.0,
+            1.0,
+            1.0
+          ],
+          [
+            13.0,
+            -1.0,
+            -1.0
+          ],
+          [
+            13.0,
+            -1.0,
+            1.0
+          ],
+          [
+            13.0,
+            1.0,
+            -1.0
+          ],
+          [
+            13.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "Grandchild": [
+          [
+            11.0,
+            4.0,
+            -1.0
+          ],
+          [
+            11.0,
+            4.0,
+            1.0
+          ],
+          [
+            11.0,
+            6.0,
+            -1.0
+          ],
+          [
+            11.0,
+            6.0,
+            1.0
+          ],
+          [
+            13.0,
+            4.0,
+            -1.0
+          ],
+          [
+            13.0,
+            4.0,
+            1.0
+          ],
+          [
+            13.0,
+            6.0,
+            -1.0
+          ],
+          [
+            13.0,
+            6.0,
+            1.0
+          ]
+        ]
+      },
+      "reference": {
+        "Parent": [
+          [
+            9.0,
+            -1.0,
+            -1.0
+          ],
+          [
+            9.0,
+            -1.0,
+            1.0
+          ],
+          [
+            9.0,
+            1.0,
+            -1.0
+          ],
+          [
+            9.0,
+            1.0,
+            1.0
+          ],
+          [
+            11.0,
+            -1.0,
+            -1.0
+          ],
+          [
+            11.0,
+            -1.0,
+            1.0
+          ],
+          [
+            11.0,
+            1.0,
+            -1.0
+          ],
+          [
+            11.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "Child": [
+          [
+            11.0,
+            -1.0,
+            -1.0
+          ],
+          [
+            11.0,
+            -1.0,
+            1.0
+          ],
+          [
+            11.0,
+            1.0,
+            -1.0
+          ],
+          [
+            11.0,
+            1.0,
+            1.0
+          ],
+          [
+            13.0,
+            -1.0,
+            -1.0
+          ],
+          [
+            13.0,
+            -1.0,
+            1.0
+          ],
+          [
+            13.0,
+            1.0,
+            -1.0
+          ],
+          [
+            13.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "Grandchild": [
+          [
+            11.0,
+            4.0,
+            -1.0
+          ],
+          [
+            11.0,
+            4.0,
+            1.0
+          ],
+          [
+            11.0,
+            6.0,
+            -1.0
+          ],
+          [
+            11.0,
+            6.0,
+            1.0
+          ],
+          [
+            13.0,
+            4.0,
+            -1.0
+          ],
+          [
+            13.0,
+            4.0,
+            1.0
+          ],
+          [
+            13.0,
+            6.0,
+            -1.0
+          ],
+          [
+            13.0,
+            6.0,
+            1.0
+          ]
+        ]
+      },
+      "file_hashes": {
+        "world.glb": "24fed1b0e6aa5669dcf6ed23720ba3d080577f7365bc4095a284d47c810990e9",
+        "world.usda": "f654c38f0de42be76e3b01880c8bcf6cda264ccd56b28f7502506b6aa0f36066",
+        "child.glb": "fedaf9c6449973268efac46a5528df93823d242065befee456a1762a7ccd2ca6"
+      }
+    },
+    "usda_world_vertices": {
+      "pass": true,
+      "actual": {
+        "Parent": [
+          [
+            9.0,
+            -1.0,
+            -1.0
+          ],
+          [
+            9.0,
+            -1.0,
+            1.0
+          ],
+          [
+            9.0,
+            1.0,
+            -1.0
+          ],
+          [
+            9.0,
+            1.0,
+            1.0
+          ],
+          [
+            11.0,
+            -1.0,
+            -1.0
+          ],
+          [
+            11.0,
+            -1.0,
+            1.0
+          ],
+          [
+            11.0,
+            1.0,
+            -1.0
+          ],
+          [
+            11.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "Child": [
+          [
+            11.0,
+            -1.0,
+            -1.0
+          ],
+          [
+            11.0,
+            -1.0,
+            1.0
+          ],
+          [
+            11.0,
+            1.0,
+            -1.0
+          ],
+          [
+            11.0,
+            1.0,
+            1.0
+          ],
+          [
+            13.0,
+            -1.0,
+            -1.0
+          ],
+          [
+            13.0,
+            -1.0,
+            1.0
+          ],
+          [
+            13.0,
+            1.0,
+            -1.0
+          ],
+          [
+            13.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "Grandchild": [
+          [
+            11.0,
+            4.0,
+            -1.0
+          ],
+          [
+            11.0,
+            4.0,
+            1.0
+          ],
+          [
+            11.0,
+            6.0,
+            -1.0
+          ],
+          [
+            11.0,
+            6.0,
+            1.0
+          ],
+          [
+            13.0,
+            4.0,
+            -1.0
+          ],
+          [
+            13.0,
+            4.0,
+            1.0
+          ],
+          [
+            13.0,
+            6.0,
+            -1.0
+          ],
+          [
+            13.0,
+            6.0,
+            1.0
+          ]
+        ]
+      },
+      "reference": {
+        "Parent": [
+          [
+            9.0,
+            -1.0,
+            -1.0
+          ],
+          [
+            9.0,
+            -1.0,
+            1.0
+          ],
+          [
+            9.0,
+            1.0,
+            -1.0
+          ],
+          [
+            9.0,
+            1.0,
+            1.0
+          ],
+          [
+            11.0,
+            -1.0,
+            -1.0
+          ],
+          [
+            11.0,
+            -1.0,
+            1.0
+          ],
+          [
+            11.0,
+            1.0,
+            -1.0
+          ],
+          [
+            11.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "Child": [
+          [
+            11.0,
+            -1.0,
+            -1.0
+          ],
+          [
+            11.0,
+            -1.0,
+            1.0
+          ],
+          [
+            11.0,
+            1.0,
+            -1.0
+          ],
+          [
+            11.0,
+            1.0,
+            1.0
+          ],
+          [
+            13.0,
+            -1.0,
+            -1.0
+          ],
+          [
+            13.0,
+            -1.0,
+            1.0
+          ],
+          [
+            13.0,
+            1.0,
+            -1.0
+          ],
+          [
+            13.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "Grandchild": [
+          [
+            11.0,
+            4.0,
+            -1.0
+          ],
+          [
+            11.0,
+            4.0,
+            1.0
+          ],
+          [
+            11.0,
+            6.0,
+            -1.0
+          ],
+          [
+            11.0,
+            6.0,
+            1.0
+          ],
+          [
+            13.0,
+            4.0,
+            -1.0
+          ],
+          [
+            13.0,
+            4.0,
+            1.0
+          ],
+          [
+            13.0,
+            6.0,
+            -1.0
+          ],
+          [
+            13.0,
+            6.0,
+            1.0
+          ]
+        ]
+      },
+      "file_hashes": {
+        "world.glb": "24fed1b0e6aa5669dcf6ed23720ba3d080577f7365bc4095a284d47c810990e9",
+        "world.usda": "f654c38f0de42be76e3b01880c8bcf6cda264ccd56b28f7502506b6aa0f36066",
+        "child.glb": "fedaf9c6449973268efac46a5528df93823d242065befee456a1762a7ccd2ca6"
+      }
+    },
+    "textured_child_vertices": {
+      "pass": true,
+      "actual": {
+        "Child": [
+          [
+            11.0,
+            -1.0,
+            -1.0
+          ],
+          [
+            11.0,
+            -1.0,
+            1.0
+          ],
+          [
+            11.0,
+            1.0,
+            -1.0
+          ],
+          [
+            11.0,
+            1.0,
+            1.0
+          ],
+          [
+            13.0,
+            -1.0,
+            -1.0
+          ],
+          [
+            13.0,
+            -1.0,
+            1.0
+          ],
+          [
+            13.0,
+            1.0,
+            -1.0
+          ],
+          [
+            13.0,
+            1.0,
+            1.0
+          ]
+        ]
+      },
+      "reference": {
+        "Child": [
+          [
+            11.0,
+            -1.0,
+            -1.0
+          ],
+          [
+            11.0,
+            -1.0,
+            1.0
+          ],
+          [
+            11.0,
+            1.0,
+            -1.0
+          ],
+          [
+            11.0,
+            1.0,
+            1.0
+          ],
+          [
+            13.0,
+            -1.0,
+            -1.0
+          ],
+          [
+            13.0,
+            -1.0,
+            1.0
+          ],
+          [
+            13.0,
+            1.0,
+            -1.0
+          ],
+          [
+            13.0,
+            1.0,
+            1.0
+          ]
+        ]
+      },
+      "file_hashes": {
+        "world.glb": "24fed1b0e6aa5669dcf6ed23720ba3d080577f7365bc4095a284d47c810990e9",
+        "world.usda": "f654c38f0de42be76e3b01880c8bcf6cda264ccd56b28f7502506b6aa0f36066",
+        "child.glb": "fedaf9c6449973268efac46a5528df93823d242065befee456a1762a7ccd2ca6"
+      }
+    },
+    "pbr_material": {
+      "pass": true,
+      "actual": [
+        {
+          "name": "Parent_Mat",
+          "pbrMetallicRoughness": {
+            "baseColorFactor": [
+              0.2,
+              0.3,
+              0.4,
+              1
+            ],
+            "metallicFactor": 0.3,
+            "roughnessFactor": 0.7
+          }
+        },
+        {
+          "name": "Child_Mat",
+          "pbrMetallicRoughness": {
+            "baseColorFactor": [
+              0.2,
+              0.3,
+              0.4,
+              1
+            ],
+            "metallicFactor": 0.3,
+            "roughnessFactor": 0.7
+          }
+        },
+        {
+          "name": "Grandchild_Mat",
+          "pbrMetallicRoughness": {
+            "baseColorFactor": [
+              0.2,
+              0.3,
+              0.4,
+              1
+            ],
+            "metallicFactor": 0.3,
+            "roughnessFactor": 0.7
+          }
+        }
+      ],
+      "reference": {
+        "baseColorFactor": [
+          0.2,
+          0.3,
+          0.4,
+          1
+        ],
+        "metallicFactor": 0.3,
+        "roughnessFactor": 0.7
+      },
+      "file_hashes": {
+        "world.glb": "24fed1b0e6aa5669dcf6ed23720ba3d080577f7365bc4095a284d47c810990e9",
+        "world.usda": "f654c38f0de42be76e3b01880c8bcf6cda264ccd56b28f7502506b6aa0f36066",
+        "child.glb": "fedaf9c6449973268efac46a5528df93823d242065befee456a1762a7ccd2ca6"
+      }
+    },
+    "texture": {
+      "pass": true,
+      "actual": {
+        "images": [
+          {
+            "bufferView": 4,
+            "mimeType": "image/png"
+          }
+        ],
+        "attributes": [
+          {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "TEXCOORD_0": 2
+          }
+        ]
+      },
+      "reference": {
+        "mimeType": "image/png",
+        "TEXCOORD_0": true
+      },
+      "file_hashes": {
+        "world.glb": "24fed1b0e6aa5669dcf6ed23720ba3d080577f7365bc4095a284d47c810990e9",
+        "world.usda": "f654c38f0de42be76e3b01880c8bcf6cda264ccd56b28f7502506b6aa0f36066",
+        "child.glb": "fedaf9c6449973268efac46a5528df93823d242065befee456a1762a7ccd2ca6"
+      }
+    },
+    "usda_material_binding": {
+      "pass": true,
+      "actual": {
+        "material_defs": 3,
+        "bindings": 3
+      },
+      "reference": "all three meshes bound to a material",
+      "file_hashes": {
+        "world.glb": "24fed1b0e6aa5669dcf6ed23720ba3d080577f7365bc4095a284d47c810990e9",
+        "world.usda": "f654c38f0de42be76e3b01880c8bcf6cda264ccd56b28f7502506b6aa0f36066",
+        "child.glb": "fedaf9c6449973268efac46a5528df93823d242065befee456a1762a7ccd2ca6"
+      }
+    }
+  },
+  "files": {
+    "world.glb": "24fed1b0e6aa5669dcf6ed23720ba3d080577f7365bc4095a284d47c810990e9",
+    "world.usda": "f654c38f0de42be76e3b01880c8bcf6cda264ccd56b28f7502506b6aa0f36066",
+    "child.glb": "fedaf9c6449973268efac46a5528df93823d242065befee456a1762a7ccd2ca6"
+  },
+  "blender_build_hash": "d13f752e3b9c",
+  "prior_report": {
+    "exe": "REPO_ROOT\\target\\mistral_supervisor\\build\\debug\\aether.exe",
+    "exe_sha256": "039ad29a42b4ff37f5e1ee1b90e7609ae8f3aca583a39a00af6d8a08bc247308",
+    "raw_replies": [
+      {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "result": {
+          "capabilities": {
+            "resources": {
+              "listChanged": false
+            },
+            "tools": {
+              "listChanged": false
+            }
+          },
+          "instructions": "AETHER AI-Native 3D Engine MCP server. Use capabilities.search or operator.search to discover capabilities progressively. Arbitrary script execution is disabled by default.",
+          "protocolVersion": "2025-11-25",
+          "serverInfo": {
+            "name": "aether-mcp",
+            "version": "0.1.0"
+          }
+        }
+      },
+      {
+        "id": 2,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    10.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Parent\",\n  \"object_id\": \"obj:2\",\n  \"primitive\": \"cube\",\n  \"revision\": 1\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "location": [
+              10.0,
+              0.0,
+              0.0
+            ],
+            "name": "Parent",
+            "object_id": "obj:2",
+            "primitive": "cube",
+            "revision": 1
+          }
+        }
+      },
+      {
+        "id": 3,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    2.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Child\",\n  \"object_id\": \"obj:4\",\n  \"primitive\": \"cube\",\n  \"revision\": 2\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "location": [
+              2.0,
+              0.0,
+              0.0
+            ],
+            "name": "Child",
+            "object_id": "obj:4",
+            "primitive": "cube",
+            "revision": 2
+          }
+        }
+      },
+      {
+        "id": 4,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    0.0,\n    5.0,\n    0.0\n  ],\n  \"name\": \"Grandchild\",\n  \"object_id\": \"obj:6\",\n  \"primitive\": \"cube\",\n  \"revision\": 3\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "location": [
+              0.0,
+              5.0,
+              0.0
+            ],
+            "name": "Grandchild",
+            "object_id": "obj:6",
+            "primitive": "cube",
+            "revision": 3
+          }
+        }
+      },
+      {
+        "id": 5,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Child\",\n  \"parent\": \"Parent\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "object": "Child",
+            "parent": "Parent"
+          }
+        }
+      },
+      {
+        "id": 6,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Grandchild\",\n  \"parent\": \"Child\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "object": "Grandchild",
+            "parent": "Child"
+          }
+        }
+      },
+      {
+        "id": 7,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"bytes\": 3208,\n  \"exported_path\": \"REPO_ROOT\\\\tests\\\\tmppbri03s_\\\\world.glb\",\n  \"format\": \"glb_2.0_pbr\",\n  \"object_count\": 3\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "bytes": 3208,
+            "exported_path": "REPO_ROOT\\tests\\tmppbri03s_\\world.glb",
+            "format": "glb_2.0_pbr",
+            "object_count": 3
+          }
+        }
+      },
+      {
+        "id": 8,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"bytes\": 3144,\n  \"exported_path\": \"REPO_ROOT\\\\tests\\\\tmppbri03s_\\\\world.usda\",\n  \"format\": \"usda_1.0_usdpreviewsurface\",\n  \"object_count\": 3\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "bytes": 3144,
+            "exported_path": "REPO_ROOT\\tests\\tmppbri03s_\\world.usda",
+            "format": "usda_1.0_usdpreviewsurface",
+            "object_count": 3
+          }
+        }
+      },
+      {
+        "id": 9,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"bytes\": 1684,\n  \"exported_path\": \"REPO_ROOT\\\\tests\\\\tmppbri03s_\\\\child.glb\",\n  \"format\": \"glb_2.0_textured\",\n  \"texture\": \"2x2_png_rgba8\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "bytes": 1684,
+            "exported_path": "REPO_ROOT\\tests\\tmppbri03s_\\child.glb",
+            "format": "glb_2.0_textured",
+            "texture": "2x2_png_rgba8"
+          }
+        }
+      }
+    ],
+    "reference": {
+      "vertices": {
+        "Parent": [
+          [
+            9.0,
+            -1.0,
+            -1.0
+          ],
+          [
+            9.0,
+            -1.0,
+            1.0
+          ],
+          [
+            9.0,
+            1.0,
+            -1.0
+          ],
+          [
+            9.0,
+            1.0,
+            1.0
+          ],
+          [
+            11.0,
+            -1.0,
+            -1.0
+          ],
+          [
+            11.0,
+            -1.0,
+            1.0
+          ],
+          [
+            11.0,
+            1.0,
+            -1.0
+          ],
+          [
+            11.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "Child": [
+          [
+            11.0,
+            -1.0,
+            -1.0
+          ],
+          [
+            11.0,
+            -1.0,
+            1.0
+          ],
+          [
+            11.0,
+            1.0,
+            -1.0
+          ],
+          [
+            11.0,
+            1.0,
+            1.0
+          ],
+          [
+            13.0,
+            -1.0,
+            -1.0
+          ],
+          [
+            13.0,
+            -1.0,
+            1.0
+          ],
+          [
+            13.0,
+            1.0,
+            -1.0
+          ],
+          [
+            13.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "Grandchild": [
+          [
+            11.0,
+            4.0,
+            -1.0
+          ],
+          [
+            11.0,
+            4.0,
+            1.0
+          ],
+          [
+            11.0,
+            6.0,
+            -1.0
+          ],
+          [
+            11.0,
+            6.0,
+            1.0
+          ],
+          [
+            13.0,
+            4.0,
+            -1.0
+          ],
+          [
+            13.0,
+            4.0,
+            1.0
+          ],
+          [
+            13.0,
+            6.0,
+            -1.0
+          ],
+          [
+            13.0,
+            6.0,
+            1.0
+          ]
+        ]
+      }
+    },
+    "checks": {
+      "protocol": {
+        "pass": true,
+        "actual": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "reference": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "file_hashes": {
+          "world.glb": "24fed1b0e6aa5669dcf6ed23720ba3d080577f7365bc4095a284d47c810990e9",
+          "world.usda": "f654c38f0de42be76e3b01880c8bcf6cda264ccd56b28f7502506b6aa0f36066",
+          "child.glb": "fedaf9c6449973268efac46a5528df93823d242065befee456a1762a7ccd2ca6"
+        }
+      },
+      "glb_world_vertices": {
+        "pass": true,
+        "actual": {
+          "Parent": [
+            [
+              9.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              9.0,
+              -1.0,
+              1.0
+            ],
+            [
+              9.0,
+              1.0,
+              -1.0
+            ],
+            [
+              9.0,
+              1.0,
+              1.0
+            ],
+            [
+              11.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              11.0,
+              -1.0,
+              1.0
+            ],
+            [
+              11.0,
+              1.0,
+              -1.0
+            ],
+            [
+              11.0,
+              1.0,
+              1.0
+            ]
+          ],
+          "Child": [
+            [
+              11.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              11.0,
+              -1.0,
+              1.0
+            ],
+            [
+              11.0,
+              1.0,
+              -1.0
+            ],
+            [
+              11.0,
+              1.0,
+              1.0
+            ],
+            [
+              13.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              13.0,
+              -1.0,
+              1.0
+            ],
+            [
+              13.0,
+              1.0,
+              -1.0
+            ],
+            [
+              13.0,
+              1.0,
+              1.0
+            ]
+          ],
+          "Grandchild": [
+            [
+              11.0,
+              4.0,
+              -1.0
+            ],
+            [
+              11.0,
+              4.0,
+              1.0
+            ],
+            [
+              11.0,
+              6.0,
+              -1.0
+            ],
+            [
+              11.0,
+              6.0,
+              1.0
+            ],
+            [
+              13.0,
+              4.0,
+              -1.0
+            ],
+            [
+              13.0,
+              4.0,
+              1.0
+            ],
+            [
+              13.0,
+              6.0,
+              -1.0
+            ],
+            [
+              13.0,
+              6.0,
+              1.0
+            ]
+          ]
+        },
+        "reference": {
+          "Parent": [
+            [
+              9.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              9.0,
+              -1.0,
+              1.0
+            ],
+            [
+              9.0,
+              1.0,
+              -1.0
+            ],
+            [
+              9.0,
+              1.0,
+              1.0
+            ],
+            [
+              11.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              11.0,
+              -1.0,
+              1.0
+            ],
+            [
+              11.0,
+              1.0,
+              -1.0
+            ],
+            [
+              11.0,
+              1.0,
+              1.0
+            ]
+          ],
+          "Child": [
+            [
+              11.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              11.0,
+              -1.0,
+              1.0
+            ],
+            [
+              11.0,
+              1.0,
+              -1.0
+            ],
+            [
+              11.0,
+              1.0,
+              1.0
+            ],
+            [
+              13.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              13.0,
+              -1.0,
+              1.0
+            ],
+            [
+              13.0,
+              1.0,
+              -1.0
+            ],
+            [
+              13.0,
+              1.0,
+              1.0
+            ]
+          ],
+          "Grandchild": [
+            [
+              11.0,
+              4.0,
+              -1.0
+            ],
+            [
+              11.0,
+              4.0,
+              1.0
+            ],
+            [
+              11.0,
+              6.0,
+              -1.0
+            ],
+            [
+              11.0,
+              6.0,
+              1.0
+            ],
+            [
+              13.0,
+              4.0,
+              -1.0
+            ],
+            [
+              13.0,
+              4.0,
+              1.0
+            ],
+            [
+              13.0,
+              6.0,
+              -1.0
+            ],
+            [
+              13.0,
+              6.0,
+              1.0
+            ]
+          ]
+        },
+        "file_hashes": {
+          "world.glb": "24fed1b0e6aa5669dcf6ed23720ba3d080577f7365bc4095a284d47c810990e9",
+          "world.usda": "f654c38f0de42be76e3b01880c8bcf6cda264ccd56b28f7502506b6aa0f36066",
+          "child.glb": "fedaf9c6449973268efac46a5528df93823d242065befee456a1762a7ccd2ca6"
+        }
+      },
+      "usda_world_vertices": {
+        "pass": true,
+        "actual": {
+          "Parent": [
+            [
+              9.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              9.0,
+              -1.0,
+              1.0
+            ],
+            [
+              9.0,
+              1.0,
+              -1.0
+            ],
+            [
+              9.0,
+              1.0,
+              1.0
+            ],
+            [
+              11.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              11.0,
+              -1.0,
+              1.0
+            ],
+            [
+              11.0,
+              1.0,
+              -1.0
+            ],
+            [
+              11.0,
+              1.0,
+              1.0
+            ]
+          ],
+          "Child": [
+            [
+              11.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              11.0,
+              -1.0,
+              1.0
+            ],
+            [
+              11.0,
+              1.0,
+              -1.0
+            ],
+            [
+              11.0,
+              1.0,
+              1.0
+            ],
+            [
+              13.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              13.0,
+              -1.0,
+              1.0
+            ],
+            [
+              13.0,
+              1.0,
+              -1.0
+            ],
+            [
+              13.0,
+              1.0,
+              1.0
+            ]
+          ],
+          "Grandchild": [
+            [
+              11.0,
+              4.0,
+              -1.0
+            ],
+            [
+              11.0,
+              4.0,
+              1.0
+            ],
+            [
+              11.0,
+              6.0,
+              -1.0
+            ],
+            [
+              11.0,
+              6.0,
+              1.0
+            ],
+            [
+              13.0,
+              4.0,
+              -1.0
+            ],
+            [
+              13.0,
+              4.0,
+              1.0
+            ],
+            [
+              13.0,
+              6.0,
+              -1.0
+            ],
+            [
+              13.0,
+              6.0,
+              1.0
+            ]
+          ]
+        },
+        "reference": {
+          "Parent": [
+            [
+              9.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              9.0,
+              -1.0,
+              1.0
+            ],
+            [
+              9.0,
+              1.0,
+              -1.0
+            ],
+            [
+              9.0,
+              1.0,
+              1.0
+            ],
+            [
+              11.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              11.0,
+              -1.0,
+              1.0
+            ],
+            [
+              11.0,
+              1.0,
+              -1.0
+            ],
+            [
+              11.0,
+              1.0,
+              1.0
+            ]
+          ],
+          "Child": [
+            [
+              11.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              11.0,
+              -1.0,
+              1.0
+            ],
+            [
+              11.0,
+              1.0,
+              -1.0
+            ],
+            [
+              11.0,
+              1.0,
+              1.0
+            ],
+            [
+              13.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              13.0,
+              -1.0,
+              1.0
+            ],
+            [
+              13.0,
+              1.0,
+              -1.0
+            ],
+            [
+              13.0,
+              1.0,
+              1.0
+            ]
+          ],
+          "Grandchild": [
+            [
+              11.0,
+              4.0,
+              -1.0
+            ],
+            [
+              11.0,
+              4.0,
+              1.0
+            ],
+            [
+              11.0,
+              6.0,
+              -1.0
+            ],
+            [
+              11.0,
+              6.0,
+              1.0
+            ],
+            [
+              13.0,
+              4.0,
+              -1.0
+            ],
+            [
+              13.0,
+              4.0,
+              1.0
+            ],
+            [
+              13.0,
+              6.0,
+              -1.0
+            ],
+            [
+              13.0,
+              6.0,
+              1.0
+            ]
+          ]
+        },
+        "file_hashes": {
+          "world.glb": "24fed1b0e6aa5669dcf6ed23720ba3d080577f7365bc4095a284d47c810990e9",
+          "world.usda": "f654c38f0de42be76e3b01880c8bcf6cda264ccd56b28f7502506b6aa0f36066",
+          "child.glb": "fedaf9c6449973268efac46a5528df93823d242065befee456a1762a7ccd2ca6"
+        }
+      },
+      "textured_child_vertices": {
+        "pass": true,
+        "actual": {
+          "Child": [
+            [
+              11.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              11.0,
+              -1.0,
+              1.0
+            ],
+            [
+              11.0,
+              1.0,
+              -1.0
+            ],
+            [
+              11.0,
+              1.0,
+              1.0
+            ],
+            [
+              13.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              13.0,
+              -1.0,
+              1.0
+            ],
+            [
+              13.0,
+              1.0,
+              -1.0
+            ],
+            [
+              13.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "reference": {
+          "Child": [
+            [
+              11.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              11.0,
+              -1.0,
+              1.0
+            ],
+            [
+              11.0,
+              1.0,
+              -1.0
+            ],
+            [
+              11.0,
+              1.0,
+              1.0
+            ],
+            [
+              13.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              13.0,
+              -1.0,
+              1.0
+            ],
+            [
+              13.0,
+              1.0,
+              -1.0
+            ],
+            [
+              13.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "file_hashes": {
+          "world.glb": "24fed1b0e6aa5669dcf6ed23720ba3d080577f7365bc4095a284d47c810990e9",
+          "world.usda": "f654c38f0de42be76e3b01880c8bcf6cda264ccd56b28f7502506b6aa0f36066",
+          "child.glb": "fedaf9c6449973268efac46a5528df93823d242065befee456a1762a7ccd2ca6"
+        }
+      },
+      "pbr_material": {
+        "pass": true,
+        "actual": [
+          {
+            "name": "Parent_Mat",
+            "pbrMetallicRoughness": {
+              "baseColorFactor": [
+                0.2,
+                0.3,
+                0.4,
+                1
+              ],
+              "metallicFactor": 0.3,
+              "roughnessFactor": 0.7
+            }
+          },
+          {
+            "name": "Child_Mat",
+            "pbrMetallicRoughness": {
+              "baseColorFactor": [
+                0.2,
+                0.3,
+                0.4,
+                1
+              ],
+              "metallicFactor": 0.3,
+              "roughnessFactor": 0.7
+            }
+          },
+          {
+            "name": "Grandchild_Mat",
+            "pbrMetallicRoughness": {
+              "baseColorFactor": [
+                0.2,
+                0.3,
+                0.4,
+                1
+              ],
+              "metallicFactor": 0.3,
+              "roughnessFactor": 0.7
+            }
+          }
+        ],
+        "reference": {
+          "baseColorFactor": [
+            0.2,
+            0.3,
+            0.4,
+            1
+          ],
+          "metallicFactor": 0.3,
+          "roughnessFactor": 0.7
+        },
+        "file_hashes": {
+          "world.glb": "24fed1b0e6aa5669dcf6ed23720ba3d080577f7365bc4095a284d47c810990e9",
+          "world.usda": "f654c38f0de42be76e3b01880c8bcf6cda264ccd56b28f7502506b6aa0f36066",
+          "child.glb": "fedaf9c6449973268efac46a5528df93823d242065befee456a1762a7ccd2ca6"
+        }
+      },
+      "texture": {
+        "pass": true,
+        "actual": {
+          "images": [
+            {
+              "bufferView": 4,
+              "mimeType": "image/png"
+            }
+          ],
+          "attributes": [
+            {
+              "POSITION": 0,
+              "NORMAL": 1,
+              "TEXCOORD_0": 2
+            }
+          ]
+        },
+        "reference": {
+          "mimeType": "image/png",
+          "TEXCOORD_0": true
+        },
+        "file_hashes": {
+          "world.glb": "24fed1b0e6aa5669dcf6ed23720ba3d080577f7365bc4095a284d47c810990e9",
+          "world.usda": "f654c38f0de42be76e3b01880c8bcf6cda264ccd56b28f7502506b6aa0f36066",
+          "child.glb": "fedaf9c6449973268efac46a5528df93823d242065befee456a1762a7ccd2ca6"
+        }
+      },
+      "usda_material_binding": {
+        "pass": true,
+        "actual": {
+          "material_defs": 3,
+          "bindings": 3
+        },
+        "reference": "all three meshes bound to a material",
+        "file_hashes": {
+          "world.glb": "24fed1b0e6aa5669dcf6ed23720ba3d080577f7365bc4095a284d47c810990e9",
+          "world.usda": "f654c38f0de42be76e3b01880c8bcf6cda264ccd56b28f7502506b6aa0f36066",
+          "child.glb": "fedaf9c6449973268efac46a5528df93823d242065befee456a1762a7ccd2ca6"
+        }
+      }
+    },
+    "files": {
+      "world.glb": "24fed1b0e6aa5669dcf6ed23720ba3d080577f7365bc4095a284d47c810990e9",
+      "world.usda": "f654c38f0de42be76e3b01880c8bcf6cda264ccd56b28f7502506b6aa0f36066",
+      "child.glb": "fedaf9c6449973268efac46a5528df93823d242065befee456a1762a7ccd2ca6"
+    },
+    "blender_build_hash": "d13f752e3b9c",
+    "prior_report": {
+      "exe": "REPO_ROOT\\target\\mistral_supervisor\\build\\debug\\aether.exe",
+      "exe_sha256": "e8051a1693511e04e446a004f06a34f8e0331592830a3377100552f22885edf4",
+      "raw_replies": [
+        {
+          "id": 1,
+          "jsonrpc": "2.0",
+          "result": {
+            "capabilities": {
+              "resources": {
+                "listChanged": false
+              },
+              "tools": {
+                "listChanged": false
+              }
+            },
+            "instructions": "AETHER AI-Native 3D Engine MCP server. Use capabilities.search or operator.search to discover capabilities progressively. Arbitrary script execution is disabled by default.",
+            "protocolVersion": "2025-11-25",
+            "serverInfo": {
+              "name": "aether-mcp",
+              "version": "0.1.0"
+            }
+          }
+        },
+        {
+          "id": 2,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    10.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Parent\",\n  \"object_id\": \"obj:2\",\n  \"primitive\": \"cube\",\n  \"revision\": 1\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "backend": "rust_native",
+              "location": [
+                10.0,
+                0.0,
+                0.0
+              ],
+              "name": "Parent",
+              "object_id": "obj:2",
+              "primitive": "cube",
+              "revision": 1
+            }
+          }
+        },
+        {
+          "id": 3,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    2.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Child\",\n  \"object_id\": \"obj:4\",\n  \"primitive\": \"cube\",\n  \"revision\": 2\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "backend": "rust_native",
+              "location": [
+                2.0,
+                0.0,
+                0.0
+              ],
+              "name": "Child",
+              "object_id": "obj:4",
+              "primitive": "cube",
+              "revision": 2
+            }
+          }
+        },
+        {
+          "id": 4,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    0.0,\n    5.0,\n    0.0\n  ],\n  \"name\": \"Grandchild\",\n  \"object_id\": \"obj:6\",\n  \"primitive\": \"cube\",\n  \"revision\": 3\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "backend": "rust_native",
+              "location": [
+                0.0,
+                5.0,
+                0.0
+              ],
+              "name": "Grandchild",
+              "object_id": "obj:6",
+              "primitive": "cube",
+              "revision": 3
+            }
+          }
+        },
+        {
+          "id": 5,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Child\",\n  \"parent\": \"Parent\"\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "backend": "rust_native",
+              "object": "Child",
+              "parent": "Parent"
+            }
+          }
+        },
+        {
+          "id": 6,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Grandchild\",\n  \"parent\": \"Child\"\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "backend": "rust_native",
+              "object": "Grandchild",
+              "parent": "Child"
+            }
+          }
+        },
+        {
+          "id": 7,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"backend\": \"rust_native\",\n  \"bytes\": 3208,\n  \"exported_path\": \"REPO_ROOT\\\\tests\\\\tmphbvb2jwg\\\\world.glb\",\n  \"format\": \"glb_2.0_pbr\",\n  \"object_count\": 3\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "backend": "rust_native",
+              "bytes": 3208,
+              "exported_path": "REPO_ROOT\\tests\\tmphbvb2jwg\\world.glb",
+              "format": "glb_2.0_pbr",
+              "object_count": 3
+            }
+          }
+        },
+        {
+          "id": 8,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"backend\": \"rust_native\",\n  \"bytes\": 3144,\n  \"exported_path\": \"REPO_ROOT\\\\tests\\\\tmphbvb2jwg\\\\world.usda\",\n  \"format\": \"usda_1.0_usdpreviewsurface\",\n  \"object_count\": 3\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "backend": "rust_native",
+              "bytes": 3144,
+              "exported_path": "REPO_ROOT\\tests\\tmphbvb2jwg\\world.usda",
+              "format": "usda_1.0_usdpreviewsurface",
+              "object_count": 3
+            }
+          }
+        },
+        {
+          "id": 9,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"backend\": \"rust_native\",\n  \"bytes\": 1684,\n  \"exported_path\": \"REPO_ROOT\\\\tests\\\\tmphbvb2jwg\\\\child.glb\",\n  \"format\": \"glb_2.0_textured\",\n  \"texture\": \"2x2_png_rgba8\"\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "backend": "rust_native",
+              "bytes": 1684,
+              "exported_path": "REPO_ROOT\\tests\\tmphbvb2jwg\\child.glb",
+              "format": "glb_2.0_textured",
+              "texture": "2x2_png_rgba8"
+            }
+          }
+        }
+      ],
+      "reference": {
+        "vertices": {
+          "Parent": [
+            [
+              9.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              9.0,
+              -1.0,
+              1.0
+            ],
+            [
+              9.0,
+              1.0,
+              -1.0
+            ],
+            [
+              9.0,
+              1.0,
+              1.0
+            ],
+            [
+              11.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              11.0,
+              -1.0,
+              1.0
+            ],
+            [
+              11.0,
+              1.0,
+              -1.0
+            ],
+            [
+              11.0,
+              1.0,
+              1.0
+            ]
+          ],
+          "Child": [
+            [
+              11.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              11.0,
+              -1.0,
+              1.0
+            ],
+            [
+              11.0,
+              1.0,
+              -1.0
+            ],
+            [
+              11.0,
+              1.0,
+              1.0
+            ],
+            [
+              13.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              13.0,
+              -1.0,
+              1.0
+            ],
+            [
+              13.0,
+              1.0,
+              -1.0
+            ],
+            [
+              13.0,
+              1.0,
+              1.0
+            ]
+          ],
+          "Grandchild": [
+            [
+              11.0,
+              4.0,
+              -1.0
+            ],
+            [
+              11.0,
+              4.0,
+              1.0
+            ],
+            [
+              11.0,
+              6.0,
+              -1.0
+            ],
+            [
+              11.0,
+              6.0,
+              1.0
+            ],
+            [
+              13.0,
+              4.0,
+              -1.0
+            ],
+            [
+              13.0,
+              4.0,
+              1.0
+            ],
+            [
+              13.0,
+              6.0,
+              -1.0
+            ],
+            [
+              13.0,
+              6.0,
+              1.0
+            ]
+          ]
+        }
+      },
+      "checks": {
+        "protocol": {
+          "pass": true,
+          "actual": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "reference": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "file_hashes": {
+            "world.glb": "24fed1b0e6aa5669dcf6ed23720ba3d080577f7365bc4095a284d47c810990e9",
+            "world.usda": "f654c38f0de42be76e3b01880c8bcf6cda264ccd56b28f7502506b6aa0f36066",
+            "child.glb": "fedaf9c6449973268efac46a5528df93823d242065befee456a1762a7ccd2ca6"
+          }
+        },
+        "glb_world_vertices": {
+          "pass": true,
+          "actual": {
+            "Parent": [
+              [
+                9.0,
+                -1.0,
+                -1.0
+              ],
+              [
+                9.0,
+                -1.0,
+                1.0
+              ],
+              [
+                9.0,
+                1.0,
+                -1.0
+              ],
+              [
+                9.0,
+                1.0,
+                1.0
+              ],
+              [
+                11.0,
+                -1.0,
+                -1.0
+              ],
+              [
+                11.0,
+                -1.0,
+                1.0
+              ],
+              [
+                11.0,
+                1.0,
+                -1.0
+              ],
+              [
+                11.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "Child": [
+              [
+                11.0,
+                -1.0,
+                -1.0
+              ],
+              [
+                11.0,
+                -1.0,
+                1.0
+              ],
+              [
+                11.0,
+                1.0,
+                -1.0
+              ],
+              [
+                11.0,
+                1.0,
+                1.0
+              ],
+              [
+                13.0,
+                -1.0,
+                -1.0
+              ],
+              [
+                13.0,
+                -1.0,
+                1.0
+              ],
+              [
+                13.0,
+                1.0,
+                -1.0
+              ],
+              [
+                13.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "Grandchild": [
+              [
+                11.0,
+                4.0,
+                -1.0
+              ],
+              [
+                11.0,
+                4.0,
+                1.0
+              ],
+              [
+                11.0,
+                6.0,
+                -1.0
+              ],
+              [
+                11.0,
+                6.0,
+                1.0
+              ],
+              [
+                13.0,
+                4.0,
+                -1.0
+              ],
+              [
+                13.0,
+                4.0,
+                1.0
+              ],
+              [
+                13.0,
+                6.0,
+                -1.0
+              ],
+              [
+                13.0,
+                6.0,
+                1.0
+              ]
+            ]
+          },
+          "reference": {
+            "Parent": [
+              [
+                9.0,
+                -1.0,
+                -1.0
+              ],
+              [
+                9.0,
+                -1.0,
+                1.0
+              ],
+              [
+                9.0,
+                1.0,
+                -1.0
+              ],
+              [
+                9.0,
+                1.0,
+                1.0
+              ],
+              [
+                11.0,
+                -1.0,
+                -1.0
+              ],
+              [
+                11.0,
+                -1.0,
+                1.0
+              ],
+              [
+                11.0,
+                1.0,
+                -1.0
+              ],
+              [
+                11.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "Child": [
+              [
+                11.0,
+                -1.0,
+                -1.0
+              ],
+              [
+                11.0,
+                -1.0,
+                1.0
+              ],
+              [
+                11.0,
+                1.0,
+                -1.0
+              ],
+              [
+                11.0,
+                1.0,
+                1.0
+              ],
+              [
+                13.0,
+                -1.0,
+                -1.0
+              ],
+              [
+                13.0,
+                -1.0,
+                1.0
+              ],
+              [
+                13.0,
+                1.0,
+                -1.0
+              ],
+              [
+                13.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "Grandchild": [
+              [
+                11.0,
+                4.0,
+                -1.0
+              ],
+              [
+                11.0,
+                4.0,
+                1.0
+              ],
+              [
+                11.0,
+                6.0,
+                -1.0
+              ],
+              [
+                11.0,
+                6.0,
+                1.0
+              ],
+              [
+                13.0,
+                4.0,
+                -1.0
+              ],
+              [
+                13.0,
+                4.0,
+                1.0
+              ],
+              [
+                13.0,
+                6.0,
+                -1.0
+              ],
+              [
+                13.0,
+                6.0,
+                1.0
+              ]
+            ]
+          },
+          "file_hashes": {
+            "world.glb": "24fed1b0e6aa5669dcf6ed23720ba3d080577f7365bc4095a284d47c810990e9",
+            "world.usda": "f654c38f0de42be76e3b01880c8bcf6cda264ccd56b28f7502506b6aa0f36066",
+            "child.glb": "fedaf9c6449973268efac46a5528df93823d242065befee456a1762a7ccd2ca6"
+          }
+        },
+        "usda_world_vertices": {
+          "pass": true,
+          "actual": {
+            "Parent": [
+              [
+                9.0,
+                -1.0,
+                -1.0
+              ],
+              [
+                9.0,
+                -1.0,
+                1.0
+              ],
+              [
+                9.0,
+                1.0,
+                -1.0
+              ],
+              [
+                9.0,
+                1.0,
+                1.0
+              ],
+              [
+                11.0,
+                -1.0,
+                -1.0
+              ],
+              [
+                11.0,
+                -1.0,
+                1.0
+              ],
+              [
+                11.0,
+                1.0,
+                -1.0
+              ],
+              [
+                11.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "Child": [
+              [
+                11.0,
+                -1.0,
+                -1.0
+              ],
+              [
+                11.0,
+                -1.0,
+                1.0
+              ],
+              [
+                11.0,
+                1.0,
+                -1.0
+              ],
+              [
+                11.0,
+                1.0,
+                1.0
+              ],
+              [
+                13.0,
+                -1.0,
+                -1.0
+              ],
+              [
+                13.0,
+                -1.0,
+                1.0
+              ],
+              [
+                13.0,
+                1.0,
+                -1.0
+              ],
+              [
+                13.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "Grandchild": [
+              [
+                11.0,
+                4.0,
+                -1.0
+              ],
+              [
+                11.0,
+                4.0,
+                1.0
+              ],
+              [
+                11.0,
+                6.0,
+                -1.0
+              ],
+              [
+                11.0,
+                6.0,
+                1.0
+              ],
+              [
+                13.0,
+                4.0,
+                -1.0
+              ],
+              [
+                13.0,
+                4.0,
+                1.0
+              ],
+              [
+                13.0,
+                6.0,
+                -1.0
+              ],
+              [
+                13.0,
+                6.0,
+                1.0
+              ]
+            ]
+          },
+          "reference": {
+            "Parent": [
+              [
+                9.0,
+                -1.0,
+                -1.0
+              ],
+              [
+                9.0,
+                -1.0,
+                1.0
+              ],
+              [
+                9.0,
+                1.0,
+                -1.0
+              ],
+              [
+                9.0,
+                1.0,
+                1.0
+              ],
+              [
+                11.0,
+                -1.0,
+                -1.0
+              ],
+              [
+                11.0,
+                -1.0,
+                1.0
+              ],
+              [
+                11.0,
+                1.0,
+                -1.0
+              ],
+              [
+                11.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "Child": [
+              [
+                11.0,
+                -1.0,
+                -1.0
+              ],
+              [
+                11.0,
+                -1.0,
+                1.0
+              ],
+              [
+                11.0,
+                1.0,
+                -1.0
+              ],
+              [
+                11.0,
+                1.0,
+                1.0
+              ],
+              [
+                13.0,
+                -1.0,
+                -1.0
+              ],
+              [
+                13.0,
+                -1.0,
+                1.0
+              ],
+              [
+                13.0,
+                1.0,
+                -1.0
+              ],
+              [
+                13.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "Grandchild": [
+              [
+                11.0,
+                4.0,
+                -1.0
+              ],
+              [
+                11.0,
+                4.0,
+                1.0
+              ],
+              [
+                11.0,
+                6.0,
+                -1.0
+              ],
+              [
+                11.0,
+                6.0,
+                1.0
+              ],
+              [
+                13.0,
+                4.0,
+                -1.0
+              ],
+              [
+                13.0,
+                4.0,
+                1.0
+              ],
+              [
+                13.0,
+                6.0,
+                -1.0
+              ],
+              [
+                13.0,
+                6.0,
+                1.0
+              ]
+            ]
+          },
+          "file_hashes": {
+            "world.glb": "24fed1b0e6aa5669dcf6ed23720ba3d080577f7365bc4095a284d47c810990e9",
+            "world.usda": "f654c38f0de42be76e3b01880c8bcf6cda264ccd56b28f7502506b6aa0f36066",
+            "child.glb": "fedaf9c6449973268efac46a5528df93823d242065befee456a1762a7ccd2ca6"
+          }
+        },
+        "textured_child_vertices": {
+          "pass": true,
+          "actual": {
+            "Child": [
+              [
+                11.0,
+                -1.0,
+                -1.0
+              ],
+              [
+                11.0,
+                -1.0,
+                1.0
+              ],
+              [
+                11.0,
+                1.0,
+                -1.0
+              ],
+              [
+                11.0,
+                1.0,
+                1.0
+              ],
+              [
+                13.0,
+                -1.0,
+                -1.0
+              ],
+              [
+                13.0,
+                -1.0,
+                1.0
+              ],
+              [
+                13.0,
+                1.0,
+                -1.0
+              ],
+              [
+                13.0,
+                1.0,
+                1.0
+              ]
+            ]
+          },
+          "reference": {
+            "Child": [
+              [
+                11.0,
+                -1.0,
+                -1.0
+              ],
+              [
+                11.0,
+                -1.0,
+                1.0
+              ],
+              [
+                11.0,
+                1.0,
+                -1.0
+              ],
+              [
+                11.0,
+                1.0,
+                1.0
+              ],
+              [
+                13.0,
+                -1.0,
+                -1.0
+              ],
+              [
+                13.0,
+                -1.0,
+                1.0
+              ],
+              [
+                13.0,
+                1.0,
+                -1.0
+              ],
+              [
+                13.0,
+                1.0,
+                1.0
+              ]
+            ]
+          },
+          "file_hashes": {
+            "world.glb": "24fed1b0e6aa5669dcf6ed23720ba3d080577f7365bc4095a284d47c810990e9",
+            "world.usda": "f654c38f0de42be76e3b01880c8bcf6cda264ccd56b28f7502506b6aa0f36066",
+            "child.glb": "fedaf9c6449973268efac46a5528df93823d242065befee456a1762a7ccd2ca6"
+          }
+        },
+        "pbr_material": {
+          "pass": true,
+          "actual": [
+            {
+              "name": "Parent_Mat",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.2,
+                  0.3,
+                  0.4,
+                  1
+                ],
+                "metallicFactor": 0.3,
+                "roughnessFactor": 0.7
+              }
+            },
+            {
+              "name": "Child_Mat",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.2,
+                  0.3,
+                  0.4,
+                  1
+                ],
+                "metallicFactor": 0.3,
+                "roughnessFactor": 0.7
+              }
+            },
+            {
+              "name": "Grandchild_Mat",
+              "pbrMetallicRoughness": {
+                "baseColorFactor": [
+                  0.2,
+                  0.3,
+                  0.4,
+                  1
+                ],
+                "metallicFactor": 0.3,
+                "roughnessFactor": 0.7
+              }
+            }
+          ],
+          "reference": {
+            "baseColorFactor": [
+              0.2,
+              0.3,
+              0.4,
+              1
+            ],
+            "metallicFactor": 0.3,
+            "roughnessFactor": 0.7
+          },
+          "file_hashes": {
+            "world.glb": "24fed1b0e6aa5669dcf6ed23720ba3d080577f7365bc4095a284d47c810990e9",
+            "world.usda": "f654c38f0de42be76e3b01880c8bcf6cda264ccd56b28f7502506b6aa0f36066",
+            "child.glb": "fedaf9c6449973268efac46a5528df93823d242065befee456a1762a7ccd2ca6"
+          }
+        },
+        "texture": {
+          "pass": true,
+          "actual": {
+            "images": [
+              {
+                "bufferView": 4,
+                "mimeType": "image/png"
+              }
+            ],
+            "attributes": [
+              {
+                "POSITION": 0,
+                "NORMAL": 1,
+                "TEXCOORD_0": 2
+              }
+            ]
+          },
+          "reference": {
+            "mimeType": "image/png",
+            "TEXCOORD_0": true
+          },
+          "file_hashes": {
+            "world.glb": "24fed1b0e6aa5669dcf6ed23720ba3d080577f7365bc4095a284d47c810990e9",
+            "world.usda": "f654c38f0de42be76e3b01880c8bcf6cda264ccd56b28f7502506b6aa0f36066",
+            "child.glb": "fedaf9c6449973268efac46a5528df93823d242065befee456a1762a7ccd2ca6"
+          }
+        },
+        "usda_material_binding": {
+          "pass": true,
+          "actual": {
+            "material_defs": 3,
+            "bindings": 3
+          },
+          "reference": "all three meshes bound to a material",
+          "file_hashes": {
+            "world.glb": "24fed1b0e6aa5669dcf6ed23720ba3d080577f7365bc4095a284d47c810990e9",
+            "world.usda": "f654c38f0de42be76e3b01880c8bcf6cda264ccd56b28f7502506b6aa0f36066",
+            "child.glb": "fedaf9c6449973268efac46a5528df93823d242065befee456a1762a7ccd2ca6"
+          }
+        }
+      },
+      "files": {
+        "world.glb": "24fed1b0e6aa5669dcf6ed23720ba3d080577f7365bc4095a284d47c810990e9",
+        "world.usda": "f654c38f0de42be76e3b01880c8bcf6cda264ccd56b28f7502506b6aa0f36066",
+        "child.glb": "fedaf9c6449973268efac46a5528df93823d242065befee456a1762a7ccd2ca6"
+      },
+      "blender_build_hash": "d13f752e3b9c",
+      "prior_report": {
+        "exe": "REPO_ROOT\\target\\mistral_supervisor\\build\\debug\\aether.exe",
+        "exe_sha256": "3e6c227e72836cc37502a0e17879748922b17529952389210bcfb9f67ee9efd2",
+        "raw_replies": [
+          {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "result": {
+              "capabilities": {
+                "resources": {
+                  "listChanged": false
+                },
+                "tools": {
+                  "listChanged": false
+                }
+              },
+              "instructions": "AETHER AI-Native 3D Engine MCP server. Use capabilities.search or operator.search to discover capabilities progressively. Arbitrary script execution is disabled by default.",
+              "protocolVersion": "2025-11-25",
+              "serverInfo": {
+                "name": "aether-mcp",
+                "version": "0.1.0"
+              }
+            }
+          },
+          {
+            "id": 2,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    10.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Parent\",\n  \"object_id\": \"obj:2\",\n  \"primitive\": \"cube\",\n  \"revision\": 1\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "backend": "rust_native",
+                "location": [
+                  10.0,
+                  0.0,
+                  0.0
+                ],
+                "name": "Parent",
+                "object_id": "obj:2",
+                "primitive": "cube",
+                "revision": 1
+              }
+            }
+          },
+          {
+            "id": 3,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    2.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Child\",\n  \"object_id\": \"obj:4\",\n  \"primitive\": \"cube\",\n  \"revision\": 2\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "backend": "rust_native",
+                "location": [
+                  2.0,
+                  0.0,
+                  0.0
+                ],
+                "name": "Child",
+                "object_id": "obj:4",
+                "primitive": "cube",
+                "revision": 2
+              }
+            }
+          },
+          {
+            "id": 4,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    0.0,\n    5.0,\n    0.0\n  ],\n  \"name\": \"Grandchild\",\n  \"object_id\": \"obj:6\",\n  \"primitive\": \"cube\",\n  \"revision\": 3\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "backend": "rust_native",
+                "location": [
+                  0.0,
+                  5.0,
+                  0.0
+                ],
+                "name": "Grandchild",
+                "object_id": "obj:6",
+                "primitive": "cube",
+                "revision": 3
+              }
+            }
+          },
+          {
+            "id": 5,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Child\",\n  \"parent\": \"Parent\"\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "backend": "rust_native",
+                "object": "Child",
+                "parent": "Parent"
+              }
+            }
+          },
+          {
+            "id": 6,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Grandchild\",\n  \"parent\": \"Child\"\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "backend": "rust_native",
+                "object": "Grandchild",
+                "parent": "Child"
+              }
+            }
+          },
+          {
+            "id": 7,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"backend\": \"rust_native\",\n  \"bytes\": 3208,\n  \"exported_path\": \"REPO_ROOT\\\\tests\\\\tmpjchdd0p4\\\\world.glb\",\n  \"format\": \"glb_2.0_pbr\",\n  \"object_count\": 3\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "backend": "rust_native",
+                "bytes": 3208,
+                "exported_path": "REPO_ROOT\\tests\\tmpjchdd0p4\\world.glb",
+                "format": "glb_2.0_pbr",
+                "object_count": 3
+              }
+            }
+          },
+          {
+            "id": 8,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"backend\": \"rust_native\",\n  \"bytes\": 3129,\n  \"exported_path\": \"REPO_ROOT\\\\tests\\\\tmpjchdd0p4\\\\world.usda\",\n  \"format\": \"usda_1.0_usdpreviewsurface\",\n  \"object_count\": 3\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "backend": "rust_native",
+                "bytes": 3129,
+                "exported_path": "REPO_ROOT\\tests\\tmpjchdd0p4\\world.usda",
+                "format": "usda_1.0_usdpreviewsurface",
+                "object_count": 3
+              }
+            }
+          },
+          {
+            "id": 9,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"backend\": \"rust_native\",\n  \"bytes\": 1680,\n  \"exported_path\": \"REPO_ROOT\\\\tests\\\\tmpjchdd0p4\\\\child.glb\",\n  \"format\": \"glb_2.0_textured\",\n  \"texture\": \"2x2_png_rgba8\"\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "backend": "rust_native",
+                "bytes": 1680,
+                "exported_path": "REPO_ROOT\\tests\\tmpjchdd0p4\\child.glb",
+                "format": "glb_2.0_textured",
+                "texture": "2x2_png_rgba8"
+              }
+            }
+          }
+        ],
+        "reference": {
+          "vertices": {
+            "Parent": [
+              [
+                9.0,
+                -1.0,
+                -1.0
+              ],
+              [
+                9.0,
+                -1.0,
+                1.0
+              ],
+              [
+                9.0,
+                1.0,
+                -1.0
+              ],
+              [
+                9.0,
+                1.0,
+                1.0
+              ],
+              [
+                11.0,
+                -1.0,
+                -1.0
+              ],
+              [
+                11.0,
+                -1.0,
+                1.0
+              ],
+              [
+                11.0,
+                1.0,
+                -1.0
+              ],
+              [
+                11.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "Child": [
+              [
+                11.0,
+                -1.0,
+                -1.0
+              ],
+              [
+                11.0,
+                -1.0,
+                1.0
+              ],
+              [
+                11.0,
+                1.0,
+                -1.0
+              ],
+              [
+                11.0,
+                1.0,
+                1.0
+              ],
+              [
+                13.0,
+                -1.0,
+                -1.0
+              ],
+              [
+                13.0,
+                -1.0,
+                1.0
+              ],
+              [
+                13.0,
+                1.0,
+                -1.0
+              ],
+              [
+                13.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "Grandchild": [
+              [
+                11.0,
+                4.0,
+                -1.0
+              ],
+              [
+                11.0,
+                4.0,
+                1.0
+              ],
+              [
+                11.0,
+                6.0,
+                -1.0
+              ],
+              [
+                11.0,
+                6.0,
+                1.0
+              ],
+              [
+                13.0,
+                4.0,
+                -1.0
+              ],
+              [
+                13.0,
+                4.0,
+                1.0
+              ],
+              [
+                13.0,
+                6.0,
+                -1.0
+              ],
+              [
+                13.0,
+                6.0,
+                1.0
+              ]
+            ]
+          }
+        },
+        "checks": {
+          "protocol": {
+            "pass": true,
+            "actual": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "reference": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "file_hashes": {
+              "world.glb": "df3b4429ca0b83aa8b94fd57e86a1fb756857e8acc75a251fe90ea291f9b1ef4",
+              "world.usda": "2bea87aa3f54f5d23fe3337b7e3bf3fbcd86ee2ee94283092fe1e0e040c51ce8",
+              "child.glb": "b22e08c480836f1f29166e375226f92f3308334ecac1326502f7a6460d8ea97f"
+            }
+          },
+          "glb_world_vertices": {
+            "pass": false,
+            "actual": {
+              "Parent": [
+                [
+                  9.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  9.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  9.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  9.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  11.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  11.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  11.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  11.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "Child": [
+                [
+                  1.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  3.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  3.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  3.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  3.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "Grandchild": [
+                [
+                  -1.0,
+                  4.0,
+                  -1.0
+                ],
+                [
+                  -1.0,
+                  4.0,
+                  1.0
+                ],
+                [
+                  -1.0,
+                  6.0,
+                  -1.0
+                ],
+                [
+                  -1.0,
+                  6.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  4.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  4.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  6.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  6.0,
+                  1.0
+                ]
+              ]
+            },
+            "reference": {
+              "Parent": [
+                [
+                  9.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  9.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  9.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  9.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  11.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  11.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  11.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  11.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "Child": [
+                [
+                  11.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  11.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  11.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  11.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  13.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  13.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  13.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  13.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "Grandchild": [
+                [
+                  11.0,
+                  4.0,
+                  -1.0
+                ],
+                [
+                  11.0,
+                  4.0,
+                  1.0
+                ],
+                [
+                  11.0,
+                  6.0,
+                  -1.0
+                ],
+                [
+                  11.0,
+                  6.0,
+                  1.0
+                ],
+                [
+                  13.0,
+                  4.0,
+                  -1.0
+                ],
+                [
+                  13.0,
+                  4.0,
+                  1.0
+                ],
+                [
+                  13.0,
+                  6.0,
+                  -1.0
+                ],
+                [
+                  13.0,
+                  6.0,
+                  1.0
+                ]
+              ]
+            },
+            "file_hashes": {
+              "world.glb": "df3b4429ca0b83aa8b94fd57e86a1fb756857e8acc75a251fe90ea291f9b1ef4",
+              "world.usda": "2bea87aa3f54f5d23fe3337b7e3bf3fbcd86ee2ee94283092fe1e0e040c51ce8",
+              "child.glb": "b22e08c480836f1f29166e375226f92f3308334ecac1326502f7a6460d8ea97f"
+            }
+          },
+          "usda_world_vertices": {
+            "pass": false,
+            "actual": {
+              "Parent": [
+                [
+                  9.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  9.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  9.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  9.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  11.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  11.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  11.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  11.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "Child": [
+                [
+                  1.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  3.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  3.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  3.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  3.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "Grandchild": [
+                [
+                  -1.0,
+                  4.0,
+                  -1.0
+                ],
+                [
+                  -1.0,
+                  4.0,
+                  1.0
+                ],
+                [
+                  -1.0,
+                  6.0,
+                  -1.0
+                ],
+                [
+                  -1.0,
+                  6.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  4.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  4.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  6.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  6.0,
+                  1.0
+                ]
+              ]
+            },
+            "reference": {
+              "Parent": [
+                [
+                  9.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  9.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  9.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  9.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  11.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  11.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  11.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  11.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "Child": [
+                [
+                  11.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  11.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  11.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  11.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  13.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  13.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  13.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  13.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "Grandchild": [
+                [
+                  11.0,
+                  4.0,
+                  -1.0
+                ],
+                [
+                  11.0,
+                  4.0,
+                  1.0
+                ],
+                [
+                  11.0,
+                  6.0,
+                  -1.0
+                ],
+                [
+                  11.0,
+                  6.0,
+                  1.0
+                ],
+                [
+                  13.0,
+                  4.0,
+                  -1.0
+                ],
+                [
+                  13.0,
+                  4.0,
+                  1.0
+                ],
+                [
+                  13.0,
+                  6.0,
+                  -1.0
+                ],
+                [
+                  13.0,
+                  6.0,
+                  1.0
+                ]
+              ]
+            },
+            "file_hashes": {
+              "world.glb": "df3b4429ca0b83aa8b94fd57e86a1fb756857e8acc75a251fe90ea291f9b1ef4",
+              "world.usda": "2bea87aa3f54f5d23fe3337b7e3bf3fbcd86ee2ee94283092fe1e0e040c51ce8",
+              "child.glb": "b22e08c480836f1f29166e375226f92f3308334ecac1326502f7a6460d8ea97f"
+            }
+          },
+          "textured_child_vertices": {
+            "pass": false,
+            "actual": {
+              "Child": [
+                [
+                  1.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  3.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  3.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  3.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  3.0,
+                  1.0,
+                  1.0
+                ]
+              ]
+            },
+            "reference": {
+              "Child": [
+                [
+                  11.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  11.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  11.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  11.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  13.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  13.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  13.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  13.0,
+                  1.0,
+                  1.0
+                ]
+              ]
+            },
+            "file_hashes": {
+              "world.glb": "df3b4429ca0b83aa8b94fd57e86a1fb756857e8acc75a251fe90ea291f9b1ef4",
+              "world.usda": "2bea87aa3f54f5d23fe3337b7e3bf3fbcd86ee2ee94283092fe1e0e040c51ce8",
+              "child.glb": "b22e08c480836f1f29166e375226f92f3308334ecac1326502f7a6460d8ea97f"
+            }
+          },
+          "pbr_material": {
+            "pass": true,
+            "actual": [
+              {
+                "name": "Parent_Mat",
+                "pbrMetallicRoughness": {
+                  "baseColorFactor": [
+                    0.2,
+                    0.3,
+                    0.4,
+                    1
+                  ],
+                  "metallicFactor": 0.3,
+                  "roughnessFactor": 0.7
+                }
+              },
+              {
+                "name": "Child_Mat",
+                "pbrMetallicRoughness": {
+                  "baseColorFactor": [
+                    0.2,
+                    0.3,
+                    0.4,
+                    1
+                  ],
+                  "metallicFactor": 0.3,
+                  "roughnessFactor": 0.7
+                }
+              },
+              {
+                "name": "Grandchild_Mat",
+                "pbrMetallicRoughness": {
+                  "baseColorFactor": [
+                    0.2,
+                    0.3,
+                    0.4,
+                    1
+                  ],
+                  "metallicFactor": 0.3,
+                  "roughnessFactor": 0.7
+                }
+              }
+            ],
+            "reference": {
+              "baseColorFactor": [
+                0.2,
+                0.3,
+                0.4,
+                1
+              ],
+              "metallicFactor": 0.3,
+              "roughnessFactor": 0.7
+            },
+            "file_hashes": {
+              "world.glb": "df3b4429ca0b83aa8b94fd57e86a1fb756857e8acc75a251fe90ea291f9b1ef4",
+              "world.usda": "2bea87aa3f54f5d23fe3337b7e3bf3fbcd86ee2ee94283092fe1e0e040c51ce8",
+              "child.glb": "b22e08c480836f1f29166e375226f92f3308334ecac1326502f7a6460d8ea97f"
+            }
+          },
+          "texture": {
+            "pass": true,
+            "actual": {
+              "images": [
+                {
+                  "bufferView": 4,
+                  "mimeType": "image/png"
+                }
+              ],
+              "attributes": [
+                {
+                  "POSITION": 0,
+                  "NORMAL": 1,
+                  "TEXCOORD_0": 2
+                }
+              ]
+            },
+            "reference": {
+              "mimeType": "image/png",
+              "TEXCOORD_0": true
+            },
+            "file_hashes": {
+              "world.glb": "df3b4429ca0b83aa8b94fd57e86a1fb756857e8acc75a251fe90ea291f9b1ef4",
+              "world.usda": "2bea87aa3f54f5d23fe3337b7e3bf3fbcd86ee2ee94283092fe1e0e040c51ce8",
+              "child.glb": "b22e08c480836f1f29166e375226f92f3308334ecac1326502f7a6460d8ea97f"
+            }
+          },
+          "usda_material_binding": {
+            "pass": true,
+            "actual": {
+              "material_defs": 3,
+              "bindings": 3
+            },
+            "reference": "all three meshes bound to a material",
+            "file_hashes": {
+              "world.glb": "df3b4429ca0b83aa8b94fd57e86a1fb756857e8acc75a251fe90ea291f9b1ef4",
+              "world.usda": "2bea87aa3f54f5d23fe3337b7e3bf3fbcd86ee2ee94283092fe1e0e040c51ce8",
+              "child.glb": "b22e08c480836f1f29166e375226f92f3308334ecac1326502f7a6460d8ea97f"
+            }
+          }
+        },
+        "files": {
+          "world.glb": "df3b4429ca0b83aa8b94fd57e86a1fb756857e8acc75a251fe90ea291f9b1ef4",
+          "world.usda": "2bea87aa3f54f5d23fe3337b7e3bf3fbcd86ee2ee94283092fe1e0e040c51ce8",
+          "child.glb": "b22e08c480836f1f29166e375226f92f3308334ecac1326502f7a6460d8ea97f"
+        },
+        "blender_build_hash": "d13f752e3b9c",
+        "prior_report": null
+      }
+    }
+  }
+}

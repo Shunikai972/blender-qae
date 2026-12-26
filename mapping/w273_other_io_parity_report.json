@@ -1,0 +1,153 @@
+{
+  "tranche": "W273",
+  "feature": "io.other",
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "passed": 31,
+  "failed": 0,
+  "cases": {
+    "import.stl_bin_in.volume": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0.0001
+    },
+    "import.stl_asc_in.volume": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0.0001
+    },
+    "import.ply_bin_in.volume": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0.0001
+    },
+    "import.ply_asc_in.volume": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0.0001
+    },
+    "import.ply_bin_in.verts": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "import.ply_bin_in.face_count": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "import.ply_asc_in.verts": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "import.ply_asc_in.face_count": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "import.stl_bin_in.face_count": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "import.stl_asc_in.face_count": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "import.pc2.frames": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06
+    },
+    "import.mdd.frames": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06
+    },
+    "import.mdd.times": {
+      "pass": true,
+      "max_abs_error": 2.4835268702672053e-09,
+      "tolerance": 1e-06
+    },
+    "reimport.ae_bin_stl.verts": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "reimport.ae_asc_stl.verts": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "reimport.ae_bin_ply.verts": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "reimport.ae_asc_ply.verts": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "reimport.ae_pc2_vs_bl_eval": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06
+    },
+    "reimport.ae_mdd_vs_bl_eval": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06
+    },
+    "guard.mdd_overflow": {
+      "pass": true,
+      "expected_error": true
+    },
+    "guard.mdd_truncated": {
+      "pass": true,
+      "expected_error": true
+    },
+    "guard.pc2_nan": {
+      "pass": true,
+      "expected_error": true
+    },
+    "guard.pc2_overflow": {
+      "pass": true,
+      "expected_error": true
+    },
+    "guard.pc2_truncated": {
+      "pass": true,
+      "expected_error": true
+    },
+    "guard.pc2_zero_sampling": {
+      "pass": true,
+      "expected_error": true
+    },
+    "guard.ply_asc_oob": {
+      "pass": true,
+      "expected_error": true
+    },
+    "guard.ply_asc_truncated": {
+      "pass": true,
+      "expected_error": true
+    },
+    "guard.ply_bin_oob": {
+      "pass": true,
+      "expected_error": true
+    },
+    "guard.ply_bin_truncated": {
+      "pass": true,
+      "expected_error": true
+    },
+    "guard.stl_asc_truncated": {
+      "pass": true,
+      "expected_error": true
+    },
+    "guard.stl_bin_overflow": {
+      "pass": true,
+      "expected_error": true
+    }
+  }
+}

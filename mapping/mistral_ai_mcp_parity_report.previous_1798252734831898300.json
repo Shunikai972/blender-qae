@@ -1,0 +1,2055 @@
+{
+  "scope": "native-only AI MCP; no Blender differential claim",
+  "blender_differential": false,
+  "build_command": [
+    "cargo",
+    "build",
+    "--locked",
+    "--offline",
+    "-j1",
+    "--target-dir",
+    "target/mistral_supervisor/build",
+    "-p",
+    "aether_cli",
+    "--bin",
+    "aether"
+  ],
+  "executable": "target\\mistral_supervisor\\build\\debug\\aether.exe",
+  "executable_sha256": "3e6c227e72836cc37502a0e17879748922b17529952389210bcfb9f67ee9efd2",
+  "build_exit": 0,
+  "build_stdout": "",
+  "build_stderr": "   Compiling aether_nodes v0.1.0 (REPO_ROOT\\crates\\aether_nodes)\n   Compiling aether_mcp v0.1.0 (REPO_ROOT\\crates\\aether_mcp)\n   Compiling aether_ui v0.1.0 (REPO_ROOT\\crates\\aether_ui)\n   Compiling aether_cli v0.1.0 (REPO_ROOT\\crates\\aether_cli)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1m 30s\n",
+  "transports": {
+    "stdio": {
+      "evidence": [
+        {
+          "method": "initialize",
+          "raw": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "result": {
+              "capabilities": {
+                "resources": {
+                  "listChanged": false
+                },
+                "tools": {
+                  "listChanged": false
+                }
+              },
+              "instructions": "AETHER AI-Native 3D Engine MCP server. Use capabilities.search or operator.search to discover capabilities progressively. Arbitrary script execution is disabled by default.",
+              "protocolVersion": "2025-11-25",
+              "serverInfo": {
+                "name": "aether-mcp",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "method": "tools/call",
+          "raw": {
+            "id": 3,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    0.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Outer\",\n  \"object_id\": \"obj:2\",\n  \"primitive\": \"cube\",\n  \"revision\": 1\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "backend": "rust_native",
+                "location": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "name": "Outer",
+                "object_id": "obj:2",
+                "primitive": "cube",
+                "revision": 1
+              }
+            }
+          }
+        },
+        {
+          "method": "tools/call",
+          "raw": {
+            "id": 4,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    0.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Inner\",\n  \"object_id\": \"obj:4\",\n  \"primitive\": \"cube\",\n  \"revision\": 2\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "backend": "rust_native",
+                "location": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "name": "Inner",
+                "object_id": "obj:4",
+                "primitive": "cube",
+                "revision": 2
+              }
+            }
+          }
+        },
+        {
+          "method": "tools/call",
+          "raw": {
+            "id": 5,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"data\": {\n    \"objects\": [\n      {\n        \"dimensions_m\": [\n          4.0,\n          4.0,\n          4.0\n        ],\n        \"evaluated_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"evaluation_notes\": [],\n        \"id\": \"obj:2\",\n        \"location\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"modifiers\": [],\n        \"name\": \"Outer\",\n        \"source_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"world_location_m\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"world_matrix_context\": \"raw_parent_world\"\n      },\n      {\n        \"dimensions_m\": [\n          1.0,\n          1.0,\n          1.0\n        ],\n        \"evaluated_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"evaluation_notes\": [],\n        \"id\": \"obj:4\",\n        \"location\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"modifiers\": [],\n        \"name\": \"Inner\",\n        \"source_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"world_location_m\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"world_matrix_context\": \"raw_parent_world\"\n      }\n    ],\n    \"semantic_relations\": [\n      {\n        \"confidence\": 1.0,\n        \"evidence\": \"strict convex half-space proof: 6 supporting planes; minimum inner-vertex clearance 1.500000000 m > required 0.000100000 m\",\n        \"from\": 4,\n        \"from_name\": \"Inner\",\n        \"provenance\": \"mathematically_inferred\",\n        \"relation\": \"inside\",\n        \"to\": 2,\n        \"to_name\": \"Outer\"\n      }\n    ],\n    \"snapshots\": [],\n    \"transaction_active\": false\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"scene_inspect\",\n    \"object_id\": null,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 2,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "data": {
+                  "objects": [
+                    {
+                      "dimensions_m": [
+                        4.0,
+                        4.0,
+                        4.0
+                      ],
+                      "evaluated_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "evaluation_notes": [],
+                      "id": "obj:2",
+                      "location": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "modifiers": [],
+                      "name": "Outer",
+                      "source_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "world_location_m": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "world_matrix_context": "raw_parent_world"
+                    },
+                    {
+                      "dimensions_m": [
+                        1.0,
+                        1.0,
+                        1.0
+                      ],
+                      "evaluated_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "evaluation_notes": [],
+                      "id": "obj:4",
+                      "location": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "modifiers": [],
+                      "name": "Inner",
+                      "source_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "world_location_m": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "world_matrix_context": "raw_parent_world"
+                    }
+                  ],
+                  "semantic_relations": [
+                    {
+                      "confidence": 1.0,
+                      "evidence": "strict convex half-space proof: 6 supporting planes; minimum inner-vertex clearance 1.500000000 m > required 0.000100000 m",
+                      "from": 4,
+                      "from_name": "Inner",
+                      "provenance": "mathematically_inferred",
+                      "relation": "inside",
+                      "to": 2,
+                      "to_name": "Outer"
+                    }
+                  ],
+                  "snapshots": [],
+                  "transaction_active": false
+                },
+                "meta": {
+                  "backend": "rust_native",
+                  "certainty": "Exact",
+                  "coordinate_space": "World",
+                  "frame": 1.0,
+                  "method": "scene_inspect",
+                  "object_id": null,
+                  "precision": "F64",
+                  "representation": "Evaluated",
+                  "scene_revision": 2,
+                  "tolerance": 0.0,
+                  "units": "Meters"
+                }
+              }
+            }
+          }
+        },
+        {
+          "method": "tools/call",
+          "raw": {
+            "id": 6,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"data\": {\n    \"objects\": [\n      {\n        \"dimensions_m\": [\n          4.0,\n          4.0,\n          4.0\n        ],\n        \"evaluated_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"evaluation_notes\": [],\n        \"id\": \"obj:2\",\n        \"location\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"modifiers\": [],\n        \"name\": \"Outer\",\n        \"source_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"world_location_m\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"world_matrix_context\": \"raw_parent_world\"\n      },\n      {\n        \"dimensions_m\": [\n          1.0,\n          1.0,\n          1.0\n        ],\n        \"evaluated_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"evaluation_notes\": [],\n        \"id\": \"obj:4\",\n        \"location\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"modifiers\": [],\n        \"name\": \"Inner\",\n        \"source_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"world_location_m\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"world_matrix_context\": \"raw_parent_world\"\n      }\n    ],\n    \"semantic_relations\": [\n      {\n        \"confidence\": 1.0,\n        \"evidence\": \"strict convex half-space proof: 6 supporting planes; minimum inner-vertex clearance 1.500000000 m > required 0.000100000 m\",\n        \"from\": 4,\n        \"from_name\": \"Inner\",\n        \"provenance\": \"mathematically_inferred\",\n        \"relation\": \"inside\",\n        \"to\": 2,\n        \"to_name\": \"Outer\"\n      }\n    ],\n    \"snapshots\": [],\n    \"transaction_active\": false\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"scene_inspect\",\n    \"object_id\": null,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 2,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "data": {
+                  "objects": [
+                    {
+                      "dimensions_m": [
+                        4.0,
+                        4.0,
+                        4.0
+                      ],
+                      "evaluated_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "evaluation_notes": [],
+                      "id": "obj:2",
+                      "location": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "modifiers": [],
+                      "name": "Outer",
+                      "source_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "world_location_m": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "world_matrix_context": "raw_parent_world"
+                    },
+                    {
+                      "dimensions_m": [
+                        1.0,
+                        1.0,
+                        1.0
+                      ],
+                      "evaluated_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "evaluation_notes": [],
+                      "id": "obj:4",
+                      "location": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "modifiers": [],
+                      "name": "Inner",
+                      "source_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "world_location_m": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "world_matrix_context": "raw_parent_world"
+                    }
+                  ],
+                  "semantic_relations": [
+                    {
+                      "confidence": 1.0,
+                      "evidence": "strict convex half-space proof: 6 supporting planes; minimum inner-vertex clearance 1.500000000 m > required 0.000100000 m",
+                      "from": 4,
+                      "from_name": "Inner",
+                      "provenance": "mathematically_inferred",
+                      "relation": "inside",
+                      "to": 2,
+                      "to_name": "Outer"
+                    }
+                  ],
+                  "snapshots": [],
+                  "transaction_active": false
+                },
+                "meta": {
+                  "backend": "rust_native",
+                  "certainty": "Exact",
+                  "coordinate_space": "World",
+                  "frame": 1.0,
+                  "method": "scene_inspect",
+                  "object_id": null,
+                  "precision": "F64",
+                  "representation": "Evaluated",
+                  "scene_revision": 2,
+                  "tolerance": 0.0,
+                  "units": "Meters"
+                }
+              }
+            }
+          }
+        },
+        {
+          "method": "tools/call",
+          "raw": {
+            "id": 7,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"location\": [\n    5.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Inner\",\n  \"revision\": 3\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "location": [
+                  5.0,
+                  0.0,
+                  0.0
+                ],
+                "name": "Inner",
+                "revision": 3
+              }
+            }
+          }
+        },
+        {
+          "method": "tools/call",
+          "raw": {
+            "id": 8,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"data\": {\n    \"objects\": [\n      {\n        \"dimensions_m\": [\n          4.0,\n          4.0,\n          4.0\n        ],\n        \"evaluated_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"evaluation_notes\": [],\n        \"id\": \"obj:2\",\n        \"location\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"modifiers\": [],\n        \"name\": \"Outer\",\n        \"source_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"world_location_m\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"world_matrix_context\": \"raw_parent_world\"\n      },\n      {\n        \"dimensions_m\": [\n          1.0,\n          1.0,\n          1.0\n        ],\n        \"evaluated_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"evaluation_notes\": [],\n        \"id\": \"obj:4\",\n        \"location\": [\n          5.0,\n          0.0,\n          0.0\n        ],\n        \"modifiers\": [],\n        \"name\": \"Inner\",\n        \"source_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"world_location_m\": [\n          5.0,\n          0.0,\n          0.0\n        ],\n        \"world_matrix_context\": \"raw_parent_world\"\n      }\n    ],\n    \"semantic_relations\": [],\n    \"snapshots\": [],\n    \"transaction_active\": false\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"scene_inspect\",\n    \"object_id\": null,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 3,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "data": {
+                  "objects": [
+                    {
+                      "dimensions_m": [
+                        4.0,
+                        4.0,
+                        4.0
+                      ],
+                      "evaluated_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "evaluation_notes": [],
+                      "id": "obj:2",
+                      "location": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "modifiers": [],
+                      "name": "Outer",
+                      "source_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "world_location_m": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "world_matrix_context": "raw_parent_world"
+                    },
+                    {
+                      "dimensions_m": [
+                        1.0,
+                        1.0,
+                        1.0
+                      ],
+                      "evaluated_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "evaluation_notes": [],
+                      "id": "obj:4",
+                      "location": [
+                        5.0,
+                        0.0,
+                        0.0
+                      ],
+                      "modifiers": [],
+                      "name": "Inner",
+                      "source_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "world_location_m": [
+                        5.0,
+                        0.0,
+                        0.0
+                      ],
+                      "world_matrix_context": "raw_parent_world"
+                    }
+                  ],
+                  "semantic_relations": [],
+                  "snapshots": [],
+                  "transaction_active": false
+                },
+                "meta": {
+                  "backend": "rust_native",
+                  "certainty": "Exact",
+                  "coordinate_space": "World",
+                  "frame": 1.0,
+                  "method": "scene_inspect",
+                  "object_id": null,
+                  "precision": "F64",
+                  "representation": "Evaluated",
+                  "scene_revision": 3,
+                  "tolerance": 0.0,
+                  "units": "Meters"
+                }
+              }
+            }
+          }
+        },
+        {
+          "method": "tools/call",
+          "raw": {
+            "id": 9,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    0.0,\n    20.0,\n    0.0\n  ],\n  \"name\": \"東京\\\"\\\\query\",\n  \"object_id\": \"obj:6\",\n  \"primitive\": \"cube\",\n  \"revision\": 4\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "backend": "rust_native",
+                "location": [
+                  0.0,
+                  20.0,
+                  0.0
+                ],
+                "name": "東京\"\\query",
+                "object_id": "obj:6",
+                "primitive": "cube",
+                "revision": 4
+              }
+            }
+          }
+        },
+        {
+          "method": "tools/call",
+          "raw": {
+            "id": 10,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"parsed\": {\n    \"Select\": {\n      \"domain\": \"Vertices\",\n      \"object\": \"東京\\\"\\\\query\",\n      \"predicates\": [\n        {\n          \"field\": \"x\",\n          \"op\": \"Gt\",\n          \"value\": {\n            \"Number\": 0.5\n          }\n        },\n        {\n          \"field\": \"z\",\n          \"op\": \"Gte\",\n          \"value\": {\n            \"Number\": -1.0\n          }\n        }\n      ]\n    }\n  },\n  \"result\": {\n    \"domain\": \"vertices\",\n    \"matched_count\": 4,\n    \"object\": \"東京\\\"\\\\query\",\n    \"sample_indices\": [\n      1,\n      2,\n      5,\n      6\n    ]\n  }\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "parsed": {
+                  "Select": {
+                    "domain": "Vertices",
+                    "object": "東京\"\\query",
+                    "predicates": [
+                      {
+                        "field": "x",
+                        "op": "Gt",
+                        "value": {
+                          "Number": 0.5
+                        }
+                      },
+                      {
+                        "field": "z",
+                        "op": "Gte",
+                        "value": {
+                          "Number": -1.0
+                        }
+                      }
+                    ]
+                  }
+                },
+                "result": {
+                  "domain": "vertices",
+                  "matched_count": 4,
+                  "object": "東京\"\\query",
+                  "sample_indices": [
+                    1,
+                    2,
+                    5,
+                    6
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "method": "tools/call",
+          "raw": {
+            "id": 11,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"parsed\": {\n    \"Measure\": {\n      \"metric\": \"volume\",\n      \"target_a\": \"東京\\\"\\\\query\",\n      \"target_b\": null\n    }\n  },\n  \"result\": {\n    \"data\": {\n      \"center\": [\n        0.0,\n        20.0,\n        0.0\n      ],\n      \"dimensions_m\": [\n        2.0,\n        2.0,\n        2.0\n      ],\n      \"max\": [\n        1.0,\n        21.0,\n        1.0\n      ],\n      \"min\": [\n        -1.0,\n        19.0,\n        -1.0\n      ],\n      \"signed_volume_m3\": 8.0,\n      \"surface_area_m2\": 24.0,\n      \"volume_certainty\": \"Exact\"\n    },\n    \"meta\": {\n      \"backend\": \"rust_native\",\n      \"certainty\": \"Exact\",\n      \"coordinate_space\": \"World\",\n      \"frame\": 1.0,\n      \"method\": \"exact_aabb_and_volume\",\n      \"object_id\": 6,\n      \"precision\": \"F64\",\n      \"representation\": \"Evaluated\",\n      \"scene_revision\": 4,\n      \"tolerance\": 0.0,\n      \"units\": \"Meters\"\n    }\n  }\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "parsed": {
+                  "Measure": {
+                    "metric": "volume",
+                    "target_a": "東京\"\\query",
+                    "target_b": null
+                  }
+                },
+                "result": {
+                  "data": {
+                    "center": [
+                      0.0,
+                      20.0,
+                      0.0
+                    ],
+                    "dimensions_m": [
+                      2.0,
+                      2.0,
+                      2.0
+                    ],
+                    "max": [
+                      1.0,
+                      21.0,
+                      1.0
+                    ],
+                    "min": [
+                      -1.0,
+                      19.0,
+                      -1.0
+                    ],
+                    "signed_volume_m3": 8.0,
+                    "surface_area_m2": 24.0,
+                    "volume_certainty": "Exact"
+                  },
+                  "meta": {
+                    "backend": "rust_native",
+                    "certainty": "Exact",
+                    "coordinate_space": "World",
+                    "frame": 1.0,
+                    "method": "exact_aabb_and_volume",
+                    "object_id": 6,
+                    "precision": "F64",
+                    "representation": "Evaluated",
+                    "scene_revision": 4,
+                    "tolerance": 0.0,
+                    "units": "Meters"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "method": "tools/call",
+          "raw": {
+            "id": 12,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"data\": {\n    \"objects\": [\n      {\n        \"dimensions_m\": [\n          4.0,\n          4.0,\n          4.0\n        ],\n        \"evaluated_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"evaluation_notes\": [],\n        \"id\": \"obj:2\",\n        \"location\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"modifiers\": [],\n        \"name\": \"Outer\",\n        \"source_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"world_location_m\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"world_matrix_context\": \"raw_parent_world\"\n      },\n      {\n        \"dimensions_m\": [\n          1.0,\n          1.0,\n          1.0\n        ],\n        \"evaluated_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"evaluation_notes\": [],\n        \"id\": \"obj:4\",\n        \"location\": [\n          5.0,\n          0.0,\n          0.0\n        ],\n        \"modifiers\": [],\n        \"name\": \"Inner\",\n        \"source_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"world_location_m\": [\n          5.0,\n          0.0,\n          0.0\n        ],\n        \"world_matrix_context\": \"raw_parent_world\"\n      },\n      {\n        \"dimensions_m\": [\n          2.0,\n          2.0,\n          2.0\n        ],\n        \"evaluated_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"evaluation_notes\": [],\n        \"id\": \"obj:6\",\n        \"location\": [\n          0.0,\n          20.0,\n          0.0\n        ],\n        \"modifiers\": [],\n        \"name\": \"東京\\\"\\\\query\",\n        \"source_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"world_location_m\": [\n          0.0,\n          20.0,\n          0.0\n        ],\n        \"world_matrix_context\": \"raw_parent_world\"\n      }\n    ],\n    \"semantic_relations\": [],\n    \"snapshots\": [],\n    \"transaction_active\": false\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"scene_inspect\",\n    \"object_id\": null,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 4,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "data": {
+                  "objects": [
+                    {
+                      "dimensions_m": [
+                        4.0,
+                        4.0,
+                        4.0
+                      ],
+                      "evaluated_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "evaluation_notes": [],
+                      "id": "obj:2",
+                      "location": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "modifiers": [],
+                      "name": "Outer",
+                      "source_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "world_location_m": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "world_matrix_context": "raw_parent_world"
+                    },
+                    {
+                      "dimensions_m": [
+                        1.0,
+                        1.0,
+                        1.0
+                      ],
+                      "evaluated_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "evaluation_notes": [],
+                      "id": "obj:4",
+                      "location": [
+                        5.0,
+                        0.0,
+                        0.0
+                      ],
+                      "modifiers": [],
+                      "name": "Inner",
+                      "source_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "world_location_m": [
+                        5.0,
+                        0.0,
+                        0.0
+                      ],
+                      "world_matrix_context": "raw_parent_world"
+                    },
+                    {
+                      "dimensions_m": [
+                        2.0,
+                        2.0,
+                        2.0
+                      ],
+                      "evaluated_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "evaluation_notes": [],
+                      "id": "obj:6",
+                      "location": [
+                        0.0,
+                        20.0,
+                        0.0
+                      ],
+                      "modifiers": [],
+                      "name": "東京\"\\query",
+                      "source_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "world_location_m": [
+                        0.0,
+                        20.0,
+                        0.0
+                      ],
+                      "world_matrix_context": "raw_parent_world"
+                    }
+                  ],
+                  "semantic_relations": [],
+                  "snapshots": [],
+                  "transaction_active": false
+                },
+                "meta": {
+                  "backend": "rust_native",
+                  "certainty": "Exact",
+                  "coordinate_space": "World",
+                  "frame": 1.0,
+                  "method": "scene_inspect",
+                  "object_id": null,
+                  "precision": "F64",
+                  "representation": "Evaluated",
+                  "scene_revision": 4,
+                  "tolerance": 0.0,
+                  "units": "Meters"
+                }
+              }
+            }
+          }
+        },
+        {
+          "method": "tools/call",
+          "raw": {
+            "id": 13,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "ERROR: ParseError: Invalid number: missing exponent digits in 1e+",
+                  "type": "text"
+                }
+              ],
+              "isError": true
+            }
+          }
+        },
+        {
+          "method": "tools/call",
+          "raw": {
+            "id": 14,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"data\": {\n    \"objects\": [\n      {\n        \"dimensions_m\": [\n          4.0,\n          4.0,\n          4.0\n        ],\n        \"evaluated_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"evaluation_notes\": [],\n        \"id\": \"obj:2\",\n        \"location\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"modifiers\": [],\n        \"name\": \"Outer\",\n        \"source_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"world_location_m\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"world_matrix_context\": \"raw_parent_world\"\n      },\n      {\n        \"dimensions_m\": [\n          1.0,\n          1.0,\n          1.0\n        ],\n        \"evaluated_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"evaluation_notes\": [],\n        \"id\": \"obj:4\",\n        \"location\": [\n          5.0,\n          0.0,\n          0.0\n        ],\n        \"modifiers\": [],\n        \"name\": \"Inner\",\n        \"source_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"world_location_m\": [\n          5.0,\n          0.0,\n          0.0\n        ],\n        \"world_matrix_context\": \"raw_parent_world\"\n      },\n      {\n        \"dimensions_m\": [\n          2.0,\n          2.0,\n          2.0\n        ],\n        \"evaluated_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"evaluation_notes\": [],\n        \"id\": \"obj:6\",\n        \"location\": [\n          0.0,\n          20.0,\n          0.0\n        ],\n        \"modifiers\": [],\n        \"name\": \"東京\\\"\\\\query\",\n        \"source_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"world_location_m\": [\n          0.0,\n          20.0,\n          0.0\n        ],\n        \"world_matrix_context\": \"raw_parent_world\"\n      }\n    ],\n    \"semantic_relations\": [],\n    \"snapshots\": [],\n    \"transaction_active\": false\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"scene_inspect\",\n    \"object_id\": null,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 4,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "data": {
+                  "objects": [
+                    {
+                      "dimensions_m": [
+                        4.0,
+                        4.0,
+                        4.0
+                      ],
+                      "evaluated_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "evaluation_notes": [],
+                      "id": "obj:2",
+                      "location": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "modifiers": [],
+                      "name": "Outer",
+                      "source_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "world_location_m": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "world_matrix_context": "raw_parent_world"
+                    },
+                    {
+                      "dimensions_m": [
+                        1.0,
+                        1.0,
+                        1.0
+                      ],
+                      "evaluated_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "evaluation_notes": [],
+                      "id": "obj:4",
+                      "location": [
+                        5.0,
+                        0.0,
+                        0.0
+                      ],
+                      "modifiers": [],
+                      "name": "Inner",
+                      "source_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "world_location_m": [
+                        5.0,
+                        0.0,
+                        0.0
+                      ],
+                      "world_matrix_context": "raw_parent_world"
+                    },
+                    {
+                      "dimensions_m": [
+                        2.0,
+                        2.0,
+                        2.0
+                      ],
+                      "evaluated_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "evaluation_notes": [],
+                      "id": "obj:6",
+                      "location": [
+                        0.0,
+                        20.0,
+                        0.0
+                      ],
+                      "modifiers": [],
+                      "name": "東京\"\\query",
+                      "source_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "world_location_m": [
+                        0.0,
+                        20.0,
+                        0.0
+                      ],
+                      "world_matrix_context": "raw_parent_world"
+                    }
+                  ],
+                  "semantic_relations": [],
+                  "snapshots": [],
+                  "transaction_active": false
+                },
+                "meta": {
+                  "backend": "rust_native",
+                  "certainty": "Exact",
+                  "coordinate_space": "World",
+                  "frame": 1.0,
+                  "method": "scene_inspect",
+                  "object_id": null,
+                  "precision": "F64",
+                  "representation": "Evaluated",
+                  "scene_revision": 4,
+                  "tolerance": 0.0,
+                  "units": "Meters"
+                }
+              }
+            }
+          }
+        },
+        {
+          "method": "tools/call",
+          "raw": {
+            "id": 15,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "ERROR: ParseError: Unexpected character ';'",
+                  "type": "text"
+                }
+              ],
+              "isError": true
+            }
+          }
+        },
+        {
+          "method": "tools/call",
+          "raw": {
+            "id": 16,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"data\": {\n    \"objects\": [\n      {\n        \"dimensions_m\": [\n          4.0,\n          4.0,\n          4.0\n        ],\n        \"evaluated_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"evaluation_notes\": [],\n        \"id\": \"obj:2\",\n        \"location\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"modifiers\": [],\n        \"name\": \"Outer\",\n        \"source_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"world_location_m\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"world_matrix_context\": \"raw_parent_world\"\n      },\n      {\n        \"dimensions_m\": [\n          1.0,\n          1.0,\n          1.0\n        ],\n        \"evaluated_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"evaluation_notes\": [],\n        \"id\": \"obj:4\",\n        \"location\": [\n          5.0,\n          0.0,\n          0.0\n        ],\n        \"modifiers\": [],\n        \"name\": \"Inner\",\n        \"source_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"world_location_m\": [\n          5.0,\n          0.0,\n          0.0\n        ],\n        \"world_matrix_context\": \"raw_parent_world\"\n      },\n      {\n        \"dimensions_m\": [\n          2.0,\n          2.0,\n          2.0\n        ],\n        \"evaluated_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"evaluation_notes\": [],\n        \"id\": \"obj:6\",\n        \"location\": [\n          0.0,\n          20.0,\n          0.0\n        ],\n        \"modifiers\": [],\n        \"name\": \"東京\\\"\\\\query\",\n        \"source_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"world_location_m\": [\n          0.0,\n          20.0,\n          0.0\n        ],\n        \"world_matrix_context\": \"raw_parent_world\"\n      }\n    ],\n    \"semantic_relations\": [],\n    \"snapshots\": [],\n    \"transaction_active\": false\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"scene_inspect\",\n    \"object_id\": null,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 4,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "data": {
+                  "objects": [
+                    {
+                      "dimensions_m": [
+                        4.0,
+                        4.0,
+                        4.0
+                      ],
+                      "evaluated_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "evaluation_notes": [],
+                      "id": "obj:2",
+                      "location": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "modifiers": [],
+                      "name": "Outer",
+                      "source_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "world_location_m": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "world_matrix_context": "raw_parent_world"
+                    },
+                    {
+                      "dimensions_m": [
+                        1.0,
+                        1.0,
+                        1.0
+                      ],
+                      "evaluated_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "evaluation_notes": [],
+                      "id": "obj:4",
+                      "location": [
+                        5.0,
+                        0.0,
+                        0.0
+                      ],
+                      "modifiers": [],
+                      "name": "Inner",
+                      "source_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "world_location_m": [
+                        5.0,
+                        0.0,
+                        0.0
+                      ],
+                      "world_matrix_context": "raw_parent_world"
+                    },
+                    {
+                      "dimensions_m": [
+                        2.0,
+                        2.0,
+                        2.0
+                      ],
+                      "evaluated_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "evaluation_notes": [],
+                      "id": "obj:6",
+                      "location": [
+                        0.0,
+                        20.0,
+                        0.0
+                      ],
+                      "modifiers": [],
+                      "name": "東京\"\\query",
+                      "source_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "world_location_m": [
+                        0.0,
+                        20.0,
+                        0.0
+                      ],
+                      "world_matrix_context": "raw_parent_world"
+                    }
+                  ],
+                  "semantic_relations": [],
+                  "snapshots": [],
+                  "transaction_active": false
+                },
+                "meta": {
+                  "backend": "rust_native",
+                  "certainty": "Exact",
+                  "coordinate_space": "World",
+                  "frame": 1.0,
+                  "method": "scene_inspect",
+                  "object_id": null,
+                  "precision": "F64",
+                  "representation": "Evaluated",
+                  "scene_revision": 4,
+                  "tolerance": 0.0,
+                  "units": "Meters"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "errors": []
+    },
+    "http": {
+      "evidence": [
+        {
+          "method": "initialize",
+          "raw": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "result": {
+              "capabilities": {
+                "resources": {
+                  "listChanged": false
+                },
+                "tools": {
+                  "listChanged": false
+                }
+              },
+              "instructions": "AETHER AI-Native 3D Engine MCP server. Use capabilities.search or operator.search to discover capabilities progressively. Arbitrary script execution is disabled by default.",
+              "protocolVersion": "2025-11-25",
+              "serverInfo": {
+                "name": "aether-mcp",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "method": "tools/call",
+          "raw": {
+            "id": 3,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    0.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Outer\",\n  \"object_id\": \"obj:2\",\n  \"primitive\": \"cube\",\n  \"revision\": 1\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "backend": "rust_native",
+                "location": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "name": "Outer",
+                "object_id": "obj:2",
+                "primitive": "cube",
+                "revision": 1
+              }
+            }
+          }
+        },
+        {
+          "method": "tools/call",
+          "raw": {
+            "id": 4,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    0.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Inner\",\n  \"object_id\": \"obj:4\",\n  \"primitive\": \"cube\",\n  \"revision\": 2\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "backend": "rust_native",
+                "location": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "name": "Inner",
+                "object_id": "obj:4",
+                "primitive": "cube",
+                "revision": 2
+              }
+            }
+          }
+        },
+        {
+          "method": "tools/call",
+          "raw": {
+            "id": 5,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"data\": {\n    \"objects\": [\n      {\n        \"dimensions_m\": [\n          4.0,\n          4.0,\n          4.0\n        ],\n        \"evaluated_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"evaluation_notes\": [],\n        \"id\": \"obj:2\",\n        \"location\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"modifiers\": [],\n        \"name\": \"Outer\",\n        \"source_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"world_location_m\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"world_matrix_context\": \"raw_parent_world\"\n      },\n      {\n        \"dimensions_m\": [\n          1.0,\n          1.0,\n          1.0\n        ],\n        \"evaluated_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"evaluation_notes\": [],\n        \"id\": \"obj:4\",\n        \"location\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"modifiers\": [],\n        \"name\": \"Inner\",\n        \"source_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"world_location_m\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"world_matrix_context\": \"raw_parent_world\"\n      }\n    ],\n    \"semantic_relations\": [\n      {\n        \"confidence\": 1.0,\n        \"evidence\": \"strict convex half-space proof: 6 supporting planes; minimum inner-vertex clearance 1.500000000 m > required 0.000100000 m\",\n        \"from\": 4,\n        \"from_name\": \"Inner\",\n        \"provenance\": \"mathematically_inferred\",\n        \"relation\": \"inside\",\n        \"to\": 2,\n        \"to_name\": \"Outer\"\n      }\n    ],\n    \"snapshots\": [],\n    \"transaction_active\": false\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"scene_inspect\",\n    \"object_id\": null,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 2,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "data": {
+                  "objects": [
+                    {
+                      "dimensions_m": [
+                        4.0,
+                        4.0,
+                        4.0
+                      ],
+                      "evaluated_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "evaluation_notes": [],
+                      "id": "obj:2",
+                      "location": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "modifiers": [],
+                      "name": "Outer",
+                      "source_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "world_location_m": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "world_matrix_context": "raw_parent_world"
+                    },
+                    {
+                      "dimensions_m": [
+                        1.0,
+                        1.0,
+                        1.0
+                      ],
+                      "evaluated_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "evaluation_notes": [],
+                      "id": "obj:4",
+                      "location": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "modifiers": [],
+                      "name": "Inner",
+                      "source_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "world_location_m": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "world_matrix_context": "raw_parent_world"
+                    }
+                  ],
+                  "semantic_relations": [
+                    {
+                      "confidence": 1.0,
+                      "evidence": "strict convex half-space proof: 6 supporting planes; minimum inner-vertex clearance 1.500000000 m > required 0.000100000 m",
+                      "from": 4,
+                      "from_name": "Inner",
+                      "provenance": "mathematically_inferred",
+                      "relation": "inside",
+                      "to": 2,
+                      "to_name": "Outer"
+                    }
+                  ],
+                  "snapshots": [],
+                  "transaction_active": false
+                },
+                "meta": {
+                  "backend": "rust_native",
+                  "certainty": "Exact",
+                  "coordinate_space": "World",
+                  "frame": 1.0,
+                  "method": "scene_inspect",
+                  "object_id": null,
+                  "precision": "F64",
+                  "representation": "Evaluated",
+                  "scene_revision": 2,
+                  "tolerance": 0.0,
+                  "units": "Meters"
+                }
+              }
+            }
+          }
+        },
+        {
+          "method": "tools/call",
+          "raw": {
+            "id": 6,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"data\": {\n    \"objects\": [\n      {\n        \"dimensions_m\": [\n          4.0,\n          4.0,\n          4.0\n        ],\n        \"evaluated_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"evaluation_notes\": [],\n        \"id\": \"obj:2\",\n        \"location\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"modifiers\": [],\n        \"name\": \"Outer\",\n        \"source_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"world_location_m\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"world_matrix_context\": \"raw_parent_world\"\n      },\n      {\n        \"dimensions_m\": [\n          1.0,\n          1.0,\n          1.0\n        ],\n        \"evaluated_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"evaluation_notes\": [],\n        \"id\": \"obj:4\",\n        \"location\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"modifiers\": [],\n        \"name\": \"Inner\",\n        \"source_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"world_location_m\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"world_matrix_context\": \"raw_parent_world\"\n      }\n    ],\n    \"semantic_relations\": [\n      {\n        \"confidence\": 1.0,\n        \"evidence\": \"strict convex half-space proof: 6 supporting planes; minimum inner-vertex clearance 1.500000000 m > required 0.000100000 m\",\n        \"from\": 4,\n        \"from_name\": \"Inner\",\n        \"provenance\": \"mathematically_inferred\",\n        \"relation\": \"inside\",\n        \"to\": 2,\n        \"to_name\": \"Outer\"\n      }\n    ],\n    \"snapshots\": [],\n    \"transaction_active\": false\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"scene_inspect\",\n    \"object_id\": null,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 2,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "data": {
+                  "objects": [
+                    {
+                      "dimensions_m": [
+                        4.0,
+                        4.0,
+                        4.0
+                      ],
+                      "evaluated_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "evaluation_notes": [],
+                      "id": "obj:2",
+                      "location": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "modifiers": [],
+                      "name": "Outer",
+                      "source_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "world_location_m": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "world_matrix_context": "raw_parent_world"
+                    },
+                    {
+                      "dimensions_m": [
+                        1.0,
+                        1.0,
+                        1.0
+                      ],
+                      "evaluated_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "evaluation_notes": [],
+                      "id": "obj:4",
+                      "location": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "modifiers": [],
+                      "name": "Inner",
+                      "source_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "world_location_m": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "world_matrix_context": "raw_parent_world"
+                    }
+                  ],
+                  "semantic_relations": [
+                    {
+                      "confidence": 1.0,
+                      "evidence": "strict convex half-space proof: 6 supporting planes; minimum inner-vertex clearance 1.500000000 m > required 0.000100000 m",
+                      "from": 4,
+                      "from_name": "Inner",
+                      "provenance": "mathematically_inferred",
+                      "relation": "inside",
+                      "to": 2,
+                      "to_name": "Outer"
+                    }
+                  ],
+                  "snapshots": [],
+                  "transaction_active": false
+                },
+                "meta": {
+                  "backend": "rust_native",
+                  "certainty": "Exact",
+                  "coordinate_space": "World",
+                  "frame": 1.0,
+                  "method": "scene_inspect",
+                  "object_id": null,
+                  "precision": "F64",
+                  "representation": "Evaluated",
+                  "scene_revision": 2,
+                  "tolerance": 0.0,
+                  "units": "Meters"
+                }
+              }
+            }
+          }
+        },
+        {
+          "method": "tools/call",
+          "raw": {
+            "id": 7,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"location\": [\n    5.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Inner\",\n  \"revision\": 3\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "location": [
+                  5.0,
+                  0.0,
+                  0.0
+                ],
+                "name": "Inner",
+                "revision": 3
+              }
+            }
+          }
+        },
+        {
+          "method": "tools/call",
+          "raw": {
+            "id": 8,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"data\": {\n    \"objects\": [\n      {\n        \"dimensions_m\": [\n          4.0,\n          4.0,\n          4.0\n        ],\n        \"evaluated_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"evaluation_notes\": [],\n        \"id\": \"obj:2\",\n        \"location\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"modifiers\": [],\n        \"name\": \"Outer\",\n        \"source_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"world_location_m\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"world_matrix_context\": \"raw_parent_world\"\n      },\n      {\n        \"dimensions_m\": [\n          1.0,\n          1.0,\n          1.0\n        ],\n        \"evaluated_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"evaluation_notes\": [],\n        \"id\": \"obj:4\",\n        \"location\": [\n          5.0,\n          0.0,\n          0.0\n        ],\n        \"modifiers\": [],\n        \"name\": \"Inner\",\n        \"source_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"world_location_m\": [\n          5.0,\n          0.0,\n          0.0\n        ],\n        \"world_matrix_context\": \"raw_parent_world\"\n      }\n    ],\n    \"semantic_relations\": [],\n    \"snapshots\": [],\n    \"transaction_active\": false\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"scene_inspect\",\n    \"object_id\": null,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 3,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "data": {
+                  "objects": [
+                    {
+                      "dimensions_m": [
+                        4.0,
+                        4.0,
+                        4.0
+                      ],
+                      "evaluated_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "evaluation_notes": [],
+                      "id": "obj:2",
+                      "location": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "modifiers": [],
+                      "name": "Outer",
+                      "source_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "world_location_m": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "world_matrix_context": "raw_parent_world"
+                    },
+                    {
+                      "dimensions_m": [
+                        1.0,
+                        1.0,
+                        1.0
+                      ],
+                      "evaluated_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "evaluation_notes": [],
+                      "id": "obj:4",
+                      "location": [
+                        5.0,
+                        0.0,
+                        0.0
+                      ],
+                      "modifiers": [],
+                      "name": "Inner",
+                      "source_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "world_location_m": [
+                        5.0,
+                        0.0,
+                        0.0
+                      ],
+                      "world_matrix_context": "raw_parent_world"
+                    }
+                  ],
+                  "semantic_relations": [],
+                  "snapshots": [],
+                  "transaction_active": false
+                },
+                "meta": {
+                  "backend": "rust_native",
+                  "certainty": "Exact",
+                  "coordinate_space": "World",
+                  "frame": 1.0,
+                  "method": "scene_inspect",
+                  "object_id": null,
+                  "precision": "F64",
+                  "representation": "Evaluated",
+                  "scene_revision": 3,
+                  "tolerance": 0.0,
+                  "units": "Meters"
+                }
+              }
+            }
+          }
+        },
+        {
+          "method": "tools/call",
+          "raw": {
+            "id": 9,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    0.0,\n    20.0,\n    0.0\n  ],\n  \"name\": \"東京\\\"\\\\query\",\n  \"object_id\": \"obj:6\",\n  \"primitive\": \"cube\",\n  \"revision\": 4\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "backend": "rust_native",
+                "location": [
+                  0.0,
+                  20.0,
+                  0.0
+                ],
+                "name": "東京\"\\query",
+                "object_id": "obj:6",
+                "primitive": "cube",
+                "revision": 4
+              }
+            }
+          }
+        },
+        {
+          "method": "tools/call",
+          "raw": {
+            "id": 10,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"parsed\": {\n    \"Select\": {\n      \"domain\": \"Vertices\",\n      \"object\": \"東京\\\"\\\\query\",\n      \"predicates\": [\n        {\n          \"field\": \"x\",\n          \"op\": \"Gt\",\n          \"value\": {\n            \"Number\": 0.5\n          }\n        },\n        {\n          \"field\": \"z\",\n          \"op\": \"Gte\",\n          \"value\": {\n            \"Number\": -1.0\n          }\n        }\n      ]\n    }\n  },\n  \"result\": {\n    \"domain\": \"vertices\",\n    \"matched_count\": 4,\n    \"object\": \"東京\\\"\\\\query\",\n    \"sample_indices\": [\n      1,\n      2,\n      5,\n      6\n    ]\n  }\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "parsed": {
+                  "Select": {
+                    "domain": "Vertices",
+                    "object": "東京\"\\query",
+                    "predicates": [
+                      {
+                        "field": "x",
+                        "op": "Gt",
+                        "value": {
+                          "Number": 0.5
+                        }
+                      },
+                      {
+                        "field": "z",
+                        "op": "Gte",
+                        "value": {
+                          "Number": -1.0
+                        }
+                      }
+                    ]
+                  }
+                },
+                "result": {
+                  "domain": "vertices",
+                  "matched_count": 4,
+                  "object": "東京\"\\query",
+                  "sample_indices": [
+                    1,
+                    2,
+                    5,
+                    6
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "method": "tools/call",
+          "raw": {
+            "id": 11,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"parsed\": {\n    \"Measure\": {\n      \"metric\": \"volume\",\n      \"target_a\": \"東京\\\"\\\\query\",\n      \"target_b\": null\n    }\n  },\n  \"result\": {\n    \"data\": {\n      \"center\": [\n        0.0,\n        20.0,\n        0.0\n      ],\n      \"dimensions_m\": [\n        2.0,\n        2.0,\n        2.0\n      ],\n      \"max\": [\n        1.0,\n        21.0,\n        1.0\n      ],\n      \"min\": [\n        -1.0,\n        19.0,\n        -1.0\n      ],\n      \"signed_volume_m3\": 8.0,\n      \"surface_area_m2\": 24.0,\n      \"volume_certainty\": \"Exact\"\n    },\n    \"meta\": {\n      \"backend\": \"rust_native\",\n      \"certainty\": \"Exact\",\n      \"coordinate_space\": \"World\",\n      \"frame\": 1.0,\n      \"method\": \"exact_aabb_and_volume\",\n      \"object_id\": 6,\n      \"precision\": \"F64\",\n      \"representation\": \"Evaluated\",\n      \"scene_revision\": 4,\n      \"tolerance\": 0.0,\n      \"units\": \"Meters\"\n    }\n  }\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "parsed": {
+                  "Measure": {
+                    "metric": "volume",
+                    "target_a": "東京\"\\query",
+                    "target_b": null
+                  }
+                },
+                "result": {
+                  "data": {
+                    "center": [
+                      0.0,
+                      20.0,
+                      0.0
+                    ],
+                    "dimensions_m": [
+                      2.0,
+                      2.0,
+                      2.0
+                    ],
+                    "max": [
+                      1.0,
+                      21.0,
+                      1.0
+                    ],
+                    "min": [
+                      -1.0,
+                      19.0,
+                      -1.0
+                    ],
+                    "signed_volume_m3": 8.0,
+                    "surface_area_m2": 24.0,
+                    "volume_certainty": "Exact"
+                  },
+                  "meta": {
+                    "backend": "rust_native",
+                    "certainty": "Exact",
+                    "coordinate_space": "World",
+                    "frame": 1.0,
+                    "method": "exact_aabb_and_volume",
+                    "object_id": 6,
+                    "precision": "F64",
+                    "representation": "Evaluated",
+                    "scene_revision": 4,
+                    "tolerance": 0.0,
+                    "units": "Meters"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "method": "tools/call",
+          "raw": {
+            "id": 12,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"data\": {\n    \"objects\": [\n      {\n        \"dimensions_m\": [\n          4.0,\n          4.0,\n          4.0\n        ],\n        \"evaluated_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"evaluation_notes\": [],\n        \"id\": \"obj:2\",\n        \"location\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"modifiers\": [],\n        \"name\": \"Outer\",\n        \"source_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"world_location_m\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"world_matrix_context\": \"raw_parent_world\"\n      },\n      {\n        \"dimensions_m\": [\n          1.0,\n          1.0,\n          1.0\n        ],\n        \"evaluated_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"evaluation_notes\": [],\n        \"id\": \"obj:4\",\n        \"location\": [\n          5.0,\n          0.0,\n          0.0\n        ],\n        \"modifiers\": [],\n        \"name\": \"Inner\",\n        \"source_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"world_location_m\": [\n          5.0,\n          0.0,\n          0.0\n        ],\n        \"world_matrix_context\": \"raw_parent_world\"\n      },\n      {\n        \"dimensions_m\": [\n          2.0,\n          2.0,\n          2.0\n        ],\n        \"evaluated_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"evaluation_notes\": [],\n        \"id\": \"obj:6\",\n        \"location\": [\n          0.0,\n          20.0,\n          0.0\n        ],\n        \"modifiers\": [],\n        \"name\": \"東京\\\"\\\\query\",\n        \"source_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"world_location_m\": [\n          0.0,\n          20.0,\n          0.0\n        ],\n        \"world_matrix_context\": \"raw_parent_world\"\n      }\n    ],\n    \"semantic_relations\": [],\n    \"snapshots\": [],\n    \"transaction_active\": false\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"scene_inspect\",\n    \"object_id\": null,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 4,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "data": {
+                  "objects": [
+                    {
+                      "dimensions_m": [
+                        4.0,
+                        4.0,
+                        4.0
+                      ],
+                      "evaluated_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "evaluation_notes": [],
+                      "id": "obj:2",
+                      "location": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "modifiers": [],
+                      "name": "Outer",
+                      "source_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "world_location_m": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "world_matrix_context": "raw_parent_world"
+                    },
+                    {
+                      "dimensions_m": [
+                        1.0,
+                        1.0,
+                        1.0
+                      ],
+                      "evaluated_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "evaluation_notes": [],
+                      "id": "obj:4",
+                      "location": [
+                        5.0,
+                        0.0,
+                        0.0
+                      ],
+                      "modifiers": [],
+                      "name": "Inner",
+                      "source_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "world_location_m": [
+                        5.0,
+                        0.0,
+                        0.0
+                      ],
+                      "world_matrix_context": "raw_parent_world"
+                    },
+                    {
+                      "dimensions_m": [
+                        2.0,
+                        2.0,
+                        2.0
+                      ],
+                      "evaluated_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "evaluation_notes": [],
+                      "id": "obj:6",
+                      "location": [
+                        0.0,
+                        20.0,
+                        0.0
+                      ],
+                      "modifiers": [],
+                      "name": "東京\"\\query",
+                      "source_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "world_location_m": [
+                        0.0,
+                        20.0,
+                        0.0
+                      ],
+                      "world_matrix_context": "raw_parent_world"
+                    }
+                  ],
+                  "semantic_relations": [],
+                  "snapshots": [],
+                  "transaction_active": false
+                },
+                "meta": {
+                  "backend": "rust_native",
+                  "certainty": "Exact",
+                  "coordinate_space": "World",
+                  "frame": 1.0,
+                  "method": "scene_inspect",
+                  "object_id": null,
+                  "precision": "F64",
+                  "representation": "Evaluated",
+                  "scene_revision": 4,
+                  "tolerance": 0.0,
+                  "units": "Meters"
+                }
+              }
+            }
+          }
+        },
+        {
+          "method": "tools/call",
+          "raw": {
+            "id": 13,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "ERROR: ParseError: Invalid number: missing exponent digits in 1e+",
+                  "type": "text"
+                }
+              ],
+              "isError": true
+            }
+          }
+        },
+        {
+          "method": "tools/call",
+          "raw": {
+            "id": 14,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"data\": {\n    \"objects\": [\n      {\n        \"dimensions_m\": [\n          4.0,\n          4.0,\n          4.0\n        ],\n        \"evaluated_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"evaluation_notes\": [],\n        \"id\": \"obj:2\",\n        \"location\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"modifiers\": [],\n        \"name\": \"Outer\",\n        \"source_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"world_location_m\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"world_matrix_context\": \"raw_parent_world\"\n      },\n      {\n        \"dimensions_m\": [\n          1.0,\n          1.0,\n          1.0\n        ],\n        \"evaluated_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"evaluation_notes\": [],\n        \"id\": \"obj:4\",\n        \"location\": [\n          5.0,\n          0.0,\n          0.0\n        ],\n        \"modifiers\": [],\n        \"name\": \"Inner\",\n        \"source_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"world_location_m\": [\n          5.0,\n          0.0,\n          0.0\n        ],\n        \"world_matrix_context\": \"raw_parent_world\"\n      },\n      {\n        \"dimensions_m\": [\n          2.0,\n          2.0,\n          2.0\n        ],\n        \"evaluated_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"evaluation_notes\": [],\n        \"id\": \"obj:6\",\n        \"location\": [\n          0.0,\n          20.0,\n          0.0\n        ],\n        \"modifiers\": [],\n        \"name\": \"東京\\\"\\\\query\",\n        \"source_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"world_location_m\": [\n          0.0,\n          20.0,\n          0.0\n        ],\n        \"world_matrix_context\": \"raw_parent_world\"\n      }\n    ],\n    \"semantic_relations\": [],\n    \"snapshots\": [],\n    \"transaction_active\": false\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"scene_inspect\",\n    \"object_id\": null,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 4,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "data": {
+                  "objects": [
+                    {
+                      "dimensions_m": [
+                        4.0,
+                        4.0,
+                        4.0
+                      ],
+                      "evaluated_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "evaluation_notes": [],
+                      "id": "obj:2",
+                      "location": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "modifiers": [],
+                      "name": "Outer",
+                      "source_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "world_location_m": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "world_matrix_context": "raw_parent_world"
+                    },
+                    {
+                      "dimensions_m": [
+                        1.0,
+                        1.0,
+                        1.0
+                      ],
+                      "evaluated_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "evaluation_notes": [],
+                      "id": "obj:4",
+                      "location": [
+                        5.0,
+                        0.0,
+                        0.0
+                      ],
+                      "modifiers": [],
+                      "name": "Inner",
+                      "source_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "world_location_m": [
+                        5.0,
+                        0.0,
+                        0.0
+                      ],
+                      "world_matrix_context": "raw_parent_world"
+                    },
+                    {
+                      "dimensions_m": [
+                        2.0,
+                        2.0,
+                        2.0
+                      ],
+                      "evaluated_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "evaluation_notes": [],
+                      "id": "obj:6",
+                      "location": [
+                        0.0,
+                        20.0,
+                        0.0
+                      ],
+                      "modifiers": [],
+                      "name": "東京\"\\query",
+                      "source_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "world_location_m": [
+                        0.0,
+                        20.0,
+                        0.0
+                      ],
+                      "world_matrix_context": "raw_parent_world"
+                    }
+                  ],
+                  "semantic_relations": [],
+                  "snapshots": [],
+                  "transaction_active": false
+                },
+                "meta": {
+                  "backend": "rust_native",
+                  "certainty": "Exact",
+                  "coordinate_space": "World",
+                  "frame": 1.0,
+                  "method": "scene_inspect",
+                  "object_id": null,
+                  "precision": "F64",
+                  "representation": "Evaluated",
+                  "scene_revision": 4,
+                  "tolerance": 0.0,
+                  "units": "Meters"
+                }
+              }
+            }
+          }
+        },
+        {
+          "method": "tools/call",
+          "raw": {
+            "id": 15,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "ERROR: ParseError: Unexpected character ';'",
+                  "type": "text"
+                }
+              ],
+              "isError": true
+            }
+          }
+        },
+        {
+          "method": "tools/call",
+          "raw": {
+            "id": 16,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"data\": {\n    \"objects\": [\n      {\n        \"dimensions_m\": [\n          4.0,\n          4.0,\n          4.0\n        ],\n        \"evaluated_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"evaluation_notes\": [],\n        \"id\": \"obj:2\",\n        \"location\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"modifiers\": [],\n        \"name\": \"Outer\",\n        \"source_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"world_location_m\": [\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"world_matrix_context\": \"raw_parent_world\"\n      },\n      {\n        \"dimensions_m\": [\n          1.0,\n          1.0,\n          1.0\n        ],\n        \"evaluated_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"evaluation_notes\": [],\n        \"id\": \"obj:4\",\n        \"location\": [\n          5.0,\n          0.0,\n          0.0\n        ],\n        \"modifiers\": [],\n        \"name\": \"Inner\",\n        \"source_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"world_location_m\": [\n          5.0,\n          0.0,\n          0.0\n        ],\n        \"world_matrix_context\": \"raw_parent_world\"\n      },\n      {\n        \"dimensions_m\": [\n          2.0,\n          2.0,\n          2.0\n        ],\n        \"evaluated_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"evaluation_notes\": [],\n        \"id\": \"obj:6\",\n        \"location\": [\n          0.0,\n          20.0,\n          0.0\n        ],\n        \"modifiers\": [],\n        \"name\": \"東京\\\"\\\\query\",\n        \"source_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"world_location_m\": [\n          0.0,\n          20.0,\n          0.0\n        ],\n        \"world_matrix_context\": \"raw_parent_world\"\n      }\n    ],\n    \"semantic_relations\": [],\n    \"snapshots\": [],\n    \"transaction_active\": false\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"scene_inspect\",\n    \"object_id\": null,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 4,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "data": {
+                  "objects": [
+                    {
+                      "dimensions_m": [
+                        4.0,
+                        4.0,
+                        4.0
+                      ],
+                      "evaluated_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "evaluation_notes": [],
+                      "id": "obj:2",
+                      "location": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "modifiers": [],
+                      "name": "Outer",
+                      "source_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "world_location_m": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "world_matrix_context": "raw_parent_world"
+                    },
+                    {
+                      "dimensions_m": [
+                        1.0,
+                        1.0,
+                        1.0
+                      ],
+                      "evaluated_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "evaluation_notes": [],
+                      "id": "obj:4",
+                      "location": [
+                        5.0,
+                        0.0,
+                        0.0
+                      ],
+                      "modifiers": [],
+                      "name": "Inner",
+                      "source_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "world_location_m": [
+                        5.0,
+                        0.0,
+                        0.0
+                      ],
+                      "world_matrix_context": "raw_parent_world"
+                    },
+                    {
+                      "dimensions_m": [
+                        2.0,
+                        2.0,
+                        2.0
+                      ],
+                      "evaluated_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "evaluation_notes": [],
+                      "id": "obj:6",
+                      "location": [
+                        0.0,
+                        20.0,
+                        0.0
+                      ],
+                      "modifiers": [],
+                      "name": "東京\"\\query",
+                      "source_counts": {
+                        "e": 12,
+                        "f": 6,
+                        "v": 8
+                      },
+                      "world_location_m": [
+                        0.0,
+                        20.0,
+                        0.0
+                      ],
+                      "world_matrix_context": "raw_parent_world"
+                    }
+                  ],
+                  "semantic_relations": [],
+                  "snapshots": [],
+                  "transaction_active": false
+                },
+                "meta": {
+                  "backend": "rust_native",
+                  "certainty": "Exact",
+                  "coordinate_space": "World",
+                  "frame": 1.0,
+                  "method": "scene_inspect",
+                  "object_id": null,
+                  "precision": "F64",
+                  "representation": "Evaluated",
+                  "scene_revision": 4,
+                  "tolerance": 0.0,
+                  "units": "Meters"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "errors": []
+    }
+  },
+  "errors": []
+}

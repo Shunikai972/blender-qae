@@ -2,11 +2,11 @@
 
 ## Correctifs et implémentation (`crates/aether_render/` uniquement)
 
-- [pathtrace.rs](file:///<AETHER_ROOT>/crates/aether_render/src/gpu/pathtrace.rs) :
+- [pathtrace.rs](../crates/aether_render/src/gpu/pathtrace.rs) :
   - Ajout de `ggx_sample_vndf_world` (Heitz 2018, `upstream/blender/intern/cycles/kernel/closure/bsdf_microfacet.h:230-260`) et `ggx_lambda_iso` avec pondération exacte `(1 + λ_i) / (1 + λ_i + λ_o)` (`bsdf_microfacet.h:912-913`).
   - Mise à niveau de `BsdfGlass` (`kind == 3u`) et `BsdfRefraction` (`kind == 4u`) sur Fresnel diélectrique exact (`fresnel_dielectric_cos`), `eta_ratio = exiting ? 1/ior : ior`, et teinte identique réflexion/transmission (`svm/closure.h:760-838`).
   - Mise à niveau de `Principled BSDF` Transmission (`kind == 0u && trans_w > 0`) conformément à `svm/closure.h:395-417` : réflexion diélectrique teintée à F0 par `Specular Tint`, transmittance `sqrt(clamped_base_color)` par traversée (donnant `base_color` sur une dalle fermée), et suppression du bug critique dans `principled_cycles` (ajout de `surface.trans_w > 0.0` qui évitait une fuite diffuse héritée).
-- Exemple & suite différentielle : [wave186_cycles_glass_hdr.rs](file:///<AETHER_ROOT>/crates/aether_render/examples/wave186_cycles_glass_hdr.rs), [verify_wave186.py](file:///<AETHER_ROOT>/tests/differential/verify_wave186.py), [wave186_parity_report.json](file:///<AETHER_ROOT>/mapping/wave186_parity_report.json).
+- Exemple & suite différentielle : [wave186_cycles_glass_hdr.rs](../crates/aether_render/examples/wave186_cycles_glass_hdr.rs), [verify_wave186.py](../tests/differential/verify_wave186.py), [wave186_parity_report.json](../mapping/wave186_parity_report.json).
 
 ## Résultats différentiels vs Blender 5.2.2 LTS (`d13f752e3b9c`, float32 EXR, BOX filter, `use_adaptive_sampling = False`)
 

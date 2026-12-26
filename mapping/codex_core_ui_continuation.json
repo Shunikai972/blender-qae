@@ -1,0 +1,353 @@
+{
+  "scope": "Block D engineering only, no claim of general Blender, GPU or AAA parity",
+  "generated_at": "2026-12-26T00:09:07.870893+00:00",
+  "results": {
+    "surface": "PASS",
+    "http_browser": "PASS",
+    "unit": "PASS",
+    "codecs": {
+      "AVIF": "PASS",
+      "JPEG2000": "PASS",
+      "WEBP": "PASS"
+    },
+    "oidn_native": "PASS",
+    "osl_native": "PASS",
+    "msvc_toolchain": "BLOCKED"
+  },
+  "surface_source": "mapping/codex_surface_benchmark_parity_report.json",
+  "surface_rows": [
+    {
+      "frames": 2,
+      "full_world_mesh_ns": [
+        2502200,
+        2657200
+      ],
+      "includes_file_io_in_timings": false,
+      "objects": 10,
+      "precision": "f64 little endian XYZ",
+      "triangles": 17820,
+      "vertices": 10000,
+      "reference": {
+        "version": "5.2.2 LTS",
+        "commit": "d13f752e3b9c",
+        "objects": 10,
+        "frames": 2,
+        "faces_per_object": 1782,
+        "vertices_per_object": 1000
+      },
+      "peak_working_set_sampled_bytes": 9199616,
+      "max_position_component_error": 0.0,
+      "max_face_normal_component_error": 6.018428766463302e-08,
+      "compared_vertices": 20000,
+      "compared_face_normals": 35640,
+      "status": "PASS"
+    },
+    {
+      "frames": 2,
+      "full_world_mesh_ns": [
+        25552000,
+        23380300
+      ],
+      "includes_file_io_in_timings": false,
+      "objects": 10,
+      "precision": "f64 little endian XYZ",
+      "triangles": 196020,
+      "vertices": 100000,
+      "reference": {
+        "version": "5.2.2 LTS",
+        "commit": "d13f752e3b9c",
+        "objects": 10,
+        "frames": 2,
+        "faces_per_object": 19602,
+        "vertices_per_object": 10000
+      },
+      "peak_working_set_sampled_bytes": 33808384,
+      "max_position_component_error": 0.0,
+      "max_face_normal_component_error": 6.018428766463302e-08,
+      "compared_vertices": 200000,
+      "compared_face_normals": 392040,
+      "status": "PASS"
+    },
+    {
+      "frames": 2,
+      "full_world_mesh_ns": [
+        222307500,
+        226028000
+      ],
+      "includes_file_io_in_timings": false,
+      "objects": 10,
+      "precision": "f64 little endian XYZ",
+      "triangles": 1978020,
+      "vertices": 1000000,
+      "reference": {
+        "version": "5.2.2 LTS",
+        "commit": "d13f752e3b9c",
+        "objects": 10,
+        "frames": 2,
+        "faces_per_object": 197802,
+        "vertices_per_object": 100000
+      },
+      "peak_working_set_sampled_bytes": 280141824,
+      "max_position_component_error": 0.0,
+      "max_face_normal_component_error": 6.018428766463302e-08,
+      "compared_vertices": 2000000,
+      "compared_face_normals": 3956040,
+      "status": "PASS"
+    }
+  ],
+  "surface_error": null,
+  "http_source": "mapping/codex_core_ui_http_parity_report.json",
+  "http_checks": 47,
+  "http_error": null,
+  "unit": {
+    "scope": "final seven-crate Cargo suite after HTML pointer-capture fix; no workspace-wide claim",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "--lib",
+      "--tests",
+      "-j1",
+      "--target-dir",
+      "target/codex_core_ui",
+      "-p",
+      "aether_ui",
+      "-p",
+      "aether_scene",
+      "-p",
+      "aether_depsgraph",
+      "-p",
+      "aether_core",
+      "-p",
+      "aether_rna",
+      "-p",
+      "aether_cinematics",
+      "-p",
+      "aether_semantics"
+    ],
+    "exit_code": 0,
+    "suites": [
+      {
+        "target": "unittests src\\lib.rs",
+        "crate": "aether_cinematics",
+        "status": "ok",
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "target": "unittests src\\lib.rs",
+        "crate": "aether_core",
+        "status": "ok",
+        "passed": 8,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "target": "unittests src\\lib.rs",
+        "crate": "aether_depsgraph",
+        "status": "ok",
+        "passed": 7,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "target": "unittests src\\lib.rs",
+        "crate": "aether_rna",
+        "status": "ok",
+        "passed": 7,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "target": "unittests src\\lib.rs",
+        "crate": "aether_scene",
+        "status": "ok",
+        "passed": 4,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "target": "tests\\codex_w2_datablocks.rs",
+        "crate": "aether_scene",
+        "status": "ok",
+        "passed": 17,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "target": "unittests src\\lib.rs",
+        "crate": "aether_semantics",
+        "status": "ok",
+        "passed": 2,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "target": "unittests src\\lib.rs",
+        "crate": "aether_ui",
+        "status": "ok",
+        "passed": 6,
+        "failed": 0,
+        "ignored": 0
+      }
+    ],
+    "warnings": 0,
+    "passed": 52,
+    "failed": 0,
+    "ignored": 0,
+    "stable_selection_unit_pass": true,
+    "source_log": "target\\codex_core_ui\\codex_secondary_d\\ui\\codex_final_seven_crates.log",
+    "by_crate": {
+      "aether_cinematics": 1,
+      "aether_core": 8,
+      "aether_depsgraph": 7,
+      "aether_rna": 7,
+      "aether_scene": 21,
+      "aether_semantics": 2,
+      "aether_ui": 6
+    },
+    "status": "PASS"
+  },
+  "baseline_source": "mapping/codex_benchmark_results.json",
+  "baseline_scope": "inherited 10k/100k/1M point-only COW, dirty, incremental and memory suite; no measured controlled improvement from current edits",
+  "source_files_modified": [
+    "crates/aether_ui/src/codex_editor.html",
+    "crates/aether_ui/src/codex_editor.rs",
+    "crates/aether_ui/src/lib.rs",
+    "crates/aether_scene/src/lib.rs",
+    "crates/aether_scene/src/datablocks.rs",
+    "crates/aether_scene/src/object_constraints.rs",
+    "docs/VALIDATION_CODEX_BLOCKERS.md",
+    "docs/VALIDATION_CODEX_CORE_UI.md",
+    "mapping/codex_benchmark_results.json",
+    "tests/differential/verify_codex_core_ui.py"
+  ],
+  "source_files_added": [
+    "crates/aether_ui/examples/codex_editor_http.rs",
+    "crates/aether_scene/examples/codex_surface_benchmark.rs",
+    "tests/differential/verify_codex_core_ui_http.py",
+    "tests/differential/verify_codex_surface_benchmark.py",
+    "tests/differential/verify_codex_runtime_codecs.py",
+    "tests/differential/verify_codex_runtime_oidn.py",
+    "tests/differential/verify_codex_runtime_osl.py",
+    "tests/differential/verify_codex_windows_cpp.py",
+    "tests/differential/codex_core_ui_isolated_rustc.py",
+    "tests/differential/codex_core_ui_summary.py"
+  ],
+  "limitations": [
+    "Le test HTTP emploie le même serveur que la CLI sur une scène jetable. Ni le picking ni le rendu Vulkan ne sont validés ; le chemin GPU actuel évalue chaque objet seul, distinct du chemin hiérarchique CPU mesuré. Aucune parité générale de l’interface et aucun backend Rust autonome OSL/OIDN/AVIF/JP2/WebP.",
+    "Le différentiel CPU porte sur des surfaces triangulées en relief parentées, des translations et des échelles positives dyadiques. Aucun déformeur ni rotation dans cette nouvelle série ; aucun gain avant/après chiffré.",
+    "La sauvegarde couvre Scene, pas toutes les tables du moteur. Les anciens clients HTTP basés sur des indices restent compatibles. Le jeton décrit l’état pendant une session serveur. Une sélection ambiguë par nom n’est pas appliquée au mauvais objet. La timeline change une image ; pas de simulation de lecture."
+  ],
+  "backup": "tests/codex_backup_core_ui_20261225_2349",
+  "generated_reports": [
+    "docs/VALIDATION_CODEX_CORE_UI_CONTINUATION.md",
+    "mapping/codex_core_ui_continuation.json",
+    "mapping/codex_surface_reference.json",
+    "mapping/codex_point_benchmark_continuation.json",
+    "mapping/codex_point_environment_continuation.json",
+    "mapping/codex_surface_benchmark_parity_report.json",
+    "mapping/codex_runtime_codecs_native_report.json",
+    "mapping/codex_runtime_codecs_parity_report.json",
+    "mapping/codex_runtime_osl_parity_report.json",
+    "mapping/codex_runtime_oidn_parity_report.json",
+    "mapping/codex_msvc_toolchain_probe.json",
+    "mapping/codex_core_ui_http_parity_report.json",
+    "mapping/codex_editor_http_browser.png",
+    "mapping/codex_editor_gizmo_regression_before.json",
+    "mapping/codex_core_ui_uiunit_results.json",
+    "mapping/codex_core_ui_unit_results.json"
+  ],
+  "point_benchmark_recheck": {
+    "trials": 9,
+    "max_error": 0.0,
+    "binary": "27a7eabb6cbd8d71830f964a3592740b2532d8aef8524714bff3a59413867628",
+    "scope": "existing independently re-executed release binary, point cloud",
+    "10000": {
+      "full_ns": 331600,
+      "cache_hit_mean_ns": 9,
+      "arc_snapshot_ns": 2400,
+      "invalidate_two_ns": 1100,
+      "lazy_one_ns": 30700,
+      "peak_rss_bytes": 6746112
+    },
+    "100000": {
+      "full_ns": 2304300,
+      "cache_hit_mean_ns": 9,
+      "arc_snapshot_ns": 2700,
+      "invalidate_two_ns": 800,
+      "lazy_one_ns": 197900,
+      "peak_rss_bytes": 16048128
+    },
+    "1000000": {
+      "full_ns": 24219100,
+      "cache_hit_mean_ns": 9,
+      "arc_snapshot_ns": 3600,
+      "invalidate_two_ns": 1700,
+      "lazy_one_ns": 2460000,
+      "peak_rss_bytes": 108761088
+    }
+  },
+  "http_transport_status": "PASS",
+  "http_assertions_completed": 30,
+  "drag_before_fix": "mapping/codex_editor_gizmo_regression_before.json",
+  "gizmo_backup": "tests/codex_backup_core_ui_gizmo_20261226",
+  "http_browser_breakdown": {
+    "passed": 47,
+    "http": 30,
+    "browser": 17,
+    "status": "PASS",
+    "capture": {
+      "path": "mapping\\codex_editor_http_browser.png",
+      "size": [
+        1217,
+        767
+      ],
+      "sha256": "fb673405783edb882aa22aaa150751f9887cea49883311d1c5ece4943d2a4b86"
+    }
+  },
+  "gizmo_build": {
+    "command": [
+      "cargo",
+      "build",
+      "--offline",
+      "--locked",
+      "--target-dir",
+      "target/codex_core_ui",
+      "-p",
+      "aether_ui",
+      "--example",
+      "codex_editor_http",
+      "-j1"
+    ],
+    "exit_code": 0,
+    "warnings": 0,
+    "output": "   Compiling aether_nodes v0.1.0 (REPO_ROOT\\crates\\aether_nodes)\n   Compiling aether_mcp v0.1.0 (REPO_ROOT\\crates\\aether_mcp)\n   Compiling aether_ui v0.1.0 (REPO_ROOT\\crates\\aether_ui)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1m 25s\n"
+  },
+  "unit_scope_note": "Final seven-crate suite after the embedded-HTML fix. Results of the previous suite and two separately repeated editor tests are not added to this count.",
+  "ui_targeted_recheck": "PASS",
+  "source_sha256": {
+    "crates/aether_ui/src/codex_editor.html": "5d6a62298cf6b9079026c691e593c784ce9d6f8a8c6a58a1007a7418596d7333",
+    "crates/aether_ui/src/codex_editor.rs": "edee2a8f33246b0b53d773ff0059edc7ba292dfa6ab81e32542a30c38cc1393a",
+    "crates/aether_ui/src/lib.rs": "029177529bef6fb09574cdd70ad5e44dad92181b9893da4460732b62248f72de",
+    "crates/aether_scene/src/lib.rs": "51e896ca8f2d837752d5662b1e14279c2c8b6777bb7689f41aaa23eae3a21205",
+    "crates/aether_scene/src/datablocks.rs": "61850a5a9424750efbacea9ac1d79fd49d102d4c569fb6af27b5b080fa8560b9",
+    "crates/aether_scene/src/object_constraints.rs": "b7c1fd3827657cba8094441e3a8d6382d6a6e3a5f2ac73abec4f5abc177b11c9",
+    "docs/VALIDATION_CODEX_BLOCKERS.md": "32ed778065db22ad602c52a4c6345814228eae179a9222a58709256f153aa59d",
+    "docs/VALIDATION_CODEX_CORE_UI.md": "218f560f856c90348bf68d77a59e6c744a7ee2a4fc1bd7c4123402dfaa0e2833",
+    "mapping/codex_benchmark_results.json": "4f6408808b1e9fb16a6bbec9896fe24949c145d30d176905c1db50586a6abda1",
+    "tests/differential/verify_codex_core_ui.py": "59e90ff236672fdb211f335c07e75562367075c0cd021d0cc093bc841985fee5",
+    "crates/aether_ui/examples/codex_editor_http.rs": "7d37e352689359376660d4e598e0e8ea8bb6e285873bbdb6eadf892e9fc9f43d",
+    "crates/aether_scene/examples/codex_surface_benchmark.rs": "027e5d429f02e0ed7b45609512d1b01128e532d622f81e338b0e8f73460dcdc5",
+    "tests/differential/verify_codex_core_ui_http.py": "57ddef132522bba53655135ad037d7fcb2cd227149554c87e95df141d1da73db",
+    "tests/differential/verify_codex_surface_benchmark.py": "8d9eb5b051e67eb1a2d638b87b6b259b18f7920f76368b99b7fce5293af335e4",
+    "tests/differential/verify_codex_runtime_codecs.py": "d2ab496893a6273dc7b3d7c59beb1805a93c2e239fa7e794410c502d5424de3b",
+    "tests/differential/verify_codex_runtime_oidn.py": "c2c5ba5ae3c1128d9ffe7d984be584509cca0c603e3ff82da5f4f3ec6739b723",
+    "tests/differential/verify_codex_runtime_osl.py": "a144445f8de1b8379ce54c1f9692d8218ceeec06da0a9e5477550f971dcb5f7f",
+    "tests/differential/verify_codex_windows_cpp.py": "ca723d30fdbaa7b1d39f14a37cbe8f4349bfb18429af67b28aa4fb3ad18a4082",
+    "tests/differential/codex_core_ui_isolated_rustc.py": "ced66c6dcfcbef5fb1d761ce9ce789bdfc080657439a9c24433ae4f907bf8bd1",
+    "tests/differential/codex_core_ui_summary.py": "bdb2316801cba149ecaac6408b26985f8b19c2e82d50c95bb10e67952bcfe7f0"
+  }
+}

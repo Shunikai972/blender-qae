@@ -1,0 +1,570 @@
+{
+  "wave": "W279",
+  "suite": "bmesh_bevel_gridfill_extrude_parity",
+  "blender_version": "5.2.2 LTS",
+  "build_hash": "d13f752e3b9c",
+  "passed": 21,
+  "failed": 0,
+  "total": 21,
+  "max_abs_error": 2.684141897191239e-06,
+  "checks": [
+    {
+      "id": "bmesh.bev_cube_offset",
+      "status": "PASS",
+      "max_abs_error": 2.8355505321542296e-07,
+      "detail": {
+        "verts": [
+          24,
+          24
+        ],
+        "faces": [
+          26,
+          26
+        ],
+        "v_err": 1.1920928910669204e-08,
+        "area_err": 2.8355505321542296e-07,
+        "vol": [
+          7.562667,
+          7.562667
+        ],
+        "vol_err": 4.959072885668547e-08,
+        "wt": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "bmesh.bev_cube_width",
+      "status": "PASS",
+      "max_abs_error": 4.56111443725149e-07,
+      "detail": {
+        "verts": [
+          24,
+          24
+        ],
+        "faces": [
+          26,
+          26
+        ],
+        "v_err": 3.818280081002712e-08,
+        "area_err": 4.56111443725149e-07,
+        "vol": [
+          7.775085,
+          7.775085
+        ],
+        "vol_err": 1.1737947769319135e-07,
+        "wt": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "bmesh.bev_cube_depth",
+      "status": "PASS",
+      "max_abs_error": 8.516939971059401e-07,
+      "detail": {
+        "verts": [
+          24,
+          24
+        ],
+        "faces": [
+          26,
+          26
+        ],
+        "v_err": 4.2842687952848735e-08,
+        "area_err": 8.516939971059401e-07,
+        "vol": [
+          7.16068,
+          7.160679
+        ],
+        "vol_err": 2.3598977705319157e-07,
+        "wt": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "bmesh.bev_cube_percent",
+      "status": "PASS",
+      "max_abs_error": 4.3674008765037797e-07,
+      "detail": {
+        "verts": [
+          24,
+          24
+        ],
+        "faces": [
+          26,
+          26
+        ],
+        "v_err": 2.384185793236071e-08,
+        "area_err": 4.3674008765037797e-07,
+        "vol": [
+          6.421333,
+          6.421334
+        ],
+        "vol_err": 1.678470074040206e-07,
+        "wt": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "bmesh.bev_cube_clamp",
+      "status": "PASS",
+      "max_abs_error": 9.450248059650335e-07,
+      "detail": {
+        "verts": [
+          24,
+          24
+        ],
+        "faces": [
+          26,
+          26
+        ],
+        "v_err": 5.960464477539063e-08,
+        "area_err": 9.450248059650335e-07,
+        "vol": [
+          1.333333,
+          1.333334
+        ],
+        "vol_err": 4.768375061470209e-07,
+        "wt": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "bmesh.bev_cube_s2_p05",
+      "status": "PASS",
+      "max_abs_error": 1.5315262587023426e-06,
+      "detail": {
+        "verts": [
+          56,
+          56
+        ],
+        "faces": [
+          54,
+          54
+        ],
+        "v_err": 4.975627387882042e-08,
+        "area_err": 1.5315262587023426e-06,
+        "vol": [
+          7.736296,
+          7.736296
+        ],
+        "vol_err": 1.0456287835580724e-07,
+        "wt": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "bmesh.bev_cube_s3_p05",
+      "status": "PASS",
+      "max_abs_error": 2.1869830817422553e-06,
+      "detail": {
+        "verts": [
+          96,
+          96
+        ],
+        "faces": [
+          98,
+          98
+        ],
+        "v_err": 7.493232911937042e-08,
+        "area_err": 2.1869830817422553e-06,
+        "vol": [
+          7.77362,
+          7.77362
+        ],
+        "vol_err": 2.8351707825891026e-07,
+        "wt": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "bmesh.bev_cube_s4_p05",
+      "status": "PASS",
+      "max_abs_error": 1.1705505471582e-06,
+      "detail": {
+        "verts": [
+          152,
+          152
+        ],
+        "faces": [
+          150,
+          150
+        ],
+        "v_err": 7.972281834689454e-08,
+        "area_err": 1.1705505471582e-06,
+        "vol": [
+          7.787069,
+          7.787069
+        ],
+        "vol_err": 1.152491231337649e-07,
+        "wt": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "bmesh.bev_cube_s2_p025",
+      "status": "PASS",
+      "max_abs_error": 9.356524799386534e-08,
+      "detail": {
+        "verts": [
+          56,
+          56
+        ],
+        "faces": [
+          54,
+          54
+        ],
+        "v_err": 5.165769212389648e-08,
+        "area_err": 9.356524799386534e-08,
+        "vol": [
+          7.562667,
+          7.562667
+        ],
+        "vol_err": 7.995002704319631e-08,
+        "wt": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "bmesh.bev_cube_s2_p075",
+      "status": "PASS",
+      "max_abs_error": 2.684141897191239e-06,
+      "detail": {
+        "verts": [
+          56,
+          56
+        ],
+        "faces": [
+          54,
+          54
+        ],
+        "v_err": 5.283331638850086e-08,
+        "area_err": 2.684141897191239e-06,
+        "vol": [
+          7.876215,
+          7.876215
+        ],
+        "vol_err": 2.227843536317664e-07,
+        "wt": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "bmesh.bev_corner3_s1",
+      "status": "PASS",
+      "max_abs_error": 4.3793857429363925e-08,
+      "detail": {
+        "verts": [
+          13,
+          13
+        ],
+        "faces": [
+          10,
+          10
+        ],
+        "v_err": 1.1920928910669204e-08,
+        "area_err": 4.3793857429363925e-08,
+        "vol": [
+          7.748,
+          7.748
+        ],
+        "vol_err": 1.93119058522484e-08,
+        "wt": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "bmesh.bev_corner3_s2",
+      "status": "PASS",
+      "max_abs_error": 8.622163711891062e-07,
+      "detail": {
+        "verts": [
+          20,
+          20
+        ],
+        "faces": [
+          15,
+          15
+        ],
+        "v_err": 1.0417952345243009e-07,
+        "area_err": 8.622163711891062e-07,
+        "vol": [
+          7.849209,
+          7.849209
+        ],
+        "vol_err": 7.96034003158752e-08,
+        "wt": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "bmesh.bev_v1_s1",
+      "status": "PASS",
+      "max_abs_error": 1.1920928910669204e-08,
+      "detail": {
+        "verts": [
+          10,
+          10
+        ],
+        "faces": [
+          7,
+          7
+        ],
+        "v_err": 1.1920928910669204e-08,
+        "area_err": 9.74397806885463e-09,
+        "vol": [
+          7.9955,
+          7.9955
+        ],
+        "vol_err": 5.36443778287321e-10,
+        "wt": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "bmesh.bev_v1_s2",
+      "status": "PASS",
+      "max_abs_error": 1.3994205971812335e-07,
+      "detail": {
+        "verts": [
+          14,
+          14
+        ],
+        "faces": [
+          9,
+          9
+        ],
+        "v_err": 9.417082036389246e-08,
+        "area_err": 1.3994205971812335e-07,
+        "vol": [
+          7.998647,
+          7.998647
+        ],
+        "vol_err": 1.857847209407737e-09,
+        "wt": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "bmesh.bev_vall_s1",
+      "status": "PASS",
+      "max_abs_error": 8.757255010038989e-07,
+      "detail": {
+        "verts": [
+          24,
+          24
+        ],
+        "faces": [
+          14,
+          14
+        ],
+        "v_err": 1.1920928910669204e-08,
+        "area_err": 8.757255010038989e-07,
+        "vol": [
+          7.964,
+          7.964
+        ],
+        "vol_err": 4.2915377918006925e-09,
+        "wt": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "bmesh.bev_open_fold_s1",
+      "status": "PASS",
+      "max_abs_error": 1.210206956869797e-08,
+      "detail": {
+        "verts": [
+          8,
+          8
+        ],
+        "faces": [
+          3,
+          3
+        ],
+        "v_err": 0.0,
+        "area_err": 1.210206956869797e-08,
+        "vol": [
+          0.041667,
+          0.041667
+        ],
+        "vol_err": 0.0,
+        "wt": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "bmesh.bev_open_sheet_v_s2",
+      "status": "PASS",
+      "max_abs_error": 1.2208678512592996e-07,
+      "detail": {
+        "verts": [
+          6,
+          6
+        ],
+        "faces": [
+          1,
+          1
+        ],
+        "v_err": 1.1920928966180355e-08,
+        "area_err": 1.2208678512592996e-07,
+        "vol": [
+          0.0,
+          0.0
+        ],
+        "vol_err": 0.0,
+        "wt": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "bmesh.gf_rails_bary",
+      "status": "PASS",
+      "max_abs_error": 1.1785939690867053e-07,
+      "detail": {
+        "verts": [
+          9,
+          9
+        ],
+        "faces": [
+          4,
+          4
+        ],
+        "v_err": 5.453416118683663e-08,
+        "area_err": 1.1785939690867053e-07,
+        "vol": [
+          0.596281,
+          -0.604117
+        ],
+        "vol_err": 0.0,
+        "wt": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "bmesh.gf_rails_simple",
+      "status": "PASS",
+      "max_abs_error": 4.608937054229045e-08,
+      "detail": {
+        "verts": [
+          9,
+          9
+        ],
+        "faces": [
+          4,
+          4
+        ],
+        "v_err": 2.384185793236071e-08,
+        "area_err": 4.608937054229045e-08,
+        "vol": [
+          0.3,
+          -0.3
+        ],
+        "vol_err": 0.0,
+        "wt": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "bmesh.gf_closed_span_off",
+      "status": "PASS",
+      "max_abs_error": 3.65895171938746e-08,
+      "detail": {
+        "verts": [
+          9,
+          9
+        ],
+        "faces": [
+          4,
+          4
+        ],
+        "v_err": 2.384185793236071e-08,
+        "area_err": 3.65895171938746e-08,
+        "vol": [
+          -0.333333,
+          0.466667
+        ],
+        "vol_err": 0.0,
+        "wt": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "bmesh.extrude_region_side_mat_smooth",
+      "status": "PASS",
+      "max_abs_error": 3.552713678800501e-15,
+      "detail": {
+        "top_mat_faces": [
+          1,
+          1
+        ],
+        "side_inherit_ok": true,
+        "face_mats": [
+          0,
+          9,
+          2,
+          3,
+          4,
+          5,
+          2,
+          4,
+          3,
+          5
+        ],
+        "face_smooth": [
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          false,
+          true,
+          true
+        ],
+        "v_err": 0.0,
+        "vol_err": 3.552713678800501e-15
+      }
+    }
+  ]
+}

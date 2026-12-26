@@ -1,0 +1,186 @@
+{
+  "wave": 235,
+  "blender_version": "5.2.2 LTS",
+  "blender_commit": "d13f752e3b9c4f8c261cda552b1021f8bcc0382c",
+  "blender_sky_enums": [
+    "SINGLE_SCATTERING",
+    "MULTIPLE_SCATTERING",
+    "PREETHAM",
+    "HOSEK_WILKIE"
+  ],
+  "total": 10,
+  "passed": 10,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "ms_zenith",
+      "aether": [
+        0.682133317,
+        1.490167975,
+        3.28459549
+      ],
+      "blender": [
+        0.6821296215057373,
+        1.490166187286377,
+        3.2845935821533203
+      ],
+      "max_abs": 3.6954942627120957e-06,
+      "max_rel": 5.417583617838847e-06,
+      "tolerance": "abs<=1e-4 or rel<=2e-3 (OpenEXR f32 reference)",
+      "pass": true
+    },
+    {
+      "name": "ms_horizon",
+      "aether": [
+        5.487570286,
+        8.635835648,
+        11.555971146
+      ],
+      "blender": [
+        5.487548351287842,
+        8.635825157165527,
+        11.555967330932617
+      ],
+      "max_abs": 2.193471215861109e-05,
+      "max_rel": 3.997178840977931e-06,
+      "tolerance": "abs<=1e-4 or rel<=2e-3 (OpenEXR f32 reference)",
+      "pass": true
+    },
+    {
+      "name": "ms_near_sun",
+      "aether": [
+        6.695067883,
+        9.216716766,
+        13.476766586
+      ],
+      "blender": [
+        6.695051670074463,
+        9.216707229614258,
+        13.476761817932129
+      ],
+      "max_abs": 1.621292553721787e-05,
+      "max_rel": 2.4216281421226953e-06,
+      "tolerance": "abs<=1e-4 or rel<=2e-3 (OpenEXR f32 reference)",
+      "pass": true
+    },
+    {
+      "name": "ms_below_horizon",
+      "aether": [
+        1.256571531,
+        2.143700123,
+        3.76443243
+      ],
+      "blender": [
+        1.2565670013427734,
+        2.14369797706604,
+        3.7644309997558594
+      ],
+      "max_abs": 4.52965722663734e-06,
+      "max_rel": 3.6047876649609033e-06,
+      "tolerance": "abs<=1e-4 or rel<=2e-3 (OpenEXR f32 reference)",
+      "pass": true
+    },
+    {
+      "name": "ms_sun_disc",
+      "aether": [
+        262919.3125,
+        214952.125,
+        155010.734375
+      ],
+      "blender": [
+        262919.28125,
+        214952.375,
+        155011.21875
+      ],
+      "max_abs": 0.484375,
+      "max_rel": 3.1247738318940223e-06,
+      "tolerance": "abs<=1e-4 or rel<=2e-3 (OpenEXR f32 reference)",
+      "pass": true
+    },
+    {
+      "name": "ms_high_alt_sunset",
+      "aether": [
+        0.594382524,
+        1.823769331,
+        5.514271259
+      ],
+      "blender": [
+        0.5943772792816162,
+        1.8237664699554443,
+        5.5142693519592285
+      ],
+      "max_abs": 5.244718383812241e-06,
+      "max_rel": 8.823887733648197e-06,
+      "tolerance": "abs<=1e-4 or rel<=2e-3 (OpenEXR f32 reference)",
+      "pass": true
+    },
+    {
+      "name": "ss_zenith",
+      "aether": [
+        0.625296891,
+        1.007500887,
+        1.814236879
+      ],
+      "blender": [
+        0.6252948641777039,
+        1.0074998140335083,
+        1.8142365217208862
+      ],
+      "max_abs": 2.0268222961083993e-06,
+      "max_rel": 3.241386443776056e-06,
+      "tolerance": "abs<=1e-4 or rel<=2e-3 (OpenEXR f32 reference)",
+      "pass": true
+    },
+    {
+      "name": "ss_horizon",
+      "aether": [
+        4.704317093,
+        5.979590416,
+        6.447707176
+      ],
+      "blender": [
+        4.704306125640869,
+        5.97958517074585,
+        6.447707176208496
+      ],
+      "max_abs": 1.0967359131086596e-05,
+      "max_rel": 2.331344695301373e-06,
+      "tolerance": "abs<=1e-4 or rel<=2e-3 (OpenEXR f32 reference)",
+      "pass": true
+    },
+    {
+      "name": "ss_below_horizon",
+      "aether": [
+        1.074013948,
+        0.811439753,
+        0.467836887
+      ],
+      "blender": [
+        1.0740129947662354,
+        0.8114391565322876,
+        0.46783700585365295
+      ],
+      "max_abs": 9.53233764589001e-07,
+      "max_rel": 8.875439768738342e-07,
+      "tolerance": "abs<=1e-4 or rel<=2e-3 (OpenEXR f32 reference)",
+      "pass": true
+    },
+    {
+      "name": "ss_sun_disc",
+      "aether": [
+        120609.109375,
+        99972.0390625,
+        79686.5625
+      ],
+      "blender": [
+        120608.984375,
+        99971.984375,
+        79686.640625
+      ],
+      "max_abs": 0.125,
+      "max_rel": 1.0364070359082651e-06,
+      "tolerance": "abs<=1e-4 or rel<=2e-3 (OpenEXR f32 reference)",
+      "pass": true
+    }
+  ]
+}

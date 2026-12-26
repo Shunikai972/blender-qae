@@ -1,0 +1,626 @@
+{
+  "wave": "W289",
+  "blender_version": "5.2.2 LTS",
+  "expected_blender_hash": "d13f752e3b9c",
+  "bin_dir": "REPO_ROOT\\target\\sub_w289\\debug\\examples",
+  "scene110_exe_sha256": "52f6dce12d99e7c27f47c432b549f48e9cb4737324e62fe3da740b592d77f63a",
+  "scene_ext110_rs_sha256": "70f5f6e59636bc38e733241a7b5ed2551ad1e203fdca150ea5daea509be8bd41",
+  "raw_bhead_audit": {
+    "block_count": 117,
+    "unique_nonzero_old_ptrs": 116,
+    "global_duplicates": [],
+    "per_id_data_duplicates": [],
+    "passed": true
+  },
+  "variants": [
+    {
+      "name": "ext110_raw.blend",
+      "compressed": false,
+      "original_sha256": "1288e873017882736f11fb84e17775894b7abde8cf032be412c627c8f8066ba6",
+      "resaved1_sha256": "1b2f5c71b19e5b9bf28f222fe39fa01528e4b85a73b7facffec8376bd8177696",
+      "resaved2_sha256": "9bc07cbff4240e182f3cb271e26d871047fe4df5ed85764b83d4731d1f74a5b4",
+      "resaved_ui_sha256": "3417e8dea345cd32131ca34d1da0b73c92c15a9bd0fbce982b6956eb62f8e975",
+      "rust_reread_exit_code": 0,
+      "rust_reread_passed": true,
+      "phases": [
+        {
+          "phase": "original_ext110_raw.blend",
+          "exit_code": 0,
+          "duplicate_old_address_warnings": 0,
+          "empty_scene_warnings": 1,
+          "max_abs_error": 0.0,
+          "errors": [],
+          "passed": true,
+          "data": {
+            "version": [
+              5,
+              2,
+              2
+            ],
+            "build_hash": "d13f752e3b9c",
+            "frames": [
+              {
+                "frame": 1,
+                "src_x": 2.25,
+                "src_location_x": 2.25,
+                "driven_z": 2.25,
+                "driven_location_z": 2.25,
+                "driven_matrix_z": 2.25
+              },
+              {
+                "frame": 25,
+                "src_x": 4.0,
+                "src_location_x": 4.0,
+                "driven_z": 4.0,
+                "driven_location_z": 4.0,
+                "driven_matrix_z": 4.0
+              }
+            ],
+            "driver_type": "SUM",
+            "driver_valid": true,
+            "variables": [
+              {
+                "type": "TRANSFORMS",
+                "targets": [
+                  {
+                    "id": "DriverSrc",
+                    "transform_type": "LOC_X"
+                  }
+                ]
+              }
+            ],
+            "modifier_type": "NODES",
+            "node_group_type": "GeometryNodeTree",
+            "nodes": [
+              "NodeGroupInput",
+              "GeometryNodeTransform",
+              "NodeGroupOutput"
+            ],
+            "links": [
+              {
+                "from_node": "NodeGroupInput",
+                "from_socket": "Geometry",
+                "to_node": "GeometryNodeTransform",
+                "to_socket": "Geometry"
+              },
+              {
+                "from_node": "GeometryNodeTransform",
+                "from_socket": "Geometry",
+                "to_node": "NodeGroupOutput",
+                "to_socket": "Geometry"
+              }
+            ],
+            "geo_vertices": 8,
+            "geo_z_min": 1.0,
+            "geo_z_max": 2.0,
+            "interface": [
+              {
+                "name": "Geometry",
+                "identifier": "Socket_0",
+                "in_out": "INPUT",
+                "description": "",
+                "default_attribute_name": "",
+                "socket_type": "NodeSocketGeometry"
+              },
+              {
+                "name": "Geometry",
+                "identifier": "Socket_1",
+                "in_out": "OUTPUT",
+                "description": "",
+                "default_attribute_name": "",
+                "socket_type": "NodeSocketGeometry"
+              }
+            ],
+            "save_result": [
+              "FINISHED"
+            ]
+          },
+          "stdout_tail": "DES\",\"node_group_type\":\"GeometryNodeTree\",\"nodes\":[\"NodeGroupInput\",\"GeometryNodeTransform\",\"NodeGroupOutput\"],\"links\":[{\"from_node\":\"NodeGroupInput\",\"from_socket\":\"Geometry\",\"to_node\":\"GeometryNodeTransform\",\"to_socket\":\"Geometry\"},{\"from_node\":\"GeometryNodeTransform\",\"from_socket\":\"Geometry\",\"to_node\":\"NodeGroupOutput\",\"to_socket\":\"Geometry\"}],\"geo_vertices\":8,\"geo_z_min\":1.0,\"geo_z_max\":2.0,\"interface\":[{\"name\":\"Geometry\",\"identifier\":\"Socket_0\",\"in_out\":\"INPUT\",\"description\":\"\",\"default_attribute_name\":\"\",\"socket_type\":\"NodeSocketGeometry\"},{\"name\":\"Geometry\",\"identifier\":\"Socket_1\",\"in_out\":\"OUTPUT\",\"description\":\"\",\"default_attribute_name\":\"\",\"socket_type\":\"NodeSocketGeometry\"}],\"save_result\":[\"FINISHED\"]}\nBlender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)\n\nBlender quit\n",
+          "stderr_tail": ""
+        },
+        {
+          "phase": "resaved_ext110_raw.blend",
+          "exit_code": 0,
+          "duplicate_old_address_warnings": 0,
+          "empty_scene_warnings": 0,
+          "max_abs_error": 0.0,
+          "errors": [],
+          "passed": true,
+          "data": {
+            "version": [
+              5,
+              2,
+              2
+            ],
+            "build_hash": "d13f752e3b9c",
+            "frames": [
+              {
+                "frame": 1,
+                "src_x": 2.25,
+                "src_location_x": 2.25,
+                "driven_z": 2.25,
+                "driven_location_z": 2.25,
+                "driven_matrix_z": 2.25
+              },
+              {
+                "frame": 25,
+                "src_x": 4.0,
+                "src_location_x": 4.0,
+                "driven_z": 4.0,
+                "driven_location_z": 4.0,
+                "driven_matrix_z": 4.0
+              }
+            ],
+            "driver_type": "SUM",
+            "driver_valid": true,
+            "variables": [
+              {
+                "type": "TRANSFORMS",
+                "targets": [
+                  {
+                    "id": "DriverSrc",
+                    "transform_type": "LOC_X"
+                  }
+                ]
+              }
+            ],
+            "modifier_type": "NODES",
+            "node_group_type": "GeometryNodeTree",
+            "nodes": [
+              "NodeGroupInput",
+              "GeometryNodeTransform",
+              "NodeGroupOutput"
+            ],
+            "links": [
+              {
+                "from_node": "NodeGroupInput",
+                "from_socket": "Geometry",
+                "to_node": "GeometryNodeTransform",
+                "to_socket": "Geometry"
+              },
+              {
+                "from_node": "GeometryNodeTransform",
+                "from_socket": "Geometry",
+                "to_node": "NodeGroupOutput",
+                "to_socket": "Geometry"
+              }
+            ],
+            "geo_vertices": 8,
+            "geo_z_min": 1.0,
+            "geo_z_max": 2.0,
+            "interface": [
+              {
+                "name": "Geometry",
+                "identifier": "Socket_0",
+                "in_out": "INPUT",
+                "description": "",
+                "default_attribute_name": "",
+                "socket_type": "NodeSocketGeometry"
+              },
+              {
+                "name": "Geometry",
+                "identifier": "Socket_1",
+                "in_out": "OUTPUT",
+                "description": "",
+                "default_attribute_name": "",
+                "socket_type": "NodeSocketGeometry"
+              }
+            ],
+            "save_result": [
+              "FINISHED"
+            ]
+          },
+          "stdout_tail": "DES\",\"node_group_type\":\"GeometryNodeTree\",\"nodes\":[\"NodeGroupInput\",\"GeometryNodeTransform\",\"NodeGroupOutput\"],\"links\":[{\"from_node\":\"NodeGroupInput\",\"from_socket\":\"Geometry\",\"to_node\":\"GeometryNodeTransform\",\"to_socket\":\"Geometry\"},{\"from_node\":\"GeometryNodeTransform\",\"from_socket\":\"Geometry\",\"to_node\":\"NodeGroupOutput\",\"to_socket\":\"Geometry\"}],\"geo_vertices\":8,\"geo_z_min\":1.0,\"geo_z_max\":2.0,\"interface\":[{\"name\":\"Geometry\",\"identifier\":\"Socket_0\",\"in_out\":\"INPUT\",\"description\":\"\",\"default_attribute_name\":\"\",\"socket_type\":\"NodeSocketGeometry\"},{\"name\":\"Geometry\",\"identifier\":\"Socket_1\",\"in_out\":\"OUTPUT\",\"description\":\"\",\"default_attribute_name\":\"\",\"socket_type\":\"NodeSocketGeometry\"}],\"save_result\":[\"FINISHED\"]}\nBlender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)\n\nBlender quit\n",
+          "stderr_tail": ""
+        },
+        {
+          "phase": "original_load_ui_ext110_raw.blend",
+          "exit_code": 0,
+          "duplicate_old_address_warnings": 0,
+          "empty_scene_warnings": 1,
+          "max_abs_error": 0.0,
+          "errors": [],
+          "passed": true,
+          "data": {
+            "version": [
+              5,
+              2,
+              2
+            ],
+            "build_hash": "d13f752e3b9c",
+            "frames": [
+              {
+                "frame": 1,
+                "src_x": 2.25,
+                "src_location_x": 2.25,
+                "driven_z": 2.25,
+                "driven_location_z": 2.25,
+                "driven_matrix_z": 2.25
+              },
+              {
+                "frame": 25,
+                "src_x": 4.0,
+                "src_location_x": 4.0,
+                "driven_z": 4.0,
+                "driven_location_z": 4.0,
+                "driven_matrix_z": 4.0
+              }
+            ],
+            "driver_type": "SUM",
+            "driver_valid": true,
+            "variables": [
+              {
+                "type": "TRANSFORMS",
+                "targets": [
+                  {
+                    "id": "DriverSrc",
+                    "transform_type": "LOC_X"
+                  }
+                ]
+              }
+            ],
+            "modifier_type": "NODES",
+            "node_group_type": "GeometryNodeTree",
+            "nodes": [
+              "NodeGroupInput",
+              "GeometryNodeTransform",
+              "NodeGroupOutput"
+            ],
+            "links": [
+              {
+                "from_node": "NodeGroupInput",
+                "from_socket": "Geometry",
+                "to_node": "GeometryNodeTransform",
+                "to_socket": "Geometry"
+              },
+              {
+                "from_node": "GeometryNodeTransform",
+                "from_socket": "Geometry",
+                "to_node": "NodeGroupOutput",
+                "to_socket": "Geometry"
+              }
+            ],
+            "geo_vertices": 8,
+            "geo_z_min": 1.0,
+            "geo_z_max": 2.0,
+            "interface": [
+              {
+                "name": "Geometry",
+                "identifier": "Socket_0",
+                "in_out": "INPUT",
+                "description": "",
+                "default_attribute_name": "",
+                "socket_type": "NodeSocketGeometry"
+              },
+              {
+                "name": "Geometry",
+                "identifier": "Socket_1",
+                "in_out": "OUTPUT",
+                "description": "",
+                "default_attribute_name": "",
+                "socket_type": "NodeSocketGeometry"
+              }
+            ],
+            "save_result": [
+              "FINISHED"
+            ]
+          },
+          "stdout_tail": "DES\",\"node_group_type\":\"GeometryNodeTree\",\"nodes\":[\"NodeGroupInput\",\"GeometryNodeTransform\",\"NodeGroupOutput\"],\"links\":[{\"from_node\":\"NodeGroupInput\",\"from_socket\":\"Geometry\",\"to_node\":\"GeometryNodeTransform\",\"to_socket\":\"Geometry\"},{\"from_node\":\"GeometryNodeTransform\",\"from_socket\":\"Geometry\",\"to_node\":\"NodeGroupOutput\",\"to_socket\":\"Geometry\"}],\"geo_vertices\":8,\"geo_z_min\":1.0,\"geo_z_max\":2.0,\"interface\":[{\"name\":\"Geometry\",\"identifier\":\"Socket_0\",\"in_out\":\"INPUT\",\"description\":\"\",\"default_attribute_name\":\"\",\"socket_type\":\"NodeSocketGeometry\"},{\"name\":\"Geometry\",\"identifier\":\"Socket_1\",\"in_out\":\"OUTPUT\",\"description\":\"\",\"default_attribute_name\":\"\",\"socket_type\":\"NodeSocketGeometry\"}],\"save_result\":[\"FINISHED\"]}\nBlender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)\n\nBlender quit\n",
+          "stderr_tail": ""
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "ext110_zstd.blend",
+      "compressed": true,
+      "original_sha256": "87764b195875024d0f06fd2f89f3d1cf7b41fed576093b3fcb613e5d60389a06",
+      "resaved1_sha256": "92ca7039dae2f35c73c64295c9bc96e664751b73a0e97096e674782e0891c315",
+      "resaved2_sha256": "7025cd8e27a4f0f69764e2df496a12b0dc8a3a5e65d71530e8900ee2e43ab03c",
+      "resaved_ui_sha256": "8408194aa23b4eee554f4c78f329295e2f2b4b9d222d2e23f4836d6e177f53f0",
+      "rust_reread_exit_code": 0,
+      "rust_reread_passed": true,
+      "phases": [
+        {
+          "phase": "original_ext110_zstd.blend",
+          "exit_code": 0,
+          "duplicate_old_address_warnings": 0,
+          "empty_scene_warnings": 1,
+          "max_abs_error": 0.0,
+          "errors": [],
+          "passed": true,
+          "data": {
+            "version": [
+              5,
+              2,
+              2
+            ],
+            "build_hash": "d13f752e3b9c",
+            "frames": [
+              {
+                "frame": 1,
+                "src_x": 2.25,
+                "src_location_x": 2.25,
+                "driven_z": 2.25,
+                "driven_location_z": 2.25,
+                "driven_matrix_z": 2.25
+              },
+              {
+                "frame": 25,
+                "src_x": 4.0,
+                "src_location_x": 4.0,
+                "driven_z": 4.0,
+                "driven_location_z": 4.0,
+                "driven_matrix_z": 4.0
+              }
+            ],
+            "driver_type": "SUM",
+            "driver_valid": true,
+            "variables": [
+              {
+                "type": "TRANSFORMS",
+                "targets": [
+                  {
+                    "id": "DriverSrc",
+                    "transform_type": "LOC_X"
+                  }
+                ]
+              }
+            ],
+            "modifier_type": "NODES",
+            "node_group_type": "GeometryNodeTree",
+            "nodes": [
+              "NodeGroupInput",
+              "GeometryNodeTransform",
+              "NodeGroupOutput"
+            ],
+            "links": [
+              {
+                "from_node": "NodeGroupInput",
+                "from_socket": "Geometry",
+                "to_node": "GeometryNodeTransform",
+                "to_socket": "Geometry"
+              },
+              {
+                "from_node": "GeometryNodeTransform",
+                "from_socket": "Geometry",
+                "to_node": "NodeGroupOutput",
+                "to_socket": "Geometry"
+              }
+            ],
+            "geo_vertices": 8,
+            "geo_z_min": 1.0,
+            "geo_z_max": 2.0,
+            "interface": [
+              {
+                "name": "Geometry",
+                "identifier": "Socket_0",
+                "in_out": "INPUT",
+                "description": "",
+                "default_attribute_name": "",
+                "socket_type": "NodeSocketGeometry"
+              },
+              {
+                "name": "Geometry",
+                "identifier": "Socket_1",
+                "in_out": "OUTPUT",
+                "description": "",
+                "default_attribute_name": "",
+                "socket_type": "NodeSocketGeometry"
+              }
+            ],
+            "save_result": [
+              "FINISHED"
+            ]
+          },
+          "stdout_tail": "DES\",\"node_group_type\":\"GeometryNodeTree\",\"nodes\":[\"NodeGroupInput\",\"GeometryNodeTransform\",\"NodeGroupOutput\"],\"links\":[{\"from_node\":\"NodeGroupInput\",\"from_socket\":\"Geometry\",\"to_node\":\"GeometryNodeTransform\",\"to_socket\":\"Geometry\"},{\"from_node\":\"GeometryNodeTransform\",\"from_socket\":\"Geometry\",\"to_node\":\"NodeGroupOutput\",\"to_socket\":\"Geometry\"}],\"geo_vertices\":8,\"geo_z_min\":1.0,\"geo_z_max\":2.0,\"interface\":[{\"name\":\"Geometry\",\"identifier\":\"Socket_0\",\"in_out\":\"INPUT\",\"description\":\"\",\"default_attribute_name\":\"\",\"socket_type\":\"NodeSocketGeometry\"},{\"name\":\"Geometry\",\"identifier\":\"Socket_1\",\"in_out\":\"OUTPUT\",\"description\":\"\",\"default_attribute_name\":\"\",\"socket_type\":\"NodeSocketGeometry\"}],\"save_result\":[\"FINISHED\"]}\nBlender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)\n\nBlender quit\n",
+          "stderr_tail": ""
+        },
+        {
+          "phase": "resaved_ext110_zstd.blend",
+          "exit_code": 0,
+          "duplicate_old_address_warnings": 0,
+          "empty_scene_warnings": 0,
+          "max_abs_error": 0.0,
+          "errors": [],
+          "passed": true,
+          "data": {
+            "version": [
+              5,
+              2,
+              2
+            ],
+            "build_hash": "d13f752e3b9c",
+            "frames": [
+              {
+                "frame": 1,
+                "src_x": 2.25,
+                "src_location_x": 2.25,
+                "driven_z": 2.25,
+                "driven_location_z": 2.25,
+                "driven_matrix_z": 2.25
+              },
+              {
+                "frame": 25,
+                "src_x": 4.0,
+                "src_location_x": 4.0,
+                "driven_z": 4.0,
+                "driven_location_z": 4.0,
+                "driven_matrix_z": 4.0
+              }
+            ],
+            "driver_type": "SUM",
+            "driver_valid": true,
+            "variables": [
+              {
+                "type": "TRANSFORMS",
+                "targets": [
+                  {
+                    "id": "DriverSrc",
+                    "transform_type": "LOC_X"
+                  }
+                ]
+              }
+            ],
+            "modifier_type": "NODES",
+            "node_group_type": "GeometryNodeTree",
+            "nodes": [
+              "NodeGroupInput",
+              "GeometryNodeTransform",
+              "NodeGroupOutput"
+            ],
+            "links": [
+              {
+                "from_node": "NodeGroupInput",
+                "from_socket": "Geometry",
+                "to_node": "GeometryNodeTransform",
+                "to_socket": "Geometry"
+              },
+              {
+                "from_node": "GeometryNodeTransform",
+                "from_socket": "Geometry",
+                "to_node": "NodeGroupOutput",
+                "to_socket": "Geometry"
+              }
+            ],
+            "geo_vertices": 8,
+            "geo_z_min": 1.0,
+            "geo_z_max": 2.0,
+            "interface": [
+              {
+                "name": "Geometry",
+                "identifier": "Socket_0",
+                "in_out": "INPUT",
+                "description": "",
+                "default_attribute_name": "",
+                "socket_type": "NodeSocketGeometry"
+              },
+              {
+                "name": "Geometry",
+                "identifier": "Socket_1",
+                "in_out": "OUTPUT",
+                "description": "",
+                "default_attribute_name": "",
+                "socket_type": "NodeSocketGeometry"
+              }
+            ],
+            "save_result": [
+              "FINISHED"
+            ]
+          },
+          "stdout_tail": "DES\",\"node_group_type\":\"GeometryNodeTree\",\"nodes\":[\"NodeGroupInput\",\"GeometryNodeTransform\",\"NodeGroupOutput\"],\"links\":[{\"from_node\":\"NodeGroupInput\",\"from_socket\":\"Geometry\",\"to_node\":\"GeometryNodeTransform\",\"to_socket\":\"Geometry\"},{\"from_node\":\"GeometryNodeTransform\",\"from_socket\":\"Geometry\",\"to_node\":\"NodeGroupOutput\",\"to_socket\":\"Geometry\"}],\"geo_vertices\":8,\"geo_z_min\":1.0,\"geo_z_max\":2.0,\"interface\":[{\"name\":\"Geometry\",\"identifier\":\"Socket_0\",\"in_out\":\"INPUT\",\"description\":\"\",\"default_attribute_name\":\"\",\"socket_type\":\"NodeSocketGeometry\"},{\"name\":\"Geometry\",\"identifier\":\"Socket_1\",\"in_out\":\"OUTPUT\",\"description\":\"\",\"default_attribute_name\":\"\",\"socket_type\":\"NodeSocketGeometry\"}],\"save_result\":[\"FINISHED\"]}\nBlender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)\n\nBlender quit\n",
+          "stderr_tail": ""
+        },
+        {
+          "phase": "original_load_ui_ext110_zstd.blend",
+          "exit_code": 0,
+          "duplicate_old_address_warnings": 0,
+          "empty_scene_warnings": 1,
+          "max_abs_error": 0.0,
+          "errors": [],
+          "passed": true,
+          "data": {
+            "version": [
+              5,
+              2,
+              2
+            ],
+            "build_hash": "d13f752e3b9c",
+            "frames": [
+              {
+                "frame": 1,
+                "src_x": 2.25,
+                "src_location_x": 2.25,
+                "driven_z": 2.25,
+                "driven_location_z": 2.25,
+                "driven_matrix_z": 2.25
+              },
+              {
+                "frame": 25,
+                "src_x": 4.0,
+                "src_location_x": 4.0,
+                "driven_z": 4.0,
+                "driven_location_z": 4.0,
+                "driven_matrix_z": 4.0
+              }
+            ],
+            "driver_type": "SUM",
+            "driver_valid": true,
+            "variables": [
+              {
+                "type": "TRANSFORMS",
+                "targets": [
+                  {
+                    "id": "DriverSrc",
+                    "transform_type": "LOC_X"
+                  }
+                ]
+              }
+            ],
+            "modifier_type": "NODES",
+            "node_group_type": "GeometryNodeTree",
+            "nodes": [
+              "NodeGroupInput",
+              "GeometryNodeTransform",
+              "NodeGroupOutput"
+            ],
+            "links": [
+              {
+                "from_node": "NodeGroupInput",
+                "from_socket": "Geometry",
+                "to_node": "GeometryNodeTransform",
+                "to_socket": "Geometry"
+              },
+              {
+                "from_node": "GeometryNodeTransform",
+                "from_socket": "Geometry",
+                "to_node": "NodeGroupOutput",
+                "to_socket": "Geometry"
+              }
+            ],
+            "geo_vertices": 8,
+            "geo_z_min": 1.0,
+            "geo_z_max": 2.0,
+            "interface": [
+              {
+                "name": "Geometry",
+                "identifier": "Socket_0",
+                "in_out": "INPUT",
+                "description": "",
+                "default_attribute_name": "",
+                "socket_type": "NodeSocketGeometry"
+              },
+              {
+                "name": "Geometry",
+                "identifier": "Socket_1",
+                "in_out": "OUTPUT",
+                "description": "",
+                "default_attribute_name": "",
+                "socket_type": "NodeSocketGeometry"
+              }
+            ],
+            "save_result": [
+              "FINISHED"
+            ]
+          },
+          "stdout_tail": "DES\",\"node_group_type\":\"GeometryNodeTree\",\"nodes\":[\"NodeGroupInput\",\"GeometryNodeTransform\",\"NodeGroupOutput\"],\"links\":[{\"from_node\":\"NodeGroupInput\",\"from_socket\":\"Geometry\",\"to_node\":\"GeometryNodeTransform\",\"to_socket\":\"Geometry\"},{\"from_node\":\"GeometryNodeTransform\",\"from_socket\":\"Geometry\",\"to_node\":\"NodeGroupOutput\",\"to_socket\":\"Geometry\"}],\"geo_vertices\":8,\"geo_z_min\":1.0,\"geo_z_max\":2.0,\"interface\":[{\"name\":\"Geometry\",\"identifier\":\"Socket_0\",\"in_out\":\"INPUT\",\"description\":\"\",\"default_attribute_name\":\"\",\"socket_type\":\"NodeSocketGeometry\"},{\"name\":\"Geometry\",\"identifier\":\"Socket_1\",\"in_out\":\"OUTPUT\",\"description\":\"\",\"default_attribute_name\":\"\",\"socket_type\":\"NodeSocketGeometry\"}],\"save_result\":[\"FINISHED\"]}\nBlender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)\n\nBlender quit\n",
+          "stderr_tail": ""
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "codex_full_advanced_non_regression": {
+    "exit_code": 0,
+    "stdout": "ok\nok\n00:02.625  blend            | Read blend: \"REPO_ROOT\\tests\\codex_full_advanced_lmurxy7l\\ext101_raw.blend\"\nWarning: Library file, loading empty scene\nInfo: Saved as \"ext101_raw_back.blend\"\nBlender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)\n\nBlender quit\n00:02.579  blend            | Read blend: \"REPO_ROOT\\tests\\codex_full_advanced_lmurxy7l\\ext101_raw_back.blend\"\nBlender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)\n\nBlender quit\n00:02.891  blend            | Read blend: \"REPO_ROOT\\tests\\codex_full_advanced_lmurxy7l\\ext101_zstd.blend\"\nWarning: Library file, loading empty scene\nInfo: Saved as \"ext101_zstd_back.blend\"\nBlender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)\n\nBlender quit\n00:02.687  blend            | Read blend: \"REPO_ROOT\\tests\\codex_full_advanced_lmurxy7l\\ext101_zstd_back.blend\"\nBlender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)\n\nBlender quit\n00:02.172  blend            | Read blend: \"REPO_ROOT\\tests\\codex_full_advanced_lmurxy7l\\gp116_raw.blend\"\nWarning: Library file, loading empty scene\nInfo: Saved as \"gp116_raw_back.blend\"\nBlender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)\n\nBlender quit\n00:02.000  blend            | Read blend: \"REPO_ROOT\\tests\\codex_full_advanced_lmurxy7l\\gp116_raw_back.blend\"\nBlender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)\n\nBlender quit\n00:01.969  blend            | Read blend: \"REPO_ROOT\\tests\\codex_full_advanced_lmurxy7l\\gp116_zstd.blend\"\nWarning: Library file, loading empty scene\nInfo: Saved as \"gp116_zstd_back.blend\"\nBlender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)\n\nBlender quit\n00:01.938  blend            | Read blend: \"REPO_ROOT\\tests\\codex_full_advanced_lmurxy7l\\gp116_zstd_back.blend\"\nBlender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)\n\nBlender quit\nok\nok\n44/44 exact",
+    "case_count": 44,
+    "failures": 0,
+    "writer_binary_sha256": {
+      "scene101": "9695e91c32b3a6c6f57155893f4aacd5431c331ad16c9369c2fb4f4ed4255bcf",
+      "scene116": "af429bf1b338d6ecd5b0cb994c609e587c75a2c786c68a834681edeef4174fb1"
+    },
+    "passed": true
+  },
+  "passed": true,
+  "temp_removed": true
+}

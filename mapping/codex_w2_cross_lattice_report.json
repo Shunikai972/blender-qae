@@ -9886,10 +9886,17 @@
     "actual": true
   },
   "hashes": {
+    "crates/aether_scene/src/frame.rs": "672c5676aa073c383ee4320632c5abb3ed529f86850f4c1bea6ea4be0cc042de",
+    "crates/aether_scene/examples/codex_w2_cross_lattice.rs": "c6673c6d7397741bdea0ea742257da2cbf0c05f4e3d2dcb4f8c2d8e4983db1ef",
+    "tests/differential/verify_codex_w2_core_cross_lattice.py": "bf7cc4e36a73d433684214c23687ae1af868fe7bb7ef08da5590658f39260167",
+    "target/codex_w2_core/debug/examples/codex_w2_cross_lattice.exe": "efd079d835e3d7ec9efd1eac993a58292c3009b2af587d346f928a6a6f6596e2"
+  },
+  "native_invariants": "actual compiled example assertions: same-source clean independent world Arc identity across owner movement/control edits, local dirty Arc changes, unchanged source vertices, repeated same frame no-dirty, bad binding/active shape key/duplicate group index error rolls back source and local committed snapshots",
+  "prior_verified_hashes": {
     "crates/aether_scene/src/frame.rs": "0aef3428658ca5acd927a3bfba18fe0461febfac4ae084f59880ac5b10c046ed",
     "crates/aether_scene/examples/codex_w2_cross_lattice.rs": "c6673c6d7397741bdea0ea742257da2cbf0c05f4e3d2dcb4f8c2d8e4983db1ef",
     "tests/differential/verify_codex_w2_core_cross_lattice.py": "bf7cc4e36a73d433684214c23687ae1af868fe7bb7ef08da5590658f39260167",
     "target/codex_w2_core/debug/examples/codex_w2_cross_lattice.exe": "b23b5fa6f828241a5d0b4ee78ab4e30b95b8106c4290c5d666c01bef59d4a5f0"
   },
-  "native_invariants": "actual compiled example assertions: same-source clean independent world Arc identity across owner movement/control edits, local dirty Arc changes, unchanged source vertices, repeated same frame no-dirty, bad binding/active shape key/duplicate group index error rolls back source and local committed snapshots"
+  "R10_replay_note": "Fresh example on canonical constraint source; prior fixture arrays/status exactly unchanged. No new independent comparison count."
 }

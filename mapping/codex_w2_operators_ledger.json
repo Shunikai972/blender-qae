@@ -152,14 +152,14 @@
       "certainty": "Actual Blender operator and native MCP setup/selection/versioning on stable object and genuine typed SlottedAction assignments exact in four cases.",
       "proof": {
         "report": "mapping/codex_w2_slots_mcp_parity_report.json",
-        "report_sha256": "b071f1efb2193ff4108e6c3bf823d46e68a43fb5899434b4bd305ecc564f53db",
+        "report_sha256": "e7647a88dce945519fecc97787e54abacd8af5b4ed65b1a186299dc2ae1cb1a1",
         "case_ids": [
           "separate_empty_destination",
           "existing_preserved",
           "shared_action_distinct_slots",
           "no_hide_curves"
         ],
-        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894",
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0",
         "statuses": [
           "EXACT_MATCH",
           "EXACT_MATCH",
@@ -1130,7 +1130,7 @@
       "certainty": "Pinned actual Blender operator FINISHED and same native MCP metadata/marker identity, bounded silent AVI context; exact cases and atomic native undo/redo, malformed reload and canonical path negative passed.",
       "proof": {
         "report": "mapping/codex_w2_clip_media_parity_report.json",
-        "report_sha256": "25bdc461528a781e62dceb1893aae59c4cc1ce749b5566a4f321abd5fd21d17c",
+        "report_sha256": "7fc7aebfec9365149b05dad01d677ba84969aa8922c49a7c51ef1711ef030211",
         "case_ids": [
           "fresh_open",
           "reopen_existing"
@@ -1139,7 +1139,7 @@
           "EXACT_MATCH",
           "EXACT_MATCH"
         ],
-        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894",
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0",
         "declared_route_verified": true,
         "canonical_path_negative": "PASS (synthetic junction escape outside authorized test workspace)"
       },
@@ -1216,14 +1216,14 @@
       "certainty": "Pinned actual Blender operator FINISHED and same native MCP metadata/marker identity, bounded silent AVI context; exact cases and atomic native undo/redo, malformed reload and canonical path negative passed.",
       "proof": {
         "report": "mapping/codex_w2_clip_media_parity_report.json",
-        "report_sha256": "25bdc461528a781e62dceb1893aae59c4cc1ce749b5566a4f321abd5fd21d17c",
+        "report_sha256": "7fc7aebfec9365149b05dad01d677ba84969aa8922c49a7c51ef1711ef030211",
         "case_ids": [
           "reload_changed_source"
         ],
         "statuses": [
           "EXACT_MATCH"
         ],
-        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894",
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0",
         "declared_route_verified": true,
         "canonical_path_negative": "PASS (synthetic junction escape outside authorized test workspace)"
       },
@@ -1480,14 +1480,14 @@
       "certainty": "Actual Blender and MCP/native fixture exactness; context-limited, not global operator parity.",
       "proof": {
         "report": "mapping/codex_w2_clip_parity_report.json",
-        "report_sha256": "d3c0cb14cdfc77df2da4e9dfad3c4f79b49a13540ba8480539f250157d522bf4",
+        "report_sha256": "9efd17f17c4cba75f51c6777ea989310e8cb30d0b99e21f7f8f41e3c33b5e608",
         "case_ids": [
           "exact_frame_copy",
           "nearest_frame_copy",
           "multiple_selected",
           "no_selected_targets"
         ],
-        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894",
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0",
         "statuses": [
           "EXACT_MATCH",
           "EXACT_MATCH",
@@ -2315,14 +2315,14 @@
       "certainty": "Five actual GP reference/MCP fixtures include four macro cases exact. Bounded one-layer POLY whole-stroke setup via actual native MCP setter.",
       "proof": {
         "report": "mapping/codex_w2_gp_parity_report.json",
-        "report_sha256": "90552a697c7e50a035ad5e1c686d9a4fe9ddadf704487d24c82b628a1f136ff2",
+        "report_sha256": "1891fd1fcfb352f14d11d6e9d23b21636d144353a5e176d56b353f949f6f1f9d",
         "case_ids": [
           "separated",
           "cyclic_material",
           "all",
           "none"
         ],
-        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894",
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0",
         "statuses": [
           "EXACT_MATCH",
           "EXACT_MATCH",
@@ -3148,8 +3148,50 @@
       ],
       "context_required": "loaded authorized/synthetic silent or still file, native decoder/pixel/clip/timeline state, declared color/time/rate",
       "gate": "Compare real media/track mutations and frame/sample state, exact relevant metadata and undo; no protected music retrieval and no external action.",
-      "certainty": "SOURCE_INVENTORY_ONLY: hypothesis until exact upstream poll/exec and reference fixture inspected",
-      "proof": null
+      "certainty": "Standalone PNG editor differential passed. General operator.describe label IMPLEMENTED. Explicit file/editor context remains required.",
+      "proof": null,
+      "scoped_png_R11": {
+        "report": "mapping/codex_w2_r11_image_media_parity_report.json",
+        "report_sha256": "eba199d2b915ac040ecb2470628c078ae61819f23aa86f908d2a82ce3dd6ce49",
+        "native_binary_sha256": "864f00c1877f584a45a28874cda3d2d89c9e105d8851b0de92b7cbe9f319a728",
+        "case_ids": [
+          "multi_open",
+          "multi_reopen",
+          "duplicate_basename",
+          "empty_batch"
+        ],
+        "statuses": [
+          "EXACT_MATCH",
+          "EXACT_MATCH",
+          "EXACT_MATCH",
+          "EXACT_MATCH"
+        ],
+        "declared_route_verified": false
+      },
+      "limits": "Standalone workspace PNG RGB/RGBA8 non-interlaced, session file references, Wave142 canonical pixels. No color-managed rendering, sequences, UDIM, linked users, packing or arbitrary file format claim.",
+      "next_action": "Exercise sequences, UDIM and other formats in a real loaded image editor context.",
+      "scoped_png_postroute": {
+        "report": "mapping/codex_w2_postroute_image_media_parity_report.json",
+        "report_sha256": "44d45e68b233b9e8116882cdf1a3f9ac86ae2e2f94b476d9b9ccacba42e8068f",
+        "case_ids": [
+          "multi_open",
+          "multi_reopen",
+          "duplicate_basename",
+          "empty_batch"
+        ],
+        "statuses": [
+          "EXACT_MATCH",
+          "EXACT_MATCH",
+          "EXACT_MATCH",
+          "EXACT_MATCH"
+        ],
+        "native_binary_sha256": "7009619239629e9f0b095bbc6a14404da3fffca68de9942325f577b164e264e4",
+        "declared_route_verified": true,
+        "description_status": "IMPLEMENTED",
+        "audit": "mapping/codex_w2_postroute_live_operator_audit.json"
+      },
+      "post258_description": "IMPLEMENTED",
+      "post258_limits": "Bounded native PNG or silent AVI route, general UI context unresolved."
     },
     {
       "id": "image.project_apply",
@@ -3208,8 +3250,38 @@
       "rna_parameters": [],
       "context_required": "loaded authorized/synthetic silent or still file, native decoder/pixel/clip/timeline state, declared color/time/rate",
       "gate": "Compare real media/track mutations and frame/sample state, exact relevant metadata and undo; no protected music retrieval and no external action.",
-      "certainty": "SOURCE_INVENTORY_ONLY: hypothesis until exact upstream poll/exec and reference fixture inspected",
-      "proof": null
+      "certainty": "Standalone PNG editor differential passed. General operator.describe label UNSUPPORTED. Explicit file/editor context remains required.",
+      "proof": null,
+      "scoped_png_R11": {
+        "report": "mapping/codex_w2_r11_image_media_parity_report.json",
+        "report_sha256": "eba199d2b915ac040ecb2470628c078ae61819f23aa86f908d2a82ce3dd6ce49",
+        "native_binary_sha256": "864f00c1877f584a45a28874cda3d2d89c9e105d8851b0de92b7cbe9f319a728",
+        "case_ids": [
+          "reload"
+        ],
+        "statuses": [
+          "EXACT_MATCH"
+        ],
+        "declared_route_verified": false
+      },
+      "limits": "Standalone workspace PNG RGB/RGBA8 non-interlaced, session file references, Wave142 canonical pixels. No color-managed rendering, sequences, UDIM, linked users, packing or arbitrary file format claim.",
+      "next_action": "Exercise sequences, UDIM and other formats in a real loaded image editor context.",
+      "scoped_png_postroute": {
+        "report": "mapping/codex_w2_postroute_image_media_parity_report.json",
+        "report_sha256": "44d45e68b233b9e8116882cdf1a3f9ac86ae2e2f94b476d9b9ccacba42e8068f",
+        "case_ids": [
+          "reload"
+        ],
+        "statuses": [
+          "EXACT_MATCH"
+        ],
+        "native_binary_sha256": "7009619239629e9f0b095bbc6a14404da3fffca68de9942325f577b164e264e4",
+        "declared_route_verified": false,
+        "description_status": "UNSUPPORTED",
+        "audit": "mapping/codex_w2_postroute_live_operator_audit.json"
+      },
+      "post258_description": "IMPLEMENTED",
+      "post258_limits": "Bounded native PNG or silent AVI route, general UI context unresolved."
     },
     {
       "id": "image.replace",
@@ -3357,8 +3429,38 @@
       ],
       "context_required": "loaded authorized/synthetic silent or still file, native decoder/pixel/clip/timeline state, declared color/time/rate",
       "gate": "Compare real media/track mutations and frame/sample state, exact relevant metadata and undo; no protected music retrieval and no external action.",
-      "certainty": "SOURCE_INVENTORY_ONLY: hypothesis until exact upstream poll/exec and reference fixture inspected",
-      "proof": null
+      "certainty": "Standalone PNG editor differential passed. General operator.describe label UNSUPPORTED. Explicit file/editor context remains required.",
+      "proof": null,
+      "scoped_png_R11": {
+        "report": "mapping/codex_w2_r11_image_media_parity_report.json",
+        "report_sha256": "eba199d2b915ac040ecb2470628c078ae61819f23aa86f908d2a82ce3dd6ce49",
+        "native_binary_sha256": "864f00c1877f584a45a28874cda3d2d89c9e105d8851b0de92b7cbe9f319a728",
+        "case_ids": [
+          "replace"
+        ],
+        "statuses": [
+          "EXACT_MATCH"
+        ],
+        "declared_route_verified": false
+      },
+      "limits": "Standalone workspace PNG RGB/RGBA8 non-interlaced, session file references, Wave142 canonical pixels. No color-managed rendering, sequences, UDIM, linked users, packing or arbitrary file format claim.",
+      "next_action": "Exercise sequences, UDIM and other formats in a real loaded image editor context.",
+      "scoped_png_postroute": {
+        "report": "mapping/codex_w2_postroute_image_media_parity_report.json",
+        "report_sha256": "44d45e68b233b9e8116882cdf1a3f9ac86ae2e2f94b476d9b9ccacba42e8068f",
+        "case_ids": [
+          "replace"
+        ],
+        "statuses": [
+          "EXACT_MATCH"
+        ],
+        "native_binary_sha256": "7009619239629e9f0b095bbc6a14404da3fffca68de9942325f577b164e264e4",
+        "declared_route_verified": false,
+        "description_status": "UNSUPPORTED",
+        "audit": "mapping/codex_w2_postroute_live_operator_audit.json"
+      },
+      "post258_description": "IMPLEMENTED",
+      "post258_limits": "Bounded native PNG or silent AVI route, general UI context unresolved."
     },
     {
       "id": "image.sample_line",
@@ -4038,11 +4140,11 @@
       "certainty": "One actual Blender move operator on actual typed node, UP/DOWN/boundary FINISHED; native explicit catalog Graph editor typed ordered collection and live moved item link exact.",
       "proof": {
         "report": "mapping/codex_w2_socket_move_parity_report.json",
-        "report_sha256": "40fdd954a9f2dd630f5c70a66a255873d04af747883534208e2f25c5443eca45",
+        "report_sha256": "b8cedde1ddced02566cef2535d33f6c3fcec304236e0e2b6601c29d228bb5bb9",
         "case_ids": [
           "node.closure_input_item_move"
         ],
-        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894",
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0",
         "statuses": [
           "EXACT_MATCH"
         ],
@@ -4080,11 +4182,11 @@
       "certainty": "One actual Blender move operator on actual typed node, UP/DOWN/boundary FINISHED; native explicit catalog Graph editor typed ordered collection and live moved item link exact.",
       "proof": {
         "report": "mapping/codex_w2_socket_move_parity_report.json",
-        "report_sha256": "40fdd954a9f2dd630f5c70a66a255873d04af747883534208e2f25c5443eca45",
+        "report_sha256": "b8cedde1ddced02566cef2535d33f6c3fcec304236e0e2b6601c29d228bb5bb9",
         "case_ids": [
           "node.closure_output_item_move"
         ],
-        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894",
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0",
         "statuses": [
           "EXACT_MATCH"
         ],
@@ -4122,11 +4224,11 @@
       "certainty": "One actual Blender move operator on actual typed node, UP/DOWN/boundary FINISHED; native explicit catalog Graph editor typed ordered collection and live moved item link exact.",
       "proof": {
         "report": "mapping/codex_w2_socket_move_parity_report.json",
-        "report_sha256": "40fdd954a9f2dd630f5c70a66a255873d04af747883534208e2f25c5443eca45",
+        "report_sha256": "b8cedde1ddced02566cef2535d33f6c3fcec304236e0e2b6601c29d228bb5bb9",
         "case_ids": [
           "node.closure_to_list_item_move"
         ],
-        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894",
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0",
         "statuses": [
           "EXACT_MATCH"
         ],
@@ -4191,11 +4293,11 @@
       "certainty": "One actual Blender move operator on actual typed node, UP/DOWN/boundary FINISHED; native explicit catalog Graph editor typed ordered collection and live moved item link exact.",
       "proof": {
         "report": "mapping/codex_w2_socket_move_parity_report.json",
-        "report_sha256": "40fdd954a9f2dd630f5c70a66a255873d04af747883534208e2f25c5443eca45",
+        "report_sha256": "b8cedde1ddced02566cef2535d33f6c3fcec304236e0e2b6601c29d228bb5bb9",
         "case_ids": [
           "node.evaluate_closure_input_item_move"
         ],
-        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894",
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0",
         "statuses": [
           "EXACT_MATCH"
         ],
@@ -4233,11 +4335,11 @@
       "certainty": "One actual Blender move operator on actual typed node, UP/DOWN/boundary FINISHED; native explicit catalog Graph editor typed ordered collection and live moved item link exact.",
       "proof": {
         "report": "mapping/codex_w2_socket_move_parity_report.json",
-        "report_sha256": "40fdd954a9f2dd630f5c70a66a255873d04af747883534208e2f25c5443eca45",
+        "report_sha256": "b8cedde1ddced02566cef2535d33f6c3fcec304236e0e2b6601c29d228bb5bb9",
         "case_ids": [
           "node.evaluate_closure_output_item_move"
         ],
-        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894",
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0",
         "statuses": [
           "EXACT_MATCH"
         ],
@@ -4275,11 +4377,11 @@
       "certainty": "One actual Blender move operator on actual typed node, UP/DOWN/boundary FINISHED; native explicit catalog Graph editor typed ordered collection and live moved item link exact.",
       "proof": {
         "report": "mapping/codex_w2_socket_move_parity_report.json",
-        "report_sha256": "40fdd954a9f2dd630f5c70a66a255873d04af747883534208e2f25c5443eca45",
+        "report_sha256": "b8cedde1ddced02566cef2535d33f6c3fcec304236e0e2b6601c29d228bb5bb9",
         "case_ids": [
           "node.field_to_grid_item_move"
         ],
-        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894",
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0",
         "statuses": [
           "EXACT_MATCH"
         ],
@@ -4317,11 +4419,11 @@
       "certainty": "One actual Blender move operator on actual typed node, UP/DOWN/boundary FINISHED; native explicit catalog Graph editor typed ordered collection and live moved item link exact.",
       "proof": {
         "report": "mapping/codex_w2_socket_move_parity_report.json",
-        "report_sha256": "40fdd954a9f2dd630f5c70a66a255873d04af747883534208e2f25c5443eca45",
+        "report_sha256": "b8cedde1ddced02566cef2535d33f6c3fcec304236e0e2b6601c29d228bb5bb9",
         "case_ids": [
           "node.field_to_list_item_move"
         ],
-        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894",
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0",
         "statuses": [
           "EXACT_MATCH"
         ],
@@ -4359,11 +4461,11 @@
       "certainty": "One actual Blender move operator on actual typed node, UP/DOWN/boundary FINISHED; native explicit catalog Graph editor typed ordered collection and live moved item link exact.",
       "proof": {
         "report": "mapping/codex_w2_socket_move_parity_report.json",
-        "report_sha256": "40fdd954a9f2dd630f5c70a66a255873d04af747883534208e2f25c5443eca45",
+        "report_sha256": "b8cedde1ddced02566cef2535d33f6c3fcec304236e0e2b6601c29d228bb5bb9",
         "case_ids": [
           "node.foreach_geometry_element_zone_generation_item_move"
         ],
-        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894",
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0",
         "statuses": [
           "EXACT_MATCH"
         ],
@@ -4401,11 +4503,11 @@
       "certainty": "One actual Blender move operator on actual typed node, UP/DOWN/boundary FINISHED; native explicit catalog Graph editor typed ordered collection and live moved item link exact.",
       "proof": {
         "report": "mapping/codex_w2_socket_move_parity_report.json",
-        "report_sha256": "40fdd954a9f2dd630f5c70a66a255873d04af747883534208e2f25c5443eca45",
+        "report_sha256": "b8cedde1ddced02566cef2535d33f6c3fcec304236e0e2b6601c29d228bb5bb9",
         "case_ids": [
           "node.foreach_geometry_element_zone_input_item_move"
         ],
-        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894",
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0",
         "statuses": [
           "EXACT_MATCH"
         ],
@@ -4443,11 +4545,11 @@
       "certainty": "One actual Blender move operator on actual typed node, UP/DOWN/boundary FINISHED; native explicit catalog Graph editor typed ordered collection and live moved item link exact.",
       "proof": {
         "report": "mapping/codex_w2_socket_move_parity_report.json",
-        "report_sha256": "40fdd954a9f2dd630f5c70a66a255873d04af747883534208e2f25c5443eca45",
+        "report_sha256": "b8cedde1ddced02566cef2535d33f6c3fcec304236e0e2b6601c29d228bb5bb9",
         "case_ids": [
           "node.foreach_geometry_element_zone_main_item_move"
         ],
-        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894",
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0",
         "statuses": [
           "EXACT_MATCH"
         ],
@@ -4597,11 +4699,11 @@
       "certainty": "One actual Blender move operator on actual typed node, UP/DOWN/boundary FINISHED; native explicit catalog Graph editor typed ordered collection and live moved item link exact.",
       "proof": {
         "report": "mapping/codex_w2_socket_move_parity_report.json",
-        "report_sha256": "40fdd954a9f2dd630f5c70a66a255873d04af747883534208e2f25c5443eca45",
+        "report_sha256": "b8cedde1ddced02566cef2535d33f6c3fcec304236e0e2b6601c29d228bb5bb9",
         "case_ids": [
           "node.sample_attribute_items_item_move"
         ],
-        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894",
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0",
         "statuses": [
           "EXACT_MATCH"
         ],
@@ -7367,13 +7469,13 @@
       "certainty": "Actual Blender operator selected MovieStrip flags and native undo/no-op plus exact BGR24 source pixels after deinterlace, 3 cases; workspace canonical negative PASS.",
       "proof": {
         "report": "mapping/codex_w2_movie_parity_report.json",
-        "report_sha256": "398ada8028de57ad33fba36f9bdc0f598f94ee6cd6a50de497f417636e70d987",
+        "report_sha256": "3208ed092c9b36635f37c9860b9774289f31919147dca04f82d395f984e5111b",
         "case_ids": [
           "single_selected",
           "all_selected_padded",
           "none_selected"
         ],
-        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894",
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0",
         "statuses": [
           "EXACT_MATCH",
           "EXACT_MATCH",
@@ -7408,7 +7510,7 @@
       "certainty": "Actual Blender and MCP/native fixture exactness; context-limited, not global operator parity.",
       "proof": {
         "report": "mapping/codex_w2_operators_parity_report.json",
-        "report_sha256": "a6e7a7d97e0a3023ddd440bc76d0dc450c6fd33937e5314b8c6a60320b523a9f",
+        "report_sha256": "d4c1bd4706d5436350facad5bf6f6d5257eb7172eec591f9b29151239d543613",
         "case_ids": [
           "simple_duplicate",
           "move_backward",
@@ -7416,7 +7518,7 @@
           "existing_suffix",
           "numeric_suffix_original"
         ],
-        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894",
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0",
         "statuses": [
           "EXACT_MATCH",
           "EXACT_MATCH",
@@ -7452,12 +7554,12 @@
       "certainty": "Actual Blender and MCP/native fixture exactness; context-limited, not global operator parity.",
       "proof": {
         "report": "mapping/codex_w2_operators_parity_report.json",
-        "report_sha256": "a6e7a7d97e0a3023ddd440bc76d0dc450c6fd33937e5314b8c6a60320b523a9f",
+        "report_sha256": "d4c1bd4706d5436350facad5bf6f6d5257eb7172eec591f9b29151239d543613",
         "case_ids": [
           "linked_color_duplicate",
           "linked_pair"
         ],
-        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894",
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0",
         "statuses": [
           "EXACT_MATCH",
           "EXACT_MATCH"
@@ -7704,7 +7806,9 @@
         "native_binary_sha256": "68ff4b68dd0969f07680148d1961b08d8378fcd8ecc59fb6a2f105d7646eb903",
         "comparison": "RNA new_movie and rendered VSE RGB, NOT interactive movie_strip_add differential",
         "canonical_path_negative": "PASS"
-      }
+      },
+      "post258_description": "IMPLEMENTED",
+      "post258_limits": "Bounded native PNG or silent AVI route, general UI context unresolved."
     },
     {
       "id": "sequencer.movieclip_strip_add",
@@ -8023,7 +8127,7 @@
       "certainty": "Actual Blender and MCP/native fixture exactness; context-limited, not global operator parity.",
       "proof": {
         "report": "mapping/codex_w2_operators_parity_report.json",
-        "report_sha256": "a6e7a7d97e0a3023ddd440bc76d0dc450c6fd33937e5314b8c6a60320b523a9f",
+        "report_sha256": "d4c1bd4706d5436350facad5bf6f6d5257eb7172eec591f9b29151239d543613",
         "case_ids": [
           "handles_left",
           "handles_right",
@@ -8032,7 +8136,7 @@
           "handles_right_neighbor",
           "handles_both_neighbors"
         ],
-        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894",
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0",
         "statuses": [
           "EXACT_MATCH",
           "EXACT_MATCH",
@@ -9883,14 +9987,14 @@
       "certainty": "Actual Blender 5.2.2 STL file-handler and MCP/native fixture exactness; bounded context only.",
       "proof": {
         "report": "mapping/codex_w2_drop_import_parity_report.json",
-        "report_sha256": "40925532a264a543e9ce49a6c19770f8f7678eb145e03b8bd3369a0a219781a5",
+        "report_sha256": "a054d5b3c04d3c3e0681c82aadf4f00c7a0c14ace446d8051ccbe890f3104825",
         "case_ids": [
           "simple",
           "weld_duplicate",
           "batch",
           "existing_name"
         ],
-        "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894",
+        "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0",
         "statuses": [
           "EXACT_MATCH",
           "EXACT_MATCH",
@@ -11413,5 +11517,110 @@
       "certainty": "SOURCE_INVENTORY_ONLY: hypothesis until exact upstream poll/exec and reference fixture inspected",
       "proof": null
     }
-  ]
+  ],
+  "R11_replay": {
+    "native_binary_sha256": "864f00c1877f584a45a28874cda3d2d89c9e105d8851b0de92b7cbe9f319a728",
+    "static_audit": "mapping/codex_w2_r11_static_operator_audit.json",
+    "live_audit": "mapping/codex_w2_r11_live_operator_audit.json",
+    "description_counts": {
+      "IMPLEMENTED": 2221,
+      "UNSUPPORTED": 218,
+      "DISCOVERED": 60
+    },
+    "rust": {
+      "mcp": 27,
+      "sequencer": 6,
+      "pcm_w2": 2
+    },
+    "differentials": {
+      "image_media": {
+        "report": "mapping/codex_w2_r11_image_media_parity_report.json",
+        "counts": {
+          "EXACT_MATCH": 7
+        },
+        "exit_code": 0
+      },
+      "persistent_constraints_mcp": {
+        "report": "mapping/codex_w2_r11_persistent_constraints_mcp_parity_report.json",
+        "counts": {
+          "NUMERICAL_MATCH": 19
+        },
+        "exit_code": 0
+      },
+      "copy_limits_mcp": {
+        "report": "mapping/codex_w2_r11_copy_limits_mcp_parity_report.json",
+        "counts": {
+          "NUMERICAL_MATCH": 29
+        },
+        "exit_code": 0
+      }
+    },
+    "historical": {
+      "UNTESTED": 2165,
+      "PARTIAL": 25
+    },
+    "rust_exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "build_exit_code": 0
+  },
+  "checkpoint_a3_r11_curves": {
+    "status_counts": {
+      "UNTESTED": 69,
+      "PARTIAL": 21,
+      "CONTEXT_REQUIRED": 209
+    },
+    "scope": "Inventory recount only. Earlier evidence retained."
+  },
+  "postroute_png": {
+    "audit": "mapping/codex_w2_postroute_live_operator_audit.json",
+    "description_counts": {
+      "IMPLEMENTED": 2222,
+      "UNSUPPORTED": 217,
+      "DISCOVERED": 60
+    },
+    "routed": 2439,
+    "binary": "7009619239629e9f0b095bbc6a14404da3fffca68de9942325f577b164e264e4",
+    "report": "mapping/codex_w2_postroute_image_media_parity_report.json",
+    "cases_replayed": 7,
+    "new_cases": 0,
+    "native_gates": {
+      "bad_crc_batch_atomic": true,
+      "canonical_pixel_mutation": true,
+      "no_fake_pack": true,
+      "no_pixel_alias_overwrite": true,
+      "parent_path_rejected": true,
+      "reload_disk_unchanged": true,
+      "stale_history_refused": true
+    },
+    "description_status": {
+      "image.open": "IMPLEMENTED",
+      "image.open_images": "IMPLEMENTED",
+      "image.reload": "UNSUPPORTED",
+      "image.replace": "UNSUPPORTED"
+    },
+    "exit_codes": {
+      "audit": 0,
+      "differential": 0
+    }
+  },
+  "post258_audit": {
+    "report": "mapping/codex_w2_post258_live_operator_audit.json",
+    "status_counts": {
+      "IMPLEMENTED": 2225,
+      "UNSUPPORTED": 214,
+      "DISCOVERED": 60
+    },
+    "routed": 2439,
+    "rc": 0,
+    "images": "mapping/codex_w2_post258_image_media.json",
+    "slide": "mapping/codex_w2_mcp_vertex_slide_report.json"
+  },
+  "post258_recount": {
+    "UNTESTED": 69,
+    "PARTIAL": 21,
+    "CONTEXT_REQUIRED": 209
+  }
 }

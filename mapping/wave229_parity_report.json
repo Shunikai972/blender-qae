@@ -1,0 +1,153 @@
+{
+  "wave": 229,
+  "blender_version": "5.2.2 LTS",
+  "passed": 9,
+  "total": 9,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "vfrac_1d_f1_norm",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.347111,
+        0.347111,
+        0.347111
+      ],
+      "blender": [
+        0.347111,
+        0.347111,
+        0.347111
+      ]
+    },
+    {
+      "name": "vfrac_1d_dte_norm",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.108099,
+        0.108099,
+        0.108099
+      ],
+      "blender": [
+        0.1081,
+        0.1081,
+        0.1081
+      ]
+    },
+    {
+      "name": "vfrac_2d_f1_norm",
+      "pass": true,
+      "max_error": 1e-06,
+      "tolerance": 0.0005,
+      "aether": [
+        0.33603,
+        0.33603,
+        0.33603
+      ],
+      "blender": [
+        0.336031,
+        0.336031,
+        0.336031
+      ]
+    },
+    {
+      "name": "vfrac_2d_f2_raw",
+      "pass": true,
+      "max_error": 3.2e-05,
+      "tolerance": 0.0005,
+      "aether": [
+        1.409803,
+        1.409803,
+        1.409803
+      ],
+      "blender": [
+        1.409835,
+        1.409835,
+        1.409835
+      ]
+    },
+    {
+      "name": "vfrac_2d_dte_norm",
+      "pass": true,
+      "max_error": 2.6e-05,
+      "tolerance": 0.0005,
+      "aether": [
+        0.215174,
+        0.215174,
+        0.215174
+      ],
+      "blender": [
+        0.215201,
+        0.215201,
+        0.215201
+      ]
+    },
+    {
+      "name": "vfrac_4d_f1_norm",
+      "pass": true,
+      "max_error": 1.7e-05,
+      "tolerance": 0.0005,
+      "aether": [
+        0.320431,
+        0.320431,
+        0.320431
+      ],
+      "blender": [
+        0.320413,
+        0.320413,
+        0.320413
+      ]
+    },
+    {
+      "name": "vfrac_4d_dte_norm",
+      "pass": true,
+      "max_error": 2.1e-05,
+      "tolerance": 0.0005,
+      "aether": [
+        0.089007,
+        0.089007,
+        0.089007
+      ],
+      "blender": [
+        0.089028,
+        0.089028,
+        0.089028
+      ]
+    },
+    {
+      "name": "vfrac_3d_color_norm",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.418553,
+        0.591647,
+        0.54151
+      ],
+      "blender": [
+        0.418553,
+        0.591648,
+        0.54151
+      ]
+    },
+    {
+      "name": "vfrac_3d_pos_f2",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        1.52612,
+        1.772437,
+        1.332403
+      ],
+      "blender": [
+        1.52612,
+        1.772437,
+        1.332403
+      ]
+    }
+  ]
+}

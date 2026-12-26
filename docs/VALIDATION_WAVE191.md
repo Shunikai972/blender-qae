@@ -2,7 +2,7 @@
 
 ## Implémentation (`crates/aether_render/` uniquement)
 
-- [viewport.rs](file:///<AETHER_ROOT>/crates/aether_render/src/gpu/viewport.rs) :
+- [viewport.rs](../crates/aether_render/src/gpu/viewport.rs) :
   - Ajout de `ObjectMaterial { base_color, roughness, metallic, emission }` et `VulkanViewport::upload_object_materials(&mut self, mats: &[ObjectMaterial])` stockés dans `@binding(6) mat_tex` (`2 × 256 Rgba32Float`, `textureLoad`, 0 SSBO supplémentaire, jusqu'à 256 matériaux par objet).
   - Mise à jour de `fragment` et `fragment_mrt` avec `fetch_obj_mat(in.obj_id)` et ajout du terme émissif `+ base * om.em` avant ACES (permettant à `SSGI` de rebondir la vraie couleur/émission de chaque objet).
   - Mise en cache de `mrt_bind` directement dans `VulkanViewport` (supprimant la recréation du bind group MRT à chaque frame).

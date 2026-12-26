@@ -1,0 +1,169 @@
+{
+  "scope": "Bloc A only, this intervention, project files excluding target and this self-manifest",
+  "created_utc": "2026-12-25T23:29:53.371457+00:00",
+  "engine": "Blender 5.2.2 LTS d13f752e3b9c",
+  "modified": {
+    "crates/aether_dna/src/lib.rs": {
+      "bytes": 49403,
+      "sha256": "fdeb5024781639ed956dd941ee10b9d23a290cebb36a37f0c1fd9cdb5e5e6d91"
+    },
+    "crates/aether_dna/src/codex_deform.rs": {
+      "bytes": 1897,
+      "sha256": "80816736c16c6b1dae9c7629a7204f26dbfa171dd17ea42b1e2c175bb24f3fce"
+    },
+    "crates/aether_dna/src/writer/scene_full.rs": {
+      "bytes": 36830,
+      "sha256": "0ac5078da0a4530b0b4b60d4a07a88113efb84ca24336d287654688b4fa4de7a"
+    },
+    "crates/aether_dna/src/writer/scene_rig_anim.rs": {
+      "bytes": 17932,
+      "sha256": "2bb9765a59b3a089cbddba15146f278aa2442c12971283d7d2ea629dad69db96"
+    },
+    "crates/aether_dna/src/writer/scene_ext110.rs": {
+      "bytes": 23732,
+      "sha256": "1b2af6f32a6c205952d36281df6892471fb5f06a3ce49ec924a20966b36d675a"
+    },
+    "crates/aether_dna/src/writer/scene_ext101.rs": {
+      "bytes": 15181,
+      "sha256": "9b91aad0ca92eb4229088a854a9950615f5298b7e0d9619059c3c1b8bf9f7f49"
+    },
+    "tests/differential/verify_codex_io_dna.py": {
+      "bytes": 3356,
+      "sha256": "7b8dfc3bd7bd174dfd9d12fa99987045483019542f9450a676d4e2ab422ab8bb"
+    },
+    "docs/VALIDATION_CODEX_IO_DNA.md": {
+      "bytes": 4634,
+      "sha256": "08b6afbb76501f4461e4b811fb86feaeb796fc5a04d971263105589bea4902b3"
+    }
+  },
+  "created": {
+    "crates/aether_dna/examples/codex_full_ids.rs": {
+      "bytes": 3090,
+      "sha256": "938c3e718a7164c04d2aded616a3c08c8fb4ab51298ba86864bf327956c3b25a"
+    },
+    "tests/differential/verify_codex_full_ids.py": {
+      "bytes": 2684,
+      "sha256": "331a73b94a8a538b9064169e15d5e0b3139cd09218e93e960444eff453eb189c"
+    },
+    "tests/differential/verify_codex_full_advanced.py": {
+      "bytes": 5504,
+      "sha256": "2ac2f1b830eea7238cd12d5c23c235115e1c9f1c13f38e6d31891f2a57181b93"
+    },
+    "docs/VALIDATION_CODEX_FULL_IDS.md": {
+      "bytes": 6488,
+      "sha256": "5e03b2f0ad72885ce04ae8b4f5d6ebeaf57dfb7ceeefdb6a45b5422f9c8dfa03"
+    },
+    "docs/VALIDATION_CODEX_FULL_ADVANCED.md": {
+      "bytes": 5633,
+      "sha256": "b616493908939ee0ceba3b5923974e0871fb5c80830fb83502ed649a1525584d"
+    },
+    "mapping/codex_mesh_scope_baseline.json": {
+      "bytes": 978,
+      "sha256": "bcd6b4cc60db4e1c2611e4af3e4c30eee8b4c75b05b2429e68d616b696a2340b"
+    },
+    "mapping/codex_io_dna_parity_report.json": {
+      "bytes": 322,
+      "sha256": "1dc7cc9d6b028576e8b5758564913f52913d6a3e306b57afec4845b24720f01f"
+    },
+    "mapping/codex_full_ids_parity_report.json": {
+      "bytes": 539,
+      "sha256": "93fd76de8d4f5858cba552e8e574c0e3042648c7e8bdb049e0a4c5793653a028"
+    },
+    "mapping/codex_full_advanced_parity_report.json": {
+      "bytes": 14867,
+      "sha256": "7f47f18253fa50acdde90cff196a9fd2e647b9180898d9848d62203407458c43"
+    },
+    "mapping/codex_full_advanced_after_report.json": {
+      "bytes": 14863,
+      "sha256": "f8fff2e93c81c23a7f38d357181dfe7327f34b1b36ddf7ba7d4cfa9bffb1b9e3"
+    },
+    "mapping/codex_full_advanced_cargo_report.json": {
+      "bytes": 14863,
+      "sha256": "340a3bd08b2cc099caabb06e62bb1c66267c1fd2b05fab9bff26ba1696d76ab8"
+    }
+  },
+  "local_build_proofs": {
+    "target/codex_io_dna/codex_tests_final.log": {
+      "bytes": 8343,
+      "sha256": "13c236abb64c6173879231572e809b8b96a9af9a0c5dea7027bd70b70613afc8"
+    },
+    "target/codex_io_dna/codex_check_nla_20261226/codex_final_cargo_examples.log": {
+      "bytes": 166,
+      "sha256": "da955a21c2ab304a477258343c35e0f8c4fbee8dc9a2fd5a43aa743027e64708"
+    },
+    "target/codex_io_dna/codex_check_ids_20261225/codex_inputs.json": {
+      "bytes": 2499,
+      "sha256": "f314eb51706dbc0d9ec70322a6524648e387fd43ca9bcacf7e421ea407d5aa3e"
+    },
+    "target/codex_io_dna/codex_check_nla_20261226/codex_inputs_cargo_link.json": {
+      "bytes": 2884,
+      "sha256": "c515fb285734ecaa85c4ca3532a89b13746e16a8151953eef0d0875f2075c0aa"
+    },
+    "target/codex_io_dna/debug/examples/codex_scene.exe": {
+      "bytes": 46134972,
+      "sha256": "53182a602d5ae58320f535d7082fb1c33c967199bddced69e641b54f169044ea"
+    },
+    "target/codex_io_dna/debug/examples/codex_png.exe": {
+      "bytes": 121039421,
+      "sha256": "df45a101a8d3a688e2d1fdb4561dbd57e1d4ac026dad72308a4cf427710f1072"
+    },
+    "target/codex_io_dna/debug/examples/codex_full_ids.exe": {
+      "bytes": 45849874,
+      "sha256": "13cfecc4311f10ddb83f1e2f7679fe28e560df92061d06c13ef7170332a1e3e5"
+    },
+    "target/codex_io_dna/debug/examples/scene101.exe": {
+      "bytes": 45662011,
+      "sha256": "88d4903f6cf259b014afc1ea99ed702ba290d18635629d6c0ac30d72e9e2386b"
+    },
+    "target/codex_io_dna/debug/examples/scene116.exe": {
+      "bytes": 45511176,
+      "sha256": "c80929bee50b99f2ac8dd0a69100fa8b4b70bacc88a2c536276f3123bf2fd619"
+    }
+  },
+  "unit_tests": {
+    "aether_dna": [
+      11,
+      0
+    ],
+    "aether_io": [
+      83,
+      0
+    ],
+    "columns": [
+      "passed",
+      "failed"
+    ]
+  },
+  "cargo_compiler_warnings_in_final_build_and_library_test_logs": 0,
+  "other_diagnostics": "Blender warnings are not Cargo warnings. UI-library fallback reported. The historical mixed driver/Geometry Nodes scenario failed and is excluded from passing figures.",
+  "full_ids": {
+    "byte_width": 255,
+    "verified_ids": 8,
+    "types": 6,
+    "rejected_inputs": 6,
+    "native_cargo_ends": true
+  },
+  "mesh_hero_vertex_max_abs": {
+    "baseline": 0.5,
+    "after": 0,
+    "tol": 0
+  },
+  "advanced": {
+    "distinct_assertions": 44,
+    "old_passed": 40,
+    "new_passed": 44,
+    "cargo_repeat_passed": 44,
+    "sum_not_applicable": true
+  },
+  "project_scopes_not_written": [
+    "upstream",
+    "Gemini-reserved areas",
+    "shared status files",
+    "crates/aether_io"
+  ],
+  "local_scratch_roots": [
+    "target/codex_io_dna/codex_backup_full_ids_01",
+    "target/codex_io_dna/codex_check_ids_20261225",
+    "target/codex_io_dna/codex_check_nla_20261226"
+  ]
+}

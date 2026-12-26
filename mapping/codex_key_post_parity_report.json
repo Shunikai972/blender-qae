@@ -1,0 +1,260 @@
+{
+  "reference": "Blender 5.2.2 LTS CPU d13f752e3b9c",
+  "width": 16,
+  "height": 16,
+  "rust_execution": "cargo",
+  "tolerance": 3e-06,
+  "params": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      -2
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      3,
+      -1
+    ]
+  ],
+  "passed": 24,
+  "cases": [
+    {
+      "case": "0_Image",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "pixel": 255,
+      "channel": 3,
+      "actual": 0.125,
+      "expected": 0.125
+    },
+    {
+      "case": "0_Matte",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "pixel": 255,
+      "channel": 3,
+      "actual": 1.0,
+      "expected": 1.0
+    },
+    {
+      "case": "0_Edges",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "pixel": 255,
+      "channel": 3,
+      "actual": 1.0,
+      "expected": 1.0
+    },
+    {
+      "case": "1_Image",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "pixel": 255,
+      "channel": 3,
+      "actual": 0.125,
+      "expected": 0.125
+    },
+    {
+      "case": "1_Matte",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "pixel": 255,
+      "channel": 3,
+      "actual": 1.0,
+      "expected": 1.0
+    },
+    {
+      "case": "1_Edges",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "pixel": 255,
+      "channel": 3,
+      "actual": 1.0,
+      "expected": 1.0
+    },
+    {
+      "case": "2_Image",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "pixel": 255,
+      "channel": 3,
+      "actual": 0.36640211939811707,
+      "expected": 0.36640211939811707
+    },
+    {
+      "case": "2_Matte",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "pixel": 255,
+      "channel": 3,
+      "actual": 1.0,
+      "expected": 1.0
+    },
+    {
+      "case": "2_Edges",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "pixel": 255,
+      "channel": 3,
+      "actual": 1.0,
+      "expected": 1.0
+    },
+    {
+      "case": "3_Image",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "pixel": 255,
+      "channel": 3,
+      "actual": 0.37583333253860474,
+      "expected": 0.37583333253860474
+    },
+    {
+      "case": "3_Matte",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "pixel": 255,
+      "channel": 3,
+      "actual": 1.0,
+      "expected": 1.0
+    },
+    {
+      "case": "3_Edges",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "pixel": 255,
+      "channel": 3,
+      "actual": 1.0,
+      "expected": 1.0
+    },
+    {
+      "case": "4_Image",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "pixel": 255,
+      "channel": 3,
+      "actual": 0.9375,
+      "expected": 0.9375
+    },
+    {
+      "case": "4_Matte",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "pixel": 255,
+      "channel": 3,
+      "actual": 1.0,
+      "expected": 1.0
+    },
+    {
+      "case": "4_Edges",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "pixel": 255,
+      "channel": 3,
+      "actual": 1.0,
+      "expected": 1.0
+    },
+    {
+      "case": "5_Image",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "pixel": 255,
+      "channel": 3,
+      "actual": 0.125,
+      "expected": 0.125
+    },
+    {
+      "case": "5_Matte",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "pixel": 255,
+      "channel": 3,
+      "actual": 1.0,
+      "expected": 1.0
+    },
+    {
+      "case": "5_Edges",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "pixel": 255,
+      "channel": 3,
+      "actual": 1.0,
+      "expected": 1.0
+    },
+    {
+      "case": "6_Image",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "pixel": 255,
+      "channel": 3,
+      "actual": 0.37583333253860474,
+      "expected": 0.37583333253860474
+    },
+    {
+      "case": "6_Matte",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "pixel": 255,
+      "channel": 3,
+      "actual": 1.0,
+      "expected": 1.0
+    },
+    {
+      "case": "6_Edges",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "pixel": 255,
+      "channel": 3,
+      "actual": 1.0,
+      "expected": 1.0
+    },
+    {
+      "case": "7_Image",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "pixel": 255,
+      "channel": 3,
+      "actual": 0.36640211939811707,
+      "expected": 0.36640211939811707
+    },
+    {
+      "case": "7_Matte",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "pixel": 255,
+      "channel": 3,
+      "actual": 1.0,
+      "expected": 1.0
+    },
+    {
+      "case": "7_Edges",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "pixel": 255,
+      "channel": 3,
+      "actual": 1.0,
+      "expected": 1.0
+    }
+  ]
+}

@@ -16,8 +16,8 @@
       "UNTESTED": 1
     },
     "GEOMETRY": {
-      "PARTIAL": 69,
-      "UNTESTED": 188,
+      "PARTIAL": 78,
+      "UNTESTED": 179,
       "CONTEXT_REQUIRED": 9
     },
     "INTERNAL": {
@@ -5202,11 +5202,82 @@
     {
       "bl_idname": "GeometryNodeCurveArc",
       "category": "GEOMETRY",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "owner": "A3",
       "prior_geometry_scope_status": "UNTESTED",
-      "prior_evidence": [],
-      "next_experiment": "Create graph with real input/output connections and nondefault parameters; compare complete actual output against native API."
+      "prior_evidence": [
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "arc.default",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "arc.radius.normal",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "arc.radius.connect",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "arc.radius.invert",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "arc.radius.negative",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "arc.radius.zero",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "arc.radius.clamp",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "arc.points.tilted",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "arc.points.offset",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "arc.points.invert",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "arc.points.collinear",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "arc.points.duplicate",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "arc.points.two",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "arc.points_default",
+          "status": "NUMERICAL_MATCH"
+        }
+      ],
+      "next_experiment": "Exercise native graph import, field capture and downstream multi-spline conversion. R11 measured primitive catalog and evaluate_spline directly."
     },
     {
       "bl_idname": "GeometryNodeCurveEndpointSelection",
@@ -5264,38 +5335,212 @@
     {
       "bl_idname": "GeometryNodeCurvePrimitiveBezierSegment",
       "category": "GEOMETRY",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "owner": "A3",
       "prior_geometry_scope_status": "UNTESTED",
-      "prior_evidence": [],
-      "next_experiment": "Create graph with real input/output connections and nondefault parameters; compare complete actual output against native API."
+      "prior_evidence": [
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "bezier.default",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "bezier.POSITION.normal",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "bezier.POSITION.clamped",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "bezier.OFFSET.normal",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "bezier.OFFSET.clamped",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "bezier.offset_default",
+          "status": "NUMERICAL_MATCH"
+        }
+      ],
+      "next_experiment": "Exercise native graph import, field capture and downstream multi-spline conversion. R11 measured primitive catalog and evaluate_spline directly."
     },
     {
       "bl_idname": "GeometryNodeCurvePrimitiveCircle",
       "category": "GEOMETRY",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "owner": "A3",
       "prior_geometry_scope_status": "UNTESTED",
-      "prior_evidence": [],
-      "next_experiment": "Create graph with real input/output connections and nondefault parameters; compare complete actual output against native API."
+      "prior_evidence": [
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "circle.default",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "circle.radius.five",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "circle.radius.zero",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "circle.radius.clamp",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "circle.radius.negative",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "circle.points.tilted",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "circle.points.reverse",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "circle.points.collinear",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "circle.points.duplicate",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "circle.points_default",
+          "status": "NUMERICAL_MATCH"
+        }
+      ],
+      "next_experiment": "Exercise native graph import, field capture and downstream multi-spline conversion. R11 measured primitive catalog and evaluate_spline directly."
     },
     {
       "bl_idname": "GeometryNodeCurvePrimitiveLine",
       "category": "GEOMETRY",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "owner": "A3",
       "prior_geometry_scope_status": "UNTESTED",
-      "prior_evidence": [],
-      "next_experiment": "Create graph with real input/output connections and nondefault parameters; compare complete actual output against native API."
+      "prior_evidence": [
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "line.default",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "line.points",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "line.equal",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "line.direction",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "line.direction_zero",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "line.direction_negative",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "line.direction_default",
+          "status": "EXACT_MATCH"
+        }
+      ],
+      "next_experiment": "Exercise native graph import, field capture and downstream multi-spline conversion. R11 measured primitive catalog and evaluate_spline directly."
     },
     {
       "bl_idname": "GeometryNodeCurvePrimitiveQuadrilateral",
       "category": "GEOMETRY",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "owner": "A3",
       "prior_geometry_scope_status": "UNTESTED",
-      "prior_evidence": [],
-      "next_experiment": "Create graph with real input/output connections and nondefault parameters; compare complete actual output against native API."
+      "prior_evidence": [
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "quad.default",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "quad.rectangle",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "quad.rectangle_clamp",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "quad.parallelogram",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "quad.trapezoid",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "quad.kite",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "quad.points",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "quad.kite_clamp",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "quad.trapezoid_default",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "quad.points_default",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_curves_report.json",
+          "case": "quad.parallelogram_default",
+          "status": "NUMERICAL_MATCH"
+        }
+      ],
+      "next_experiment": "Exercise native graph import, field capture and downstream multi-spline conversion. R11 measured primitive catalog and evaluate_spline directly."
     },
     {
       "bl_idname": "GeometryNodeCurveQuadraticBezier",
@@ -7944,11 +8189,167 @@
     {
       "bl_idname": "GeometryNodeMeshCone",
       "category": "GEOMETRY",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "owner": "A3",
       "prior_geometry_scope_status": null,
-      "prior_evidence": [],
-      "next_experiment": "Create graph with real input/output connections and nondefault parameters; compare complete actual output against native API."
+      "prior_evidence": [
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cone.default",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cone.legacy_vertices8",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cone.NONE.top_tip",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cone.NONE.bottom_tip",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cone.NONE.truncated",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cone.NGON.top_tip",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cone.NGON.bottom_tip",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cone.NGON.truncated",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cone.TRIANGLE_FAN.top_tip",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cone.TRIANGLE_FAN.bottom_tip",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cone.TRIANGLE_FAN.truncated",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cone.fan_single",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cone.flat",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cone.flat_tip",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cone.line",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cone.point",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cone.verts_invalid",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cone.side_invalid",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cone.fill_invalid",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "cone.h4.0.0",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "cone.h4.1.0",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "cone.h6.0.0",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "cone.h6.1.0",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "cone.h8.0.0",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "cone.h8.1.0",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "cone.h11.0.0",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "cone.h11.1.0",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "cone.h16.0.0",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "cone.h16.1.0",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "cone.h23.0.0",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "cone.h23.1.0",
+          "status": "NUMERICAL_MATCH"
+        }
+      ],
+      "next_experiment": "Test additional modes, socket/domain types and degenerate cases; current tests cover cited cases only."
     },
     {
       "bl_idname": "GeometryNodeMeshCube",
@@ -8023,11 +8424,107 @@
     {
       "bl_idname": "GeometryNodeMeshCylinder",
       "category": "GEOMETRY",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "owner": "A3",
       "prior_geometry_scope_status": null,
-      "prior_evidence": [],
-      "next_experiment": "Create graph with real input/output connections and nondefault parameters; compare complete actual output against native API."
+      "prior_evidence": [
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cylinder.default",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cylinder.NONE.small",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cylinder.NONE.subdiv",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cylinder.NGON.small",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cylinder.NGON.subdiv",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cylinder.TRIANGLE_FAN.small",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cylinder.TRIANGLE_FAN.subdiv",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cylinder.flat",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cylinder.line",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cylinder.point",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cylinder.verts_invalid",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cylinder.side_invalid",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cylinder.fill_invalid",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "cylinder.h4",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "cylinder.h6",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "cylinder.h8",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "cylinder.h11",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "cylinder.h16",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "cylinder.h23",
+          "status": "NUMERICAL_MATCH"
+        }
+      ],
+      "next_experiment": "Test additional modes, socket/domain types and degenerate cases; current tests cover cited cases only."
     },
     {
       "bl_idname": "GeometryNodeMeshFaceSetBoundaries",
@@ -8086,11 +8583,67 @@
     {
       "bl_idname": "GeometryNodeMeshIcoSphere",
       "category": "GEOMETRY",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "owner": "A3",
       "prior_geometry_scope_status": null,
-      "prior_evidence": [],
-      "next_experiment": "Create graph with real input/output connections and nondefault parameters; compare complete actual output against native API."
+      "prior_evidence": [
+        {
+          "report": "codex_w2_nodes_r11_ico_report.json",
+          "case": "ico.default",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_ico_report.json",
+          "case": "ico.base",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_ico_report.json",
+          "case": "ico.sub2",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_ico_report.json",
+          "case": "ico.sub3",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_ico_report.json",
+          "case": "ico.sub4",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_ico_report.json",
+          "case": "ico.linked_zero_sub",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_ico_report.json",
+          "case": "ico.linked_negative_sub",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_ico_report.json",
+          "case": "ico.negative_radius",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_ico_report.json",
+          "case": "ico.zero_radius",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_ico_report.json",
+          "case": "ico.zero_radius_sub2",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r11_ico_report.json",
+          "case": "ico.no_uv",
+          "status": "NUMERICAL_MATCH"
+        }
+      ],
+      "next_experiment": "Validate higher subdivisions, UV budget and lazy anonymous output through downstream graph execution."
     },
     {
       "bl_idname": "GeometryNodeMeshLine",
@@ -8201,11 +8754,77 @@
     {
       "bl_idname": "GeometryNodeMeshUVSphere",
       "category": "GEOMETRY",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "owner": "A3",
       "prior_geometry_scope_status": null,
-      "prior_evidence": [],
-      "next_experiment": "Create graph with real input/output connections and nondefault parameters; compare complete actual output against native API."
+      "prior_evidence": [
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "sphere.default",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "sphere.minimum",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "sphere.odd",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "sphere.even",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "sphere.zero",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "sphere.segments_invalid",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "sphere.rings_invalid",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "sphere.h4",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "sphere.h6",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "sphere.h8",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "sphere.h11",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "sphere.h16",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "sphere.h23",
+          "status": "NUMERICAL_MATCH"
+        }
+      ],
+      "next_experiment": "Test additional modes, socket/domain types and degenerate cases; current tests cover cited cases only."
     },
     {
       "bl_idname": "GeometryNodeObjectInfo",
@@ -10243,6 +10862,321 @@
           "report": "codex_w2_nodes_r9_primitives_parity_report.json",
           "case": "cube.zero_count",
           "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "sphere.default",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "sphere.minimum",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "sphere.odd",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "sphere.even",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "sphere.zero",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "sphere.segments_invalid",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "sphere.rings_invalid",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cylinder.default",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cylinder.NONE.small",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cylinder.NONE.subdiv",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cylinder.NGON.small",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cylinder.NGON.subdiv",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cylinder.TRIANGLE_FAN.small",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cylinder.TRIANGLE_FAN.subdiv",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cylinder.flat",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cylinder.line",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cylinder.point",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cylinder.verts_invalid",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cylinder.side_invalid",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cylinder.fill_invalid",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cone.default",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cone.legacy_vertices8",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cone.NONE.top_tip",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cone.NONE.bottom_tip",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cone.NONE.truncated",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cone.NGON.top_tip",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cone.NGON.bottom_tip",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cone.NGON.truncated",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cone.TRIANGLE_FAN.top_tip",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cone.TRIANGLE_FAN.bottom_tip",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cone.TRIANGLE_FAN.truncated",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cone.fan_single",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cone.flat",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cone.flat_tip",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cone.line",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cone.point",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cone.verts_invalid",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cone.side_invalid",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_radial_parity_report.json",
+          "case": "cone.fill_invalid",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "sphere.h4",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "cylinder.h4",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "cone.h4.0.0",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "cone.h4.1.0",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "sphere.h6",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "cylinder.h6",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "cone.h6.0.0",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "cone.h6.1.0",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "sphere.h8",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "cylinder.h8",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "cone.h8.0.0",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "cone.h8.1.0",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "sphere.h11",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "cylinder.h11",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "cone.h11.0.0",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "cone.h11.1.0",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "sphere.h16",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "cylinder.h16",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "cone.h16.0.0",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "cone.h16.1.0",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "sphere.h23",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "cylinder.h23",
+          "status": "NUMERICAL_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "cone.h23.0.0",
+          "status": "EXACT_MATCH"
+        },
+        {
+          "report": "codex_w2_nodes_r10_holdout.json",
+          "case": "cone.h23.1.0",
+          "status": "NUMERICAL_MATCH"
         }
       ],
       "next_experiment": "Test additional modes, socket/domain types and degenerate cases; current tests cover cited cases only."
@@ -12055,5 +12989,26 @@
       "prior_evidence": [],
       "next_experiment": "Create graph with real input/output connections and nondefault parameters; compare complete actual output against native API."
     }
-  ]
+  ],
+  "checkpoint_a3_r11_curves": {
+    "status_counts": {
+      "PARTIAL": 140,
+      "UNTESTED": 415,
+      "CONTEXT_REQUIRED": 9
+    },
+    "scope": "R11 native curve catalog differential"
+  },
+  "post258_ico": {
+    "report": "mapping/codex_w2_nodes_r11_ico_report.json",
+    "sha256": "c5e256d59653675e185fed9533f387988e57e877ed5c618fd6436afcd95686a3",
+    "isolated_rustc_rc": 0,
+    "blender_rc": 0,
+    "earlier_workspace_build_rc": 1,
+    "integrated_rerun": "PENDING"
+  },
+  "post258_recount": {
+    "PARTIAL": 141,
+    "UNTESTED": 414,
+    "CONTEXT_REQUIRED": 9
+  }
 }

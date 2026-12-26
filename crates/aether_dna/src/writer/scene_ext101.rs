@@ -174,6 +174,11 @@ pub(super) fn emit_nla_blocks(
             put_cstr(&mut ns, f.offset, cap, slot_id);
         }
         put_cstr(&mut ns, off("NlaStrip", "name"), 64, sp.strip_name);
+        // Blender recomputes strip influence unless NLASTRIP_FLAG_USR_INFLUENCE is set.
+        // The API exposes an explicit influence, including a constant without FCurves.
+        if sp.influence != 1.0 {
+            write_i32_at(&mut ns, off("NlaStrip", "flag"), 1 << 5);
+        }
         write_f32_at(&mut ns, off("NlaStrip", "influence"), sp.influence);
         write_f32_at(&mut ns, off("NlaStrip", "start"), sp.frame_start);
         write_f32_at(&mut ns, off("NlaStrip", "end"), sp.frame_end);

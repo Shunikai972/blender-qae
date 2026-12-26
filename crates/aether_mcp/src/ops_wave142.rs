@@ -87,6 +87,8 @@ pub struct Wave142State {
     pub voxel_size: f64,
     pub lightprobe_cache: Option<LightProbeCacheData>,
     pub ocean_cache: BTreeMap<String, Vec<OceanBakeFrame>>,
+    #[serde(skip)]
+    pub w2_image: crate::ops_codex_w2_image::ImageContext,
     pub images: BTreeMap<String, (u32, u32, Vec<[f32; 4]>, bool)>,
     pub image_clipboard: Option<(u32, u32, Vec<[f32; 4]>, bool)>,
     pub render_slots: usize,

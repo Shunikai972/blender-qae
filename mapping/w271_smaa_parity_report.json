@@ -1,0 +1,39 @@
+{
+  "wave": "271_smaa",
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "passed": 6,
+  "failed": 0,
+  "cases": {
+    "aa_default": {
+      "pass": true,
+      "max_abs_error": 2.384185793236071e-08,
+      "tolerance": 3e-06
+    },
+    "aa_sharp_corners": {
+      "pass": true,
+      "max_abs_error": 2.384185793236071e-08,
+      "tolerance": 3e-06
+    },
+    "aa_round_corners": {
+      "pass": true,
+      "max_abs_error": 2.6564788813132623e-08,
+      "tolerance": 3e-06
+    },
+    "z_combine_aa_no_alpha": {
+      "pass": true,
+      "max_abs_error": 2.8794860829073343e-08,
+      "tolerance": 3e-06
+    },
+    "z_combine_aa_use_alpha": {
+      "pass": true,
+      "max_abs_error": 2.941284182877979e-08,
+      "tolerance": 3e-06
+    },
+    "z_combine_aa_depth": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 3e-06
+    }
+  }
+}

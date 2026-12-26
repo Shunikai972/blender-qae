@@ -210,7 +210,7 @@ pub(super) fn emit_armature_data(
     }
 
     let mut ar = blank("bArmature");
-    write_id_name(&mut ar, off("ID", "name"), "AR", spec.name);
+    IdNameField::from_schema(schema).write(&mut ar, b"AR", spec.name)?;
     write_i32_at(&mut ar, off("ID", "us"), 1);
     write_u64_at(&mut ar, off("bArmature", "bonebase"), bone_ptrs[roots[0]]);
     write_u64_at(&mut ar, off("bArmature", "bonebase") + 8, bone_ptrs[*roots.last().unwrap()]);
@@ -280,7 +280,7 @@ pub(super) fn emit_layered_action(
 
     // bAction header
     let mut ac = blank("bAction");
-    write_id_name(&mut ac, off("ID", "name"), "AC", spec.name);
+    IdNameField::from_schema(schema).write(&mut ac, b"AC", spec.name)?;
     write_i32_at(&mut ac, off("ID", "us"), 1);
     write_u64_at(&mut ac, off("bAction", "layer_array"), layer_arr_ptr);
     write_i32_at(&mut ac, off("bAction", "layer_array_num"), 1);

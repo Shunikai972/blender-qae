@@ -1,0 +1,227 @@
+{
+  "reference": "5.2.2 LTS",
+  "workload": "10 point meshes, 1 worker, 3 processes per size; RSS bytes",
+  "rows": [
+    {
+      "arc_snapshot_ns": 5500,
+      "cache_hit_mean_ns": 13,
+      "full_ns": 469500,
+      "invalidate_two_ns": 900,
+      "lazy_one_ns": 33700,
+      "objects": 10,
+      "vertices": 10000,
+      "world_point": [
+        0.5,
+        -1.0,
+        2.0
+      ],
+      "trial": 0,
+      "rss": 6746112,
+      "peak_rss": 6746112,
+      "error": 0.0
+    },
+    {
+      "arc_snapshot_ns": 5200,
+      "cache_hit_mean_ns": 12,
+      "full_ns": 621700,
+      "invalidate_two_ns": 2100,
+      "lazy_one_ns": 51100,
+      "objects": 10,
+      "vertices": 10000,
+      "world_point": [
+        0.5,
+        -1.0,
+        2.0
+      ],
+      "trial": 1,
+      "rss": 6725632,
+      "peak_rss": 6725632,
+      "error": 0.0
+    },
+    {
+      "arc_snapshot_ns": 4100,
+      "cache_hit_mean_ns": 10,
+      "full_ns": 411500,
+      "invalidate_two_ns": 900,
+      "lazy_one_ns": 41400,
+      "objects": 10,
+      "vertices": 10000,
+      "world_point": [
+        0.5,
+        -1.0,
+        2.0
+      ],
+      "trial": 2,
+      "rss": 6684672,
+      "peak_rss": 6684672,
+      "error": 0.0
+    },
+    {
+      "arc_snapshot_ns": 5800,
+      "cache_hit_mean_ns": 11,
+      "full_ns": 3145200,
+      "invalidate_two_ns": 2300,
+      "lazy_one_ns": 280300,
+      "objects": 10,
+      "vertices": 100000,
+      "world_point": [
+        0.5,
+        -1.0,
+        2.0
+      ],
+      "trial": 0,
+      "rss": 16003072,
+      "peak_rss": 16003072,
+      "error": 0.0
+    },
+    {
+      "arc_snapshot_ns": 6100,
+      "cache_hit_mean_ns": 12,
+      "full_ns": 2663000,
+      "invalidate_two_ns": 2000,
+      "lazy_one_ns": 271000,
+      "objects": 10,
+      "vertices": 100000,
+      "world_point": [
+        0.5,
+        -1.0,
+        2.0
+      ],
+      "trial": 1,
+      "rss": 16044032,
+      "peak_rss": 16044032,
+      "error": 0.0
+    },
+    {
+      "arc_snapshot_ns": 6700,
+      "cache_hit_mean_ns": 11,
+      "full_ns": 3081700,
+      "invalidate_two_ns": 2100,
+      "lazy_one_ns": 295100,
+      "objects": 10,
+      "vertices": 100000,
+      "world_point": [
+        0.5,
+        -1.0,
+        2.0
+      ],
+      "trial": 2,
+      "rss": 16023552,
+      "peak_rss": 16023552,
+      "error": 0.0
+    },
+    {
+      "arc_snapshot_ns": 5200,
+      "cache_hit_mean_ns": 12,
+      "full_ns": 26613000,
+      "invalidate_two_ns": 2300,
+      "lazy_one_ns": 3474900,
+      "objects": 10,
+      "vertices": 1000000,
+      "world_point": [
+        0.5,
+        -1.0,
+        2.0
+      ],
+      "trial": 0,
+      "rss": 106520576,
+      "peak_rss": 108756992,
+      "error": 0.0
+    },
+    {
+      "arc_snapshot_ns": 3900,
+      "cache_hit_mean_ns": 10,
+      "full_ns": 23920600,
+      "invalidate_two_ns": 1600,
+      "lazy_one_ns": 2762500,
+      "objects": 10,
+      "vertices": 1000000,
+      "world_point": [
+        0.5,
+        -1.0,
+        2.0
+      ],
+      "trial": 1,
+      "rss": 106516480,
+      "peak_rss": 108752896,
+      "error": 0.0
+    },
+    {
+      "arc_snapshot_ns": 4200,
+      "cache_hit_mean_ns": 9,
+      "full_ns": 22534900,
+      "invalidate_two_ns": 1900,
+      "lazy_one_ns": 1952900,
+      "objects": 10,
+      "vertices": 1000000,
+      "world_point": [
+        0.5,
+        -1.0,
+        2.0
+      ],
+      "trial": 2,
+      "rss": 106520576,
+      "peak_rss": 108756992,
+      "error": 0.0
+    }
+  ],
+  "tolerance": 0,
+  "max_error": 0.0,
+  "indexed_surface_benchmark": {
+    "report": "mapping/codex_surface_benchmark_parity_report.json",
+    "measured_on": "2026-12-26",
+    "positions_tolerance": 0.0,
+    "normal_component_tolerance": 1e-06,
+    "rows": [
+      {
+        "frames": 2,
+        "full_world_mesh_ns": [
+          2502200,
+          2657200
+        ],
+        "objects": 10,
+        "triangles": 17820,
+        "vertices": 10000,
+        "peak_working_set_sampled_bytes": 9199616,
+        "max_position_component_error": 0.0,
+        "max_face_normal_component_error": 6.018428766463302e-08,
+        "compared_vertices": 20000,
+        "compared_face_normals": 35640,
+        "status": "PASS"
+      },
+      {
+        "frames": 2,
+        "full_world_mesh_ns": [
+          25552000,
+          23380300
+        ],
+        "objects": 10,
+        "triangles": 196020,
+        "vertices": 100000,
+        "peak_working_set_sampled_bytes": 33808384,
+        "max_position_component_error": 0.0,
+        "max_face_normal_component_error": 6.018428766463302e-08,
+        "compared_vertices": 200000,
+        "compared_face_normals": 392040,
+        "status": "PASS"
+      },
+      {
+        "frames": 2,
+        "full_world_mesh_ns": [
+          222307500,
+          226028000
+        ],
+        "objects": 10,
+        "triangles": 1978020,
+        "vertices": 1000000,
+        "peak_working_set_sampled_bytes": 280141824,
+        "max_position_component_error": 0.0,
+        "max_face_normal_component_error": 6.018428766463302e-08,
+        "compared_vertices": 2000000,
+        "compared_face_normals": 3956040,
+        "status": "PASS"
+      }
+    ],
+    "interpretation": "Full world-mesh evaluation. Separate workload from the original point-only COW / dirty / lazy rows. Not a controlled pre/post speed comparison."
+  }
+}

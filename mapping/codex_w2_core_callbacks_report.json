@@ -1,0 +1,205 @@
+{
+  "reference": "Blender 5.2.2 d13f752e3b9c",
+  "rna": [
+    {
+      "expected": "Alpha",
+      "actual": "Alpha",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "expected": "Beta",
+      "actual": "Beta",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "expected": null,
+      "actual": null,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "expected": [
+        true,
+        [
+          "EDGE",
+          "VERTEX"
+        ]
+      ],
+      "actual": [
+        true,
+        [
+          "EDGE",
+          "VERTEX"
+        ]
+      ],
+      "status": "EXACT_MATCH"
+    },
+    {
+      "expected": [
+        true,
+        [
+          "FACE"
+        ]
+      ],
+      "actual": [
+        true,
+        [
+          "FACE"
+        ]
+      ],
+      "status": "EXACT_MATCH"
+    },
+    {
+      "expected": [
+        true,
+        [
+          "VERTEX",
+          "VOLUME"
+        ]
+      ],
+      "actual": [
+        true,
+        [
+          "VERTEX",
+          "VOLUME"
+        ]
+      ],
+      "status": "EXACT_MATCH"
+    },
+    {
+      "expected": [
+        false,
+        [
+          "VERTEX",
+          "VOLUME"
+        ]
+      ],
+      "actual": [
+        false,
+        [
+          "VERTEX",
+          "VOLUME"
+        ]
+      ],
+      "status": "EXACT_MATCH"
+    },
+    {
+      "expected": [
+        true,
+        [
+          "Alpha"
+        ]
+      ],
+      "actual": [
+        true,
+        [
+          "Alpha"
+        ]
+      ],
+      "status": "EXACT_MATCH"
+    },
+    {
+      "expected": [
+        true,
+        [
+          "Alpha",
+          "Beta"
+        ]
+      ],
+      "actual": [
+        true,
+        [
+          "Alpha",
+          "Beta"
+        ]
+      ],
+      "status": "EXACT_MATCH"
+    },
+    {
+      "expected": [
+        false,
+        [
+          "Alpha",
+          "Beta"
+        ]
+      ],
+      "actual": [
+        false,
+        [
+          "Alpha",
+          "Beta"
+        ]
+      ],
+      "status": "EXACT_MATCH"
+    },
+    {
+      "expected": [
+        true,
+        [
+          "Beta"
+        ]
+      ],
+      "actual": [
+        true,
+        [
+          "Beta"
+        ]
+      ],
+      "status": "EXACT_MATCH"
+    },
+    {
+      "expected": [
+        true,
+        []
+      ],
+      "actual": [
+        true,
+        []
+      ],
+      "status": "EXACT_MATCH"
+    }
+  ],
+  "failed": 0,
+  "asset_browser_polls": {
+    "catalog_delete": false,
+    "catalog_new": false,
+    "catalogs_save": false,
+    "library_refresh": false
+  },
+  "cdf_source_fixture_only": {
+    "ellie": true,
+    "pruned": true,
+    "added": true,
+    "path": true,
+    "name": true,
+    "unsaved": true,
+    "deleted": true,
+    "hand": true,
+    "face": true
+  },
+  "reload": {
+    "added": [
+      "c5744ba5-43f5-4f73-8e52-010ad4a61b34"
+    ],
+    "conflicts": [
+      "Unsaved edit preserved for 3376b94b-a28d-4d05-86c1-bf30b937130d: local='character/Ellie/test-value' (POSES_ELLIE_TRAILING_SLASH) vs disk='character/Ellie/file-value' (POSES_ELLIE_TRAILING_SLASH)"
+    ],
+    "diagnostics": [],
+    "preserved_unsaved": [
+      "3376b94b-a28d-4d05-86c1-bf30b937130d"
+    ],
+    "removed": [
+      "a51e17ae-34fc-47d5-ba0f-64c2c9b771f7"
+    ],
+    "suppressed_deleted": [
+      "00000000-d9fa-4b91-b704-e6af1f1339ef",
+      "79a4f887-ab60-4bd4-94da-d572e27d6aed",
+      "81811c31-1a88-4bd7-bb34-c6fc2607a12e",
+      "82162c1f-06cc-4d91-a9bf-4f72c104e348"
+    ],
+    "updated": [
+      "b06132f6-5687-4751-a6dd-392740eb3c46",
+      "d7916a31-6ca9-4909-955f-182ca2b81fa3"
+    ]
+  },
+  "binary_sha256": "0abf91128e02ea8aceadc9618700458b4de9815591a4383fca41da09b01d9333"
+}

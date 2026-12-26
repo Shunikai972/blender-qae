@@ -169,8 +169,13 @@ pub fn execute(engine: &mut AetherEngine, idname: &str, params: &Value) -> Resul
         }
         "ed.lib_id_unlink" => {
             let id = opt_str(params, "id").unwrap_or("Cube");
-            let removed = engine.scene.find_by_name(id).map(|o| o.id).and_then(|oid| engine.scene.objects.remove(&oid)).is_some();
-            if removed { engine.scene.bump_revision(format!("ed.lib_id_unlink '{id}'")); }
+            let removed=if let Some(oid)=engine.scene.find_by_name(id).map(|o|o.id){
+                let gone=std::collections::BTreeSet::from([oid]);
+                engine.scene=crate::ops_codex_w2_persistent_constraints::removed_scene(&engine.scene,&gone)?;
+                engine.w152.selected_objects.remove(id);engine.w149.outliner.selected_objects.remove(id);
+                engine.w142.hidden_objects.remove(id);engine.w142.hidden_render.remove(id);
+                true
+            }else{false};
             Ok(json!({ "op": idname, "unlinked": removed, "backend": "rust_native" }))
         }
 

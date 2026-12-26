@@ -1,0 +1,137 @@
+{
+  "wave": 215,
+  "blender_version": "5.2.2 LTS",
+  "passed": 8,
+  "total": 8,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "mapping_point_rot",
+      "pass": true,
+      "max_error": 1.6e-05,
+      "tolerance": 0.0005,
+      "aether": [
+        0.313265,
+        0.206151,
+        0.717772
+      ],
+      "blender": [
+        0.31325,
+        0.206144,
+        0.717769
+      ]
+    },
+    {
+      "name": "noise_fbm_custom",
+      "pass": true,
+      "max_error": 4.1e-05,
+      "tolerance": 0.0005,
+      "aether": [
+        0.551052,
+        0.551052,
+        0.551052
+      ],
+      "blender": [
+        0.551094,
+        0.551094,
+        0.551094
+      ]
+    },
+    {
+      "name": "voronoi_manhattan_f1",
+      "pass": true,
+      "max_error": 7.2e-05,
+      "tolerance": 0.0005,
+      "aether": [
+        1.107101,
+        1.107101,
+        1.107101
+      ],
+      "blender": [
+        1.107029,
+        1.107029,
+        1.107029
+      ]
+    },
+    {
+      "name": "voronoi_chebychev_f1",
+      "pass": true,
+      "max_error": 2.2e-05,
+      "tolerance": 0.0005,
+      "aether": [
+        0.537517,
+        0.537517,
+        0.537517
+      ],
+      "blender": [
+        0.537495,
+        0.537495,
+        0.537495
+      ]
+    },
+    {
+      "name": "voronoi_minkowski_f2",
+      "pass": true,
+      "max_error": 5.1e-05,
+      "tolerance": 0.0005,
+      "aether": [
+        0.966596,
+        0.966596,
+        0.966596
+      ],
+      "blender": [
+        0.966544,
+        0.966544,
+        0.966544
+      ]
+    },
+    {
+      "name": "voronoi_manhattan_f2",
+      "pass": true,
+      "max_error": 7.2e-05,
+      "tolerance": 0.0005,
+      "aether": [
+        1.386211,
+        1.386211,
+        1.386211
+      ],
+      "blender": [
+        1.386139,
+        1.386139,
+        1.386139
+      ]
+    },
+    {
+      "name": "vector_math_dot",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.86,
+        0.86,
+        0.86
+      ],
+      "blender": [
+        0.86,
+        0.86,
+        0.86
+      ]
+    },
+    {
+      "name": "vector_math_cross",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.24,
+        0.02,
+        0.0
+      ],
+      "blender": [
+        0.24,
+        0.02,
+        0.0
+      ]
+    }
+  ]
+}

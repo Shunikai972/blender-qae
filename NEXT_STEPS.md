@@ -1,8 +1,9 @@
 # Prochaines étapes — AETHER
 
-> Vague 166 terminée (`193/193` défaut, `208/208` `--all-features` propre, `80` rapports `471/471 PASS`, `routed = 2 439/2 499`, `described_native = 2 201/2 499`).
+> Archive native Rust : branche indépendante. La couche hybride et ses tests sont documentés sur `blender-hybrid`. Les compteurs de parité restent 160/200 PARITY_VERIFIED et 40 TESTED.
 
-1. **Rendu Cycles / EEVEE** : MIS multi-rebonds, `Sheen Tint` sur `PrincipledBsdf`, volumétrie multi-passes et débruitage temporel EEVEE Next dans l'UI live.
-2. **Remesh natif quad** : remplacer le repli `apply_remesh_voxel` de `object.quadriflow_remesh` par un solveur de remaillage quad dédié si requis.
-3. **Formats I/O** : codecs Blosc2 / OpenVDB v3 lorsque des vecteurs de référence seront disponibles, cas Alembic `.abc` multi-UV et `FBX`/`USD` avancés.
-4. **Honnêteté de mesure** : ne jamais implémenter de faux stubs ni déclarer à 100 % absolu les `238` opérateurs modaux/GUI/XR/vidéo refusés et les `60` identifiants OS/réseau/marketplace non routés.
+> Vagues 255–260 terminées (`105/105` `ShaderNodeKind` WGSL, `A2` & `A4` à `0 UNTESTED`, `152` rapports non-Codex **`1 005/1 005 PASS`**, `26/27` crates verts après fix `aether_render/Cargo.toml`).
+
+1. **Aligner les `3` tests historiques `aether_mcp`** (`wave83_routes.rs` après maj `image.open_images` dans `tools/audit_operators.py`, `wave96_operator_verify.rs` pour `EDIT` mode, `wave98_all_families.rs` pour `SCULPT` mode) sans affaiblir les contrats stricts de Codex A6.
+2. **Poursuivre le backlog `A1`–`A6` par vagues** (idéalement via `/goal`) : `A1` (`10` brosses sculpt restantes + `36 PARTIAL` + `quad.diagonal_experiment`), `A2` (`31 PARTIAL`), `A3` (`420` nœuds GN `UNTESTED` + `135 PARTIAL`), `A4` (`25 PARTIAL`), `A5` (`13 PARTIAL`), `A6` (`2 165` opérateurs historiques `UNTESTED` + `60` non routés).
+3. **Blocages environnementaux conservés** : `OSL` (`oslc`/`liboslexec.dll` absents) et compilation complète `upstream/blender` (MSVC absent).

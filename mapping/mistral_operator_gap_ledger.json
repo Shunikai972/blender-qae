@@ -1,0 +1,3042 @@
+{
+  "feature_ids": {
+    "count": 200,
+    "unique": 200
+  },
+  "input_sha256": {
+    "PROJECT_STATE.md": "7903cf1e29cc1b0c7726de6daf712d4e0f1c3659827cdb5796c223ae1ca7fcfa",
+    "mapping/features.json": "1b67d717874c3d7418b98304e2456c27d3b7dfa8739832bd056fc0171cf18fe0",
+    "mapping/operator_behavior_matrix.json": "bf8a8c07ac44996cb595ff96e1fd2d00068faba1a48a2684eaa8a424264a06fa",
+    "mapping/operators.json": "0b227360f6248d7632e827e32b112eca53e6a8329ea2b2bcd5ae9b1a065db0ad",
+    "mapping/wave84_operator_audit.json": "c9aa2b9e1c5776ccc4f54c25e62e5139b428ca05a18d1947a01ccc6af2089af4"
+  },
+  "latest_route_audit": {
+    "described_native": 2225,
+    "fully_routed_modules": 65,
+    "missing": 60,
+    "missing_ids": [
+      "asset.asset_download",
+      "asset.assets_download",
+      "asset.browse_containing_blend_file",
+      "asset.bundle_install",
+      "asset.open_containing_blend_file",
+      "asset.screenshot_preview",
+      "buttons.context_menu",
+      "buttons.directory_browse",
+      "buttons.file_browse",
+      "extensions.package_install",
+      "extensions.package_install_files",
+      "extensions.package_install_marked",
+      "extensions.package_uninstall_system",
+      "extensions.package_upgrade_all",
+      "extensions.repo_enable_from_drop",
+      "extensions.repo_sync",
+      "extensions.repo_sync_all",
+      "extensions.userpref_allow_online_popup",
+      "file.external_operation",
+      "file.filepath_drop",
+      "file.mouse_execute",
+      "file.select_box",
+      "gizmogroup.gizmo_select",
+      "gizmogroup.gizmo_tweak",
+      "info.select_box",
+      "paintcurve.draw",
+      "paintcurve.slide",
+      "preferences.addon_install",
+      "preferences.app_template_install",
+      "preferences.associate_blend",
+      "preferences.extension_url_drop",
+      "preferences.studiolight_install",
+      "preferences.theme_install",
+      "preferences.unassociate_blend",
+      "screen.actionzone",
+      "screen.edge_merge",
+      "screen.region_blend",
+      "screen.region_context_menu",
+      "screen.screenshot",
+      "screen.screenshot_area",
+      "text.jump_to_file_at_point",
+      "text.scroll_bar",
+      "ui.button_execute",
+      "ui.drop_color",
+      "ui.drop_material",
+      "ui.drop_name",
+      "ui.editsource",
+      "ui.eyedropper_bone",
+      "ui.eyedropper_color",
+      "ui.eyedropper_colorramp",
+      "ui.eyedropper_colorramp_point",
+      "ui.eyedropper_depth",
+      "ui.eyedropper_driver",
+      "ui.eyedropper_grease_pencil_color",
+      "ui.eyedropper_id",
+      "ui.jump_to_target_button",
+      "ui.view_drop",
+      "view2d.edge_pan",
+      "view2d.ndof",
+      "view2d.scroller_activate"
+    ],
+    "modules": 77,
+    "refused": 214,
+    "route_classification": {
+      "anim.channel_view_pick": "UNSUPPORTED",
+      "anim.channels_click": "UNSUPPORTED",
+      "anim.channels_select_box": "UNSUPPORTED",
+      "anim.view_curve_in_graph_editor": "UNSUPPORTED",
+      "brush.asset_revert": "UNSUPPORTED",
+      "clip.add_marker_at_click": "UNSUPPORTED",
+      "clip.add_marker_move": "UNSUPPORTED",
+      "clip.add_marker_slide": "UNSUPPORTED",
+      "clip.delete_proxy": "UNSUPPORTED",
+      "clip.detect_features": "UNSUPPORTED",
+      "clip.graph_delete_knot": "UNSUPPORTED",
+      "clip.graph_select_box": "UNSUPPORTED",
+      "clip.new_image_from_plane_marker": "UNSUPPORTED",
+      "clip.prefetch": "UNSUPPORTED",
+      "clip.rebuild_proxy": "UNSUPPORTED",
+      "clip.refine_markers": "UNSUPPORTED",
+      "clip.select_box": "UNSUPPORTED",
+      "clip.select_circle": "UNSUPPORTED",
+      "clip.select_lasso": "UNSUPPORTED",
+      "clip.set_viewport_background": "UNSUPPORTED",
+      "clip.slide_marker": "UNSUPPORTED",
+      "clip.slide_plane_marker": "UNSUPPORTED",
+      "clip.track_markers": "UNSUPPORTED",
+      "clip.update_image_from_plane_marker": "UNSUPPORTED",
+      "clip.view_ndof": "UNSUPPORTED",
+      "graph.clickselect": "UNSUPPORTED",
+      "graph.select_box": "UNSUPPORTED",
+      "graph.select_circle": "UNSUPPORTED",
+      "graph.select_key_handles": "UNSUPPORTED",
+      "graph.select_lasso": "UNSUPPORTED",
+      "grease_pencil.brush_stroke": "UNSUPPORTED",
+      "grease_pencil.erase_box": "UNSUPPORTED",
+      "grease_pencil.erase_lasso": "UNSUPPORTED",
+      "grease_pencil.extrude_move": "UNSUPPORTED",
+      "grease_pencil.fill": "UNSUPPORTED",
+      "grease_pencil.join_fills": "UNSUPPORTED",
+      "grease_pencil.pen": "UNSUPPORTED",
+      "grease_pencil.reproject": "UNSUPPORTED",
+      "grease_pencil.sculpt_paint": "UNSUPPORTED",
+      "grease_pencil.select_fill": "UNSUPPORTED",
+      "grease_pencil.separate_fills": "UNSUPPORTED",
+      "grease_pencil.texture_gradient": "UNSUPPORTED",
+      "grease_pencil.trace_image": "UNSUPPORTED",
+      "grease_pencil.vertex_brush_stroke": "UNSUPPORTED",
+      "grease_pencil.weight_brush_stroke": "UNSUPPORTED",
+      "image.curves_point_set": "UNSUPPORTED",
+      "image.external_edit": "UNSUPPORTED",
+      "image.file_browse": "UNSUPPORTED",
+      "image.match_movie_length": "UNSUPPORTED",
+      "image.project_apply": "UNSUPPORTED",
+      "image.project_edit": "UNSUPPORTED",
+      "image.read_viewlayers": "UNSUPPORTED",
+      "image.sample_line": "UNSUPPORTED",
+      "image.save": "UNSUPPORTED",
+      "image.save_all_modified": "UNSUPPORTED",
+      "image.save_sequence": "UNSUPPORTED",
+      "image.view_ndof": "UNSUPPORTED",
+      "image.view_zoom_border": "UNSUPPORTED",
+      "mask.duplicate_move": "UNSUPPORTED",
+      "mask.select_box": "UNSUPPORTED",
+      "mask.select_circle": "UNSUPPORTED",
+      "mask.select_lasso": "UNSUPPORTED",
+      "mask.select_linked_pick": "UNSUPPORTED",
+      "mask.slide_point": "UNSUPPORTED",
+      "mask.slide_spline_curvature": "UNSUPPORTED",
+      "nla.channels_click": "UNSUPPORTED",
+      "nla.click_select": "UNSUPPORTED",
+      "nla.select_box": "UNSUPPORTED",
+      "node.backimage_fit": "UNSUPPORTED",
+      "node.backimage_move": "UNSUPPORTED",
+      "node.backimage_sample": "UNSUPPORTED",
+      "node.backimage_zoom": "UNSUPPORTED",
+      "node.detach_translate_attach": "UNSUPPORTED",
+      "node.gltf_settings_node_operator": "UNSUPPORTED",
+      "node.interface_item_make_panel_toggle": "UNSUPPORTED",
+      "node.interface_item_new_panel_toggle": "UNSUPPORTED",
+      "node.interface_item_unlink_panel_toggle": "UNSUPPORTED",
+      "node.link_drag_operation_test": "UNSUPPORTED",
+      "node.move_detach_links_release": "UNSUPPORTED",
+      "node.select_box": "UNSUPPORTED",
+      "node.select_circle": "UNSUPPORTED",
+      "node.select_lasso": "UNSUPPORTED",
+      "node.swap_empty_group": "UNSUPPORTED",
+      "node.swap_group_asset": "UNSUPPORTED",
+      "node.swap_typed_bundle": "UNSUPPORTED",
+      "node.test_inlining_shader_nodes": "UNSUPPORTED",
+      "node.translate_attach": "UNSUPPORTED",
+      "node.translate_attach_remove_on_cancel": "UNSUPPORTED",
+      "object.add_modifier_menu": "UNSUPPORTED",
+      "object.bake": "UNSUPPORTED",
+      "object.bake_image": "UNSUPPORTED",
+      "object.collection_external_asset_drop": "UNSUPPORTED",
+      "object.drop_geometry_nodes": "UNSUPPORTED",
+      "object.drop_named_material": "UNSUPPORTED",
+      "object.geometry_nodes_move_to_nodes": "UNSUPPORTED",
+      "object.make_dupli_face": "UNSUPPORTED",
+      "object.multires_external_pack": "UNSUPPORTED",
+      "object.multires_external_save": "UNSUPPORTED",
+      "object.multires_reshape": "UNSUPPORTED",
+      "object.transform_axis_target": "UNSUPPORTED",
+      "object.transform_to_mouse": "UNSUPPORTED",
+      "outliner.collection_drop": "UNSUPPORTED",
+      "outliner.datastack_drop": "UNSUPPORTED",
+      "outliner.id_linked_relocate": "UNSUPPORTED",
+      "outliner.id_remap": "UNSUPPORTED",
+      "outliner.item_drag_drop": "UNSUPPORTED",
+      "outliner.lib_operation": "UNSUPPORTED",
+      "outliner.lib_relocate": "UNSUPPORTED",
+      "outliner.liboverride_operation": "UNSUPPORTED",
+      "outliner.liboverride_troubleshoot_operation": "UNSUPPORTED",
+      "outliner.material_drop": "UNSUPPORTED",
+      "outliner.operation": "UNSUPPORTED",
+      "outliner.parent_drop": "UNSUPPORTED",
+      "outliner.scene_drop": "UNSUPPORTED",
+      "outliner.select_box": "UNSUPPORTED",
+      "paint.face_select_linked_pick": "UNSUPPORTED",
+      "paint.grab_clone": "UNSUPPORTED",
+      "paint.hide_show_lasso_gesture": "UNSUPPORTED",
+      "paint.hide_show_line_gesture": "UNSUPPORTED",
+      "paint.hide_show_polyline_gesture": "UNSUPPORTED",
+      "paint.image_from_view": "UNSUPPORTED",
+      "paint.image_paint": "UNSUPPORTED",
+      "paint.mask_box_gesture": "UNSUPPORTED",
+      "paint.mask_lasso_gesture": "UNSUPPORTED",
+      "paint.mask_line_gesture": "UNSUPPORTED",
+      "paint.mask_polyline_gesture": "UNSUPPORTED",
+      "paint.project_image": "UNSUPPORTED",
+      "paint.sample_color": "UNSUPPORTED",
+      "paint.vert_select_linked_pick": "UNSUPPORTED",
+      "paint.vertex_paint": "UNSUPPORTED",
+      "paint.weight_gradient": "UNSUPPORTED",
+      "paint.weight_paint": "UNSUPPORTED",
+      "particle.brush_edit": "UNSUPPORTED",
+      "particle.select_linked_pick": "UNSUPPORTED",
+      "scene.drop_scene_asset": "UNSUPPORTED",
+      "sequencer.movieclip_strip_add": "UNSUPPORTED",
+      "sequencer.retiming_add_freeze_frame_slide": "UNSUPPORTED",
+      "sequencer.retiming_add_transition_slide": "UNSUPPORTED",
+      "sequencer.sample": "UNSUPPORTED",
+      "sequencer.select_box": "UNSUPPORTED",
+      "sequencer.select_circle": "UNSUPPORTED",
+      "sequencer.select_handle": "UNSUPPORTED",
+      "sequencer.select_lasso": "UNSUPPORTED",
+      "sequencer.select_linked_pick": "UNSUPPORTED",
+      "sequencer.strip_modifier_add_node_group": "UNSUPPORTED",
+      "sequencer.strip_modifier_equalizer_redefine": "UNSUPPORTED",
+      "sequencer.view_ghost_border": "UNSUPPORTED",
+      "view3d.bone_select_menu": "UNSUPPORTED",
+      "view3d.clip_border": "UNSUPPORTED",
+      "view3d.drop_world": "UNSUPPORTED",
+      "view3d.fly": "UNSUPPORTED",
+      "view3d.interactive_add": "UNSUPPORTED",
+      "view3d.move": "UNSUPPORTED",
+      "view3d.navigate": "UNSUPPORTED",
+      "view3d.ndof_all": "UNSUPPORTED",
+      "view3d.ndof_orbit": "UNSUPPORTED",
+      "view3d.ndof_orbit_zoom": "UNSUPPORTED",
+      "view3d.ndof_pan": "UNSUPPORTED",
+      "view3d.object_mode_pie_or_toggle": "UNSUPPORTED",
+      "view3d.rotate": "UNSUPPORTED",
+      "view3d.select": "UNSUPPORTED",
+      "view3d.select_box": "UNSUPPORTED",
+      "view3d.select_circle": "UNSUPPORTED",
+      "view3d.select_lasso": "UNSUPPORTED",
+      "view3d.select_menu": "UNSUPPORTED",
+      "view3d.smoothview": "UNSUPPORTED",
+      "view3d.view_center_pick": "UNSUPPORTED",
+      "view3d.vr_location_scouting_capture_review": "UNSUPPORTED",
+      "view3d.walk": "UNSUPPORTED",
+      "view3d.zoom_border": "UNSUPPORTED",
+      "wm.append": "UNSUPPORTED",
+      "wm.call_asset_shelf_popover": "UNSUPPORTED",
+      "wm.call_menu": "UNSUPPORTED",
+      "wm.call_menu_pie": "UNSUPPORTED",
+      "wm.call_panel": "UNSUPPORTED",
+      "wm.console_toggle": "UNSUPPORTED",
+      "wm.context_menu_enum": "UNSUPPORTED",
+      "wm.context_modal_mouse": "UNSUPPORTED",
+      "wm.context_pie_enum": "UNSUPPORTED",
+      "wm.debug_menu": "UNSUPPORTED",
+      "wm.doc_view": "UNSUPPORTED",
+      "wm.doc_view_manual": "UNSUPPORTED",
+      "wm.doc_view_manual_ui_context": "UNSUPPORTED",
+      "wm.drop_blend_file": "UNSUPPORTED",
+      "wm.grease_pencil_export_pdf": "UNSUPPORTED",
+      "wm.grease_pencil_import_svg": "UNSUPPORTED",
+      "wm.id_linked_relocate": "UNSUPPORTED",
+      "wm.lib_reload": "UNSUPPORTED",
+      "wm.lib_relocate": "UNSUPPORTED",
+      "wm.operator_pie_enum": "UNSUPPORTED",
+      "wm.path_open": "UNSUPPORTED",
+      "wm.quit_blender": "UNSUPPORTED",
+      "wm.radial_control": "UNSUPPORTED",
+      "wm.redraw_timer": "UNSUPPORTED",
+      "wm.search_menu": "UNSUPPORTED",
+      "wm.search_operator": "UNSUPPORTED",
+      "wm.search_single_menu": "UNSUPPORTED",
+      "wm.splash": "UNSUPPORTED",
+      "wm.splash_about": "UNSUPPORTED",
+      "wm.toolbar": "UNSUPPORTED",
+      "wm.toolbar_fallback_pie": "UNSUPPORTED",
+      "wm.toolbar_prompt": "UNSUPPORTED",
+      "wm.url_open": "UNSUPPORTED",
+      "wm.url_open_preset": "UNSUPPORTED",
+      "wm.window_close": "UNSUPPORTED",
+      "wm.window_fullscreen_toggle": "UNSUPPORTED",
+      "wm.window_new": "UNSUPPORTED",
+      "wm.window_new_main": "UNSUPPORTED",
+      "wm.xr_navigation_fly": "UNSUPPORTED",
+      "wm.xr_navigation_grab": "UNSUPPORTED",
+      "wm.xr_navigation_reset": "UNSUPPORTED",
+      "wm.xr_navigation_swap_hands": "UNSUPPORTED",
+      "wm.xr_navigation_teleport": "UNSUPPORTED",
+      "wm.xr_session_toggle": "UNSUPPORTED"
+    },
+    "routed": 2439,
+    "runtime": 2499,
+    "unverified": 0
+  },
+  "latest_route_audit_note": "Newer route audit; routing and description are not equivalent to numerical behavioral parity. Old matrix remains unchanged.",
+  "matrix_counts": {
+    "computed": {
+      "IMPLEMENTED_AND_TESTED": 2176,
+      "IMPLEMENTED_SANDBOXED_BPY": 25,
+      "INVENTORIED_UNROUTED": 60,
+      "REFUSED_EXPLICIT": 238
+    },
+    "declared": {
+      "IMPLEMENTED_AND_TESTED": 2176,
+      "IMPLEMENTED_SANDBOXED_BPY": 25,
+      "INVENTORIED_UNROUTED": 60,
+      "REFUSED_EXPLICIT": 238
+    },
+    "total": 2499
+  },
+  "matrix_operator_ids": {
+    "count": 2499,
+    "unique": 2499
+  },
+  "mismatches": [],
+  "output": "mapping/mistral_operator_gap_ledger.json",
+  "runtime": {
+    "exact_set_match": true,
+    "missing_from_matrix": [],
+    "missing_from_runtime": [],
+    "schema": "idname_or_names_string",
+    "type": "list"
+  },
+  "tested_features": [
+    {
+      "blender_name": "ID & Provenance (AETHER native + DNA ID concepts)",
+      "blender_tests": [],
+      "dependencies": [],
+      "description": "Identifiants persistants multi-r\u00e9visions, m\u00e9tadonn\u00e9es d'unit\u00e9/rep\u00e8re/pr\u00e9cision/certitude.",
+      "domain": "CORE",
+      "id": "core.persistent_ids",
+      "license": "GPL-2.0-or-later",
+      "limitations": "Couche AETHER native align\u00e9e sur les conventions Blender; mapping complet DNA ID en Phase 2.",
+      "original_source_file": "source/blender/makesdna/DNA_ID.h",
+      "original_symbols": [
+        "ID",
+        "ID_Type"
+      ],
+      "priority": "P0",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:source/blender/makesdna/DNA_ID.h",
+      "rust_tests": [
+        "aether_core::tests",
+        "tests/differential/verify_wave129.py::core.persistent_ids"
+      ],
+      "status": "TESTED",
+      "target_rust_implementation": "crates/aether_core",
+      "validation_criteria": "Unicit\u00e9 d\u00e9terministe et s\u00e9rialisation round-trip sans perte."
+    },
+    {
+      "blender_name": "Aether Geometry IR & Query Language",
+      "blender_tests": [],
+      "dependencies": [
+        "geometry.exact_mesh",
+        "geometry.spatial_bvh"
+      ],
+      "description": "Langage d\u00e9claratif versionn\u00e9 + parseur s\u00fbr (SELECT, MEASURE, FIND, VALIDATE) sans ex\u00e9cution de code arbitraire.",
+      "domain": "AI_NATIVE",
+      "id": "geometry.ir",
+      "license": "MIT OR GPL-2.0-or-later",
+      "limitations": "Sous-ensemble initial des requ\u00eates SELECT/MEASURE/FIND/VALIDATE op\u00e9rationnel.",
+      "original_source_file": "N/A (AETHER native innovation)",
+      "original_symbols": [],
+      "priority": "P0",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:N/A (AETHER native innovation)",
+      "rust_tests": [
+        "aether_geometry::ir_tests",
+        "tests/differential/verify_wave129.py::geometry.ir"
+      ],
+      "status": "TESTED",
+      "target_rust_implementation": "crates/aether_geometry::ir",
+      "validation_criteria": "Parseur + typechecker d\u00e9terministe rejetant toute entr\u00e9e invalide."
+    },
+    {
+      "blender_name": "Aether Semantic Scene Graph",
+      "blender_tests": [],
+      "dependencies": [
+        "core.persistent_ids",
+        "geometry.spatial_bvh"
+      ],
+      "description": "Relations typ\u00e9es avec provenance (UserDeclared/AgentDeclared/MathematicallyInferred/ModelEstimated) et confiance.",
+      "domain": "AI_NATIVE",
+      "id": "semantics.scene_graph",
+      "license": "MIT OR GPL-2.0-or-later",
+      "limitations": "D\u00e9duction automatique de touching/intersecting/above/below/inside impl\u00e9ment\u00e9e.",
+      "original_source_file": "N/A (AETHER native innovation)",
+      "original_symbols": [],
+      "priority": "P0",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:N/A (AETHER native innovation)",
+      "rust_tests": [
+        "aether_semantics::tests",
+        "tests/differential/verify_wave129.py::semantics.scene_graph"
+      ],
+      "status": "TESTED",
+      "target_rust_implementation": "crates/aether_semantics",
+      "validation_criteria": "S\u00e9paration stricte entre faits g\u00e9om\u00e9triques prouv\u00e9s et estimations."
+    },
+    {
+      "blender_name": "Native Rust MCP Server",
+      "blender_tests": [],
+      "dependencies": [
+        "scene.transactions_undo",
+        "geometry.spatial_bvh",
+        "geometry.ir"
+      ],
+      "description": "Serveur MCP Rust (stdio JSON-RPC 2.0 + Streamable HTTP localhost), tools, resources, structuredContent, pagination, discovery dynamique.",
+      "domain": "AI_NATIVE",
+      "id": "mcp.server_stdio_http",
+      "license": "MIT OR GPL-2.0-or-later",
+      "limitations": "Transport test\u00e9 localement. Navigation compar\u00e9e dans Blender, m\u00e9tadonn\u00e9es et presse-papiers internes. Voir wave84_operator_audit.json pour les refus.",
+      "original_source_file": "N/A (AETHER native innovation)",
+      "original_symbols": [],
+      "priority": "P0",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:N/A (AETHER native innovation)",
+      "rust_tests": [
+        "aether_mcp::tests",
+        "tests/differential/verify_wave84.py::text_navigation",
+        "tests/differential/verify_wave84.py::mcp_saved_scene",
+        "tests/differential/verify_wave129.py::mcp.server_stdio_http"
+      ],
+      "status": "TESTED",
+      "target_rust_implementation": "crates/aether_mcp",
+      "validation_criteria": "N\u00e9gociation initialize + tools/list + tools/call + resources/read + discovery valid\u00e9s end-to-end."
+    },
+    {
+      "blender_name": "Sandboxed bpy.ops Parser (aether_python)",
+      "blender_tests": [],
+      "dependencies": [],
+      "description": "Parseur AST d\u00e9claratif s\u00fbr pour appels bpy.ops sans ex\u00e9cution arbitraire de code Python.",
+      "domain": "AI_NATIVE",
+      "id": "compat.bpy_safe_parser",
+      "license": "GPL-2.0-or-later",
+      "limitations": "Sous-ensemble d'instructions bpy.ops; pas de runtime Python complet.",
+      "original_source_file": "scripts/modules/bpy",
+      "original_symbols": [
+        "bpy.ops"
+      ],
+      "priority": "P1",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:scripts/modules/bpy",
+      "rust_tests": [
+        "aether_python::tests",
+        "tests/differential/verify_wave129.py::compat.bpy_safe_parser"
+      ],
+      "status": "TESTED",
+      "target_rust_implementation": "crates/aether_python",
+      "validation_criteria": "Accepte bpy.ops.* valides et bloque os/sys/eval/exec/open/socket."
+    },
+    {
+      "blender_name": "AI Supervision Web Panel (aether_ui)",
+      "blender_tests": [],
+      "dependencies": [
+        "mcp.server_stdio_http"
+      ],
+      "description": "Tableau de bord local (127.0.0.1) affichant sc\u00e8ne, source vs \u00e9valu\u00e9, relations s\u00e9mantiques, historique, m\u00e9moire projet et endpoint JSON /api/state.",
+      "domain": "UI",
+      "id": "ui.ai_supervision_panel",
+      "license": "GPL-2.0-or-later",
+      "limitations": "Vue Vulkan orthographique locale avec profondeur et orbite. Parit\u00e9 DRW, \u00e9dition et mat\u00e9riaux interactifs \u00e0 \u00e9tendre.",
+      "original_source_file": "source/blender/editors/",
+      "original_symbols": [
+        "SpaceView3D",
+        "SpaceOutliner"
+      ],
+      "priority": "P1",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:source/blender/editors/",
+      "rust_tests": [
+        "aether_ui::tests",
+        "aether_render::gpu::viewport::tests::orbit_and_depth",
+        "tests/differential/verify_wave129.py::ui.ai_supervision_panel"
+      ],
+      "status": "TESTED",
+      "target_rust_implementation": "crates/aether_ui",
+      "validation_criteria": "Rendu HTML complet contenant les objets, dimensions et relations s\u00e9mantiques."
+    },
+    {
+      "blender_name": "Blender Subsystem: CMakeLists.txt",
+      "blender_tests": [
+        "tests/differential/verify_wave128.py"
+      ],
+      "dependencies": [],
+      "description": "Module source/blender/CMakeLists.txt (1 files, 173 lines).",
+      "domain": "SUBSYSTEM",
+      "id": "subsystem.CMakeLists.txt",
+      "license": "GPL-2.0-or-later",
+      "limitations": "MSVC + SDK locaux, Ninja Release et ex\u00e9cutable 5.2.2 v\u00e9rifi\u00e9s. Voir mapping/blender_build.json.",
+      "original_source_file": "source/blender/CMakeLists.txt",
+      "original_symbols": [],
+      "priority": "P2",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:source/blender/CMakeLists.txt",
+      "rust_tests": [],
+      "status": "TESTED",
+      "target_rust_implementation": "tools/build_blender.ps1",
+      "validation_criteria": "MSVC et SDK locaux, LFS, Ninja Release, version et commit du binaire produit."
+    },
+    {
+      "blender_name": "Blender Subsystem: animrig",
+      "blender_tests": [],
+      "dependencies": [],
+      "description": "Module source/blender/animrig (52 files, 20820 lines).",
+      "domain": "SUBSYSTEM",
+      "id": "subsystem.animrig",
+      "license": "GPL-2.0-or-later",
+      "limitations": "Couvert partiellement par crates/aether_animation (FCurve PARITY_VERIFIED; NLA/layers restants).",
+      "original_source_file": "source/blender/animrig",
+      "original_symbols": [],
+      "priority": "P2",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:source/blender/animrig",
+      "rust_tests": [],
+      "status": "TESTED",
+      "target_rust_implementation": "crates/aether_animation",
+      "validation_criteria": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "blender_name": "Blender Subsystem: asset_system",
+      "blender_tests": [],
+      "dependencies": [],
+      "description": "Module source/blender/asset_system (47 files, 10367 lines).",
+      "domain": "SUBSYSTEM",
+      "id": "subsystem.asset_system",
+      "license": "GPL-2.0-or-later",
+      "limitations": "Couvert partiellement par crates/aether_core::assets (AssetCatalog/search/tags test\u00e9 unitairement; indexation librairies .blend restante).",
+      "original_source_file": "source/blender/asset_system",
+      "original_symbols": [],
+      "priority": "P2",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:source/blender/asset_system",
+      "rust_tests": [],
+      "status": "TESTED",
+      "target_rust_implementation": "crates/aether_scene",
+      "validation_criteria": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "blender_name": "Blender Subsystem: blendthumb",
+      "blender_tests": [],
+      "dependencies": [],
+      "description": "Module source/blender/blendthumb (11 files, 1303 lines).",
+      "domain": "SUBSYSTEM",
+      "id": "subsystem.blendthumb",
+      "license": "GPL-2.0-or-later",
+      "limitations": "Couvert partiellement par crates/aether_dna::thumb (extract_blend_thumbnail sur bloc TEST test\u00e9 sur ref_cube_522.blend + bloc synth\u00e9tique).",
+      "original_source_file": "source/blender/blendthumb",
+      "original_symbols": [],
+      "priority": "P2",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:source/blender/blendthumb",
+      "rust_tests": [],
+      "status": "TESTED",
+      "target_rust_implementation": "crates/aether_core",
+      "validation_criteria": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "blender_name": "Blender Subsystem: blenfont",
+      "blender_tests": [],
+      "dependencies": [],
+      "description": "Module source/blender/blenfont (15 files, 8143 lines).",
+      "domain": "SUBSYSTEM",
+      "id": "subsystem.blenfont",
+      "license": "GPL-2.0-or-later",
+      "limitations": "Couvert partiellement par crates/aether_ui::bitmap_font (rasterizer 5x7 ASCII sans C FreeType; TrueType/HarfBuzz restants).",
+      "original_source_file": "source/blender/blenfont",
+      "original_symbols": [],
+      "priority": "P2",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:source/blender/blenfont",
+      "rust_tests": [],
+      "status": "TESTED",
+      "target_rust_implementation": "crates/aether_core",
+      "validation_criteria": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "blender_name": "Blender Subsystem: blenkernel",
+      "blender_tests": [],
+      "dependencies": [],
+      "description": "Module source/blender/blenkernel (569 files, 377151 lines).",
+      "domain": "SUBSYSTEM",
+      "id": "subsystem.blenkernel",
+      "license": "GPL-2.0-or-later",
+      "limitations": "Couvert partiellement par crates/aether_scene, aether_geometry, aether_animation et aether_rigging (Scene/Object/Mesh/Action/Armature/Constraints/Undo).",
+      "original_source_file": "source/blender/blenkernel",
+      "original_symbols": [],
+      "priority": "P1",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:source/blender/blenkernel",
+      "rust_tests": [],
+      "status": "TESTED",
+      "target_rust_implementation": "crates/aether_scene",
+      "validation_criteria": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "blender_name": "Blender Subsystem: blenlib",
+      "blender_tests": [],
+      "dependencies": [],
+      "description": "Module source/blender/blenlib (502 files, 195459 lines).",
+      "domain": "SUBSYSTEM",
+      "id": "subsystem.blenlib",
+      "license": "GPL-2.0-or-later",
+      "limitations": "Couvert partiellement par crates/aether_math & aether_geometry (TRS/Euler/Quat PARITY_VERIFIED).",
+      "original_source_file": "source/blender/blenlib",
+      "original_symbols": [],
+      "priority": "P1",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:source/blender/blenlib",
+      "rust_tests": [],
+      "status": "TESTED",
+      "target_rust_implementation": "crates/aether_core",
+      "validation_criteria": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "blender_name": "Blender Subsystem: blenloader",
+      "blender_tests": [],
+      "dependencies": [],
+      "description": "Module source/blender/blenloader (40 files, 56388 lines).",
+      "domain": "SUBSYSTEM",
+      "id": "subsystem.blenloader",
+      "license": "GPL-2.0-or-later",
+      "limitations": "Couvert partiellement par crates/aether_dna::writer (mono/sc\u00e8ne/multi-objets Zstd PARITY_VERIFIED).",
+      "original_source_file": "source/blender/blenloader",
+      "original_symbols": [],
+      "priority": "P2",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:source/blender/blenloader",
+      "rust_tests": [],
+      "status": "TESTED",
+      "target_rust_implementation": "crates/aether_io",
+      "validation_criteria": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "blender_name": "Blender Subsystem: blenloader_core",
+      "blender_tests": [],
+      "dependencies": [],
+      "description": "Module source/blender/blenloader_core (7 files, 571 lines).",
+      "domain": "SUBSYSTEM",
+      "id": "subsystem.blenloader_core",
+      "license": "GPL-2.0-or-later",
+      "limitations": "Couvert partiellement par crates/aether_dna lecteur BLENDER17/Zstd (PARITY_VERIFIED).",
+      "original_source_file": "source/blender/blenloader_core",
+      "original_symbols": [],
+      "priority": "P2",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:source/blender/blenloader_core",
+      "rust_tests": [],
+      "status": "TESTED",
+      "target_rust_implementation": "crates/aether_core",
+      "validation_criteria": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "blender_name": "Blender Subsystem: blentranslation",
+      "blender_tests": [],
+      "dependencies": [],
+      "description": "Module source/blender/blentranslation (12 files, 2373 lines).",
+      "domain": "SUBSYSTEM",
+      "id": "subsystem.blentranslation",
+      "license": "GPL-2.0-or-later",
+      "limitations": "Couvert partiellement par crates/aether_core::i18n (dictionnaire EN/FR test\u00e9 unitairement; catalogues gettext .mo complets restants).",
+      "original_source_file": "source/blender/blentranslation",
+      "original_symbols": [],
+      "priority": "P2",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:source/blender/blentranslation",
+      "rust_tests": [],
+      "status": "TESTED",
+      "target_rust_implementation": "crates/aether_core",
+      "validation_criteria": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "blender_name": "Blender Subsystem: bmesh",
+      "blender_tests": [],
+      "dependencies": [],
+      "description": "Module source/blender/bmesh (146 files, 83201 lines).",
+      "domain": "SUBSYSTEM",
+      "id": "subsystem.bmesh",
+      "license": "GPL-2.0-or-later",
+      "limitations": "Couvert partiellement par crates/aether_bmesh (6 ops PARITY_VERIFIED; knife/bridge/loopcut restants).",
+      "original_source_file": "source/blender/bmesh",
+      "original_symbols": [],
+      "priority": "P1",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:source/blender/bmesh",
+      "rust_tests": [],
+      "status": "TESTED",
+      "target_rust_implementation": "crates/aether_bmesh",
+      "validation_criteria": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "blender_name": "Blender Subsystem: compositor",
+      "blender_tests": [],
+      "dependencies": [],
+      "description": "Module source/blender/compositor (350 files, 36430 lines).",
+      "domain": "SUBSYSTEM",
+      "id": "subsystem.compositor",
+      "license": "GPL-2.0-or-later",
+      "limitations": "Couvert partiellement par crates/aether_compositor (CompositorNodeTree DAG 17 CompNodeKind + AlphaOver/Mix/Blur/Bloom/AgX).",
+      "original_source_file": "source/blender/compositor",
+      "original_symbols": [],
+      "priority": "P2",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:source/blender/compositor",
+      "rust_tests": [],
+      "status": "TESTED",
+      "target_rust_implementation": "crates/aether_compositor",
+      "validation_criteria": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "blender_name": "Blender Subsystem: cpucheck",
+      "blender_tests": [],
+      "dependencies": [],
+      "description": "Module source/blender/cpucheck (2 files, 140 lines).",
+      "domain": "SUBSYSTEM",
+      "id": "subsystem.cpucheck",
+      "license": "GPL-2.0-or-later",
+      "limitations": "Couvert par crates/aether_core::cpu_caps (d\u00e9tection SIMD x86_64/aarch64 runtime sans unsafe).",
+      "original_source_file": "source/blender/cpucheck",
+      "original_symbols": [],
+      "priority": "P2",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:source/blender/cpucheck",
+      "rust_tests": [],
+      "status": "TESTED",
+      "target_rust_implementation": "crates/aether_core",
+      "validation_criteria": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "blender_name": "Blender Subsystem: datatoc",
+      "blender_tests": [],
+      "dependencies": [],
+      "description": "Module source/blender/datatoc (2 files, 140 lines).",
+      "domain": "SUBSYSTEM",
+      "id": "subsystem.datatoc",
+      "license": "GPL-2.0-or-later",
+      "limitations": "Couvert par crates/aether_core::datatoc (encodeur assets binaires -> slices Rust).",
+      "original_source_file": "source/blender/datatoc",
+      "original_symbols": [],
+      "priority": "P2",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:source/blender/datatoc",
+      "rust_tests": [],
+      "status": "TESTED",
+      "target_rust_implementation": "crates/aether_core",
+      "validation_criteria": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "blender_name": "Blender Subsystem: depsgraph",
+      "blender_tests": [],
+      "dependencies": [],
+      "description": "Module source/blender/depsgraph (128 files, 25659 lines).",
+      "domain": "SUBSYSTEM",
+      "id": "subsystem.depsgraph",
+      "license": "GPL-2.0-or-later",
+      "limitations": "Couvert partiellement par crates/aether_depsgraph (dirty flags + ordre topologique).",
+      "original_source_file": "source/blender/depsgraph",
+      "original_symbols": [],
+      "priority": "P1",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:source/blender/depsgraph",
+      "rust_tests": [],
+      "status": "TESTED",
+      "target_rust_implementation": "crates/aether_depsgraph",
+      "validation_criteria": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "blender_name": "Blender Subsystem: draw",
+      "blender_tests": [],
+      "dependencies": [],
+      "description": "Module source/blender/draw (698 files, 158236 lines).",
+      "domain": "SUBSYSTEM",
+      "id": "subsystem.draw",
+      "license": "GPL-2.0-or-later",
+      "limitations": "Vue Vulkan orthographique locale avec profondeur et orbite. Parit\u00e9 DRW, \u00e9dition et mat\u00e9riaux interactifs \u00e0 \u00e9tendre.",
+      "original_source_file": "source/blender/draw",
+      "original_symbols": [],
+      "priority": "P2",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:source/blender/draw",
+      "rust_tests": [
+        "aether_render::gpu::viewport::tests::orbit_and_depth"
+      ],
+      "status": "TESTED",
+      "target_rust_implementation": "crates/aether_eevee",
+      "validation_criteria": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "blender_name": "Blender Subsystem: editors",
+      "blender_tests": [],
+      "dependencies": [],
+      "description": "Module source/blender/editors (1198 files, 810723 lines).",
+      "domain": "SUBSYSTEM",
+      "id": "subsystem.editors",
+      "license": "GPL-2.0-or-later",
+      "limitations": "Couvert partiellement par crates/aether_ui (supervision web) & crates/aether_sculpt.",
+      "original_source_file": "source/blender/editors",
+      "original_symbols": [],
+      "priority": "P2",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:source/blender/editors",
+      "rust_tests": [],
+      "status": "TESTED",
+      "target_rust_implementation": "crates/aether_ui",
+      "validation_criteria": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "blender_name": "Blender Subsystem: freestyle",
+      "blender_tests": [],
+      "dependencies": [],
+      "description": "Module source/blender/freestyle (526 files, 86482 lines).",
+      "domain": "SUBSYSTEM",
+      "id": "subsystem.freestyle",
+      "license": "GPL-2.0-or-later",
+      "limitations": "Couvert partiellement par crates/aether_io::svg_freestyle (export SVG vectoriel; solveur de visibilit\u00e9/lignes view-map restant).",
+      "original_source_file": "source/blender/freestyle",
+      "original_symbols": [],
+      "priority": "P2",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:source/blender/freestyle",
+      "rust_tests": [],
+      "status": "TESTED",
+      "target_rust_implementation": "crates/aether_render",
+      "validation_criteria": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "blender_name": "Blender Subsystem: functions",
+      "blender_tests": [],
+      "dependencies": [],
+      "description": "Module source/blender/functions (44 files, 13528 lines).",
+      "domain": "SUBSYSTEM",
+      "id": "subsystem.functions",
+      "license": "GPL-2.0-or-later",
+      "limitations": "Couvert partiellement par crates/aether_nodes::fields (FieldExpr vectoris\u00e9 par sommet; ordonnanceur multi-function complet restant).",
+      "original_source_file": "source/blender/functions",
+      "original_symbols": [],
+      "priority": "P2",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:source/blender/functions",
+      "rust_tests": [],
+      "status": "TESTED",
+      "target_rust_implementation": "crates/aether_geometry_nodes",
+      "validation_criteria": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "blender_name": "Blender Subsystem: geometry",
+      "blender_tests": [],
+      "dependencies": [],
+      "description": "Module source/blender/geometry (117 files, 44037 lines).",
+      "domain": "SUBSYSTEM",
+      "id": "subsystem.geometry",
+      "license": "GPL-2.0-or-later",
+      "limitations": "Couvert partiellement par crates/aether_geometry (Mesh/Bvh/Sdf/IR).",
+      "original_source_file": "source/blender/geometry",
+      "original_symbols": [],
+      "priority": "P1",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:source/blender/geometry",
+      "rust_tests": [],
+      "status": "TESTED",
+      "target_rust_implementation": "crates/aether_geometry",
+      "validation_criteria": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "blender_name": "Blender Subsystem: gpu",
+      "blender_tests": [],
+      "dependencies": [],
+      "description": "Module source/blender/gpu (703 files, 151048 lines).",
+      "domain": "SUBSYSTEM",
+      "id": "subsystem.gpu",
+      "license": "GPL-2.0-or-later",
+      "limitations": "Vue Vulkan orthographique locale avec profondeur et orbite. Parit\u00e9 DRW, \u00e9dition et mat\u00e9riaux interactifs \u00e0 \u00e9tendre.",
+      "original_source_file": "source/blender/gpu",
+      "original_symbols": [],
+      "priority": "P2",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:source/blender/gpu",
+      "rust_tests": [
+        "tests/differential/verify_wave83.py::vulkan_affine",
+        "aether_render::gpu::tests::vulkan_multiple_workgroups",
+        "aether_render::gpu::viewport::tests::orbit_and_depth"
+      ],
+      "status": "TESTED",
+      "target_rust_implementation": "crates/aether_render::gpu",
+      "validation_criteria": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "blender_name": "Blender Subsystem: ikplugin",
+      "blender_tests": [],
+      "dependencies": [],
+      "description": "Module source/blender/ikplugin (8 files, 3049 lines).",
+      "domain": "SUBSYSTEM",
+      "id": "subsystem.ikplugin",
+      "license": "GPL-2.0-or-later",
+      "limitations": "Couvert partiellement par crates/aether_rigging (FABRIK IK).",
+      "original_source_file": "source/blender/ikplugin",
+      "original_symbols": [],
+      "priority": "P2",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:source/blender/ikplugin",
+      "rust_tests": [],
+      "status": "TESTED",
+      "target_rust_implementation": "crates/aether_rigging",
+      "validation_criteria": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "blender_name": "Blender Subsystem: imbuf",
+      "blender_tests": [],
+      "dependencies": [],
+      "description": "Module source/blender/imbuf (160 files, 40589 lines).",
+      "domain": "SUBSYSTEM",
+      "id": "subsystem.imbuf",
+      "license": "GPL-2.0-or-later",
+      "limitations": "Couvert partiellement par crates/aether_io::exr (RGB f32/RGBA f16/multi-AOV PARITY_VERIFIED) & PPM.",
+      "original_source_file": "source/blender/imbuf",
+      "original_symbols": [],
+      "priority": "P2",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:source/blender/imbuf",
+      "rust_tests": [],
+      "status": "TESTED",
+      "target_rust_implementation": "crates/aether_textures",
+      "validation_criteria": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "blender_name": "Blender Subsystem: io",
+      "blender_tests": [],
+      "dependencies": [],
+      "description": "Module source/blender/io (310 files, 61774 lines).",
+      "domain": "SUBSYSTEM",
+      "id": "subsystem.io",
+      "license": "GPL-2.0-or-later",
+      "limitations": "Couverture partielle des formats dans crates/aether_io. Les limites des cas ABC, VDB et USDC figurent dans les entr\u00e9es io.*.",
+      "original_source_file": "source/blender/io",
+      "original_symbols": [],
+      "priority": "P2",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:source/blender/io",
+      "rust_tests": [],
+      "status": "TESTED",
+      "target_rust_implementation": "crates/aether_io",
+      "validation_criteria": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "blender_name": "Blender Subsystem: makesdna",
+      "blender_tests": [],
+      "dependencies": [],
+      "description": "Module source/blender/makesdna (113 files, 51106 lines).",
+      "domain": "SUBSYSTEM",
+      "id": "subsystem.makesdna",
+      "license": "GPL-2.0-or-later",
+      "limitations": "Couvert partiellement par crates/aether_dna (SDNA dynamique 993 structs + AttributeStorage).",
+      "original_source_file": "source/blender/makesdna",
+      "original_symbols": [],
+      "priority": "P1",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:source/blender/makesdna",
+      "rust_tests": [],
+      "status": "TESTED",
+      "target_rust_implementation": "crates/aether_dna",
+      "validation_criteria": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "blender_name": "Blender Subsystem: makesrna",
+      "blender_tests": [],
+      "dependencies": [],
+      "description": "Module source/blender/makesrna (132 files, 199771 lines).",
+      "domain": "SUBSYSTEM",
+      "id": "subsystem.makesrna",
+      "license": "GPL-2.0-or-later",
+      "limitations": "Couvert partiellement par crates/aether_rna (4 012 structs RNA auto-g\u00e9n\u00e9r\u00e9es; accesseurs runtime restants).",
+      "original_source_file": "source/blender/makesrna",
+      "original_symbols": [],
+      "priority": "P1",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:source/blender/makesrna",
+      "rust_tests": [],
+      "status": "TESTED",
+      "target_rust_implementation": "crates/aether_rna",
+      "validation_criteria": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "blender_name": "Blender Subsystem: modifiers",
+      "blender_tests": [],
+      "dependencies": [],
+      "description": "Module source/blender/modifiers (109 files, 59481 lines).",
+      "domain": "SUBSYSTEM",
+      "id": "subsystem.modifiers",
+      "license": "GPL-2.0-or-later",
+      "limitations": "83 / 83 modificateurs couverts dans crates/aether_modifiers (66 PARITY_VERIFIED).",
+      "original_source_file": "source/blender/modifiers",
+      "original_symbols": [],
+      "priority": "P1",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:source/blender/modifiers",
+      "rust_tests": [],
+      "status": "TESTED",
+      "target_rust_implementation": "crates/aether_modifiers",
+      "validation_criteria": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "blender_name": "Blender Subsystem: nodes",
+      "blender_tests": [],
+      "dependencies": [],
+      "description": "Module source/blender/nodes (698 files, 158804 lines).",
+      "domain": "SUBSYSTEM",
+      "id": "subsystem.nodes",
+      "license": "GPL-2.0-or-later",
+      "limitations": "Couvert partiellement par crates/aether_nodes (84 NodeKind + FieldExpr + SimulationZone / 564 classes).",
+      "original_source_file": "source/blender/nodes",
+      "original_symbols": [],
+      "priority": "P1",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:source/blender/nodes",
+      "rust_tests": [],
+      "status": "TESTED",
+      "target_rust_implementation": "crates/aether_nodes",
+      "validation_criteria": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "blender_name": "Blender Subsystem: python",
+      "blender_tests": [],
+      "dependencies": [],
+      "description": "Module source/blender/python (207 files, 91881 lines).",
+      "domain": "SUBSYSTEM",
+      "id": "subsystem.python",
+      "license": "GPL-2.0-or-later",
+      "limitations": "Couvert partiellement par crates/aether_python (parseur d\u00e9claratif s\u00fbr bpy.ops sans eval).",
+      "original_source_file": "source/blender/python",
+      "original_symbols": [],
+      "priority": "P2",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:source/blender/python",
+      "rust_tests": [],
+      "status": "TESTED",
+      "target_rust_implementation": "crates/aether_python",
+      "validation_criteria": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "blender_name": "Blender Subsystem: render",
+      "blender_tests": [],
+      "dependencies": [],
+      "description": "Module source/blender/render (44 files, 16255 lines).",
+      "domain": "SUBSYSTEM",
+      "id": "subsystem.render",
+      "license": "GPL-2.0-or-later",
+      "limitations": "Couvert partiellement par crates/aether_render (raytracer/path tracer CPU + ShaderNodeTree + cam\u00e9ra PARITY_VERIFIED).",
+      "original_source_file": "source/blender/render",
+      "original_symbols": [],
+      "priority": "P2",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:source/blender/render",
+      "rust_tests": [],
+      "status": "TESTED",
+      "target_rust_implementation": "crates/aether_render",
+      "validation_criteria": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "blender_name": "Blender Subsystem: sequencer",
+      "blender_tests": [],
+      "dependencies": [],
+      "description": "Module source/blender/sequencer (92 files, 24142 lines).",
+      "domain": "SUBSYSTEM",
+      "id": "subsystem.sequencer",
+      "license": "GPL-2.0-or-later",
+      "limitations": "Couvert partiellement par crates/aether_sequencer (timeline VSE strips/cuts).",
+      "original_source_file": "source/blender/sequencer",
+      "original_symbols": [],
+      "priority": "P2",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:source/blender/sequencer",
+      "rust_tests": [],
+      "status": "TESTED",
+      "target_rust_implementation": "crates/aether_sequencer",
+      "validation_criteria": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "blender_name": "Blender Subsystem: shader_fx",
+      "blender_tests": [],
+      "dependencies": [],
+      "description": "Module source/blender/shader_fx (15 files, 1383 lines).",
+      "domain": "SUBSYSTEM",
+      "id": "subsystem.shader_fx",
+      "license": "GPL-2.0-or-later",
+      "limitations": "Couvert par crates/aether_compositor::shader_fx (Blur/Colorize/Glow/Pixelate/WaveDistort/Rim/Shadow/Flip).",
+      "original_source_file": "source/blender/shader_fx",
+      "original_symbols": [],
+      "priority": "P2",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:source/blender/shader_fx",
+      "rust_tests": [],
+      "status": "TESTED",
+      "target_rust_implementation": "crates/aether_materials",
+      "validation_criteria": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "blender_name": "Blender Subsystem: simulation",
+      "blender_tests": [],
+      "dependencies": [],
+      "description": "Module source/blender/simulation (9 files, 7359 lines).",
+      "domain": "SUBSYSTEM",
+      "id": "subsystem.simulation",
+      "license": "GPL-2.0-or-later",
+      "limitations": "Couvert partiellement par crates/aether_physics & crates/aether_volumes.",
+      "original_source_file": "source/blender/simulation",
+      "original_symbols": [],
+      "priority": "P2",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:source/blender/simulation",
+      "rust_tests": [],
+      "status": "TESTED",
+      "target_rust_implementation": "crates/aether_simulation",
+      "validation_criteria": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    },
+    {
+      "blender_name": "Blender Subsystem: windowmanager",
+      "blender_tests": [],
+      "dependencies": [],
+      "description": "Module source/blender/windowmanager (80 files, 62337 lines).",
+      "domain": "SUBSYSTEM",
+      "id": "subsystem.windowmanager",
+      "license": "GPL-2.0-or-later",
+      "limitations": "Couvert partiellement par crates/aether_mcp (serveur JSON-RPC stdio/HTTP, 146 op\u00e9rateurs natifs).",
+      "original_source_file": "source/blender/windowmanager",
+      "original_symbols": [],
+      "priority": "P2",
+      "provenance": "blender:v5.2.2@d13f752e3b9c:source/blender/windowmanager",
+      "rust_tests": [],
+      "status": "TESTED",
+      "target_rust_implementation": "crates/aether_ui",
+      "validation_criteria": "100% des fonctionnalit\u00e9s/tests du sous-syst\u00e8me v\u00e9rifi\u00e9s en parit\u00e9 diff\u00e9rentielle."
+    }
+  ],
+  "unresolved_ops": [
+    {
+      "id": "anim.channel_view_pick",
+      "module": "anim",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "anim.channels_click",
+      "module": "anim",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "anim.channels_select_box",
+      "module": "anim",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "anim.version_bone_hide_property",
+      "module": "anim",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "anim.view_curve_in_graph_editor",
+      "module": "anim",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "asset.asset_download",
+      "module": "asset",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "asset.assets_download",
+      "module": "asset",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "asset.browse_containing_blend_file",
+      "module": "asset",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "asset.bundle_install",
+      "module": "asset",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "asset.open_containing_blend_file",
+      "module": "asset",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "asset.screenshot_preview",
+      "module": "asset",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "buttons.context_menu",
+      "module": "buttons",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "buttons.directory_browse",
+      "module": "buttons",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "buttons.file_browse",
+      "module": "buttons",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "clip.add_marker_at_click",
+      "module": "clip",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "clip.add_marker_move",
+      "module": "clip",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "clip.add_marker_slide",
+      "module": "clip",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "clip.delete_proxy",
+      "module": "clip",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "clip.detect_features",
+      "module": "clip",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "clip.graph_delete_knot",
+      "module": "clip",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "clip.graph_select_box",
+      "module": "clip",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "clip.new_image_from_plane_marker",
+      "module": "clip",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "clip.open",
+      "module": "clip",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "clip.prefetch",
+      "module": "clip",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "clip.rebuild_proxy",
+      "module": "clip",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "clip.refine_markers",
+      "module": "clip",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "clip.reload",
+      "module": "clip",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "clip.select_box",
+      "module": "clip",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "clip.select_circle",
+      "module": "clip",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "clip.select_lasso",
+      "module": "clip",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "clip.set_viewport_background",
+      "module": "clip",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "clip.slide_marker",
+      "module": "clip",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "clip.slide_plane_marker",
+      "module": "clip",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "clip.track_markers",
+      "module": "clip",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "clip.track_settings_to_track",
+      "module": "clip",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "clip.update_image_from_plane_marker",
+      "module": "clip",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "clip.view_ndof",
+      "module": "clip",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "console.autocomplete",
+      "module": "console",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "IMPLEMENTED_SANDBOXED_BPY"
+    },
+    {
+      "id": "console.banner",
+      "module": "console",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "IMPLEMENTED_SANDBOXED_BPY"
+    },
+    {
+      "id": "console.clear",
+      "module": "console",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "IMPLEMENTED_SANDBOXED_BPY"
+    },
+    {
+      "id": "console.clear_line",
+      "module": "console",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "IMPLEMENTED_SANDBOXED_BPY"
+    },
+    {
+      "id": "console.copy",
+      "module": "console",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "IMPLEMENTED_SANDBOXED_BPY"
+    },
+    {
+      "id": "console.copy_as_script",
+      "module": "console",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "IMPLEMENTED_SANDBOXED_BPY"
+    },
+    {
+      "id": "console.delete",
+      "module": "console",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "IMPLEMENTED_SANDBOXED_BPY"
+    },
+    {
+      "id": "console.execute",
+      "module": "console",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "IMPLEMENTED_SANDBOXED_BPY"
+    },
+    {
+      "id": "console.history_append",
+      "module": "console",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "IMPLEMENTED_SANDBOXED_BPY"
+    },
+    {
+      "id": "console.history_cycle",
+      "module": "console",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "IMPLEMENTED_SANDBOXED_BPY"
+    },
+    {
+      "id": "console.indent",
+      "module": "console",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "IMPLEMENTED_SANDBOXED_BPY"
+    },
+    {
+      "id": "console.indent_or_autocomplete",
+      "module": "console",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "IMPLEMENTED_SANDBOXED_BPY"
+    },
+    {
+      "id": "console.insert",
+      "module": "console",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "IMPLEMENTED_SANDBOXED_BPY"
+    },
+    {
+      "id": "console.language",
+      "module": "console",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "IMPLEMENTED_SANDBOXED_BPY"
+    },
+    {
+      "id": "console.move",
+      "module": "console",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "IMPLEMENTED_SANDBOXED_BPY"
+    },
+    {
+      "id": "console.paste",
+      "module": "console",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "IMPLEMENTED_SANDBOXED_BPY"
+    },
+    {
+      "id": "console.scrollback_append",
+      "module": "console",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "IMPLEMENTED_SANDBOXED_BPY"
+    },
+    {
+      "id": "console.select_all",
+      "module": "console",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "IMPLEMENTED_SANDBOXED_BPY"
+    },
+    {
+      "id": "console.select_set",
+      "module": "console",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "IMPLEMENTED_SANDBOXED_BPY"
+    },
+    {
+      "id": "console.select_word",
+      "module": "console",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "IMPLEMENTED_SANDBOXED_BPY"
+    },
+    {
+      "id": "console.unindent",
+      "module": "console",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "IMPLEMENTED_SANDBOXED_BPY"
+    },
+    {
+      "id": "extensions.package_install",
+      "module": "extensions",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "extensions.package_install_files",
+      "module": "extensions",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "extensions.package_install_marked",
+      "module": "extensions",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "extensions.package_uninstall_system",
+      "module": "extensions",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "extensions.package_upgrade_all",
+      "module": "extensions",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "extensions.repo_enable_from_drop",
+      "module": "extensions",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "extensions.repo_sync",
+      "module": "extensions",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "extensions.repo_sync_all",
+      "module": "extensions",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "extensions.userpref_allow_online_popup",
+      "module": "extensions",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "file.external_operation",
+      "module": "file",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "file.filepath_drop",
+      "module": "file",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "file.mouse_execute",
+      "module": "file",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "file.select_box",
+      "module": "file",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "gizmogroup.gizmo_select",
+      "module": "gizmogroup",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "gizmogroup.gizmo_tweak",
+      "module": "gizmogroup",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "graph.clickselect",
+      "module": "graph",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "graph.select_box",
+      "module": "graph",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "graph.select_circle",
+      "module": "graph",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "graph.select_key_handles",
+      "module": "graph",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "graph.select_lasso",
+      "module": "graph",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "grease_pencil.brush_stroke",
+      "module": "grease_pencil",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "grease_pencil.duplicate_move",
+      "module": "grease_pencil",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "grease_pencil.erase_box",
+      "module": "grease_pencil",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "grease_pencil.erase_lasso",
+      "module": "grease_pencil",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "grease_pencil.extrude_move",
+      "module": "grease_pencil",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "grease_pencil.fill",
+      "module": "grease_pencil",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "grease_pencil.join_fills",
+      "module": "grease_pencil",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "grease_pencil.pen",
+      "module": "grease_pencil",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "grease_pencil.reproject",
+      "module": "grease_pencil",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "grease_pencil.sculpt_paint",
+      "module": "grease_pencil",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "grease_pencil.select_fill",
+      "module": "grease_pencil",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "grease_pencil.separate_fills",
+      "module": "grease_pencil",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "grease_pencil.texture_gradient",
+      "module": "grease_pencil",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "grease_pencil.trace_image",
+      "module": "grease_pencil",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "grease_pencil.vertex_brush_stroke",
+      "module": "grease_pencil",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "grease_pencil.weight_brush_stroke",
+      "module": "grease_pencil",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "image.curves_point_set",
+      "module": "image",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "image.external_edit",
+      "module": "image",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "image.file_browse",
+      "module": "image",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "image.match_movie_length",
+      "module": "image",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "image.open_images",
+      "module": "image",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "image.project_apply",
+      "module": "image",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "image.project_edit",
+      "module": "image",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "image.read_viewlayers",
+      "module": "image",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "image.reload",
+      "module": "image",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "image.replace",
+      "module": "image",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "image.sample_line",
+      "module": "image",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "image.save",
+      "module": "image",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "image.save_all_modified",
+      "module": "image",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "image.save_sequence",
+      "module": "image",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "image.view_ndof",
+      "module": "image",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "image.view_zoom_border",
+      "module": "image",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "info.select_box",
+      "module": "info",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "mask.duplicate_move",
+      "module": "mask",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "mask.select_box",
+      "module": "mask",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "mask.select_circle",
+      "module": "mask",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "mask.select_lasso",
+      "module": "mask",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "mask.select_linked_pick",
+      "module": "mask",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "mask.slide_point",
+      "module": "mask",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "mask.slide_spline_curvature",
+      "module": "mask",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "nla.channels_click",
+      "module": "nla",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "nla.click_select",
+      "module": "nla",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "nla.select_box",
+      "module": "nla",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "node.backimage_fit",
+      "module": "node",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "node.backimage_move",
+      "module": "node",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "node.backimage_sample",
+      "module": "node",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "node.backimage_zoom",
+      "module": "node",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "node.closure_input_item_move",
+      "module": "node",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "node.closure_output_item_move",
+      "module": "node",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "node.closure_to_list_item_move",
+      "module": "node",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "node.detach_translate_attach",
+      "module": "node",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "node.evaluate_closure_input_item_move",
+      "module": "node",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "node.evaluate_closure_output_item_move",
+      "module": "node",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "node.field_to_grid_item_move",
+      "module": "node",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "node.field_to_list_item_move",
+      "module": "node",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "node.foreach_geometry_element_zone_generation_item_move",
+      "module": "node",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "node.foreach_geometry_element_zone_input_item_move",
+      "module": "node",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "node.foreach_geometry_element_zone_main_item_move",
+      "module": "node",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "node.gltf_settings_node_operator",
+      "module": "node",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "node.interface_item_make_panel_toggle",
+      "module": "node",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "node.interface_item_new_panel_toggle",
+      "module": "node",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "node.interface_item_unlink_panel_toggle",
+      "module": "node",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "node.link_drag_operation_test",
+      "module": "node",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "node.move_detach_links_release",
+      "module": "node",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "node.sample_attribute_items_item_move",
+      "module": "node",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "node.select_box",
+      "module": "node",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "node.select_circle",
+      "module": "node",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "node.select_lasso",
+      "module": "node",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "node.swap_empty_group",
+      "module": "node",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "node.swap_group_asset",
+      "module": "node",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "node.swap_typed_bundle",
+      "module": "node",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "node.test_inlining_shader_nodes",
+      "module": "node",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "node.translate_attach",
+      "module": "node",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "node.translate_attach_remove_on_cancel",
+      "module": "node",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "object.add_modifier_menu",
+      "module": "object",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "object.bake",
+      "module": "object",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "object.bake_image",
+      "module": "object",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "object.collection_external_asset_drop",
+      "module": "object",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "object.drop_geometry_nodes",
+      "module": "object",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "object.drop_named_material",
+      "module": "object",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "object.geometry_nodes_move_to_nodes",
+      "module": "object",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "object.make_dupli_face",
+      "module": "object",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "object.multires_external_pack",
+      "module": "object",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "object.multires_external_save",
+      "module": "object",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "object.multires_reshape",
+      "module": "object",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "object.transform_axis_target",
+      "module": "object",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "object.transform_to_mouse",
+      "module": "object",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "outliner.collection_drop",
+      "module": "outliner",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "outliner.datastack_drop",
+      "module": "outliner",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "outliner.id_linked_relocate",
+      "module": "outliner",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "outliner.id_remap",
+      "module": "outliner",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "outliner.item_drag_drop",
+      "module": "outliner",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "outliner.lib_operation",
+      "module": "outliner",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "outliner.lib_relocate",
+      "module": "outliner",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "outliner.liboverride_operation",
+      "module": "outliner",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "outliner.liboverride_troubleshoot_operation",
+      "module": "outliner",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "outliner.material_drop",
+      "module": "outliner",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "outliner.operation",
+      "module": "outliner",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "outliner.parent_drop",
+      "module": "outliner",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "outliner.scene_drop",
+      "module": "outliner",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "outliner.select_box",
+      "module": "outliner",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "paint.face_select_linked_pick",
+      "module": "paint",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "paint.grab_clone",
+      "module": "paint",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "paint.hide_show_lasso_gesture",
+      "module": "paint",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "paint.hide_show_line_gesture",
+      "module": "paint",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "paint.hide_show_polyline_gesture",
+      "module": "paint",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "paint.image_from_view",
+      "module": "paint",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "paint.image_paint",
+      "module": "paint",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "paint.mask_box_gesture",
+      "module": "paint",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "paint.mask_lasso_gesture",
+      "module": "paint",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "paint.mask_line_gesture",
+      "module": "paint",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "paint.mask_polyline_gesture",
+      "module": "paint",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "paint.project_image",
+      "module": "paint",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "paint.sample_color",
+      "module": "paint",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "paint.vert_select_linked_pick",
+      "module": "paint",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "paint.vertex_paint",
+      "module": "paint",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "paint.weight_gradient",
+      "module": "paint",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "paint.weight_paint",
+      "module": "paint",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "paintcurve.draw",
+      "module": "paintcurve",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "paintcurve.slide",
+      "module": "paintcurve",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "particle.brush_edit",
+      "module": "particle",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "particle.select_linked_pick",
+      "module": "particle",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "preferences.addon_install",
+      "module": "preferences",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "preferences.app_template_install",
+      "module": "preferences",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "preferences.associate_blend",
+      "module": "preferences",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "preferences.extension_url_drop",
+      "module": "preferences",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "preferences.studiolight_install",
+      "module": "preferences",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "preferences.theme_install",
+      "module": "preferences",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "preferences.unassociate_blend",
+      "module": "preferences",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "scene.drop_scene_asset",
+      "module": "scene",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "screen.actionzone",
+      "module": "screen",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "screen.edge_merge",
+      "module": "screen",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "screen.region_blend",
+      "module": "screen",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "screen.region_context_menu",
+      "module": "screen",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "screen.screenshot",
+      "module": "screen",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "screen.screenshot_area",
+      "module": "screen",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "script.execute_preset",
+      "module": "script",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "IMPLEMENTED_SANDBOXED_BPY"
+    },
+    {
+      "id": "script.python_file_run",
+      "module": "script",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "IMPLEMENTED_SANDBOXED_BPY"
+    },
+    {
+      "id": "script.reload",
+      "module": "script",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "IMPLEMENTED_SANDBOXED_BPY"
+    },
+    {
+      "id": "sequencer.deinterlace_selected_movies",
+      "module": "sequencer",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "sequencer.duplicate_move",
+      "module": "sequencer",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "sequencer.duplicate_move_linked",
+      "module": "sequencer",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "sequencer.movie_strip_add",
+      "module": "sequencer",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "sequencer.movieclip_strip_add",
+      "module": "sequencer",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "sequencer.retiming_add_freeze_frame_slide",
+      "module": "sequencer",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "sequencer.retiming_add_transition_slide",
+      "module": "sequencer",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "sequencer.sample",
+      "module": "sequencer",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "sequencer.select_box",
+      "module": "sequencer",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "sequencer.select_circle",
+      "module": "sequencer",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "sequencer.select_handle",
+      "module": "sequencer",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "sequencer.select_handles",
+      "module": "sequencer",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "sequencer.select_lasso",
+      "module": "sequencer",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "sequencer.select_linked_pick",
+      "module": "sequencer",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "sequencer.strip_modifier_add_node_group",
+      "module": "sequencer",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "sequencer.strip_modifier_equalizer_redefine",
+      "module": "sequencer",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "sequencer.view_ghost_border",
+      "module": "sequencer",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "text.jump_to_file_at_point",
+      "module": "text",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "text.run_script",
+      "module": "text",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "IMPLEMENTED_SANDBOXED_BPY"
+    },
+    {
+      "id": "text.scroll_bar",
+      "module": "text",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "ui.button_execute",
+      "module": "ui",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "ui.drop_color",
+      "module": "ui",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "ui.drop_material",
+      "module": "ui",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "ui.drop_name",
+      "module": "ui",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "ui.editsource",
+      "module": "ui",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "ui.eyedropper_bone",
+      "module": "ui",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "ui.eyedropper_color",
+      "module": "ui",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "ui.eyedropper_colorramp",
+      "module": "ui",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "ui.eyedropper_colorramp_point",
+      "module": "ui",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "ui.eyedropper_depth",
+      "module": "ui",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "ui.eyedropper_driver",
+      "module": "ui",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "ui.eyedropper_grease_pencil_color",
+      "module": "ui",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "ui.eyedropper_id",
+      "module": "ui",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "ui.jump_to_target_button",
+      "module": "ui",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "ui.view_drop",
+      "module": "ui",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "view2d.edge_pan",
+      "module": "view2d",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "view2d.ndof",
+      "module": "view2d",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "view2d.scroller_activate",
+      "module": "view2d",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "INVENTORIED_UNROUTED"
+    },
+    {
+      "id": "view3d.bone_select_menu",
+      "module": "view3d",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "view3d.clip_border",
+      "module": "view3d",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "view3d.drop_world",
+      "module": "view3d",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "view3d.fly",
+      "module": "view3d",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "view3d.interactive_add",
+      "module": "view3d",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "view3d.move",
+      "module": "view3d",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "view3d.navigate",
+      "module": "view3d",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "view3d.ndof_all",
+      "module": "view3d",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "view3d.ndof_orbit",
+      "module": "view3d",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "view3d.ndof_orbit_zoom",
+      "module": "view3d",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "view3d.ndof_pan",
+      "module": "view3d",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "view3d.object_mode_pie_or_toggle",
+      "module": "view3d",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "view3d.rotate",
+      "module": "view3d",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "view3d.select",
+      "module": "view3d",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "view3d.select_box",
+      "module": "view3d",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "view3d.select_circle",
+      "module": "view3d",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "view3d.select_lasso",
+      "module": "view3d",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "view3d.select_menu",
+      "module": "view3d",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "view3d.smoothview",
+      "module": "view3d",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "view3d.view_center_pick",
+      "module": "view3d",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "view3d.vr_location_scouting_capture_review",
+      "module": "view3d",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "view3d.walk",
+      "module": "view3d",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "view3d.zoom_border",
+      "module": "view3d",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.append",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.call_asset_shelf_popover",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.call_menu",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.call_menu_pie",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.call_panel",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.console_toggle",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.context_menu_enum",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.context_modal_mouse",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.context_pie_enum",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.debug_menu",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.doc_view",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.doc_view_manual",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.doc_view_manual_ui_context",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.drop_blend_file",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.drop_import_file",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.grease_pencil_export_pdf",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.grease_pencil_import_svg",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.id_linked_relocate",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.lib_reload",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.lib_relocate",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.operator_pie_enum",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.path_open",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.quit_blender",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.radial_control",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.redraw_timer",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.search_menu",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.search_operator",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.search_single_menu",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.splash",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.splash_about",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.toolbar",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.toolbar_fallback_pie",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.toolbar_prompt",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.url_open",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.url_open_preset",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.window_close",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.window_fullscreen_toggle",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.window_new",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.window_new_main",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.xr_navigation_fly",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.xr_navigation_grab",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.xr_navigation_reset",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.xr_navigation_swap_hands",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.xr_navigation_teleport",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    },
+    {
+      "id": "wm.xr_session_toggle",
+      "module": "wm",
+      "source": "mapping/operators.json + mapping/wave84_operator_audit.json",
+      "status": "REFUSED_EXPLICIT"
+    }
+  ],
+  "version_note": "matrix snapshot only; PROJECT_STATE.md not merged; implemented does not imply parity"
+}

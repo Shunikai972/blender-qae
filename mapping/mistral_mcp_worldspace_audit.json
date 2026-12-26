@@ -1,0 +1,354 @@
+{
+  "scope": "native MCP world-space callsite static audit, not a count of confirmed bugs",
+  "confirmed": {
+    "blender_reference": [
+      12,
+      0,
+      0
+    ],
+    "scene_inspect_world": [
+      12,
+      0,
+      0
+    ],
+    "geometry_get_bounds_center": [
+      2,
+      0,
+      0
+    ],
+    "query_expected": 8,
+    "query_actual": 0,
+    "cycle_accepted": true,
+    "actual_report": "mapping/mistral_parent_world_mcp_report.json"
+  },
+  "callsite_count": 35,
+  "by_file": {
+    "crates/aether_mcp/src/extended.rs": 24,
+    "crates/aether_mcp/src/lib.rs": 6,
+    "crates/aether_mcp/src/ops_wave142.rs": 1,
+    "crates/aether_mcp/src/ops_wave149.rs": 1,
+    "crates/aether_mcp/src/ops_wave150.rs": 1,
+    "crates/aether_mcp/src/ops_wave152_wm_media.rs": 1,
+    "crates/aether_mcp/src/ops_wave162.rs": 1
+  },
+  "callsites": [
+    {
+      "file": "crates/aether_mcp/src/extended.rs",
+      "line": 37,
+      "nearest_route_hint": "io.export_glb",
+      "nearest_function_hint": "dispatch_extended_tool",
+      "code": "let (m, _) = obj.evaluate_world_mesh();",
+      "status": "REVIEW_REQUIRED",
+      "reason": "SceneObject local transform does not compose parent graph; route needs context-specific review, not assumed failure."
+    },
+    {
+      "file": "crates/aether_mcp/src/extended.rs",
+      "line": 54,
+      "nearest_route_hint": "io.export_usda",
+      "nearest_function_hint": "dispatch_extended_tool",
+      "code": "let (m, _) = obj.evaluate_world_mesh();",
+      "status": "REVIEW_REQUIRED",
+      "reason": "SceneObject local transform does not compose parent graph; route needs context-specific review, not assumed failure."
+    },
+    {
+      "file": "crates/aether_mcp/src/extended.rs",
+      "line": 100,
+      "nearest_route_hint": "io.export_alembic",
+      "nearest_function_hint": "dispatch_extended_tool",
+      "code": "let (mesh, _) = obj.evaluate_world_mesh();",
+      "status": "REVIEW_REQUIRED",
+      "reason": "SceneObject local transform does not compose parent graph; route needs context-specific review, not assumed failure."
+    },
+    {
+      "file": "crates/aether_mcp/src/extended.rs",
+      "line": 123,
+      "nearest_route_hint": "io.export_exr",
+      "nearest_function_hint": "dispatch_extended_tool",
+      "code": "RenderObject::new(o.id, &o.name, o.evaluate_world_mesh().0, i as u32, PrincipledBsdf::default())",
+      "status": "REVIEW_REQUIRED",
+      "reason": "SceneObject local transform does not compose parent graph; route needs context-specific review, not assumed failure."
+    },
+    {
+      "file": "crates/aether_mcp/src/extended.rs",
+      "line": 144,
+      "nearest_route_hint": "io.export_exr_rle",
+      "nearest_function_hint": "dispatch_extended_tool",
+      "code": "RenderObject::new(o.id, &o.name, o.evaluate_world_mesh().0, i as u32, PrincipledBsdf::default())",
+      "status": "REVIEW_REQUIRED",
+      "reason": "SceneObject local transform does not compose parent graph; route needs context-specific review, not assumed failure."
+    },
+    {
+      "file": "crates/aether_mcp/src/extended.rs",
+      "line": 165,
+      "nearest_route_hint": "io.export_exr_zip",
+      "nearest_function_hint": "dispatch_extended_tool",
+      "code": "RenderObject::new(o.id, &o.name, o.evaluate_world_mesh().0, i as u32, PrincipledBsdf::default())",
+      "status": "REVIEW_REQUIRED",
+      "reason": "SceneObject local transform does not compose parent graph; route needs context-specific review, not assumed failure."
+    },
+    {
+      "file": "crates/aether_mcp/src/extended.rs",
+      "line": 186,
+      "nearest_route_hint": "io.export_exr_f16",
+      "nearest_function_hint": "dispatch_extended_tool",
+      "code": "RenderObject::new(o.id, &o.name, o.evaluate_world_mesh().0, i as u32, PrincipledBsdf::default())",
+      "status": "REVIEW_REQUIRED",
+      "reason": "SceneObject local transform does not compose parent graph; route needs context-specific review, not assumed failure."
+    },
+    {
+      "file": "crates/aether_mcp/src/extended.rs",
+      "line": 204,
+      "nearest_route_hint": "io.export_scene_usda",
+      "nearest_function_hint": "dispatch_extended_tool",
+      "code": "let owned: Vec<(String, aether_geometry::Mesh)> = engine.scene.objects.values().map(|o| (o.name.clone(), o.evaluate_world_mesh().0)).collect();",
+      "status": "REVIEW_REQUIRED",
+      "reason": "SceneObject local transform does not compose parent graph; route needs context-specific review, not assumed failure."
+    },
+    {
+      "file": "crates/aether_mcp/src/extended.rs",
+      "line": 219,
+      "nearest_route_hint": "io.export_scene_glb",
+      "nearest_function_hint": "dispatch_extended_tool",
+      "code": "let owned: Vec<(String, aether_geometry::Mesh)> = engine.scene.objects.values().map(|o| (o.name.clone(), o.evaluate_world_mesh().0)).collect();",
+      "status": "REVIEW_REQUIRED",
+      "reason": "SceneObject local transform does not compose parent graph; route needs context-specific review, not assumed failure."
+    },
+    {
+      "file": "crates/aether_mcp/src/extended.rs",
+      "line": 234,
+      "nearest_route_hint": "io.export_fbx",
+      "nearest_function_hint": "dispatch_extended_tool",
+      "code": "let owned: Vec<(String, aether_geometry::Mesh)> = engine.scene.objects.values().map(|o| (o.name.clone(), o.evaluate_world_mesh().0)).collect();",
+      "status": "REVIEW_REQUIRED",
+      "reason": "SceneObject local transform does not compose parent graph; route needs context-specific review, not assumed failure."
+    },
+    {
+      "file": "crates/aether_mcp/src/extended.rs",
+      "line": 249,
+      "nearest_route_hint": "io.export_fbx_binary",
+      "nearest_function_hint": "dispatch_extended_tool",
+      "code": "let owned: Vec<(String, aether_geometry::Mesh)> = engine.scene.objects.values().map(|o| (o.name.clone(), o.evaluate_world_mesh().0)).collect();",
+      "status": "REVIEW_REQUIRED",
+      "reason": "SceneObject local transform does not compose parent graph; route needs context-specific review, not assumed failure."
+    },
+    {
+      "file": "crates/aether_mcp/src/extended.rs",
+      "line": 299,
+      "nearest_route_hint": "io.export_glb_pbr_anim",
+      "nearest_function_hint": "dispatch_extended_tool",
+      "code": "let owned: Vec<(String, aether_geometry::Mesh)> = engine.scene.objects.values().map(|o| (o.name.clone(), o.evaluate_world_mesh().0)).collect();",
+      "status": "REVIEW_REQUIRED",
+      "reason": "SceneObject local transform does not compose parent graph; route needs context-specific review, not assumed failure."
+    },
+    {
+      "file": "crates/aether_mcp/src/extended.rs",
+      "line": 321,
+      "nearest_route_hint": "io.export_skinned_glb",
+      "nearest_function_hint": "dispatch_extended_tool",
+      "code": "let (m, _) = obj.evaluate_world_mesh();",
+      "status": "REVIEW_REQUIRED",
+      "reason": "SceneObject local transform does not compose parent graph; route needs context-specific review, not assumed failure."
+    },
+    {
+      "file": "crates/aether_mcp/src/extended.rs",
+      "line": 395,
+      "nearest_route_hint": "io.export_textured_glb",
+      "nearest_function_hint": "dispatch_extended_tool",
+      "code": "let (m, _) = obj.evaluate_world_mesh();",
+      "status": "REVIEW_REQUIRED",
+      "reason": "SceneObject local transform does not compose parent graph; route needs context-specific review, not assumed failure."
+    },
+    {
+      "file": "crates/aether_mcp/src/extended.rs",
+      "line": 412,
+      "nearest_route_hint": "io.export_usda_materials",
+      "nearest_function_hint": "dispatch_extended_tool",
+      "code": "let owned: Vec<(String, aether_geometry::Mesh)> = engine.scene.objects.values().map(|o| (o.name.clone(), o.evaluate_world_mesh().0)).collect();",
+      "status": "REVIEW_REQUIRED",
+      "reason": "SceneObject local transform does not compose parent graph; route needs context-specific review, not assumed failure."
+    },
+    {
+      "file": "crates/aether_mcp/src/extended.rs",
+      "line": 433,
+      "nearest_route_hint": "render.workbench_wireframe",
+      "nearest_function_hint": "dispatch_extended_tool",
+      "code": "let owned: Vec<aether_geometry::Mesh> = engine.scene.objects.values().map(|o| o.evaluate_world_mesh().0).collect();",
+      "status": "REVIEW_REQUIRED",
+      "reason": "SceneObject local transform does not compose parent graph; route needs context-specific review, not assumed failure."
+    },
+    {
+      "file": "crates/aether_mcp/src/extended.rs",
+      "line": 446,
+      "nearest_route_hint": "io.export_exr_multilayer",
+      "nearest_function_hint": "dispatch_extended_tool",
+      "code": "RenderObject::new(o.id, &o.name, o.evaluate_world_mesh().0, i as u32, PrincipledBsdf::default())",
+      "status": "REVIEW_REQUIRED",
+      "reason": "SceneObject local transform does not compose parent graph; route needs context-specific review, not assumed failure."
+    },
+    {
+      "file": "crates/aether_mcp/src/extended.rs",
+      "line": 591,
+      "nearest_route_hint": "modifier.shrinkwrap",
+      "nearest_function_hint": "dispatch_extended_tool",
+      "code": "let target_m = engine.scene.find_by_name(&t).map(|x| x.evaluate_world_mesh().0);",
+      "status": "REVIEW_REQUIRED",
+      "reason": "SceneObject local transform does not compose parent graph; route needs context-specific review, not assumed failure."
+    },
+    {
+      "file": "crates/aether_mcp/src/extended.rs",
+      "line": 620,
+      "nearest_route_hint": "character.check_deformation",
+      "nearest_function_hint": "dispatch_extended_tool",
+      "code": "let (rest, _) = obj.evaluate_world_mesh();",
+      "status": "REVIEW_REQUIRED",
+      "reason": "SceneObject local transform does not compose parent graph; route needs context-specific review, not assumed failure."
+    },
+    {
+      "file": "crates/aether_mcp/src/extended.rs",
+      "line": 674,
+      "nearest_route_hint": "volume.bake_sdf",
+      "nearest_function_hint": "dispatch_extended_tool",
+      "code": "let (m, _) = obj.evaluate_world_mesh();",
+      "status": "REVIEW_REQUIRED",
+      "reason": "SceneObject local transform does not compose parent graph; route needs context-specific review, not assumed failure."
+    },
+    {
+      "file": "crates/aether_mcp/src/extended.rs",
+      "line": 720,
+      "nearest_route_hint": "render.passes",
+      "nearest_function_hint": "dispatch_extended_tool",
+      "code": "let (m, _) = o.evaluate_world_mesh();",
+      "status": "REVIEW_REQUIRED",
+      "reason": "SceneObject local transform does not compose parent graph; route needs context-specific review, not assumed failure."
+    },
+    {
+      "file": "crates/aether_mcp/src/extended.rs",
+      "line": 750,
+      "nearest_route_hint": "render.pick_pixel",
+      "nearest_function_hint": "dispatch_extended_tool",
+      "code": "let (m, _) = o.evaluate_world_mesh();",
+      "status": "REVIEW_REQUIRED",
+      "reason": "SceneObject local transform does not compose parent graph; route needs context-specific review, not assumed failure."
+    },
+    {
+      "file": "crates/aether_mcp/src/extended.rs",
+      "line": 771,
+      "nearest_route_hint": "cinematics.analyze_framing",
+      "nearest_function_hint": "dispatch_extended_tool",
+      "code": "RenderObject::new(x.id, &x.name, x.evaluate_world_mesh().0, i as u32, PrincipledBsdf::default())",
+      "status": "REVIEW_REQUIRED",
+      "reason": "SceneObject local transform does not compose parent graph; route needs context-specific review, not assumed failure."
+    },
+    {
+      "file": "crates/aether_mcp/src/extended.rs",
+      "line": 774,
+      "nearest_route_hint": "cinematics.analyze_framing",
+      "nearest_function_hint": "dispatch_extended_tool",
+      "code": "let (wm, _) = obj.evaluate_world_mesh();",
+      "status": "REVIEW_REQUIRED",
+      "reason": "SceneObject local transform does not compose parent graph; route needs context-specific review, not assumed failure."
+    },
+    {
+      "file": "crates/aether_mcp/src/lib.rs",
+      "line": 352,
+      "nearest_route_hint": "scene.statistics",
+      "nearest_function_hint": "call_tool",
+      "code": "let (em, _) = o.evaluate_world_mesh();",
+      "status": "REVIEW_REQUIRED",
+      "reason": "SceneObject local transform does not compose parent graph; route needs context-specific review, not assumed failure."
+    },
+    {
+      "file": "crates/aether_mcp/src/lib.rs",
+      "line": 976,
+      "nearest_route_hint": "geometry.describe",
+      "nearest_function_hint": "call_tool",
+      "code": "(obj.evaluate_world_mesh().0, RepresentationStage::Evaluated)",
+      "status": "REVIEW_REQUIRED",
+      "reason": "SceneObject local transform does not compose parent graph; route needs context-specific review, not assumed failure."
+    },
+    {
+      "file": "crates/aether_mcp/src/lib.rs",
+      "line": 1100,
+      "nearest_route_hint": "geometry.get_evaluated_mesh",
+      "nearest_function_hint": "call_tool",
+      "code": "let (eval_m, notes) = obj.evaluate_world_mesh();",
+      "status": "REVIEW_REQUIRED",
+      "reason": "SceneObject local transform does not compose parent graph; route needs context-specific review, not assumed failure."
+    },
+    {
+      "file": "crates/aether_mcp/src/lib.rs",
+      "line": 1206,
+      "nearest_route_hint": "validate.scene",
+      "nearest_function_hint": "call_tool",
+      "code": "let (em, _) = o.evaluate_world_mesh();",
+      "status": "REVIEW_REQUIRED",
+      "reason": "SceneObject local transform does not compose parent graph; route needs context-specific review, not assumed failure."
+    },
+    {
+      "file": "crates/aether_mcp/src/lib.rs",
+      "line": 3068,
+      "nearest_route_hint": "wm.alembic_export",
+      "nearest_function_hint": "call_tool",
+      "code": "let (mesh, _) = obj.evaluate_world_mesh();",
+      "status": "REVIEW_REQUIRED",
+      "reason": "SceneObject local transform does not compose parent graph; route needs context-specific review, not assumed failure."
+    },
+    {
+      "file": "crates/aether_mcp/src/lib.rs",
+      "line": 3509,
+      "nearest_route_hint": "blender.compare_cube_bevel",
+      "nearest_function_hint": "mesh_for_stage",
+      "code": "Ok((obj.evaluate_world_mesh().0, RepresentationStage::Evaluated))",
+      "status": "REVIEW_REQUIRED",
+      "reason": "SceneObject local transform does not compose parent graph; route needs context-specific review, not assumed failure."
+    },
+    {
+      "file": "crates/aether_mcp/src/ops_wave142.rs",
+      "line": 339,
+      "nearest_route_hint": "object.lightprobe_cache_bake",
+      "nearest_function_hint": "execute",
+      "code": "let (wmesh, _) = obj.evaluate_world_mesh();",
+      "status": "REVIEW_REQUIRED",
+      "reason": "SceneObject local transform does not compose parent graph; route needs context-specific review, not assumed failure."
+    },
+    {
+      "file": "crates/aether_mcp/src/ops_wave149.rs",
+      "line": 247,
+      "nearest_route_hint": "object.visual_geometry_to_objects",
+      "nearest_function_hint": "execute",
+      "code": "let (ev, _) = engine.scene.find_by_name(obj_n).ok_or_else(|| AetherError::NotFound(obj_n.into()))?.evaluate_world_mesh();",
+      "status": "REVIEW_REQUIRED",
+      "reason": "SceneObject local transform does not compose parent graph; route needs context-specific review, not assumed failure."
+    },
+    {
+      "file": "crates/aether_mcp/src/ops_wave150.rs",
+      "line": 191,
+      "nearest_route_hint": "view3d.camera_to_view_selected",
+      "nearest_function_hint": "execute",
+      "code": "let (world_mesh, _) = obj.evaluate_world_mesh();",
+      "status": "REVIEW_REQUIRED",
+      "reason": "SceneObject local transform does not compose parent graph; route needs context-specific review, not assumed failure."
+    },
+    {
+      "file": "crates/aether_mcp/src/ops_wave152_wm_media.rs",
+      "line": 180,
+      "nearest_route_hint": "wm.collection_export_all",
+      "nearest_function_hint": "execute_wm_media",
+      "code": "let (m, _) = obj.evaluate_world_mesh();",
+      "status": "REVIEW_REQUIRED",
+      "reason": "SceneObject local transform does not compose parent graph; route needs context-specific review, not assumed failure."
+    },
+    {
+      "file": "crates/aether_mcp/src/ops_wave162.rs",
+      "line": 602,
+      "nearest_route_hint": "view3d.view_selected",
+      "nearest_function_hint": "execute",
+      "code": "let (m, _) = o.evaluate_world_mesh();",
+      "status": "REVIEW_REQUIRED",
+      "reason": "SceneObject local transform does not compose parent graph; route needs context-specific review, not assumed failure."
+    }
+  ],
+  "proposal": "target/mistral_supervisor/jobs/mcp_parent_world_proposal/review.diff",
+  "proposal_sha256": "a6f96d56bc6df9b96d861ba5d25968a5660c3584a51b6c23b35a9d5797df773a",
+  "limitations": "Reserved shared crate: proposal staged, not applied. Hints are nearest source markers and not a parsed call graph."
+}

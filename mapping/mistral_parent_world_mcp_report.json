@@ -1,0 +1,469 @@
+{
+  "checks": {
+    "rpc_errors": {
+      "pass": true
+    },
+    "inspect": {
+      "pass": true
+    },
+    "bounds": {
+      "pass": true
+    },
+    "query": {
+      "pass": true
+    },
+    "cycle": {
+      "pass": true
+    },
+    "followup": {
+      "pass": true
+    }
+  },
+  "exe_sha256": "ccbf358bc8c4f4d4d4efd7f2d7ecc18487314666a23cea74b13dd80c0a1a4992",
+  "blender": {
+    "center": [
+      12.0,
+      0.0,
+      0.0
+    ],
+    "min": [
+      11.0,
+      -1.0,
+      -1.0
+    ],
+    "max": [
+      13.0,
+      1.0,
+      1.0
+    ],
+    "count": 8
+  },
+  "blender_hash": "d13f752e3b9c",
+  "native": {
+    "returncode": 0,
+    "stdout": "{\"id\":1,\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"resources\":{\"listChanged\":false},\"tools\":{\"listChanged\":false}},\"instructions\":\"AETHER AI-Native 3D Engine MCP server. Use capabilities.search or operator.search to discover capabilities progressively. Arbitrary script execution is disabled by default.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"aether-mcp\",\"version\":\"0.1.0\"}}}\n{\"id\":2,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\n  \\\"backend\\\": \\\"rust_native\\\",\\n  \\\"location\\\": [\\n    10.0,\\n    0.0,\\n    0.0\\n  ],\\n  \\\"name\\\": \\\"Parent\\\",\\n  \\\"object_id\\\": \\\"obj:2\\\",\\n  \\\"primitive\\\": \\\"cube\\\",\\n  \\\"revision\\\": 1\\n}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"backend\":\"rust_native\",\"location\":[10.0,0.0,0.0],\"name\":\"Parent\",\"object_id\":\"obj:2\",\"primitive\":\"cube\",\"revision\":1}}}\n{\"id\":3,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\n  \\\"backend\\\": \\\"rust_native\\\",\\n  \\\"location\\\": [\\n    2.0,\\n    0.0,\\n    0.0\\n  ],\\n  \\\"name\\\": \\\"Child\\\",\\n  \\\"object_id\\\": \\\"obj:4\\\",\\n  \\\"primitive\\\": \\\"cube\\\",\\n  \\\"revision\\\": 2\\n}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"backend\":\"rust_native\",\"location\":[2.0,0.0,0.0],\"name\":\"Child\",\"object_id\":\"obj:4\",\"primitive\":\"cube\",\"revision\":2}}}\n{\"id\":4,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\n  \\\"backend\\\": \\\"rust_native\\\",\\n  \\\"object\\\": \\\"Child\\\",\\n  \\\"parent\\\": \\\"Parent\\\"\\n}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"backend\":\"rust_native\",\"object\":\"Child\",\"parent\":\"Parent\"}}}\n{\"id\":5,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\n  \\\"data\\\": {\\n    \\\"objects\\\": [\\n      {\\n        \\\"dimensions_m\\\": [\\n          2.0,\\n          2.0,\\n          2.0\\n        ],\\n        \\\"evaluated_counts\\\": {\\n          \\\"e\\\": 12,\\n          \\\"f\\\": 6,\\n          \\\"v\\\": 8\\n        },\\n        \\\"evaluation_notes\\\": [],\\n        \\\"id\\\": \\\"obj:2\\\",\\n        \\\"location\\\": [\\n          10.0,\\n          0.0,\\n          0.0\\n        ],\\n        \\\"modifiers\\\": [],\\n        \\\"name\\\": \\\"Parent\\\",\\n        \\\"source_counts\\\": {\\n          \\\"e\\\": 12,\\n          \\\"f\\\": 6,\\n          \\\"v\\\": 8\\n        },\\n        \\\"world_location_m\\\": [\\n          10.0,\\n          0.0,\\n          0.0\\n        ],\\n        \\\"world_matrix_context\\\": \\\"raw_parent_world\\\"\\n      },\\n      {\\n        \\\"dimensions_m\\\": [\\n          2.0,\\n          2.0,\\n          2.0\\n        ],\\n        \\\"evaluated_counts\\\": {\\n          \\\"e\\\": 12,\\n          \\\"f\\\": 6,\\n          \\\"v\\\": 8\\n        },\\n        \\\"evaluation_notes\\\": [],\\n        \\\"id\\\": \\\"obj:4\\\",\\n        \\\"location\\\": [\\n          2.0,\\n          0.0,\\n          0.0\\n        ],\\n        \\\"modifiers\\\": [],\\n        \\\"name\\\": \\\"Child\\\",\\n        \\\"source_counts\\\": {\\n          \\\"e\\\": 12,\\n          \\\"f\\\": 6,\\n          \\\"v\\\": 8\\n        },\\n        \\\"world_location_m\\\": [\\n          12.0,\\n          0.0,\\n          0.0\\n        ],\\n        \\\"world_matrix_context\\\": \\\"raw_parent_world\\\"\\n      }\\n    ],\\n    \\\"semantic_relations\\\": [\\n      {\\n        \\\"confidence\\\": 1.0,\\n        \\\"evidence\\\": \\\"BVH tri-tri intersection: 64 pairs\\\",\\n        \\\"from\\\": 2,\\n        \\\"from_name\\\": \\\"Parent\\\",\\n        \\\"provenance\\\": \\\"mathematically_inferred\\\",\\n        \\\"relation\\\": \\\"intersecting\\\",\\n        \\\"to\\\": 4,\\n        \\\"to_name\\\": \\\"Child\\\"\\n      }\\n    ],\\n    \\\"snapshots\\\": [],\\n    \\\"transaction_active\\\": false\\n  },\\n  \\\"meta\\\": {\\n    \\\"backend\\\": \\\"rust_native\\\",\\n    \\\"certainty\\\": \\\"Exact\\\",\\n    \\\"coordinate_space\\\": \\\"World\\\",\\n    \\\"frame\\\": 1.0,\\n    \\\"method\\\": \\\"scene_inspect\\\",\\n    \\\"object_id\\\": null,\\n    \\\"precision\\\": \\\"F64\\\",\\n    \\\"representation\\\": \\\"Evaluated\\\",\\n    \\\"scene_revision\\\": 3,\\n    \\\"tolerance\\\": 0.0,\\n    \\\"units\\\": \\\"Meters\\\"\\n  }\\n}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"data\":{\"objects\":[{\"dimensions_m\":[2.0,2.0,2.0],\"evaluated_counts\":{\"e\":12,\"f\":6,\"v\":8},\"evaluation_notes\":[],\"id\":\"obj:2\",\"location\":[10.0,0.0,0.0],\"modifiers\":[],\"name\":\"Parent\",\"source_counts\":{\"e\":12,\"f\":6,\"v\":8},\"world_location_m\":[10.0,0.0,0.0],\"world_matrix_context\":\"raw_parent_world\"},{\"dimensions_m\":[2.0,2.0,2.0],\"evaluated_counts\":{\"e\":12,\"f\":6,\"v\":8},\"evaluation_notes\":[],\"id\":\"obj:4\",\"location\":[2.0,0.0,0.0],\"modifiers\":[],\"name\":\"Child\",\"source_counts\":{\"e\":12,\"f\":6,\"v\":8},\"world_location_m\":[12.0,0.0,0.0],\"world_matrix_context\":\"raw_parent_world\"}],\"semantic_relations\":[{\"confidence\":1.0,\"evidence\":\"BVH tri-tri intersection: 64 pairs\",\"from\":2,\"from_name\":\"Parent\",\"provenance\":\"mathematically_inferred\",\"relation\":\"intersecting\",\"to\":4,\"to_name\":\"Child\"}],\"snapshots\":[],\"transaction_active\":false},\"meta\":{\"backend\":\"rust_native\",\"certainty\":\"Exact\",\"coordinate_space\":\"World\",\"frame\":1.0,\"method\":\"scene_inspect\",\"object_id\":null,\"precision\":\"F64\",\"representation\":\"Evaluated\",\"scene_revision\":3,\"tolerance\":0.0,\"units\":\"Meters\"}}}}\n{\"id\":6,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\n  \\\"data\\\": {\\n    \\\"center\\\": [\\n      12.0,\\n      0.0,\\n      0.0\\n    ],\\n    \\\"dimensions_m\\\": [\\n      2.0,\\n      2.0,\\n      2.0\\n    ],\\n    \\\"max\\\": [\\n      13.0,\\n      1.0,\\n      1.0\\n    ],\\n    \\\"min\\\": [\\n      11.0,\\n      -1.0,\\n      -1.0\\n    ],\\n    \\\"signed_volume_m3\\\": 8.0,\\n    \\\"surface_area_m2\\\": 24.0,\\n    \\\"volume_certainty\\\": \\\"Exact\\\"\\n  },\\n  \\\"meta\\\": {\\n    \\\"backend\\\": \\\"rust_native\\\",\\n    \\\"certainty\\\": \\\"Exact\\\",\\n    \\\"coordinate_space\\\": \\\"World\\\",\\n    \\\"frame\\\": 1.0,\\n    \\\"method\\\": \\\"exact_aabb_and_volume\\\",\\n    \\\"object_id\\\": 4,\\n    \\\"precision\\\": \\\"F64\\\",\\n    \\\"representation\\\": \\\"Evaluated\\\",\\n    \\\"scene_revision\\\": 3,\\n    \\\"tolerance\\\": 0.0,\\n    \\\"units\\\": \\\"Meters\\\"\\n  }\\n}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"data\":{\"center\":[12.0,0.0,0.0],\"dimensions_m\":[2.0,2.0,2.0],\"max\":[13.0,1.0,1.0],\"min\":[11.0,-1.0,-1.0],\"signed_volume_m3\":8.0,\"surface_area_m2\":24.0,\"volume_certainty\":\"Exact\"},\"meta\":{\"backend\":\"rust_native\",\"certainty\":\"Exact\",\"coordinate_space\":\"World\",\"frame\":1.0,\"method\":\"exact_aabb_and_volume\",\"object_id\":4,\"precision\":\"F64\",\"representation\":\"Evaluated\",\"scene_revision\":3,\"tolerance\":0.0,\"units\":\"Meters\"}}}}\n{\"id\":7,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\n  \\\"parsed\\\": {\\n    \\\"Select\\\": {\\n      \\\"domain\\\": \\\"Vertices\\\",\\n      \\\"object\\\": \\\"Child\\\",\\n      \\\"predicates\\\": [\\n        {\\n          \\\"field\\\": \\\"x\\\",\\n          \\\"op\\\": \\\"Gt\\\",\\n          \\\"value\\\": {\\n            \\\"Number\\\": 10.0\\n          }\\n        }\\n      ]\\n    }\\n  },\\n  \\\"result\\\": {\\n    \\\"domain\\\": \\\"vertices\\\",\\n    \\\"matched_count\\\": 8,\\n    \\\"object\\\": \\\"Child\\\",\\n    \\\"sample_indices\\\": [\\n      0,\\n      1,\\n      2,\\n      3,\\n      4,\\n      5,\\n      6,\\n      7\\n    ]\\n  }\\n}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"parsed\":{\"Select\":{\"domain\":\"Vertices\",\"object\":\"Child\",\"predicates\":[{\"field\":\"x\",\"op\":\"Gt\",\"value\":{\"Number\":10.0}}]}},\"result\":{\"domain\":\"vertices\",\"matched_count\":8,\"object\":\"Child\",\"sample_indices\":[0,1,2,3,4,5,6,7]}}}}\n{\"id\":8,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"ERROR: InvalidInput: Parenting cycle\",\"type\":\"text\"}],\"isError\":true}}\n{\"id\":9,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\n  \\\"data\\\": {\\n    \\\"objects\\\": [\\n      {\\n        \\\"dimensions_m\\\": [\\n          2.0,\\n          2.0,\\n          2.0\\n        ],\\n        \\\"evaluated_counts\\\": {\\n          \\\"e\\\": 12,\\n          \\\"f\\\": 6,\\n          \\\"v\\\": 8\\n        },\\n        \\\"evaluation_notes\\\": [],\\n        \\\"id\\\": \\\"obj:2\\\",\\n        \\\"location\\\": [\\n          10.0,\\n          0.0,\\n          0.0\\n        ],\\n        \\\"modifiers\\\": [],\\n        \\\"name\\\": \\\"Parent\\\",\\n        \\\"source_counts\\\": {\\n          \\\"e\\\": 12,\\n          \\\"f\\\": 6,\\n          \\\"v\\\": 8\\n        },\\n        \\\"world_location_m\\\": [\\n          10.0,\\n          0.0,\\n          0.0\\n        ],\\n        \\\"world_matrix_context\\\": \\\"raw_parent_world\\\"\\n      },\\n      {\\n        \\\"dimensions_m\\\": [\\n          2.0,\\n          2.0,\\n          2.0\\n        ],\\n        \\\"evaluated_counts\\\": {\\n          \\\"e\\\": 12,\\n          \\\"f\\\": 6,\\n          \\\"v\\\": 8\\n        },\\n        \\\"evaluation_notes\\\": [],\\n        \\\"id\\\": \\\"obj:4\\\",\\n        \\\"location\\\": [\\n          2.0,\\n          0.0,\\n          0.0\\n        ],\\n        \\\"modifiers\\\": [],\\n        \\\"name\\\": \\\"Child\\\",\\n        \\\"source_counts\\\": {\\n          \\\"e\\\": 12,\\n          \\\"f\\\": 6,\\n          \\\"v\\\": 8\\n        },\\n        \\\"world_location_m\\\": [\\n          12.0,\\n          0.0,\\n          0.0\\n        ],\\n        \\\"world_matrix_context\\\": \\\"raw_parent_world\\\"\\n      }\\n    ],\\n    \\\"semantic_relations\\\": [\\n      {\\n        \\\"confidence\\\": 1.0,\\n        \\\"evidence\\\": \\\"BVH tri-tri intersection: 64 pairs\\\",\\n        \\\"from\\\": 2,\\n        \\\"from_name\\\": \\\"Parent\\\",\\n        \\\"provenance\\\": \\\"mathematically_inferred\\\",\\n        \\\"relation\\\": \\\"intersecting\\\",\\n        \\\"to\\\": 4,\\n        \\\"to_name\\\": \\\"Child\\\"\\n      }\\n    ],\\n    \\\"snapshots\\\": [],\\n    \\\"transaction_active\\\": false\\n  },\\n  \\\"meta\\\": {\\n    \\\"backend\\\": \\\"rust_native\\\",\\n    \\\"certainty\\\": \\\"Exact\\\",\\n    \\\"coordinate_space\\\": \\\"World\\\",\\n    \\\"frame\\\": 1.0,\\n    \\\"method\\\": \\\"scene_inspect\\\",\\n    \\\"object_id\\\": null,\\n    \\\"precision\\\": \\\"F64\\\",\\n    \\\"representation\\\": \\\"Evaluated\\\",\\n    \\\"scene_revision\\\": 3,\\n    \\\"tolerance\\\": 0.0,\\n    \\\"units\\\": \\\"Meters\\\"\\n  }\\n}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"data\":{\"objects\":[{\"dimensions_m\":[2.0,2.0,2.0],\"evaluated_counts\":{\"e\":12,\"f\":6,\"v\":8},\"evaluation_notes\":[],\"id\":\"obj:2\",\"location\":[10.0,0.0,0.0],\"modifiers\":[],\"name\":\"Parent\",\"source_counts\":{\"e\":12,\"f\":6,\"v\":8},\"world_location_m\":[10.0,0.0,0.0],\"world_matrix_context\":\"raw_parent_world\"},{\"dimensions_m\":[2.0,2.0,2.0],\"evaluated_counts\":{\"e\":12,\"f\":6,\"v\":8},\"evaluation_notes\":[],\"id\":\"obj:4\",\"location\":[2.0,0.0,0.0],\"modifiers\":[],\"name\":\"Child\",\"source_counts\":{\"e\":12,\"f\":6,\"v\":8},\"world_location_m\":[12.0,0.0,0.0],\"world_matrix_context\":\"raw_parent_world\"}],\"semantic_relations\":[{\"confidence\":1.0,\"evidence\":\"BVH tri-tri intersection: 64 pairs\",\"from\":2,\"from_name\":\"Parent\",\"provenance\":\"mathematically_inferred\",\"relation\":\"intersecting\",\"to\":4,\"to_name\":\"Child\"}],\"snapshots\":[],\"transaction_active\":false},\"meta\":{\"backend\":\"rust_native\",\"certainty\":\"Exact\",\"coordinate_space\":\"World\",\"frame\":1.0,\"method\":\"scene_inspect\",\"object_id\":null,\"precision\":\"F64\",\"representation\":\"Evaluated\",\"scene_revision\":3,\"tolerance\":0.0,\"units\":\"Meters\"}}}}\n",
+    "stderr": ""
+  },
+  "responses": {
+    "1": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "capabilities": {
+          "resources": {
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "instructions": "AETHER AI-Native 3D Engine MCP server. Use capabilities.search or operator.search to discover capabilities progressively. Arbitrary script execution is disabled by default.",
+        "protocolVersion": "2025-11-25",
+        "serverInfo": {
+          "name": "aether-mcp",
+          "version": "0.1.0"
+        }
+      }
+    },
+    "2": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    10.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Parent\",\n  \"object_id\": \"obj:2\",\n  \"primitive\": \"cube\",\n  \"revision\": 1\n}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "backend": "rust_native",
+          "location": [
+            10.0,
+            0.0,
+            0.0
+          ],
+          "name": "Parent",
+          "object_id": "obj:2",
+          "primitive": "cube",
+          "revision": 1
+        }
+      }
+    },
+    "3": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    2.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Child\",\n  \"object_id\": \"obj:4\",\n  \"primitive\": \"cube\",\n  \"revision\": 2\n}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "backend": "rust_native",
+          "location": [
+            2.0,
+            0.0,
+            0.0
+          ],
+          "name": "Child",
+          "object_id": "obj:4",
+          "primitive": "cube",
+          "revision": 2
+        }
+      }
+    },
+    "4": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Child\",\n  \"parent\": \"Parent\"\n}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "backend": "rust_native",
+          "object": "Child",
+          "parent": "Parent"
+        }
+      }
+    },
+    "5": {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"data\": {\n    \"objects\": [\n      {\n        \"dimensions_m\": [\n          2.0,\n          2.0,\n          2.0\n        ],\n        \"evaluated_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"evaluation_notes\": [],\n        \"id\": \"obj:2\",\n        \"location\": [\n          10.0,\n          0.0,\n          0.0\n        ],\n        \"modifiers\": [],\n        \"name\": \"Parent\",\n        \"source_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"world_location_m\": [\n          10.0,\n          0.0,\n          0.0\n        ],\n        \"world_matrix_context\": \"raw_parent_world\"\n      },\n      {\n        \"dimensions_m\": [\n          2.0,\n          2.0,\n          2.0\n        ],\n        \"evaluated_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"evaluation_notes\": [],\n        \"id\": \"obj:4\",\n        \"location\": [\n          2.0,\n          0.0,\n          0.0\n        ],\n        \"modifiers\": [],\n        \"name\": \"Child\",\n        \"source_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"world_location_m\": [\n          12.0,\n          0.0,\n          0.0\n        ],\n        \"world_matrix_context\": \"raw_parent_world\"\n      }\n    ],\n    \"semantic_relations\": [\n      {\n        \"confidence\": 1.0,\n        \"evidence\": \"BVH tri-tri intersection: 64 pairs\",\n        \"from\": 2,\n        \"from_name\": \"Parent\",\n        \"provenance\": \"mathematically_inferred\",\n        \"relation\": \"intersecting\",\n        \"to\": 4,\n        \"to_name\": \"Child\"\n      }\n    ],\n    \"snapshots\": [],\n    \"transaction_active\": false\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"scene_inspect\",\n    \"object_id\": null,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 3,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "data": {
+            "objects": [
+              {
+                "dimensions_m": [
+                  2.0,
+                  2.0,
+                  2.0
+                ],
+                "evaluated_counts": {
+                  "e": 12,
+                  "f": 6,
+                  "v": 8
+                },
+                "evaluation_notes": [],
+                "id": "obj:2",
+                "location": [
+                  10.0,
+                  0.0,
+                  0.0
+                ],
+                "modifiers": [],
+                "name": "Parent",
+                "source_counts": {
+                  "e": 12,
+                  "f": 6,
+                  "v": 8
+                },
+                "world_location_m": [
+                  10.0,
+                  0.0,
+                  0.0
+                ],
+                "world_matrix_context": "raw_parent_world"
+              },
+              {
+                "dimensions_m": [
+                  2.0,
+                  2.0,
+                  2.0
+                ],
+                "evaluated_counts": {
+                  "e": 12,
+                  "f": 6,
+                  "v": 8
+                },
+                "evaluation_notes": [],
+                "id": "obj:4",
+                "location": [
+                  2.0,
+                  0.0,
+                  0.0
+                ],
+                "modifiers": [],
+                "name": "Child",
+                "source_counts": {
+                  "e": 12,
+                  "f": 6,
+                  "v": 8
+                },
+                "world_location_m": [
+                  12.0,
+                  0.0,
+                  0.0
+                ],
+                "world_matrix_context": "raw_parent_world"
+              }
+            ],
+            "semantic_relations": [
+              {
+                "confidence": 1.0,
+                "evidence": "BVH tri-tri intersection: 64 pairs",
+                "from": 2,
+                "from_name": "Parent",
+                "provenance": "mathematically_inferred",
+                "relation": "intersecting",
+                "to": 4,
+                "to_name": "Child"
+              }
+            ],
+            "snapshots": [],
+            "transaction_active": false
+          },
+          "meta": {
+            "backend": "rust_native",
+            "certainty": "Exact",
+            "coordinate_space": "World",
+            "frame": 1.0,
+            "method": "scene_inspect",
+            "object_id": null,
+            "precision": "F64",
+            "representation": "Evaluated",
+            "scene_revision": 3,
+            "tolerance": 0.0,
+            "units": "Meters"
+          }
+        }
+      }
+    },
+    "6": {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"data\": {\n    \"center\": [\n      12.0,\n      0.0,\n      0.0\n    ],\n    \"dimensions_m\": [\n      2.0,\n      2.0,\n      2.0\n    ],\n    \"max\": [\n      13.0,\n      1.0,\n      1.0\n    ],\n    \"min\": [\n      11.0,\n      -1.0,\n      -1.0\n    ],\n    \"signed_volume_m3\": 8.0,\n    \"surface_area_m2\": 24.0,\n    \"volume_certainty\": \"Exact\"\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"exact_aabb_and_volume\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 3,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "data": {
+            "center": [
+              12.0,
+              0.0,
+              0.0
+            ],
+            "dimensions_m": [
+              2.0,
+              2.0,
+              2.0
+            ],
+            "max": [
+              13.0,
+              1.0,
+              1.0
+            ],
+            "min": [
+              11.0,
+              -1.0,
+              -1.0
+            ],
+            "signed_volume_m3": 8.0,
+            "surface_area_m2": 24.0,
+            "volume_certainty": "Exact"
+          },
+          "meta": {
+            "backend": "rust_native",
+            "certainty": "Exact",
+            "coordinate_space": "World",
+            "frame": 1.0,
+            "method": "exact_aabb_and_volume",
+            "object_id": 4,
+            "precision": "F64",
+            "representation": "Evaluated",
+            "scene_revision": 3,
+            "tolerance": 0.0,
+            "units": "Meters"
+          }
+        }
+      }
+    },
+    "7": {
+      "id": 7,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"parsed\": {\n    \"Select\": {\n      \"domain\": \"Vertices\",\n      \"object\": \"Child\",\n      \"predicates\": [\n        {\n          \"field\": \"x\",\n          \"op\": \"Gt\",\n          \"value\": {\n            \"Number\": 10.0\n          }\n        }\n      ]\n    }\n  },\n  \"result\": {\n    \"domain\": \"vertices\",\n    \"matched_count\": 8,\n    \"object\": \"Child\",\n    \"sample_indices\": [\n      0,\n      1,\n      2,\n      3,\n      4,\n      5,\n      6,\n      7\n    ]\n  }\n}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "parsed": {
+            "Select": {
+              "domain": "Vertices",
+              "object": "Child",
+              "predicates": [
+                {
+                  "field": "x",
+                  "op": "Gt",
+                  "value": {
+                    "Number": 10.0
+                  }
+                }
+              ]
+            }
+          },
+          "result": {
+            "domain": "vertices",
+            "matched_count": 8,
+            "object": "Child",
+            "sample_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        }
+      }
+    },
+    "8": {
+      "id": 8,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "ERROR: InvalidInput: Parenting cycle",
+            "type": "text"
+          }
+        ],
+        "isError": true
+      }
+    },
+    "9": {
+      "id": 9,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"data\": {\n    \"objects\": [\n      {\n        \"dimensions_m\": [\n          2.0,\n          2.0,\n          2.0\n        ],\n        \"evaluated_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"evaluation_notes\": [],\n        \"id\": \"obj:2\",\n        \"location\": [\n          10.0,\n          0.0,\n          0.0\n        ],\n        \"modifiers\": [],\n        \"name\": \"Parent\",\n        \"source_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"world_location_m\": [\n          10.0,\n          0.0,\n          0.0\n        ],\n        \"world_matrix_context\": \"raw_parent_world\"\n      },\n      {\n        \"dimensions_m\": [\n          2.0,\n          2.0,\n          2.0\n        ],\n        \"evaluated_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"evaluation_notes\": [],\n        \"id\": \"obj:4\",\n        \"location\": [\n          2.0,\n          0.0,\n          0.0\n        ],\n        \"modifiers\": [],\n        \"name\": \"Child\",\n        \"source_counts\": {\n          \"e\": 12,\n          \"f\": 6,\n          \"v\": 8\n        },\n        \"world_location_m\": [\n          12.0,\n          0.0,\n          0.0\n        ],\n        \"world_matrix_context\": \"raw_parent_world\"\n      }\n    ],\n    \"semantic_relations\": [\n      {\n        \"confidence\": 1.0,\n        \"evidence\": \"BVH tri-tri intersection: 64 pairs\",\n        \"from\": 2,\n        \"from_name\": \"Parent\",\n        \"provenance\": \"mathematically_inferred\",\n        \"relation\": \"intersecting\",\n        \"to\": 4,\n        \"to_name\": \"Child\"\n      }\n    ],\n    \"snapshots\": [],\n    \"transaction_active\": false\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"scene_inspect\",\n    \"object_id\": null,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 3,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "data": {
+            "objects": [
+              {
+                "dimensions_m": [
+                  2.0,
+                  2.0,
+                  2.0
+                ],
+                "evaluated_counts": {
+                  "e": 12,
+                  "f": 6,
+                  "v": 8
+                },
+                "evaluation_notes": [],
+                "id": "obj:2",
+                "location": [
+                  10.0,
+                  0.0,
+                  0.0
+                ],
+                "modifiers": [],
+                "name": "Parent",
+                "source_counts": {
+                  "e": 12,
+                  "f": 6,
+                  "v": 8
+                },
+                "world_location_m": [
+                  10.0,
+                  0.0,
+                  0.0
+                ],
+                "world_matrix_context": "raw_parent_world"
+              },
+              {
+                "dimensions_m": [
+                  2.0,
+                  2.0,
+                  2.0
+                ],
+                "evaluated_counts": {
+                  "e": 12,
+                  "f": 6,
+                  "v": 8
+                },
+                "evaluation_notes": [],
+                "id": "obj:4",
+                "location": [
+                  2.0,
+                  0.0,
+                  0.0
+                ],
+                "modifiers": [],
+                "name": "Child",
+                "source_counts": {
+                  "e": 12,
+                  "f": 6,
+                  "v": 8
+                },
+                "world_location_m": [
+                  12.0,
+                  0.0,
+                  0.0
+                ],
+                "world_matrix_context": "raw_parent_world"
+              }
+            ],
+            "semantic_relations": [
+              {
+                "confidence": 1.0,
+                "evidence": "BVH tri-tri intersection: 64 pairs",
+                "from": 2,
+                "from_name": "Parent",
+                "provenance": "mathematically_inferred",
+                "relation": "intersecting",
+                "to": 4,
+                "to_name": "Child"
+              }
+            ],
+            "snapshots": [],
+            "transaction_active": false
+          },
+          "meta": {
+            "backend": "rust_native",
+            "certainty": "Exact",
+            "coordinate_space": "World",
+            "frame": 1.0,
+            "method": "scene_inspect",
+            "object_id": null,
+            "precision": "F64",
+            "representation": "Evaluated",
+            "scene_revision": 3,
+            "tolerance": 0.0,
+            "units": "Meters"
+          }
+        }
+      }
+    }
+  },
+  "ok": true
+}

@@ -1,0 +1,184 @@
+{
+  "wave": "W280",
+  "suite": "volumes_analytic_and_openvdb_gn",
+  "blender_version": "5.2.2 LTS",
+  "build_hash": "d13f752e3b9c",
+  "note": "Mantaflow C++ solver internals are not compared bitwise; live Blender checks use OpenVDB Geometry Nodes (MeshToVolume/PointsToVolume/VolumeToMesh), while MAC/gas/FLIP dynamics are verified against analytic PDE/conservation invariants.",
+  "passed": 13,
+  "failed": 0,
+  "total": 13,
+  "max_abs_error": 0.10324605121259545,
+  "checks": [
+    {
+      "id": "mac.open_divergence_free",
+      "kind": "analytic_invariant",
+      "status": "PASS",
+      "max_abs_error": 3.0214947210893683e-10,
+      "detail": {
+        "open_div_before": 10,
+        "open_div_after": 3.0214947210893683e-10,
+        "open_iters": 37,
+        "open_residual": 8.901734287685079e-11,
+        "closed_div_before": 12.5,
+        "closed_div_after": 2.495268141416984e-10,
+        "closed_iters": 49,
+        "closed_wall_leak": 0,
+        "obstacle_div_after": 2.0906699635392378e-10,
+        "obstacle_iters": 72
+      }
+    },
+    {
+      "id": "mac.closed_gauge_divergence_free",
+      "kind": "analytic_invariant",
+      "status": "PASS",
+      "max_abs_error": 2.495268141416984e-10,
+      "detail": {
+        "open_div_before": 10,
+        "open_div_after": 3.0214947210893683e-10,
+        "open_iters": 37,
+        "open_residual": 8.901734287685079e-11,
+        "closed_div_before": 12.5,
+        "closed_div_after": 2.495268141416984e-10,
+        "closed_iters": 49,
+        "closed_wall_leak": 0,
+        "obstacle_div_after": 2.0906699635392378e-10,
+        "obstacle_iters": 72
+      }
+    },
+    {
+      "id": "mac.obstacle_divergence_free",
+      "kind": "analytic_invariant",
+      "status": "PASS",
+      "max_abs_error": 2.0906699635392378e-10,
+      "detail": {
+        "open_div_before": 10,
+        "open_div_after": 3.0214947210893683e-10,
+        "open_iters": 37,
+        "open_residual": 8.901734287685079e-11,
+        "closed_div_before": 12.5,
+        "closed_div_after": 2.495268141416984e-10,
+        "closed_iters": 49,
+        "closed_wall_leak": 0,
+        "obstacle_div_after": 2.0906699635392378e-10,
+        "obstacle_iters": 72
+      }
+    },
+    {
+      "id": "gas.mass_conservation_with_obstacle",
+      "kind": "analytic_invariant",
+      "status": "PASS",
+      "max_abs_error": 6.938893903907228e-17,
+      "detail": {
+        "before": 0.0390625,
+        "after": 0.03906249999999993
+      }
+    },
+    {
+      "id": "gas.buoyancy_positivity_no_solid_leak",
+      "kind": "analytic_invariant",
+      "status": "PASS",
+      "max_abs_error": 2.3706978496124057e-09,
+      "detail": {
+        "mass_before": 0.0390625,
+        "mass_after": 0.03906249999999993,
+        "mass_abs_err": 6.938893903907228e-17,
+        "com_z_before": 0.625,
+        "com_z_after": 0.733849195691994,
+        "max_div_after": 2.3706978496124057e-09,
+        "min_scalar": 0,
+        "solid_leak": 0,
+        "reaction_burned_err": 0,
+        "reaction_smoke_err": 0,
+        "cfl_transactional_rejected": true
+      }
+    },
+    {
+      "id": "gas.reaction_kinetics_exact",
+      "kind": "analytic_invariant",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {}
+    },
+    {
+      "id": "gas.cfl_transactional_guard",
+      "kind": "analytic_invariant",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {}
+    },
+    {
+      "id": "liquid.reseed_determinism",
+      "kind": "analytic_invariant",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "reseed_before": 1,
+        "reseed_after": 4,
+        "reseed_deterministic": true,
+        "marker_sdf_max_err": 1.4254741387276226e-08,
+        "flip_particles_after": 8,
+        "flip_max_div": 7.781467564125337e-16,
+        "flip_in_bounds": true
+      }
+    },
+    {
+      "id": "liquid.marker_sdf_exact_sphere",
+      "kind": "analytic_invariant",
+      "status": "PASS",
+      "max_abs_error": 1.4254741387276226e-08,
+      "detail": {}
+    },
+    {
+      "id": "liquid.flip_bounds_and_divergence",
+      "kind": "analytic_invariant",
+      "status": "PASS",
+      "max_abs_error": 7.781467564125337e-16,
+      "detail": {
+        "reseed_before": 1,
+        "reseed_after": 4,
+        "reseed_deterministic": true,
+        "marker_sdf_max_err": 1.4254741387276226e-08,
+        "flip_particles_after": 8,
+        "flip_max_div": 7.781467564125337e-16,
+        "flip_in_bounds": true
+      }
+    },
+    {
+      "id": "liquid.surface_nets_sphere_convergence",
+      "kind": "analytic_invariant",
+      "status": "PASS",
+      "max_abs_error": 0.10324605121259545,
+      "detail": {
+        "analytic_sphere": 4.1887902047863905,
+        "input_mesh_vol": 4.12194174078584,
+        "coarse": 3.700306404311503,
+        "fine": 4.018695689573245,
+        "ratio": 0.24487048945168152
+      }
+    },
+    {
+      "id": "openvdb.sphere_mesh_to_volume_to_mesh",
+      "kind": "live_blender_openvdb",
+      "status": "PASS",
+      "max_abs_error": 0.0377056442201138,
+      "detail": {
+        "aether_vol": 4.018695689573245,
+        "blender_vol": 4.139509061726217,
+        "rel_vol_err": 0.02918543487922505,
+        "bbox_err": 0.0377056442201138
+      }
+    },
+    {
+      "id": "openvdb.cluster_points_to_volume_to_mesh",
+      "kind": "live_blender_openvdb",
+      "status": "PASS",
+      "max_abs_error": 0.03709590435028076,
+      "detail": {
+        "aether_vol": 0.8666494039985295,
+        "blender_vol": 0.9842832464861133,
+        "rel_vol_err": 0.11951218605775936,
+        "bbox_err": 0.03709590435028076
+      }
+    }
+  ]
+}

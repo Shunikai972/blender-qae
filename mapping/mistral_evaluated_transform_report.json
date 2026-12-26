@@ -1,0 +1,4566 @@
+{
+  "raw_responses": {
+    "0": {
+      "id": 0,
+      "jsonrpc": "2.0",
+      "result": {
+        "capabilities": {
+          "resources": {
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "instructions": "AETHER AI-Native 3D Engine MCP server. Use capabilities.search or operator.search to discover capabilities progressively. Arbitrary script execution is disabled by default.",
+        "protocolVersion": "2025-11-25",
+        "serverInfo": {
+          "name": "aether-mcp",
+          "version": "0.1.0"
+        }
+      }
+    },
+    "1": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    10.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Parent\",\n  \"object_id\": \"obj:2\",\n  \"primitive\": \"cube\",\n  \"revision\": 1\n}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "backend": "rust_native",
+          "location": [
+            10.0,
+            0.0,
+            0.0
+          ],
+          "name": "Parent",
+          "object_id": "obj:2",
+          "primitive": "cube",
+          "revision": 1
+        }
+      }
+    },
+    "2": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    2.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Child\",\n  \"object_id\": \"obj:4\",\n  \"primitive\": \"cube\",\n  \"revision\": 2\n}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "backend": "rust_native",
+          "location": [
+            2.0,
+            0.0,
+            0.0
+          ],
+          "name": "Child",
+          "object_id": "obj:4",
+          "primitive": "cube",
+          "revision": 2
+        }
+      }
+    },
+    "3": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Parent\",\n  \"scale\": [\n    2.0,\n    3.0,\n    4.0\n  ]\n}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "backend": "rust_native",
+          "object": "Parent",
+          "scale": [
+            2.0,
+            3.0,
+            4.0
+          ]
+        }
+      }
+    },
+    "4": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Parent\",\n  \"rotation_euler\": [\n    0.0,\n    0.0,\n    1.5707963267948966\n  ]\n}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "backend": "rust_native",
+          "object": "Parent",
+          "rotation_euler": [
+            0.0,
+            0.0,
+            1.5707963267948966
+          ]
+        }
+      }
+    },
+    "5": {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Child\",\n  \"parent\": \"Parent\"\n}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "backend": "rust_native",
+          "object": "Child",
+          "parent": "Parent"
+        }
+      }
+    },
+    "6": {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"data\": {\n    \"dimensions_m\": [\n      6.0,\n      4.0,\n      8.0\n    ],\n    \"evaluated_edge_count\": 12,\n    \"evaluated_face_count\": 6,\n    \"evaluated_vertex_count\": 8,\n    \"notes\": [],\n    \"source_face_count\": 6,\n    \"source_vertex_count\": 8,\n    \"surface_area_m2\": 208.0\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"modifier_stack_eval\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 5,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "data": {
+            "dimensions_m": [
+              6.0,
+              4.0,
+              8.0
+            ],
+            "evaluated_edge_count": 12,
+            "evaluated_face_count": 6,
+            "evaluated_vertex_count": 8,
+            "notes": [],
+            "source_face_count": 6,
+            "source_vertex_count": 8,
+            "surface_area_m2": 208.0
+          },
+          "meta": {
+            "backend": "rust_native",
+            "certainty": "Exact",
+            "coordinate_space": "World",
+            "frame": 1.0,
+            "method": "modifier_stack_eval",
+            "object_id": 4,
+            "precision": "F64",
+            "representation": "Evaluated",
+            "scene_revision": 5,
+            "tolerance": 0.0,
+            "units": "Meters"
+          }
+        }
+      }
+    },
+    "7": {
+      "id": 7,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"data\": {\n    \"center\": [\n      10.0,\n      4.0,\n      0.0\n    ],\n    \"dimensions_m\": [\n      6.0,\n      4.0,\n      8.0\n    ],\n    \"max\": [\n      13.0,\n      6.0,\n      4.0\n    ],\n    \"min\": [\n      7.0,\n      2.0,\n      -4.0\n    ],\n    \"signed_volume_m3\": 192.0,\n    \"surface_area_m2\": 208.0,\n    \"volume_certainty\": \"Exact\"\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"exact_aabb_and_volume\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 5,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "data": {
+            "center": [
+              10.0,
+              4.0,
+              0.0
+            ],
+            "dimensions_m": [
+              6.0,
+              4.0,
+              8.0
+            ],
+            "max": [
+              13.0,
+              6.0,
+              4.0
+            ],
+            "min": [
+              7.0,
+              2.0,
+              -4.0
+            ],
+            "signed_volume_m3": 192.0,
+            "surface_area_m2": 208.0,
+            "volume_certainty": "Exact"
+          },
+          "meta": {
+            "backend": "rust_native",
+            "certainty": "Exact",
+            "coordinate_space": "World",
+            "frame": 1.0,
+            "method": "exact_aabb_and_volume",
+            "object_id": 4,
+            "precision": "F64",
+            "representation": "Evaluated",
+            "scene_revision": 5,
+            "tolerance": 0.0,
+            "units": "Meters"
+          }
+        }
+      }
+    },
+    "8": {
+      "id": 8,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"data\": {\n    \"center\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"dimensions_m\": [\n      2.0,\n      2.0,\n      2.0\n    ],\n    \"max\": [\n      1.0,\n      1.0,\n      1.0\n    ],\n    \"min\": [\n      -1.0,\n      -1.0,\n      -1.0\n    ],\n    \"signed_volume_m3\": 8.0,\n    \"surface_area_m2\": 24.0,\n    \"volume_certainty\": \"Exact\"\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"exact_aabb_and_volume\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Source\",\n    \"scene_revision\": 5,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "data": {
+            "center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions_m": [
+              2.0,
+              2.0,
+              2.0
+            ],
+            "max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "min": [
+              -1.0,
+              -1.0,
+              -1.0
+            ],
+            "signed_volume_m3": 8.0,
+            "surface_area_m2": 24.0,
+            "volume_certainty": "Exact"
+          },
+          "meta": {
+            "backend": "rust_native",
+            "certainty": "Exact",
+            "coordinate_space": "World",
+            "frame": 1.0,
+            "method": "exact_aabb_and_volume",
+            "object_id": 4,
+            "precision": "F64",
+            "representation": "Source",
+            "scene_revision": 5,
+            "tolerance": 0.0,
+            "units": "Meters"
+          }
+        }
+      }
+    }
+  },
+  "reference": {
+    "center": [
+      10.0,
+      3.9999999403953552,
+      0.0
+    ],
+    "min": [
+      7.0,
+      1.9999998807907104,
+      -4.0
+    ],
+    "max": [
+      13.0,
+      6.0,
+      4.0
+    ],
+    "dimensions_m": [
+      6.0,
+      4.0000001192092896,
+      8.0
+    ],
+    "surface_area_m2": 207.9999968210856,
+    "vertex_count": 8,
+    "face_count": 6,
+    "source_dimensions_m": [
+      2.0,
+      2.0,
+      2.0
+    ]
+  },
+  "exe_sha256": "ccbf358bc8c4f4d4d4efd7f2d7ecc18487314666a23cea74b13dd80c0a1a4992",
+  "checks": [
+    {
+      "name": "process_exit",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "protocol_initialize",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "protocol_response_count",
+      "pass": true,
+      "detail": 9
+    },
+    {
+      "name": "tool_1_success",
+      "pass": true,
+      "detail": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    10.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Parent\",\n  \"object_id\": \"obj:2\",\n  \"primitive\": \"cube\",\n  \"revision\": 1\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "location": [
+              10.0,
+              0.0,
+              0.0
+            ],
+            "name": "Parent",
+            "object_id": "obj:2",
+            "primitive": "cube",
+            "revision": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "tool_2_success",
+      "pass": true,
+      "detail": {
+        "id": 2,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    2.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Child\",\n  \"object_id\": \"obj:4\",\n  \"primitive\": \"cube\",\n  \"revision\": 2\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "location": [
+              2.0,
+              0.0,
+              0.0
+            ],
+            "name": "Child",
+            "object_id": "obj:4",
+            "primitive": "cube",
+            "revision": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "tool_3_success",
+      "pass": true,
+      "detail": {
+        "id": 3,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Parent\",\n  \"scale\": [\n    2.0,\n    3.0,\n    4.0\n  ]\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "object": "Parent",
+            "scale": [
+              2.0,
+              3.0,
+              4.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "tool_4_success",
+      "pass": true,
+      "detail": {
+        "id": 4,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Parent\",\n  \"rotation_euler\": [\n    0.0,\n    0.0,\n    1.5707963267948966\n  ]\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "object": "Parent",
+            "rotation_euler": [
+              0.0,
+              0.0,
+              1.5707963267948966
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "tool_5_success",
+      "pass": true,
+      "detail": {
+        "id": 5,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Child\",\n  \"parent\": \"Parent\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "object": "Child",
+            "parent": "Parent"
+          }
+        }
+      }
+    },
+    {
+      "name": "tool_6_success",
+      "pass": true,
+      "detail": {
+        "id": 6,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\n  \"data\": {\n    \"dimensions_m\": [\n      6.0,\n      4.0,\n      8.0\n    ],\n    \"evaluated_edge_count\": 12,\n    \"evaluated_face_count\": 6,\n    \"evaluated_vertex_count\": 8,\n    \"notes\": [],\n    \"source_face_count\": 6,\n    \"source_vertex_count\": 8,\n    \"surface_area_m2\": 208.0\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"modifier_stack_eval\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 5,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "data": {
+              "dimensions_m": [
+                6.0,
+                4.0,
+                8.0
+              ],
+              "evaluated_edge_count": 12,
+              "evaluated_face_count": 6,
+              "evaluated_vertex_count": 8,
+              "notes": [],
+              "source_face_count": 6,
+              "source_vertex_count": 8,
+              "surface_area_m2": 208.0
+            },
+            "meta": {
+              "backend": "rust_native",
+              "certainty": "Exact",
+              "coordinate_space": "World",
+              "frame": 1.0,
+              "method": "modifier_stack_eval",
+              "object_id": 4,
+              "precision": "F64",
+              "representation": "Evaluated",
+              "scene_revision": 5,
+              "tolerance": 0.0,
+              "units": "Meters"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "tool_7_success",
+      "pass": true,
+      "detail": {
+        "id": 7,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\n  \"data\": {\n    \"center\": [\n      10.0,\n      4.0,\n      0.0\n    ],\n    \"dimensions_m\": [\n      6.0,\n      4.0,\n      8.0\n    ],\n    \"max\": [\n      13.0,\n      6.0,\n      4.0\n    ],\n    \"min\": [\n      7.0,\n      2.0,\n      -4.0\n    ],\n    \"signed_volume_m3\": 192.0,\n    \"surface_area_m2\": 208.0,\n    \"volume_certainty\": \"Exact\"\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"exact_aabb_and_volume\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 5,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "data": {
+              "center": [
+                10.0,
+                4.0,
+                0.0
+              ],
+              "dimensions_m": [
+                6.0,
+                4.0,
+                8.0
+              ],
+              "max": [
+                13.0,
+                6.0,
+                4.0
+              ],
+              "min": [
+                7.0,
+                2.0,
+                -4.0
+              ],
+              "signed_volume_m3": 192.0,
+              "surface_area_m2": 208.0,
+              "volume_certainty": "Exact"
+            },
+            "meta": {
+              "backend": "rust_native",
+              "certainty": "Exact",
+              "coordinate_space": "World",
+              "frame": 1.0,
+              "method": "exact_aabb_and_volume",
+              "object_id": 4,
+              "precision": "F64",
+              "representation": "Evaluated",
+              "scene_revision": 5,
+              "tolerance": 0.0,
+              "units": "Meters"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "tool_8_success",
+      "pass": true,
+      "detail": {
+        "id": 8,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\n  \"data\": {\n    \"center\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"dimensions_m\": [\n      2.0,\n      2.0,\n      2.0\n    ],\n    \"max\": [\n      1.0,\n      1.0,\n      1.0\n    ],\n    \"min\": [\n      -1.0,\n      -1.0,\n      -1.0\n    ],\n    \"signed_volume_m3\": 8.0,\n    \"surface_area_m2\": 24.0,\n    \"volume_certainty\": \"Exact\"\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"exact_aabb_and_volume\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Source\",\n    \"scene_revision\": 5,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "data": {
+              "center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dimensions_m": [
+                2.0,
+                2.0,
+                2.0
+              ],
+              "max": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "min": [
+                -1.0,
+                -1.0,
+                -1.0
+              ],
+              "signed_volume_m3": 8.0,
+              "surface_area_m2": 24.0,
+              "volume_certainty": "Exact"
+            },
+            "meta": {
+              "backend": "rust_native",
+              "certainty": "Exact",
+              "coordinate_space": "World",
+              "frame": 1.0,
+              "method": "exact_aabb_and_volume",
+              "object_id": 4,
+              "precision": "F64",
+              "representation": "Source",
+              "scene_revision": 5,
+              "tolerance": 0.0,
+              "units": "Meters"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "blender_reference",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "dimensions_matches_blender",
+      "pass": true,
+      "detail": {
+        "actual": [
+          6.0,
+          4.0,
+          8.0
+        ],
+        "expected": [
+          6.0,
+          4.0000001192092896,
+          8.0
+        ]
+      }
+    },
+    {
+      "name": "bounds_center_matches_blender",
+      "pass": true,
+      "detail": {
+        "actual": [
+          10.0,
+          4.0,
+          0.0
+        ],
+        "expected": [
+          10.0,
+          3.9999999403953552,
+          0.0
+        ]
+      }
+    },
+    {
+      "name": "bounds_min_matches_blender",
+      "pass": true,
+      "detail": {
+        "actual": [
+          7.0,
+          2.0,
+          -4.0
+        ],
+        "expected": [
+          7.0,
+          1.9999998807907104,
+          -4.0
+        ]
+      }
+    },
+    {
+      "name": "bounds_max_matches_blender",
+      "pass": true,
+      "detail": {
+        "actual": [
+          13.0,
+          6.0,
+          4.0
+        ],
+        "expected": [
+          13.0,
+          6.0,
+          4.0
+        ]
+      }
+    },
+    {
+      "name": "reference_dimensions_sanity",
+      "pass": true,
+      "detail": [
+        6.0,
+        4.0000001192092896,
+        8.0
+      ]
+    },
+    {
+      "name": "area_matches_blender",
+      "pass": true,
+      "detail": {
+        "actual": 208.0,
+        "expected": 207.9999968210856
+      }
+    },
+    {
+      "name": "reference_area_sanity",
+      "pass": true,
+      "detail": 207.9999968210856
+    },
+    {
+      "name": "vertex_counts",
+      "pass": true,
+      "detail": {
+        "dimensions_m": [
+          6.0,
+          4.0,
+          8.0
+        ],
+        "evaluated_edge_count": 12,
+        "evaluated_face_count": 6,
+        "evaluated_vertex_count": 8,
+        "notes": [],
+        "source_face_count": 6,
+        "source_vertex_count": 8,
+        "surface_area_m2": 208.0
+      }
+    },
+    {
+      "name": "face_counts",
+      "pass": true,
+      "detail": {
+        "dimensions_m": [
+          6.0,
+          4.0,
+          8.0
+        ],
+        "evaluated_edge_count": 12,
+        "evaluated_face_count": 6,
+        "evaluated_vertex_count": 8,
+        "notes": [],
+        "source_face_count": 6,
+        "source_vertex_count": 8,
+        "surface_area_m2": 208.0
+      }
+    },
+    {
+      "name": "source_local_dimensions",
+      "pass": true,
+      "detail": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "blender_build_hash": "d13f752e3b9c",
+  "previous_report": {
+    "raw_responses": {
+      "0": {
+        "id": 0,
+        "jsonrpc": "2.0",
+        "result": {
+          "capabilities": {
+            "resources": {
+              "listChanged": false
+            },
+            "tools": {
+              "listChanged": false
+            }
+          },
+          "instructions": "AETHER AI-Native 3D Engine MCP server. Use capabilities.search or operator.search to discover capabilities progressively. Arbitrary script execution is disabled by default.",
+          "protocolVersion": "2025-11-25",
+          "serverInfo": {
+            "name": "aether-mcp",
+            "version": "0.1.0"
+          }
+        }
+      },
+      "1": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    10.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Parent\",\n  \"object_id\": \"obj:2\",\n  \"primitive\": \"cube\",\n  \"revision\": 1\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "location": [
+              10.0,
+              0.0,
+              0.0
+            ],
+            "name": "Parent",
+            "object_id": "obj:2",
+            "primitive": "cube",
+            "revision": 1
+          }
+        }
+      },
+      "2": {
+        "id": 2,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    2.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Child\",\n  \"object_id\": \"obj:4\",\n  \"primitive\": \"cube\",\n  \"revision\": 2\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "location": [
+              2.0,
+              0.0,
+              0.0
+            ],
+            "name": "Child",
+            "object_id": "obj:4",
+            "primitive": "cube",
+            "revision": 2
+          }
+        }
+      },
+      "3": {
+        "id": 3,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Parent\",\n  \"scale\": [\n    2.0,\n    3.0,\n    4.0\n  ]\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "object": "Parent",
+            "scale": [
+              2.0,
+              3.0,
+              4.0
+            ]
+          }
+        }
+      },
+      "4": {
+        "id": 4,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Parent\",\n  \"rotation_euler\": [\n    0.0,\n    0.0,\n    1.5707963267948966\n  ]\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "object": "Parent",
+            "rotation_euler": [
+              0.0,
+              0.0,
+              1.5707963267948966
+            ]
+          }
+        }
+      },
+      "5": {
+        "id": 5,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Child\",\n  \"parent\": \"Parent\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "object": "Child",
+            "parent": "Parent"
+          }
+        }
+      },
+      "6": {
+        "id": 6,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\n  \"data\": {\n    \"dimensions_m\": [\n      6.0,\n      4.0,\n      8.0\n    ],\n    \"evaluated_edge_count\": 12,\n    \"evaluated_face_count\": 6,\n    \"evaluated_vertex_count\": 8,\n    \"notes\": [],\n    \"source_face_count\": 6,\n    \"source_vertex_count\": 8,\n    \"surface_area_m2\": 208.0\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"modifier_stack_eval\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 5,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "data": {
+              "dimensions_m": [
+                6.0,
+                4.0,
+                8.0
+              ],
+              "evaluated_edge_count": 12,
+              "evaluated_face_count": 6,
+              "evaluated_vertex_count": 8,
+              "notes": [],
+              "source_face_count": 6,
+              "source_vertex_count": 8,
+              "surface_area_m2": 208.0
+            },
+            "meta": {
+              "backend": "rust_native",
+              "certainty": "Exact",
+              "coordinate_space": "World",
+              "frame": 1.0,
+              "method": "modifier_stack_eval",
+              "object_id": 4,
+              "precision": "F64",
+              "representation": "Evaluated",
+              "scene_revision": 5,
+              "tolerance": 0.0,
+              "units": "Meters"
+            }
+          }
+        }
+      },
+      "7": {
+        "id": 7,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\n  \"data\": {\n    \"center\": [\n      10.0,\n      4.0,\n      0.0\n    ],\n    \"dimensions_m\": [\n      6.0,\n      4.0,\n      8.0\n    ],\n    \"max\": [\n      13.0,\n      6.0,\n      4.0\n    ],\n    \"min\": [\n      7.0,\n      2.0,\n      -4.0\n    ],\n    \"signed_volume_m3\": 192.0,\n    \"surface_area_m2\": 208.0,\n    \"volume_certainty\": \"Exact\"\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"exact_aabb_and_volume\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 5,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "data": {
+              "center": [
+                10.0,
+                4.0,
+                0.0
+              ],
+              "dimensions_m": [
+                6.0,
+                4.0,
+                8.0
+              ],
+              "max": [
+                13.0,
+                6.0,
+                4.0
+              ],
+              "min": [
+                7.0,
+                2.0,
+                -4.0
+              ],
+              "signed_volume_m3": 192.0,
+              "surface_area_m2": 208.0,
+              "volume_certainty": "Exact"
+            },
+            "meta": {
+              "backend": "rust_native",
+              "certainty": "Exact",
+              "coordinate_space": "World",
+              "frame": 1.0,
+              "method": "exact_aabb_and_volume",
+              "object_id": 4,
+              "precision": "F64",
+              "representation": "Evaluated",
+              "scene_revision": 5,
+              "tolerance": 0.0,
+              "units": "Meters"
+            }
+          }
+        }
+      },
+      "8": {
+        "id": 8,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\n  \"data\": {\n    \"center\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"dimensions_m\": [\n      2.0,\n      2.0,\n      2.0\n    ],\n    \"max\": [\n      1.0,\n      1.0,\n      1.0\n    ],\n    \"min\": [\n      -1.0,\n      -1.0,\n      -1.0\n    ],\n    \"signed_volume_m3\": 8.0,\n    \"surface_area_m2\": 24.0,\n    \"volume_certainty\": \"Exact\"\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"exact_aabb_and_volume\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Source\",\n    \"scene_revision\": 5,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "data": {
+              "center": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dimensions_m": [
+                2.0,
+                2.0,
+                2.0
+              ],
+              "max": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "min": [
+                -1.0,
+                -1.0,
+                -1.0
+              ],
+              "signed_volume_m3": 8.0,
+              "surface_area_m2": 24.0,
+              "volume_certainty": "Exact"
+            },
+            "meta": {
+              "backend": "rust_native",
+              "certainty": "Exact",
+              "coordinate_space": "World",
+              "frame": 1.0,
+              "method": "exact_aabb_and_volume",
+              "object_id": 4,
+              "precision": "F64",
+              "representation": "Source",
+              "scene_revision": 5,
+              "tolerance": 0.0,
+              "units": "Meters"
+            }
+          }
+        }
+      }
+    },
+    "reference": {
+      "center": [
+        10.0,
+        3.9999999403953552,
+        0.0
+      ],
+      "min": [
+        7.0,
+        1.9999998807907104,
+        -4.0
+      ],
+      "max": [
+        13.0,
+        6.0,
+        4.0
+      ],
+      "dimensions_m": [
+        6.0,
+        4.0000001192092896,
+        8.0
+      ],
+      "surface_area_m2": 207.9999968210856,
+      "vertex_count": 8,
+      "face_count": 6,
+      "source_dimensions_m": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    "exe_sha256": "039ad29a42b4ff37f5e1ee1b90e7609ae8f3aca583a39a00af6d8a08bc247308",
+    "checks": [
+      {
+        "name": "process_exit",
+        "pass": true,
+        "detail": 0
+      },
+      {
+        "name": "protocol_initialize",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "protocol_response_count",
+        "pass": true,
+        "detail": 9
+      },
+      {
+        "name": "tool_1_success",
+        "pass": true,
+        "detail": {
+          "id": 1,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    10.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Parent\",\n  \"object_id\": \"obj:2\",\n  \"primitive\": \"cube\",\n  \"revision\": 1\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "backend": "rust_native",
+              "location": [
+                10.0,
+                0.0,
+                0.0
+              ],
+              "name": "Parent",
+              "object_id": "obj:2",
+              "primitive": "cube",
+              "revision": 1
+            }
+          }
+        }
+      },
+      {
+        "name": "tool_2_success",
+        "pass": true,
+        "detail": {
+          "id": 2,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    2.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Child\",\n  \"object_id\": \"obj:4\",\n  \"primitive\": \"cube\",\n  \"revision\": 2\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "backend": "rust_native",
+              "location": [
+                2.0,
+                0.0,
+                0.0
+              ],
+              "name": "Child",
+              "object_id": "obj:4",
+              "primitive": "cube",
+              "revision": 2
+            }
+          }
+        }
+      },
+      {
+        "name": "tool_3_success",
+        "pass": true,
+        "detail": {
+          "id": 3,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Parent\",\n  \"scale\": [\n    2.0,\n    3.0,\n    4.0\n  ]\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "backend": "rust_native",
+              "object": "Parent",
+              "scale": [
+                2.0,
+                3.0,
+                4.0
+              ]
+            }
+          }
+        }
+      },
+      {
+        "name": "tool_4_success",
+        "pass": true,
+        "detail": {
+          "id": 4,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Parent\",\n  \"rotation_euler\": [\n    0.0,\n    0.0,\n    1.5707963267948966\n  ]\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "backend": "rust_native",
+              "object": "Parent",
+              "rotation_euler": [
+                0.0,
+                0.0,
+                1.5707963267948966
+              ]
+            }
+          }
+        }
+      },
+      {
+        "name": "tool_5_success",
+        "pass": true,
+        "detail": {
+          "id": 5,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Child\",\n  \"parent\": \"Parent\"\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "backend": "rust_native",
+              "object": "Child",
+              "parent": "Parent"
+            }
+          }
+        }
+      },
+      {
+        "name": "tool_6_success",
+        "pass": true,
+        "detail": {
+          "id": 6,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"data\": {\n    \"dimensions_m\": [\n      6.0,\n      4.0,\n      8.0\n    ],\n    \"evaluated_edge_count\": 12,\n    \"evaluated_face_count\": 6,\n    \"evaluated_vertex_count\": 8,\n    \"notes\": [],\n    \"source_face_count\": 6,\n    \"source_vertex_count\": 8,\n    \"surface_area_m2\": 208.0\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"modifier_stack_eval\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 5,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "data": {
+                "dimensions_m": [
+                  6.0,
+                  4.0,
+                  8.0
+                ],
+                "evaluated_edge_count": 12,
+                "evaluated_face_count": 6,
+                "evaluated_vertex_count": 8,
+                "notes": [],
+                "source_face_count": 6,
+                "source_vertex_count": 8,
+                "surface_area_m2": 208.0
+              },
+              "meta": {
+                "backend": "rust_native",
+                "certainty": "Exact",
+                "coordinate_space": "World",
+                "frame": 1.0,
+                "method": "modifier_stack_eval",
+                "object_id": 4,
+                "precision": "F64",
+                "representation": "Evaluated",
+                "scene_revision": 5,
+                "tolerance": 0.0,
+                "units": "Meters"
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "tool_7_success",
+        "pass": true,
+        "detail": {
+          "id": 7,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"data\": {\n    \"center\": [\n      10.0,\n      4.0,\n      0.0\n    ],\n    \"dimensions_m\": [\n      6.0,\n      4.0,\n      8.0\n    ],\n    \"max\": [\n      13.0,\n      6.0,\n      4.0\n    ],\n    \"min\": [\n      7.0,\n      2.0,\n      -4.0\n    ],\n    \"signed_volume_m3\": 192.0,\n    \"surface_area_m2\": 208.0,\n    \"volume_certainty\": \"Exact\"\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"exact_aabb_and_volume\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 5,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "data": {
+                "center": [
+                  10.0,
+                  4.0,
+                  0.0
+                ],
+                "dimensions_m": [
+                  6.0,
+                  4.0,
+                  8.0
+                ],
+                "max": [
+                  13.0,
+                  6.0,
+                  4.0
+                ],
+                "min": [
+                  7.0,
+                  2.0,
+                  -4.0
+                ],
+                "signed_volume_m3": 192.0,
+                "surface_area_m2": 208.0,
+                "volume_certainty": "Exact"
+              },
+              "meta": {
+                "backend": "rust_native",
+                "certainty": "Exact",
+                "coordinate_space": "World",
+                "frame": 1.0,
+                "method": "exact_aabb_and_volume",
+                "object_id": 4,
+                "precision": "F64",
+                "representation": "Evaluated",
+                "scene_revision": 5,
+                "tolerance": 0.0,
+                "units": "Meters"
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "tool_8_success",
+        "pass": true,
+        "detail": {
+          "id": 8,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"data\": {\n    \"center\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"dimensions_m\": [\n      2.0,\n      2.0,\n      2.0\n    ],\n    \"max\": [\n      1.0,\n      1.0,\n      1.0\n    ],\n    \"min\": [\n      -1.0,\n      -1.0,\n      -1.0\n    ],\n    \"signed_volume_m3\": 8.0,\n    \"surface_area_m2\": 24.0,\n    \"volume_certainty\": \"Exact\"\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"exact_aabb_and_volume\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Source\",\n    \"scene_revision\": 5,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "data": {
+                "center": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "dimensions_m": [
+                  2.0,
+                  2.0,
+                  2.0
+                ],
+                "max": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "min": [
+                  -1.0,
+                  -1.0,
+                  -1.0
+                ],
+                "signed_volume_m3": 8.0,
+                "surface_area_m2": 24.0,
+                "volume_certainty": "Exact"
+              },
+              "meta": {
+                "backend": "rust_native",
+                "certainty": "Exact",
+                "coordinate_space": "World",
+                "frame": 1.0,
+                "method": "exact_aabb_and_volume",
+                "object_id": 4,
+                "precision": "F64",
+                "representation": "Source",
+                "scene_revision": 5,
+                "tolerance": 0.0,
+                "units": "Meters"
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "blender_reference",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "dimensions_matches_blender",
+        "pass": true,
+        "detail": {
+          "actual": [
+            6.0,
+            4.0,
+            8.0
+          ],
+          "expected": [
+            6.0,
+            4.0000001192092896,
+            8.0
+          ]
+        }
+      },
+      {
+        "name": "bounds_center_matches_blender",
+        "pass": true,
+        "detail": {
+          "actual": [
+            10.0,
+            4.0,
+            0.0
+          ],
+          "expected": [
+            10.0,
+            3.9999999403953552,
+            0.0
+          ]
+        }
+      },
+      {
+        "name": "bounds_min_matches_blender",
+        "pass": true,
+        "detail": {
+          "actual": [
+            7.0,
+            2.0,
+            -4.0
+          ],
+          "expected": [
+            7.0,
+            1.9999998807907104,
+            -4.0
+          ]
+        }
+      },
+      {
+        "name": "bounds_max_matches_blender",
+        "pass": true,
+        "detail": {
+          "actual": [
+            13.0,
+            6.0,
+            4.0
+          ],
+          "expected": [
+            13.0,
+            6.0,
+            4.0
+          ]
+        }
+      },
+      {
+        "name": "reference_dimensions_sanity",
+        "pass": true,
+        "detail": [
+          6.0,
+          4.0000001192092896,
+          8.0
+        ]
+      },
+      {
+        "name": "area_matches_blender",
+        "pass": true,
+        "detail": {
+          "actual": 208.0,
+          "expected": 207.9999968210856
+        }
+      },
+      {
+        "name": "reference_area_sanity",
+        "pass": true,
+        "detail": 207.9999968210856
+      },
+      {
+        "name": "vertex_counts",
+        "pass": true,
+        "detail": {
+          "dimensions_m": [
+            6.0,
+            4.0,
+            8.0
+          ],
+          "evaluated_edge_count": 12,
+          "evaluated_face_count": 6,
+          "evaluated_vertex_count": 8,
+          "notes": [],
+          "source_face_count": 6,
+          "source_vertex_count": 8,
+          "surface_area_m2": 208.0
+        }
+      },
+      {
+        "name": "face_counts",
+        "pass": true,
+        "detail": {
+          "dimensions_m": [
+            6.0,
+            4.0,
+            8.0
+          ],
+          "evaluated_edge_count": 12,
+          "evaluated_face_count": 6,
+          "evaluated_vertex_count": 8,
+          "notes": [],
+          "source_face_count": 6,
+          "source_vertex_count": 8,
+          "surface_area_m2": 208.0
+        }
+      },
+      {
+        "name": "source_local_dimensions",
+        "pass": true,
+        "detail": [
+          2.0,
+          2.0,
+          2.0
+        ]
+      }
+    ],
+    "blender_build_hash": "d13f752e3b9c",
+    "previous_report": {
+      "raw_responses": {
+        "0": {
+          "id": 0,
+          "jsonrpc": "2.0",
+          "result": {
+            "capabilities": {
+              "resources": {
+                "listChanged": false
+              },
+              "tools": {
+                "listChanged": false
+              }
+            },
+            "instructions": "AETHER AI-Native 3D Engine MCP server. Use capabilities.search or operator.search to discover capabilities progressively. Arbitrary script execution is disabled by default.",
+            "protocolVersion": "2025-11-25",
+            "serverInfo": {
+              "name": "aether-mcp",
+              "version": "0.1.0"
+            }
+          }
+        },
+        "1": {
+          "id": 1,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    10.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Parent\",\n  \"object_id\": \"obj:2\",\n  \"primitive\": \"cube\",\n  \"revision\": 1\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "backend": "rust_native",
+              "location": [
+                10.0,
+                0.0,
+                0.0
+              ],
+              "name": "Parent",
+              "object_id": "obj:2",
+              "primitive": "cube",
+              "revision": 1
+            }
+          }
+        },
+        "2": {
+          "id": 2,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    2.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Child\",\n  \"object_id\": \"obj:4\",\n  \"primitive\": \"cube\",\n  \"revision\": 2\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "backend": "rust_native",
+              "location": [
+                2.0,
+                0.0,
+                0.0
+              ],
+              "name": "Child",
+              "object_id": "obj:4",
+              "primitive": "cube",
+              "revision": 2
+            }
+          }
+        },
+        "3": {
+          "id": 3,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Parent\",\n  \"scale\": [\n    2.0,\n    3.0,\n    4.0\n  ]\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "backend": "rust_native",
+              "object": "Parent",
+              "scale": [
+                2.0,
+                3.0,
+                4.0
+              ]
+            }
+          }
+        },
+        "4": {
+          "id": 4,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Parent\",\n  \"rotation_euler\": [\n    0.0,\n    0.0,\n    1.5707963267948966\n  ]\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "backend": "rust_native",
+              "object": "Parent",
+              "rotation_euler": [
+                0.0,
+                0.0,
+                1.5707963267948966
+              ]
+            }
+          }
+        },
+        "5": {
+          "id": 5,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Child\",\n  \"parent\": \"Parent\"\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "backend": "rust_native",
+              "object": "Child",
+              "parent": "Parent"
+            }
+          }
+        },
+        "6": {
+          "id": 6,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"data\": {\n    \"dimensions_m\": [\n      6.0,\n      4.0,\n      8.0\n    ],\n    \"evaluated_edge_count\": 12,\n    \"evaluated_face_count\": 6,\n    \"evaluated_vertex_count\": 8,\n    \"notes\": [],\n    \"source_face_count\": 6,\n    \"source_vertex_count\": 8,\n    \"surface_area_m2\": 208.0\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"modifier_stack_eval\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 5,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "data": {
+                "dimensions_m": [
+                  6.0,
+                  4.0,
+                  8.0
+                ],
+                "evaluated_edge_count": 12,
+                "evaluated_face_count": 6,
+                "evaluated_vertex_count": 8,
+                "notes": [],
+                "source_face_count": 6,
+                "source_vertex_count": 8,
+                "surface_area_m2": 208.0
+              },
+              "meta": {
+                "backend": "rust_native",
+                "certainty": "Exact",
+                "coordinate_space": "World",
+                "frame": 1.0,
+                "method": "modifier_stack_eval",
+                "object_id": 4,
+                "precision": "F64",
+                "representation": "Evaluated",
+                "scene_revision": 5,
+                "tolerance": 0.0,
+                "units": "Meters"
+              }
+            }
+          }
+        },
+        "7": {
+          "id": 7,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"data\": {\n    \"center\": [\n      10.0,\n      4.0,\n      0.0\n    ],\n    \"dimensions_m\": [\n      6.0,\n      4.0,\n      8.0\n    ],\n    \"max\": [\n      13.0,\n      6.0,\n      4.0\n    ],\n    \"min\": [\n      7.0,\n      2.0,\n      -4.0\n    ],\n    \"signed_volume_m3\": 192.0,\n    \"surface_area_m2\": 208.0,\n    \"volume_certainty\": \"Exact\"\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"exact_aabb_and_volume\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 5,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "data": {
+                "center": [
+                  10.0,
+                  4.0,
+                  0.0
+                ],
+                "dimensions_m": [
+                  6.0,
+                  4.0,
+                  8.0
+                ],
+                "max": [
+                  13.0,
+                  6.0,
+                  4.0
+                ],
+                "min": [
+                  7.0,
+                  2.0,
+                  -4.0
+                ],
+                "signed_volume_m3": 192.0,
+                "surface_area_m2": 208.0,
+                "volume_certainty": "Exact"
+              },
+              "meta": {
+                "backend": "rust_native",
+                "certainty": "Exact",
+                "coordinate_space": "World",
+                "frame": 1.0,
+                "method": "exact_aabb_and_volume",
+                "object_id": 4,
+                "precision": "F64",
+                "representation": "Evaluated",
+                "scene_revision": 5,
+                "tolerance": 0.0,
+                "units": "Meters"
+              }
+            }
+          }
+        },
+        "8": {
+          "id": 8,
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\n  \"data\": {\n    \"center\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"dimensions_m\": [\n      2.0,\n      2.0,\n      2.0\n    ],\n    \"max\": [\n      1.0,\n      1.0,\n      1.0\n    ],\n    \"min\": [\n      -1.0,\n      -1.0,\n      -1.0\n    ],\n    \"signed_volume_m3\": 8.0,\n    \"surface_area_m2\": 24.0,\n    \"volume_certainty\": \"Exact\"\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"exact_aabb_and_volume\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Source\",\n    \"scene_revision\": 5,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "data": {
+                "center": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "dimensions_m": [
+                  2.0,
+                  2.0,
+                  2.0
+                ],
+                "max": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "min": [
+                  -1.0,
+                  -1.0,
+                  -1.0
+                ],
+                "signed_volume_m3": 8.0,
+                "surface_area_m2": 24.0,
+                "volume_certainty": "Exact"
+              },
+              "meta": {
+                "backend": "rust_native",
+                "certainty": "Exact",
+                "coordinate_space": "World",
+                "frame": 1.0,
+                "method": "exact_aabb_and_volume",
+                "object_id": 4,
+                "precision": "F64",
+                "representation": "Source",
+                "scene_revision": 5,
+                "tolerance": 0.0,
+                "units": "Meters"
+              }
+            }
+          }
+        }
+      },
+      "reference": {
+        "center": [
+          10.0,
+          3.9999999403953552,
+          0.0
+        ],
+        "min": [
+          7.0,
+          1.9999998807907104,
+          -4.0
+        ],
+        "max": [
+          13.0,
+          6.0,
+          4.0
+        ],
+        "dimensions_m": [
+          6.0,
+          4.0000001192092896,
+          8.0
+        ],
+        "surface_area_m2": 207.9999968210856,
+        "vertex_count": 8,
+        "face_count": 6,
+        "source_dimensions_m": [
+          2.0,
+          2.0,
+          2.0
+        ]
+      },
+      "exe_sha256": "e8051a1693511e04e446a004f06a34f8e0331592830a3377100552f22885edf4",
+      "checks": [
+        {
+          "name": "process_exit",
+          "pass": true,
+          "detail": 0
+        },
+        {
+          "name": "protocol_initialize",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "protocol_response_count",
+          "pass": true,
+          "detail": 9
+        },
+        {
+          "name": "tool_1_success",
+          "pass": true,
+          "detail": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    10.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Parent\",\n  \"object_id\": \"obj:2\",\n  \"primitive\": \"cube\",\n  \"revision\": 1\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "backend": "rust_native",
+                "location": [
+                  10.0,
+                  0.0,
+                  0.0
+                ],
+                "name": "Parent",
+                "object_id": "obj:2",
+                "primitive": "cube",
+                "revision": 1
+              }
+            }
+          }
+        },
+        {
+          "name": "tool_2_success",
+          "pass": true,
+          "detail": {
+            "id": 2,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    2.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Child\",\n  \"object_id\": \"obj:4\",\n  \"primitive\": \"cube\",\n  \"revision\": 2\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "backend": "rust_native",
+                "location": [
+                  2.0,
+                  0.0,
+                  0.0
+                ],
+                "name": "Child",
+                "object_id": "obj:4",
+                "primitive": "cube",
+                "revision": 2
+              }
+            }
+          }
+        },
+        {
+          "name": "tool_3_success",
+          "pass": true,
+          "detail": {
+            "id": 3,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Parent\",\n  \"scale\": [\n    2.0,\n    3.0,\n    4.0\n  ]\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "backend": "rust_native",
+                "object": "Parent",
+                "scale": [
+                  2.0,
+                  3.0,
+                  4.0
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "tool_4_success",
+          "pass": true,
+          "detail": {
+            "id": 4,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Parent\",\n  \"rotation_euler\": [\n    0.0,\n    0.0,\n    1.5707963267948966\n  ]\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "backend": "rust_native",
+                "object": "Parent",
+                "rotation_euler": [
+                  0.0,
+                  0.0,
+                  1.5707963267948966
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "tool_5_success",
+          "pass": true,
+          "detail": {
+            "id": 5,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Child\",\n  \"parent\": \"Parent\"\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "backend": "rust_native",
+                "object": "Child",
+                "parent": "Parent"
+              }
+            }
+          }
+        },
+        {
+          "name": "tool_6_success",
+          "pass": true,
+          "detail": {
+            "id": 6,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"data\": {\n    \"dimensions_m\": [\n      6.0,\n      4.0,\n      8.0\n    ],\n    \"evaluated_edge_count\": 12,\n    \"evaluated_face_count\": 6,\n    \"evaluated_vertex_count\": 8,\n    \"notes\": [],\n    \"source_face_count\": 6,\n    \"source_vertex_count\": 8,\n    \"surface_area_m2\": 208.0\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"modifier_stack_eval\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 5,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "data": {
+                  "dimensions_m": [
+                    6.0,
+                    4.0,
+                    8.0
+                  ],
+                  "evaluated_edge_count": 12,
+                  "evaluated_face_count": 6,
+                  "evaluated_vertex_count": 8,
+                  "notes": [],
+                  "source_face_count": 6,
+                  "source_vertex_count": 8,
+                  "surface_area_m2": 208.0
+                },
+                "meta": {
+                  "backend": "rust_native",
+                  "certainty": "Exact",
+                  "coordinate_space": "World",
+                  "frame": 1.0,
+                  "method": "modifier_stack_eval",
+                  "object_id": 4,
+                  "precision": "F64",
+                  "representation": "Evaluated",
+                  "scene_revision": 5,
+                  "tolerance": 0.0,
+                  "units": "Meters"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "tool_7_success",
+          "pass": true,
+          "detail": {
+            "id": 7,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"data\": {\n    \"center\": [\n      10.0,\n      4.0,\n      0.0\n    ],\n    \"dimensions_m\": [\n      6.0,\n      4.0,\n      8.0\n    ],\n    \"max\": [\n      13.0,\n      6.0,\n      4.0\n    ],\n    \"min\": [\n      7.0,\n      2.0,\n      -4.0\n    ],\n    \"signed_volume_m3\": 192.0,\n    \"surface_area_m2\": 208.0,\n    \"volume_certainty\": \"Exact\"\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"exact_aabb_and_volume\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 5,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "data": {
+                  "center": [
+                    10.0,
+                    4.0,
+                    0.0
+                  ],
+                  "dimensions_m": [
+                    6.0,
+                    4.0,
+                    8.0
+                  ],
+                  "max": [
+                    13.0,
+                    6.0,
+                    4.0
+                  ],
+                  "min": [
+                    7.0,
+                    2.0,
+                    -4.0
+                  ],
+                  "signed_volume_m3": 192.0,
+                  "surface_area_m2": 208.0,
+                  "volume_certainty": "Exact"
+                },
+                "meta": {
+                  "backend": "rust_native",
+                  "certainty": "Exact",
+                  "coordinate_space": "World",
+                  "frame": 1.0,
+                  "method": "exact_aabb_and_volume",
+                  "object_id": 4,
+                  "precision": "F64",
+                  "representation": "Evaluated",
+                  "scene_revision": 5,
+                  "tolerance": 0.0,
+                  "units": "Meters"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "tool_8_success",
+          "pass": true,
+          "detail": {
+            "id": 8,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"data\": {\n    \"center\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"dimensions_m\": [\n      2.0,\n      2.0,\n      2.0\n    ],\n    \"max\": [\n      1.0,\n      1.0,\n      1.0\n    ],\n    \"min\": [\n      -1.0,\n      -1.0,\n      -1.0\n    ],\n    \"signed_volume_m3\": 8.0,\n    \"surface_area_m2\": 24.0,\n    \"volume_certainty\": \"Exact\"\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"exact_aabb_and_volume\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Source\",\n    \"scene_revision\": 5,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "data": {
+                  "center": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "dimensions_m": [
+                    2.0,
+                    2.0,
+                    2.0
+                  ],
+                  "max": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ],
+                  "min": [
+                    -1.0,
+                    -1.0,
+                    -1.0
+                  ],
+                  "signed_volume_m3": 8.0,
+                  "surface_area_m2": 24.0,
+                  "volume_certainty": "Exact"
+                },
+                "meta": {
+                  "backend": "rust_native",
+                  "certainty": "Exact",
+                  "coordinate_space": "World",
+                  "frame": 1.0,
+                  "method": "exact_aabb_and_volume",
+                  "object_id": 4,
+                  "precision": "F64",
+                  "representation": "Source",
+                  "scene_revision": 5,
+                  "tolerance": 0.0,
+                  "units": "Meters"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "blender_reference",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "dimensions_matches_blender",
+          "pass": true,
+          "detail": {
+            "actual": [
+              6.0,
+              4.0,
+              8.0
+            ],
+            "expected": [
+              6.0,
+              4.0000001192092896,
+              8.0
+            ]
+          }
+        },
+        {
+          "name": "bounds_center_matches_blender",
+          "pass": true,
+          "detail": {
+            "actual": [
+              10.0,
+              4.0,
+              0.0
+            ],
+            "expected": [
+              10.0,
+              3.9999999403953552,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "bounds_min_matches_blender",
+          "pass": true,
+          "detail": {
+            "actual": [
+              7.0,
+              2.0,
+              -4.0
+            ],
+            "expected": [
+              7.0,
+              1.9999998807907104,
+              -4.0
+            ]
+          }
+        },
+        {
+          "name": "bounds_max_matches_blender",
+          "pass": true,
+          "detail": {
+            "actual": [
+              13.0,
+              6.0,
+              4.0
+            ],
+            "expected": [
+              13.0,
+              6.0,
+              4.0
+            ]
+          }
+        },
+        {
+          "name": "reference_dimensions_sanity",
+          "pass": true,
+          "detail": [
+            6.0,
+            4.0000001192092896,
+            8.0
+          ]
+        },
+        {
+          "name": "area_matches_blender",
+          "pass": true,
+          "detail": {
+            "actual": 208.0,
+            "expected": 207.9999968210856
+          }
+        },
+        {
+          "name": "reference_area_sanity",
+          "pass": true,
+          "detail": 207.9999968210856
+        },
+        {
+          "name": "vertex_counts",
+          "pass": true,
+          "detail": {
+            "dimensions_m": [
+              6.0,
+              4.0,
+              8.0
+            ],
+            "evaluated_edge_count": 12,
+            "evaluated_face_count": 6,
+            "evaluated_vertex_count": 8,
+            "notes": [],
+            "source_face_count": 6,
+            "source_vertex_count": 8,
+            "surface_area_m2": 208.0
+          }
+        },
+        {
+          "name": "face_counts",
+          "pass": true,
+          "detail": {
+            "dimensions_m": [
+              6.0,
+              4.0,
+              8.0
+            ],
+            "evaluated_edge_count": 12,
+            "evaluated_face_count": 6,
+            "evaluated_vertex_count": 8,
+            "notes": [],
+            "source_face_count": 6,
+            "source_vertex_count": 8,
+            "surface_area_m2": 208.0
+          }
+        },
+        {
+          "name": "source_local_dimensions",
+          "pass": true,
+          "detail": [
+            2.0,
+            2.0,
+            2.0
+          ]
+        }
+      ],
+      "blender_build_hash": "d13f752e3b9c",
+      "previous_report": {
+        "raw_responses": {
+          "0": {
+            "id": 0,
+            "jsonrpc": "2.0",
+            "result": {
+              "capabilities": {
+                "resources": {
+                  "listChanged": false
+                },
+                "tools": {
+                  "listChanged": false
+                }
+              },
+              "instructions": "AETHER AI-Native 3D Engine MCP server. Use capabilities.search or operator.search to discover capabilities progressively. Arbitrary script execution is disabled by default.",
+              "protocolVersion": "2025-11-25",
+              "serverInfo": {
+                "name": "aether-mcp",
+                "version": "0.1.0"
+              }
+            }
+          },
+          "1": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    10.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Parent\",\n  \"object_id\": \"obj:2\",\n  \"primitive\": \"cube\",\n  \"revision\": 1\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "backend": "rust_native",
+                "location": [
+                  10.0,
+                  0.0,
+                  0.0
+                ],
+                "name": "Parent",
+                "object_id": "obj:2",
+                "primitive": "cube",
+                "revision": 1
+              }
+            }
+          },
+          "2": {
+            "id": 2,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    2.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Child\",\n  \"object_id\": \"obj:4\",\n  \"primitive\": \"cube\",\n  \"revision\": 2\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "backend": "rust_native",
+                "location": [
+                  2.0,
+                  0.0,
+                  0.0
+                ],
+                "name": "Child",
+                "object_id": "obj:4",
+                "primitive": "cube",
+                "revision": 2
+              }
+            }
+          },
+          "3": {
+            "id": 3,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Parent\",\n  \"scale\": [\n    2.0,\n    3.0,\n    4.0\n  ]\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "backend": "rust_native",
+                "object": "Parent",
+                "scale": [
+                  2.0,
+                  3.0,
+                  4.0
+                ]
+              }
+            }
+          },
+          "4": {
+            "id": 4,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Parent\",\n  \"rotation_euler\": [\n    0.0,\n    0.0,\n    1.5707963267948966\n  ]\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "backend": "rust_native",
+                "object": "Parent",
+                "rotation_euler": [
+                  0.0,
+                  0.0,
+                  1.5707963267948966
+                ]
+              }
+            }
+          },
+          "5": {
+            "id": 5,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Child\",\n  \"parent\": \"Parent\"\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "backend": "rust_native",
+                "object": "Child",
+                "parent": "Parent"
+              }
+            }
+          },
+          "6": {
+            "id": 6,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"data\": {\n    \"dimensions_m\": [\n      6.0,\n      4.0,\n      8.0\n    ],\n    \"evaluated_edge_count\": 12,\n    \"evaluated_face_count\": 6,\n    \"evaluated_vertex_count\": 8,\n    \"notes\": [],\n    \"source_face_count\": 6,\n    \"source_vertex_count\": 8,\n    \"surface_area_m2\": 208.0\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"modifier_stack_eval\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 5,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "data": {
+                  "dimensions_m": [
+                    6.0,
+                    4.0,
+                    8.0
+                  ],
+                  "evaluated_edge_count": 12,
+                  "evaluated_face_count": 6,
+                  "evaluated_vertex_count": 8,
+                  "notes": [],
+                  "source_face_count": 6,
+                  "source_vertex_count": 8,
+                  "surface_area_m2": 208.0
+                },
+                "meta": {
+                  "backend": "rust_native",
+                  "certainty": "Exact",
+                  "coordinate_space": "World",
+                  "frame": 1.0,
+                  "method": "modifier_stack_eval",
+                  "object_id": 4,
+                  "precision": "F64",
+                  "representation": "Evaluated",
+                  "scene_revision": 5,
+                  "tolerance": 0.0,
+                  "units": "Meters"
+                }
+              }
+            }
+          },
+          "7": {
+            "id": 7,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"data\": {\n    \"center\": [\n      10.0,\n      4.0,\n      0.0\n    ],\n    \"dimensions_m\": [\n      6.0,\n      4.0,\n      8.0\n    ],\n    \"max\": [\n      13.0,\n      6.0,\n      4.0\n    ],\n    \"min\": [\n      7.0,\n      2.0,\n      -4.0\n    ],\n    \"signed_volume_m3\": 192.0,\n    \"surface_area_m2\": 208.0,\n    \"volume_certainty\": \"Exact\"\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"exact_aabb_and_volume\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 5,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "data": {
+                  "center": [
+                    10.0,
+                    4.0,
+                    0.0
+                  ],
+                  "dimensions_m": [
+                    6.0,
+                    4.0,
+                    8.0
+                  ],
+                  "max": [
+                    13.0,
+                    6.0,
+                    4.0
+                  ],
+                  "min": [
+                    7.0,
+                    2.0,
+                    -4.0
+                  ],
+                  "signed_volume_m3": 192.0,
+                  "surface_area_m2": 208.0,
+                  "volume_certainty": "Exact"
+                },
+                "meta": {
+                  "backend": "rust_native",
+                  "certainty": "Exact",
+                  "coordinate_space": "World",
+                  "frame": 1.0,
+                  "method": "exact_aabb_and_volume",
+                  "object_id": 4,
+                  "precision": "F64",
+                  "representation": "Evaluated",
+                  "scene_revision": 5,
+                  "tolerance": 0.0,
+                  "units": "Meters"
+                }
+              }
+            }
+          },
+          "8": {
+            "id": 8,
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\n  \"data\": {\n    \"center\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"dimensions_m\": [\n      2.0,\n      2.0,\n      2.0\n    ],\n    \"max\": [\n      1.0,\n      1.0,\n      1.0\n    ],\n    \"min\": [\n      -1.0,\n      -1.0,\n      -1.0\n    ],\n    \"signed_volume_m3\": 8.0,\n    \"surface_area_m2\": 24.0,\n    \"volume_certainty\": \"Exact\"\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"exact_aabb_and_volume\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Source\",\n    \"scene_revision\": 5,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "data": {
+                  "center": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "dimensions_m": [
+                    2.0,
+                    2.0,
+                    2.0
+                  ],
+                  "max": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ],
+                  "min": [
+                    -1.0,
+                    -1.0,
+                    -1.0
+                  ],
+                  "signed_volume_m3": 8.0,
+                  "surface_area_m2": 24.0,
+                  "volume_certainty": "Exact"
+                },
+                "meta": {
+                  "backend": "rust_native",
+                  "certainty": "Exact",
+                  "coordinate_space": "World",
+                  "frame": 1.0,
+                  "method": "exact_aabb_and_volume",
+                  "object_id": 4,
+                  "precision": "F64",
+                  "representation": "Source",
+                  "scene_revision": 5,
+                  "tolerance": 0.0,
+                  "units": "Meters"
+                }
+              }
+            }
+          }
+        },
+        "reference": {
+          "center": [
+            10.0,
+            3.9999999403953552,
+            0.0
+          ],
+          "min": [
+            7.0,
+            1.9999998807907104,
+            -4.0
+          ],
+          "max": [
+            13.0,
+            6.0,
+            4.0
+          ],
+          "dimensions_m": [
+            6.0,
+            4.0000001192092896,
+            8.0
+          ],
+          "surface_area_m2": 207.9999968210856,
+          "vertex_count": 8,
+          "face_count": 6,
+          "source_dimensions_m": [
+            2.0,
+            2.0,
+            2.0
+          ]
+        },
+        "exe_sha256": "3e6c227e72836cc37502a0e17879748922b17529952389210bcfb9f67ee9efd2",
+        "checks": [
+          {
+            "name": "process_exit",
+            "pass": true,
+            "detail": 0
+          },
+          {
+            "name": "protocol_initialize",
+            "pass": true,
+            "detail": null
+          },
+          {
+            "name": "protocol_response_count",
+            "pass": true,
+            "detail": 9
+          },
+          {
+            "name": "tool_1_success",
+            "pass": true,
+            "detail": {
+              "id": 1,
+              "jsonrpc": "2.0",
+              "result": {
+                "content": [
+                  {
+                    "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    10.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Parent\",\n  \"object_id\": \"obj:2\",\n  \"primitive\": \"cube\",\n  \"revision\": 1\n}",
+                    "type": "text"
+                  }
+                ],
+                "isError": false,
+                "structuredContent": {
+                  "backend": "rust_native",
+                  "location": [
+                    10.0,
+                    0.0,
+                    0.0
+                  ],
+                  "name": "Parent",
+                  "object_id": "obj:2",
+                  "primitive": "cube",
+                  "revision": 1
+                }
+              }
+            }
+          },
+          {
+            "name": "tool_2_success",
+            "pass": true,
+            "detail": {
+              "id": 2,
+              "jsonrpc": "2.0",
+              "result": {
+                "content": [
+                  {
+                    "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    2.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Child\",\n  \"object_id\": \"obj:4\",\n  \"primitive\": \"cube\",\n  \"revision\": 2\n}",
+                    "type": "text"
+                  }
+                ],
+                "isError": false,
+                "structuredContent": {
+                  "backend": "rust_native",
+                  "location": [
+                    2.0,
+                    0.0,
+                    0.0
+                  ],
+                  "name": "Child",
+                  "object_id": "obj:4",
+                  "primitive": "cube",
+                  "revision": 2
+                }
+              }
+            }
+          },
+          {
+            "name": "tool_3_success",
+            "pass": true,
+            "detail": {
+              "id": 3,
+              "jsonrpc": "2.0",
+              "result": {
+                "content": [
+                  {
+                    "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Parent\",\n  \"scale\": [\n    2.0,\n    3.0,\n    4.0\n  ]\n}",
+                    "type": "text"
+                  }
+                ],
+                "isError": false,
+                "structuredContent": {
+                  "backend": "rust_native",
+                  "object": "Parent",
+                  "scale": [
+                    2.0,
+                    3.0,
+                    4.0
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "name": "tool_4_success",
+            "pass": true,
+            "detail": {
+              "id": 4,
+              "jsonrpc": "2.0",
+              "result": {
+                "content": [
+                  {
+                    "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Parent\",\n  \"rotation_euler\": [\n    0.0,\n    0.0,\n    1.5707963267948966\n  ]\n}",
+                    "type": "text"
+                  }
+                ],
+                "isError": false,
+                "structuredContent": {
+                  "backend": "rust_native",
+                  "object": "Parent",
+                  "rotation_euler": [
+                    0.0,
+                    0.0,
+                    1.5707963267948966
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "name": "tool_5_success",
+            "pass": true,
+            "detail": {
+              "id": 5,
+              "jsonrpc": "2.0",
+              "result": {
+                "content": [
+                  {
+                    "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Child\",\n  \"parent\": \"Parent\"\n}",
+                    "type": "text"
+                  }
+                ],
+                "isError": false,
+                "structuredContent": {
+                  "backend": "rust_native",
+                  "object": "Child",
+                  "parent": "Parent"
+                }
+              }
+            }
+          },
+          {
+            "name": "tool_6_success",
+            "pass": true,
+            "detail": {
+              "id": 6,
+              "jsonrpc": "2.0",
+              "result": {
+                "content": [
+                  {
+                    "text": "{\n  \"data\": {\n    \"dimensions_m\": [\n      6.0,\n      4.0,\n      8.0\n    ],\n    \"evaluated_edge_count\": 12,\n    \"evaluated_face_count\": 6,\n    \"evaluated_vertex_count\": 8,\n    \"notes\": [],\n    \"source_face_count\": 6,\n    \"source_vertex_count\": 8,\n    \"surface_area_m2\": 208.0\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"modifier_stack_eval\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 5,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                    "type": "text"
+                  }
+                ],
+                "isError": false,
+                "structuredContent": {
+                  "data": {
+                    "dimensions_m": [
+                      6.0,
+                      4.0,
+                      8.0
+                    ],
+                    "evaluated_edge_count": 12,
+                    "evaluated_face_count": 6,
+                    "evaluated_vertex_count": 8,
+                    "notes": [],
+                    "source_face_count": 6,
+                    "source_vertex_count": 8,
+                    "surface_area_m2": 208.0
+                  },
+                  "meta": {
+                    "backend": "rust_native",
+                    "certainty": "Exact",
+                    "coordinate_space": "World",
+                    "frame": 1.0,
+                    "method": "modifier_stack_eval",
+                    "object_id": 4,
+                    "precision": "F64",
+                    "representation": "Evaluated",
+                    "scene_revision": 5,
+                    "tolerance": 0.0,
+                    "units": "Meters"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "name": "tool_7_success",
+            "pass": true,
+            "detail": {
+              "id": 7,
+              "jsonrpc": "2.0",
+              "result": {
+                "content": [
+                  {
+                    "text": "{\n  \"data\": {\n    \"center\": [\n      10.0,\n      4.0,\n      0.0\n    ],\n    \"dimensions_m\": [\n      6.0,\n      4.0,\n      8.0\n    ],\n    \"max\": [\n      13.0,\n      6.0,\n      4.0\n    ],\n    \"min\": [\n      7.0,\n      2.0,\n      -4.0\n    ],\n    \"signed_volume_m3\": 192.0,\n    \"surface_area_m2\": 208.0,\n    \"volume_certainty\": \"Exact\"\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"exact_aabb_and_volume\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 5,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                    "type": "text"
+                  }
+                ],
+                "isError": false,
+                "structuredContent": {
+                  "data": {
+                    "center": [
+                      10.0,
+                      4.0,
+                      0.0
+                    ],
+                    "dimensions_m": [
+                      6.0,
+                      4.0,
+                      8.0
+                    ],
+                    "max": [
+                      13.0,
+                      6.0,
+                      4.0
+                    ],
+                    "min": [
+                      7.0,
+                      2.0,
+                      -4.0
+                    ],
+                    "signed_volume_m3": 192.0,
+                    "surface_area_m2": 208.0,
+                    "volume_certainty": "Exact"
+                  },
+                  "meta": {
+                    "backend": "rust_native",
+                    "certainty": "Exact",
+                    "coordinate_space": "World",
+                    "frame": 1.0,
+                    "method": "exact_aabb_and_volume",
+                    "object_id": 4,
+                    "precision": "F64",
+                    "representation": "Evaluated",
+                    "scene_revision": 5,
+                    "tolerance": 0.0,
+                    "units": "Meters"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "name": "tool_8_success",
+            "pass": true,
+            "detail": {
+              "id": 8,
+              "jsonrpc": "2.0",
+              "result": {
+                "content": [
+                  {
+                    "text": "{\n  \"data\": {\n    \"center\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"dimensions_m\": [\n      2.0,\n      2.0,\n      2.0\n    ],\n    \"max\": [\n      1.0,\n      1.0,\n      1.0\n    ],\n    \"min\": [\n      -1.0,\n      -1.0,\n      -1.0\n    ],\n    \"signed_volume_m3\": 8.0,\n    \"surface_area_m2\": 24.0,\n    \"volume_certainty\": \"Exact\"\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"exact_aabb_and_volume\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Source\",\n    \"scene_revision\": 5,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                    "type": "text"
+                  }
+                ],
+                "isError": false,
+                "structuredContent": {
+                  "data": {
+                    "center": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "dimensions_m": [
+                      2.0,
+                      2.0,
+                      2.0
+                    ],
+                    "max": [
+                      1.0,
+                      1.0,
+                      1.0
+                    ],
+                    "min": [
+                      -1.0,
+                      -1.0,
+                      -1.0
+                    ],
+                    "signed_volume_m3": 8.0,
+                    "surface_area_m2": 24.0,
+                    "volume_certainty": "Exact"
+                  },
+                  "meta": {
+                    "backend": "rust_native",
+                    "certainty": "Exact",
+                    "coordinate_space": "World",
+                    "frame": 1.0,
+                    "method": "exact_aabb_and_volume",
+                    "object_id": 4,
+                    "precision": "F64",
+                    "representation": "Source",
+                    "scene_revision": 5,
+                    "tolerance": 0.0,
+                    "units": "Meters"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "name": "blender_reference",
+            "pass": true,
+            "detail": null
+          },
+          {
+            "name": "dimensions_matches_blender",
+            "pass": true,
+            "detail": {
+              "actual": [
+                6.0,
+                4.0,
+                8.0
+              ],
+              "expected": [
+                6.0,
+                4.0000001192092896,
+                8.0
+              ]
+            }
+          },
+          {
+            "name": "bounds_center_matches_blender",
+            "pass": true,
+            "detail": {
+              "actual": [
+                10.0,
+                4.0,
+                0.0
+              ],
+              "expected": [
+                10.0,
+                3.9999999403953552,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "bounds_min_matches_blender",
+            "pass": true,
+            "detail": {
+              "actual": [
+                7.0,
+                2.0,
+                -4.0
+              ],
+              "expected": [
+                7.0,
+                1.9999998807907104,
+                -4.0
+              ]
+            }
+          },
+          {
+            "name": "bounds_max_matches_blender",
+            "pass": true,
+            "detail": {
+              "actual": [
+                13.0,
+                6.0,
+                4.0
+              ],
+              "expected": [
+                13.0,
+                6.0,
+                4.0
+              ]
+            }
+          },
+          {
+            "name": "reference_dimensions_sanity",
+            "pass": true,
+            "detail": [
+              6.0,
+              4.0000001192092896,
+              8.0
+            ]
+          },
+          {
+            "name": "area_matches_blender",
+            "pass": true,
+            "detail": {
+              "actual": 208.0,
+              "expected": 207.9999968210856
+            }
+          },
+          {
+            "name": "reference_area_sanity",
+            "pass": true,
+            "detail": 207.9999968210856
+          },
+          {
+            "name": "vertex_counts",
+            "pass": true,
+            "detail": {
+              "dimensions_m": [
+                6.0,
+                4.0,
+                8.0
+              ],
+              "evaluated_edge_count": 12,
+              "evaluated_face_count": 6,
+              "evaluated_vertex_count": 8,
+              "notes": [],
+              "source_face_count": 6,
+              "source_vertex_count": 8,
+              "surface_area_m2": 208.0
+            }
+          },
+          {
+            "name": "face_counts",
+            "pass": true,
+            "detail": {
+              "dimensions_m": [
+                6.0,
+                4.0,
+                8.0
+              ],
+              "evaluated_edge_count": 12,
+              "evaluated_face_count": 6,
+              "evaluated_vertex_count": 8,
+              "notes": [],
+              "source_face_count": 6,
+              "source_vertex_count": 8,
+              "surface_area_m2": 208.0
+            }
+          },
+          {
+            "name": "source_local_dimensions",
+            "pass": true,
+            "detail": [
+              2.0,
+              2.0,
+              2.0
+            ]
+          }
+        ],
+        "blender_build_hash": "d13f752e3b9c",
+        "previous_report": {
+          "raw_responses": {
+            "0": {
+              "id": 0,
+              "jsonrpc": "2.0",
+              "result": {
+                "capabilities": {
+                  "resources": {
+                    "listChanged": false
+                  },
+                  "tools": {
+                    "listChanged": false
+                  }
+                },
+                "instructions": "AETHER AI-Native 3D Engine MCP server. Use capabilities.search or operator.search to discover capabilities progressively. Arbitrary script execution is disabled by default.",
+                "protocolVersion": "2025-11-25",
+                "serverInfo": {
+                  "name": "aether-mcp",
+                  "version": "0.1.0"
+                }
+              }
+            },
+            "1": {
+              "id": 1,
+              "jsonrpc": "2.0",
+              "result": {
+                "content": [
+                  {
+                    "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    10.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Parent\",\n  \"object_id\": \"obj:2\",\n  \"primitive\": \"cube\",\n  \"revision\": 1\n}",
+                    "type": "text"
+                  }
+                ],
+                "isError": false,
+                "structuredContent": {
+                  "backend": "rust_native",
+                  "location": [
+                    10.0,
+                    0.0,
+                    0.0
+                  ],
+                  "name": "Parent",
+                  "object_id": "obj:2",
+                  "primitive": "cube",
+                  "revision": 1
+                }
+              }
+            },
+            "2": {
+              "id": 2,
+              "jsonrpc": "2.0",
+              "result": {
+                "content": [
+                  {
+                    "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    2.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Child\",\n  \"object_id\": \"obj:4\",\n  \"primitive\": \"cube\",\n  \"revision\": 2\n}",
+                    "type": "text"
+                  }
+                ],
+                "isError": false,
+                "structuredContent": {
+                  "backend": "rust_native",
+                  "location": [
+                    2.0,
+                    0.0,
+                    0.0
+                  ],
+                  "name": "Child",
+                  "object_id": "obj:4",
+                  "primitive": "cube",
+                  "revision": 2
+                }
+              }
+            },
+            "3": {
+              "id": 3,
+              "jsonrpc": "2.0",
+              "result": {
+                "content": [
+                  {
+                    "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Parent\",\n  \"scale\": [\n    2.0,\n    3.0,\n    4.0\n  ]\n}",
+                    "type": "text"
+                  }
+                ],
+                "isError": false,
+                "structuredContent": {
+                  "backend": "rust_native",
+                  "object": "Parent",
+                  "scale": [
+                    2.0,
+                    3.0,
+                    4.0
+                  ]
+                }
+              }
+            },
+            "4": {
+              "id": 4,
+              "jsonrpc": "2.0",
+              "result": {
+                "content": [
+                  {
+                    "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Parent\",\n  \"rotation_euler\": [\n    0.0,\n    0.0,\n    1.5707963267948966\n  ]\n}",
+                    "type": "text"
+                  }
+                ],
+                "isError": false,
+                "structuredContent": {
+                  "backend": "rust_native",
+                  "object": "Parent",
+                  "rotation_euler": [
+                    0.0,
+                    0.0,
+                    1.5707963267948966
+                  ]
+                }
+              }
+            },
+            "5": {
+              "id": 5,
+              "jsonrpc": "2.0",
+              "result": {
+                "content": [
+                  {
+                    "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Child\",\n  \"parent\": \"Parent\"\n}",
+                    "type": "text"
+                  }
+                ],
+                "isError": false,
+                "structuredContent": {
+                  "backend": "rust_native",
+                  "object": "Child",
+                  "parent": "Parent"
+                }
+              }
+            },
+            "6": {
+              "id": 6,
+              "jsonrpc": "2.0",
+              "result": {
+                "content": [
+                  {
+                    "text": "{\n  \"data\": {\n    \"dimensions_m\": [\n      6.0,\n      4.0,\n      8.0\n    ],\n    \"evaluated_edge_count\": 12,\n    \"evaluated_face_count\": 6,\n    \"evaluated_vertex_count\": 8,\n    \"notes\": [],\n    \"source_face_count\": 6,\n    \"source_vertex_count\": 8,\n    \"surface_area_m2\": 208.0\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"modifier_stack_eval\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 5,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                    "type": "text"
+                  }
+                ],
+                "isError": false,
+                "structuredContent": {
+                  "data": {
+                    "dimensions_m": [
+                      6.0,
+                      4.0,
+                      8.0
+                    ],
+                    "evaluated_edge_count": 12,
+                    "evaluated_face_count": 6,
+                    "evaluated_vertex_count": 8,
+                    "notes": [],
+                    "source_face_count": 6,
+                    "source_vertex_count": 8,
+                    "surface_area_m2": 208.0
+                  },
+                  "meta": {
+                    "backend": "rust_native",
+                    "certainty": "Exact",
+                    "coordinate_space": "World",
+                    "frame": 1.0,
+                    "method": "modifier_stack_eval",
+                    "object_id": 4,
+                    "precision": "F64",
+                    "representation": "Evaluated",
+                    "scene_revision": 5,
+                    "tolerance": 0.0,
+                    "units": "Meters"
+                  }
+                }
+              }
+            },
+            "7": {
+              "id": 7,
+              "jsonrpc": "2.0",
+              "result": {
+                "content": [
+                  {
+                    "text": "{\n  \"data\": {\n    \"center\": [\n      10.0,\n      4.0,\n      0.0\n    ],\n    \"dimensions_m\": [\n      6.0,\n      4.0,\n      8.0\n    ],\n    \"max\": [\n      13.0,\n      6.0,\n      4.0\n    ],\n    \"min\": [\n      7.0,\n      2.0,\n      -4.0\n    ],\n    \"signed_volume_m3\": 192.0,\n    \"surface_area_m2\": 208.0,\n    \"volume_certainty\": \"Exact\"\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"exact_aabb_and_volume\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 5,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                    "type": "text"
+                  }
+                ],
+                "isError": false,
+                "structuredContent": {
+                  "data": {
+                    "center": [
+                      10.0,
+                      4.0,
+                      0.0
+                    ],
+                    "dimensions_m": [
+                      6.0,
+                      4.0,
+                      8.0
+                    ],
+                    "max": [
+                      13.0,
+                      6.0,
+                      4.0
+                    ],
+                    "min": [
+                      7.0,
+                      2.0,
+                      -4.0
+                    ],
+                    "signed_volume_m3": 192.0,
+                    "surface_area_m2": 208.0,
+                    "volume_certainty": "Exact"
+                  },
+                  "meta": {
+                    "backend": "rust_native",
+                    "certainty": "Exact",
+                    "coordinate_space": "World",
+                    "frame": 1.0,
+                    "method": "exact_aabb_and_volume",
+                    "object_id": 4,
+                    "precision": "F64",
+                    "representation": "Evaluated",
+                    "scene_revision": 5,
+                    "tolerance": 0.0,
+                    "units": "Meters"
+                  }
+                }
+              }
+            },
+            "8": {
+              "id": 8,
+              "jsonrpc": "2.0",
+              "result": {
+                "content": [
+                  {
+                    "text": "{\n  \"data\": {\n    \"center\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"dimensions_m\": [\n      2.0,\n      2.0,\n      2.0\n    ],\n    \"max\": [\n      1.0,\n      1.0,\n      1.0\n    ],\n    \"min\": [\n      -1.0,\n      -1.0,\n      -1.0\n    ],\n    \"signed_volume_m3\": 8.0,\n    \"surface_area_m2\": 24.0,\n    \"volume_certainty\": \"Exact\"\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"exact_aabb_and_volume\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Source\",\n    \"scene_revision\": 5,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                    "type": "text"
+                  }
+                ],
+                "isError": false,
+                "structuredContent": {
+                  "data": {
+                    "center": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "dimensions_m": [
+                      2.0,
+                      2.0,
+                      2.0
+                    ],
+                    "max": [
+                      1.0,
+                      1.0,
+                      1.0
+                    ],
+                    "min": [
+                      -1.0,
+                      -1.0,
+                      -1.0
+                    ],
+                    "signed_volume_m3": 8.0,
+                    "surface_area_m2": 24.0,
+                    "volume_certainty": "Exact"
+                  },
+                  "meta": {
+                    "backend": "rust_native",
+                    "certainty": "Exact",
+                    "coordinate_space": "World",
+                    "frame": 1.0,
+                    "method": "exact_aabb_and_volume",
+                    "object_id": 4,
+                    "precision": "F64",
+                    "representation": "Source",
+                    "scene_revision": 5,
+                    "tolerance": 0.0,
+                    "units": "Meters"
+                  }
+                }
+              }
+            }
+          },
+          "reference": {
+            "center": [
+              10.0,
+              3.9999999403953552,
+              0.0
+            ],
+            "min": [
+              7.0,
+              1.9999998807907104,
+              -4.0
+            ],
+            "max": [
+              13.0,
+              6.0,
+              4.0
+            ],
+            "dimensions_m": [
+              6.0,
+              4.0000001192092896,
+              8.0
+            ],
+            "surface_area_m2": 207.9999968210856,
+            "vertex_count": 8,
+            "face_count": 6,
+            "source_dimensions_m": [
+              2.0,
+              2.0,
+              2.0
+            ]
+          },
+          "exe_sha256": "7f20dd1dc1975b5830cb4b723f98cdccecac95ec56af314e47f6315416eee9f1",
+          "checks": [
+            {
+              "name": "process_exit",
+              "pass": true,
+              "detail": 0
+            },
+            {
+              "name": "protocol_initialize",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "protocol_response_count",
+              "pass": true,
+              "detail": 9
+            },
+            {
+              "name": "tool_1_success",
+              "pass": true,
+              "detail": {
+                "id": 1,
+                "jsonrpc": "2.0",
+                "result": {
+                  "content": [
+                    {
+                      "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    10.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Parent\",\n  \"object_id\": \"obj:2\",\n  \"primitive\": \"cube\",\n  \"revision\": 1\n}",
+                      "type": "text"
+                    }
+                  ],
+                  "isError": false,
+                  "structuredContent": {
+                    "backend": "rust_native",
+                    "location": [
+                      10.0,
+                      0.0,
+                      0.0
+                    ],
+                    "name": "Parent",
+                    "object_id": "obj:2",
+                    "primitive": "cube",
+                    "revision": 1
+                  }
+                }
+              }
+            },
+            {
+              "name": "tool_2_success",
+              "pass": true,
+              "detail": {
+                "id": 2,
+                "jsonrpc": "2.0",
+                "result": {
+                  "content": [
+                    {
+                      "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    2.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Child\",\n  \"object_id\": \"obj:4\",\n  \"primitive\": \"cube\",\n  \"revision\": 2\n}",
+                      "type": "text"
+                    }
+                  ],
+                  "isError": false,
+                  "structuredContent": {
+                    "backend": "rust_native",
+                    "location": [
+                      2.0,
+                      0.0,
+                      0.0
+                    ],
+                    "name": "Child",
+                    "object_id": "obj:4",
+                    "primitive": "cube",
+                    "revision": 2
+                  }
+                }
+              }
+            },
+            {
+              "name": "tool_3_success",
+              "pass": true,
+              "detail": {
+                "id": 3,
+                "jsonrpc": "2.0",
+                "result": {
+                  "content": [
+                    {
+                      "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Parent\",\n  \"scale\": [\n    2.0,\n    3.0,\n    4.0\n  ]\n}",
+                      "type": "text"
+                    }
+                  ],
+                  "isError": false,
+                  "structuredContent": {
+                    "backend": "rust_native",
+                    "object": "Parent",
+                    "scale": [
+                      2.0,
+                      3.0,
+                      4.0
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "tool_4_success",
+              "pass": true,
+              "detail": {
+                "id": 4,
+                "jsonrpc": "2.0",
+                "result": {
+                  "content": [
+                    {
+                      "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Parent\",\n  \"rotation_euler\": [\n    0.0,\n    0.0,\n    1.5707963267948966\n  ]\n}",
+                      "type": "text"
+                    }
+                  ],
+                  "isError": false,
+                  "structuredContent": {
+                    "backend": "rust_native",
+                    "object": "Parent",
+                    "rotation_euler": [
+                      0.0,
+                      0.0,
+                      1.5707963267948966
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "name": "tool_5_success",
+              "pass": true,
+              "detail": {
+                "id": 5,
+                "jsonrpc": "2.0",
+                "result": {
+                  "content": [
+                    {
+                      "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Child\",\n  \"parent\": \"Parent\"\n}",
+                      "type": "text"
+                    }
+                  ],
+                  "isError": false,
+                  "structuredContent": {
+                    "backend": "rust_native",
+                    "object": "Child",
+                    "parent": "Parent"
+                  }
+                }
+              }
+            },
+            {
+              "name": "tool_6_success",
+              "pass": true,
+              "detail": {
+                "id": 6,
+                "jsonrpc": "2.0",
+                "result": {
+                  "content": [
+                    {
+                      "text": "{\n  \"data\": {\n    \"dimensions_m\": [\n      6.0,\n      4.0,\n      8.0\n    ],\n    \"evaluated_edge_count\": 12,\n    \"evaluated_face_count\": 6,\n    \"evaluated_vertex_count\": 8,\n    \"notes\": [],\n    \"source_face_count\": 6,\n    \"source_vertex_count\": 8,\n    \"surface_area_m2\": 208.0\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"modifier_stack_eval\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 5,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                      "type": "text"
+                    }
+                  ],
+                  "isError": false,
+                  "structuredContent": {
+                    "data": {
+                      "dimensions_m": [
+                        6.0,
+                        4.0,
+                        8.0
+                      ],
+                      "evaluated_edge_count": 12,
+                      "evaluated_face_count": 6,
+                      "evaluated_vertex_count": 8,
+                      "notes": [],
+                      "source_face_count": 6,
+                      "source_vertex_count": 8,
+                      "surface_area_m2": 208.0
+                    },
+                    "meta": {
+                      "backend": "rust_native",
+                      "certainty": "Exact",
+                      "coordinate_space": "World",
+                      "frame": 1.0,
+                      "method": "modifier_stack_eval",
+                      "object_id": 4,
+                      "precision": "F64",
+                      "representation": "Evaluated",
+                      "scene_revision": 5,
+                      "tolerance": 0.0,
+                      "units": "Meters"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "tool_7_success",
+              "pass": true,
+              "detail": {
+                "id": 7,
+                "jsonrpc": "2.0",
+                "result": {
+                  "content": [
+                    {
+                      "text": "{\n  \"data\": {\n    \"center\": [\n      10.0,\n      4.0,\n      0.0\n    ],\n    \"dimensions_m\": [\n      6.0,\n      4.0,\n      8.0\n    ],\n    \"max\": [\n      13.0,\n      6.0,\n      4.0\n    ],\n    \"min\": [\n      7.0,\n      2.0,\n      -4.0\n    ],\n    \"signed_volume_m3\": 192.0,\n    \"surface_area_m2\": 208.0,\n    \"volume_certainty\": \"Exact\"\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"exact_aabb_and_volume\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 5,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                      "type": "text"
+                    }
+                  ],
+                  "isError": false,
+                  "structuredContent": {
+                    "data": {
+                      "center": [
+                        10.0,
+                        4.0,
+                        0.0
+                      ],
+                      "dimensions_m": [
+                        6.0,
+                        4.0,
+                        8.0
+                      ],
+                      "max": [
+                        13.0,
+                        6.0,
+                        4.0
+                      ],
+                      "min": [
+                        7.0,
+                        2.0,
+                        -4.0
+                      ],
+                      "signed_volume_m3": 192.0,
+                      "surface_area_m2": 208.0,
+                      "volume_certainty": "Exact"
+                    },
+                    "meta": {
+                      "backend": "rust_native",
+                      "certainty": "Exact",
+                      "coordinate_space": "World",
+                      "frame": 1.0,
+                      "method": "exact_aabb_and_volume",
+                      "object_id": 4,
+                      "precision": "F64",
+                      "representation": "Evaluated",
+                      "scene_revision": 5,
+                      "tolerance": 0.0,
+                      "units": "Meters"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "tool_8_success",
+              "pass": true,
+              "detail": {
+                "id": 8,
+                "jsonrpc": "2.0",
+                "result": {
+                  "content": [
+                    {
+                      "text": "{\n  \"data\": {\n    \"center\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"dimensions_m\": [\n      2.0,\n      2.0,\n      2.0\n    ],\n    \"max\": [\n      1.0,\n      1.0,\n      1.0\n    ],\n    \"min\": [\n      -1.0,\n      -1.0,\n      -1.0\n    ],\n    \"signed_volume_m3\": 8.0,\n    \"surface_area_m2\": 24.0,\n    \"volume_certainty\": \"Exact\"\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"exact_aabb_and_volume\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Source\",\n    \"scene_revision\": 5,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                      "type": "text"
+                    }
+                  ],
+                  "isError": false,
+                  "structuredContent": {
+                    "data": {
+                      "center": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "dimensions_m": [
+                        2.0,
+                        2.0,
+                        2.0
+                      ],
+                      "max": [
+                        1.0,
+                        1.0,
+                        1.0
+                      ],
+                      "min": [
+                        -1.0,
+                        -1.0,
+                        -1.0
+                      ],
+                      "signed_volume_m3": 8.0,
+                      "surface_area_m2": 24.0,
+                      "volume_certainty": "Exact"
+                    },
+                    "meta": {
+                      "backend": "rust_native",
+                      "certainty": "Exact",
+                      "coordinate_space": "World",
+                      "frame": 1.0,
+                      "method": "exact_aabb_and_volume",
+                      "object_id": 4,
+                      "precision": "F64",
+                      "representation": "Source",
+                      "scene_revision": 5,
+                      "tolerance": 0.0,
+                      "units": "Meters"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "blender_reference",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "dimensions_matches_blender",
+              "pass": true,
+              "detail": {
+                "actual": [
+                  6.0,
+                  4.0,
+                  8.0
+                ],
+                "expected": [
+                  6.0,
+                  4.0000001192092896,
+                  8.0
+                ]
+              }
+            },
+            {
+              "name": "bounds_center_matches_blender",
+              "pass": true,
+              "detail": {
+                "actual": [
+                  10.0,
+                  4.0,
+                  0.0
+                ],
+                "expected": [
+                  10.0,
+                  3.9999999403953552,
+                  0.0
+                ]
+              }
+            },
+            {
+              "name": "bounds_min_matches_blender",
+              "pass": true,
+              "detail": {
+                "actual": [
+                  7.0,
+                  2.0,
+                  -4.0
+                ],
+                "expected": [
+                  7.0,
+                  1.9999998807907104,
+                  -4.0
+                ]
+              }
+            },
+            {
+              "name": "bounds_max_matches_blender",
+              "pass": true,
+              "detail": {
+                "actual": [
+                  13.0,
+                  6.0,
+                  4.0
+                ],
+                "expected": [
+                  13.0,
+                  6.0,
+                  4.0
+                ]
+              }
+            },
+            {
+              "name": "reference_dimensions_sanity",
+              "pass": true,
+              "detail": [
+                6.0,
+                4.0000001192092896,
+                8.0
+              ]
+            },
+            {
+              "name": "area_matches_blender",
+              "pass": true,
+              "detail": {
+                "actual": 208.0,
+                "expected": 207.9999968210856
+              }
+            },
+            {
+              "name": "reference_area_sanity",
+              "pass": true,
+              "detail": 207.9999968210856
+            },
+            {
+              "name": "vertex_counts",
+              "pass": true,
+              "detail": {
+                "dimensions_m": [
+                  6.0,
+                  4.0,
+                  8.0
+                ],
+                "evaluated_edge_count": 12,
+                "evaluated_face_count": 6,
+                "evaluated_vertex_count": 8,
+                "notes": [],
+                "source_face_count": 6,
+                "source_vertex_count": 8,
+                "surface_area_m2": 208.0
+              }
+            },
+            {
+              "name": "face_counts",
+              "pass": true,
+              "detail": {
+                "dimensions_m": [
+                  6.0,
+                  4.0,
+                  8.0
+                ],
+                "evaluated_edge_count": 12,
+                "evaluated_face_count": 6,
+                "evaluated_vertex_count": 8,
+                "notes": [],
+                "source_face_count": 6,
+                "source_vertex_count": 8,
+                "surface_area_m2": 208.0
+              }
+            },
+            {
+              "name": "source_local_dimensions",
+              "pass": true,
+              "detail": [
+                2.0,
+                2.0,
+                2.0
+              ]
+            }
+          ],
+          "blender_build_hash": "d13f752e3b9c",
+          "previous_report": {
+            "raw_responses": {
+              "0": {
+                "id": 0,
+                "jsonrpc": "2.0",
+                "result": {
+                  "capabilities": {
+                    "resources": {
+                      "listChanged": false
+                    },
+                    "tools": {
+                      "listChanged": false
+                    }
+                  },
+                  "instructions": "AETHER AI-Native 3D Engine MCP server. Use capabilities.search or operator.search to discover capabilities progressively. Arbitrary script execution is disabled by default.",
+                  "protocolVersion": "2025-11-25",
+                  "serverInfo": {
+                    "name": "aether-mcp",
+                    "version": "0.1.0"
+                  }
+                }
+              },
+              "1": {
+                "id": 1,
+                "jsonrpc": "2.0",
+                "result": {
+                  "content": [
+                    {
+                      "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    10.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Parent\",\n  \"object_id\": \"obj:2\",\n  \"primitive\": \"cube\",\n  \"revision\": 1\n}",
+                      "type": "text"
+                    }
+                  ],
+                  "isError": false,
+                  "structuredContent": {
+                    "backend": "rust_native",
+                    "location": [
+                      10.0,
+                      0.0,
+                      0.0
+                    ],
+                    "name": "Parent",
+                    "object_id": "obj:2",
+                    "primitive": "cube",
+                    "revision": 1
+                  }
+                }
+              },
+              "2": {
+                "id": 2,
+                "jsonrpc": "2.0",
+                "result": {
+                  "content": [
+                    {
+                      "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    2.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Child\",\n  \"object_id\": \"obj:4\",\n  \"primitive\": \"cube\",\n  \"revision\": 2\n}",
+                      "type": "text"
+                    }
+                  ],
+                  "isError": false,
+                  "structuredContent": {
+                    "backend": "rust_native",
+                    "location": [
+                      2.0,
+                      0.0,
+                      0.0
+                    ],
+                    "name": "Child",
+                    "object_id": "obj:4",
+                    "primitive": "cube",
+                    "revision": 2
+                  }
+                }
+              },
+              "3": {
+                "id": 3,
+                "jsonrpc": "2.0",
+                "result": {
+                  "content": [
+                    {
+                      "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Parent\",\n  \"scale\": [\n    2.0,\n    3.0,\n    4.0\n  ]\n}",
+                      "type": "text"
+                    }
+                  ],
+                  "isError": false,
+                  "structuredContent": {
+                    "backend": "rust_native",
+                    "object": "Parent",
+                    "scale": [
+                      2.0,
+                      3.0,
+                      4.0
+                    ]
+                  }
+                }
+              },
+              "4": {
+                "id": 4,
+                "jsonrpc": "2.0",
+                "result": {
+                  "content": [
+                    {
+                      "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Parent\",\n  \"rotation_euler\": [\n    0.0,\n    0.0,\n    1.5707963267948966\n  ]\n}",
+                      "type": "text"
+                    }
+                  ],
+                  "isError": false,
+                  "structuredContent": {
+                    "backend": "rust_native",
+                    "object": "Parent",
+                    "rotation_euler": [
+                      0.0,
+                      0.0,
+                      1.5707963267948966
+                    ]
+                  }
+                }
+              },
+              "5": {
+                "id": 5,
+                "jsonrpc": "2.0",
+                "result": {
+                  "content": [
+                    {
+                      "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Child\",\n  \"parent\": \"Parent\"\n}",
+                      "type": "text"
+                    }
+                  ],
+                  "isError": false,
+                  "structuredContent": {
+                    "backend": "rust_native",
+                    "object": "Child",
+                    "parent": "Parent"
+                  }
+                }
+              },
+              "6": {
+                "id": 6,
+                "jsonrpc": "2.0",
+                "result": {
+                  "content": [
+                    {
+                      "text": "{\n  \"data\": {\n    \"dimensions_m\": [\n      2.0,\n      2.0,\n      2.0\n    ],\n    \"evaluated_edge_count\": 12,\n    \"evaluated_face_count\": 6,\n    \"evaluated_vertex_count\": 8,\n    \"notes\": [],\n    \"source_face_count\": 6,\n    \"source_vertex_count\": 8,\n    \"surface_area_m2\": 24.0\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"modifier_stack_eval\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 5,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                      "type": "text"
+                    }
+                  ],
+                  "isError": false,
+                  "structuredContent": {
+                    "data": {
+                      "dimensions_m": [
+                        2.0,
+                        2.0,
+                        2.0
+                      ],
+                      "evaluated_edge_count": 12,
+                      "evaluated_face_count": 6,
+                      "evaluated_vertex_count": 8,
+                      "notes": [],
+                      "source_face_count": 6,
+                      "source_vertex_count": 8,
+                      "surface_area_m2": 24.0
+                    },
+                    "meta": {
+                      "backend": "rust_native",
+                      "certainty": "Exact",
+                      "coordinate_space": "World",
+                      "frame": 1.0,
+                      "method": "modifier_stack_eval",
+                      "object_id": 4,
+                      "precision": "F64",
+                      "representation": "Evaluated",
+                      "scene_revision": 5,
+                      "tolerance": 0.0,
+                      "units": "Meters"
+                    }
+                  }
+                }
+              },
+              "7": {
+                "id": 7,
+                "jsonrpc": "2.0",
+                "result": {
+                  "content": [
+                    {
+                      "text": "{\n  \"data\": {\n    \"center\": [\n      2.0,\n      0.0,\n      0.0\n    ],\n    \"dimensions_m\": [\n      2.0,\n      2.0,\n      2.0\n    ],\n    \"max\": [\n      3.0,\n      1.0,\n      1.0\n    ],\n    \"min\": [\n      1.0,\n      -1.0,\n      -1.0\n    ],\n    \"signed_volume_m3\": 8.0,\n    \"surface_area_m2\": 24.0,\n    \"volume_certainty\": \"Exact\"\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"exact_aabb_and_volume\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 5,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                      "type": "text"
+                    }
+                  ],
+                  "isError": false,
+                  "structuredContent": {
+                    "data": {
+                      "center": [
+                        2.0,
+                        0.0,
+                        0.0
+                      ],
+                      "dimensions_m": [
+                        2.0,
+                        2.0,
+                        2.0
+                      ],
+                      "max": [
+                        3.0,
+                        1.0,
+                        1.0
+                      ],
+                      "min": [
+                        1.0,
+                        -1.0,
+                        -1.0
+                      ],
+                      "signed_volume_m3": 8.0,
+                      "surface_area_m2": 24.0,
+                      "volume_certainty": "Exact"
+                    },
+                    "meta": {
+                      "backend": "rust_native",
+                      "certainty": "Exact",
+                      "coordinate_space": "World",
+                      "frame": 1.0,
+                      "method": "exact_aabb_and_volume",
+                      "object_id": 4,
+                      "precision": "F64",
+                      "representation": "Evaluated",
+                      "scene_revision": 5,
+                      "tolerance": 0.0,
+                      "units": "Meters"
+                    }
+                  }
+                }
+              },
+              "8": {
+                "id": 8,
+                "jsonrpc": "2.0",
+                "result": {
+                  "content": [
+                    {
+                      "text": "{\n  \"data\": {\n    \"center\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"dimensions_m\": [\n      2.0,\n      2.0,\n      2.0\n    ],\n    \"max\": [\n      1.0,\n      1.0,\n      1.0\n    ],\n    \"min\": [\n      -1.0,\n      -1.0,\n      -1.0\n    ],\n    \"signed_volume_m3\": 8.0,\n    \"surface_area_m2\": 24.0,\n    \"volume_certainty\": \"Exact\"\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"exact_aabb_and_volume\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Source\",\n    \"scene_revision\": 5,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                      "type": "text"
+                    }
+                  ],
+                  "isError": false,
+                  "structuredContent": {
+                    "data": {
+                      "center": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "dimensions_m": [
+                        2.0,
+                        2.0,
+                        2.0
+                      ],
+                      "max": [
+                        1.0,
+                        1.0,
+                        1.0
+                      ],
+                      "min": [
+                        -1.0,
+                        -1.0,
+                        -1.0
+                      ],
+                      "signed_volume_m3": 8.0,
+                      "surface_area_m2": 24.0,
+                      "volume_certainty": "Exact"
+                    },
+                    "meta": {
+                      "backend": "rust_native",
+                      "certainty": "Exact",
+                      "coordinate_space": "World",
+                      "frame": 1.0,
+                      "method": "exact_aabb_and_volume",
+                      "object_id": 4,
+                      "precision": "F64",
+                      "representation": "Source",
+                      "scene_revision": 5,
+                      "tolerance": 0.0,
+                      "units": "Meters"
+                    }
+                  }
+                }
+              }
+            },
+            "reference": {
+              "center": [
+                10.0,
+                3.9999999403953552,
+                0.0
+              ],
+              "min": [
+                7.0,
+                1.9999998807907104,
+                -4.0
+              ],
+              "max": [
+                13.0,
+                6.0,
+                4.0
+              ],
+              "dimensions_m": [
+                6.0,
+                4.0000001192092896,
+                8.0
+              ],
+              "surface_area_m2": 207.9999968210856,
+              "vertex_count": 8,
+              "face_count": 6,
+              "source_dimensions_m": [
+                2.0,
+                2.0,
+                2.0
+              ]
+            },
+            "exe_sha256": "2248555374cefc461d2d409bfb633030df2bc403c74aa9d87c6bc12a1573de34",
+            "checks": [
+              {
+                "name": "process_exit",
+                "pass": true,
+                "detail": 0
+              },
+              {
+                "name": "protocol_initialize",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "protocol_response_count",
+                "pass": true,
+                "detail": 9
+              },
+              {
+                "name": "tool_1_success",
+                "pass": true,
+                "detail": {
+                  "id": 1,
+                  "jsonrpc": "2.0",
+                  "result": {
+                    "content": [
+                      {
+                        "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    10.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Parent\",\n  \"object_id\": \"obj:2\",\n  \"primitive\": \"cube\",\n  \"revision\": 1\n}",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "backend": "rust_native",
+                      "location": [
+                        10.0,
+                        0.0,
+                        0.0
+                      ],
+                      "name": "Parent",
+                      "object_id": "obj:2",
+                      "primitive": "cube",
+                      "revision": 1
+                    }
+                  }
+                }
+              },
+              {
+                "name": "tool_2_success",
+                "pass": true,
+                "detail": {
+                  "id": 2,
+                  "jsonrpc": "2.0",
+                  "result": {
+                    "content": [
+                      {
+                        "text": "{\n  \"backend\": \"rust_native\",\n  \"location\": [\n    2.0,\n    0.0,\n    0.0\n  ],\n  \"name\": \"Child\",\n  \"object_id\": \"obj:4\",\n  \"primitive\": \"cube\",\n  \"revision\": 2\n}",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "backend": "rust_native",
+                      "location": [
+                        2.0,
+                        0.0,
+                        0.0
+                      ],
+                      "name": "Child",
+                      "object_id": "obj:4",
+                      "primitive": "cube",
+                      "revision": 2
+                    }
+                  }
+                }
+              },
+              {
+                "name": "tool_3_success",
+                "pass": true,
+                "detail": {
+                  "id": 3,
+                  "jsonrpc": "2.0",
+                  "result": {
+                    "content": [
+                      {
+                        "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Parent\",\n  \"scale\": [\n    2.0,\n    3.0,\n    4.0\n  ]\n}",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "backend": "rust_native",
+                      "object": "Parent",
+                      "scale": [
+                        2.0,
+                        3.0,
+                        4.0
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "name": "tool_4_success",
+                "pass": true,
+                "detail": {
+                  "id": 4,
+                  "jsonrpc": "2.0",
+                  "result": {
+                    "content": [
+                      {
+                        "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Parent\",\n  \"rotation_euler\": [\n    0.0,\n    0.0,\n    1.5707963267948966\n  ]\n}",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "backend": "rust_native",
+                      "object": "Parent",
+                      "rotation_euler": [
+                        0.0,
+                        0.0,
+                        1.5707963267948966
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "name": "tool_5_success",
+                "pass": true,
+                "detail": {
+                  "id": 5,
+                  "jsonrpc": "2.0",
+                  "result": {
+                    "content": [
+                      {
+                        "text": "{\n  \"backend\": \"rust_native\",\n  \"object\": \"Child\",\n  \"parent\": \"Parent\"\n}",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "backend": "rust_native",
+                      "object": "Child",
+                      "parent": "Parent"
+                    }
+                  }
+                }
+              },
+              {
+                "name": "tool_6_success",
+                "pass": true,
+                "detail": {
+                  "id": 6,
+                  "jsonrpc": "2.0",
+                  "result": {
+                    "content": [
+                      {
+                        "text": "{\n  \"data\": {\n    \"dimensions_m\": [\n      2.0,\n      2.0,\n      2.0\n    ],\n    \"evaluated_edge_count\": 12,\n    \"evaluated_face_count\": 6,\n    \"evaluated_vertex_count\": 8,\n    \"notes\": [],\n    \"source_face_count\": 6,\n    \"source_vertex_count\": 8,\n    \"surface_area_m2\": 24.0\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"modifier_stack_eval\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 5,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "data": {
+                        "dimensions_m": [
+                          2.0,
+                          2.0,
+                          2.0
+                        ],
+                        "evaluated_edge_count": 12,
+                        "evaluated_face_count": 6,
+                        "evaluated_vertex_count": 8,
+                        "notes": [],
+                        "source_face_count": 6,
+                        "source_vertex_count": 8,
+                        "surface_area_m2": 24.0
+                      },
+                      "meta": {
+                        "backend": "rust_native",
+                        "certainty": "Exact",
+                        "coordinate_space": "World",
+                        "frame": 1.0,
+                        "method": "modifier_stack_eval",
+                        "object_id": 4,
+                        "precision": "F64",
+                        "representation": "Evaluated",
+                        "scene_revision": 5,
+                        "tolerance": 0.0,
+                        "units": "Meters"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "name": "tool_7_success",
+                "pass": true,
+                "detail": {
+                  "id": 7,
+                  "jsonrpc": "2.0",
+                  "result": {
+                    "content": [
+                      {
+                        "text": "{\n  \"data\": {\n    \"center\": [\n      2.0,\n      0.0,\n      0.0\n    ],\n    \"dimensions_m\": [\n      2.0,\n      2.0,\n      2.0\n    ],\n    \"max\": [\n      3.0,\n      1.0,\n      1.0\n    ],\n    \"min\": [\n      1.0,\n      -1.0,\n      -1.0\n    ],\n    \"signed_volume_m3\": 8.0,\n    \"surface_area_m2\": 24.0,\n    \"volume_certainty\": \"Exact\"\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"exact_aabb_and_volume\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Evaluated\",\n    \"scene_revision\": 5,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "data": {
+                        "center": [
+                          2.0,
+                          0.0,
+                          0.0
+                        ],
+                        "dimensions_m": [
+                          2.0,
+                          2.0,
+                          2.0
+                        ],
+                        "max": [
+                          3.0,
+                          1.0,
+                          1.0
+                        ],
+                        "min": [
+                          1.0,
+                          -1.0,
+                          -1.0
+                        ],
+                        "signed_volume_m3": 8.0,
+                        "surface_area_m2": 24.0,
+                        "volume_certainty": "Exact"
+                      },
+                      "meta": {
+                        "backend": "rust_native",
+                        "certainty": "Exact",
+                        "coordinate_space": "World",
+                        "frame": 1.0,
+                        "method": "exact_aabb_and_volume",
+                        "object_id": 4,
+                        "precision": "F64",
+                        "representation": "Evaluated",
+                        "scene_revision": 5,
+                        "tolerance": 0.0,
+                        "units": "Meters"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "name": "tool_8_success",
+                "pass": true,
+                "detail": {
+                  "id": 8,
+                  "jsonrpc": "2.0",
+                  "result": {
+                    "content": [
+                      {
+                        "text": "{\n  \"data\": {\n    \"center\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"dimensions_m\": [\n      2.0,\n      2.0,\n      2.0\n    ],\n    \"max\": [\n      1.0,\n      1.0,\n      1.0\n    ],\n    \"min\": [\n      -1.0,\n      -1.0,\n      -1.0\n    ],\n    \"signed_volume_m3\": 8.0,\n    \"surface_area_m2\": 24.0,\n    \"volume_certainty\": \"Exact\"\n  },\n  \"meta\": {\n    \"backend\": \"rust_native\",\n    \"certainty\": \"Exact\",\n    \"coordinate_space\": \"World\",\n    \"frame\": 1.0,\n    \"method\": \"exact_aabb_and_volume\",\n    \"object_id\": 4,\n    \"precision\": \"F64\",\n    \"representation\": \"Source\",\n    \"scene_revision\": 5,\n    \"tolerance\": 0.0,\n    \"units\": \"Meters\"\n  }\n}",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "data": {
+                        "center": [
+                          0.0,
+                          0.0,
+                          0.0
+                        ],
+                        "dimensions_m": [
+                          2.0,
+                          2.0,
+                          2.0
+                        ],
+                        "max": [
+                          1.0,
+                          1.0,
+                          1.0
+                        ],
+                        "min": [
+                          -1.0,
+                          -1.0,
+                          -1.0
+                        ],
+                        "signed_volume_m3": 8.0,
+                        "surface_area_m2": 24.0,
+                        "volume_certainty": "Exact"
+                      },
+                      "meta": {
+                        "backend": "rust_native",
+                        "certainty": "Exact",
+                        "coordinate_space": "World",
+                        "frame": 1.0,
+                        "method": "exact_aabb_and_volume",
+                        "object_id": 4,
+                        "precision": "F64",
+                        "representation": "Source",
+                        "scene_revision": 5,
+                        "tolerance": 0.0,
+                        "units": "Meters"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "name": "blender_reference",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "dimensions_matches_blender",
+                "pass": false,
+                "detail": {
+                  "actual": [
+                    2.0,
+                    2.0,
+                    2.0
+                  ],
+                  "expected": [
+                    6.0,
+                    4.0000001192092896,
+                    8.0
+                  ]
+                }
+              },
+              {
+                "name": "bounds_center_matches_blender",
+                "pass": false,
+                "detail": {
+                  "actual": [
+                    2.0,
+                    0.0,
+                    0.0
+                  ],
+                  "expected": [
+                    10.0,
+                    3.9999999403953552,
+                    0.0
+                  ]
+                }
+              },
+              {
+                "name": "bounds_min_matches_blender",
+                "pass": false,
+                "detail": {
+                  "actual": [
+                    1.0,
+                    -1.0,
+                    -1.0
+                  ],
+                  "expected": [
+                    7.0,
+                    1.9999998807907104,
+                    -4.0
+                  ]
+                }
+              },
+              {
+                "name": "bounds_max_matches_blender",
+                "pass": false,
+                "detail": {
+                  "actual": [
+                    3.0,
+                    1.0,
+                    1.0
+                  ],
+                  "expected": [
+                    13.0,
+                    6.0,
+                    4.0
+                  ]
+                }
+              },
+              {
+                "name": "reference_dimensions_sanity",
+                "pass": true,
+                "detail": [
+                  6.0,
+                  4.0000001192092896,
+                  8.0
+                ]
+              },
+              {
+                "name": "area_matches_blender",
+                "pass": false,
+                "detail": {
+                  "actual": 24.0,
+                  "expected": 207.9999968210856
+                }
+              },
+              {
+                "name": "reference_area_sanity",
+                "pass": true,
+                "detail": 207.9999968210856
+              },
+              {
+                "name": "vertex_counts",
+                "pass": true,
+                "detail": {
+                  "dimensions_m": [
+                    2.0,
+                    2.0,
+                    2.0
+                  ],
+                  "evaluated_edge_count": 12,
+                  "evaluated_face_count": 6,
+                  "evaluated_vertex_count": 8,
+                  "notes": [],
+                  "source_face_count": 6,
+                  "source_vertex_count": 8,
+                  "surface_area_m2": 24.0
+                }
+              },
+              {
+                "name": "face_counts",
+                "pass": true,
+                "detail": {
+                  "dimensions_m": [
+                    2.0,
+                    2.0,
+                    2.0
+                  ],
+                  "evaluated_edge_count": 12,
+                  "evaluated_face_count": 6,
+                  "evaluated_vertex_count": 8,
+                  "notes": [],
+                  "source_face_count": 6,
+                  "source_vertex_count": 8,
+                  "surface_area_m2": 24.0
+                }
+              },
+              {
+                "name": "source_local_dimensions",
+                "pass": true,
+                "detail": [
+                  2.0,
+                  2.0,
+                  2.0
+                ]
+              }
+            ],
+            "blender_build_hash": "d13f752e3b9c"
+          }
+        }
+      }
+    }
+  }
+}

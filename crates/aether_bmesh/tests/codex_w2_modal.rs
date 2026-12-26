@@ -27,3 +27,45 @@ fn mesh()->Mesh{
  let a=edge_slide(&m,&rails,options).unwrap();assert_eq!(a.vertices[1],[1.25,0.,0.]);assert_eq!(a.vertices[4],[1.25,1.,0.]);
  let mut bad=options;bad.active_vertex=0;assert!(edge_slide(&m,&rails,bad).is_err());
 }
+
+#[test]fn transform_vertex_slide_even_distance_and_clamp_direct_rails(){
+ let mut mesh=Mesh::new("two wires",vec![[0.,0.,0.],[2.,0.,0.],[0.,0.,0.],[0.,4.,0.]],vec![]);mesh.edges=vec![[0,1],[2,3]];
+ let rails=std::collections::BTreeMap::from([(0,1),(2,3)]);
+ let mut opt=VertSlideOptions{factor:0.4,even:true,flipped:false,clamp:true,active_vertex:0};
+ let a=transform_vertex_slide(&mesh,&rails,opt).unwrap();assert_eq!(a.vertices[0],[0.8,0.,0.]);assert_eq!(a.vertices[2],[0.,0.8,0.]);
+ opt.flipped=true;let b=transform_vertex_slide(&mesh,&rails,opt).unwrap();assert_eq!(b.vertices[0],[1.2,0.,0.]);assert_eq!(b.vertices[2],[0.,3.2,0.]);
+ opt.even=false;opt.flipped=false;opt.factor=-0.3;let c=transform_vertex_slide(&mesh,&rails,opt).unwrap();assert_eq!(c.vertices,mesh.vertices);
+ opt.clamp=false;let d=transform_vertex_slide(&mesh,&rails,opt).unwrap();assert_eq!(d.vertices[0],[-0.6,0.,0.]);assert_eq!(d.vertices[2],[0.,-1.2,0.]);
+}
+
+#[test]fn slide_rejects_invalid_selected_edges(){
+ for (edge,rail) in [([1,99],[None,Some(99)]),([1,1],[None,Some(1)])]{
+  let mut m=mesh();
+  m.edges.push(edge);
+  let rails=BTreeMap::from([(1,rail)]);
+  assert!(vertex_slide(&m,&rails,0.25,true).is_err());
+ }
+}
+
+#[test]fn knife_ignores_absent_and_stale_face_normals(){
+ let m=mesh();
+ let expected=knife_plane(&m,[0.45,0.,0.],[1.,0.,0.],1e-8).unwrap();
+ let mut absent=m.clone();absent.face_normals.clear();
+ let a=knife_plane(&absent,[0.45,0.,0.],[1.,0.,0.],1e-8).unwrap();
+ let mut stale=m.clone();let count=stale.faces.len();stale.face_normals=vec![[99.,0.,0.];count];
+ let b=knife_plane(&stale,[0.45,0.,0.],[1.,0.,0.],1e-8).unwrap();
+ let faces=|m:&Mesh|m.faces.iter().map(|f|f.vertices.clone()).collect::<Vec<_>>();
+ for x in [&a,&b]{
+  assert_eq!(x.mesh.vertices,expected.mesh.vertices);
+  assert_eq!(faces(&x.mesh),faces(&expected.mesh));
+  assert_eq!(x.inserted_vertices,expected.inserted_vertices);
+  assert_eq!(x.inserted_edges,expected.inserted_edges);
+ }
+}
+
+#[test]fn legacy_slide_rejects_overflow(){
+ let mut m=Mesh::new("overflow",vec![[f64::MAX,0.,0.],[-f64::MAX,0.,0.]],vec![]);
+ m.edges=vec![[0,1]];
+ let rails=BTreeMap::from([(0,[None,Some(1)])]);
+ assert!(vertex_slide(&m,&rails,2.,false).is_err());
+}

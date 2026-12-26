@@ -1,0 +1,58 @@
+{
+  "wave": 211,
+  "blender_version": "5.2.2 LTS",
+  "passed": 6,
+  "total": 6,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "sparse_v3_matches_v2_empty_occluders",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 1e-06
+    },
+    {
+      "name": "sparse_v3_beer_lambert_center_ray",
+      "pass": true,
+      "max_error": 0.021233,
+      "tolerance": 0.03,
+      "observed": 0.22313,
+      "expected": 0.201897
+    },
+    {
+      "name": "sparse_v3_bvh_sun_shadow_blocks_light",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 1e-06,
+      "lit_rgb": [
+        0.111443,
+        0.111443,
+        0.111443
+      ],
+      "shadow_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "sparse_v3_depth_composite_behind_plume",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 1e-05
+    },
+    {
+      "name": "sparse_v3_foreground_mesh_occludes_plume",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 1e-06
+    },
+    {
+      "name": "sparse_v3_rejects_mismatched_bg_buffers",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0,
+      "gpu_bytes": 372
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "blender": "5.2.2 LTS",
+  "build_hash": "d13f752e3b9c",
+  "utf8_name_bytes": 255,
+  "id_types_verified": [
+    "OB",
+    "ME",
+    "GR",
+    "WO",
+    "MA",
+    "AC"
+  ],
+  "exact_id_count_each_read": 8,
+  "rejected_inputs_per_kind": [
+    "empty",
+    "embedded NUL",
+    "256 bytes"
+  ],
+  "rejected_kinds": [
+    "object",
+    "collection"
+  ],
+  "comparisons": "byte-exact names; distinct mesh positions, exact parent, material, collection membership, action binding and frame-1 x=3"
+}

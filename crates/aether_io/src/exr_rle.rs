@@ -100,30 +100,26 @@ pub fn rle_compress_exr(data: &[u8]) -> Vec<u8> {
     out
 }
 
-pub fn rle_decompress_exr(data: &[u8], expected_len: usize) -> Result<Vec<u8>, AetherError> {
-    let mut out = Vec::with_capacity(expected_len);
-    let mut i = 0usize;
-    while i < data.len() && out.len() < expected_len {
-        let count = data[i] as i8;
-        i += 1;
-        if count < 0 {
-            let lit = (-count) as usize;
-            if i + lit > data.len() {
-                return Err(AetherError::ParseError("Truncated EXR RLE literal run".into()));
-            }
-            out.extend_from_slice(&data[i..i + lit]);
-            i += lit;
-        } else {
-            if i >= data.len() {
-                return Err(AetherError::ParseError("Truncated EXR RLE repeat run".into()));
-            }
-            let rep = (count as usize) + 1;
-            let b = data[i];
-            i += 1;
-            out.resize((out.len() + rep).min(expected_len), b);
+/// Strict PackBits expansion: reject underrun, overrun and unconsumed bytes instead of
+/// returning a partial image or clamping a malformed run.
+pub fn rle_decompress_exr(data:&[u8],expected_len:usize)->Result<Vec<u8>,AetherError>{
+    let bad=||AetherError::ParseError("Invalid EXR RLE runs or decoded size".into());
+    // Each two-byte repeat can expand at most 128 bytes.
+    if expected_len>data.len().saturating_mul(64){return Err(bad());}
+    let mut out=Vec::with_capacity(expected_len);let mut i=0;
+    while i<data.len(){
+        let c=data[i] as i8;i+=1;
+        if c<0{
+            let n=-(i16::from(c)) as usize;
+            if n>expected_len-out.len(){return Err(bad());}
+            let b=data.get(i..i+n).ok_or_else(bad)?;out.extend_from_slice(b);i+=n;
+        }else{
+            let n=c as usize+1;
+            if n>expected_len-out.len(){return Err(bad());}
+            let b=*data.get(i).ok_or_else(bad)?;i+=1;out.resize(out.len()+n,b);
         }
     }
-    Ok(out)
+    if out.len()!=expected_len{return Err(bad());}Ok(out)
 }
 
 /// Export linear HDR RGB image as **RLE-compressed** OpenEXR v2 (`compression = 1`, scanline float32).

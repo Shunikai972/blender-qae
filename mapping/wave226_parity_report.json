@@ -1,0 +1,169 @@
+{
+  "wave": 226,
+  "blender_version": "5.2.2 LTS",
+  "passed": 10,
+  "total": 10,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "wn_1d_color",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.912446,
+        0.915117,
+        0.168938
+      ],
+      "blender": [
+        0.912446,
+        0.915117,
+        0.168938
+      ]
+    },
+    {
+      "name": "wn_2d_color",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.320951,
+        0.73114,
+        0.110866
+      ],
+      "blender": [
+        0.320951,
+        0.73114,
+        0.110866
+      ]
+    },
+    {
+      "name": "wn_3d_color",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.966164,
+        0.490033,
+        0.058134
+      ],
+      "blender": [
+        0.966164,
+        0.490033,
+        0.058134
+      ]
+    },
+    {
+      "name": "wn_4d_color",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.605412,
+        0.735645,
+        0.361087
+      ],
+      "blender": [
+        0.605412,
+        0.735645,
+        0.361087
+      ]
+    },
+    {
+      "name": "voronoi_1d_f1",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.243404,
+        0.243404,
+        0.243404
+      ],
+      "blender": [
+        0.243404,
+        0.243404,
+        0.243404
+      ]
+    },
+    {
+      "name": "voronoi_1d_f2",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.453267,
+        0.453267,
+        0.453267
+      ],
+      "blender": [
+        0.453267,
+        0.453267,
+        0.453267
+      ]
+    },
+    {
+      "name": "voronoi_1d_dte",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.347886,
+        0.347886,
+        0.347886
+      ],
+      "blender": [
+        0.347886,
+        0.347886,
+        0.347886
+      ]
+    },
+    {
+      "name": "voronoi_1d_smooth",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.242505,
+        0.242505,
+        0.242505
+      ],
+      "blender": [
+        0.242505,
+        0.242505,
+        0.242505
+      ]
+    },
+    {
+      "name": "voronoi_1d_nsphere",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.105381,
+        0.105381,
+        0.105381
+      ],
+      "blender": [
+        0.105381,
+        0.105381,
+        0.105381
+      ]
+    },
+    {
+      "name": "noise_4d_color_dist",
+      "pass": true,
+      "max_error": 5.4e-05,
+      "tolerance": 0.0005,
+      "aether": [
+        0.494124,
+        0.361316,
+        0.425747
+      ],
+      "blender": [
+        0.49407,
+        0.361314,
+        0.425757
+      ]
+    }
+  ]
+}

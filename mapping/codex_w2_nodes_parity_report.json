@@ -1,8 +1,8 @@
 {
   "blender": "5.2.2 LTS",
   "hash": "d13f752e3b9c",
-  "native_sha256": "c47b2f0496dc6fd65f4d7763008b1318fcd1438bd344104d4dd64a8bb43af3b1",
-  "duration_seconds": 3.6410000000614673,
+  "native_sha256": "1b116a19ec54448b036c16a20f4dd63dd7ac31cf34bd8b6a2670a0d62bcc48a4",
+  "duration_seconds": 4.758747000014409,
   "cases": {
     "delete.POINT.ALL": {
       "bl_idname": "GeometryNodeDeleteGeometry",
@@ -314,48 +314,10 @@
         "edges": [],
         "faces": [],
         "attributes": {
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": []
-            }
-          ],
           "edge_mask": [
             "EDGE",
             {
               "Bool": []
-            }
-          ],
-          "corner_val": [
-            "CORNER",
-            {
-              "Float": []
-            }
-          ],
-          "point_val": [
-            "POINT",
-            {
-              "Int": [
-                16777219,
-                10,
-                17
-              ]
-            }
-          ],
-          "face_mask": [
-            "FACE",
-            {
-              "Bool": []
-            }
-          ],
-          "point_mask": [
-            "POINT",
-            {
-              "Bool": [
-                false,
-                false,
-                false
-              ]
             }
           ],
           "face_val": [
@@ -368,6 +330,44 @@
             "EDGE",
             {
               "Float": []
+            }
+          ],
+          "corner_val": [
+            "CORNER",
+            {
+              "Float": []
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": []
+            }
+          ],
+          "point_val": [
+            "POINT",
+            {
+              "Int": [
+                16777219,
+                10,
+                17
+              ]
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": [
+                false,
+                false,
+                false
+              ]
+            }
+          ],
+          "face_mask": [
+            "FACE",
+            {
+              "Bool": []
             }
           ]
         }
@@ -736,22 +736,34 @@
         "edges": [],
         "faces": [],
         "attributes": {
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": []
-            }
-          ],
           "edge_mask": [
             "EDGE",
             {
               "Bool": []
             }
           ],
+          "face_val": [
+            "FACE",
+            {
+              "Vec3": []
+            }
+          ],
+          "edge_val": [
+            "EDGE",
+            {
+              "Float": []
+            }
+          ],
           "corner_val": [
             "CORNER",
             {
               "Float": []
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": []
             }
           ],
           "point_val": [
@@ -768,12 +780,6 @@
               ]
             }
           ],
-          "face_mask": [
-            "FACE",
-            {
-              "Bool": []
-            }
-          ],
           "point_mask": [
             "POINT",
             {
@@ -788,16 +794,10 @@
               ]
             }
           ],
-          "face_val": [
+          "face_mask": [
             "FACE",
             {
-              "Vec3": []
-            }
-          ],
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": []
+              "Bool": []
             }
           ]
         }
@@ -1230,12 +1230,6 @@
         ],
         "faces": [],
         "attributes": {
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": []
-            }
-          ],
           "edge_mask": [
             "EDGE",
             {
@@ -1246,46 +1240,6 @@
                 false,
                 true,
                 true
-              ]
-            }
-          ],
-          "corner_val": [
-            "CORNER",
-            {
-              "Float": []
-            }
-          ],
-          "point_val": [
-            "POINT",
-            {
-              "Int": [
-                1,
-                16777219,
-                -4,
-                9,
-                10,
-                12,
-                17
-              ]
-            }
-          ],
-          "face_mask": [
-            "FACE",
-            {
-              "Bool": []
-            }
-          ],
-          "point_mask": [
-            "POINT",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                true,
-                false,
-                true,
-                false
               ]
             }
           ],
@@ -1306,6 +1260,52 @@
                 4.0,
                 8.0
               ]
+            }
+          ],
+          "corner_val": [
+            "CORNER",
+            {
+              "Float": []
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": []
+            }
+          ],
+          "point_val": [
+            "POINT",
+            {
+              "Int": [
+                1,
+                16777219,
+                -4,
+                9,
+                10,
+                12,
+                17
+              ]
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                true,
+                false,
+                true,
+                false
+              ]
+            }
+          ],
+          "face_mask": [
+            "FACE",
+            {
+              "Bool": []
             }
           ]
         }
@@ -1700,62 +1700,12 @@
           ]
         ],
         "attributes": {
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                false,
-                false,
-                true
-              ]
-            }
-          ],
           "edge_mask": [
             "EDGE",
             {
               "Bool": [
                 false,
                 false,
-                true
-              ]
-            }
-          ],
-          "corner_val": [
-            "CORNER",
-            {
-              "Float": [
-                8.0,
-                10.0,
-                12.0
-              ]
-            }
-          ],
-          "point_val": [
-            "POINT",
-            {
-              "Int": [
-                1,
-                -4,
-                9,
-                12
-              ]
-            }
-          ],
-          "face_mask": [
-            "FACE",
-            {
-              "Bool": [
-                true
-              ]
-            }
-          ],
-          "point_mask": [
-            "POINT",
-            {
-              "Bool": [
-                true,
-                true,
-                true,
                 true
               ]
             }
@@ -1779,6 +1729,56 @@
                 2.0,
                 1.5,
                 4.0
+              ]
+            }
+          ],
+          "corner_val": [
+            "CORNER",
+            {
+              "Float": [
+                8.0,
+                10.0,
+                12.0
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                false,
+                false,
+                true
+              ]
+            }
+          ],
+          "point_val": [
+            "POINT",
+            {
+              "Int": [
+                1,
+                -4,
+                9,
+                12
+              ]
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": [
+                true,
+                true,
+                true,
+                true
+              ]
+            }
+          ],
+          "face_mask": [
+            "FACE",
+            {
+              "Bool": [
+                true
               ]
             }
           ]
@@ -2100,48 +2100,10 @@
         "edges": [],
         "faces": [],
         "attributes": {
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": []
-            }
-          ],
           "edge_mask": [
             "EDGE",
             {
               "Bool": []
-            }
-          ],
-          "corner_val": [
-            "CORNER",
-            {
-              "Float": []
-            }
-          ],
-          "point_val": [
-            "POINT",
-            {
-              "Int": [
-                16777219,
-                10,
-                17
-              ]
-            }
-          ],
-          "face_mask": [
-            "FACE",
-            {
-              "Bool": []
-            }
-          ],
-          "point_mask": [
-            "POINT",
-            {
-              "Bool": [
-                false,
-                false,
-                false
-              ]
             }
           ],
           "face_val": [
@@ -2154,6 +2116,44 @@
             "EDGE",
             {
               "Float": []
+            }
+          ],
+          "corner_val": [
+            "CORNER",
+            {
+              "Float": []
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": []
+            }
+          ],
+          "point_val": [
+            "POINT",
+            {
+              "Int": [
+                16777219,
+                10,
+                17
+              ]
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": [
+                false,
+                false,
+                false
+              ]
+            }
+          ],
+          "face_mask": [
+            "FACE",
+            {
+              "Bool": []
             }
           ]
         }
@@ -2520,12 +2520,6 @@
         ],
         "faces": [],
         "attributes": {
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": []
-            }
-          ],
           "edge_mask": [
             "EDGE",
             {
@@ -2533,40 +2527,6 @@
                 false,
                 false,
                 false
-              ]
-            }
-          ],
-          "corner_val": [
-            "CORNER",
-            {
-              "Float": []
-            }
-          ],
-          "point_val": [
-            "POINT",
-            {
-              "Int": [
-                1,
-                16777219,
-                -4,
-                9
-              ]
-            }
-          ],
-          "face_mask": [
-            "FACE",
-            {
-              "Bool": []
-            }
-          ],
-          "point_mask": [
-            "POINT",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                true
               ]
             }
           ],
@@ -2584,6 +2544,46 @@
                 1.5,
                 -1.0
               ]
+            }
+          ],
+          "corner_val": [
+            "CORNER",
+            {
+              "Float": []
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": []
+            }
+          ],
+          "point_val": [
+            "POINT",
+            {
+              "Int": [
+                1,
+                16777219,
+                -4,
+                9
+              ]
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                true
+              ]
+            }
+          ],
+          "face_mask": [
+            "FACE",
+            {
+              "Bool": []
             }
           ]
         }
@@ -2986,58 +2986,12 @@
         ],
         "faces": [],
         "attributes": {
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": []
-            }
-          ],
           "edge_mask": [
             "EDGE",
             {
               "Bool": [
                 false,
                 false,
-                false
-              ]
-            }
-          ],
-          "corner_val": [
-            "CORNER",
-            {
-              "Float": []
-            }
-          ],
-          "point_val": [
-            "POINT",
-            {
-              "Int": [
-                1,
-                16777219,
-                -4,
-                9,
-                10,
-                12,
-                17
-              ]
-            }
-          ],
-          "face_mask": [
-            "FACE",
-            {
-              "Bool": []
-            }
-          ],
-          "point_mask": [
-            "POINT",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                true,
-                false,
-                true,
                 false
               ]
             }
@@ -3056,6 +3010,52 @@
                 1.5,
                 -1.0
               ]
+            }
+          ],
+          "corner_val": [
+            "CORNER",
+            {
+              "Float": []
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": []
+            }
+          ],
+          "point_val": [
+            "POINT",
+            {
+              "Int": [
+                1,
+                16777219,
+                -4,
+                9,
+                10,
+                12,
+                17
+              ]
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                true,
+                false,
+                true,
+                false
+              ]
+            }
+          ],
+          "face_mask": [
+            "FACE",
+            {
+              "Bool": []
             }
           ]
         }
@@ -3488,12 +3488,6 @@
         ],
         "faces": [],
         "attributes": {
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": []
-            }
-          ],
           "edge_mask": [
             "EDGE",
             {
@@ -3504,46 +3498,6 @@
                 false,
                 true,
                 true
-              ]
-            }
-          ],
-          "corner_val": [
-            "CORNER",
-            {
-              "Float": []
-            }
-          ],
-          "point_val": [
-            "POINT",
-            {
-              "Int": [
-                1,
-                16777219,
-                -4,
-                9,
-                10,
-                12,
-                17
-              ]
-            }
-          ],
-          "face_mask": [
-            "FACE",
-            {
-              "Bool": []
-            }
-          ],
-          "point_mask": [
-            "POINT",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                true,
-                false,
-                true,
-                false
               ]
             }
           ],
@@ -3564,6 +3518,52 @@
                 4.0,
                 8.0
               ]
+            }
+          ],
+          "corner_val": [
+            "CORNER",
+            {
+              "Float": []
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": []
+            }
+          ],
+          "point_val": [
+            "POINT",
+            {
+              "Int": [
+                1,
+                16777219,
+                -4,
+                9,
+                10,
+                12,
+                17
+              ]
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                true,
+                false,
+                true,
+                false
+              ]
+            }
+          ],
+          "face_mask": [
+            "FACE",
+            {
+              "Bool": []
             }
           ]
         }
@@ -3954,56 +3954,12 @@
         ],
         "faces": [],
         "attributes": {
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": []
-            }
-          ],
           "edge_mask": [
             "EDGE",
             {
               "Bool": [
                 true,
                 true,
-                true
-              ]
-            }
-          ],
-          "corner_val": [
-            "CORNER",
-            {
-              "Float": []
-            }
-          ],
-          "point_val": [
-            "POINT",
-            {
-              "Int": [
-                1,
-                16777219,
-                -4,
-                9,
-                10,
-                12
-              ]
-            }
-          ],
-          "face_mask": [
-            "FACE",
-            {
-              "Bool": []
-            }
-          ],
-          "point_mask": [
-            "POINT",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                true,
-                false,
                 true
               ]
             }
@@ -4022,6 +3978,50 @@
                 4.0,
                 8.0
               ]
+            }
+          ],
+          "corner_val": [
+            "CORNER",
+            {
+              "Float": []
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": []
+            }
+          ],
+          "point_val": [
+            "POINT",
+            {
+              "Int": [
+                1,
+                16777219,
+                -4,
+                9,
+                10,
+                12
+              ]
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                true,
+                false,
+                true
+              ]
+            }
+          ],
+          "face_mask": [
+            "FACE",
+            {
+              "Bool": []
             }
           ]
         }
@@ -4388,12 +4388,6 @@
         ],
         "faces": [],
         "attributes": {
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": []
-            }
-          ],
           "edge_mask": [
             "EDGE",
             {
@@ -4401,40 +4395,6 @@
                 false,
                 false,
                 false
-              ]
-            }
-          ],
-          "corner_val": [
-            "CORNER",
-            {
-              "Float": []
-            }
-          ],
-          "point_val": [
-            "POINT",
-            {
-              "Int": [
-                1,
-                16777219,
-                -4,
-                9
-              ]
-            }
-          ],
-          "face_mask": [
-            "FACE",
-            {
-              "Bool": []
-            }
-          ],
-          "point_mask": [
-            "POINT",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                true
               ]
             }
           ],
@@ -4452,6 +4412,46 @@
                 1.5,
                 -1.0
               ]
+            }
+          ],
+          "corner_val": [
+            "CORNER",
+            {
+              "Float": []
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": []
+            }
+          ],
+          "point_val": [
+            "POINT",
+            {
+              "Int": [
+                1,
+                16777219,
+                -4,
+                9
+              ]
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                true
+              ]
+            }
+          ],
+          "face_mask": [
+            "FACE",
+            {
+              "Bool": []
             }
           ]
         }
@@ -4834,16 +4834,6 @@
           ]
         ],
         "attributes": {
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true
-              ]
-            }
-          ],
           "edge_mask": [
             "EDGE",
             {
@@ -4851,44 +4841,6 @@
                 true,
                 false,
                 false
-              ]
-            }
-          ],
-          "corner_val": [
-            "CORNER",
-            {
-              "Float": [
-                2.0,
-                4.0,
-                6.0
-              ]
-            }
-          ],
-          "point_val": [
-            "POINT",
-            {
-              "Int": [
-                1,
-                16777219,
-                9
-              ]
-            }
-          ],
-          "face_mask": [
-            "FACE",
-            {
-              "Bool": [
-                false
-              ]
-            }
-          ],
-          "point_mask": [
-            "POINT",
-            {
-              "Bool": [
-                true,
-                false,
-                true
               ]
             }
           ],
@@ -4911,6 +4863,54 @@
                 0.5,
                 1.5,
                 -1.0
+              ]
+            }
+          ],
+          "corner_val": [
+            "CORNER",
+            {
+              "Float": [
+                2.0,
+                4.0,
+                6.0
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true
+              ]
+            }
+          ],
+          "point_val": [
+            "POINT",
+            {
+              "Int": [
+                1,
+                16777219,
+                9
+              ]
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": [
+                true,
+                false,
+                true
+              ]
+            }
+          ],
+          "face_mask": [
+            "FACE",
+            {
+              "Bool": [
+                false
               ]
             }
           ]
@@ -5342,68 +5342,12 @@
           ]
         ],
         "attributes": {
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true
-              ]
-            }
-          ],
           "edge_mask": [
             "EDGE",
             {
               "Bool": [
                 true,
                 false,
-                false
-              ]
-            }
-          ],
-          "corner_val": [
-            "CORNER",
-            {
-              "Float": [
-                2.0,
-                4.0,
-                6.0
-              ]
-            }
-          ],
-          "point_val": [
-            "POINT",
-            {
-              "Int": [
-                1,
-                16777219,
-                -4,
-                9,
-                10,
-                12,
-                17
-              ]
-            }
-          ],
-          "face_mask": [
-            "FACE",
-            {
-              "Bool": [
-                false
-              ]
-            }
-          ],
-          "point_mask": [
-            "POINT",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                true,
-                false,
-                true,
                 false
               ]
             }
@@ -5427,6 +5371,62 @@
                 0.5,
                 1.5,
                 -1.0
+              ]
+            }
+          ],
+          "corner_val": [
+            "CORNER",
+            {
+              "Float": [
+                2.0,
+                4.0,
+                6.0
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true
+              ]
+            }
+          ],
+          "point_val": [
+            "POINT",
+            {
+              "Int": [
+                1,
+                16777219,
+                -4,
+                9,
+                10,
+                12,
+                17
+              ]
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                true,
+                false,
+                true,
+                false
+              ]
+            }
+          ],
+          "face_mask": [
+            "FACE",
+            {
+              "Bool": [
+                false
               ]
             }
           ]
@@ -5888,16 +5888,6 @@
           ]
         ],
         "attributes": {
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true
-              ]
-            }
-          ],
           "edge_mask": [
             "EDGE",
             {
@@ -5908,52 +5898,6 @@
                 false,
                 true,
                 true
-              ]
-            }
-          ],
-          "corner_val": [
-            "CORNER",
-            {
-              "Float": [
-                2.0,
-                4.0,
-                6.0
-              ]
-            }
-          ],
-          "point_val": [
-            "POINT",
-            {
-              "Int": [
-                1,
-                16777219,
-                -4,
-                9,
-                10,
-                12,
-                17
-              ]
-            }
-          ],
-          "face_mask": [
-            "FACE",
-            {
-              "Bool": [
-                false
-              ]
-            }
-          ],
-          "point_mask": [
-            "POINT",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                true,
-                false,
-                true,
-                false
               ]
             }
           ],
@@ -5979,6 +5923,62 @@
                 -1.0,
                 4.0,
                 8.0
+              ]
+            }
+          ],
+          "corner_val": [
+            "CORNER",
+            {
+              "Float": [
+                2.0,
+                4.0,
+                6.0
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true
+              ]
+            }
+          ],
+          "point_val": [
+            "POINT",
+            {
+              "Int": [
+                1,
+                16777219,
+                -4,
+                9,
+                10,
+                12,
+                17
+              ]
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                true,
+                false,
+                true,
+                false
+              ]
+            }
+          ],
+          "face_mask": [
+            "FACE",
+            {
+              "Bool": [
+                false
               ]
             }
           ]
@@ -6362,60 +6362,12 @@
           ]
         ],
         "attributes": {
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                false,
-                false,
-                true
-              ]
-            }
-          ],
           "edge_mask": [
             "EDGE",
             {
               "Bool": [
                 false,
                 false,
-                true
-              ]
-            }
-          ],
-          "corner_val": [
-            "CORNER",
-            {
-              "Float": [
-                8.0,
-                10.0,
-                12.0
-              ]
-            }
-          ],
-          "point_val": [
-            "POINT",
-            {
-              "Int": [
-                1,
-                -4,
-                9
-              ]
-            }
-          ],
-          "face_mask": [
-            "FACE",
-            {
-              "Bool": [
-                true
-              ]
-            }
-          ],
-          "point_mask": [
-            "POINT",
-            {
-              "Bool": [
-                true,
-                true,
                 true
               ]
             }
@@ -6439,6 +6391,54 @@
                 2.0,
                 1.5,
                 4.0
+              ]
+            }
+          ],
+          "corner_val": [
+            "CORNER",
+            {
+              "Float": [
+                8.0,
+                10.0,
+                12.0
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                false,
+                false,
+                true
+              ]
+            }
+          ],
+          "point_val": [
+            "POINT",
+            {
+              "Int": [
+                1,
+                -4,
+                9
+              ]
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": [
+                true,
+                true,
+                true
+              ]
+            }
+          ],
+          "face_mask": [
+            "FACE",
+            {
+              "Bool": [
+                true
               ]
             }
           ]
@@ -6822,16 +6822,6 @@
           ]
         ],
         "attributes": {
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true
-              ]
-            }
-          ],
           "edge_mask": [
             "EDGE",
             {
@@ -6839,44 +6829,6 @@
                 true,
                 false,
                 false
-              ]
-            }
-          ],
-          "corner_val": [
-            "CORNER",
-            {
-              "Float": [
-                2.0,
-                4.0,
-                6.0
-              ]
-            }
-          ],
-          "point_val": [
-            "POINT",
-            {
-              "Int": [
-                1,
-                16777219,
-                9
-              ]
-            }
-          ],
-          "face_mask": [
-            "FACE",
-            {
-              "Bool": [
-                false
-              ]
-            }
-          ],
-          "point_mask": [
-            "POINT",
-            {
-              "Bool": [
-                true,
-                false,
-                true
               ]
             }
           ],
@@ -6899,6 +6851,54 @@
                 0.5,
                 1.5,
                 -1.0
+              ]
+            }
+          ],
+          "corner_val": [
+            "CORNER",
+            {
+              "Float": [
+                2.0,
+                4.0,
+                6.0
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true
+              ]
+            }
+          ],
+          "point_val": [
+            "POINT",
+            {
+              "Int": [
+                1,
+                16777219,
+                9
+              ]
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": [
+                true,
+                false,
+                true
+              ]
+            }
+          ],
+          "face_mask": [
+            "FACE",
+            {
+              "Bool": [
+                false
               ]
             }
           ]
@@ -7402,33 +7402,6 @@
           ]
         ],
         "attributes": {
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                false,
-                false,
-                true
-              ]
-            }
-          ],
-          "new_field": [
-            "POINT",
-            {
-              "Int": [
-                16777223,
-                0,
-                16777223,
-                16777223,
-                0,
-                16777223,
-                0
-              ]
-            }
-          ],
           "edge_mask": [
             "EDGE",
             {
@@ -7439,56 +7412,6 @@
                 false,
                 true,
                 true
-              ]
-            }
-          ],
-          "corner_val": [
-            "CORNER",
-            {
-              "Float": [
-                2.0,
-                4.0,
-                6.0,
-                8.0,
-                10.0,
-                12.0
-              ]
-            }
-          ],
-          "point_val": [
-            "POINT",
-            {
-              "Int": [
-                1,
-                16777219,
-                -4,
-                9,
-                10,
-                12,
-                17
-              ]
-            }
-          ],
-          "face_mask": [
-            "FACE",
-            {
-              "Bool": [
-                false,
-                true
-              ]
-            }
-          ],
-          "point_mask": [
-            "POINT",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                true,
-                false,
-                true,
-                false
               ]
             }
           ],
@@ -7509,6 +7432,20 @@
               ]
             }
           ],
+          "new_field": [
+            "POINT",
+            {
+              "Int": [
+                16777223,
+                0,
+                16777223,
+                16777223,
+                0,
+                16777223,
+                0
+              ]
+            }
+          ],
           "edge_val": [
             "EDGE",
             {
@@ -7519,6 +7456,69 @@
                 -1.0,
                 4.0,
                 8.0
+              ]
+            }
+          ],
+          "corner_val": [
+            "CORNER",
+            {
+              "Float": [
+                2.0,
+                4.0,
+                6.0,
+                8.0,
+                10.0,
+                12.0
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                true
+              ]
+            }
+          ],
+          "point_val": [
+            "POINT",
+            {
+              "Int": [
+                1,
+                16777219,
+                -4,
+                9,
+                10,
+                12,
+                17
+              ]
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                true,
+                false,
+                true,
+                false
+              ]
+            }
+          ],
+          "face_mask": [
+            "FACE",
+            {
+              "Bool": [
+                false,
+                true
               ]
             }
           ]
@@ -8022,33 +8022,6 @@
           ]
         ],
         "attributes": {
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                false,
-                false,
-                true
-              ]
-            }
-          ],
-          "new_field": [
-            "POINT",
-            {
-              "Int": [
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0
-              ]
-            }
-          ],
           "edge_mask": [
             "EDGE",
             {
@@ -8059,56 +8032,6 @@
                 false,
                 true,
                 true
-              ]
-            }
-          ],
-          "corner_val": [
-            "CORNER",
-            {
-              "Float": [
-                2.0,
-                4.0,
-                6.0,
-                8.0,
-                10.0,
-                12.0
-              ]
-            }
-          ],
-          "point_val": [
-            "POINT",
-            {
-              "Int": [
-                1,
-                16777219,
-                -4,
-                9,
-                10,
-                12,
-                17
-              ]
-            }
-          ],
-          "face_mask": [
-            "FACE",
-            {
-              "Bool": [
-                false,
-                true
-              ]
-            }
-          ],
-          "point_mask": [
-            "POINT",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                true,
-                false,
-                true,
-                false
               ]
             }
           ],
@@ -8129,6 +8052,20 @@
               ]
             }
           ],
+          "new_field": [
+            "POINT",
+            {
+              "Int": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
           "edge_val": [
             "EDGE",
             {
@@ -8139,6 +8076,69 @@
                 -1.0,
                 4.0,
                 8.0
+              ]
+            }
+          ],
+          "corner_val": [
+            "CORNER",
+            {
+              "Float": [
+                2.0,
+                4.0,
+                6.0,
+                8.0,
+                10.0,
+                12.0
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                true
+              ]
+            }
+          ],
+          "point_val": [
+            "POINT",
+            {
+              "Int": [
+                1,
+                16777219,
+                -4,
+                9,
+                10,
+                12,
+                17
+              ]
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                true,
+                false,
+                true,
+                false
+              ]
+            }
+          ],
+          "face_mask": [
+            "FACE",
+            {
+              "Bool": [
+                false,
+                true
               ]
             }
           ]
@@ -8641,32 +8641,6 @@
           ]
         ],
         "attributes": {
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                false,
-                false,
-                true
-              ]
-            }
-          ],
-          "new_field": [
-            "EDGE",
-            {
-              "Bool": [
-                true,
-                false,
-                false,
-                false,
-                true,
-                true
-              ]
-            }
-          ],
           "edge_mask": [
             "EDGE",
             {
@@ -8677,56 +8651,6 @@
                 false,
                 true,
                 true
-              ]
-            }
-          ],
-          "corner_val": [
-            "CORNER",
-            {
-              "Float": [
-                2.0,
-                4.0,
-                6.0,
-                8.0,
-                10.0,
-                12.0
-              ]
-            }
-          ],
-          "point_val": [
-            "POINT",
-            {
-              "Int": [
-                1,
-                16777219,
-                -4,
-                9,
-                10,
-                12,
-                17
-              ]
-            }
-          ],
-          "face_mask": [
-            "FACE",
-            {
-              "Bool": [
-                false,
-                true
-              ]
-            }
-          ],
-          "point_mask": [
-            "POINT",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                true,
-                false,
-                true,
-                false
               ]
             }
           ],
@@ -8747,6 +8671,19 @@
               ]
             }
           ],
+          "new_field": [
+            "EDGE",
+            {
+              "Bool": [
+                true,
+                false,
+                false,
+                false,
+                true,
+                true
+              ]
+            }
+          ],
           "edge_val": [
             "EDGE",
             {
@@ -8757,6 +8694,69 @@
                 -1.0,
                 4.0,
                 8.0
+              ]
+            }
+          ],
+          "corner_val": [
+            "CORNER",
+            {
+              "Float": [
+                2.0,
+                4.0,
+                6.0,
+                8.0,
+                10.0,
+                12.0
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                true
+              ]
+            }
+          ],
+          "point_val": [
+            "POINT",
+            {
+              "Int": [
+                1,
+                16777219,
+                -4,
+                9,
+                10,
+                12,
+                17
+              ]
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                true,
+                false,
+                true,
+                false
+              ]
+            }
+          ],
+          "face_mask": [
+            "FACE",
+            {
+              "Bool": [
+                false,
+                true
               ]
             }
           ]
@@ -9259,32 +9259,6 @@
           ]
         ],
         "attributes": {
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                false,
-                false,
-                true
-              ]
-            }
-          ],
-          "new_field": [
-            "EDGE",
-            {
-              "Bool": [
-                false,
-                false,
-                false,
-                false,
-                false,
-                false
-              ]
-            }
-          ],
           "edge_mask": [
             "EDGE",
             {
@@ -9295,56 +9269,6 @@
                 false,
                 true,
                 true
-              ]
-            }
-          ],
-          "corner_val": [
-            "CORNER",
-            {
-              "Float": [
-                2.0,
-                4.0,
-                6.0,
-                8.0,
-                10.0,
-                12.0
-              ]
-            }
-          ],
-          "point_val": [
-            "POINT",
-            {
-              "Int": [
-                1,
-                16777219,
-                -4,
-                9,
-                10,
-                12,
-                17
-              ]
-            }
-          ],
-          "face_mask": [
-            "FACE",
-            {
-              "Bool": [
-                false,
-                true
-              ]
-            }
-          ],
-          "point_mask": [
-            "POINT",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                true,
-                false,
-                true,
-                false
               ]
             }
           ],
@@ -9365,6 +9289,19 @@
               ]
             }
           ],
+          "new_field": [
+            "EDGE",
+            {
+              "Bool": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            }
+          ],
           "edge_val": [
             "EDGE",
             {
@@ -9375,6 +9312,69 @@
                 -1.0,
                 4.0,
                 8.0
+              ]
+            }
+          ],
+          "corner_val": [
+            "CORNER",
+            {
+              "Float": [
+                2.0,
+                4.0,
+                6.0,
+                8.0,
+                10.0,
+                12.0
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                true
+              ]
+            }
+          ],
+          "point_val": [
+            "POINT",
+            {
+              "Int": [
+                1,
+                16777219,
+                -4,
+                9,
+                10,
+                12,
+                17
+              ]
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                true,
+                false,
+                true,
+                false
+              ]
+            }
+          ],
+          "face_mask": [
+            "FACE",
+            {
+              "Bool": [
+                false,
+                true
               ]
             }
           ]
@@ -9885,36 +9885,6 @@
           ]
         ],
         "attributes": {
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                false,
-                false,
-                true
-              ]
-            }
-          ],
-          "new_field": [
-            "FACE",
-            {
-              "Vec3": [
-                [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                [
-                  -2.25,
-                  3.0,
-                  0.75
-                ]
-              ]
-            }
-          ],
           "edge_mask": [
             "EDGE",
             {
@@ -9925,56 +9895,6 @@
                 false,
                 true,
                 true
-              ]
-            }
-          ],
-          "corner_val": [
-            "CORNER",
-            {
-              "Float": [
-                2.0,
-                4.0,
-                6.0,
-                8.0,
-                10.0,
-                12.0
-              ]
-            }
-          ],
-          "point_val": [
-            "POINT",
-            {
-              "Int": [
-                1,
-                16777219,
-                -4,
-                9,
-                10,
-                12,
-                17
-              ]
-            }
-          ],
-          "face_mask": [
-            "FACE",
-            {
-              "Bool": [
-                false,
-                true
-              ]
-            }
-          ],
-          "point_mask": [
-            "POINT",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                true,
-                false,
-                true,
-                false
               ]
             }
           ],
@@ -9995,6 +9915,23 @@
               ]
             }
           ],
+          "new_field": [
+            "FACE",
+            {
+              "Vec3": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  -2.25,
+                  3.0,
+                  0.75
+                ]
+              ]
+            }
+          ],
           "edge_val": [
             "EDGE",
             {
@@ -10005,6 +9942,69 @@
                 -1.0,
                 4.0,
                 8.0
+              ]
+            }
+          ],
+          "corner_val": [
+            "CORNER",
+            {
+              "Float": [
+                2.0,
+                4.0,
+                6.0,
+                8.0,
+                10.0,
+                12.0
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                true
+              ]
+            }
+          ],
+          "point_val": [
+            "POINT",
+            {
+              "Int": [
+                1,
+                16777219,
+                -4,
+                9,
+                10,
+                12,
+                17
+              ]
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                true,
+                false,
+                true,
+                false
+              ]
+            }
+          ],
+          "face_mask": [
+            "FACE",
+            {
+              "Bool": [
+                false,
+                true
               ]
             }
           ]
@@ -10515,36 +10515,6 @@
           ]
         ],
         "attributes": {
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                false,
-                false,
-                true
-              ]
-            }
-          ],
-          "new_field": [
-            "FACE",
-            {
-              "Vec3": [
-                [
-                  0.0,
-                  0.0,
-                  0.0
-                ],
-                [
-                  0.0,
-                  0.0,
-                  0.0
-                ]
-              ]
-            }
-          ],
           "edge_mask": [
             "EDGE",
             {
@@ -10555,56 +10525,6 @@
                 false,
                 true,
                 true
-              ]
-            }
-          ],
-          "corner_val": [
-            "CORNER",
-            {
-              "Float": [
-                2.0,
-                4.0,
-                6.0,
-                8.0,
-                10.0,
-                12.0
-              ]
-            }
-          ],
-          "point_val": [
-            "POINT",
-            {
-              "Int": [
-                1,
-                16777219,
-                -4,
-                9,
-                10,
-                12,
-                17
-              ]
-            }
-          ],
-          "face_mask": [
-            "FACE",
-            {
-              "Bool": [
-                false,
-                true
-              ]
-            }
-          ],
-          "point_mask": [
-            "POINT",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                true,
-                false,
-                true,
-                false
               ]
             }
           ],
@@ -10625,6 +10545,23 @@
               ]
             }
           ],
+          "new_field": [
+            "FACE",
+            {
+              "Vec3": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            }
+          ],
           "edge_val": [
             "EDGE",
             {
@@ -10635,6 +10572,69 @@
                 -1.0,
                 4.0,
                 8.0
+              ]
+            }
+          ],
+          "corner_val": [
+            "CORNER",
+            {
+              "Float": [
+                2.0,
+                4.0,
+                6.0,
+                8.0,
+                10.0,
+                12.0
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                true
+              ]
+            }
+          ],
+          "point_val": [
+            "POINT",
+            {
+              "Int": [
+                1,
+                16777219,
+                -4,
+                9,
+                10,
+                12,
+                17
+              ]
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                true,
+                false,
+                true,
+                false
+              ]
+            }
+          ],
+          "face_mask": [
+            "FACE",
+            {
+              "Bool": [
+                false,
+                true
               ]
             }
           ]
@@ -11137,32 +11137,6 @@
           ]
         ],
         "attributes": {
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                false,
-                false,
-                true
-              ]
-            }
-          ],
-          "new_field": [
-            "CORNER",
-            {
-              "Float": [
-                0.875,
-                0.0,
-                0.875,
-                0.0,
-                0.0,
-                0.875
-              ]
-            }
-          ],
           "edge_mask": [
             "EDGE",
             {
@@ -11173,56 +11147,6 @@
                 false,
                 true,
                 true
-              ]
-            }
-          ],
-          "corner_val": [
-            "CORNER",
-            {
-              "Float": [
-                2.0,
-                4.0,
-                6.0,
-                8.0,
-                10.0,
-                12.0
-              ]
-            }
-          ],
-          "point_val": [
-            "POINT",
-            {
-              "Int": [
-                1,
-                16777219,
-                -4,
-                9,
-                10,
-                12,
-                17
-              ]
-            }
-          ],
-          "face_mask": [
-            "FACE",
-            {
-              "Bool": [
-                false,
-                true
-              ]
-            }
-          ],
-          "point_mask": [
-            "POINT",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                true,
-                false,
-                true,
-                false
               ]
             }
           ],
@@ -11243,6 +11167,19 @@
               ]
             }
           ],
+          "new_field": [
+            "CORNER",
+            {
+              "Float": [
+                0.875,
+                0.0,
+                0.875,
+                0.0,
+                0.0,
+                0.875
+              ]
+            }
+          ],
           "edge_val": [
             "EDGE",
             {
@@ -11253,6 +11190,69 @@
                 -1.0,
                 4.0,
                 8.0
+              ]
+            }
+          ],
+          "corner_val": [
+            "CORNER",
+            {
+              "Float": [
+                2.0,
+                4.0,
+                6.0,
+                8.0,
+                10.0,
+                12.0
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                true
+              ]
+            }
+          ],
+          "point_val": [
+            "POINT",
+            {
+              "Int": [
+                1,
+                16777219,
+                -4,
+                9,
+                10,
+                12,
+                17
+              ]
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                true,
+                false,
+                true,
+                false
+              ]
+            }
+          ],
+          "face_mask": [
+            "FACE",
+            {
+              "Bool": [
+                false,
+                true
               ]
             }
           ]
@@ -11755,32 +11755,6 @@
           ]
         ],
         "attributes": {
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                false,
-                false,
-                true
-              ]
-            }
-          ],
-          "new_field": [
-            "CORNER",
-            {
-              "Float": [
-                0.0,
-                0.0,
-                0.0,
-                0.0,
-                0.0,
-                0.0
-              ]
-            }
-          ],
           "edge_mask": [
             "EDGE",
             {
@@ -11791,56 +11765,6 @@
                 false,
                 true,
                 true
-              ]
-            }
-          ],
-          "corner_val": [
-            "CORNER",
-            {
-              "Float": [
-                2.0,
-                4.0,
-                6.0,
-                8.0,
-                10.0,
-                12.0
-              ]
-            }
-          ],
-          "point_val": [
-            "POINT",
-            {
-              "Int": [
-                1,
-                16777219,
-                -4,
-                9,
-                10,
-                12,
-                17
-              ]
-            }
-          ],
-          "face_mask": [
-            "FACE",
-            {
-              "Bool": [
-                false,
-                true
-              ]
-            }
-          ],
-          "point_mask": [
-            "POINT",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                true,
-                false,
-                true,
-                false
               ]
             }
           ],
@@ -11861,6 +11785,19 @@
               ]
             }
           ],
+          "new_field": [
+            "CORNER",
+            {
+              "Float": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
           "edge_val": [
             "EDGE",
             {
@@ -11871,6 +11808,69 @@
                 -1.0,
                 4.0,
                 8.0
+              ]
+            }
+          ],
+          "corner_val": [
+            "CORNER",
+            {
+              "Float": [
+                2.0,
+                4.0,
+                6.0,
+                8.0,
+                10.0,
+                12.0
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                true
+              ]
+            }
+          ],
+          "point_val": [
+            "POINT",
+            {
+              "Int": [
+                1,
+                16777219,
+                -4,
+                9,
+                10,
+                12,
+                17
+              ]
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                true,
+                false,
+                true,
+                false
+              ]
+            }
+          ],
+          "face_mask": [
+            "FACE",
+            {
+              "Bool": [
+                false,
+                true
               ]
             }
           ]
@@ -12360,19 +12360,6 @@
           ]
         ],
         "attributes": {
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                false,
-                false,
-                true
-              ]
-            }
-          ],
           "edge_mask": [
             "EDGE",
             {
@@ -12383,56 +12370,6 @@
                 false,
                 true,
                 true
-              ]
-            }
-          ],
-          "corner_val": [
-            "CORNER",
-            {
-              "Float": [
-                19.5,
-                4.0,
-                19.5,
-                8.0,
-                10.0,
-                19.5
-              ]
-            }
-          ],
-          "point_val": [
-            "POINT",
-            {
-              "Int": [
-                1,
-                16777219,
-                -4,
-                9,
-                10,
-                12,
-                17
-              ]
-            }
-          ],
-          "face_mask": [
-            "FACE",
-            {
-              "Bool": [
-                false,
-                true
-              ]
-            }
-          ],
-          "point_mask": [
-            "POINT",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                true,
-                false,
-                true,
-                false
               ]
             }
           ],
@@ -12463,6 +12400,69 @@
                 -1.0,
                 4.0,
                 8.0
+              ]
+            }
+          ],
+          "corner_val": [
+            "CORNER",
+            {
+              "Float": [
+                19.5,
+                4.0,
+                19.5,
+                8.0,
+                10.0,
+                19.5
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                true
+              ]
+            }
+          ],
+          "point_val": [
+            "POINT",
+            {
+              "Int": [
+                1,
+                16777219,
+                -4,
+                9,
+                10,
+                12,
+                17
+              ]
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                true,
+                false,
+                true,
+                false
+              ]
+            }
+          ],
+          "face_mask": [
+            "FACE",
+            {
+              "Bool": [
+                false,
+                true
               ]
             }
           ]
@@ -12989,19 +12989,6 @@
           ]
         ],
         "attributes": {
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                false,
-                false,
-                true
-              ]
-            }
-          ],
           "edge_mask": [
             "EDGE",
             {
@@ -13015,6 +13002,36 @@
               ]
             }
           ],
+          "face_val": [
+            "FACE",
+            {
+              "Vec3": [
+                [
+                  1.0,
+                  2.0,
+                  3.0
+                ],
+                [
+                  0.25,
+                  0.5,
+                  1.0
+                ]
+              ]
+            }
+          ],
+          "edge_val": [
+            "EDGE",
+            {
+              "Float": [
+                0.5,
+                2.0,
+                1.5,
+                -1.0,
+                4.0,
+                8.0
+              ]
+            }
+          ],
           "corner_val": [
             "CORNER",
             {
@@ -13025,6 +13042,56 @@
                 8.0,
                 10.0,
                 12.0
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                true
+              ]
+            }
+          ],
+          "point_val": [
+            "POINT",
+            {
+              "Int": [
+                1,
+                16777219,
+                -4,
+                9,
+                10,
+                12,
+                17
+              ]
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                true,
+                false,
+                true,
+                false
+              ]
+            }
+          ],
+          "face_mask": [
+            "FACE",
+            {
+              "Bool": [
+                false,
+                true
               ]
             }
           ],
@@ -13062,73 +13129,6 @@
                   0.5,
                   1.0
                 ]
-              ]
-            }
-          ],
-          "point_val": [
-            "POINT",
-            {
-              "Int": [
-                1,
-                16777219,
-                -4,
-                9,
-                10,
-                12,
-                17
-              ]
-            }
-          ],
-          "face_mask": [
-            "FACE",
-            {
-              "Bool": [
-                false,
-                true
-              ]
-            }
-          ],
-          "point_mask": [
-            "POINT",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                true,
-                false,
-                true,
-                false
-              ]
-            }
-          ],
-          "face_val": [
-            "FACE",
-            {
-              "Vec3": [
-                [
-                  1.0,
-                  2.0,
-                  3.0
-                ],
-                [
-                  0.25,
-                  0.5,
-                  1.0
-                ]
-              ]
-            }
-          ],
-          "edge_val": [
-            "EDGE",
-            {
-              "Float": [
-                0.5,
-                2.0,
-                1.5,
-                -1.0,
-                4.0,
-                8.0
               ]
             }
           ]
@@ -14356,21 +14356,6 @@
         "edges": [],
         "faces": [],
         "attributes": {
-          "duplicate_index": [
-            "POINT",
-            {
-              "Int": [
-                0,
-                1,
-                0,
-                1,
-                0,
-                1,
-                0,
-                1
-              ]
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -14398,6 +14383,21 @@
                 true,
                 true,
                 true
+              ]
+            }
+          ],
+          "duplicate_index": [
+            "POINT",
+            {
+              "Int": [
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1
               ]
             }
           ]
@@ -14652,12 +14652,6 @@
         "edges": [],
         "faces": [],
         "attributes": {
-          "duplicate_index": [
-            "POINT",
-            {
-              "Int": []
-            }
-          ],
           "point_val": [
             "POINT",
             {
@@ -14668,6 +14662,12 @@
             "POINT",
             {
               "Bool": []
+            }
+          ],
+          "duplicate_index": [
+            "POINT",
+            {
+              "Int": []
             }
           ]
         }
@@ -15152,19 +15152,6 @@
         ],
         "faces": [],
         "attributes": {
-          "duplicate_index": [
-            "EDGE",
-            {
-              "Int": [
-                0,
-                1,
-                0,
-                1,
-                0,
-                1
-              ]
-            }
-          ],
           "edge_mask": [
             "EDGE",
             {
@@ -15175,6 +15162,19 @@
                 true,
                 true,
                 true
+              ]
+            }
+          ],
+          "edge_val": [
+            "EDGE",
+            {
+              "Float": [
+                0.5,
+                0.5,
+                4.0,
+                4.0,
+                8.0,
+                8.0
               ]
             }
           ],
@@ -15216,16 +15216,16 @@
               ]
             }
           ],
-          "edge_val": [
+          "duplicate_index": [
             "EDGE",
             {
-              "Float": [
-                0.5,
-                0.5,
-                4.0,
-                4.0,
-                8.0,
-                8.0
+              "Int": [
+                0,
+                1,
+                0,
+                1,
+                0,
+                1
               ]
             }
           ]
@@ -15492,16 +15492,16 @@
         "edges": [],
         "faces": [],
         "attributes": {
-          "duplicate_index": [
-            "EDGE",
-            {
-              "Int": []
-            }
-          ],
           "edge_mask": [
             "EDGE",
             {
               "Bool": []
+            }
+          ],
+          "edge_val": [
+            "EDGE",
+            {
+              "Float": []
             }
           ],
           "point_val": [
@@ -15516,10 +15516,10 @@
               "Bool": []
             }
           ],
-          "edge_val": [
+          "duplicate_index": [
             "EDGE",
             {
-              "Float": []
+              "Int": []
             }
           ]
         }
@@ -16002,28 +16002,6 @@
           ]
         ],
         "attributes": {
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                false,
-                false,
-                true,
-                false,
-                false,
-                true
-              ]
-            }
-          ],
-          "duplicate_index": [
-            "FACE",
-            {
-              "Int": [
-                0,
-                1
-              ]
-            }
-          ],
           "edge_mask": [
             "EDGE",
             {
@@ -16033,54 +16011,6 @@
                 true,
                 false,
                 false,
-                true
-              ]
-            }
-          ],
-          "corner_val": [
-            "CORNER",
-            {
-              "Float": [
-                8.0,
-                10.0,
-                12.0,
-                8.0,
-                10.0,
-                12.0
-              ]
-            }
-          ],
-          "point_val": [
-            "POINT",
-            {
-              "Int": [
-                1,
-                9,
-                -4,
-                1,
-                9,
-                -4
-              ]
-            }
-          ],
-          "face_mask": [
-            "FACE",
-            {
-              "Bool": [
-                true,
-                true
-              ]
-            }
-          ],
-          "point_mask": [
-            "POINT",
-            {
-              "Bool": [
-                true,
-                true,
-                true,
-                true,
-                true,
                 true
               ]
             }
@@ -16112,6 +16042,76 @@
                 1.5,
                 2.0,
                 4.0
+              ]
+            }
+          ],
+          "corner_val": [
+            "CORNER",
+            {
+              "Float": [
+                8.0,
+                10.0,
+                12.0,
+                8.0,
+                10.0,
+                12.0
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                false,
+                false,
+                true,
+                false,
+                false,
+                true
+              ]
+            }
+          ],
+          "point_val": [
+            "POINT",
+            {
+              "Int": [
+                1,
+                9,
+                -4,
+                1,
+                9,
+                -4
+              ]
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ]
+            }
+          ],
+          "duplicate_index": [
+            "FACE",
+            {
+              "Int": [
+                0,
+                1
+              ]
+            }
+          ],
+          "face_mask": [
+            "FACE",
+            {
+              "Bool": [
+                true,
+                true
               ]
             }
           ]
@@ -16402,44 +16402,8 @@
         "edges": [],
         "faces": [],
         "attributes": {
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": []
-            }
-          ],
-          "duplicate_index": [
-            "FACE",
-            {
-              "Int": []
-            }
-          ],
           "edge_mask": [
             "EDGE",
-            {
-              "Bool": []
-            }
-          ],
-          "corner_val": [
-            "CORNER",
-            {
-              "Float": []
-            }
-          ],
-          "point_val": [
-            "POINT",
-            {
-              "Int": []
-            }
-          ],
-          "face_mask": [
-            "FACE",
-            {
-              "Bool": []
-            }
-          ],
-          "point_mask": [
-            "POINT",
             {
               "Bool": []
             }
@@ -16454,6 +16418,42 @@
             "EDGE",
             {
               "Float": []
+            }
+          ],
+          "corner_val": [
+            "CORNER",
+            {
+              "Float": []
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": []
+            }
+          ],
+          "point_val": [
+            "POINT",
+            {
+              "Int": []
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": []
+            }
+          ],
+          "duplicate_index": [
+            "FACE",
+            {
+              "Int": []
+            }
+          ],
+          "face_mask": [
+            "FACE",
+            {
+              "Bool": []
             }
           ]
         }
@@ -16930,19 +16930,6 @@
           ]
         ],
         "attributes": {
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                false,
-                false,
-                true
-              ]
-            }
-          ],
           "edge_mask": [
             "EDGE",
             {
@@ -16953,56 +16940,6 @@
                 false,
                 true,
                 true
-              ]
-            }
-          ],
-          "corner_val": [
-            "CORNER",
-            {
-              "Float": [
-                2.0,
-                4.0,
-                6.0,
-                8.0,
-                10.0,
-                12.0
-              ]
-            }
-          ],
-          "point_val": [
-            "POINT",
-            {
-              "Int": [
-                1,
-                16777219,
-                -4,
-                9,
-                10,
-                12,
-                17
-              ]
-            }
-          ],
-          "face_mask": [
-            "FACE",
-            {
-              "Bool": [
-                false,
-                true
-              ]
-            }
-          ],
-          "point_mask": [
-            "POINT",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                true,
-                false,
-                true,
-                false
               ]
             }
           ],
@@ -17033,6 +16970,69 @@
                 -1.0,
                 4.0,
                 8.0
+              ]
+            }
+          ],
+          "corner_val": [
+            "CORNER",
+            {
+              "Float": [
+                2.0,
+                4.0,
+                6.0,
+                8.0,
+                10.0,
+                12.0
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                true
+              ]
+            }
+          ],
+          "point_val": [
+            "POINT",
+            {
+              "Int": [
+                1,
+                16777219,
+                -4,
+                9,
+                10,
+                12,
+                17
+              ]
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                true,
+                false,
+                true,
+                false
+              ]
+            }
+          ],
+          "face_mask": [
+            "FACE",
+            {
+              "Bool": [
+                false,
+                true
               ]
             }
           ]
@@ -17544,19 +17544,6 @@
           ]
         ],
         "attributes": {
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                false,
-                false,
-                true
-              ]
-            }
-          ],
           "edge_mask": [
             "EDGE",
             {
@@ -17568,60 +17555,6 @@
                 true,
                 true,
                 false
-              ]
-            }
-          ],
-          "corner_val": [
-            "CORNER",
-            {
-              "Float": [
-                2.0,
-                4.0,
-                6.0,
-                8.0,
-                10.0,
-                12.0
-              ]
-            }
-          ],
-          "point_val": [
-            "POINT",
-            {
-              "Int": [
-                1,
-                16777219,
-                -4,
-                9,
-                10,
-                12,
-                17,
-                1,
-                9
-              ]
-            }
-          ],
-          "face_mask": [
-            "FACE",
-            {
-              "Bool": [
-                false,
-                true
-              ]
-            }
-          ],
-          "point_mask": [
-            "POINT",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                true,
-                false,
-                true,
-                false,
-                true,
-                true
               ]
             }
           ],
@@ -17653,6 +17586,73 @@
                 4.0,
                 8.0,
                 1.5
+              ]
+            }
+          ],
+          "corner_val": [
+            "CORNER",
+            {
+              "Float": [
+                2.0,
+                4.0,
+                6.0,
+                8.0,
+                10.0,
+                12.0
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                true
+              ]
+            }
+          ],
+          "point_val": [
+            "POINT",
+            {
+              "Int": [
+                1,
+                16777219,
+                -4,
+                9,
+                10,
+                12,
+                17,
+                1,
+                9
+              ]
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                true,
+                false,
+                true,
+                false,
+                true,
+                true
+              ]
+            }
+          ],
+          "face_mask": [
+            "FACE",
+            {
+              "Bool": [
+                false,
+                true
               ]
             }
           ]
@@ -18130,19 +18130,6 @@
           ]
         ],
         "attributes": {
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                false,
-                false,
-                true
-              ]
-            }
-          ],
           "edge_mask": [
             "EDGE",
             {
@@ -18153,56 +18140,6 @@
                 false,
                 true,
                 true
-              ]
-            }
-          ],
-          "corner_val": [
-            "CORNER",
-            {
-              "Float": [
-                2.0,
-                4.0,
-                6.0,
-                8.0,
-                10.0,
-                12.0
-              ]
-            }
-          ],
-          "point_val": [
-            "POINT",
-            {
-              "Int": [
-                1,
-                16777219,
-                -4,
-                9,
-                10,
-                12,
-                17
-              ]
-            }
-          ],
-          "face_mask": [
-            "FACE",
-            {
-              "Bool": [
-                false,
-                true
-              ]
-            }
-          ],
-          "point_mask": [
-            "POINT",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                true,
-                false,
-                true,
-                false
               ]
             }
           ],
@@ -18233,6 +18170,69 @@
                 -1.0,
                 4.0,
                 8.0
+              ]
+            }
+          ],
+          "corner_val": [
+            "CORNER",
+            {
+              "Float": [
+                2.0,
+                4.0,
+                6.0,
+                8.0,
+                10.0,
+                12.0
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                true
+              ]
+            }
+          ],
+          "point_val": [
+            "POINT",
+            {
+              "Int": [
+                1,
+                16777219,
+                -4,
+                9,
+                10,
+                12,
+                17
+              ]
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                true,
+                false,
+                true,
+                false
+              ]
+            }
+          ],
+          "face_mask": [
+            "FACE",
+            {
+              "Bool": [
+                false,
+                true
               ]
             }
           ]
@@ -19087,25 +19087,6 @@
           ]
         ],
         "attributes": {
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                false,
-                false,
-                true,
-                true,
-                false,
-                true,
-                false,
-                false,
-                true
-              ]
-            }
-          ],
           "edge_mask": [
             "EDGE",
             {
@@ -19122,78 +19103,6 @@
                 false,
                 true,
                 true
-              ]
-            }
-          ],
-          "corner_val": [
-            "CORNER",
-            {
-              "Float": [
-                2.0,
-                4.0,
-                6.0,
-                8.0,
-                10.0,
-                12.0,
-                2.0,
-                4.0,
-                6.0,
-                8.0,
-                10.0,
-                12.0
-              ]
-            }
-          ],
-          "point_val": [
-            "POINT",
-            {
-              "Int": [
-                1,
-                16777219,
-                -4,
-                9,
-                10,
-                12,
-                17,
-                1,
-                16777219,
-                -4,
-                9,
-                10,
-                12,
-                17
-              ]
-            }
-          ],
-          "face_mask": [
-            "FACE",
-            {
-              "Bool": [
-                false,
-                true,
-                false,
-                true
-              ]
-            }
-          ],
-          "point_mask": [
-            "POINT",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                true,
-                false,
-                true,
-                false,
-                true,
-                false,
-                true,
-                true,
-                false,
-                true,
-                false
               ]
             }
           ],
@@ -19240,6 +19149,97 @@
                 -1.0,
                 4.0,
                 8.0
+              ]
+            }
+          ],
+          "corner_val": [
+            "CORNER",
+            {
+              "Float": [
+                2.0,
+                4.0,
+                6.0,
+                8.0,
+                10.0,
+                12.0,
+                2.0,
+                4.0,
+                6.0,
+                8.0,
+                10.0,
+                12.0
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                true,
+                true,
+                false,
+                true,
+                false,
+                false,
+                true
+              ]
+            }
+          ],
+          "point_val": [
+            "POINT",
+            {
+              "Int": [
+                1,
+                16777219,
+                -4,
+                9,
+                10,
+                12,
+                17,
+                1,
+                16777219,
+                -4,
+                9,
+                10,
+                12,
+                17
+              ]
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                true,
+                false,
+                true,
+                false,
+                true,
+                false,
+                true,
+                true,
+                false,
+                true,
+                false
+              ]
+            }
+          ],
+          "face_mask": [
+            "FACE",
+            {
+              "Bool": [
+                false,
+                true,
+                false,
+                true
               ]
             }
           ]
@@ -20038,25 +20038,6 @@
           ]
         ],
         "attributes": {
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                false,
-                false,
-                true,
-                false,
-                false,
-                false,
-                false,
-                false,
-                false
-              ]
-            }
-          ],
           "edge_mask": [
             "EDGE",
             {
@@ -20072,78 +20053,6 @@
                 false,
                 false,
                 false,
-                false
-              ]
-            }
-          ],
-          "corner_val": [
-            "CORNER",
-            {
-              "Float": [
-                2.0,
-                4.0,
-                6.0,
-                8.0,
-                10.0,
-                12.0,
-                0.0,
-                0.0,
-                0.0,
-                0.0,
-                0.0,
-                0.0
-              ]
-            }
-          ],
-          "point_val": [
-            "POINT",
-            {
-              "Int": [
-                1,
-                16777219,
-                -4,
-                9,
-                10,
-                12,
-                17,
-                1,
-                16777219,
-                -4,
-                9,
-                10,
-                12,
-                17
-              ]
-            }
-          ],
-          "face_mask": [
-            "FACE",
-            {
-              "Bool": [
-                false,
-                true,
-                false,
-                true
-              ]
-            }
-          ],
-          "point_mask": [
-            "POINT",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                true,
-                false,
-                true,
-                false,
-                true,
-                false,
-                true,
-                true,
-                false,
-                true,
                 false
               ]
             }
@@ -20191,6 +20100,97 @@
                 0.0,
                 0.0,
                 0.0
+              ]
+            }
+          ],
+          "corner_val": [
+            "CORNER",
+            {
+              "Float": [
+                2.0,
+                4.0,
+                6.0,
+                8.0,
+                10.0,
+                12.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            }
+          ],
+          "point_val": [
+            "POINT",
+            {
+              "Int": [
+                1,
+                16777219,
+                -4,
+                9,
+                10,
+                12,
+                17,
+                1,
+                16777219,
+                -4,
+                9,
+                10,
+                12,
+                17
+              ]
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                true,
+                false,
+                true,
+                false,
+                true,
+                false,
+                true,
+                true,
+                false,
+                true,
+                false
+              ]
+            }
+          ],
+          "face_mask": [
+            "FACE",
+            {
+              "Bool": [
+                false,
+                true,
+                false,
+                true
               ]
             }
           ]
@@ -21092,25 +21092,6 @@
           ]
         ],
         "attributes": {
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                false,
-                false,
-                true,
-                true,
-                false,
-                true,
-                false,
-                false,
-                true
-              ]
-            }
-          ],
           "edge_mask": [
             "EDGE",
             {
@@ -21127,78 +21108,6 @@
                 false,
                 true,
                 true
-              ]
-            }
-          ],
-          "corner_val": [
-            "CORNER",
-            {
-              "Float": [
-                2.0,
-                4.0,
-                6.0,
-                8.0,
-                10.0,
-                12.0,
-                2.0,
-                4.0,
-                6.0,
-                8.0,
-                10.0,
-                12.0
-              ]
-            }
-          ],
-          "point_val": [
-            "POINT",
-            {
-              "Int": [
-                1,
-                16777219,
-                -4,
-                9,
-                10,
-                12,
-                17,
-                1,
-                16777219,
-                -4,
-                9,
-                10,
-                12,
-                17
-              ]
-            }
-          ],
-          "face_mask": [
-            "FACE",
-            {
-              "Bool": [
-                false,
-                true,
-                false,
-                true
-              ]
-            }
-          ],
-          "point_mask": [
-            "POINT",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                true,
-                false,
-                true,
-                false,
-                true,
-                false,
-                true,
-                true,
-                false,
-                true,
-                false
               ]
             }
           ],
@@ -21295,6 +21204,97 @@
                 -1.0,
                 4.0,
                 8.0
+              ]
+            }
+          ],
+          "corner_val": [
+            "CORNER",
+            {
+              "Float": [
+                2.0,
+                4.0,
+                6.0,
+                8.0,
+                10.0,
+                12.0,
+                2.0,
+                4.0,
+                6.0,
+                8.0,
+                10.0,
+                12.0
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                true,
+                true,
+                false,
+                true,
+                false,
+                false,
+                true
+              ]
+            }
+          ],
+          "point_val": [
+            "POINT",
+            {
+              "Int": [
+                1,
+                16777219,
+                -4,
+                9,
+                10,
+                12,
+                17,
+                1,
+                16777219,
+                -4,
+                9,
+                10,
+                12,
+                17
+              ]
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                true,
+                false,
+                true,
+                false,
+                true,
+                false,
+                true,
+                true,
+                false,
+                true,
+                false
+              ]
+            }
+          ],
+          "face_mask": [
+            "FACE",
+            {
+              "Bool": [
+                false,
+                true,
+                false,
+                true
               ]
             }
           ]
@@ -21963,16 +21963,6 @@
           ]
         ],
         "attributes": {
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true
-              ]
-            }
-          ],
           "edge_mask": [
             "EDGE",
             {
@@ -21983,52 +21973,6 @@
                 false,
                 true,
                 true
-              ]
-            }
-          ],
-          "corner_val": [
-            "CORNER",
-            {
-              "Float": [
-                2.0,
-                4.0,
-                6.0
-              ]
-            }
-          ],
-          "point_val": [
-            "POINT",
-            {
-              "Int": [
-                1,
-                16777219,
-                -4,
-                9,
-                10,
-                12,
-                17
-              ]
-            }
-          ],
-          "face_mask": [
-            "FACE",
-            {
-              "Bool": [
-                false
-              ]
-            }
-          ],
-          "point_mask": [
-            "POINT",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                true,
-                false,
-                true,
-                false
               ]
             }
           ],
@@ -22068,6 +22012,62 @@
                 16777223,
                 16777223,
                 16777223
+              ]
+            }
+          ],
+          "corner_val": [
+            "CORNER",
+            {
+              "Float": [
+                2.0,
+                4.0,
+                6.0
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true
+              ]
+            }
+          ],
+          "point_val": [
+            "POINT",
+            {
+              "Int": [
+                1,
+                16777219,
+                -4,
+                9,
+                10,
+                12,
+                17
+              ]
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                true,
+                false,
+                true,
+                false
+              ]
+            }
+          ],
+          "face_mask": [
+            "FACE",
+            {
+              "Bool": [
+                false
               ]
             }
           ]
@@ -22737,16 +22737,6 @@
           ]
         ],
         "attributes": {
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true
-              ]
-            }
-          ],
           "edge_mask": [
             "EDGE",
             {
@@ -22757,52 +22747,6 @@
                 false,
                 true,
                 true
-              ]
-            }
-          ],
-          "corner_val": [
-            "CORNER",
-            {
-              "Float": [
-                2.0,
-                4.0,
-                6.0
-              ]
-            }
-          ],
-          "point_val": [
-            "POINT",
-            {
-              "Int": [
-                1,
-                16777219,
-                -4,
-                9,
-                10,
-                12,
-                17
-              ]
-            }
-          ],
-          "face_mask": [
-            "FACE",
-            {
-              "Bool": [
-                false
-              ]
-            }
-          ],
-          "point_mask": [
-            "POINT",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                true,
-                false,
-                true,
-                false
               ]
             }
           ],
@@ -22842,6 +22786,62 @@
                 16777224,
                 16777224,
                 16777224
+              ]
+            }
+          ],
+          "corner_val": [
+            "CORNER",
+            {
+              "Float": [
+                2.0,
+                4.0,
+                6.0
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true
+              ]
+            }
+          ],
+          "point_val": [
+            "POINT",
+            {
+              "Int": [
+                1,
+                16777219,
+                -4,
+                9,
+                10,
+                12,
+                17
+              ]
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                true,
+                false,
+                true,
+                false
+              ]
+            }
+          ],
+          "face_mask": [
+            "FACE",
+            {
+              "Bool": [
+                false
               ]
             }
           ]
@@ -23417,19 +23417,6 @@
           ]
         ],
         "attributes": {
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                false,
-                false,
-                true
-              ]
-            }
-          ],
           "edge_mask": [
             "EDGE",
             {
@@ -23440,56 +23427,6 @@
                 false,
                 true,
                 true
-              ]
-            }
-          ],
-          "corner_val": [
-            "CORNER",
-            {
-              "Float": [
-                2.0,
-                4.0,
-                6.0,
-                8.0,
-                10.0,
-                12.0
-              ]
-            }
-          ],
-          "point_val": [
-            "POINT",
-            {
-              "Int": [
-                1,
-                16777219,
-                -4,
-                9,
-                10,
-                12,
-                17
-              ]
-            }
-          ],
-          "face_mask": [
-            "FACE",
-            {
-              "Bool": [
-                false,
-                true
-              ]
-            }
-          ],
-          "point_mask": [
-            "POINT",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                true,
-                false,
-                true,
-                false
               ]
             }
           ],
@@ -23520,6 +23457,69 @@
                 -1.0,
                 4.0,
                 8.0
+              ]
+            }
+          ],
+          "corner_val": [
+            "CORNER",
+            {
+              "Float": [
+                2.0,
+                4.0,
+                6.0,
+                8.0,
+                10.0,
+                12.0
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                true
+              ]
+            }
+          ],
+          "point_val": [
+            "POINT",
+            {
+              "Int": [
+                1,
+                16777219,
+                -4,
+                9,
+                10,
+                12,
+                17
+              ]
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                true,
+                false,
+                true,
+                false
+              ]
+            }
+          ],
+          "face_mask": [
+            "FACE",
+            {
+              "Bool": [
+                false,
+                true
               ]
             }
           ]
@@ -24095,19 +24095,6 @@
           ]
         ],
         "attributes": {
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                false,
-                false,
-                true
-              ]
-            }
-          ],
           "edge_mask": [
             "EDGE",
             {
@@ -24118,56 +24105,6 @@
                 false,
                 true,
                 true
-              ]
-            }
-          ],
-          "corner_val": [
-            "CORNER",
-            {
-              "Float": [
-                2.0,
-                4.0,
-                6.0,
-                8.0,
-                10.0,
-                12.0
-              ]
-            }
-          ],
-          "point_val": [
-            "POINT",
-            {
-              "Int": [
-                1,
-                16777219,
-                -4,
-                9,
-                10,
-                12,
-                17
-              ]
-            }
-          ],
-          "face_mask": [
-            "FACE",
-            {
-              "Bool": [
-                false,
-                true
-              ]
-            }
-          ],
-          "point_mask": [
-            "POINT",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                true,
-                false,
-                true,
-                false
               ]
             }
           ],
@@ -24198,6 +24135,69 @@
                 -1.0,
                 4.0,
                 8.0
+              ]
+            }
+          ],
+          "corner_val": [
+            "CORNER",
+            {
+              "Float": [
+                2.0,
+                4.0,
+                6.0,
+                8.0,
+                10.0,
+                12.0
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                true
+              ]
+            }
+          ],
+          "point_val": [
+            "POINT",
+            {
+              "Int": [
+                1,
+                16777219,
+                -4,
+                9,
+                10,
+                12,
+                17
+              ]
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                true,
+                false,
+                true,
+                false
+              ]
+            }
+          ],
+          "face_mask": [
+            "FACE",
+            {
+              "Bool": [
+                false,
+                true
               ]
             }
           ]
@@ -24773,19 +24773,6 @@
           ]
         ],
         "attributes": {
-          "corner_mask": [
-            "CORNER",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                false,
-                false,
-                true
-              ]
-            }
-          ],
           "edge_mask": [
             "EDGE",
             {
@@ -24796,56 +24783,6 @@
                 false,
                 true,
                 true
-              ]
-            }
-          ],
-          "corner_val": [
-            "CORNER",
-            {
-              "Float": [
-                2.0,
-                4.0,
-                6.0,
-                8.0,
-                10.0,
-                12.0
-              ]
-            }
-          ],
-          "point_val": [
-            "POINT",
-            {
-              "Int": [
-                1,
-                16777219,
-                -4,
-                9,
-                10,
-                12,
-                17
-              ]
-            }
-          ],
-          "face_mask": [
-            "FACE",
-            {
-              "Bool": [
-                false,
-                true
-              ]
-            }
-          ],
-          "point_mask": [
-            "POINT",
-            {
-              "Bool": [
-                true,
-                false,
-                true,
-                true,
-                false,
-                true,
-                false
               ]
             }
           ],
@@ -24876,6 +24813,69 @@
                 -1.0,
                 4.0,
                 8.0
+              ]
+            }
+          ],
+          "corner_val": [
+            "CORNER",
+            {
+              "Float": [
+                2.0,
+                4.0,
+                6.0,
+                8.0,
+                10.0,
+                12.0
+              ]
+            }
+          ],
+          "corner_mask": [
+            "CORNER",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                false,
+                false,
+                true
+              ]
+            }
+          ],
+          "point_val": [
+            "POINT",
+            {
+              "Int": [
+                1,
+                16777219,
+                -4,
+                9,
+                10,
+                12,
+                17
+              ]
+            }
+          ],
+          "point_mask": [
+            "POINT",
+            {
+              "Bool": [
+                true,
+                false,
+                true,
+                true,
+                false,
+                true,
+                false
+              ]
+            }
+          ],
+          "face_mask": [
+            "FACE",
+            {
+              "Bool": [
+                false,
+                true
               ]
             }
           ]
@@ -25187,17 +25187,6 @@
         "edges": [],
         "faces": [],
         "attributes": {
-          "point_val": [
-            "POINT",
-            {
-              "Int": [
-                1,
-                -4,
-                9,
-                12
-              ]
-            }
-          ],
           "point_mask": [
             "POINT",
             {
@@ -25206,6 +25195,17 @@
                 true,
                 true,
                 true
+              ]
+            }
+          ],
+          "point_val": [
+            "POINT",
+            {
+              "Int": [
+                1,
+                -4,
+                9,
+                12
               ]
             }
           ]
@@ -25563,6 +25563,16 @@
         ],
         "faces": [],
         "attributes": {
+          "edge_mask": [
+            "EDGE",
+            {
+              "Bool": [
+                true,
+                true,
+                true
+              ]
+            }
+          ],
           "point_val": [
             "POINT",
             {
@@ -25573,16 +25583,6 @@
                 9,
                 10,
                 12
-              ]
-            }
-          ],
-          "edge_mask": [
-            "EDGE",
-            {
-              "Bool": [
-                true,
-                true,
-                true
               ]
             }
           ]

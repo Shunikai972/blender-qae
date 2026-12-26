@@ -1003,7 +1003,7 @@
             "status": "FINISHED"
           }
         },
-        "seconds": 0.0017164,
+        "seconds": 0.0011613,
         "undo": true
       },
       "limits": "Explicit selected mesh and incident rails/seed/plane; no mouse/viewport, proportional vertex slide [0,1] only"
@@ -2010,7 +2010,7 @@
             "status": "FINISHED"
           }
         },
-        "seconds": 0.0006882,
+        "seconds": 0.0006906,
         "undo": true
       },
       "limits": "Explicit selected mesh and incident rails/seed/plane; no mouse/viewport, proportional vertex slide [0,1] only"
@@ -3057,7 +3057,7 @@
             "status": "FINISHED"
           }
         },
-        "seconds": 0.0007491,
+        "seconds": 0.000753,
         "undo": true
       },
       "limits": "Explicit selected mesh and incident rails/seed/plane; no mouse/viewport, proportional vertex slide [0,1] only"
@@ -3531,7 +3531,7 @@
             "status": "FINISHED"
           }
         },
-        "seconds": 0.0009,
+        "seconds": 0.0005044,
         "undo": true
       },
       "limits": "Explicit selected mesh and incident rails/seed/plane; no mouse/viewport, proportional vertex slide [0,1] only"
@@ -4127,7 +4127,7 @@
             "status": "FINISHED"
           }
         },
-        "seconds": 0.0004531,
+        "seconds": 0.0004522,
         "undo": true
       },
       "limits": "Explicit selected mesh and incident rails/seed/plane; no mouse/viewport, proportional vertex slide [0,1] only"
@@ -4723,7 +4723,7 @@
             "status": "FINISHED"
           }
         },
-        "seconds": 0.0003948,
+        "seconds": 0.0004376,
         "undo": true
       },
       "limits": "Explicit selected mesh and incident rails/seed/plane; no mouse/viewport, proportional vertex slide [0,1] only"
@@ -5319,7 +5319,7 @@
             "status": "FINISHED"
           }
         },
-        "seconds": 0.0003905,
+        "seconds": 0.0003917,
         "undo": true
       },
       "limits": "Explicit selected mesh and incident rails/seed/plane; no mouse/viewport, proportional vertex slide [0,1] only"
@@ -5915,7 +5915,7 @@
             "status": "FINISHED"
           }
         },
-        "seconds": 0.0003809,
+        "seconds": 0.0004771,
         "undo": true
       },
       "limits": "Explicit selected mesh and incident rails/seed/plane; no mouse/viewport, proportional vertex slide [0,1] only"
@@ -6349,7 +6349,7 @@
             "status": "FINISHED"
           }
         },
-        "seconds": 0.0005078,
+        "seconds": 0.0004435,
         "undo": true
       },
       "limits": "Mesh filter backend only; no PBVH dyntopo or brush mouse replay"
@@ -6845,7 +6845,7 @@
             "status": "FINISHED"
           }
         },
-        "seconds": 0.0004887,
+        "seconds": 0.0004139,
         "undo": true
       },
       "limits": "Mesh filter backend only; no PBVH dyntopo or brush mouse replay"
@@ -7279,7 +7279,7 @@
             "status": "FINISHED"
           }
         },
-        "seconds": 0.0004471,
+        "seconds": 0.00038,
         "undo": true
       },
       "limits": "Mesh filter backend only; no PBVH dyntopo or brush mouse replay"
@@ -7775,7 +7775,7 @@
             "status": "FINISHED"
           }
         },
-        "seconds": 0.0004169,
+        "seconds": 0.0004164,
         "undo": true
       },
       "limits": "Mesh filter backend only; no PBVH dyntopo or brush mouse replay"
@@ -8209,7 +8209,7 @@
             "status": "FINISHED"
           }
         },
-        "seconds": 0.0003796,
+        "seconds": 0.000385,
         "undo": true
       },
       "limits": "Mesh filter backend only; no PBVH dyntopo or brush mouse replay"
@@ -8705,7 +8705,7 @@
             "status": "FINISHED"
           }
         },
-        "seconds": 0.0007132,
+        "seconds": 0.000407,
         "undo": true
       },
       "limits": "Mesh filter backend only; no PBVH dyntopo or brush mouse replay"
@@ -9139,7 +9139,7 @@
             "status": "FINISHED"
           }
         },
-        "seconds": 0.0003829,
+        "seconds": 0.0003835,
         "undo": true
       },
       "limits": "Mesh filter backend only; no PBVH dyntopo or brush mouse replay"
@@ -9635,7 +9635,7 @@
             "status": "FINISHED"
           }
         },
-        "seconds": 0.000434,
+        "seconds": 0.0006312,
         "undo": true
       },
       "limits": "Mesh filter backend only; no PBVH dyntopo or brush mouse replay"
@@ -10069,7 +10069,7 @@
             "status": "FINISHED"
           }
         },
-        "seconds": 0.0003817,
+        "seconds": 0.0003805,
         "undo": true
       },
       "limits": "Mesh filter backend only; no PBVH dyntopo or brush mouse replay"
@@ -10565,7 +10565,7 @@
             "status": "FINISHED"
           }
         },
-        "seconds": 0.0004267,
+        "seconds": 0.0004481,
         "undo": true
       },
       "limits": "Mesh filter backend only; no PBVH dyntopo or brush mouse replay"
@@ -10999,7 +10999,7 @@
             "status": "FINISHED"
           }
         },
-        "seconds": 0.000391,
+        "seconds": 0.0006329,
         "undo": true
       },
       "limits": "Mesh filter backend only; no PBVH dyntopo or brush mouse replay"
@@ -11495,7 +11495,7 @@
             "status": "FINISHED"
           }
         },
-        "seconds": 0.0004124,
+        "seconds": 0.0007443,
         "undo": true
       },
       "limits": "Mesh filter backend only; no PBVH dyntopo or brush mouse replay"
@@ -12177,7 +12177,7 @@
           "edge_p95": 0.15450998193548035,
           "aspect_mean": 1.0981252857421753,
           "aspect_max": 1.1308454458023447,
-          "seconds": 0.0296949,
+          "seconds": 0.0430356,
           "distance_to_source": 1.3514129193481494e-07,
           "distance_from_source": 1.0323827126512697e-07,
           "splits": 600,
@@ -12190,16 +12190,16 @@
           "euler": 2,
           "components": 1,
           "bad_incidences": 0,
-          "area": 11.65216543517266,
-          "volume": 3.6517730990702297,
-          "signed_volume": 3.6517730990702297,
+          "area": 11.652642442025245,
+          "volume": 3.6520178352312382,
+          "signed_volume": 3.6520178352312382,
           "edge_min": 0.11588071941292634,
           "edge_max": 0.22539566614139303,
-          "edge_mean": 0.15274420456521073,
+          "edge_mean": 0.15283731309353835,
           "edge_p95": 0.2253923059893355,
-          "aspect_mean": 1.3381662471062417,
+          "aspect_mean": 1.3395084965178943,
           "aspect_max": 1.7572984170175396,
-          "seconds": 0.0025415000272914767,
+          "seconds": 0.0024532999377697706,
           "distance_to_source": 0.013203680515289307,
           "distance_from_source": 8.940696716308594e-08
         }
@@ -23117,7 +23117,7 @@
             "vertices": 642
           }
         },
-        "seconds": 0.0296949,
+        "seconds": 0.0430356,
         "undo": true
       },
       "limits": "Independent conforming split/collapse quality, not PBVH topology identity"
@@ -23799,29 +23799,29 @@
           "edge_p95": 0.07725499096774018,
           "aspect_mean": 1.098125291702499,
           "aspect_max": 1.1308456679200238,
-          "seconds": 0.1167895,
+          "seconds": 0.15568,
           "distance_to_source": 1.4600097131278744e-07,
           "distance_from_source": 8.940696716308594e-08,
           "splits": 2520,
           "collapses": 0
         },
         "reference": {
-          "vertices": 2583,
-          "triangles": 5162,
-          "faces": 5162,
+          "vertices": 2580,
+          "triangles": 5156,
+          "faces": 5156,
           "euler": 2,
           "components": 1,
           "bad_incidences": 0,
-          "area": 11.660074571187456,
-          "volume": 3.6570051147367266,
-          "signed_volume": 3.6570051147367266,
+          "area": 11.660164021121052,
+          "volume": 3.6570351281040936,
+          "signed_volume": 3.6570351281040936,
           "edge_min": 0.05109934496770619,
-          "edge_max": 0.11269783336122392,
-          "edge_mean": 0.07667191254785226,
-          "edge_p95": 0.11269615712667462,
-          "aspect_mean": 1.3481172293891823,
+          "edge_max": 0.11588071941292634,
+          "edge_mean": 0.07672379833839593,
+          "edge_p95": 0.11269616122640004,
+          "aspect_mean": 1.348043833375271,
           "aspect_max": 1.8898128865465342,
-          "seconds": 0.01103230006992817,
+          "seconds": 0.00941270007751882,
           "distance_to_source": 0.0066017950884997845,
           "distance_from_source": 8.940696716308594e-08
         }
@@ -65459,7 +65459,7 @@
             "vertices": 2562
           }
         },
-        "seconds": 0.1167895,
+        "seconds": 0.15568,
         "undo": true
       },
       "limits": "Independent conforming split/collapse quality, not PBVH topology identity"
@@ -66141,7 +66141,7 @@
           "edge_p95": 0.07725499096774018,
           "aspect_mean": 1.098125291702499,
           "aspect_max": 1.1308456679200238,
-          "seconds": 0.1194576,
+          "seconds": 0.1159475,
           "distance_to_source": 1.4600097131278744e-07,
           "distance_from_source": 8.940696716308594e-08,
           "splits": 2520,
@@ -66154,16 +66154,16 @@
           "euler": 2,
           "components": 1,
           "bad_incidences": 0,
-          "area": 11.665931119987858,
-          "volume": 3.658712086742011,
-          "signed_volume": 3.658712086742011,
+          "area": 11.665931118894962,
+          "volume": 3.658712090417121,
+          "signed_volume": 3.658712090417121,
           "edge_min": 0.03862641822578444,
           "edge_max": 0.07725534810152732,
-          "edge_mean": 0.06163185606663055,
+          "edge_mean": 0.06163185606508738,
           "edge_p95": 0.07725475024333565,
-          "aspect_mean": 1.5836820552821318,
+          "aspect_mean": 1.583682055158946,
           "aspect_max": 2.000001853083818,
-          "seconds": 0.009380500065162778,
+          "seconds": 0.009033900103531778,
           "distance_to_source": 1.8980711047333898e-07,
           "distance_from_source": 8.940696716308594e-08
         }
@@ -107801,11 +107801,11 @@
             "vertices": 2562
           }
         },
-        "seconds": 0.1194576,
+        "seconds": 0.1159475,
         "undo": true
       },
       "limits": "Independent conforming split/collapse quality, not PBVH topology identity"
     }
   ],
-  "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894"
+  "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0"
 }

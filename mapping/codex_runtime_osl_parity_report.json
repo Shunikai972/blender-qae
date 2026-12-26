@@ -1,0 +1,61 @@
+{
+  "scope": "actual Blender Cycles ShaderNodeScript world shader, CPU, all 64 RGB pixels at each of two gains, not a pure Rust OSL host",
+  "max_tolerance": 1e-06,
+  "command": [
+    "C:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe",
+    "--background",
+    "--factory-startup",
+    "--python-exit-code",
+    "1",
+    "--python",
+    "REPO_ROOT\\tests\\codex_runtime_osl_ndtzvqvw\\codex_reference.py",
+    "--",
+    "REPO_ROOT\\tests\\codex_runtime_osl_ndtzvqvw"
+  ],
+  "exit_code": 0,
+  "output_tail": "00:25.000  render           | Saved: 'REPO_ROOT\\tests\\codex_runtime_osl_ndtzvqvw\\gain_0.exr'\n00:27.282  render           | Saved: 'REPO_ROOT\\tests\\codex_runtime_osl_ndtzvqvw\\gain_1.exr'\nBlender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)\n\nBlender quit\n",
+  "version": "5.2.2 LTS",
+  "build_hash": "d13f752e3b9c",
+  "device": "CPU",
+  "shading_system": true,
+  "bytecode_characters": 957,
+  "compiler_messages": [
+    [
+      [
+        "INFO"
+      ],
+      "OSL shader compilation succeeded"
+    ]
+  ],
+  "samples": [
+    {
+      "gain": 0.25,
+      "expected": [
+        0.25,
+        0.125,
+        0.0625
+      ],
+      "observed": [
+        0.25,
+        0.125,
+        0.0625
+      ],
+      "max_error": 0.0
+    },
+    {
+      "gain": 0.5,
+      "expected": [
+        0.5,
+        0.25,
+        0.125
+      ],
+      "observed": [
+        0.5,
+        0.25,
+        0.125
+      ],
+      "max_error": 0.0
+    }
+  ],
+  "status": "PASS"
+}

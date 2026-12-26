@@ -12,10 +12,10 @@ aether_core.workspace = true
 aether_math.workspace = true
 aether_geometry.workspace = true
 aether_materials.workspace = true
-aether_io.workspace = true
+aether_io = { workspace = true, optional = true }
 
 [features]
-vulkan = ["dep:wgpu", "dep:pollster"]
+vulkan = ["dep:wgpu", "dep:pollster", "dep:aether_io"]
 
 [[example]]
 name = "wave117_pt"
@@ -131,4 +131,248 @@ required-features = ["vulkan"]
 
 [[example]]
 name = "wave182_cycles_volume"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave185_cycles_vol_ex"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave186_cycles_glass_hdr"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave187_cycles_vol_mb"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave188_cycles_thin_glass_vol_lights"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave193_cycles_analytic_closures"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave194_cycles_multiggx_glass"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave196_cycles_rw_skin"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave197_cycles_complex_scene"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave198_cycles_chiang_hair"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave199_gpu_sparse_vdb"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave200_principled_vol_and_bench"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave202_cryptomatte_motion_blur"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave203_cycles_huang_hair"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave204_sparse_vdb_v2"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave205_stress_1m_and_resize"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave206_shader_nodes"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave207_cycles_noise_suite"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave208_exr_cryptomatte_roundtrip"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave210_procedural_modes"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave211_sparse_vdb_mesh_composite"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave214_sparse_points"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave215_cycles_modes"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave216_sky_and_modes"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave218_color_outputs"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave219_advanced_procedural"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave220_sparse_capsules"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave222_mix_ramp_voronoi"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave223_dims_and_gradients"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave224_complete_mix_v2d_n4d"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave225_gabor3d_v2d_wave"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave226_whitenoise_v1d_n4dc"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave227_voronoi_4d"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave228_voronoi_fractal_n12c"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave229_voronoi_fractal_dims"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave230_tex_image_modes"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave231_math_vector_math"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave232_rot_color_range"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave233_noise12t_texproj"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave236_env_noise_voronoi"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave237_svm_misc"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave239_sky_world_pt"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave240_normal_ao_radial"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave241_radial_wire"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave242_sun_guided"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave244_bump_ao_bevel"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave245_vtransform_rt_frac"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave246_ies"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave247_cycles_hero_suite"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave248_lights_full"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave249_area_spread_urena"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave250_disk_spread_pbr"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave251_principled_analytic_audit"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave252_wireframe_px_clamp"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave253_spec_mis_thinfilm"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave254_raycast"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave255_cam_geom_lp"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave256_math_vec_uv"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave257_objinfo_vdisp"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave275_shaders"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave281_shaders"
+required-features = ["vulkan"]
+
+[[example]]
+name = "wave286_shaders"
 required-features = ["vulkan"]

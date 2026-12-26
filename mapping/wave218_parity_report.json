@@ -1,0 +1,73 @@
+{
+  "wave": 218,
+  "blender_version": "5.2.2 LTS",
+  "passed": 4,
+  "total": 4,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "noise_color_rgb",
+      "pass": true,
+      "max_error": 1.8e-05,
+      "tolerance": 0.0005,
+      "aether": [
+        0.498564,
+        0.513382,
+        0.560431
+      ],
+      "blender": [
+        0.498561,
+        0.513378,
+        0.560413
+      ]
+    },
+    {
+      "name": "voronoi_color_rgb",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.828219,
+        0.736301,
+        0.688925
+      ],
+      "blender": [
+        0.828219,
+        0.736301,
+        0.688925
+      ]
+    },
+    {
+      "name": "brick_custom_body",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.9,
+        0.88,
+        0.8
+      ],
+      "blender": [
+        0.9,
+        0.88,
+        0.8
+      ]
+    },
+    {
+      "name": "brick_custom_interior",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.548887,
+        0.34265,
+        0.42795
+      ],
+      "blender": [
+        0.548887,
+        0.34265,
+        0.42795
+      ]
+    }
+  ]
+}

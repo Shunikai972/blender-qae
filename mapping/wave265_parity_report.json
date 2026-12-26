@@ -1,0 +1,70 @@
+{
+  "wave": 265,
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "passed": 11,
+  "failed": 0,
+  "cases": {
+    "trig_pi": {
+      "pass": true,
+      "max_abs_error": 1.2101617263837738e-08,
+      "tolerance": 1e-06
+    },
+    "chain_cmp_ternary": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06
+    },
+    "ternary_false": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06
+    },
+    "math_funcs": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06
+    },
+    "log_pow_exp": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06
+    },
+    "angles_atan2": {
+      "pass": true,
+      "max_abs_error": 6.397578360406442e-07,
+      "tolerance": 1e-06
+    },
+    "fmod_max": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06
+    },
+    "sci_not_bool": {
+      "pass": true,
+      "max_abs_error": 2.2888183437430598e-07,
+      "tolerance": 1e-06
+    },
+    "clamp_lerp": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06
+    },
+    "unsafe_rejected": {
+      "pass": true,
+      "expected_error": true,
+      "got": {
+        "ok": false,
+        "error": "ParseError: Unexpected token Some(39) in driver"
+      }
+    },
+    "div_zero_rejected": {
+      "pass": true,
+      "expected_error": true,
+      "got": {
+        "ok": false,
+        "error": "InvalidInput: Driver division by zero"
+      }
+    }
+  }
+}

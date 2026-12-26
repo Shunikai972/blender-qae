@@ -697,6 +697,17 @@
   "passed": 4,
   "failed": 0,
   "hashes": {
+    "crates/aether_scene/src/frame_document.rs": "20e115359cd370bb1d6822a137258b6fd9e6c92e40798ce806297d0e69023e93",
+    "crates/aether_scene/src/persistence.rs": "2b4929177be3a57b63f68734500244ef78e13f9db07d39e2e61ea0c8e094ba0e",
+    "crates/aether_scene/src/lib.rs": "fe4b5306cffc6fb71619f25829ab480aa9fd141c69385a924532e0ed3aa7c6ae",
+    "crates/aether_scene/tests/codex_w2_datablocks.rs": "effdd78606c625435524622a077657369d3e9285bcedbdf8e53d1c23c4846475",
+    "crates/aether_scene/examples/codex_w2_frame_document.rs": "5d594c96fbe1ded53aa172a33a2efc1e811cf93e6d5d9ff85e3621dd04f5fc42",
+    "tests/differential/verify_codex_w2_core_frame_document.py": "72b5fc3a82626c6df518ebdb9532c31fe4b97b22ea42328fed1850b13507360f",
+    "target/codex_w2_core/debug/examples/codex_w2_frame_document.exe": "29178196e02a43206e77fce0812112bfddf03fc4d4e7016c28eb36ba6295cfe6"
+  },
+  "numerical_match": 2,
+  "quality_comparison": 2,
+  "prior_verified_hashes": {
     "crates/aether_scene/src/frame_document.rs": "aac15bf0999a8fb2e633d69332a313a5a40fe8cc338e9877bebd76cc6e28a8a1",
     "crates/aether_scene/src/persistence.rs": "be4b0601ee3fd98b3203408c6405fade6aa14cb82582f3b0dd46acbee136e244",
     "crates/aether_scene/src/lib.rs": "90095c85670e517a995ead72a1541ad580b629970816b0ceef2adfa9f2f38447",
@@ -705,6 +716,5 @@
     "tests/differential/verify_codex_w2_core_frame_document.py": "72b5fc3a82626c6df518ebdb9532c31fe4b97b22ea42328fed1850b13507360f",
     "target/codex_w2_core/debug/examples/codex_w2_frame_document.exe": "367ab88052116801a345d2b4adc3cc3f96762fec660c9dfb064d516f712d012f"
   },
-  "numerical_match": 2,
-  "quality_comparison": 2
+  "R10_replay_note": "Fresh example on canonical constraint source; prior fixture arrays/status exactly unchanged. No new independent comparison count."
 }

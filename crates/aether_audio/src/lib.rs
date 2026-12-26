@@ -2,6 +2,7 @@
 //! Audio PCM buffer, WAV encode/decode, and per-frame RMS/lip-sync envelope extractor.
 
 pub mod pcm_w2;
+pub mod dsp_w287;
 
 use serde::{Deserialize, Serialize};
 

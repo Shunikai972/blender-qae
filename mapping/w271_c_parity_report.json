@@ -1,0 +1,104 @@
+{
+  "wave": "271_c",
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "passed": 19,
+  "failed": 0,
+  "cases": {
+    "bokeh_image_512": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 3e-06
+    },
+    "kuwahara_classic": {
+      "pass": true,
+      "max_abs_error": 2.384185793236071e-08,
+      "tolerance": 3e-06
+    },
+    "kuwahara_anisotropic": {
+      "pass": true,
+      "max_abs_error": 2.693870544412391e-07,
+      "tolerance": 3e-06
+    },
+    "bokeh_blur_const": {
+      "pass": true,
+      "max_abs_error": 1.4836502071347013e-07,
+      "tolerance": 3e-06
+    },
+    "lens_horiz": {
+      "pass": true,
+      "max_abs_error": 2.8474426261304586e-08,
+      "tolerance": 3e-06
+    },
+    "lens_radial": {
+      "pass": true,
+      "max_abs_error": 8.283462527014507e-08,
+      "tolerance": 3e-06
+    },
+    "lens_radial_fit": {
+      "pass": true,
+      "max_abs_error": 8.554534913773892e-08,
+      "tolerance": 3e-06
+    },
+    "scale_nearest_repeat": {
+      "pass": true,
+      "max_abs_error": 2.384185793236071e-08,
+      "tolerance": 3e-06
+    },
+    "scale_bilinear_clip": {
+      "pass": true,
+      "max_abs_error": 1.215255737152532e-07,
+      "tolerance": 3e-06
+    },
+    "rotate_nearest": {
+      "pass": true,
+      "max_abs_error": 2.384185793236071e-08,
+      "tolerance": 3e-06
+    },
+    "rotate_bilinear": {
+      "pass": true,
+      "max_abs_error": 2.1266029359701122e-07,
+      "tolerance": 3e-06
+    },
+    "transform_bilinear": {
+      "pass": true,
+      "max_abs_error": 3.100334167727148e-07,
+      "tolerance": 3e-06
+    },
+    "tonemap_simple": {
+      "pass": true,
+      "max_abs_error": 2.8921890271593753e-08,
+      "tolerance": 3e-06
+    },
+    "tonemap_photo_auto": {
+      "pass": true,
+      "max_abs_error": 2.8049468969726377e-08,
+      "tolerance": 3e-06
+    },
+    "tonemap_photo_fixed": {
+      "pass": true,
+      "max_abs_error": 6.451370238025333e-08,
+      "tolerance": 3e-06
+    },
+    "map_uv_nearest_repeat": {
+      "pass": true,
+      "max_abs_error": 2.384185793236071e-08,
+      "tolerance": 3e-06
+    },
+    "map_uv_bilinear_clip": {
+      "pass": true,
+      "max_abs_error": 5.997947694069694e-08,
+      "tolerance": 3e-06
+    },
+    "double_edge_open": {
+      "pass": true,
+      "max_abs_error": 2.5825500626908138e-09,
+      "tolerance": 3e-06
+    },
+    "double_edge_closed": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 3e-06
+    }
+  }
+}

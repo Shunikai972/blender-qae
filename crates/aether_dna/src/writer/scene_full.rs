@@ -90,17 +90,37 @@ pub struct BlendFullScene<'a> {
     pub grease_pencils: &'a [BlendGreasePencilSpec<'a>],
 }
 
-fn validate_name(s: &str) -> Result<(), AetherError> {
-    if s.is_empty() || s.len() > 63 || s.contains('\0') {
-        return Err(AetherError::InvalidInput(format!("Invalid Blender ID name: '{s}'")));
+/// Layout of ID.name in the pinned SDNA: two code bytes, UTF-8, trailing NUL.
+#[derive(Clone, Copy)]
+struct IdNameField { offset: usize, width: usize }
+
+impl IdNameField {
+    fn from_schema(schema: &SdnaSchema) -> Self {
+        let field = schema.get_struct("ID").and_then(|s| s.field("name")).expect("pinned SDNA ID.name");
+        Self { offset: field.offset, width: field.size }
     }
-    Ok(())
+
+    fn validate(self, name: &str) -> Result<(), AetherError> {
+        if name.is_empty() || name.contains('\0') || name.len() > self.width.saturating_sub(3) {
+            return Err(AetherError::InvalidInput(format!("Invalid Blender ID name: '{name}'")));
+        }
+        Ok(())
+    }
+
+    fn write(self, buf: &mut [u8], code: &[u8; 2], name: &str) -> Result<(), AetherError> {
+        self.validate(name)?;
+        let slot = &mut buf[self.offset..self.offset + self.width];
+        slot.fill(0);
+        slot[..2].copy_from_slice(code);
+        slot[2..2 + name.len()].copy_from_slice(name.as_bytes());
+        Ok(())
+    }
 }
 
 fn init_object_buf(
     blank_ob: &[u8],
     off_ob: &dyn Fn(&str) -> usize,
-    off_id_name: usize,
+    id_name: IdNameField,
     off_id_us: usize,
     name: &str,
     ob_type: i16,
@@ -109,9 +129,9 @@ fn init_object_buf(
     tr: &Transform,
     mod_head: u64,
     mod_tail: u64,
-) -> Vec<u8> {
+) -> Result<Vec<u8>, AetherError> {
     let mut o = blank_ob.to_vec();
-    write_id_name(&mut o, off_id_name, "OB", name);
+    id_name.write(&mut o, b"OB", name)?;
     write_i32_at(&mut o, off_id_us, 1);
     write_u64_at(&mut o, off_ob("data"), data_ptr);
     write_i16_at(&mut o, off_ob("type"), ob_type);
@@ -142,7 +162,7 @@ fn init_object_buf(
             write_f32_at(&mut o, off_ob(k) + 20 * i, 1.0);
         }
     }
-    o
+    Ok(o)
 }
 
 fn build_modifier_blocks(
@@ -260,42 +280,71 @@ fn build_modifier_blocks(
 
 /// Write a complete Blender 5.2.2 LTS `.blend` file with zero template `.blend` dependency.
 pub fn export_full_blend_scene(spec: &BlendFullScene<'_>) -> Result<Vec<u8>, AetherError> {
+    export_full_blend_scene_with_world(spec, None)
+}
+
+/// Include a World datablock in the same scene as rigs and meshes.
+pub fn export_full_blend_scene_with_world(spec: &BlendFullScene<'_>, world: Option<&BlendWorldSpec<'_>>) -> Result<Vec<u8>, AetherError> {
     if spec.fps < 1 {
         return Err(AetherError::InvalidInput("FPS must be >= 1".into()));
     }
-    for m in spec.materials { validate_name(m.name)?; }
+    let schema = crate::parse_sdna(DNA, 8, true)?;
+    let id_name = IdNameField::from_schema(&schema);
+    for m in spec.materials { id_name.validate(m.name)?; }
     let mut ob_names = std::collections::BTreeSet::new();
     for m in spec.meshes {
-        validate_name(m.name)?;
+        id_name.validate(m.name)?;
         if !ob_names.insert(m.name) || m.mesh.faces.is_empty() {
             return Err(AetherError::InvalidInput(format!("Duplicate or empty mesh object '{}'", m.name)));
         }
     }
     for c in spec.cameras {
-        validate_name(c.name)?;
+        id_name.validate(c.name)?;
         if !ob_names.insert(c.name) { return Err(AetherError::InvalidInput(format!("Duplicate object '{}'", c.name))); }
     }
     for l in spec.lights {
-        validate_name(l.name)?;
+        id_name.validate(l.name)?;
         if !ob_names.insert(l.name) { return Err(AetherError::InvalidInput(format!("Duplicate object '{}'", l.name))); }
     }
     for a in spec.armatures {
-        validate_name(a.name)?;
+        id_name.validate(a.name)?;
         if !ob_names.insert(a.name) { return Err(AetherError::InvalidInput(format!("Duplicate object '{}'", a.name))); }
     }
-    for ac in spec.actions { validate_name(ac.name)?; }
+    for gp in spec.grease_pencils {
+        id_name.validate(gp.name)?;
+        if !ob_names.insert(gp.name) { return Err(AetherError::InvalidInput(format!("Duplicate object '{}'", gp.name))); }
+    }
+    for ac in spec.actions { id_name.validate(ac.name)?; }
+    // A missing or cyclic parent cannot safely be recovered by assigning a null pointer.
+    let parents: BTreeMap<_,_> = spec.meshes.iter().map(|m| (m.name,m.parent))
+        .chain(spec.cameras.iter().map(|m| (m.name,m.parent)))
+        .chain(spec.lights.iter().map(|m| (m.name,m.parent)))
+        .chain(spec.armatures.iter().map(|m| (m.name,m.parent)))
+        .chain(spec.grease_pencils.iter().map(|m| (m.name,m.parent))).collect();
+    let mut done = std::collections::BTreeSet::new();
+    for &name in parents.keys() {
+        let mut path = std::collections::BTreeSet::new();
+        let mut next = Some(name);
+        while let Some(node) = next {
+            if done.contains(node) { break; }
+            if !path.insert(node) {
+                return Err(AetherError::InvalidInput(format!("Cyclic Blender parent at '{node}'")));
+            }
+            next = *parents.get(node).ok_or_else(|| AetherError::InvalidInput(format!("Unknown Blender parent '{node}'")))?;
+        }
+        done.extend(path);
+    }
 
-    let schema = crate::parse_sdna(DNA, 8, true)?;
     let idx = |n: &str| schema.struct_by_name[n] as i32;
     let blank = |n: &str| vec![0u8; schema.structs[idx(n) as usize].size];
     let off = |ty: &str, n: &str| {
         schema.field_path_offset(ty, n).unwrap_or_else(|| panic!("Missing SDNA {ty}.{n}"))
     };
-    let off_id_name = off("ID", "name");
     let off_id_us = off("ID", "us");
-    let id = |buf: &mut [u8], p: &str, n: &str| {
-        write_id_name(buf, off_id_name, p, n);
+    let id = |buf: &mut [u8], p: &[u8; 2], n: &str| -> Result<(), AetherError> {
+        id_name.write(buf, p, n)?;
         write_i32_at(buf, off_id_us, 1);
+        Ok(())
     };
 
     let mut addr = 0x10000u64;
@@ -372,9 +421,11 @@ pub fn export_full_blend_scene(spec: &BlendFullScene<'_>) -> Result<Vec<u8>, Aet
 
     // Scene
     let mut sc = blank("Scene");
-    id(&mut sc, "SC", "Scene");
+    id(&mut sc, b"SC", "Scene")?;
     write_u64_at(&mut sc, off("Scene", "master_collection"), master);
     write_u64_at(&mut sc, off("Scene", "toolsettings"), tools);
+    let world_ptr = world.map(|_| alloc());
+    if let Some(ptr) = world_ptr { write_u64_at(&mut sc, off("Scene", "world"), ptr); }
     if let Some(&(cam_ob, _)) = cam_ptrs.first() {
         write_u64_at(&mut sc, off("Scene", "camera"), cam_ob);
     }
@@ -425,7 +476,7 @@ pub fn export_full_blend_scene(spec: &BlendFullScene<'_>) -> Result<Vec<u8>, Aet
     // Master Collection
     let master_co_ptrs: Vec<u64> = master_obs.iter().map(|_| alloc()).collect();
     let mut col = blank("Collection");
-    id(&mut col, "GR", "Scene Collection");
+    id(&mut col, b"GR", "Scene Collection")?;
     write_i16_at(&mut col, off("ID", "flag"), 1 << 10);
     col[off("Collection", "flag")] = 1 << 5;
     write_u64_at(&mut col, off("Collection", "owner_id"), scene);
@@ -464,7 +515,7 @@ pub fn export_full_blend_scene(spec: &BlendFullScene<'_>) -> Result<Vec<u8>, Aet
         let obs = &child_obs[cname];
         let links: Vec<u64> = obs.iter().map(|_| alloc()).collect();
         let mut cb = blank("Collection");
-        id(&mut cb, "GR", cname);
+        id(&mut cb, b"GR", cname)?;
         if !links.is_empty() {
             write_u64_at(&mut cb, off("Collection", "gobject"), links[0]);
             write_u64_at(&mut cb, off("Collection", "gobject") + 8, *links.last().unwrap());
@@ -473,11 +524,21 @@ pub fn export_full_blend_scene(spec: &BlendFullScene<'_>) -> Result<Vec<u8>, Aet
         emit_col_objects(&mut out, &links, obs);
     }
 
+    if let (Some(w), Some(ptr)) = (world, world_ptr) {
+        id_name.validate(w.name)?;
+        if !w.horizon_rgb.iter().all(|v| v.is_finite()) {return Err(AetherError::InvalidInput("Non-finite world color".into()));}
+        let mut wb = blank("World");
+        id(&mut wb, b"WO", w.name)?;
+        for (k,v) in ["horr","horg","horb"].into_iter().zip(w.horizon_rgb) {
+            write_f32_at(&mut wb,off("World",k),v);
+        }
+        write_large_bhead8(&mut out,"WO",idx("World"),ptr,&wb,1);
+    }
     // Materials (with standalone embedded `ShaderNodeTree`: Principled BSDF -> Output Material)
     for (mat, &ptr) in spec.materials.iter().zip(&mat_ptrs) {
         let nt_ptr = alloc();
         let mut mb = blank("Material");
-        id(&mut mb, "MA", mat.name);
+        id(&mut mb, b"MA", mat.name)?;
         mb[off("Material", "use_nodes")] = 1;
         write_u64_at(&mut mb, off("Material", "nodetree"), nt_ptr);
         write_f32_at(&mut mb, off("Material", "r"), mat.base_color[0]);
@@ -514,7 +575,7 @@ pub fn export_full_blend_scene(spec: &BlendFullScene<'_>) -> Result<Vec<u8>, Aet
         }
         let ob_csts: Vec<&BlendLimitLocSpec<'_>> = spec.constraints.iter().filter(|c| c.target_object == ms.name).collect();
         let (cst_head, cst_tail, cst_blocks) = ext101::build_constraint_blocks(&schema, &ob_csts, &mut alloc);
-        let mut ob_buf = init_object_buf(&blank_ob, &off_ob, off_id_name, off_id_us, ms.name, 1, me, parent_ptr, &ms.transform, mod_head, mod_tail);
+        let mut ob_buf = init_object_buf(&blank_ob, &off_ob, id_name, off_id_us, ms.name, 1, me, parent_ptr, &ms.transform, mod_head, mod_tail)?;
         if cst_head != 0 {
             write_u64_at(&mut ob_buf, off_ob("constraints"), cst_head);
             write_u64_at(&mut ob_buf, off_ob("constraints") + 8, cst_tail);
@@ -567,12 +628,12 @@ pub fn export_full_blend_scene(spec: &BlendFullScene<'_>) -> Result<Vec<u8>, Aet
             write_large_bhead8(&mut out, "DATA", nr, ptr, &bytes, 1);
         }
         for (g, nt_p) in gn_emit {
-            ext110::emit_geometry_node_tree(&mut out, &schema, g, nt_p, &mut alloc);
+            ext110::emit_geometry_node_tree(&mut out, &schema, g, nt_p, &mut alloc)?;
         }
 
         let (nv, ne, np, nl, po, attrs, nattrs, blocks) = build_mesh_attr_blocks(&schema, ms.mesh, idx("Attribute"), idx("AttributeArray"), &mut alloc)?;
         let mut mb = blank("Mesh");
-        id(&mut mb, "ME", ms.name);
+        id(&mut mb, b"ME", ms.name)?;
         for (k, v) in [("totvert", nv), ("totedge", ne), ("totpoly", np), ("totloop", nl), ("attribute_storage.dna_attributes_num", nattrs), ("act_face", -1)] {
             write_i32_at(&mut mb, off("Mesh", k), v);
         }
@@ -594,7 +655,10 @@ pub fn export_full_blend_scene(spec: &BlendFullScene<'_>) -> Result<Vec<u8>, Aet
             p
         } else { 0 };
 
+        let mut groups = Vec::new();
+        codex_deform::write_groups(&schema, ms.mesh, &mut mb, &mut groups, &mut alloc)?;
         write_large_bhead8(&mut out, "ME", idx("Mesh"), me, &mb, 1);
+        out.extend(groups);
         if mat_arr_ptr != 0 {
             let mut raw_ptrs = Vec::with_capacity(valid_mats.len() * 8);
             for mp in valid_mats { raw_ptrs.extend_from_slice(&mp.to_le_bytes()); }
@@ -611,10 +675,10 @@ pub fn export_full_blend_scene(spec: &BlendFullScene<'_>) -> Result<Vec<u8>, Aet
     // Cameras
     for (cs, &(ob, ca)) in spec.cameras.iter().zip(&cam_ptrs) {
         let parent_ptr = cs.parent.and_then(|p| ob_ptr_by_name.get(p).copied()).unwrap_or(0);
-        let ob_buf = init_object_buf(&blank_ob, &off_ob, off_id_name, off_id_us, cs.name, 11, ca, parent_ptr, &cs.transform, 0, 0);
+        let ob_buf = init_object_buf(&blank_ob, &off_ob, id_name, off_id_us, cs.name, 11, ca, parent_ptr, &cs.transform, 0, 0)?;
         write_large_bhead8(&mut out, "OB", idx("Object"), ob, &ob_buf, 1);
         let mut cb = blank("Camera");
-        id(&mut cb, "CA", cs.name);
+        id(&mut cb, b"CA", cs.name)?;
         cb[off("Camera", "type")] = if cs.orthographic { 1 } else { 0 };
         write_f32_at(&mut cb, off("Camera", "lens"), cs.lens_mm);
         write_f32_at(&mut cb, off("Camera", "sensor_x"), cs.sensor_width_mm);
@@ -628,10 +692,10 @@ pub fn export_full_blend_scene(spec: &BlendFullScene<'_>) -> Result<Vec<u8>, Aet
     // Lights (`Lamp` struct in Blender 5.2.2 SDNA)
     for (ls, &(ob, la)) in spec.lights.iter().zip(&light_ptrs) {
         let parent_ptr = ls.parent.and_then(|p| ob_ptr_by_name.get(p).copied()).unwrap_or(0);
-        let ob_buf = init_object_buf(&blank_ob, &off_ob, off_id_name, off_id_us, ls.name, 10, la, parent_ptr, &ls.transform, 0, 0);
+        let ob_buf = init_object_buf(&blank_ob, &off_ob, id_name, off_id_us, ls.name, 10, la, parent_ptr, &ls.transform, 0, 0)?;
         write_large_bhead8(&mut out, "OB", idx("Object"), ob, &ob_buf, 1);
         let mut lb = blank("Lamp");
-        id(&mut lb, "LA", ls.name);
+        id(&mut lb, b"LA", ls.name)?;
         write_i16_at(&mut lb, off("Lamp", "type"), ls.kind as i16);
         write_f32_at(&mut lb, off("Lamp", "r"), ls.color[0]);
         write_f32_at(&mut lb, off("Lamp", "g"), ls.color[1]);
@@ -648,7 +712,7 @@ pub fn export_full_blend_scene(spec: &BlendFullScene<'_>) -> Result<Vec<u8>, Aet
     // Armatures (`OB_ARMATURE = 25`) + optional `bPose` / `bPoseChannel`
     for (ars, &(ob, ar)) in spec.armatures.iter().zip(&arm_ptrs) {
         let parent_ptr = ars.parent.and_then(|p| ob_ptr_by_name.get(p).copied()).unwrap_or(0);
-        let mut ob_buf = init_object_buf(&blank_ob, &off_ob, off_id_name, off_id_us, ars.name, 25, ar, parent_ptr, &ars.transform, 0, 0);
+        let mut ob_buf = init_object_buf(&blank_ob, &off_ob, id_name, off_id_us, ars.name, 25, ar, parent_ptr, &ars.transform, 0, 0)?;
         let pose_ptr = if !ars.pose.is_empty() {
             let pp = alloc();
             write_u64_at(&mut ob_buf, off_ob("pose"), pp);
@@ -671,7 +735,7 @@ pub fn export_full_blend_scene(spec: &BlendFullScene<'_>) -> Result<Vec<u8>, Aet
     // Standalone GreasePencil v3 (`OB_GREASE_PENCIL = 30`)
     for (gps, &(ob, gp)) in spec.grease_pencils.iter().zip(&gp_ptrs) {
         let parent_ptr = gps.parent.and_then(|p| ob_ptr_by_name.get(p).copied()).unwrap_or(0);
-        let ob_buf = init_object_buf(&blank_ob, &off_ob, off_id_name, off_id_us, gps.name, 30, gp, parent_ptr, &gps.transform, 0, 0);
+        let ob_buf = init_object_buf(&blank_ob, &off_ob, id_name, off_id_us, gps.name, 30, gp, parent_ptr, &gps.transform, 0, 0)?;
         write_large_bhead8(&mut out, "OB", idx("Object"), ob, &ob_buf, 1);
         ext110::emit_grease_pencil(&mut out, &schema, gps, gp, &mut alloc)?;
     }

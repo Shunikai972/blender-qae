@@ -1,0 +1,3114 @@
+{
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "native_sha256": "b1fc7b9ede938cc5f011fb1351361d951660ea82429a3dbb5931dd2b62ba7bf9",
+  "cases": {
+    "quarter": {
+      "status": "EXACT_MATCH",
+      "fixture": {
+        "id": "quarter",
+        "kind": "modal",
+        "source": {
+          "p": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              3.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              3.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              2.0,
+              0.0
+            ],
+            [
+              1.0,
+              2.0,
+              0.0
+            ],
+            [
+              3.0,
+              2.0,
+              0.0
+            ]
+          ],
+          "f": [
+            [
+              0,
+              1,
+              4,
+              3
+            ],
+            [
+              1,
+              2,
+              5,
+              4
+            ],
+            [
+              3,
+              4,
+              7,
+              6
+            ],
+            [
+              4,
+              5,
+              8,
+              7
+            ]
+          ]
+        },
+        "op": "transform.vert_slide",
+        "params": {
+          "value": 0.25,
+          "rails": {
+            "4": [
+              5,
+              null
+            ]
+          },
+          "correct_uv": false,
+          "active_vertex": 4,
+          "use_even": false,
+          "flipped": false,
+          "use_clamp": true
+        },
+        "setup": {
+          "selection": {
+            "mode": "VERT",
+            "verts": [
+              4
+            ],
+            "edges": [],
+            "faces": [],
+            "hidden_verts": [],
+            "hidden_edges": [],
+            "hidden_faces": [],
+            "active_vert": 4,
+            "active_face": null
+          }
+        }
+      },
+      "blender": {
+        "p": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            3.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            1.5,
+            1.0,
+            0.0
+          ],
+          [
+            3.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            2.0,
+            0.0
+          ],
+          [
+            1.0,
+            2.0,
+            0.0
+          ],
+          [
+            3.0,
+            2.0,
+            0.0
+          ]
+        ],
+        "f": [
+          [
+            0,
+            1,
+            4,
+            3
+          ],
+          [
+            1,
+            2,
+            5,
+            4
+          ],
+          [
+            3,
+            4,
+            7,
+            6
+          ],
+          [
+            4,
+            5,
+            8,
+            7
+          ]
+        ],
+        "selected_vertices": [
+          [
+            1.5,
+            1.0,
+            0.0
+          ]
+        ],
+        "selected_edges": []
+      },
+      "native": {
+        "final": {
+          "f": [
+            [
+              0,
+              1,
+              4,
+              3
+            ],
+            [
+              1,
+              2,
+              5,
+              4
+            ],
+            [
+              3,
+              4,
+              7,
+              6
+            ],
+            [
+              4,
+              5,
+              8,
+              7
+            ]
+          ],
+          "p": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              3.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              1.5,
+              1.0,
+              0.0
+            ],
+            [
+              3.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              2.0,
+              0.0
+            ],
+            [
+              1.0,
+              2.0,
+              0.0
+            ],
+            [
+              3.0,
+              2.0,
+              0.0
+            ]
+          ],
+          "selected_edges": [],
+          "selected_vertices": [
+            [
+              1.5,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "id": "quarter",
+        "initial": {
+          "f": [
+            [
+              0,
+              1,
+              4,
+              3
+            ],
+            [
+              1,
+              2,
+              5,
+              4
+            ],
+            [
+              3,
+              4,
+              7,
+              6
+            ],
+            [
+              4,
+              5,
+              8,
+              7
+            ]
+          ],
+          "p": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              3.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              3.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              2.0,
+              0.0
+            ],
+            [
+              1.0,
+              2.0,
+              0.0
+            ],
+            [
+              3.0,
+              2.0,
+              0.0
+            ]
+          ],
+          "selected_edges": [],
+          "selected_vertices": [
+            [
+              1.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "mask_state": null,
+        "mode_gate": true,
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"limits\": \"Explicit actual mesh selection and incident rails; no mouse projection or rail discovery\",\n  \"object_id\": 2,\n  \"op\": \"transform.vert_slide\",\n  \"status\": \"FINISHED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "limits": "Explicit actual mesh selection and incident rails; no mouse projection or rail discovery",
+            "object_id": 2,
+            "op": "transform.vert_slide",
+            "status": "FINISHED"
+          }
+        },
+        "seconds": 0.0014226,
+        "undo": true
+      },
+      "tolerance": 1e-06,
+      "max_abs_error": 0
+    },
+    "negative": {
+      "status": "EXACT_MATCH",
+      "fixture": {
+        "id": "negative",
+        "kind": "modal",
+        "source": {
+          "p": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              3.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              3.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              2.0,
+              0.0
+            ],
+            [
+              1.0,
+              2.0,
+              0.0
+            ],
+            [
+              3.0,
+              2.0,
+              0.0
+            ]
+          ],
+          "f": [
+            [
+              0,
+              1,
+              4,
+              3
+            ],
+            [
+              1,
+              2,
+              5,
+              4
+            ],
+            [
+              3,
+              4,
+              7,
+              6
+            ],
+            [
+              4,
+              5,
+              8,
+              7
+            ]
+          ]
+        },
+        "op": "transform.vert_slide",
+        "params": {
+          "value": -0.3,
+          "rails": {
+            "4": [
+              5,
+              null
+            ]
+          },
+          "correct_uv": false,
+          "active_vertex": 4,
+          "use_even": false,
+          "flipped": false,
+          "use_clamp": true
+        },
+        "setup": {
+          "selection": {
+            "mode": "VERT",
+            "verts": [
+              4
+            ],
+            "edges": [],
+            "faces": [],
+            "hidden_verts": [],
+            "hidden_edges": [],
+            "hidden_faces": [],
+            "active_vert": 4,
+            "active_face": null
+          }
+        }
+      },
+      "blender": {
+        "p": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            3.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0,
+            0.0
+          ],
+          [
+            3.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            2.0,
+            0.0
+          ],
+          [
+            1.0,
+            2.0,
+            0.0
+          ],
+          [
+            3.0,
+            2.0,
+            0.0
+          ]
+        ],
+        "f": [
+          [
+            0,
+            1,
+            4,
+            3
+          ],
+          [
+            1,
+            2,
+            5,
+            4
+          ],
+          [
+            3,
+            4,
+            7,
+            6
+          ],
+          [
+            4,
+            5,
+            8,
+            7
+          ]
+        ],
+        "selected_vertices": [
+          [
+            1.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "selected_edges": []
+      },
+      "native": {
+        "final": {
+          "f": [
+            [
+              0,
+              1,
+              4,
+              3
+            ],
+            [
+              1,
+              2,
+              5,
+              4
+            ],
+            [
+              3,
+              4,
+              7,
+              6
+            ],
+            [
+              4,
+              5,
+              8,
+              7
+            ]
+          ],
+          "p": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              3.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              3.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              2.0,
+              0.0
+            ],
+            [
+              1.0,
+              2.0,
+              0.0
+            ],
+            [
+              3.0,
+              2.0,
+              0.0
+            ]
+          ],
+          "selected_edges": [],
+          "selected_vertices": [
+            [
+              1.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "id": "negative",
+        "initial": {
+          "f": [
+            [
+              0,
+              1,
+              4,
+              3
+            ],
+            [
+              1,
+              2,
+              5,
+              4
+            ],
+            [
+              3,
+              4,
+              7,
+              6
+            ],
+            [
+              4,
+              5,
+              8,
+              7
+            ]
+          ],
+          "p": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              3.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              3.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              2.0,
+              0.0
+            ],
+            [
+              1.0,
+              2.0,
+              0.0
+            ],
+            [
+              3.0,
+              2.0,
+              0.0
+            ]
+          ],
+          "selected_edges": [],
+          "selected_vertices": [
+            [
+              1.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "mask_state": null,
+        "mode_gate": true,
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": false,\n  \"limits\": \"Explicit actual mesh selection and incident rails; no mouse projection or rail discovery\",\n  \"object_id\": 2,\n  \"op\": \"transform.vert_slide\",\n  \"status\": \"FINISHED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": false,
+            "limits": "Explicit actual mesh selection and incident rails; no mouse projection or rail discovery",
+            "object_id": 2,
+            "op": "transform.vert_slide",
+            "status": "FINISHED"
+          }
+        },
+        "seconds": 0.0002405,
+        "undo": true
+      },
+      "tolerance": 1e-06,
+      "max_abs_error": 0
+    },
+    "signed": {
+      "status": "NUMERICAL_MATCH",
+      "fixture": {
+        "id": "signed",
+        "kind": "modal",
+        "source": {
+          "p": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              3.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              3.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              2.0,
+              0.0
+            ],
+            [
+              1.0,
+              2.0,
+              0.0
+            ],
+            [
+              3.0,
+              2.0,
+              0.0
+            ]
+          ],
+          "f": [
+            [
+              0,
+              1,
+              4,
+              3
+            ],
+            [
+              1,
+              2,
+              5,
+              4
+            ],
+            [
+              3,
+              4,
+              7,
+              6
+            ],
+            [
+              4,
+              5,
+              8,
+              7
+            ]
+          ]
+        },
+        "op": "transform.vert_slide",
+        "params": {
+          "value": -0.3,
+          "rails": {
+            "4": [
+              5,
+              null
+            ]
+          },
+          "correct_uv": false,
+          "active_vertex": 4,
+          "use_even": false,
+          "flipped": false,
+          "use_clamp": false
+        },
+        "setup": {
+          "selection": {
+            "mode": "VERT",
+            "verts": [
+              4
+            ],
+            "edges": [],
+            "faces": [],
+            "hidden_verts": [],
+            "hidden_edges": [],
+            "hidden_faces": [],
+            "active_vert": 4,
+            "active_face": null
+          }
+        }
+      },
+      "blender": {
+        "p": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            3.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.3999999165534973,
+            0.9999999403953552,
+            0.0
+          ],
+          [
+            3.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            2.0,
+            0.0
+          ],
+          [
+            1.0,
+            2.0,
+            0.0
+          ],
+          [
+            3.0,
+            2.0,
+            0.0
+          ]
+        ],
+        "f": [
+          [
+            0,
+            1,
+            4,
+            3
+          ],
+          [
+            1,
+            2,
+            5,
+            4
+          ],
+          [
+            3,
+            4,
+            7,
+            6
+          ],
+          [
+            4,
+            5,
+            8,
+            7
+          ]
+        ],
+        "selected_vertices": [
+          [
+            0.3999999165534973,
+            0.9999999403953552,
+            0.0
+          ]
+        ],
+        "selected_edges": []
+      },
+      "native": {
+        "final": {
+          "f": [
+            [
+              0,
+              1,
+              4,
+              3
+            ],
+            [
+              1,
+              2,
+              5,
+              4
+            ],
+            [
+              3,
+              4,
+              7,
+              6
+            ],
+            [
+              4,
+              5,
+              8,
+              7
+            ]
+          ],
+          "p": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              3.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.4,
+              1.0,
+              0.0
+            ],
+            [
+              3.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              2.0,
+              0.0
+            ],
+            [
+              1.0,
+              2.0,
+              0.0
+            ],
+            [
+              3.0,
+              2.0,
+              0.0
+            ]
+          ],
+          "selected_edges": [],
+          "selected_vertices": [
+            [
+              0.4,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "id": "signed",
+        "initial": {
+          "f": [
+            [
+              0,
+              1,
+              4,
+              3
+            ],
+            [
+              1,
+              2,
+              5,
+              4
+            ],
+            [
+              3,
+              4,
+              7,
+              6
+            ],
+            [
+              4,
+              5,
+              8,
+              7
+            ]
+          ],
+          "p": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              3.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              3.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              2.0,
+              0.0
+            ],
+            [
+              1.0,
+              2.0,
+              0.0
+            ],
+            [
+              3.0,
+              2.0,
+              0.0
+            ]
+          ],
+          "selected_edges": [],
+          "selected_vertices": [
+            [
+              1.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "mask_state": null,
+        "mode_gate": true,
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"limits\": \"Explicit actual mesh selection and incident rails; no mouse projection or rail discovery\",\n  \"object_id\": 2,\n  \"op\": \"transform.vert_slide\",\n  \"status\": \"FINISHED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "limits": "Explicit actual mesh selection and incident rails; no mouse projection or rail discovery",
+            "object_id": 2,
+            "op": "transform.vert_slide",
+            "status": "FINISHED"
+          }
+        },
+        "seconds": 0.0003847,
+        "undo": true
+      },
+      "tolerance": 1e-06,
+      "max_abs_error": 8.344650270775134e-08
+    },
+    "clamped": {
+      "status": "EXACT_MATCH",
+      "fixture": {
+        "id": "clamped",
+        "kind": "modal",
+        "source": {
+          "p": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              3.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              3.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              2.0,
+              0.0
+            ],
+            [
+              1.0,
+              2.0,
+              0.0
+            ],
+            [
+              3.0,
+              2.0,
+              0.0
+            ]
+          ],
+          "f": [
+            [
+              0,
+              1,
+              4,
+              3
+            ],
+            [
+              1,
+              2,
+              5,
+              4
+            ],
+            [
+              3,
+              4,
+              7,
+              6
+            ],
+            [
+              4,
+              5,
+              8,
+              7
+            ]
+          ]
+        },
+        "op": "transform.vert_slide",
+        "params": {
+          "value": 1.5,
+          "rails": {
+            "4": [
+              5,
+              null
+            ]
+          },
+          "correct_uv": false,
+          "active_vertex": 4,
+          "use_even": false,
+          "flipped": false,
+          "use_clamp": true
+        },
+        "setup": {
+          "selection": {
+            "mode": "VERT",
+            "verts": [
+              4
+            ],
+            "edges": [],
+            "faces": [],
+            "hidden_verts": [],
+            "hidden_edges": [],
+            "hidden_faces": [],
+            "active_vert": 4,
+            "active_face": null
+          }
+        }
+      },
+      "blender": {
+        "p": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            3.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            3.0,
+            1.0,
+            0.0
+          ],
+          [
+            3.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            2.0,
+            0.0
+          ],
+          [
+            1.0,
+            2.0,
+            0.0
+          ],
+          [
+            3.0,
+            2.0,
+            0.0
+          ]
+        ],
+        "f": [
+          [
+            0,
+            1,
+            4,
+            3
+          ],
+          [
+            1,
+            2,
+            5,
+            4
+          ],
+          [
+            3,
+            4,
+            7,
+            6
+          ],
+          [
+            4,
+            5,
+            8,
+            7
+          ]
+        ],
+        "selected_vertices": [
+          [
+            3.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "selected_edges": []
+      },
+      "native": {
+        "final": {
+          "f": [
+            [
+              0,
+              1,
+              4,
+              3
+            ],
+            [
+              1,
+              2,
+              5,
+              4
+            ],
+            [
+              3,
+              4,
+              7,
+              6
+            ],
+            [
+              4,
+              5,
+              8,
+              7
+            ]
+          ],
+          "p": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              3.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              3.0,
+              1.0,
+              0.0
+            ],
+            [
+              3.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              2.0,
+              0.0
+            ],
+            [
+              1.0,
+              2.0,
+              0.0
+            ],
+            [
+              3.0,
+              2.0,
+              0.0
+            ]
+          ],
+          "selected_edges": [],
+          "selected_vertices": [
+            [
+              3.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "id": "clamped",
+        "initial": {
+          "f": [
+            [
+              0,
+              1,
+              4,
+              3
+            ],
+            [
+              1,
+              2,
+              5,
+              4
+            ],
+            [
+              3,
+              4,
+              7,
+              6
+            ],
+            [
+              4,
+              5,
+              8,
+              7
+            ]
+          ],
+          "p": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              3.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              3.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              2.0,
+              0.0
+            ],
+            [
+              1.0,
+              2.0,
+              0.0
+            ],
+            [
+              3.0,
+              2.0,
+              0.0
+            ]
+          ],
+          "selected_edges": [],
+          "selected_vertices": [
+            [
+              1.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "mask_state": null,
+        "mode_gate": true,
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"limits\": \"Explicit actual mesh selection and incident rails; no mouse projection or rail discovery\",\n  \"object_id\": 2,\n  \"op\": \"transform.vert_slide\",\n  \"status\": \"FINISHED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "limits": "Explicit actual mesh selection and incident rails; no mouse projection or rail discovery",
+            "object_id": 2,
+            "op": "transform.vert_slide",
+            "status": "FINISHED"
+          }
+        },
+        "seconds": 0.0004,
+        "undo": true
+      },
+      "tolerance": 1e-06,
+      "max_abs_error": 0
+    },
+    "extrapolated": {
+      "status": "EXACT_MATCH",
+      "fixture": {
+        "id": "extrapolated",
+        "kind": "modal",
+        "source": {
+          "p": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              3.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              3.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              2.0,
+              0.0
+            ],
+            [
+              1.0,
+              2.0,
+              0.0
+            ],
+            [
+              3.0,
+              2.0,
+              0.0
+            ]
+          ],
+          "f": [
+            [
+              0,
+              1,
+              4,
+              3
+            ],
+            [
+              1,
+              2,
+              5,
+              4
+            ],
+            [
+              3,
+              4,
+              7,
+              6
+            ],
+            [
+              4,
+              5,
+              8,
+              7
+            ]
+          ]
+        },
+        "op": "transform.vert_slide",
+        "params": {
+          "value": 1.5,
+          "rails": {
+            "4": [
+              5,
+              null
+            ]
+          },
+          "correct_uv": false,
+          "active_vertex": 4,
+          "use_even": false,
+          "flipped": false,
+          "use_clamp": false
+        },
+        "setup": {
+          "selection": {
+            "mode": "VERT",
+            "verts": [
+              4
+            ],
+            "edges": [],
+            "faces": [],
+            "hidden_verts": [],
+            "hidden_edges": [],
+            "hidden_faces": [],
+            "active_vert": 4,
+            "active_face": null
+          }
+        }
+      },
+      "blender": {
+        "p": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            3.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            4.0,
+            1.0,
+            0.0
+          ],
+          [
+            3.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            2.0,
+            0.0
+          ],
+          [
+            1.0,
+            2.0,
+            0.0
+          ],
+          [
+            3.0,
+            2.0,
+            0.0
+          ]
+        ],
+        "f": [
+          [
+            0,
+            1,
+            4,
+            3
+          ],
+          [
+            1,
+            2,
+            5,
+            4
+          ],
+          [
+            3,
+            4,
+            7,
+            6
+          ],
+          [
+            4,
+            5,
+            8,
+            7
+          ]
+        ],
+        "selected_vertices": [
+          [
+            4.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "selected_edges": []
+      },
+      "native": {
+        "final": {
+          "f": [
+            [
+              0,
+              1,
+              4,
+              3
+            ],
+            [
+              1,
+              2,
+              5,
+              4
+            ],
+            [
+              3,
+              4,
+              7,
+              6
+            ],
+            [
+              4,
+              5,
+              8,
+              7
+            ]
+          ],
+          "p": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              3.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              4.0,
+              1.0,
+              0.0
+            ],
+            [
+              3.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              2.0,
+              0.0
+            ],
+            [
+              1.0,
+              2.0,
+              0.0
+            ],
+            [
+              3.0,
+              2.0,
+              0.0
+            ]
+          ],
+          "selected_edges": [],
+          "selected_vertices": [
+            [
+              4.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "id": "extrapolated",
+        "initial": {
+          "f": [
+            [
+              0,
+              1,
+              4,
+              3
+            ],
+            [
+              1,
+              2,
+              5,
+              4
+            ],
+            [
+              3,
+              4,
+              7,
+              6
+            ],
+            [
+              4,
+              5,
+              8,
+              7
+            ]
+          ],
+          "p": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              3.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              3.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              2.0,
+              0.0
+            ],
+            [
+              1.0,
+              2.0,
+              0.0
+            ],
+            [
+              3.0,
+              2.0,
+              0.0
+            ]
+          ],
+          "selected_edges": [],
+          "selected_vertices": [
+            [
+              1.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "mask_state": null,
+        "mode_gate": true,
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"limits\": \"Explicit actual mesh selection and incident rails; no mouse projection or rail discovery\",\n  \"object_id\": 2,\n  \"op\": \"transform.vert_slide\",\n  \"status\": \"FINISHED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "limits": "Explicit actual mesh selection and incident rails; no mouse projection or rail discovery",
+            "object_id": 2,
+            "op": "transform.vert_slide",
+            "status": "FINISHED"
+          }
+        },
+        "seconds": 0.0003757,
+        "undo": true
+      },
+      "tolerance": 1e-06,
+      "max_abs_error": 0
+    },
+    "even": {
+      "status": "NUMERICAL_MATCH",
+      "fixture": {
+        "id": "even",
+        "kind": "modal",
+        "source": {
+          "p": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              3.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              3.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              2.0,
+              0.0
+            ],
+            [
+              1.0,
+              2.0,
+              0.0
+            ],
+            [
+              3.0,
+              2.0,
+              0.0
+            ]
+          ],
+          "f": [
+            [
+              0,
+              1,
+              4,
+              3
+            ],
+            [
+              1,
+              2,
+              5,
+              4
+            ],
+            [
+              3,
+              4,
+              7,
+              6
+            ],
+            [
+              4,
+              5,
+              8,
+              7
+            ]
+          ]
+        },
+        "op": "transform.vert_slide",
+        "params": {
+          "value": 0.4,
+          "rails": {
+            "4": [
+              5,
+              null
+            ]
+          },
+          "correct_uv": false,
+          "active_vertex": 4,
+          "use_even": true,
+          "flipped": false,
+          "use_clamp": true
+        },
+        "setup": {
+          "selection": {
+            "mode": "VERT",
+            "verts": [
+              4
+            ],
+            "edges": [],
+            "faces": [],
+            "hidden_verts": [],
+            "hidden_edges": [],
+            "hidden_faces": [],
+            "active_vert": 4,
+            "active_face": null
+          }
+        }
+      },
+      "blender": {
+        "p": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            3.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            1.7999999523162842,
+            1.0,
+            0.0
+          ],
+          [
+            3.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            2.0,
+            0.0
+          ],
+          [
+            1.0,
+            2.0,
+            0.0
+          ],
+          [
+            3.0,
+            2.0,
+            0.0
+          ]
+        ],
+        "f": [
+          [
+            0,
+            1,
+            4,
+            3
+          ],
+          [
+            1,
+            2,
+            5,
+            4
+          ],
+          [
+            3,
+            4,
+            7,
+            6
+          ],
+          [
+            4,
+            5,
+            8,
+            7
+          ]
+        ],
+        "selected_vertices": [
+          [
+            1.7999999523162842,
+            1.0,
+            0.0
+          ]
+        ],
+        "selected_edges": []
+      },
+      "native": {
+        "final": {
+          "f": [
+            [
+              0,
+              1,
+              4,
+              3
+            ],
+            [
+              1,
+              2,
+              5,
+              4
+            ],
+            [
+              3,
+              4,
+              7,
+              6
+            ],
+            [
+              4,
+              5,
+              8,
+              7
+            ]
+          ],
+          "p": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              3.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              1.8,
+              1.0,
+              0.0
+            ],
+            [
+              3.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              2.0,
+              0.0
+            ],
+            [
+              1.0,
+              2.0,
+              0.0
+            ],
+            [
+              3.0,
+              2.0,
+              0.0
+            ]
+          ],
+          "selected_edges": [],
+          "selected_vertices": [
+            [
+              1.8,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "id": "even",
+        "initial": {
+          "f": [
+            [
+              0,
+              1,
+              4,
+              3
+            ],
+            [
+              1,
+              2,
+              5,
+              4
+            ],
+            [
+              3,
+              4,
+              7,
+              6
+            ],
+            [
+              4,
+              5,
+              8,
+              7
+            ]
+          ],
+          "p": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              3.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              3.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              2.0,
+              0.0
+            ],
+            [
+              1.0,
+              2.0,
+              0.0
+            ],
+            [
+              3.0,
+              2.0,
+              0.0
+            ]
+          ],
+          "selected_edges": [],
+          "selected_vertices": [
+            [
+              1.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "mask_state": null,
+        "mode_gate": true,
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"limits\": \"Explicit actual mesh selection and incident rails; no mouse projection or rail discovery\",\n  \"object_id\": 2,\n  \"op\": \"transform.vert_slide\",\n  \"status\": \"FINISHED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "limits": "Explicit actual mesh selection and incident rails; no mouse projection or rail discovery",
+            "object_id": 2,
+            "op": "transform.vert_slide",
+            "status": "FINISHED"
+          }
+        },
+        "seconds": 0.0003911,
+        "undo": true
+      },
+      "tolerance": 1e-06,
+      "max_abs_error": 4.768371586472142e-08
+    },
+    "flipped": {
+      "status": "NUMERICAL_MATCH",
+      "fixture": {
+        "id": "flipped",
+        "kind": "modal",
+        "source": {
+          "p": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              3.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              3.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              2.0,
+              0.0
+            ],
+            [
+              1.0,
+              2.0,
+              0.0
+            ],
+            [
+              3.0,
+              2.0,
+              0.0
+            ]
+          ],
+          "f": [
+            [
+              0,
+              1,
+              4,
+              3
+            ],
+            [
+              1,
+              2,
+              5,
+              4
+            ],
+            [
+              3,
+              4,
+              7,
+              6
+            ],
+            [
+              4,
+              5,
+              8,
+              7
+            ]
+          ]
+        },
+        "op": "transform.vert_slide",
+        "params": {
+          "value": 0.4,
+          "rails": {
+            "4": [
+              5,
+              null
+            ]
+          },
+          "correct_uv": false,
+          "active_vertex": 4,
+          "use_even": true,
+          "flipped": true,
+          "use_clamp": true
+        },
+        "setup": {
+          "selection": {
+            "mode": "VERT",
+            "verts": [
+              4
+            ],
+            "edges": [],
+            "faces": [],
+            "hidden_verts": [],
+            "hidden_edges": [],
+            "hidden_faces": [],
+            "active_vert": 4,
+            "active_face": null
+          }
+        }
+      },
+      "blender": {
+        "p": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            3.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            2.200000047683716,
+            1.0,
+            0.0
+          ],
+          [
+            3.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            2.0,
+            0.0
+          ],
+          [
+            1.0,
+            2.0,
+            0.0
+          ],
+          [
+            3.0,
+            2.0,
+            0.0
+          ]
+        ],
+        "f": [
+          [
+            0,
+            1,
+            4,
+            3
+          ],
+          [
+            1,
+            2,
+            5,
+            4
+          ],
+          [
+            3,
+            4,
+            7,
+            6
+          ],
+          [
+            4,
+            5,
+            8,
+            7
+          ]
+        ],
+        "selected_vertices": [
+          [
+            2.200000047683716,
+            1.0,
+            0.0
+          ]
+        ],
+        "selected_edges": []
+      },
+      "native": {
+        "final": {
+          "f": [
+            [
+              0,
+              1,
+              4,
+              3
+            ],
+            [
+              1,
+              2,
+              5,
+              4
+            ],
+            [
+              3,
+              4,
+              7,
+              6
+            ],
+            [
+              4,
+              5,
+              8,
+              7
+            ]
+          ],
+          "p": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              3.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              2.2,
+              1.0,
+              0.0
+            ],
+            [
+              3.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              2.0,
+              0.0
+            ],
+            [
+              1.0,
+              2.0,
+              0.0
+            ],
+            [
+              3.0,
+              2.0,
+              0.0
+            ]
+          ],
+          "selected_edges": [],
+          "selected_vertices": [
+            [
+              2.2,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "id": "flipped",
+        "initial": {
+          "f": [
+            [
+              0,
+              1,
+              4,
+              3
+            ],
+            [
+              1,
+              2,
+              5,
+              4
+            ],
+            [
+              3,
+              4,
+              7,
+              6
+            ],
+            [
+              4,
+              5,
+              8,
+              7
+            ]
+          ],
+          "p": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              3.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              3.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              2.0,
+              0.0
+            ],
+            [
+              1.0,
+              2.0,
+              0.0
+            ],
+            [
+              3.0,
+              2.0,
+              0.0
+            ]
+          ],
+          "selected_edges": [],
+          "selected_vertices": [
+            [
+              1.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "mask_state": null,
+        "mode_gate": true,
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"limits\": \"Explicit actual mesh selection and incident rails; no mouse projection or rail discovery\",\n  \"object_id\": 2,\n  \"op\": \"transform.vert_slide\",\n  \"status\": \"FINISHED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "limits": "Explicit actual mesh selection and incident rails; no mouse projection or rail discovery",
+            "object_id": 2,
+            "op": "transform.vert_slide",
+            "status": "FINISHED"
+          }
+        },
+        "seconds": 0.0003851,
+        "undo": true
+      },
+      "tolerance": 1e-06,
+      "max_abs_error": 4.7683715642676816e-08
+    },
+    "even_signed": {
+      "status": "NUMERICAL_MATCH",
+      "fixture": {
+        "id": "even_signed",
+        "kind": "modal",
+        "source": {
+          "p": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              3.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              3.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              2.0,
+              0.0
+            ],
+            [
+              1.0,
+              2.0,
+              0.0
+            ],
+            [
+              3.0,
+              2.0,
+              0.0
+            ]
+          ],
+          "f": [
+            [
+              0,
+              1,
+              4,
+              3
+            ],
+            [
+              1,
+              2,
+              5,
+              4
+            ],
+            [
+              3,
+              4,
+              7,
+              6
+            ],
+            [
+              4,
+              5,
+              8,
+              7
+            ]
+          ]
+        },
+        "op": "transform.vert_slide",
+        "params": {
+          "value": -0.2,
+          "rails": {
+            "4": [
+              5,
+              null
+            ]
+          },
+          "correct_uv": false,
+          "active_vertex": 4,
+          "use_even": true,
+          "flipped": true,
+          "use_clamp": false
+        },
+        "setup": {
+          "selection": {
+            "mode": "VERT",
+            "verts": [
+              4
+            ],
+            "edges": [],
+            "faces": [],
+            "hidden_verts": [],
+            "hidden_edges": [],
+            "hidden_faces": [],
+            "active_vert": 4,
+            "active_face": null
+          }
+        }
+      },
+      "blender": {
+        "p": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            3.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            3.4000000953674316,
+            1.0,
+            0.0
+          ],
+          [
+            3.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            2.0,
+            0.0
+          ],
+          [
+            1.0,
+            2.0,
+            0.0
+          ],
+          [
+            3.0,
+            2.0,
+            0.0
+          ]
+        ],
+        "f": [
+          [
+            0,
+            1,
+            4,
+            3
+          ],
+          [
+            1,
+            2,
+            5,
+            4
+          ],
+          [
+            3,
+            4,
+            7,
+            6
+          ],
+          [
+            4,
+            5,
+            8,
+            7
+          ]
+        ],
+        "selected_vertices": [
+          [
+            3.4000000953674316,
+            1.0,
+            0.0
+          ]
+        ],
+        "selected_edges": []
+      },
+      "native": {
+        "final": {
+          "f": [
+            [
+              0,
+              1,
+              4,
+              3
+            ],
+            [
+              1,
+              2,
+              5,
+              4
+            ],
+            [
+              3,
+              4,
+              7,
+              6
+            ],
+            [
+              4,
+              5,
+              8,
+              7
+            ]
+          ],
+          "p": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              3.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              3.4,
+              1.0,
+              0.0
+            ],
+            [
+              3.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              2.0,
+              0.0
+            ],
+            [
+              1.0,
+              2.0,
+              0.0
+            ],
+            [
+              3.0,
+              2.0,
+              0.0
+            ]
+          ],
+          "selected_edges": [],
+          "selected_vertices": [
+            [
+              3.4,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "id": "even_signed",
+        "initial": {
+          "f": [
+            [
+              0,
+              1,
+              4,
+              3
+            ],
+            [
+              1,
+              2,
+              5,
+              4
+            ],
+            [
+              3,
+              4,
+              7,
+              6
+            ],
+            [
+              4,
+              5,
+              8,
+              7
+            ]
+          ],
+          "p": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              3.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              3.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              2.0,
+              0.0
+            ],
+            [
+              1.0,
+              2.0,
+              0.0
+            ],
+            [
+              3.0,
+              2.0,
+              0.0
+            ]
+          ],
+          "selected_edges": [],
+          "selected_vertices": [
+            [
+              1.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "mask_state": null,
+        "mode_gate": true,
+        "redo": true,
+        "reply": {
+          "content": [
+            {
+              "text": "{\n  \"backend\": \"rust_native\",\n  \"changed\": true,\n  \"limits\": \"Explicit actual mesh selection and incident rails; no mouse projection or rail discovery\",\n  \"object_id\": 2,\n  \"op\": \"transform.vert_slide\",\n  \"status\": \"FINISHED\"\n}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "backend": "rust_native",
+            "changed": true,
+            "limits": "Explicit actual mesh selection and incident rails; no mouse projection or rail discovery",
+            "object_id": 2,
+            "op": "transform.vert_slide",
+            "status": "FINISHED"
+          }
+        },
+        "seconds": 0.0003848,
+        "undo": true
+      },
+      "tolerance": 1e-06,
+      "max_abs_error": 9.536743172944284e-08
+    }
+  },
+  "passed": 8,
+  "failed": 0,
+  "scope": "One selected grid vertex, explicit positive destination, no snapping, no UV adjustment. Ordered faces/positions, selected geometry and native undo/redo."
+}

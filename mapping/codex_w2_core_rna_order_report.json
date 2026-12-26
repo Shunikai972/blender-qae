@@ -1,0 +1,10 @@
+{
+  "reference": "5.2.2 LTS",
+  "build": "d13f752e3b9c",
+  "source_sha256": "b152284169e24e80a39a0d06c3fd90c3fc84db49a03f328d10a8587eec1893f8",
+  "scope": "Ordered generated Rust metadata and bpy first lookup only. No callbacks or native speed inference.",
+  "groups": 4012,
+  "failed": 0,
+  "ordered_properties": 76856,
+  "errors": {}
+}

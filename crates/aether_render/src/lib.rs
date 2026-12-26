@@ -10,7 +10,11 @@
 #[cfg(feature = "vulkan")]
 pub mod gpu;
 pub mod displacement;
+pub mod exr_multilayer;
+pub mod ies;
 pub mod oidn;
+pub mod sky_hosek;
+pub mod sky_nishita;
 pub mod workbench;
 pub use workbench::draw_workbench_wireframe;
 

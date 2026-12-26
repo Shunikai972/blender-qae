@@ -1,7 +1,12 @@
 {
   "reference": "Blender 5.2.2 d13f752e3b9c4f8c261cda552b1021f8bcc0382c",
   "scope": "W2 A4 physics/volumes + exclusive VDB/Alembic files",
-  "statuses": {},
+  "statuses": {
+    "EXACT_MATCH": 9,
+    "NUMERICAL_MATCH": 2,
+    "PARTIAL": 27,
+    "QUALITY_COMPARISON": 6
+  },
   "entries": [
     {
       "id": "vdb.half.scalar",
@@ -75,8 +80,9 @@
     },
     {
       "id": "abc.instances",
-      "status": "UNTESTED",
-      "criterion": "Referenced objects, shared topology and property paths, sample clock semantics"
+      "status": "PARTIAL",
+      "criterion": "Referenced objects, shared topology and property paths, sample clock semantics",
+      "evidence": "R10 6 EXACT_MATCH via Blender export + reimport of two collection instances over three frames, animated parent transforms and shared animated prototype P, face counts/indices with winding conversion. Native guards reject absent, dangling and cyclic references. Nested/virtual children, prototype transform instances and writing instances remain untested."
     },
     {
       "id": "fluid.mac.advection",
@@ -188,14 +194,15 @@
     },
     {
       "id": "particle.hair",
-      "status": "UNTESTED",
-      "criterion": "Hair/cloth strands spring constraints, root behavior/interpolation; independent Blender fixture"
+      "status": "PARTIAL",
+      "criterion": "Hair/cloth strands spring constraints, root behavior/interpolation; independent Blender fixture",
+      "evidence": "R10 12 NUMERICAL_MATCH Blender co_hair vs uniform parent keys, Cardinal and B-spline, 4 and 5 segments, rotated translated emitter, 156 samples including roots, max 5.67510724e-7 m tol 2e-6. No dynamic simulation, spring/cloth, child strand or nonuniform key time claims."
     },
     {
       "id": "cache.version",
       "status": "PARTIAL",
       "criterion": "Existing write JSON only; typed load schema/validation, exact playback and corruption limits",
-      "evidence": "Native typed AETSIM02 CRC32 bounded read/write, corruption and truncation checks; no Blender disk cache parity yet."
+      "evidence": "Native typed AETSIM02 CRC32 bounded read/write corruption tests; separate actual Mantaflow UNI, RAW mixed VDB point+velocity, and real Blender BPHYS cloth/softbody native read+RAW rewrite and disk playback. No claim AETSIM02 format is Blender cache."
     },
     {
       "id": "cache.restart",
@@ -207,7 +214,7 @@
       "id": "cache.native_blender",
       "status": "EXACT_MATCH",
       "criterion": "Authentic BPHYS/Manta cache formats, no claim of compatibility from own JSON",
-      "evidence": "48 genuine UNI records (liquid 18/gas 30, six frames each) decompressed source vs native transcode byte-identical MNT3/PB02/PD01. R5 native reencoded 18 liquid data UNI (different compressed bytes), source configuration and .blend unchanged; separate actual Blender factory instances reopen and bake mesh. All six .bobj.gz decompressed payloads exactly identical (648–662 vertices, 1292–1320 triangles), including vertex/normal/topology; no native .bobj encoder, native config, BPHYS/4D/secondary particle support. R7 six complete RAW OPENVDB archives reconstructed both PointDataGrid and velocity natively, independent SDK data and actual bake_mesh replay all 12 payload assertions exact; separate negative frame3 substituted frame1 cache produced original frame1 mesh SHA. BPHYS, native config, secondary/4D mesh encoder remain."
+      "evidence": "48 genuine UNI records (liquid 18/gas 30, six frames each) decompressed source vs native transcode byte-identical MNT3/PB02/PD01. R5 native reencoded 18 liquid data UNI (different compressed bytes), source configuration and .blend unchanged; separate actual Blender factory instances reopen and bake mesh. All six .bobj.gz decompressed payloads exactly identical (648–662 vertices, 1292–1320 triangles), including vertex/normal/topology; no native .bobj encoder, native config, BPHYS/4D/secondary particle support. R7 six complete RAW OPENVDB archives reconstructed both PointDataGrid and velocity natively, independent SDK data and actual bake_mesh replay all 12 payload assertions exact; separate negative frame3 substituted frame1 cache produced original frame1 mesh SHA. R9 BPHYS filtered-Zstd genuine cloth+softbody caches: 12 native RAW full data bytes exact against independent libzstd, 12 actual .blend reopened evaluated vertex frames exact, 1 negative consumption (cache-only vertex z+0.125 exactly observed, neighbor unchanged). R10 Rigid body type6 named/indexed disk cache replay 6 EXACT + 1 NUM; Blender default toggle still crashes; native config, secondary/4D mesh encoder remain."
     },
     {
       "id": "blender.physics.reference",
@@ -256,6 +263,12 @@
       "status": "QUALITY_COMPARISON",
       "criterion": "Native signed-dihedral XPBD analytic gradients, triangular manifold hinge constraints and actual Blender angle trajectories",
       "evidence": "3 Rust new tests (finite-difference gradients, folded pinned solve, nonincident VF + negative off). Actual Blender Angular hinge B=.1,10 native final .706624138/.008868160 rad vs .703042033/.008680247; max angle .036352715/.002486798 rad, final .003582105/.000187913, max vertex .036352177/.002486799m, 0 pin drift/degenerate. Source-derived mapping internal frames gravity*.001 fps², stiffness B*.1 edge/3 fps², one free vertex damping .5/9 fps, structural k 50/mean edge × fps². No fitted params; only this case; broad old cloth .430m remains."
+    },
+    {
+      "id": "cache.bphys",
+      "status": "EXACT_MATCH",
+      "criterion": "Native BPHYSICS bounded standard point channel read, current filtered Zstd and RAW writer, genuine cache reproduction and positive/negative Blender disk replay",
+      "evidence": "Actual Blender cloth type2 16 pts mask0x16 (locations, velocities, xconst), softbody type0 8 pts mask0x6 (loc/vel), six frames each. All 12 Rust raw caches byte-identical independent official libzstd inverse transpose/delta oracle including all channels; 12 original vs native disk cache .blend evaluated vertices byte/numeric exact. Separate negative clone frame3 cloth vertex3 z+0.125 m cache-only, actual Blender same exact change and unchanged neighbor proving consumption. 24 EXACT +1 separate NUM/0 failed. Zstd frame magic/window/content size/checksum bounds, typed values incl signed zero, unknown flags/boid/extra/custom headers/LZO/LZMA/deprecated 4/8 explicit rejection. R10 type6 RigidBody actual Blender named cache index 0, location and identity quaternion mask 0x0a, six original vs Rust RAW .blend reopens exact, negative control changes z by 0.125 m. Default empty cache name index -1 still crashes Blender. Particle type1 UNTESTED. No native Zstd compression writer, no solver parity."
     }
   ],
   "rust_first_link": {
@@ -297,7 +310,7 @@
       "count": 6,
       "exact": 2,
       "numerical": 4,
-      "max_abs": 5.960464477539063e-8,
+      "max_abs": 5.960464477539063e-08,
       "sha256": "0bbbd8694853eae82cccceb023a3436e578e4c1de7172e8f133878ea9da435b6",
       "prior_failed_fixed": true
     },
@@ -336,12 +349,12 @@
       "max_position_voxel": {
         "8": 0.006496798496106888,
         "16": 0.00018984707211123507,
-        "32": 7.908853596279382e-7
+        "32": 7.908853596279382e-07
       },
       "max_position_world_m": {
         "8": 0.0012181497180200414,
-        "16": 0.000035596326020856575,
-        "32": 1.4829100493023843e-7
+        "16": 3.5596326020856575e-05,
+        "32": 1.4829100493023843e-07
       },
       "max_velocity_quantized_error": 0,
       "flag_mismatches": 0,
@@ -362,6 +375,14 @@
       "max_position_m": 0.03635217686100694,
       "max_pin_drift_m": 0,
       "sha256": "d791410349fc065b51e79ad87fd4dc84faa3425b161c3654996a0cabed3df0e5"
+    },
+    "bphys_w9": {
+      "count": 25,
+      "exact": 24,
+      "negative_consumption_numerical": 1,
+      "failed": 0,
+      "observed_delta_m": 0.125,
+      "sha256": "7d9b4a2e14c75573bbdb18c460f52e4e369fe3a0f6a9c796b302c7538996cbec"
     }
   },
   "rust_third_link": {
@@ -408,5 +429,79 @@
     "passed": 104,
     "failed": 0,
     "notes": "97 R7 contained; R8 +3 A4 native gradient/unfold/positional VF opt-out tests, +4 new shared IO A5 tangents tests (total 8 A5 shared, not attributed to A4)."
+  },
+  "rust_ninth_link": {
+    "historical": 62,
+    "new_a4": 36,
+    "new_shared_a5": 8,
+    "new_shared_exr": 3,
+    "passed": 109,
+    "failed": 0,
+    "notes": "104 R8 contained; 2 new A4 BPHYS tests; 3 new shared EXR tests (other owner, not A4)."
+  },
+  "R10_rigid_cache": {
+    "report": "mapping/codex_w10_rigid_cache_report.json",
+    "sha256": "8019a6989b068dbb11e9d015ce8fa16cef83bf542511052d38e92b38c4ec3cff",
+    "EXACT_MATCH": 6,
+    "NUMERICAL_MATCH": 1,
+    "FAILED": 0,
+    "differential_rc": 0,
+    "isolated_rustc_unit_tests": {
+      "passed": 2,
+      "failed": 0,
+      "rc": 0,
+      "cargo": false
+    },
+    "reference_default_toggle": {
+      "status": "FAILED",
+      "blender_exit_code": 3221225477,
+      "python_exit_code": 1,
+      "stack": "ptcache_filepath, BKE_ptcache_id_clear, BKE_ptcache_toggle_disk_cache, read 0x2a"
+    },
+    "cargo_replay": {
+      "build_rc": 0,
+      "differential_rc": 0,
+      "passed": 7,
+      "binary_sha256": "e748c277db0c0a792afba8f527eb02bb4852f92509844ebc51a2c82c94058eaf"
+    }
+  },
+  "checkpoint_a3_r11_curves": {
+    "status_counts": {
+      "EXACT_MATCH": 9,
+      "NUMERICAL_MATCH": 2,
+      "PARTIAL": 25,
+      "UNTESTED": 2,
+      "QUALITY_COMPARISON": 6
+    },
+    "scope": "Inventory recount only. Earlier evidence retained."
+  },
+  "R10_instances": {
+    "report": "mapping/codex_w10_instances_report.json",
+    "sha256": "f67aa683821a0c1c3d492936a7c8558a4d6532ee425460efafd9ed57cefd6a57",
+    "passed": 6,
+    "failed": 0,
+    "rc": 0,
+    "isolated_rustc": true,
+    "cargo": false
+  },
+  "R10_hair": {
+    "report": "mapping/codex_w10_hair_report.json",
+    "sha256": "550486d9e0c3a75044c315c83aad012df6d448f50c9d26111317b5448f69c07c",
+    "passed": 12,
+    "failed": 0,
+    "rc": 0,
+    "isolated_rustc": true,
+    "cargo": false,
+    "unit_test": {
+      "passed": 1,
+      "failed": 0,
+      "rc": 0
+    }
+  },
+  "post258_recount": {
+    "EXACT_MATCH": 9,
+    "NUMERICAL_MATCH": 2,
+    "PARTIAL": 27,
+    "QUALITY_COMPARISON": 6
   }
 }

@@ -1,0 +1,117 @@
+<section id="editor" class="card">
+<style>
+#editor{margin-bottom:20px}#editor .columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+#editor button,#editor input,#editor select{background:#1b2b40;color:#deecff;padding:7px;border:1px solid #446080;border-radius:5px;margin:2px}
+#editor select[multiple]{width:95%}#editor button{cursor:pointer}#editor button:hover{background:#304d70}
+#editor pre{max-height:160px;overflow:auto;white-space:pre-wrap}#editor h3{margin:12px 0}
+</style>
+<h2>Atelier de scène</h2>
+<button data-op="cube">+ Cube</button><button data-op="undo">Annuler</button><button data-op="redo">Rétablir</button>
+<button data-op="save">Sauver la scène</button><button data-op="load">Recharger la scène</button>
+<div class="columns">
+<div><h3>Objets · Ctrl / Maj</h3><select multiple size="7" aria-label="Objets"></select></div>
+<div><h3>Inspecteur</h3><output></output><p>Translation <input type="number" value="0.5" step="0.1" min="0" max="100" aria-label="Pas"></p>
+<svg width="176" height="120" viewBox="0 0 176 120" aria-label="Translation locale par glissement" style="touch-action:none">
+<g stroke-width="8" stroke-linecap="round" style="cursor:grab">
+<line x1="84" y1="72" x2="150" y2="72" stroke="#fe747a" data-axis="x"/>
+<line x1="84" y1="72" x2="28" y2="100" stroke="#90d948" data-axis="y"/>
+<line x1="84" y1="72" x2="84" y2="20" stroke="#6facff" data-axis="z"/>
+</g>
+<g fill="currentColor"><text x="160" y="77">X</text><text x="10" y="108">Y</text><text x="95" y="22">Z</text></g>
+</svg><div class="axes"></div></div>
+<div><h3>Modificateurs</h3><select aria-label="Modificateur"><option>BEVEL</option><option>MIRROR</option><option>SOLIDIFY</option></select><button data-op="add">Ajouter</button><div class="stack"></div></div>
+</div>
+<p>Image <input type="range" min="1" max="250" aria-label="Chronologie"><input type="number" min="-1048574" max="1048574" aria-label="Image"><span></span></p>
+<h3>Supervision IA</h3><button data-op="validate">validate.scene</button><button data-op="refresh">Actualiser</button>
+<pre aria-live="polite"></pre>
+<script>
+(()=>{
+const root=document.currentScript.parentElement,q=s=>root.querySelector(s),list=q('select'),log=q('pre');
+const [step,time,frame]=root.querySelectorAll('input');
+let data,busy=false;
+const ids=()=>Array.from(list.selectedOptions,o=>o.value);
+function button(parent,label,fn){
+ const b=document.createElement('button');b.textContent=label;b.onclick=fn;parent.append(b);
+}
+function inspect(){
+ const sel=ids(),o=data.objects.find(o=>o.id===sel[0]),stack=q('.stack');stack.replaceChildren();
+ q('output').textContent=o?sel.length+' sélection · '+o.name+' · '+o.type+' · '+o.vertices+' sommets · XYZ '+o.location.join(', '):'Aucune sélection';
+ if(sel.length===1)o.stack.forEach(([name,on],i)=>{
+  const row=document.createElement('div');stack.append(row);
+  button(row,(on?'● ':'○ ')+name,()=>run('toggle/'+sel+'/'+i));
+  if(i)button(row,'↑',()=>run('up/'+sel+'/'+i));
+  button(row,'Retirer',()=>run('remove/'+sel+'/'+i));
+ });
+}
+async function run(op){
+ if(busy)return;busy=true;root.inert=true;
+ try{
+  let selected=ids(),error='';
+  if(op!=='refresh'){
+   const res=await fetch('/api/edit/at/'+data.view_token+'/'+op,{method:'POST',headers:{'X-Aether-Edit':'1'}});
+   if(!res.ok)throw Error('Requête refusée');
+   const result=await res.json();if(!result.ok){if(!result.stale)throw Error(result.error);error=result.error;selected=[];} if(!error){
+   log.textContent=op+' · '+JSON.stringify(result.result,null,2);
+   window.dispatchEvent(new Event('aether-edit'));
+   if(op!=='save'&&op!=='validate'){
+    const page=await fetch('/',{cache:'no-store'});
+    if(page.ok){
+     const doc=new DOMParser().parseFromString(await page.text(),'text/html');
+     for(const sel of ['body > h1','body > .grid','body > .card:not(.viewer):not(#editor)']){
+      const fresh=doc.querySelectorAll(sel);
+      document.querySelectorAll(sel).forEach((el,i)=>{if(fresh[i])el.replaceWith(fresh[i])});
+     }
+    }
+   }
+  }
+  }
+  data=await (await fetch('/api/editor',{cache:'no-store'})).json();
+  list.replaceChildren();
+  data.objects.forEach((o,i)=>{
+   const item=new Option(o.collection+' / '+o.name,o.id);
+   item.selected=op==='cube'&&!error?i===data.objects.length-1:selected.includes(o.id);list.add(item);
+  });
+  if(!error&&list.selectedIndex<0&&list.length)list.selectedIndex=0;
+  time.value=frame.value=data.frame;q('span').textContent=data.fps+' ips · rév. '+data.revision;
+  inspect();if(error)log.textContent=error;
+ }catch(e){log.textContent=e.message}finally{busy=false;root.inert=false}
+}
+list.onchange=inspect;
+// Listen for the release at window capture phase: a physical drag naturally
+// leaves the eight-pixel SVG stroke (and may land on the adjacent label).
+// Native pointer capture is a convenience, not a condition for committing.
+const gizmo=q('svg');let drag=null;
+function dragDelta(e,d){
+ const dx=e.clientX-d.x,dy=e.clientY-d.y;
+ const px={x:dx,y:(dy-2*dx)/Math.sqrt(5),z:-dy}[d.axis];
+ return Math.max(-100,Math.min(100,Math.round(px*d.step)/100));
+}
+gizmo.addEventListener('pointerdown',e=>{
+ const line=e.target.closest?.('[data-axis]'),selected=ids();
+ if(!line||drag||busy||!selected.length||e.button!==0||!step.checkValidity()||!Number.isFinite(step.valueAsNumber))return;
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,axis:line.dataset.axis,step:step.valueAsNumber,selected,token:data.view_token,line};
+ e.preventDefault();
+ try{line.setPointerCapture(e.pointerId)}catch(_){/* window listeners still track this pointer */}
+});
+window.addEventListener('pointermove',e=>{
+ if(drag&&e.pointerId===drag.id)q('output').textContent=drag.axis.toUpperCase()+' : '+dragDelta(e,drag)+' m';
+},true);
+function endDrag(e,commit){
+ if(!drag||(e&&e.pointerId!==drag.id))return;
+ const d=drag,amount=commit?dragDelta(e,d):0;drag=null;
+ try{if(d.line.hasPointerCapture(d.id))d.line.releasePointerCapture(d.id)}catch(_){}
+ inspect();
+ if(amount&&!busy&&d.token===data.view_token)run(d.axis+'/'+d.selected.join(',')+'/'+amount);
+}
+window.addEventListener('pointerup',e=>endDrag(e,true),true);
+window.addEventListener('pointercancel',e=>endDrag(e,false),true);
+window.addEventListener('blur',()=>endDrag(null,false));
+for(const axis of 'xyz')for(const sign of [-1,1])button(q('.axes'),axis.toUpperCase()+(sign<0?'−':'+'),()=>run(axis+'/'+ids()+'/'+(sign*step.valueAsNumber)));
+for(const b of root.querySelectorAll('[data-op]'))b.onclick=()=>run(b.dataset.op==='add'?'add/'+ids()+'/'+q('select:not([multiple])').value:b.dataset.op);
+time.oninput=()=>frame.value=time.value;
+time.onchange=frame.onchange=()=>run('frame/'+frame.value);
+window.addEventListener('aether-pick',e=>{if(data){list.selectedIndex=data.objects.findIndex(o=>o.name===e.detail);inspect()}});
+run('refresh');
+})();
+</script>
+</section>

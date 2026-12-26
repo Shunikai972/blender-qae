@@ -1,0 +1,58 @@
+{
+  "wave": 220,
+  "blender_version": "5.2.2 LTS",
+  "passed": 5,
+  "total": 5,
+  "failed": 0,
+  "metrics": {
+    "count": 644,
+    "max_speed": 1.7456803,
+    "max_err_zero_shutter": 0,
+    "hits0": 1149,
+    "hits1": 1651,
+    "fg_err": 0,
+    "bg_err": 0,
+    "max_shadow": 0,
+    "budget_rejected": true,
+    "total_refs0": 879,
+    "total_refs1": 1428,
+    "gpu_bytes1": 26992,
+    "bin_ms1": 0.6105,
+    "gpu_ms1": 2.0791
+  },
+  "checks": [
+    {
+      "name": "capsules_zero_shutter_match_spheres",
+      "passed": true,
+      "max_error": 0,
+      "tol": 1e-05
+    },
+    {
+      "name": "mantaflow_velocity_streak_elongation",
+      "passed": true,
+      "hits0": 1149,
+      "hits1": 1651,
+      "max_speed": 1.7456803
+    },
+    {
+      "name": "capsules_bvh_sun_shadow_occluded",
+      "passed": true,
+      "max_shadow": 0,
+      "tol": 0.0
+    },
+    {
+      "name": "capsules_depth_composite_fg_and_bg",
+      "passed": true,
+      "fg_err": 0,
+      "bg_err": 0,
+      "tol": 0.0
+    },
+    {
+      "name": "capsules_tile_ref_budget_rejected",
+      "passed": true,
+      "total_refs0": 879,
+      "total_refs1": 1428,
+      "gpu_bytes": 26992
+    }
+  ]
+}

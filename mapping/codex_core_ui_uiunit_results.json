@@ -1,0 +1,12 @@
+{
+  "exit_code": 0,
+  "command": [
+    "REPO_ROOT\\target\\codex_core_ui\\debug\\build\\aether_ui\\2217cac8a6782d1c\\out\\aether_ui-2217cac8a6782d1c.exe",
+    "codex_editor::",
+    "--test-threads=1"
+  ],
+  "output": "\nrunning 2 tests\ntest codex_editor::editor_roundtrip ... ok\ntest codex_editor::editor_stable_selection_after_rows_shift ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 2.18s\n\n",
+  "exe_mtime_ns": 1798241315288024200,
+  "exe_size": 392974497,
+  "status": "PASS"
+}

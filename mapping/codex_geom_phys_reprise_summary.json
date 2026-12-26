@@ -1,0 +1,200 @@
+{
+  "at_utc": "2026-12-25T23:16:04.647695+00:00",
+  "build": "d13f752e3b9c",
+  "version": "5.2.2 LTS",
+  "reports": {
+    "before": {
+      "path": "mapping/codex_geom_phys_parity_report.json",
+      "sha256": "c8f7428372c9836d61774168e6a34b1b77256b48db9f09627e3eac3516bf02ec"
+    },
+    "surface": {
+      "path": "mapping/codex_surface_nets_parity_report.json",
+      "sha256": "7091dec87a4ca3ae779e774c29ee1f19c817d0ef70886ec9f4f9222aaff53156"
+    },
+    "cloth": {
+      "path": "mapping/codex_cloth_angular_parity_report.json",
+      "sha256": "8d594246b56ae4e6d19e12329f9d10ae712c81f97f5e1c813d70722c9f890540"
+    },
+    "holdout": {
+      "path": "mapping/codex_cloth_angular_holdout_report.json",
+      "sha256": "ee7f3e1e1fec9134b40df05f0dc1f12c7ff418c01d386025b38976b537c9ab5e"
+    }
+  },
+  "historical": {
+    "cases_passed": 5,
+    "cases_failed": 2,
+    "pressure_3_max_error_m3": 0.12666806549,
+    "pressure_minus3_max_error_m3": 2.0640564334
+  },
+  "surface": {
+    "passed": 3,
+    "failed": 0,
+    "voxel_size_m": 0.125,
+    "cases": [
+      {
+        "frame": 1,
+        "rust_counts": [
+          16,
+          12
+        ],
+        "blender_counts": [
+          16,
+          12
+        ],
+        "rust_topology": {
+          "components": 2,
+          "euler": 4,
+          "non_two_incident": 0,
+          "loose": 0
+        },
+        "blender_topology": {
+          "components": 2,
+          "euler": 4,
+          "non_two_incident": 0,
+          "loose": 0
+        },
+        "exact_topology": true,
+        "vertex_hausdorff_m": 0.0231971097980823,
+        "tolerance_m": 0.125,
+        "status": "PASS"
+      },
+      {
+        "frame": 2,
+        "rust_counts": [
+          16,
+          12
+        ],
+        "blender_counts": [
+          16,
+          12
+        ],
+        "rust_topology": {
+          "components": 2,
+          "euler": 4,
+          "non_two_incident": 0,
+          "loose": 0
+        },
+        "blender_topology": {
+          "components": 2,
+          "euler": 4,
+          "non_two_incident": 0,
+          "loose": 0
+        },
+        "exact_topology": true,
+        "vertex_hausdorff_m": 0.0231971097980823,
+        "tolerance_m": 0.125,
+        "status": "PASS"
+      },
+      {
+        "frame": 3,
+        "rust_counts": [
+          142,
+          140
+        ],
+        "blender_counts": [
+          142,
+          140
+        ],
+        "rust_topology": {
+          "components": 1,
+          "euler": 2,
+          "non_two_incident": 0,
+          "loose": 0
+        },
+        "blender_topology": {
+          "components": 1,
+          "euler": 2,
+          "non_two_incident": 0,
+          "loose": 0
+        },
+        "exact_topology": true,
+        "vertex_hausdorff_m": 2.537296433949819e-08,
+        "tolerance_m": 0.125,
+        "status": "PASS"
+      }
+    ],
+    "cargo_warnings": []
+  },
+  "cloth": {
+    "passed": 3,
+    "failed": 0,
+    "ablation": {
+      "0.0": 1.119763170748644e-06,
+      "3.0": 2.173642806603924e-05,
+      "-3.0": 0.0007361001287967164
+    },
+    "cases": [
+      {
+        "pressure": 0.0,
+        "status": "PASS",
+        "max_vertex_error_m": 1.1637297394694574e-06,
+        "max_volume_error_m3": 6.451167650745049e-06,
+        "max_bmesh_evaluation_error_m3": 6.437303170514497e-06
+      },
+      {
+        "pressure": 3.0,
+        "status": "PASS",
+        "max_vertex_error_m": 4.6209404195146515e-07,
+        "max_volume_error_m3": 1.7026201888370451e-06,
+        "max_bmesh_evaluation_error_m3": 2.120086575629898e-06
+      },
+      {
+        "pressure": -3.0,
+        "status": "PASS",
+        "max_vertex_error_m": 1.0873518338258925e-06,
+        "max_volume_error_m3": 4.0772553866474937e-07,
+        "max_bmesh_evaluation_error_m3": 8.796157979773511e-07
+      }
+    ],
+    "cargo_warnings": []
+  },
+  "holdout": {
+    "passed": 3,
+    "failed": 0,
+    "ablation": {
+      "0.0": 4.620626568381859e-07,
+      "3.0": 0.000378090907420667,
+      "-3.0": 0.0024990967596610616
+    },
+    "cases": [
+      {
+        "pressure": 0.0,
+        "status": "PASS",
+        "max_vertex_error_m": 4.620626568381859e-07,
+        "max_volume_error_m3": 1.967986817952294e-06,
+        "max_bmesh_evaluation_error_m3": 1.9679868183963833e-06
+      },
+      {
+        "pressure": 3.0,
+        "status": "PASS",
+        "max_vertex_error_m": 2.538882191630312e-07,
+        "max_volume_error_m3": 2.8019617825947307e-07,
+        "max_bmesh_evaluation_error_m3": 2.724715644220055e-07
+      },
+      {
+        "pressure": -3.0,
+        "status": "PASS",
+        "max_vertex_error_m": 3.8842786333570173e-07,
+        "max_volume_error_m3": 2.661902045453246e-07,
+        "max_bmesh_evaluation_error_m3": 3.1315919457597374e-07
+      }
+    ],
+    "cargo_warnings": []
+  },
+  "unit": {
+    "path": "tests/codex_geom_reprise_20261225T2249_backup/final_unit.log",
+    "passed": 67,
+    "failed": 0,
+    "stdout_warnings": 0,
+    "sha256": "f91b82aa2e1cf1ff6e18d63561f7b46aeeade6837c6fd03d9dc9e32d3509d367"
+  },
+  "scope_complete": false,
+  "not_covered": [
+    "general interior trilinear ambiguities, full OpenVDB and SDF fillet",
+    "cloth collisions with mesh objects, general self-contact, per-vertex materials, sewing, closed/open topology variation",
+    "advanced BMesh bevel joins, UV and exact booleans",
+    "full sculpt PBVH, automasking, Dyntopo/Multires",
+    "general rigid-body collision, stacks, constraints and Bullet parity",
+    "production editor / Gemini routes untouched"
+  ]
+}

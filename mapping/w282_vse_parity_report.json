@@ -1,0 +1,213 @@
+{
+  "generated_at": "2026-12-25T21:59:20.732245+00:00",
+  "blender_version": "5.2.2 LTS",
+  "blender_hash": "d13f752e3b9c",
+  "passed": 27,
+  "failed": 0,
+  "max_abs_error": 7.409675450986697e-08,
+  "reference_color_strip_exr_px0": [
+    0.02573547139763832,
+    0.10835136473178864,
+    0.26151445508003235,
+    0.501960813999176
+  ],
+  "cases": [
+    {
+      "id": "timeline.active_strips_and_cuts",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true
+    },
+    {
+      "id": "modal.duplicate_move_color_strips",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true
+    },
+    {
+      "id": "modal.duplicate_move_guards",
+      "type": "guard",
+      "max_abs_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true
+    },
+    {
+      "id": "modal.select_handles_LEFT",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true
+    },
+    {
+      "id": "modal.select_handles_RIGHT",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true
+    },
+    {
+      "id": "modal.select_handles_BOTH",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true
+    },
+    {
+      "id": "modal.select_handles_LEFT_NEIGHBOR",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true
+    },
+    {
+      "id": "modal.select_handles_RIGHT_NEIGHBOR",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true
+    },
+    {
+      "id": "modal.select_handles_BOTH_NEIGHBORS",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true
+    },
+    {
+      "id": "modal.select_all_SELECT",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true
+    },
+    {
+      "id": "modal.select_all_DESELECT",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true
+    },
+    {
+      "id": "modal.select_all_INVERT",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true
+    },
+    {
+      "id": "modal.select_all_TOGGLE_NONEMPTY",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true
+    },
+    {
+      "id": "modal.select_all_TOGGLE_EMPTY",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true
+    },
+    {
+      "id": "avi.aligned_8x8.metadata",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true
+    },
+    {
+      "id": "avi.aligned_8x8.png_rgb_raw_exact",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true
+    },
+    {
+      "id": "avi.aligned_8x8.png_deinterlace_filtery_exact",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true
+    },
+    {
+      "id": "avi.aligned_8x8.exr_f32_raw_noncolor",
+      "type": "differential",
+      "max_abs_error": 7.409675450986697e-08,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "id": "avi.padded_5x6.metadata",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true
+    },
+    {
+      "id": "avi.padded_5x6.png_rgb_raw_exact",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true
+    },
+    {
+      "id": "avi.padded_5x6.png_deinterlace_filtery_exact",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true
+    },
+    {
+      "id": "avi.padded_5x6.exr_f32_raw_noncolor",
+      "type": "differential",
+      "max_abs_error": 7.386301081879765e-08,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "id": "avi.single_row_7x1.metadata",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true
+    },
+    {
+      "id": "avi.single_row_7x1.png_rgb_raw_exact",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true
+    },
+    {
+      "id": "avi.single_row_7x1.png_deinterlace_filtery_exact",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true
+    },
+    {
+      "id": "avi.single_row_7x1.exr_f32_raw_noncolor",
+      "type": "differential",
+      "max_abs_error": 7.386301081879765e-08,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "id": "avi.reject_bad_containers",
+      "type": "guard",
+      "max_abs_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true
+    }
+  ],
+  "bugs_fixed": [],
+  "remaining_gaps": [
+    "VSE pixel compositing and blend modes (ALPHA_OVER, ADD, SUBTRACT, MULTIPLY, CROSS, OVER_DROP, etc.) are not implemented in aether_sequencer",
+    "Strip trims/offsets/cuts, transform/crop, speed control, and opacity fade curves are not implemented in aether_sequencer",
+    "SequenceTimeline::active_strips_at does not filter muted strips, and total_duration_frames returns max frame_end index rather than span",
+    "duplicate_move supports Color strips only (media/scene/effect ownership and overlap shuffling unimplemented)",
+    "AviMovie supports uncompressed silent bottom-up 24-bit BI_RGB AVI only (no audio stream, OpenDML, or compressed codecs)"
+  ]
+}

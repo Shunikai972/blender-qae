@@ -43,10 +43,14 @@ impl Clip<'_> {
         Ok(if self.reverse{self.action_end-phase}else{self.action_start+phase})
     }
     fn influence_at(&self,t:f64)->f64{
+        // Matches Blender anim_sys.cc::nlastrip_get_influence: blend_in takes precedence over blend_out.
         let t=t.clamp(self.scene_start,self.scene_end);
-        let fade_in=if self.blend_in>0.{((t-self.scene_start)/self.blend_in).clamp(0.,1.)}else{1.};
-        let fade_out=if self.blend_out>0.{((self.scene_end-t)/self.blend_out).clamp(0.,1.)}else{1.};
-        self.influence*fade_in.min(fade_out)
+        let w=if self.blend_in>0. && t<=self.scene_start+self.blend_in{
+            ((t-self.scene_start)/self.blend_in).clamp(0.,1.)
+        }else if self.blend_out>0. && t>=self.scene_end-self.blend_out{
+            ((self.scene_end-t)/self.blend_out).clamp(0.,1.)
+        }else{1.};
+        self.influence*w
     }
 }
 /// Ordered bottom-to-top stack of action-only tracks; clips within one track do not overlap.

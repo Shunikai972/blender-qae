@@ -29,7 +29,7 @@ def render_case(out_path, kind):
     sc = bpy.context.scene
     sc.render.engine = 'CYCLES'
     sc.cycles.device = 'CPU'
-    sc.cycles.samples = 2048
+    sc.cycles.samples = 4096
     sc.cycles.use_adaptive_sampling = False
     sc.cycles.max_bounces = 12
     sc.cycles.transmission_bounces = 12
@@ -81,8 +81,14 @@ def render_case(out_path, kind):
     sc.render.filepath = out_path
     bpy.ops.render.render(write_still=True)
     px = bpy.data.images.load(out_path).pixels[:]
-    idx = (7 * 16 + 8) * 4
-    return [float(px[idx]), float(px[idx + 1]), float(px[idx + 2])]
+    s = [0.0, 0.0, 0.0]
+    for y in range(6, 10):
+        for x in range(6, 10):
+            idx = (y * 16 + x) * 4
+            s[0] += float(px[idx])
+            s[1] += float(px[idx + 1])
+            s[2] += float(px[idx + 2])
+    return [s[0] / 16.0, s[1] / 16.0, s[2] / 16.0]
 
 keys = ("frosted_principled_07", "frosted_bsdf_glass_075", "frosted_thin_wall_07")
 res = {{k: render_case(rf"{td}\{{k}}.exr", k) for k in keys}}
@@ -100,9 +106,9 @@ print("BL_W194:" + json.dumps(res))
 
         checks = []
         for k, tol in [
-            ("frosted_principled_07", 0.03),
-            ("frosted_bsdf_glass_075", 0.03),
-            ("frosted_thin_wall_07", 0.03),
+            ("frosted_principled_07", 0.01),
+            ("frosted_bsdf_glass_075", 0.01),
+            ("frosted_thin_wall_07", 0.01),
         ]:
             err = max(abs(ae_data[k][i] - bl_data[k][i]) for i in range(3))
             checks.append({"name": f"cycles_vulkan_{k}", "passed": err < tol, "max_err": err, "tol": tol, "blender": bl_data[k], "aether": ae_data[k]})

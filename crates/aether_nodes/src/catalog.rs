@@ -164,6 +164,14 @@ fn quat_from_two_vectors(from: Vec3, to: Vec3) -> Quat {
 
 /// Real typed evaluator dispatching Blender 5.2.2 LTS `bl_idname` node classes in pure Rust.
 pub fn eval_blender_node(bl_idname: &str, inputs: &BTreeMap<String, CatalogValue>) -> Option<CatalogValue> {
+    if let Some(value) = crate::w284_geom_core::route(bl_idname, inputs) { return Some(value); }
+    if let Some(value) = crate::w285_grids::route(bl_idname, inputs) { return Some(value); }
+    if let Some(value) = crate::w272_topo::route(bl_idname, inputs) { return Some(value); }
+    if let Some(value) = crate::w272_curves::route(bl_idname, inputs) { return Some(value); }
+    if let Some(value) = crate::w272_func::route(bl_idname, inputs) { return Some(value); }
+    if let Some(value) = crate::w272_tex::route(bl_idname, inputs) { return Some(value); }
+    if let Some(value) = crate::w278_func::route(bl_idname, inputs) { return Some(value); }
+    if let Some(value) = crate::w278_tex::route(bl_idname, inputs) { return Some(value); }
     if let Some(value) = crate::w2_dynamics::route(bl_idname, inputs) { return Some(value); }
     if let Some(value) = crate::w2_math::route(bl_idname, inputs) { return Some(value); }
     if let Some(value) = crate::w2_functions::route(bl_idname, inputs) { return Some(value); }
@@ -413,33 +421,7 @@ pub fn eval_blender_node(bl_idname: &str, inputs: &BTreeMap<String, CatalogValue
         }
 
         // === GEOMETRY (core real operations + fallback typed geometry passthrough) ===
-        "GeometryNodeMeshUVSphere" | "GeometryNodeMeshIcoSphere" => CatalogValue::Geometry(Mesh::create_uv_sphere("Sphere", f("Radius", 1.0), 16, 12)),
-        "GeometryNodeMeshCylinder" => CatalogValue::Geometry(Mesh::create_cylinder("Cylinder", f("Radius", 1.0), f("Depth", 2.0), i_in("Vertices", 16).clamp(3, 512) as u32)),
-        "GeometryNodeMeshCone" => {
-            let r_bot = f("Radius Bottom", 1.0).max(0.0);
-            let r_top = f("Radius Top", 0.0).max(0.0);
-            let depth = f("Depth", 2.0);
-            let segs = i_in("Vertices", 16).clamp(3, 128) as usize;
-            let mut verts = Vec::with_capacity(segs * 2);
-            for i in 0..segs {
-                let a = i as f64 * std::f64::consts::TAU / segs as f64;
-                verts.push([r_bot * a.cos(), r_bot * a.sin(), -0.5 * depth]);
-            }
-            for i in 0..segs {
-                let a = i as f64 * std::f64::consts::TAU / segs as f64;
-                verts.push([r_top * a.cos(), r_top * a.sin(), 0.5 * depth]);
-            }
-            let mut faces = Vec::new();
-            for i in 0..segs {
-                let j = (i + 1) % segs;
-                faces.push(Face { vertices: vec![i as u32, j as u32, (segs + j) as u32, (segs + i) as u32], material_index: 0, smooth: false });
-            }
-            faces.push(Face { vertices: (0..segs as u32).rev().collect(), material_index: 0, smooth: false });
-            if r_top > 1e-9 {
-                faces.push(Face { vertices: (segs as u32..(2 * segs) as u32).collect(), material_index: 0, smooth: false });
-            }
-            CatalogValue::Geometry(Mesh::new("Cone", verts, faces))
-        }
+
         "GeometryNodeScaleElements" => {
             let mut m = g_in("Geometry").unwrap_or_else(|| Mesh::create_box("Box", [1.0; 3]));
             let s = f("Scale", 1.0);
@@ -558,21 +540,7 @@ pub fn eval_blender_node(bl_idname: &str, inputs: &BTreeMap<String, CatalogValue
                 CatalogValue::Geometry(Mesh::new(m.name, vec![], vec![]))
             }
         }
-        "GeometryNodeCurvePrimitiveLine" => {
-            let a = v_in("Start", [0.0; 3]);
-            let b = v_in("End", [0.0, 0.0, 1.0]);
-            let mut m = Mesh::new("CurveLine", vec![a, b], vec![]);
-            m.edges = vec![[0, 1]];
-            CatalogValue::Geometry(m)
-        }
-        "GeometryNodeCurvePrimitiveQuadrilateral" => {
-            let w = f("Width", 2.0) * 0.5;
-            let h = f("Height", 2.0) * 0.5;
-            let mut m = Mesh::new("Quad", vec![[-w, -h, 0.0], [w, -h, 0.0], [w, h, 0.0], [-w, h, 0.0]], vec![]);
-            m.edges = vec![[0, 1], [1, 2], [2, 3], [3, 0]];
-            CatalogValue::Geometry(m)
-        }
-        "GeometryNodeCurvePrimitiveBezierSegment" | "GeometryNodeCurveQuadraticBezier" => {
+        "GeometryNodeCurveQuadraticBezier" => {
             let res = i_in("Resolution", 16).clamp(2, 256) as usize;
             let p0 = v_in("Start", [-1.0, 0.0, 0.0]);
             let p1 = v_in("Start Handle", v_in("Middle", [0.0, 1.0, 0.0]));
@@ -591,19 +559,28 @@ pub fn eval_blender_node(bl_idname: &str, inputs: &BTreeMap<String, CatalogValue
             CatalogValue::Geometry(m)
         }
         "GeometryNodeCurveSpiral" => {
-            let res = i_in("Resolution", 32).clamp(3, 512) as usize;
-            let turns = f("Rotations", 2.0);
+            let res = i_in("Resolution", 32).clamp(1, 1024) as f64;
+            let turns = f("Rotations", 2.0).max(0.0);
+            if turns == 0.0 {
+                return Some(CatalogValue::Geometry(Mesh::new("Spiral", vec![], vec![])));
+            }
             let r0 = f("Start Radius", 1.0);
             let r1 = f("End Radius", 2.0);
             let h = f("Height", 2.0);
-            let verts: Vec<[f64; 3]> = (0..res).map(|i| {
-                let t = i as f64 / (res - 1) as f64;
-                let ang = t * turns * std::f64::consts::TAU;
-                let r = r0 + (r1 - r0) * t;
-                [r * ang.cos(), r * ang.sin(), h * t]
-            }).collect();
+            let reverse = matches!(inputs.get("Reverse"), Some(CatalogValue::Bool(true)));
+            let total = ((res * turns) as usize).max(1);
+            let dr = (r1 - r0) / total as f64;
+            let dh = h / total as f64;
+            let dtheta = (std::f64::consts::TAU * turns) / total as f64 * if reverse { 1.0 } else { -1.0 };
+            let verts: Vec<[f64; 3]> = (0..=total)
+                .map(|i| {
+                    let ang = i as f64 * dtheta;
+                    let r = r0 + i as f64 * dr;
+                    [r * ang.cos(), r * ang.sin(), dh * i as f64]
+                })
+                .collect();
             let mut m = Mesh::new("Spiral", verts, vec![]);
-            m.edges = (0..res - 1).map(|i| [i as u32, (i + 1) as u32]).collect();
+            m.edges = (0..total).map(|i| [i as u32, (i + 1) as u32]).collect();
             CatalogValue::Geometry(m)
         }
         "GeometryNodeCurveStar" => {
@@ -618,19 +595,6 @@ pub fn eval_blender_node(bl_idname: &str, inputs: &BTreeMap<String, CatalogValue
             }).collect();
             let mut m = Mesh::new("Star", verts, vec![]);
             m.edges = (0..n).map(|i| [i as u32, ((i + 1) % n) as u32]).collect();
-            CatalogValue::Geometry(m)
-        }
-        "GeometryNodeCurveArc" => {
-            let res = i_in("Resolution", 16).clamp(2, 256) as usize;
-            let r = f("Radius", 1.0);
-            let sweep = f("Sweep Angle", std::f64::consts::PI);
-            let start = f("Start Angle", 0.0);
-            let verts: Vec<[f64; 3]> = (0..=res).map(|i| {
-                let a = start + sweep * (i as f64 / res as f64);
-                [r * a.cos(), r * a.sin(), 0.0]
-            }).collect();
-            let mut m = Mesh::new("Arc", verts, vec![]);
-            m.edges = (0..res).map(|i| [i as u32, (i + 1) as u32]).collect();
             CatalogValue::Geometry(m)
         }
         "GeometryNodeCurveLength" => {
@@ -715,7 +679,22 @@ pub fn eval_blender_node(bl_idname: &str, inputs: &BTreeMap<String, CatalogValue
         }
         "GeometryNodeInputMeshFaceArea" => {
             let m = g_in("Mesh").unwrap_or_else(|| Mesh::create_box("Box", [1.0; 3]));
-            CatalogValue::Float(m.surface_area())
+            // Matches Blender `area_poly_v3` (Newell vector magnitude * 0.5).
+            let mut total = 0.0;
+            for fc in &m.faces {
+                if fc.vertices.len() < 3 {
+                    continue;
+                }
+                let mut acc = Vec3::ZERO;
+                let n = fc.vertices.len();
+                for k in 0..n {
+                    let p0 = Vec3::from_array(m.vertices[fc.vertices[k] as usize]);
+                    let p1 = Vec3::from_array(m.vertices[fc.vertices[(k + 1) % n] as usize]);
+                    acc = acc + p0.cross(p1);
+                }
+                total += 0.5 * acc.length();
+            }
+            CatalogValue::Float(total)
         }
         "GeometryNodeInputMeshIsland" | "GeometryNodeClusterByConnected" => {
             let m = g_in("Mesh").or_else(|| g_in("Geometry")).unwrap_or_else(|| Mesh::create_box("Box", [1.0; 3]));
@@ -794,17 +773,23 @@ pub fn eval_blender_node(bl_idname: &str, inputs: &BTreeMap<String, CatalogValue
         }
         "GeometryNodeIsViewport" => CatalogValue::Bool(false),
         "GeometryNodeInputSceneTime" => CatalogValue::Float(f("Frame", 1.0) / f("FPS", 24.0).max(1e-6)),
-        "GeometryNodeCurvePrimitiveCircle" => {
-            let n = i_in("Vertices", 16).max(3) as usize;
-            let r = f("Radius", 1.0);
-            let verts: Vec<[f64; 3]> = (0..n).map(|i| { let a = i as f64 * std::f64::consts::TAU / n as f64; [r * a.cos(), r * a.sin(), 0.0] }).collect();
-            CatalogValue::Geometry(Mesh::new("Circle", verts, vec![]))
-        }
         "GeometryNodeBoundBox" => {
             let m = g_in("Geometry").unwrap_or_else(|| Mesh::create_box("Box", [1.0; 3]));
             let bb = m.bounds();
             let sz = [(bb.max.x - bb.min.x).max(0.0), (bb.max.y - bb.min.y).max(0.0), (bb.max.z - bb.min.z).max(0.0)];
-            CatalogValue::Geometry(Mesh::create_box("BoundBox", sz))
+            let center = [
+                (bb.min.x + bb.max.x) * 0.5,
+                (bb.min.y + bb.max.y) * 0.5,
+                (bb.min.z + bb.max.z) * 0.5,
+            ];
+            let mut out = Mesh::create_box("BoundBox", sz);
+            for v in &mut out.vertices {
+                v[0] += center[0];
+                v[1] += center[1];
+                v[2] += center[2];
+            }
+            out.recompute_normals();
+            CatalogValue::Geometry(out)
         }
         "GeometryNodeAttributeDomainSize" => CatalogValue::Int(g_in("Geometry").map(|m| m.vertices.len() as i64).unwrap_or(0)),
         "GeometryNodeFlipFaces" => {
@@ -967,7 +952,9 @@ mod tests {
         let mut cm = BTreeMap::new();
         cm.insert("Vertices".into(), CatalogValue::Int(8));
         match eval_blender_node("GeometryNodeMeshCone", &cm) {
-            Some(CatalogValue::Geometry(c)) => assert!(c.vertices.len() == 16 && c.faces.len() >= 9),
+            Some(CatalogValue::Geometry(c)) => { // Blender 5.2.2 actual Vertices=8 default: one tip, eight base verts, eight side triangles and one cap.
+                assert_eq!((c.vertices.len(),c.edges.len(),c.faces.len()),(9,16,9));
+            },
             other => panic!("unexpected cone {other:?}"),
         }
         let cube = Mesh::create_box("C", [2.0; 3]);

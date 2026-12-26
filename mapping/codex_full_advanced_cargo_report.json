@@ -1,0 +1,781 @@
+{
+  "build_hash": "d13f752e3b9c",
+  "blender": "5.2.2 LTS",
+  "writer_binary_sha256": {
+    "scene101": "88d4903f6cf259b014afc1ea99ed702ba290d18635629d6c0ac30d72e9e2386b",
+    "scene116": "c80929bee50b99f2ac8dd0a69100fa8b4b70bacc88a2c536276f3123bf2fd619"
+  },
+  "case_count": 44,
+  "failures": 0,
+  "cases": [
+    {
+      "file": "ext101_raw.blend",
+      "phase": "original",
+      "key": "constraint",
+      "actual": [
+        "LIMIT_LOCATION",
+        true,
+        0.5,
+        true,
+        4.0,
+        1.0
+      ],
+      "expected": [
+        "LIMIT_LOCATION",
+        true,
+        0.5,
+        true,
+        4.0,
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "file": "ext101_raw.blend",
+      "phase": "original",
+      "key": "constrained_XZ@1",
+      "actual": [
+        0.0,
+        0.5
+      ],
+      "expected": [
+        0.0,
+        0.5
+      ],
+      "passed": true
+    },
+    {
+      "file": "ext101_raw.blend",
+      "phase": "original",
+      "key": "constrained_XZ@11",
+      "actual": [
+        4.0,
+        0.5
+      ],
+      "expected": [
+        4.0,
+        0.5
+      ],
+      "passed": true
+    },
+    {
+      "file": "ext101_raw.blend",
+      "phase": "original",
+      "key": "pose_channel_arm_euler",
+      "actual": 0.25,
+      "expected": 0.25,
+      "passed": true
+    },
+    {
+      "file": "ext101_raw.blend",
+      "phase": "original",
+      "key": "nla_strip",
+      "actual": [
+        "SlideX",
+        1.0,
+        21.0,
+        1.0,
+        11.0,
+        1.0,
+        2.0
+      ],
+      "expected": [
+        "SlideX",
+        1.0,
+        21.0,
+        1.0,
+        11.0,
+        1.0,
+        2.0
+      ],
+      "passed": true
+    },
+    {
+      "file": "ext101_raw.blend",
+      "phase": "original",
+      "key": "nla_strip_stored_influence",
+      "actual": 0.5,
+      "expected": 0.5,
+      "passed": true
+    },
+    {
+      "file": "ext101_raw.blend",
+      "phase": "original",
+      "key": "isolated_NLA_X_at_influence_half@6",
+      "actual": 2.0,
+      "expected": 2.0,
+      "passed": true
+    },
+    {
+      "file": "ext101_raw.blend",
+      "phase": "original",
+      "key": "oracle_half_influence@6",
+      "actual": 2.0,
+      "expected": 2.0,
+      "passed": true
+    },
+    {
+      "file": "ext101_raw_back.blend",
+      "phase": "blender_resave",
+      "key": "constraint",
+      "actual": [
+        "LIMIT_LOCATION",
+        true,
+        0.5,
+        true,
+        4.0,
+        1.0
+      ],
+      "expected": [
+        "LIMIT_LOCATION",
+        true,
+        0.5,
+        true,
+        4.0,
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "file": "ext101_raw_back.blend",
+      "phase": "blender_resave",
+      "key": "constrained_XZ@1",
+      "actual": [
+        0.0,
+        0.5
+      ],
+      "expected": [
+        0.0,
+        0.5
+      ],
+      "passed": true
+    },
+    {
+      "file": "ext101_raw_back.blend",
+      "phase": "blender_resave",
+      "key": "constrained_XZ@11",
+      "actual": [
+        4.0,
+        0.5
+      ],
+      "expected": [
+        4.0,
+        0.5
+      ],
+      "passed": true
+    },
+    {
+      "file": "ext101_raw_back.blend",
+      "phase": "blender_resave",
+      "key": "pose_channel_arm_euler",
+      "actual": 0.25,
+      "expected": 0.25,
+      "passed": true
+    },
+    {
+      "file": "ext101_raw_back.blend",
+      "phase": "blender_resave",
+      "key": "nla_strip",
+      "actual": [
+        "SlideX",
+        1.0,
+        21.0,
+        1.0,
+        11.0,
+        1.0,
+        2.0
+      ],
+      "expected": [
+        "SlideX",
+        1.0,
+        21.0,
+        1.0,
+        11.0,
+        1.0,
+        2.0
+      ],
+      "passed": true
+    },
+    {
+      "file": "ext101_raw_back.blend",
+      "phase": "blender_resave",
+      "key": "nla_strip_stored_influence",
+      "actual": 0.5,
+      "expected": 0.5,
+      "passed": true
+    },
+    {
+      "file": "ext101_raw_back.blend",
+      "phase": "blender_resave",
+      "key": "isolated_NLA_X_at_influence_half@6",
+      "actual": 2.0,
+      "expected": 2.0,
+      "passed": true
+    },
+    {
+      "file": "ext101_raw_back.blend",
+      "phase": "blender_resave",
+      "key": "oracle_half_influence@6",
+      "actual": 2.0,
+      "expected": 2.0,
+      "passed": true
+    },
+    {
+      "file": "ext101_zstd.blend",
+      "phase": "original",
+      "key": "constraint",
+      "actual": [
+        "LIMIT_LOCATION",
+        true,
+        0.5,
+        true,
+        4.0,
+        1.0
+      ],
+      "expected": [
+        "LIMIT_LOCATION",
+        true,
+        0.5,
+        true,
+        4.0,
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "file": "ext101_zstd.blend",
+      "phase": "original",
+      "key": "constrained_XZ@1",
+      "actual": [
+        0.0,
+        0.5
+      ],
+      "expected": [
+        0.0,
+        0.5
+      ],
+      "passed": true
+    },
+    {
+      "file": "ext101_zstd.blend",
+      "phase": "original",
+      "key": "constrained_XZ@11",
+      "actual": [
+        4.0,
+        0.5
+      ],
+      "expected": [
+        4.0,
+        0.5
+      ],
+      "passed": true
+    },
+    {
+      "file": "ext101_zstd.blend",
+      "phase": "original",
+      "key": "pose_channel_arm_euler",
+      "actual": 0.25,
+      "expected": 0.25,
+      "passed": true
+    },
+    {
+      "file": "ext101_zstd.blend",
+      "phase": "original",
+      "key": "nla_strip",
+      "actual": [
+        "SlideX",
+        1.0,
+        21.0,
+        1.0,
+        11.0,
+        1.0,
+        2.0
+      ],
+      "expected": [
+        "SlideX",
+        1.0,
+        21.0,
+        1.0,
+        11.0,
+        1.0,
+        2.0
+      ],
+      "passed": true
+    },
+    {
+      "file": "ext101_zstd.blend",
+      "phase": "original",
+      "key": "nla_strip_stored_influence",
+      "actual": 0.5,
+      "expected": 0.5,
+      "passed": true
+    },
+    {
+      "file": "ext101_zstd.blend",
+      "phase": "original",
+      "key": "isolated_NLA_X_at_influence_half@6",
+      "actual": 2.0,
+      "expected": 2.0,
+      "passed": true
+    },
+    {
+      "file": "ext101_zstd.blend",
+      "phase": "original",
+      "key": "oracle_half_influence@6",
+      "actual": 2.0,
+      "expected": 2.0,
+      "passed": true
+    },
+    {
+      "file": "ext101_zstd_back.blend",
+      "phase": "blender_resave",
+      "key": "constraint",
+      "actual": [
+        "LIMIT_LOCATION",
+        true,
+        0.5,
+        true,
+        4.0,
+        1.0
+      ],
+      "expected": [
+        "LIMIT_LOCATION",
+        true,
+        0.5,
+        true,
+        4.0,
+        1.0
+      ],
+      "passed": true
+    },
+    {
+      "file": "ext101_zstd_back.blend",
+      "phase": "blender_resave",
+      "key": "constrained_XZ@1",
+      "actual": [
+        0.0,
+        0.5
+      ],
+      "expected": [
+        0.0,
+        0.5
+      ],
+      "passed": true
+    },
+    {
+      "file": "ext101_zstd_back.blend",
+      "phase": "blender_resave",
+      "key": "constrained_XZ@11",
+      "actual": [
+        4.0,
+        0.5
+      ],
+      "expected": [
+        4.0,
+        0.5
+      ],
+      "passed": true
+    },
+    {
+      "file": "ext101_zstd_back.blend",
+      "phase": "blender_resave",
+      "key": "pose_channel_arm_euler",
+      "actual": 0.25,
+      "expected": 0.25,
+      "passed": true
+    },
+    {
+      "file": "ext101_zstd_back.blend",
+      "phase": "blender_resave",
+      "key": "nla_strip",
+      "actual": [
+        "SlideX",
+        1.0,
+        21.0,
+        1.0,
+        11.0,
+        1.0,
+        2.0
+      ],
+      "expected": [
+        "SlideX",
+        1.0,
+        21.0,
+        1.0,
+        11.0,
+        1.0,
+        2.0
+      ],
+      "passed": true
+    },
+    {
+      "file": "ext101_zstd_back.blend",
+      "phase": "blender_resave",
+      "key": "nla_strip_stored_influence",
+      "actual": 0.5,
+      "expected": 0.5,
+      "passed": true
+    },
+    {
+      "file": "ext101_zstd_back.blend",
+      "phase": "blender_resave",
+      "key": "isolated_NLA_X_at_influence_half@6",
+      "actual": 2.0,
+      "expected": 2.0,
+      "passed": true
+    },
+    {
+      "file": "ext101_zstd_back.blend",
+      "phase": "blender_resave",
+      "key": "oracle_half_influence@6",
+      "actual": 2.0,
+      "expected": 2.0,
+      "passed": true
+    },
+    {
+      "file": "gp116_raw.blend",
+      "phase": "original",
+      "key": "gp_layer_frame_strokes",
+      "actual": [
+        "GREASEPENCIL",
+        1,
+        1,
+        4
+      ],
+      "expected": [
+        "GREASEPENCIL",
+        1,
+        1,
+        4
+      ],
+      "passed": true
+    },
+    {
+      "file": "gp116_raw.blend",
+      "phase": "original",
+      "key": "gp_positions",
+      "actual": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.5,
+          0.5
+        ],
+        [
+          0.0,
+          1.5,
+          0.5
+        ]
+      ],
+      "expected": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.5,
+          0.5
+        ],
+        [
+          0.0,
+          1.5,
+          0.5
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "file": "gp116_raw.blend",
+      "phase": "original",
+      "key": "gp_radii",
+      "actual": [
+        0.05000000074505806,
+        0.10000000149011612,
+        0.07999999821186066,
+        0.029999999329447746
+      ],
+      "expected": [
+        0.05000000074505806,
+        0.10000000149011612,
+        0.07999999821186066,
+        0.029999999329447746
+      ],
+      "passed": true
+    },
+    {
+      "file": "gp116_raw_back.blend",
+      "phase": "blender_resave",
+      "key": "gp_layer_frame_strokes",
+      "actual": [
+        "GREASEPENCIL",
+        1,
+        1,
+        4
+      ],
+      "expected": [
+        "GREASEPENCIL",
+        1,
+        1,
+        4
+      ],
+      "passed": true
+    },
+    {
+      "file": "gp116_raw_back.blend",
+      "phase": "blender_resave",
+      "key": "gp_positions",
+      "actual": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.5,
+          0.5
+        ],
+        [
+          0.0,
+          1.5,
+          0.5
+        ]
+      ],
+      "expected": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.5,
+          0.5
+        ],
+        [
+          0.0,
+          1.5,
+          0.5
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "file": "gp116_raw_back.blend",
+      "phase": "blender_resave",
+      "key": "gp_radii",
+      "actual": [
+        0.05000000074505806,
+        0.10000000149011612,
+        0.07999999821186066,
+        0.029999999329447746
+      ],
+      "expected": [
+        0.05000000074505806,
+        0.10000000149011612,
+        0.07999999821186066,
+        0.029999999329447746
+      ],
+      "passed": true
+    },
+    {
+      "file": "gp116_zstd.blend",
+      "phase": "original",
+      "key": "gp_layer_frame_strokes",
+      "actual": [
+        "GREASEPENCIL",
+        1,
+        1,
+        4
+      ],
+      "expected": [
+        "GREASEPENCIL",
+        1,
+        1,
+        4
+      ],
+      "passed": true
+    },
+    {
+      "file": "gp116_zstd.blend",
+      "phase": "original",
+      "key": "gp_positions",
+      "actual": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.5,
+          0.5
+        ],
+        [
+          0.0,
+          1.5,
+          0.5
+        ]
+      ],
+      "expected": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.5,
+          0.5
+        ],
+        [
+          0.0,
+          1.5,
+          0.5
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "file": "gp116_zstd.blend",
+      "phase": "original",
+      "key": "gp_radii",
+      "actual": [
+        0.05000000074505806,
+        0.10000000149011612,
+        0.07999999821186066,
+        0.029999999329447746
+      ],
+      "expected": [
+        0.05000000074505806,
+        0.10000000149011612,
+        0.07999999821186066,
+        0.029999999329447746
+      ],
+      "passed": true
+    },
+    {
+      "file": "gp116_zstd_back.blend",
+      "phase": "blender_resave",
+      "key": "gp_layer_frame_strokes",
+      "actual": [
+        "GREASEPENCIL",
+        1,
+        1,
+        4
+      ],
+      "expected": [
+        "GREASEPENCIL",
+        1,
+        1,
+        4
+      ],
+      "passed": true
+    },
+    {
+      "file": "gp116_zstd_back.blend",
+      "phase": "blender_resave",
+      "key": "gp_positions",
+      "actual": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.5,
+          0.5
+        ],
+        [
+          0.0,
+          1.5,
+          0.5
+        ]
+      ],
+      "expected": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.5,
+          0.5
+        ],
+        [
+          0.0,
+          1.5,
+          0.5
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "file": "gp116_zstd_back.blend",
+      "phase": "blender_resave",
+      "key": "gp_radii",
+      "actual": [
+        0.05000000074505806,
+        0.10000000149011612,
+        0.07999999821186066,
+        0.029999999329447746
+      ],
+      "expected": [
+        0.05000000074505806,
+        0.10000000149011612,
+        0.07999999821186066,
+        0.029999999329447746
+      ],
+      "passed": true
+    }
+  ],
+  "comparison": "Exact (including float32 materialization for GP radii). Inherited Rust executables unless --bin-dir redirected to rebuilt examples."
+}

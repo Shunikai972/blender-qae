@@ -1,0 +1,323 @@
+{
+  "wave": "W280",
+  "suite": "io_images_pure_rust_parity",
+  "blender_version": "5.2.2 LTS",
+  "build_hash": "d13f752e3b9c",
+  "passed": 37,
+  "failed": 0,
+  "total": 37,
+  "max_abs_error": 0.0,
+  "out_of_scope_formats": [
+    "AVIF",
+    "JPEG2000",
+    "WebP",
+    "JPEG",
+    "TIFF",
+    "CINEON",
+    "IRIS",
+    "FFMPEG",
+    "PPM",
+    "PFM"
+  ],
+  "checks": [
+    {
+      "id": "images.bl_to_ae.bl_raw_rgb_tga",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "dims": [
+          19,
+          13
+        ],
+        "has_alpha": false
+      }
+    },
+    {
+      "id": "images.bl_to_ae.bl_rle_rgba_tga",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "dims": [
+          19,
+          13
+        ],
+        "has_alpha": true
+      }
+    },
+    {
+      "id": "images.bl_to_ae.bl_rgb_bmp",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "dims": [
+          19,
+          13
+        ],
+        "has_alpha": false
+      }
+    },
+    {
+      "id": "images.bl_to_ae.bl_rgba_bmp",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "dims": [
+          19,
+          13
+        ],
+        "has_alpha": true
+      }
+    },
+    {
+      "id": "images.bl_to_ae.bl_rgb_png",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "dims": [
+          19,
+          13
+        ],
+        "has_alpha": false
+      }
+    },
+    {
+      "id": "images.bl_to_ae.bl_rgba_png",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "dims": [
+          19,
+          13
+        ],
+        "has_alpha": true
+      }
+    },
+    {
+      "id": "images.tga_bottom_up_rgba_decode",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {}
+    },
+    {
+      "id": "images.ae_to_bl.ae_raw_rgb_tga",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "dims": [
+          19,
+          13
+        ]
+      }
+    },
+    {
+      "id": "images.ae_to_bl.ae_raw_td_rgb_tga",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "dims": [
+          19,
+          13
+        ]
+      }
+    },
+    {
+      "id": "images.ae_to_bl.ae_rle_rgba_tga",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "dims": [
+          19,
+          13
+        ]
+      }
+    },
+    {
+      "id": "images.ae_to_bl.ae_rgb_bmp",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "dims": [
+          19,
+          13
+        ]
+      }
+    },
+    {
+      "id": "images.ae_to_bl.ae_rgba_bmp",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "dims": [
+          19,
+          13
+        ]
+      }
+    },
+    {
+      "id": "images.ae_to_bl.ae_rgb_png",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "dims": [
+          19,
+          13
+        ]
+      }
+    },
+    {
+      "id": "images.ae_to_bl.ae_rgba_png",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "dims": [
+          19,
+          13
+        ]
+      }
+    },
+    {
+      "id": "images.ae_to_bl.tga_rle_bottom_up_rgba",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {}
+    },
+    {
+      "id": "images.bl_to_ae.hdr_rgbe",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "rle_bytes": 424,
+        "raw_bytes": 1035
+      }
+    },
+    {
+      "id": "images.ae_to_bl.hdr_rle",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "rle_bytes": 424,
+        "raw_bytes": 1035
+      }
+    },
+    {
+      "id": "images.ae_to_bl.hdr_raw",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {}
+    },
+    {
+      "id": "images.self_roundtrip.bmp_odd_padding",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {}
+    },
+    {
+      "id": "images.self_roundtrip.bmp_rgb",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {}
+    },
+    {
+      "id": "images.self_roundtrip.bmp_rgba",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {}
+    },
+    {
+      "id": "images.self_roundtrip.hdr_rle_raw_eq",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {}
+    },
+    {
+      "id": "images.self_roundtrip.png_rgb",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {}
+    },
+    {
+      "id": "images.self_roundtrip.png_rgba",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {}
+    },
+    {
+      "id": "images.self_roundtrip.tga_raw",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {}
+    },
+    {
+      "id": "images.self_roundtrip.tga_rle",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {}
+    },
+    {
+      "id": "images.guard.bmp_bad_magic",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {}
+    },
+    {
+      "id": "images.guard.bmp_truncated",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {}
+    },
+    {
+      "id": "images.guard.dim_overflow_rejected",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {}
+    },
+    {
+      "id": "images.guard.dim_zero_rejected",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {}
+    },
+    {
+      "id": "images.guard.hdr_nan_rejected",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {}
+    },
+    {
+      "id": "images.guard.hdr_negative_rejected",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {}
+    },
+    {
+      "id": "images.guard.hdr_truncated",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {}
+    },
+    {
+      "id": "images.guard.png_bad_crc",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {}
+    },
+    {
+      "id": "images.guard.png_truncated",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {}
+    },
+    {
+      "id": "images.guard.tga_colormap_rejected",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {}
+    },
+    {
+      "id": "images.guard.tga_truncated",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {}
+    }
+  ]
+}

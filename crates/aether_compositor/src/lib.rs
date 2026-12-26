@@ -4,6 +4,20 @@
 
 use aether_materials::tonemap_agx;
 pub mod shader_fx;
+pub mod codex_context;
+pub mod codex_linear_space;
+pub mod codex_track_position;
+mod codex_filter;
+mod codex_motion;
+pub mod blender_ops_w266;
+pub mod blender_ops_w267;
+pub mod blender_ops_w268;
+pub mod blender_ops_w269;
+pub mod blender_ops_w271_a;
+pub mod blender_ops_w271_b;
+pub mod blender_ops_w271_c;
+pub mod blender_ops_w271_d;
+pub mod blender_ops_w271_smaa;
 pub mod codex_w2_color;
 pub use codex_w2_color::{BlenderColorOp,Over};
 pub(crate) fn check_image(image:&ImageBuffer)->Result<(),String>{
@@ -294,6 +308,7 @@ pub enum CompNodeKind {
     ColorSpill { channel: usize, factor: f32 },
     CombineColor,
     ConvertColorSpace { to_srgb: bool },
+    ConvertLinearSpace { from: codex_linear_space::LinearSpace, to: codex_linear_space::LinearSpace },
     Convolve3x3 { kernel: [f32; 9] },
     Crop { x0: u32, y0: u32, x1: u32, y1: u32 },
     DenoisePass { strength: f32 },
@@ -498,12 +513,7 @@ impl CompositorNodeTree {
                 }
                 CompNodeKind::HueSat { hue_shift, sat, val } => {
                     let a = find_in(&nid, "Image", &outputs).ok_or_else(|| format!("HueSat '{nid}' missing Image"))?;
-                    let h = (hue_shift.rem_euclid(1.0) * std::f32::consts::TAU).cos();
-                    let pixels = a.pixels.iter().map(|p| {
-                        let lum = 0.2126 * p[0] + 0.7152 * p[1] + 0.0722 * p[2];
-                        [((lum + (p[0] - lum) * sat) * val * (0.9 + 0.1 * h)).max(0.0), ((lum + (p[1] - lum) * sat) * val).max(0.0), ((lum + (p[2] - lum) * sat) * val).max(0.0), p[3]]
-                    }).collect();
-                    ImageBuffer { width: a.width, height: a.height, pixels }
+                    blender_ops_w266::blender_hue_sat(&a, *hue_shift + 0.5, *sat, *val, 1.0)?
                 }
                 CompNodeKind::Clamp { min, max } => {
                     let a = find_in(&nid, "Image", &outputs).ok_or_else(|| format!("Clamp '{nid}' missing Image"))?;
@@ -576,9 +586,7 @@ impl CompositorNodeTree {
                 }
                 CompNodeKind::Posterize { levels } => {
                     let a = find_in(&nid, "Image", &outputs).ok_or_else(|| format!("Posterize '{nid}' missing Image"))?;
-                    let lv = (*levels).max(2) as f32 - 1.0;
-                    let pixels = a.pixels.iter().map(|p| [(p[0] * lv).round() / lv, (p[1] * lv).round() / lv, (p[2] * lv).round() / lv, p[3]]).collect();
-                    ImageBuffer { width: a.width, height: a.height, pixels }
+                    blender_ops_w266::blender_posterize(&a, (*levels).max(2) as f32)?
                 }
                 CompNodeKind::ColorMultiplyRgb { rgb } => {
                     let a = find_in(&nid, "Image", &outputs).ok_or_else(|| format!("ColorMultiplyRgb '{nid}' missing Image"))?;
@@ -764,17 +772,12 @@ impl CompositorNodeTree {
                 }
                 CompNodeKind::Normalize => {
                     let a = find_in(&nid, "Image", &outputs).ok_or_else(|| format!("Normalize '{nid}' missing Image"))?;
-                    let mut mn = f32::INFINITY;
-                    let mut mx = f32::NEG_INFINITY;
-                    for p in &a.pixels { for c in 0..3 { mn = mn.min(p[c]); mx = mx.max(p[c]); } }
-                    let inv = 1.0 / (mx - mn).max(1e-6);
-                    let pixels = a.pixels.iter().map(|p| [(p[0] - mn) * inv, (p[1] - mn) * inv, (p[2] - mn) * inv, p[3]]).collect();
-                    ImageBuffer { width: a.width, height: a.height, pixels }
+                    let vals: Vec<f32> = a.pixels.iter().map(|p| p[0]).collect();
+                    blender_ops_w271_b::blender_normalize(&vals, a.width, a.height)?
                 }
                 CompNodeKind::RgbToBw => {
                     let a = find_in(&nid, "Image", &outputs).ok_or_else(|| format!("RgbToBw '{nid}' missing Image"))?;
-                    let pixels = a.pixels.iter().map(|p| { let bw = 0.2126 * p[0] + 0.7152 * p[1] + 0.0722 * p[2]; [bw, bw, bw, p[3]] }).collect();
-                    ImageBuffer { width: a.width, height: a.height, pixels }
+                    blender_ops_w266::blender_rgb_to_bw(&a)?
                 }
                 CompNodeKind::Rotate180 => {
                     let a = find_in(&nid, "Image", &outputs).ok_or_else(|| format!("Rotate180 '{nid}' missing Image"))?;
@@ -809,78 +812,133 @@ impl CompositorNodeTree {
                 CompNodeKind::BlankImage{width,height}=>{
                     let (w,h)=((*width).max(1),(*height).max(1));
                     if (w as usize).checked_mul(h as usize).is_none_or(|n|n>16_777_216){return Err("Blank image budget exceeded".into())}
-                    ImageBuffer::solid(w,h,[0.,0.,0.,1.])
+                    blender_ops_w271_d::blender_blank_image(w, h, [0., 0., 0., 1.])?
                 }
                 CompNodeKind::BokehImage { radius } => {
                     let sz = ((*radius).max(1) * 2 + 1) as u32;
-                    let c = (*radius) as f32;
-                    let mut pixels = vec![[0.0; 4]; (sz * sz) as usize];
-                    for y in 0..sz { for x in 0..sz { let d = ((x as f32 - c).powi(2) + (y as f32 - c).powi(2)).sqrt(); if d <= c + 0.5 { pixels[(y * sz + x) as usize] = [1.0, 1.0, 1.0, 1.0]; } } }
-                    ImageBuffer { width: sz, height: sz, pixels }
+                    blender_ops_w271_c::blender_bokeh_image(sz, 5, 0.0, 0.0, 0.0, 0.0)?
                 }
-                CompNodeKind::AntiAliasing { threshold } | CompNodeKind::Despeckle { threshold } => {
-                    let a = find_in(&nid, "Image", &outputs).ok_or_else(|| format!("Filter '{nid}' missing Image"))?;
-                    let b = a.box_blur(1);
-                    let pixels = a.pixels.iter().zip(b.pixels.iter()).map(|(p, q)| if (p[0] - q[0]).abs() > *threshold { *q } else { *p }).collect();
-                    ImageBuffer { width: a.width, height: a.height, pixels }
+                CompNodeKind::AntiAliasing { threshold } => {
+                    let a = find_in(&nid, "Image", &outputs).ok_or_else(|| format!("AntiAliasing '{nid}' missing Image"))?;
+                    blender_ops_w271_smaa::blender_anti_aliasing(&a, *threshold, 2.0, 0.25)?
                 }
-                CompNodeKind::BilateralBlur { radius } | CompNodeKind::BokehBlur { radius } | CompNodeKind::Kuwahara { radius } | CompNodeKind::Inpaint { radius } => {
-                    let a = find_in(&nid, "Image", &outputs).ok_or_else(|| format!("Blur '{nid}' missing Image"))?;
-                    a.box_blur((*radius).min(4))
+                CompNodeKind::Despeckle { threshold } => {
+                    let a = find_in(&nid, "Image", &outputs).ok_or_else(|| format!("Despeckle '{nid}' missing Image"))?;
+                    blender_ops_w269::blender_despeckle(&a, 1.0, *threshold, 0.5)?
+                }
+                CompNodeKind::BilateralBlur { radius } => {
+                    let a = find_in(&nid, "Image", &outputs).ok_or_else(|| format!("BilateralBlur '{nid}' missing Image"))?;
+                    let det = find_in(&nid, "Determinator", &outputs).unwrap_or_else(|| a.clone());
+                    blender_ops_w271_a::blender_bilateral_blur(&a, &det, (*radius).min(16) as i32, 0.1)?
+                }
+                CompNodeKind::BokehBlur { radius } => {
+                    let a = find_in(&nid, "Image", &outputs).ok_or_else(|| format!("BokehBlur '{nid}' missing Image"))?;
+                    let r = (*radius).min(16);
+                    let bokeh = match find_in(&nid, "Bokeh", &outputs) {
+                        Some(b) => b,
+                        None => blender_ops_w271_c::blender_bokeh_image((r.max(1) * 2 + 1) as u32, 5, 0.0, 0.0, 0.0, 0.0)?,
+                    };
+                    blender_ops_w271_c::blender_bokeh_blur(&a, &bokeh, r as f32, None)?
+                }
+                CompNodeKind::Kuwahara { radius } => {
+                    let a = find_in(&nid, "Image", &outputs).ok_or_else(|| format!("Kuwahara '{nid}' missing Image"))?;
+                    blender_ops_w271_c::blender_kuwahara_classic(&a, (*radius).min(16) as f32)?
+                }
+                CompNodeKind::Inpaint { radius } => {
+                    let a = find_in(&nid, "Image", &outputs).ok_or_else(|| format!("Inpaint '{nid}' missing Image"))?;
+                    blender_ops_w271_d::blender_inpaint(&a, (*radius).min(32) as i32)?
                 }
                 CompNodeKind::ChannelMatte { channel, threshold } => {
                     let a = find_in(&nid, "Image", &outputs).ok_or_else(|| format!("ChannelMatte '{nid}' missing Image"))?;
-                    let c = (*channel).min(2);
-                    let pixels = a.pixels.iter().map(|p| { let m = if p[c] > *threshold { 0.0 } else { 1.0 }; [p[0], p[1], p[2], m] }).collect();
-                    ImageBuffer { width: a.width, height: a.height, pixels }
+                    blender_ops_w271_b::blender_channel_matte(
+                        &a,
+                        *threshold,
+                        1.0,
+                        blender_ops_w271_b::ChannelMatteSpace::Rgb,
+                        *channel,
+                        blender_ops_w271_b::ChannelMatteLimit::Max,
+                        0,
+                    )?.0
                 }
-                CompNodeKind::ChromaMatte { key_rgb: _, tolerance } | CompNodeKind::ColorMatte { key_rgb: _, tolerance } | CompNodeKind::DistanceMatte { tolerance, .. } => {
-                    let a = find_in(&nid, "Image", &outputs).ok_or_else(|| format!("Matte '{nid}' missing Image"))?;
-                    let kr = match &node.kind { CompNodeKind::ChromaMatte { key_rgb: k, .. } | CompNodeKind::ColorMatte { key_rgb: k, .. } => *k, _ => [0.0, 1.0, 0.0] };
-                    let pixels = a.pixels.iter().map(|p| {
-                        let d = ((p[0] - kr[0]).powi(2) + (p[1] - kr[1]).powi(2) + (p[2] - kr[2]).powi(2)).sqrt();
-                        [p[0], p[1], p[2], if d < *tolerance { 0.0 } else { 1.0 }]
-                    }).collect();
-                    ImageBuffer { width: a.width, height: a.height, pixels }
+                CompNodeKind::ChromaMatte { key_rgb, tolerance } => {
+                    let a = find_in(&nid, "Image", &outputs).ok_or_else(|| format!("ChromaMatte '{nid}' missing Image"))?;
+                    let tol = tolerance.max(0.0);
+                    blender_ops_w271_b::blender_chroma_matte(
+                        &a,
+                        [key_rgb[0], key_rgb[1], key_rgb[2], 1.0],
+                        tol,
+                        (tol * 2.0).max(0.1),
+                        1.0,
+                    )?.0
+                }
+                CompNodeKind::ColorMatte { key_rgb, tolerance } => {
+                    let a = find_in(&nid, "Image", &outputs).ok_or_else(|| format!("ColorMatte '{nid}' missing Image"))?;
+                    let tol = tolerance.max(0.0);
+                    blender_ops_w271_b::blender_color_matte(
+                        &a,
+                        [key_rgb[0], key_rgb[1], key_rgb[2], 1.0],
+                        tol,
+                        tol,
+                        tol,
+                    )?.0
+                }
+                CompNodeKind::DistanceMatte { tolerance } => {
+                    let a = find_in(&nid, "Image", &outputs).ok_or_else(|| format!("DistanceMatte '{nid}' missing Image"))?;
+                    blender_ops_w271_b::blender_distance_matte(
+                        &a,
+                        [0.0, 1.0, 0.0, 1.0],
+                        blender_ops_w271_b::DistanceMatteSpace::Rgb,
+                        tolerance.max(0.0),
+                        0.1,
+                    )?.0
                 }
                 CompNodeKind::ColorCorrection { contrast, gain } => {
                     let a = find_in(&nid, "Image", &outputs).ok_or_else(|| format!("ColorCorrection '{nid}' missing Image"))?;
-                    let pixels = a.pixels.iter().map(|p| [((p[0] - 0.5) * contrast + 0.5).max(0.0) * gain, ((p[1] - 0.5) * contrast + 0.5).max(0.0) * gain, ((p[2] - 0.5) * contrast + 0.5).max(0.0) * gain, p[3]]).collect();
-                    ImageBuffer { width: a.width, height: a.height, pixels }
+                    blender_ops_w268::blender_color_correction(
+                        &a,
+                        blender_ops_w268::ColorCorrectionParams {
+                            mask: 1.0,
+                            master: blender_ops_w268::CcZone {
+                                contrast: *contrast,
+                                gain: *gain,
+                                ..Default::default()
+                            },
+                            highlights: blender_ops_w268::CcZone::default(),
+                            midtones: blender_ops_w268::CcZone::default(),
+                            shadows: blender_ops_w268::CcZone::default(),
+                            midtones_start: 0.2,
+                            midtones_end: 0.7,
+                            apply_rgb: [true; 3],
+                        },
+                    )?
                 }
                 CompNodeKind::ColorSpill { channel, factor } => {
                     let a = find_in(&nid, "Image", &outputs).ok_or_else(|| format!("ColorSpill '{nid}' missing Image"))?;
-                    let c = (*channel).min(2);
-                    let pixels = a.pixels.iter().map(|p| { let mut q = *p; let avg = (p[(c + 1) % 3] + p[(c + 2) % 3]) * 0.5; if q[c] > avg { q[c] = avg + (q[c] - avg) * (1.0 - factor.clamp(0.0, 1.0)); } q }).collect();
-                    ImageBuffer { width: a.width, height: a.height, pixels }
+                    blender_ops_w271_b::blender_color_spill(
+                        &a,
+                        *factor,
+                        *channel,
+                        blender_ops_w271_b::SpillLimitMethod::Average,
+                        0,
+                        1.0,
+                        false,
+                        [0.0; 3],
+                    )?
                 }
                 CompNodeKind::CombineColor => {
                     find_in(&nid, "Image", &outputs).ok_or_else(|| format!("CombineColor '{nid}' missing Image"))?
                 }
+                CompNodeKind::ConvertLinearSpace { from, to } => {
+                    let a = find_in(&nid, "Image", &outputs).ok_or_else(|| format!("ConvertLinearSpace '{nid}' missing Image"))?;
+                    codex_linear_space::convert(&a, *from, *to)?
+                }
                 CompNodeKind::ConvertColorSpace { to_srgb } => {
                     let a = find_in(&nid, "Image", &outputs).ok_or_else(|| format!("ConvertCS '{nid}' missing Image"))?;
-                    let f = |v: f32| if *to_srgb { v.max(0.0).powf(1.0 / 2.2) } else { v.max(0.0).powf(2.2) };
-                    let pixels = a.pixels.iter().map(|p| [f(p[0]), f(p[1]), f(p[2]), p[3]]).collect();
-                    ImageBuffer { width: a.width, height: a.height, pixels }
+                    blender_ops_w271_b::blender_convert_color_space_srgb(&a, *to_srgb)?
                 }
                 CompNodeKind::Convolve3x3 { kernel } => {
                     let a = find_in(&nid, "Image", &outputs).ok_or_else(|| format!("Convolve3x3 '{nid}' missing Image"))?;
-                    let (w, h) = (a.width as i32, a.height as i32);
-                    let mut pixels = vec![[0.0; 4]; a.pixels.len()];
-                    for y in 0..h {
-                        for x in 0..w {
-                            let mut acc = [0.0f32; 3];
-                            for ky in -1..=1 { for kx in -1..=1 {
-                                let sx = (x + kx).clamp(0, w - 1) as usize;
-                                let sy = (y + ky).clamp(0, h - 1) as usize;
-                                let kv = kernel[((ky + 1) * 3 + (kx + 1)) as usize];
-                                let sp = a.pixels[sy * a.width as usize + sx];
-                                for c in 0..3 { acc[c] += sp[c] * kv; }
-                            }}
-                            pixels[(y * w + x) as usize] = [acc[0], acc[1], acc[2], a.pixels[(y * w + x) as usize][3]];
-                        }
-                    }
-                    ImageBuffer { width: a.width, height: a.height, pixels }
+                    blender_ops_w271_a::blender_convolve_float(&a, 3, 3, kernel, false)?
                 }
                 CompNodeKind::Crop { x0, y0, x1, y1 } => {
                     let a = find_in(&nid, "Image", &outputs).ok_or_else(|| format!("Crop '{nid}' missing Image"))?;
@@ -901,17 +959,11 @@ impl CompositorNodeTree {
                 CompNodeKind::DiffMatte { tolerance } => {
                     let a = find_in(&nid, "Image", &outputs).ok_or_else(|| format!("DiffMatte '{nid}' missing Image"))?;
                     let b = find_in(&nid, "Image2", &outputs).unwrap_or_else(|| a.clone());
-                    let pixels = a.pixels.iter().zip(b.pixels.iter()).map(|(p, q)| {
-                        let d = ((p[0] - q[0]).abs() + (p[1] - q[1]).abs() + (p[2] - q[2]).abs()) / 3.0;
-                        [p[0], p[1], p[2], if d < *tolerance { 0.0 } else { 1.0 }]
-                    }).collect();
-                    ImageBuffer { width: a.width, height: a.height, pixels }
+                    blender_ops_w271_b::blender_diff_matte(&a, &b, tolerance.max(0.0), 0.1)?.0
                 }
                 CompNodeKind::DilateErode { steps } => {
                     let a = find_in(&nid, "Image", &outputs).ok_or_else(|| format!("DilateErode '{nid}' missing Image"))?;
-                    let b = a.box_blur((*steps).unsigned_abs().min(3) as usize);
-                    let pixels = a.pixels.iter().zip(b.pixels.iter()).map(|(p, q)| if *steps >= 0 { [p[0].max(q[0]), p[1].max(q[1]), p[2].max(q[2]), p[3]] } else { [p[0].min(q[0]), p[1].min(q[1]), p[2].min(q[2]), p[3]] }).collect();
-                    ImageBuffer { width: a.width, height: a.height, pixels }
+                    blender_ops_w269::blender_dilate_erode_step(&a, *steps)?
                 }
                 CompNodeKind::IdMask { target_alpha } => {
                     let a = find_in(&nid, "Image", &outputs).ok_or_else(|| format!("IdMask '{nid}' missing Image"))?;
@@ -920,25 +972,38 @@ impl CompositorNodeTree {
                 }
                 CompNodeKind::LensDistortion { k } => {
                     let a = find_in(&nid, "Image", &outputs).ok_or_else(|| format!("LensDist '{nid}' missing Image"))?;
-                    let mut pixels = vec![[0.0; 4]; a.pixels.len()];
-                    let (w, h) = (a.width as f32, a.height as f32);
-                    for y in 0..a.height { for x in 0..a.width {
-                        let nx = (x as f32 / w) * 2.0 - 1.0; let ny = (y as f32 / h) * 2.0 - 1.0;
-                        let s = 1.0 + k * (nx * nx + ny * ny);
-                        let sx = (((nx * s + 1.0) * 0.5) * w).clamp(0.0, w - 1.0) as u32;
-                        let sy = (((ny * s + 1.0) * 0.5) * h).clamp(0.0, h - 1.0) as u32;
-                        pixels[(y * a.width + x) as usize] = a.pixels[(sy * a.width + sx) as usize];
-                    }}
-                    ImageBuffer { width: a.width, height: a.height, pixels }
+                    blender_ops_w271_c::blender_lens_distortion_radial(&a, *k, 0.0, false)?
                 }
                 CompNodeKind::LumaMatte { low, high } => {
                     let a = find_in(&nid, "Image", &outputs).ok_or_else(|| format!("LumaMatte '{nid}' missing Image"))?;
-                    let inv = 1.0 / (high - low).max(1e-6);
-                    let pixels = a.pixels.iter().map(|p| { let l = 0.2126 * p[0] + 0.7152 * p[1] + 0.0722 * p[2]; [p[0], p[1], p[2], ((l - low) * inv).clamp(0.0, 1.0)] }).collect();
-                    ImageBuffer { width: a.width, height: a.height, pixels }
+                    blender_ops_w267::blender_luma_matte(&a, *low, *high)?.0
                 }
-                CompNodeKind::MapUv | CompNodeKind::MaskToSdf => {
-                    find_in(&nid, "Image", &outputs).ok_or_else(|| format!("MapUv '{nid}' missing Image"))?
+                CompNodeKind::MapUv => {
+                    let a = find_in(&nid, "Image", &outputs).ok_or_else(|| format!("MapUv '{nid}' missing Image"))?;
+                    let uv = find_in(&nid, "UV", &outputs)
+                        .or_else(|| find_in(&nid, "Image2", &outputs))
+                        .unwrap_or_else(|| {
+                            let (w, h) = (a.width as f32, a.height as f32);
+                            let mut px = Vec::with_capacity(a.pixels.len());
+                            for y in 0..a.height {
+                                for x in 0..a.width {
+                                    px.push([(x as f32 + 0.5) / w, (y as f32 + 0.5) / h, 1.0, 1.0]);
+                                }
+                            }
+                            ImageBuffer { width: a.width, height: a.height, pixels: px }
+                        });
+                    blender_ops_w271_c::blender_map_uv(
+                        &a,
+                        &uv,
+                        blender_ops_w271_c::InterpMode::Bilinear,
+                        blender_ops_w269::ExtensionMode::Clip,
+                        blender_ops_w269::ExtensionMode::Clip,
+                    )?
+                }
+                CompNodeKind::MaskToSdf => {
+                    let a = find_in(&nid, "Image", &outputs).ok_or_else(|| format!("MaskToSdf '{nid}' missing Image"))?;
+                    let mask: Vec<bool> = a.pixels.iter().map(|p| p[0] > 0.0).collect();
+                    blender_ops_w271_a::blender_mask_to_sdf(&mask, a.width, a.height)?.0
                 }
                 CompNodeKind::PremulKey => {
                     let a = find_in(&nid, "Image", &outputs).ok_or_else(|| format!("PremulKey '{nid}' missing Image"))?;
@@ -951,19 +1016,24 @@ impl CompositorNodeTree {
                 }
                 CompNodeKind::TranslatePx { dx, dy } => {
                     let a = find_in(&nid, "Image", &outputs).ok_or_else(|| format!("TranslatePx '{nid}' missing Image"))?;
-                    let mut pixels = vec![[0.0; 4]; a.pixels.len()];
-                    for y in 0..a.height as i32 { for x in 0..a.width as i32 {
-                        let sx = (x - dx).rem_euclid(a.width as i32) as usize;
-                        let sy = (y - dy).rem_euclid(a.height as i32) as usize;
-                        pixels[(y as u32 * a.width + x as u32) as usize] = a.pixels[sy * a.width as usize + sx];
-                    }}
-                    ImageBuffer { width: a.width, height: a.height, pixels }
+                    blender_ops_w269::blender_translate_nearest(
+                        &a,
+                        *dx,
+                        *dy,
+                        blender_ops_w269::ExtensionMode::Repeat,
+                        blender_ops_w269::ExtensionMode::Repeat,
+                    )?
                 }
                 CompNodeKind::ZCombine => {
                     let a = find_in(&nid, "Image", &outputs).ok_or_else(|| format!("ZCombine '{nid}' missing Image"))?;
                     let b = find_in(&nid, "Image2", &outputs).unwrap_or_else(|| a.clone());
-                    let pixels = a.pixels.iter().zip(b.pixels.iter()).map(|(p, q)| if p[3] >= q[3] { *p } else { *q }).collect();
-                    ImageBuffer { width: a.width, height: a.height, pixels }
+                    let da: Vec<f32> = find_in(&nid, "DepthA", &outputs)
+                        .map(|d| d.pixels.into_iter().map(|p| p[0]).collect())
+                        .unwrap_or_else(|| a.pixels.iter().map(|p| p[3]).collect());
+                    let db: Vec<f32> = find_in(&nid, "DepthB", &outputs)
+                        .map(|d| d.pixels.into_iter().map(|p| p[0]).collect())
+                        .unwrap_or_else(|| b.pixels.iter().map(|p| p[3]).collect());
+                    blender_ops_w271_a::blender_z_combine_simple(&a, &da, &b, &db, false)?.0
                 }
                 CompNodeKind::CompositeOutput => {
                     let img = find_in(&nid, "Image", &outputs).ok_or_else(|| format!("CompositeOutput '{nid}' missing Image"))?;
@@ -1060,5 +1130,49 @@ mod tests {
         let img = tree.evaluate(&BTreeMap::new()).unwrap().unwrap();
         assert!((img.pixels[0][0] - 0.5625).abs() < 1e-5); // (1 - 0.5*0.5)^2 = 0.75^2 = 0.5625
         assert!((img.pixels[0][2] - 0.25).abs() < 1e-5);
+    }
+
+    #[test]
+    fn wave271_dag_uses_exact_blender_ops() {
+        let mut tree = CompositorNodeTree::new("W271Dag");
+        tree.add_node("img", CompNodeKind::SolidColor { width: 4, height: 4, rgba: [0.2, 0.8, 0.4, 1.0] });
+        tree.add_node("cs", CompNodeKind::ConvertColorSpace { to_srgb: true });
+        tree.add_node("aa", CompNodeKind::AntiAliasing { threshold: 0.2 });
+        tree.add_node("kuw", CompNodeKind::Kuwahara { radius: 1 });
+        tree.add_node("bil", CompNodeKind::BilateralBlur { radius: 1 });
+        tree.add_node("conv", CompNodeKind::Convolve3x3 { kernel: [0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0] });
+        tree.add_node("spill", CompNodeKind::ColorSpill { channel: 1, factor: 1.0 });
+        tree.add_node("out", CompNodeKind::CompositeOutput);
+        tree.link("img", "cs", "Image");
+        tree.link("cs", "aa", "Image");
+        tree.link("aa", "kuw", "Image");
+        tree.link("kuw", "bil", "Image");
+        tree.link("bil", "conv", "Image");
+        tree.link("conv", "spill", "Image");
+        tree.link("spill", "out", "Image");
+        let res = tree.evaluate(&BTreeMap::new()).unwrap().unwrap();
+        assert_eq!((res.width, res.height), (4, 4));
+        let sr = blender_ops_w271_b::linear_to_srgb(0.2);
+        let sg = blender_ops_w271_b::linear_to_srgb(0.8);
+        let sb = blender_ops_w271_b::linear_to_srgb(0.4);
+        let exp_g = (sr + sb) * 0.5;
+        assert!((res.pixels[5][0] - sr).abs() < 1e-5);
+        assert!((res.pixels[5][1] - exp_g.min(sg)).abs() < 1e-5);
+        assert!((res.pixels[5][2] - sb).abs() < 1e-5);
+
+        let mut zt = CompositorNodeTree::new("W271Z");
+        zt.add_node("a", CompNodeKind::SolidColor { width: 2, height: 2, rgba: [1.0, 0.0, 0.0, 1.0] });
+        zt.add_node("b", CompNodeKind::SolidColor { width: 2, height: 2, rgba: [0.0, 1.0, 0.0, 1.0] });
+        zt.add_node("da", CompNodeKind::SolidColor { width: 2, height: 2, rgba: [1.0, 0.0, 0.0, 1.0] });
+        zt.add_node("db", CompNodeKind::SolidColor { width: 2, height: 2, rgba: [2.0, 0.0, 0.0, 1.0] });
+        zt.add_node("zc", CompNodeKind::ZCombine);
+        zt.add_node("out", CompNodeKind::CompositeOutput);
+        zt.link("a", "zc", "Image");
+        zt.link("b", "zc", "Image2");
+        zt.link("da", "zc", "DepthA");
+        zt.link("db", "zc", "DepthB");
+        zt.link("zc", "out", "Image");
+        let zr = zt.evaluate(&BTreeMap::new()).unwrap().unwrap();
+        assert_eq!(zr.pixels[0], [1.0, 0.0, 0.0, 1.0]);
     }
 }

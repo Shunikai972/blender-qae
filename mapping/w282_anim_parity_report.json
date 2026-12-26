@@ -1,0 +1,253 @@
+{
+  "generated_at": "2026-12-25T21:58:13.113398+00:00",
+  "blender_version": "5.2.2 LTS",
+  "blender_hash": "d13f752e3b9c",
+  "passed": 33,
+  "failed": 0,
+  "max_abs_error": 1.932955342454079e-06,
+  "cases": [
+    {
+      "id": "fcurve.constant_with_near_keys",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true
+    },
+    {
+      "id": "fcurve.linear_extrap_constant",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 3e-05,
+      "passed": true
+    },
+    {
+      "id": "fcurve.linear_extrap_linear",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 3e-05,
+      "passed": true
+    },
+    {
+      "id": "fcurve.bezier_overshoot_asymmetric",
+      "type": "differential",
+      "max_abs_error": 1.0513468176043261e-06,
+      "tolerance": 3e-05,
+      "passed": true
+    },
+    {
+      "id": "fcurve.bezier_correct_bezpart_both",
+      "type": "differential",
+      "max_abs_error": 1.932955342454079e-06,
+      "tolerance": 3e-05,
+      "passed": true
+    },
+    {
+      "id": "fcurve.bezier_correct_bezpart_asym",
+      "type": "differential",
+      "max_abs_error": 2.047687059913983e-07,
+      "tolerance": 3e-05,
+      "passed": true
+    },
+    {
+      "id": "fcurve.bezier_flat_optimization",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true
+    },
+    {
+      "id": "fcurve.bezier_reversed_handles",
+      "type": "differential",
+      "max_abs_error": 1.7637382843105343e-07,
+      "tolerance": 3e-05,
+      "passed": true
+    },
+    {
+      "id": "fcurve.single_bezier_linear_extrap",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "id": "fcurve.single_bezier_constant_extrap",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true
+    },
+    {
+      "id": "fcurve.cycles_repeat",
+      "type": "differential",
+      "max_abs_error": 7.247924838083009e-08,
+      "tolerance": 3e-05,
+      "passed": true
+    },
+    {
+      "id": "fcurve.constant_endpoint_linear_extrap",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 3e-05,
+      "passed": true
+    },
+    {
+      "id": "nla.lib_evaluate_vec3_replace",
+      "type": "differential",
+      "max_abs_error": 1.509984335346104e-07,
+      "tolerance": 3e-05,
+      "passed": true
+    },
+    {
+      "id": "nla.forward_scale_repeat",
+      "type": "differential",
+      "max_abs_error": 3.178914393942023e-07,
+      "tolerance": 3e-05,
+      "passed": true
+    },
+    {
+      "id": "nla.reverse_scale_repeat",
+      "type": "differential",
+      "max_abs_error": 1.5894571969710114e-07,
+      "tolerance": 3e-05,
+      "passed": true
+    },
+    {
+      "id": "nla.fractional_repeat",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 3e-05,
+      "passed": true
+    },
+    {
+      "id": "nla.hold_both",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 3e-05,
+      "passed": true
+    },
+    {
+      "id": "nla.muted_track",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true
+    },
+    {
+      "id": "nla.blend_in_out",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 3e-05,
+      "passed": true
+    },
+    {
+      "id": "nla.blend_REPLACE",
+      "type": "differential",
+      "max_abs_error": 3.026326500510379e-07,
+      "tolerance": 3e-05,
+      "passed": true
+    },
+    {
+      "id": "nla.blend_ADD",
+      "type": "differential",
+      "max_abs_error": 4.393259689372542e-07,
+      "tolerance": 3e-05,
+      "passed": true
+    },
+    {
+      "id": "nla.blend_SUBTRACT",
+      "type": "differential",
+      "max_abs_error": 1.9645690985115039e-07,
+      "tolerance": 3e-05,
+      "passed": true
+    },
+    {
+      "id": "nla.blend_MULTIPLY",
+      "type": "differential",
+      "max_abs_error": 3.0856662380784883e-07,
+      "tolerance": 3e-05,
+      "passed": true
+    },
+    {
+      "id": "nla.blend_COMBINE",
+      "type": "differential",
+      "max_abs_error": 4.393259689372542e-07,
+      "tolerance": 3e-05,
+      "passed": true
+    },
+    {
+      "id": "nla.combine_scale_multiplicative",
+      "type": "differential",
+      "max_abs_error": 2.0016497170871617e-07,
+      "tolerance": 3e-05,
+      "passed": true
+    },
+    {
+      "id": "nla.combine_quaternion_pos_hemisphere",
+      "type": "differential",
+      "max_abs_error": 5.1529945976902525e-08,
+      "tolerance": 3e-05,
+      "passed": true
+    },
+    {
+      "id": "nla.combine_quaternion_neg_hemisphere",
+      "type": "differential",
+      "max_abs_error": 2.07431128940172e-08,
+      "tolerance": 3e-05,
+      "passed": true
+    },
+    {
+      "id": "slots.identifiers_and_collision_suffix",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 0.0,
+      "passed": true
+    },
+    {
+      "id": "slots.channelbag_s1_eval",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 3e-05,
+      "passed": true
+    },
+    {
+      "id": "slots.channelbag_s2_eval",
+      "type": "differential",
+      "max_abs_error": 0.0,
+      "tolerance": 3e-05,
+      "passed": true
+    },
+    {
+      "id": "slots.guards_and_copy_curve",
+      "type": "guard",
+      "max_abs_error": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "id": "nla.overlap_blend_in_precedence_anim_sys",
+      "type": "analytic",
+      "max_abs_error": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "id": "trajectory.velocity_accel_anomalies",
+      "type": "analytic",
+      "max_abs_error": 0.0,
+      "tolerance": 1e-09,
+      "passed": true
+    }
+  ],
+  "bugs_fixed": [
+    "aether_animation::FCurve::evaluate_with_extrapolation: single-keyframe BEZIER now extrapolates linearly along handle slope (fcurve.cc::fcurve_eval_keyframes_extrapolate)",
+    "aether_animation::FCurve::evaluate_with_extrapolation: Extrapolation::Cycle maps exact period boundaries past last.frame to last.value (fmodifier.cc::fcm_cycles_time)",
+    "aether_animation::eval_bezier_segment: added flat-handle exact shortcut (fcurve.cc:2120-2127, fixing 8.882e-16 drift -> 0.0)",
+    "aether_animation::eval_bezier_segment: replaced Newton-Raphson/bisection with Blender's analytic solve_cubic_unit + berekeny (fcurve.cc::solve_cubic/findzero) for exact root-selection parity",
+    "aether_animation::codex_w2_nla::Clip::influence_at: blend_in takes precedence over blend_out when overlapping (anim_sys.cc::nlastrip_get_influence)"
+  ],
+  "remaining_gaps": [
+    "Easing interpolation modes (BACK, BOUNCE, CIRC, CUBIC, ELASTIC, EXPO, QUAD, QUART, QUINT, SINE) not implemented",
+    "F-Curve CYCLES REPEAT_OFFSET/MIRROR and cycle count limits not implemented",
+    "Multi-layer Actions, NLA transition/meta strips, animated strip_time, and driver evaluation not implemented"
+  ]
+}

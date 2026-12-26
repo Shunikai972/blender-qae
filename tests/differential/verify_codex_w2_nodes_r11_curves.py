@@ -1,4 +1,4 @@
-"""R11b source-only curve primitive oracles. True GN evaluated curves are
+"""R11b native differential curve primitive oracles. True GN evaluated curves are
 converted with no profile to meshes; for control positions, capture spline
 fields/Bezier handles first then convert spline to POLY. Circle/Arc scalar
 outputs are captured on an independent one-point mesh witness.
@@ -45,6 +45,14 @@ def cases():
         ('collinear',[[0.,0.,0.],[1.,1.,1.],[2.,2.,2.]],7,0.,False,False),('duplicate',[[1.,2.,3.],[1.,2.,3.],[3.,1.,0.]],7,0.,True,False),
         ('two',[[-1.,0.,1.],[0.,2.,1.5],[1.,0.,2.]],2,0.,False,False)]:
         add('arc.points.'+label,'Arc','POINTS',Resolution=I(count),Start=V(pts[0]),Middle=V(pts[1]),End=V(pts[2]),**{'Offset Angle':F(offset),'Connect Center':B(connect),'Invert Arc':B(invert)})
+    add('quad.kite_clamp','Quadrilateral','KITE',**{'Bottom Height':F(-1.)})
+    add('quad.trapezoid_default','Quadrilateral','TRAPEZOID')
+    add('quad.points_default','Quadrilateral','POINTS')
+    add('quad.parallelogram_default','Quadrilateral','PARALLELOGRAM')
+    add('circle.points_default','Circle','POINTS')
+    add('arc.points_default','Arc','POINTS')
+    add('line.direction_default','Line','DIRECTION')
+    add('bezier.offset_default','BezierSegment','OFFSET')
     return r
 BODY="""
 for c in json.loads((D/'cases.json').read_text(encoding='utf8')):
@@ -103,11 +111,35 @@ for c in json.loads((D/'cases.json').read_text(encoding='utf8')):
     bpy.data.objects.remove(obj,do_unlink=True);bpy.data.node_groups.remove(g);bpy.data.meshes.remove(m)
 """
 def main():
-    if '--oracle-only'not in sys.argv:raise SystemExit('R11b native not implemented.')
+    from codex_common import HASH, compare
+    import hashlib,subprocess
     source=cases()
     with tempfile.TemporaryDirectory(dir=ROOT/'tests',prefix='codex_r11_curves_')as d:
         d=Path(d);(d/'cases.json').write_text(json.dumps(source),encoding='utf8');o=blender(d,BODY)
     assert o.keys()=={c['name']for c in source}
+    if '--oracle-only' not in sys.argv:
+        exe=ROOT/'target/codex_w2_nodes/debug/examples/codex_w2_nodes_r11_curves.exe'
+        sources=list((ROOT/'crates/aether_nodes/src').rglob('*.rs'))+[ROOT/'crates/aether_nodes/examples/codex_w2_nodes_r11_curves.rs']
+        if not exe.exists() or any(p.stat().st_mtime_ns>exe.stat().st_mtime_ns for p in sources):
+            raise SystemExit('Rebuild native curve example first')
+        actual=json.loads(subprocess.check_output([exe],input=json.dumps(source).encode(),cwd=ROOT))
+        assert actual.keys()==o.keys()
+        rows={}
+        for c in source:
+            k=c['name']
+            parts={part:compare(actual[k][part],o[k][part]) for part in o[k]}
+            err=max(parts.values())
+            status='EXACT_MATCH' if err==0 else 'NUMERICAL_MATCH' if err<=3e-6 else 'FAILED'
+            rows[k]=dict(parameters=c,status=status,tolerance=3e-6,max_abs_error=err if math.isfinite(err) else None,
+                         native=actual[k],blender=o[k])
+            if status=='FAILED':print(k,parts)
+        failed=sum(v['status']=='FAILED' for v in rows.values())
+        report=dict(blender='5.2.2 LTS',hash=HASH,native_sha256=hashlib.sha256(exe.read_bytes()).hexdigest(),
+                    cases=rows,failed=failed,passed=len(rows)-failed,
+                    scope='CPU primitive catalog and evaluate_spline vs Blender GN. Attribute capture, interpolation and conversion are observations in the driver, not a native full graph test.')
+        (ROOT/'mapping/codex_w2_nodes_r11_curves_report.json').write_text(json.dumps(report,indent=2,allow_nan=False))
+        print(report['passed'],failed)
+        raise SystemExit(int(failed!=0))
     print('Blender real curve primitive graphs',len(o))
     for k,a in o.items():
         ctrl=a['control'];e=a['evaluated'];print(k,'control',len(ctrl['verts']),'eval',len(e['verts']),'edges',len(e['edges']),'scalars',a['scalars'],

@@ -1,0 +1,169 @@
+{
+  "wave": 219,
+  "blender_version": "5.2.2 LTS",
+  "passed": 10,
+  "total": 10,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "voronoi_position_f1",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.676909,
+        0.812713,
+        0.357187
+      ],
+      "blender": [
+        0.676909,
+        0.812714,
+        0.357187
+      ]
+    },
+    {
+      "name": "voronoi_n_sphere_radius",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.339053,
+        0.339053,
+        0.339053
+      ],
+      "blender": [
+        0.339053,
+        0.339053,
+        0.339053
+      ]
+    },
+    {
+      "name": "ramp_bspline_mid",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.002,
+      "aether": [
+        0.581467,
+        0.4972,
+        0.208667
+      ],
+      "blender": [
+        0.581467,
+        0.4972,
+        0.208667
+      ]
+    },
+    {
+      "name": "ramp_cardinal_mid",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.002,
+      "aether": [
+        0.660416,
+        0.473664,
+        0.115872
+      ],
+      "blender": [
+        0.660416,
+        0.473664,
+        0.115872
+      ]
+    },
+    {
+      "name": "ramp_bspline_edge",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.002,
+      "aether": [
+        0.4328,
+        0.207467,
+        0.5044
+      ],
+      "blender": [
+        0.4328,
+        0.207467,
+        0.5044
+      ]
+    },
+    {
+      "name": "noise_4d_fbm",
+      "pass": true,
+      "max_error": 3.4e-05,
+      "tolerance": 0.0005,
+      "aether": [
+        0.436612,
+        0.436612,
+        0.436612
+      ],
+      "blender": [
+        0.436645,
+        0.436645,
+        0.436645
+      ]
+    },
+    {
+      "name": "noise_multifractal",
+      "pass": true,
+      "max_error": 0.00015,
+      "tolerance": 0.0005,
+      "aether": [
+        0.87792,
+        0.87792,
+        0.87792
+      ],
+      "blender": [
+        0.87777,
+        0.87777,
+        0.87777
+      ]
+    },
+    {
+      "name": "noise_ridged_multifractal",
+      "pass": true,
+      "max_error": 4.4e-05,
+      "tolerance": 0.0005,
+      "aether": [
+        0.862646,
+        0.862646,
+        0.862646
+      ],
+      "blender": [
+        0.862603,
+        0.862603,
+        0.862603
+      ]
+    },
+    {
+      "name": "noise_hybrid_multifractal",
+      "pass": true,
+      "max_error": 0.000118,
+      "tolerance": 0.0005,
+      "aether": [
+        0.459274,
+        0.459274,
+        0.459274
+      ],
+      "blender": [
+        0.459155,
+        0.459155,
+        0.459155
+      ]
+    },
+    {
+      "name": "noise_hetero_terrain",
+      "pass": true,
+      "max_error": 2e-05,
+      "tolerance": 0.0005,
+      "aether": [
+        2.019001,
+        2.019001,
+        2.019001
+      ],
+      "blender": [
+        2.019022,
+        2.019022,
+        2.019022
+      ]
+    }
+  ]
+}

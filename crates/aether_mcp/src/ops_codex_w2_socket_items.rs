@@ -272,7 +272,7 @@ fn history(e:&mut AetherEngine,id:&str,p:&Value)->Result<Value,AetherError>{
 pub fn execute(e:&mut AetherEngine,id:&str,p:&Value)->Result<Value,AetherError>{
     if explicit_history(id,p){return history(e,id,p)}
     let (ty,collection)=schema(id)?;
-    keys(p,&["tree","node_id","node_identifier","direction"])?;
+    keys(p,&["tree","node_id","node_identifier","direction","from_index","to_index"])?;
     if e.tx.is_active(){return Err(err("Socket editor history cannot mix with scene transaction"))}
     let tree=p.get("tree").ok_or_else(||err("No headless implementation: explicit socket editor graph context required")).and_then(|v|name(v,63))?;
     let before=e.w152.w2_socket_graphs.graphs.get(tree).cloned().ok_or_else(||err("Socket editor graph absent"))?;
@@ -283,10 +283,19 @@ pub fn execute(e:&mut AetherEngine,id:&str,p:&Value)->Result<Value,AetherError>{
         else{before.active_node.clone()};
     let owner=before.pairs.get(&requested).cloned().unwrap_or(requested);
     if node_type(&before,&owner)?!=ty{return Err(err("Active/explicit node does not own this collection"))}
-    let direction=match p.get("direction"){None=>ItemMove::Up,Some(v)=>match v.as_str(){Some("UP")=>ItemMove::Up,Some("DOWN")=>ItemMove::Down,_=>return Err(err("Invalid item move direction"))}};
     let mut after=before.clone();
     let b=after.collections.iter_mut().find(|b|b.owner==owner&&b.collection==collection).ok_or_else(||err("Active ordered socket collection absent"))?;
-    let changed=b.items.move_active(direction)?;
+    let changed=if p.get("from_index").is_some()||p.get("to_index").is_some(){
+        if p.get("direction").is_some(){return Err(err("Cannot combine direction with from_index/to_index"))}
+        let from=p.get("from_index").ok_or_else(||err("Both from_index and to_index required"))?
+            .as_u64().and_then(|x|usize::try_from(x).ok()).ok_or_else(||err("from_index must be a non-negative integer"))?;
+        let to=p.get("to_index").ok_or_else(||err("Both from_index and to_index required"))?
+            .as_u64().and_then(|x|usize::try_from(x).ok()).ok_or_else(||err("to_index must be a non-negative integer"))?;
+        b.items.move_index(from,to)?
+    }else{
+        let direction=match p.get("direction"){None=>ItemMove::Up,Some(v)=>match v.as_str(){Some("UP")=>ItemMove::Up,Some("DOWN")=>ItemMove::Down,_=>return Err(err("Invalid item move direction"))}};
+        b.items.move_active(direction)?
+    };
     validate(e,tree,&after)?;
     let s=&mut e.w152.w2_socket_graphs;
     if changed{remember(s,tree,Some(before),Some(after))?;}

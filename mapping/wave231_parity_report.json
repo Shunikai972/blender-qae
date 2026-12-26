@@ -1,0 +1,409 @@
+{
+  "wave": 231,
+  "blender_version": "5.2.2 LTS",
+  "passed": 25,
+  "total": 25,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "vm_project",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        9.418919,
+        8.605406,
+        10.464865
+      ],
+      "blender": [
+        9.418919,
+        8.605406,
+        10.464865
+      ]
+    },
+    {
+      "name": "vm_reflect",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        10.872566,
+        10.562832,
+        9.89115
+      ],
+      "blender": [
+        10.872566,
+        10.562832,
+        9.89115
+      ]
+    },
+    {
+      "name": "vm_refract",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        10.268,
+        9.043596,
+        10.067
+      ],
+      "blender": [
+        10.268,
+        9.043596,
+        10.067
+      ]
+    },
+    {
+      "name": "vm_faceforward",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        10.2,
+        10.8,
+        9.5
+      ],
+      "blender": [
+        10.2,
+        10.8,
+        9.5
+      ]
+    },
+    {
+      "name": "vm_mul_add",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        10.18,
+        8.7,
+        8.1
+      ],
+      "blender": [
+        10.18,
+        8.7,
+        8.1
+      ]
+    },
+    {
+      "name": "vm_distance",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        13,
+        13,
+        13
+      ],
+      "blender": [
+        13.0,
+        13.0,
+        13.0
+      ]
+    },
+    {
+      "name": "vm_snap",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        11,
+        8,
+        10.75
+      ],
+      "blender": [
+        11.0,
+        8.0,
+        10.75
+      ]
+    },
+    {
+      "name": "vm_modulo",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        10.37,
+        9.78,
+        10.11
+      ],
+      "blender": [
+        10.37,
+        9.78,
+        10.11
+      ]
+    },
+    {
+      "name": "vm_wrap",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        10.37,
+        10.38,
+        9.91
+      ],
+      "blender": [
+        10.37,
+        10.38,
+        9.91
+      ]
+    },
+    {
+      "name": "vm_sign",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        9,
+        10,
+        11
+      ],
+      "blender": [
+        9.0,
+        10.0,
+        11.0
+      ]
+    },
+    {
+      "name": "vm_power",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        2,
+        12.440062,
+        14
+      ],
+      "blender": [
+        2.0,
+        12.440062,
+        14.0
+      ]
+    },
+    {
+      "name": "m_sinh",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        10.956116,
+        10.956116,
+        10.956116
+      ],
+      "blender": [
+        10.956116,
+        10.956116,
+        10.956116
+      ]
+    },
+    {
+      "name": "m_cosh",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        11.383531,
+        11.383531,
+        11.383531
+      ],
+      "blender": [
+        11.383531,
+        11.383531,
+        11.383531
+      ]
+    },
+    {
+      "name": "m_tanh",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        10.800499,
+        10.800499,
+        10.800499
+      ],
+      "blender": [
+        10.800499,
+        10.800499,
+        10.800499
+      ]
+    },
+    {
+      "name": "m_arcsin",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        9.566555,
+        9.566555,
+        9.566555
+      ],
+      "blender": [
+        9.566555,
+        9.566555,
+        9.566555
+      ]
+    },
+    {
+      "name": "m_arccos",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        11.191788,
+        11.191788,
+        11.191788
+      ],
+      "blender": [
+        11.191788,
+        11.191788,
+        11.191788
+      ]
+    },
+    {
+      "name": "m_arctan",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        9.103945,
+        9.103945,
+        9.103945
+      ],
+      "blender": [
+        9.103945,
+        9.103945,
+        9.103945
+      ]
+    },
+    {
+      "name": "m_inv_sqrt",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        10.632456,
+        10.632456,
+        10.632456
+      ],
+      "blender": [
+        10.632456,
+        10.632456,
+        10.632456
+      ]
+    },
+    {
+      "name": "m_trunc",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        8,
+        8,
+        8
+      ],
+      "blender": [
+        8.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "name": "m_floored_mod",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        10.48,
+        10.48,
+        10.48
+      ],
+      "blender": [
+        10.48,
+        10.48,
+        10.48
+      ]
+    },
+    {
+      "name": "m_wrap",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        10.38,
+        10.38,
+        10.38
+      ],
+      "blender": [
+        10.38,
+        10.38,
+        10.38
+      ]
+    },
+    {
+      "name": "m_compare",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        11,
+        11,
+        11
+      ],
+      "blender": [
+        11.0,
+        11.0,
+        11.0
+      ]
+    },
+    {
+      "name": "m_smooth_min",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        10.571417,
+        10.571417,
+        10.571417
+      ],
+      "blender": [
+        10.571417,
+        10.571417,
+        10.571417
+      ]
+    },
+    {
+      "name": "m_smooth_max",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        10.778584,
+        10.778584,
+        10.778584
+      ],
+      "blender": [
+        10.778584,
+        10.778584,
+        10.778584
+      ]
+    },
+    {
+      "name": "m_log_base",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        12.26186,
+        12.26186,
+        12.26186
+      ],
+      "blender": [
+        12.26186,
+        12.26186,
+        12.26186
+      ]
+    }
+  ]
+}

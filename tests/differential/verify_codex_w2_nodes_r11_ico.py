@@ -1,8 +1,4 @@
-"""R11a Blender-only GN Ico Sphere reference on native BMesh output.
-Subdivisions is linked (not UI-clamped), UV Map is actually connected.
-No native claim; future comparison must distinguish exact ordering from
-geometry/UV topology modulo reindex, particularly zero-radius degeneracy.
-"""
+"""Full ordered CPU Ico Sphere vs Blender GN, including per-corner UV seams."""
 import json,tempfile,sys,math,collections
 from pathlib import Path
 from codex_common import ROOT,blender
@@ -51,11 +47,41 @@ def summary(a):
         'unique_edges':len(edges),'all_triangles':all(len(f)==3 for f in a['faces']),'uv_domain':a['uv_domain'],
         'uv_corners':len(a['uvs']),'radius_min':min(radius,default=0.),'radius_max':max(radius,default=0.)}
 def main():
-    if '--oracle-only'not in sys.argv:raise SystemExit('R11a native not implemented.')
+    import hashlib,subprocess
+    from codex_common import HASH,compare
     source=cases()
     with tempfile.TemporaryDirectory(dir=ROOT/'tests',prefix='codex_r11_ico_')as d:
         d=Path(d);(d/'cases.json').write_text(json.dumps(source),encoding='utf8');o=blender(d,BODY)
     assert o.keys()=={c['name']for c in source}
+    if '--oracle-only' not in sys.argv:
+        exe=ROOT/'target/codex_w2_nodes/debug/examples/codex_w2_nodes_r11_ico.exe'
+        if '--binary' in sys.argv:
+            exe=Path(sys.argv[sys.argv.index('--binary')+1]).resolve()
+        elif '--probe' in sys.argv:
+            exe=ROOT/'target/codex_w2_nodes/ico_probe.exe'
+        tracked=list((ROOT/'crates/aether_nodes/src').rglob('*.rs'))+[ROOT/'crates/aether_nodes/examples/codex_w2_nodes_r11_ico.rs']
+        if not exe.exists() or any(p.stat().st_mtime_ns>exe.stat().st_mtime_ns for p in tracked):
+            raise SystemExit('native binary missing or obsolete')
+        a=json.loads(subprocess.check_output([exe],input=json.dumps(source).encode(),cwd=ROOT))
+        assert a.keys()==o.keys()
+        rows={}
+        for c in source:
+            k=c['name']
+            assert a[k].keys()==o[k].keys()
+            parts={key:compare(a[k][key],o[k][key]) for key in o[k]}
+            err=max(parts.values())
+            status='EXACT_MATCH' if err==0 else 'NUMERICAL_MATCH' if err<=3e-6 else 'FAILED'
+            if status=='FAILED':print(k,{key:x for key,x in parts.items() if x>3e-6})
+            rows[k]=dict(parameters=c,status=status,tolerance=3e-6,components={key:x if math.isfinite(x) else None for key,x in parts.items()},
+                         max_abs_error=err if math.isfinite(err) else None,rust=a[k],blender=o[k])
+        failed=sum(row['status']=='FAILED' for row in rows.values())
+        report=dict(blender='5.2.2 LTS',hash=HASH,native_sha256=hashlib.sha256(exe.read_bytes()).hexdigest(),
+                    scope='Ordered topology with directed edge rows, positions, normals, corner UVs, material and smooth flags. Catalog evaluation, no lazy-field claim.',
+                    cases=rows,passed=len(rows)-failed,failed=failed)
+        path=ROOT/('target/codex_w2_nodes/ico_probe.json' if '--probe' in sys.argv else 'mapping/codex_w2_nodes_r11_ico_report.json')
+        path.write_text(json.dumps(report,indent=2,allow_nan=False))
+        print(report['passed'],failed)
+        raise SystemExit(int(failed!=0))
     print('Blender real Ico Sphere graphs',len(o))
     for k,a in o.items():
         print(k,summary(a),'first_pts',a['verts'][:3],'first_tri',a['faces'][:3],'first_uv',a['uvs'][:3])

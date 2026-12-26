@@ -1,0 +1,209 @@
+{
+  "scope": "native encode/reopen and independent decode; not pure Rust or pixel parity",
+  "version": "5.2.2 LTS",
+  "commit": "d13f752e3b9c",
+  "formats": {
+    "AVIF": {
+      "bytes": 412,
+      "size": [
+        32,
+        32
+      ],
+      "native_samples_linear": [
+        0.0,
+        1.0
+      ],
+      "container_signature": {
+        "type": "ISO-BMFF ftyp",
+        "major": "avif",
+        "compatible": [
+          "mif1",
+          "avif",
+          "miaf"
+        ]
+      },
+      "ffprobe_command": [
+        "USER_HOME\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.1-full_build\\bin\\ffprobe.EXE",
+        "-v",
+        "error",
+        "-show_entries",
+        "stream=codec_name,width,height,pix_fmt:format=format_name",
+        "-of",
+        "json",
+        "REPO_ROOT\\tests\\codex_runtime_codecs_tv559249\\codex_strip.avif"
+      ],
+      "ffmpeg_command": [
+        "USER_HOME\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.1-full_build\\bin\\ffmpeg.EXE",
+        "-nostdin",
+        "-v",
+        "error",
+        "-threads",
+        "1",
+        "-i",
+        "REPO_ROOT\\tests\\codex_runtime_codecs_tv559249\\codex_strip.avif",
+        "-frames:v",
+        "1",
+        "-pix_fmt",
+        "gray",
+        "-f",
+        "rawvideo",
+        "pipe:1"
+      ],
+      "metadata": {
+        "streams": [
+          {
+            "codec_name": "av1",
+            "width": 32,
+            "height": 32,
+            "pix_fmt": "yuv420p",
+            "side_data_list": [
+              {}
+            ]
+          }
+        ],
+        "format": {
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2"
+        }
+      },
+      "external_samples_u8": [
+        0,
+        255
+      ],
+      "status": "PASS"
+    },
+    "JPEG2000": {
+      "bytes": 271,
+      "size": [
+        32,
+        32
+      ],
+      "native_samples_linear": [
+        0.011764707043766975,
+        1.0
+      ],
+      "container_signature": {
+        "type": "JP2",
+        "hex": "0000000c6a5020200d0a870a"
+      },
+      "ffprobe_command": [
+        "USER_HOME\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.1-full_build\\bin\\ffprobe.EXE",
+        "-v",
+        "error",
+        "-show_entries",
+        "stream=codec_name,width,height,pix_fmt:format=format_name",
+        "-of",
+        "json",
+        "REPO_ROOT\\tests\\codex_runtime_codecs_tv559249\\codex_strip.jp2"
+      ],
+      "ffmpeg_command": [
+        "USER_HOME\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.1-full_build\\bin\\ffmpeg.EXE",
+        "-nostdin",
+        "-v",
+        "error",
+        "-threads",
+        "1",
+        "-i",
+        "REPO_ROOT\\tests\\codex_runtime_codecs_tv559249\\codex_strip.jp2",
+        "-frames:v",
+        "1",
+        "-pix_fmt",
+        "gray",
+        "-f",
+        "rawvideo",
+        "pipe:1"
+      ],
+      "metadata": {
+        "streams": [
+          {
+            "codec_name": "jpeg2000",
+            "width": 32,
+            "height": 32,
+            "pix_fmt": "rgb24"
+          }
+        ],
+        "format": {
+          "format_name": "j2k_pipe"
+        }
+      },
+      "external_samples_u8": [
+        3,
+        255
+      ],
+      "status": "PASS"
+    },
+    "WEBP": {
+      "bytes": 62,
+      "size": [
+        32,
+        32
+      ],
+      "native_samples_linear": [
+        0.0,
+        1.0
+      ],
+      "container_signature": {
+        "type": "RIFF/WEBP",
+        "declared_bytes": 54
+      },
+      "ffprobe_command": [
+        "USER_HOME\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.1-full_build\\bin\\ffprobe.EXE",
+        "-v",
+        "error",
+        "-show_entries",
+        "stream=codec_name,width,height,pix_fmt:format=format_name",
+        "-of",
+        "json",
+        "REPO_ROOT\\tests\\codex_runtime_codecs_tv559249\\codex_strip.webp"
+      ],
+      "ffmpeg_command": [
+        "USER_HOME\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.1-full_build\\bin\\ffmpeg.EXE",
+        "-nostdin",
+        "-v",
+        "error",
+        "-threads",
+        "1",
+        "-i",
+        "REPO_ROOT\\tests\\codex_runtime_codecs_tv559249\\codex_strip.webp",
+        "-frames:v",
+        "1",
+        "-pix_fmt",
+        "gray",
+        "-f",
+        "rawvideo",
+        "pipe:1"
+      ],
+      "metadata": {
+        "streams": [
+          {
+            "codec_name": "webp",
+            "width": 32,
+            "height": 32,
+            "pix_fmt": "yuv420p"
+          }
+        ],
+        "format": {
+          "format_name": "webp_pipe"
+        }
+      },
+      "external_samples_u8": [
+        0,
+        255
+      ],
+      "status": "PASS"
+    }
+  },
+  "blender_command": [
+    "C:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe",
+    "--background",
+    "--factory-startup",
+    "--python-exit-code",
+    "1",
+    "--python",
+    "REPO_ROOT\\tests\\codex_runtime_codecs_tv559249\\codex_probe.py",
+    "--",
+    "REPO_ROOT\\tests\\codex_runtime_codecs_tv559249"
+  ],
+  "ffmpeg": "USER_HOME\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.1-full_build\\bin\\ffmpeg.EXE",
+  "ffprobe": "USER_HOME\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.1-full_build\\bin\\ffprobe.EXE",
+  "pass": 3
+}

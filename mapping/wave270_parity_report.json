@@ -1,0 +1,59 @@
+{
+  "wave": 270,
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "passed": 10,
+  "failed": 0,
+  "cases": {
+    "blur_3": {
+      "pass": true,
+      "max_abs_error": 2.93427046660355e-07,
+      "tolerance": 1e-05
+    },
+    "avg_mean": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "avg_median": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "min_val": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "max_val": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "std_dev": {
+      "pass": true,
+      "max_abs_error": 6.338270130967771e-08,
+      "tolerance": 1e-05
+    },
+    "variance": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "acc_leading": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "acc_trailing": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "acc_total": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    }
+  }
+}

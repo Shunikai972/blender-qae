@@ -1,0 +1,29 @@
+{
+  "scope": "Blender Cycles CPU runtime, explicit OPENIMAGEDENOISE filter vs the same unfiltered render; no pure Rust or quality-equivalence claim",
+  "command": [
+    "C:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe",
+    "--background",
+    "--factory-startup",
+    "--python-exit-code",
+    "1",
+    "--python",
+    "REPO_ROOT\\tests\\codex_runtime_oidn_tw8p9hfn\\codex_reference.py",
+    "--",
+    "REPO_ROOT\\tests\\codex_runtime_oidn_tw8p9hfn"
+  ],
+  "exit_code": 0,
+  "output_tail": "00:03.922  cycles           | WARNING CUEW initialization failed: Error opening the library\n00:03.953  render           | Saved: 'REPO_ROOT\\tests\\codex_runtime_oidn_tw8p9hfn\\raw.exr'\n00:04.828  render           | Saved: 'REPO_ROOT\\tests\\codex_runtime_oidn_tw8p9hfn\\denoised.exr'\nBlender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)\n\nBlender quit\n",
+  "version": "5.2.2 LTS",
+  "build_hash": "d13f752e3b9c",
+  "engine": "CYCLES",
+  "device": "CPU",
+  "denoiser": "OPENIMAGEDENOISE",
+  "gpu_denoising": false,
+  "samples": 2,
+  "width": 64,
+  "height": 64,
+  "changed_pixels": 4096,
+  "max_raw_difference": 0.37072649598121643,
+  "finite_rgb": true,
+  "status": "PASS"
+}

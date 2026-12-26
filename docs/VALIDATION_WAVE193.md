@@ -2,12 +2,12 @@
 
 ## Implémentation (`crates/aether_render/` uniquement)
 
-- [pathtrace.rs](file:///<AETHER_ROOT>/crates/aether_render/src/gpu/pathtrace.rs) :
+- [pathtrace.rs](../crates/aether_render/src/gpu/pathtrace.rs) :
   - Extension de `eval_analytic_lights` (`Point`, `Spot`, `AreaRect` normalisée) pour couvrir :
     - `Principled BSDF` **Thin Film** Belcour-Barla (conducteur F82 et diélectrique `Specular Tint`)
     - `Principled BSDF` **`Thin Wall` SSS** avant et **rétro-éclairé** (`allows_back`, origine décalée `-shadow_n * 1e-3`)
     - `BsdfTranslucent` (`kind == 5u`), `BsdfToon` (`kind == 9u`), `BsdfAnisotropic` (`kind == 10u`, GGX+MS), `BsdfHair` (`kind == 11u`).
-- Exemple & suite différentielle : [wave193_cycles_analytic_closures.rs](file:///<AETHER_ROOT>/crates/aether_render/examples/wave193_cycles_analytic_closures.rs), [verify_wave193.py](file:///<AETHER_ROOT>/tests/differential/verify_wave193.py), [wave193_parity_report.json](file:///<AETHER_ROOT>/mapping/wave193_parity_report.json).
+- Exemple & suite différentielle : [wave193_cycles_analytic_closures.rs](../crates/aether_render/examples/wave193_cycles_analytic_closures.rs), [verify_wave193.py](../tests/differential/verify_wave193.py), [wave193_parity_report.json](../mapping/wave193_parity_report.json).
 
 ## Résultats différentiels vs Blender 5.2.2 LTS (`d13f752e3b9c`, float32 EXR, BOX filter, `use_adaptive_sampling = False`)
 

@@ -1,0 +1,122 @@
+{
+  "wave": 254,
+  "blender_version": "5.2.2 LTS",
+  "blender_commit": "d13f752e3b9c4f8c261cda552b1021f8bcc0382c",
+  "total": 7,
+  "passed": 7,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "raycast_is_hit",
+      "aether": [
+        1,
+        1,
+        1
+      ],
+      "blender": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "max_abs": 0.0,
+      "tol": 0.005,
+      "pass": true
+    },
+    {
+      "name": "raycast_is_self_hit_ext",
+      "aether": [
+        0,
+        0,
+        0
+      ],
+      "blender": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_abs": 0.0,
+      "tol": 0.005,
+      "pass": true
+    },
+    {
+      "name": "raycast_miss_returns_dist",
+      "aether": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "blender": [
+        1.2000000476837158,
+        1.2000000476837158,
+        1.2000000476837158
+      ],
+      "max_abs": 4.768371586472142e-08,
+      "tol": 0.005,
+      "pass": true
+    },
+    {
+      "name": "raycast_only_local_miss",
+      "aether": [
+        0,
+        0,
+        0
+      ],
+      "blender": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_abs": 0.0,
+      "tol": 0.005,
+      "pass": true
+    },
+    {
+      "name": "raycast_hit_distance",
+      "aether": [
+        2.0545993,
+        2.0545993,
+        2.0545993
+      ],
+      "blender": [
+        2.0545961931347847,
+        2.0545961931347847,
+        2.0545961931347847
+      ],
+      "max_abs": 3.106865215318777e-06,
+      "tol": 0.005,
+      "pass": true
+    },
+    {
+      "name": "raycast_hit_position",
+      "aether": [
+        0.29999447,
+        0.15001097,
+        2.0545993
+      ],
+      "blender": [
+        0.29999825125560164,
+        0.15000213589519262,
+        2.0545961931347847
+      ],
+      "max_abs": 8.834104807370347e-06,
+      "tol": 0.005,
+      "pass": true
+    },
+    {
+      "name": "raycast_hit_normal",
+      "aether": [
+        0.5,
+        0.67101,
+        0.030153692
+      ],
+      "blender": [
+        0.5,
+        0.6710100769996643,
+        0.030153661966323853
+      ],
+      "max_abs": 7.699966431129468e-08,
+      "tol": 0.005,
+      "pass": true
+    }
+  ]
+}

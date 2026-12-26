@@ -1,0 +1,33 @@
+{
+  "at_utc": "2026-12-25T23:31:32.364296+00:00",
+  "build": "d13f752e3b9c",
+  "version": "5.2.2 LTS",
+  "scope": "Edge flags and closed fan bevel geometry only",
+  "r1": {
+    "passed": 24,
+    "failed": 24
+  },
+  "r2": {
+    "passed": 48,
+    "failed": 0,
+    "max_vertex_error_m": 1.4872570547932538e-07,
+    "warning_count": 0
+  },
+  "unit": {
+    "path": "tests\\codex_geom_reprise_20261225T2249_backup\\bevel_unit_R2.log",
+    "passed": 11,
+    "failed": 0,
+    "warnings": 0,
+    "sha256": "ae1566fe4ab52397025eb43e9ea66a383dd13f8b49e426c3eba8c629ae2e1fc0"
+  },
+  "reports": [
+    {
+      "path": "mapping/codex_bevel_edge_data_R1_diagnostics.json",
+      "sha256": "4de0e1fa7d0cde75a1f36d887bf0d9f7b7dcd971f27fdb1c112377f93021fc25"
+    },
+    {
+      "path": "mapping/codex_bevel_edge_data_parity_report.json",
+      "sha256": "a722bc78e8ab93d9e39939957ce9bb14e20f977487cc708860d1f999d973113a"
+    }
+  ]
+}

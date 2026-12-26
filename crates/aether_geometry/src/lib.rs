@@ -8,6 +8,10 @@
 //! - Aether Geometry IR & safe declarative query language (zero arbitrary code execution)
 
 pub mod analytical;
+pub mod diagnostics;
+pub mod diagnostics_topology;
+pub mod diagnostics_uv;
+pub mod diagnostics_shape_quality;
 pub mod edit_provenance;
 pub mod ir;
 pub mod isurface;
@@ -286,13 +290,23 @@ impl Mesh {
         let mut triangles = Vec::new();
         let mut source_face = Vec::new();
         for (fi, f) in self.faces.iter().enumerate() {
-            if f.vertices.len() < 3 {
+            let n = f.vertices.len();
+            if n < 3 {
                 continue;
             }
-            let v0 = f.vertices[0];
-            for k in 1..(f.vertices.len() - 1) {
-                triangles.push([v0, f.vertices[k], f.vertices[k + 1]]);
+            if n == 3 {
+                triangles.push([f.vertices[0], f.vertices[1], f.vertices[2]]);
                 source_face.push(fi as u32);
+            } else {
+                let pts: Vec<[f64; 3]> = f
+                    .vertices
+                    .iter()
+                    .map(|&vi| self.vertices[vi as usize])
+                    .collect();
+                for [a, b, c] in ear_clip_polygon(&pts) {
+                    triangles.push([f.vertices[a], f.vertices[b], f.vertices[c]]);
+                    source_face.push(fi as u32);
+                }
             }
         }
         TriangulatedMesh { triangles, source_face }
@@ -459,6 +473,104 @@ impl Mesh {
     }
 }
 
+/// Ear-clipping triangulation of a simple (possibly concave) 3D polygon into
+/// local vertex-index triples `(a, b, c)` preserving input winding.
+/// Falls back to a triangle fan only for degenerate/self-intersecting inputs.
+pub fn ear_clip_polygon(pts: &[[f64; 3]]) -> Vec<[usize; 3]> {
+    let n = pts.len();
+    if n < 3 {
+        return Vec::new();
+    }
+    if n == 3 {
+        return vec![[0, 1, 2]];
+    }
+    // Newell normal gives robust orientation even for concave polygons.
+    let mut nrm = Vec3::ZERO;
+    for i in 0..n {
+        let cur = Vec3::from_array(pts[i]);
+        let nxt = Vec3::from_array(pts[(i + 1) % n]);
+        nrm.x += (cur.y - nxt.y) * (cur.z + nxt.z);
+        nrm.y += (cur.z - nxt.z) * (cur.x + nxt.x);
+        nrm.z += (cur.x - nxt.x) * (cur.y + nxt.y);
+    }
+    let Some(normal) = nrm.try_normalize() else {
+        return (1..n - 1).map(|k| [0, k, k + 1]).collect();
+    };
+    let helper = if normal.z.abs() < 0.9 { Vec3::Z } else { Vec3::X };
+    let u_axis = helper.cross(normal).normalize();
+    let v_axis = normal.cross(u_axis).normalize();
+    let origin = Vec3::from_array(pts[0]);
+    let p2: Vec<[f64; 2]> = pts
+        .iter()
+        .map(|&p| {
+            let d = Vec3::from_array(p) - origin;
+            [d.dot(u_axis), d.dot(v_axis)]
+        })
+        .collect();
+    let area2: f64 = (0..n)
+        .map(|i| {
+            let a = p2[i];
+            let b = p2[(i + 1) % n];
+            a[0] * b[1] - a[1] * b[0]
+        })
+        .sum();
+    if area2.abs() < 1e-18 {
+        return (1..n - 1).map(|k| [0, k, k + 1]).collect();
+    }
+    let orient = if area2 >= 0.0 { 1.0 } else { -1.0 };
+    let cross2 = |a: [f64; 2], b: [f64; 2], c: [f64; 2]| -> f64 {
+        ((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) * orient
+    };
+    let pt_in_tri = |p: [f64; 2], a: [f64; 2], b: [f64; 2], c: [f64; 2]| -> bool {
+        let eps = -1e-12;
+        cross2(a, b, p) >= eps && cross2(b, c, p) >= eps && cross2(c, a, p) >= eps
+    };
+
+    let mut ring: Vec<usize> = (0..n).collect();
+    let mut tris = Vec::with_capacity(n - 2);
+    let max_steps = n * n + 8;
+    let mut steps = 0usize;
+    while ring.len() > 3 && steps < max_steps {
+        steps += 1;
+        let m = ring.len();
+        let mut clipped = false;
+        // Prefer strictly convex ears (cross > eps); allow collinear fallback pass.
+        for min_cross in [1e-12, 0.0] {
+            for i in 0..m {
+                let ia = ring[(i + m - 1) % m];
+                let ib = ring[i];
+                let ic = ring[(i + 1) % m];
+                if cross2(p2[ia], p2[ib], p2[ic]) <= min_cross {
+                    continue;
+                }
+                let blocked = ring.iter().any(|&id| {
+                    id != ia && id != ib && id != ic && pt_in_tri(p2[id], p2[ia], p2[ib], p2[ic])
+                });
+                if !blocked {
+                    tris.push([ia, ib, ic]);
+                    ring.remove(i);
+                    clipped = true;
+                    break;
+                }
+            }
+            if clipped {
+                break;
+            }
+        }
+        if !clipped {
+            // Degenerate/self-intersecting fallback for remaining ring.
+            for k in 1..(ring.len() - 1) {
+                tris.push([ring[0], ring[k], ring[k + 1]]);
+            }
+            return tris;
+        }
+    }
+    if ring.len() == 3 {
+        tris.push([ring[0], ring[1], ring[2]]);
+    }
+    tris
+}
+
 pub fn derive_edges_from_faces(faces: &[Face]) -> Vec<[u32; 2]> {
     let mut set = std::collections::BTreeSet::new();
     for f in faces {
@@ -496,5 +608,29 @@ mod tests {
         let analytical = s.analytical_source.as_ref().unwrap().exact_volume().unwrap();
         let diff = (s.signed_volume() - analytical).abs();
         assert!(diff < 0.08, "diff={diff}");
+    }
+
+    #[test]
+    fn concave_ngon_triangulation_matches_exact_area() {
+        // Concave U/L-like 8-gon with exact area = 6.5 (3x3 minus (2x1 + 0.5x1)).
+        let verts = vec![
+            [0.0, 0.0, 0.0],
+            [3.0, 0.0, 0.0],
+            [3.0, 1.0, 0.0],
+            [1.0, 1.0, 0.0],
+            [1.0, 2.0, 0.0],
+            [2.5, 2.0, 0.0],
+            [2.5, 3.0, 0.0],
+            [0.0, 3.0, 0.0],
+        ];
+        let m = Mesh::new("Concave", verts, vec![Face {
+            vertices: (0..8).collect(),
+            material_index: 0,
+            smooth: false,
+        }]);
+        let tri = m.triangulate();
+        assert_eq!(tri.triangles.len(), 6);
+        assert!((m.surface_area() - 6.5).abs() < 1e-12, "area={}", m.surface_area());
+        assert!((m.polygon_area_sum() - 6.5).abs() < 1e-12);
     }
 }

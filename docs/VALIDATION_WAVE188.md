@@ -2,12 +2,12 @@
 
 ## Implémentation (`crates/aether_render/` uniquement)
 
-- [pathtrace.rs](file:///<AETHER_ROOT>/crates/aether_render/src/gpu/pathtrace.rs) :
+- [pathtrace.rs](../crates/aether_render/src/gpu/pathtrace.rs) :
   - Port exact de `bsdf_thin_glass_fresnel` et `bsdf_thin_glass_transmission_roughness` (`upstream/blender/intern/cycles/kernel/closure/bsdf_microfacet.h:1240-1360`) pour `Principled BSDF` avec `Thin Wall = 1.0` et `Transmission Weight > 0.0` :
     - Série géométrique incohérente de réflexions internes `t' = c·t₁·t₂ / (1 − (r₂·c)²)`, `r' = r₁ + t'·r₂·c` avec Beer-Lambert oblique `c = base_color^(1 / cos_t)`.
     - Élargissement de rugosité Kulla-Conty `α_tr = α · √(3.4 · (η − 1) · (η − 0.5)² / η³)`.
     - GGX VNDF Heitz 2018 pour la réflexion et la transmission rugueuse ; rayon non dévié pour le verre mince lisse.
-- Exemple & suite différentielle : [wave188_cycles_thin_glass_vol_lights.rs](file:///<AETHER_ROOT>/crates/aether_render/examples/wave188_cycles_thin_glass_vol_lights.rs), [verify_wave188.py](file:///<AETHER_ROOT>/tests/differential/verify_wave188.py), [wave188_parity_report.json](file:///<AETHER_ROOT>/mapping/wave188_parity_report.json).
+- Exemple & suite différentielle : [wave188_cycles_thin_glass_vol_lights.rs](../crates/aether_render/examples/wave188_cycles_thin_glass_vol_lights.rs), [verify_wave188.py](../tests/differential/verify_wave188.py), [wave188_parity_report.json](../mapping/wave188_parity_report.json).
 
 ## Résultats différentiels vs Blender 5.2.2 LTS (`d13f752e3b9c`, float32 EXR, BOX filter, `use_adaptive_sampling = False`, 2048 SPP)
 

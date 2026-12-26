@@ -201,3 +201,69 @@ Banc réel asset Layer type LAYER, pleine pression, rayon constant et masque. No
 Nudge/Thumb : sondes de référence réelles séparées `mapping/codex_w2_geometry_nudge_thumb_context.json`, 2 CONTEXT_REQUIRED, aucun Rust implémenté ni pass. Les assets Nudge et Thumb produisent un déplacement, mais le delta tangent prévu depuis la projection publique bpy_extras indépendante dans ce viewport headless donne un écart 1,82390213e-4 (probable état matrices/cache projection, diagnostic non démontré). Pas de récupération du delta par fit de la sortie ; les signatures/cas nécessitent contexte ray de l'éditeur réellement équivalent. Ledger conserve explicitement les deux statuts.
 
 Signatures Layer persistent remises A6 pour futur test intégration ; cette suite est une preuve de noyau numérique, pas de routage MCP complet.
+
+## W2-9 - Numeric transform.vert_slide, clamp réel et even/flip
+
+**63/63 tests Rust** : 12 BMesh, 22 geometry, 16 modifiers, 13 sculpt. All-targets --locked + exemple lié et test historique +1 RC0.
+
+Nouveau stage additif `aether_bmesh::modal_w2::transform_vertex_slide` : une destination de rail par sommet sélectionné, active_vertex explicite. L'opérateur réel Blender (transform_mode_vert_slide.cc) n'utilise pas les deux rails signés du helper historique. Pour le vrai clamp, le facteur est borné [0,1] et négatif ne déplace pas. Sans clamp, facteur négatif extrapole dans le sens opposé de la destination. Even = longueur de l'arête active × facteur, déplacement de cette distance sur chaque rail, sans brider séparément les autres longueurs ; Flipped mesure depuis destination. Le helper legacy `vertex_slide` reste intact pour la compatibilité des anciens appels et n'est pas revendiqué comme exact Blender dans les cas négatifs/Even/Flip.
+
+Vrais `bpy.ops.transform.vert_slide` dans contexte édition (wire 1 ou 2), sélection et destinations connues. Dans les deux rails différents 2 et 4, départs coïncidents, la tie projection conserve le premier sommet index0 comme actif ; le banc vérifie une distance commune 0,8, indépendamment de la longueur propre de l'autre rail.
+
+| Cas | Statut | Erreur coordonnée max |
+|---|---|---:|
+| quarter | NUMERICAL_MATCH | 0 |
+| negative clamp | NUMERICAL_MATCH | 0 |
+| unclamped_negative | NUMERICAL_MATCH | 2,38418579e-8 |
+| clamped_over | NUMERICAL_MATCH | 0 |
+| even | NUMERICAL_MATCH | 1,19209289e-8 |
+| even_flipped | NUMERICAL_MATCH | 4,76837159e-8 |
+| multi_even | NUMERICAL_MATCH | 1,19209289e-8 |
+| multi_flip | NUMERICAL_MATCH | 4,76837159e-8 |
+| multi_proportion | NUMERICAL_MATCH | 2,38418578e-8 |
+
+`mapping/codex_w2_geometry_vert_slide.json`, 9/9. Aucun seuil assoupli. Encore distinct du choix de rails/active index par curseur, snappings et modalités de préparation de sélection. Les quatre edge_slide du R5 restent valides ; l'entrée globale modal.slide PARTIAL conserve cette distinction. Nouvelle signature remise A6 pour exposer le stage où contexte explicite est établi.
+
+## A1 post-W251 — volume du tore et grille périodique
+
+La relecture sur le maillage Blender 5.2.2 LTS (d13f752e3b9c), 48 × 16, graine 0, cible 240, confirme les trois normales opposées de production et le compromis de l’essai d’orientation. Une simple homothétie de cet essai échoue à la garde native (RC 1, rapport archivé dans mapping/codex_w2_geometry_quad_volume_rejected.json). Le candidat suivant vérifie la connectivité périodique ordonnée de chaque face, choisit une factorisation de la cible d’après les longueurs des cycles, interpole la grille bilinéairement, puis corrige le volume autour du centroïde sous la garde native existante. Aucune valeur de sortie Blender ne sert au calcul.
+
+| Mesure Blender | Production | Orientation | Grille corrigée |
+|---|---:|---:|---:|
+| Quads | 240 | 240 | 240 |
+| Normales opposées estimées | 3 | 0 | 0 |
+| Écart absolu de volume à la source | 0,100387 | 0,108632 | 0,000000129 |
+| Aspect P95 | 6,60361 | 6,60361 | 1,83376 |
+| Distance échantillonnée vers la source | 0,16502 | 0,14678 | 0,06053 |
+| Distance échantillonnée depuis la source | 0,12282 | 0,10346 | 0,06468 |
+
+Un cas QUALITY_COMPARISON, douze critères satisfaits. Le volume est comparé à la source. QuadriFlow produit 243 faces. quad.torus reste PARTIAL car le chemin est isolé dans crates/aether_geometry/examples/codex_w2_quad_volume.rs. La production demeure inchangée. À valider avant intégration sur d’autres grilles, maillages réindexés et attributs.
+
+Compilation directe rustc --edition 2021 RC 0 avec les rlib existantes aether_geometry et serde_json et les dossiers de dépendances de target/codex_w2_geometry/debug/build/*/*/out. Aucun cargo test A1 à ce point. python tests/differential/verify_codex_w2_geometry_quad_volume.py RC 0, résultat et empreintes des trois exécutables dans mapping/codex_w2_geometry_quad_volume.json. Le script utilise les exemples déjà construits dans target/codex_w2_geometry/debug/examples.
+Compilation complémentaire Cargo --profile test --locked --offline de codex_w2_quad_volume dans target/codex_w2_rigs RC0. Les mesures précédentes portent sur le binaire rustc isolé.
+
+## A1 post-W251 — sculpture des couleurs de points
+
+Le module aether_sculpt::color_w2 exporte color_stroke et ColorBrush. Il traite un groupe de points visibles FLOAT_COLOR à rayon constant, masque individuel, pression pleine, sans symétrie ni texture. PAINT compose la couverture de chaque touche sur la couleur initiale en mode MIX sec. BLUR interpole la moyenne des voisins de chaque sommet. SMEAR PINCH projette les directions dans le plan tangent et cumule les poids des chemins de deux arêtes. Les lectures utilisent le tampon précédent. Les chemins de PAINT et BLUR ignorent la première touche, contrairement à SMEAR.
+
+Le banc active les assets Essentials Paint Hard, Blur et Smear dans le contexte SCULPT avec pile undo et vue de dessus. Une grille de 16 points reçoit un masque variant de 0 à 1. Les couleurs unifiées sont désactivées pour que la valeur rouge du pinceau soit bien la couleur active. Chaque cas contrôle les 64 composantes RGBA, la modification effective de la couche, le type et les retours FINISHED. Seuls les paramètres et le maillage initial sont fournis au pilote Rust.
+
+| Type | 2 touches à 0,5 | 3 touches à 0,8 | 2 touches à 1 | Écart max |
+|---|---|---|---|---|
+| PAINT | EXACT | EXACT | EXACT | 0 |
+| BLUR | NUMERICAL | EXACT | NUMERICAL | 5,96046448e-8 |
+| SMEAR | EXACT | EXACT | EXACT | 0 |
+
+Blender 5.2.2 d13f752e3b9c, 9/9 avec seuil 1e-6, RC 0. Rapport mapping/codex_w2_geometry_color.json. Les trois entrées passent de UNTESTED à PARTIAL. Les attributs CORNER, BYTE_COLOR, autres mélanges et déformations, textures, pression variable, gestes de rayon partiel, limites PBVH et routage interactif restent à couvrir. Le module W260 a été laissé intact.
+
+Commandes de reproduction PowerShell depuis la racine, avec le cache isolé existant. Les quatre tests color_w2 sont distincts du dernier replay Cargo historique de 63 tests. Compilation des deux exécutables, tests 4/4 et différentiel RC 0.
+
+~~~powershell
+rustc --edition 2021 --test crates/aether_sculpt/src/color_w2.rs -o target/codex_w2_geometry/color_test.exe
+& target/codex_w2_geometry/color_test.exe
+$build='target/codex_w2_geometry/debug/build'
+$deps=@(Get-ChildItem "$build/*/*/out" -Directory | ForEach-Object {"-Ldependency=$($_.FullName)"})
+$json=Get-ChildItem "$build/serde_json/*/out/*rlib"
+rustc --edition 2021 tests/differential/codex_w2_color.rs @deps --extern "serde_json=$($json.FullName)" -o target/codex_w2_geometry/color_native.exe
+python tests/differential/verify_codex_w2_geometry_color.py
+~~~

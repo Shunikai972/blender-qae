@@ -8,9 +8,10 @@ mod material;
 mod tree;
 pub use tree::{
     compile_shader_trees_multi_image, render_gpu_shader_trees, render_gpu_shader_trees_hdr,
-    render_gpu_shader_trees_hdr_black_world, render_gpu_shader_trees_hdr_env,
-    render_gpu_shader_trees_hdr_lights, render_gpu_shader_trees_hdr_volume_ex,
-    render_gpu_shader_trees_multi_image,
+    render_gpu_shader_trees_hdr_aov, render_gpu_shader_trees_hdr_black_world,
+    render_gpu_shader_trees_hdr_env, render_gpu_shader_trees_hdr_lights,
+    render_gpu_shader_trees_hdr_object_info, render_gpu_shader_trees_hdr_volume_ex,
+    render_gpu_shader_trees_multi_image, GpuObjectInfo,
 };
 pub use material::{ColorGraph,ColorNode};
 use aether_geometry::Mesh;
@@ -133,10 +134,10 @@ struct Surface {
     tf_thick:f32, tf_ior:f32, sss_radius:vec3f,
     aniso:f32, aniso_rot:f32,
     sss_aniso:f32, thin_wall:f32, mix_w:f32,
-    sss_ior:f32, coat_nrm:vec3f, tang:vec3f,
+    sss_ior:f32, coat_nrm:vec3f, tang:vec3f, is_pbr:f32,
 };
 fn surf(col:vec3f,r:f32,m:f32,e:f32,k:u32,ior:f32,n:vec3f)->Surface {
-    return Surface(col,r,m,e,k,ior,n,0.0,0.03,1.5,0.0,vec3f(1.0),0.5,0.0,0.05,0.0,0.5,vec3f(1.0),0.0,1.0,vec3f(-1.0),vec3f(1.0),0.0,1.33,vec3f(1.0),0.0,0.0,0.0,0.0,1.0,1.4,vec3f(0.0),vec3f(0.0));
+    return Surface(col,r,m,e,k,ior,n,0.0,0.03,1.5,0.0,vec3f(1.0),0.5,0.0,0.05,0.0,0.5,vec3f(1.0),0.0,1.0,vec3f(-1.0),vec3f(1.0),0.0,1.33,vec3f(1.0),0.0,0.0,0.0,0.0,1.0,1.4,vec3f(0.0),vec3f(0.0),0.0);
 }
 fn opaque(col:vec3f,r:f32,m:f32,e:f32)->Surface {return surf(col,r,m,e,0u,1.5,vec3f(0.0));}
 fn choose_surface(a:Surface,b:Surface,t:f32,weight:f32,rng:ptr<function,u32>)->Surface {
@@ -145,7 +146,17 @@ fn choose_surface(a:Surface,b:Surface,t:f32,weight:f32,rng:ptr<function,u32>)->S
     selected.col *= weight;
     return selected;
 }
-fn shade(id:u32, base:vec3f, uv:vec2f, has_uv:bool, world:vec3f, defaults:vec3f, facing:f32, edge:f32, normal:vec3f, tangent:vec3f, bitangent:vec3f, rng:ptr<function,u32>)->Surface {
+struct RayInfo {
+    geo_n: vec3f,
+    ray_len: f32,
+    incoming: vec3f,
+    backfacing: f32,
+    bary: vec3f,
+    lp_flags: u32,
+    lp_depths: vec4u,
+    transm_depth: u32,
+};
+fn shade(id:u32, base:vec3f, uv:vec2f, has_uv:bool, world:vec3f, defaults:vec3f, facing:f32, edge:f32, px_w:f32, normal:vec3f, tangent:vec3f, bitangent:vec3f, ri:RayInfo, tri_id:u32, rng:ptr<function,u32>)->Surface {
     if (arrayLength(&tex_rgba) == 0u) { return opaque(base, defaults.x,defaults.y,defaults.z); }
     // COLOR_GRAPH
 }
@@ -267,34 +278,95 @@ fn vol_eval_analytic_lights(wp: vec3f, rd: vec3f, sigma_col: vec3f, g: f32, rng:
     for (var li = 0u; li < lcount; li = li + 1u) {
         let lr = em_tris[p.counts.z + li];
         let kind = bitcast<u32>(lr.v0_area.w);
-        var lp = lr.v0_area.xyz;
-        var area_fac = 0.0795774715;
-        var spot_att = 1.0;
-        if (kind == 2u) {
-            let su = pcg(rng) - 0.5;
-            let sv = pcg(rng) - 0.5;
-            lp = lr.v0_area.xyz + lr.e1_cdf.xyz * (su * lr.e1_cdf.w) + lr.rad_pdf.xyz * (sv * lr.rad_pdf.w);
-        }
-        let to_l = lp - wp;
-        let dist2 = dot(to_l, to_l);
-        if (dist2 <= 1e-6) { continue; }
-        let dist = sqrt(dist2);
-        let wi_l = to_l / dist;
-        if (kind == 1u) {
-            let cos_ang = dot(-wi_l, normalize(lr.e1_cdf.xyz));
-            spot_att = smoothstep(0.0, 1.0, (cos_ang - lr.e1_cdf.w) * lr.rad_pdf.w);
-            if (spot_att <= 1e-6) { continue; }
-        } else if (kind == 2u) {
-            let ln = normalize(cross(lr.e1_cdf.xyz, lr.rad_pdf.xyz));
-            let cos_em = max(dot(ln, -wi_l), 0.0);
-            if (cos_em <= 1e-6) { continue; }
-            area_fac = cos_em * 0.318309886;
+        var wi_l = vec3f(0.0);
+        var dist = 1e20;
+        var light_scale = vec3f(0.0);
+        if (kind == 3u) {
+            wi_l = normalize(lr.e1_cdf.xyz);
+            if (lr.e1_cdf.w > 1e-5) {
+                let cos_max = cos(0.5 * lr.e1_cdf.w);
+                let cos_a = 1.0 - pcg(rng) * (1.0 - cos_max);
+                let sin_a = sqrt(max(1.0 - cos_a * cos_a, 0.0));
+                let phi_s = 6.28318530718 * pcg(rng);
+                let up_s = select(vec3f(0.0, 0.0, 1.0), vec3f(1.0, 0.0, 0.0), abs(wi_l.z) > 0.9);
+                let tx_s = normalize(cross(up_s, wi_l));
+                let ty_s = cross(wi_l, tx_s);
+                wi_l = normalize(tx_s * (sin_a * cos(phi_s)) + ty_s * (sin_a * sin(phi_s)) + wi_l * cos_a);
+            }
+            light_scale = lr.e2_idx.rgb * lr.e2_idx.w;
+        } else if (kind == 4u || kind == 6u) {
+            let rad_l = select(lr.rad_pdf.x, lr.e1_cdf.w, kind == 4u);
+            let to_c = lr.v0_area.xyz - wp;
+            let d2 = dot(to_c, to_c);
+            let r2 = rad_l * rad_l;
+            if (d2 <= max(r2, 1e-6)) { continue; }
+            let d = sqrt(d2);
+            let axis_c = to_c / d;
+            let omc = r2 / (d2 * (1.0 + sqrt(max(1.0 - r2 / d2, 0.0))));
+            let cos_t = 1.0 - pcg(rng) * omc;
+            let sin_t = sqrt(max(1.0 - cos_t * cos_t, 0.0));
+            let phi_s = 6.28318530718 * pcg(rng);
+            let up_s = select(vec3f(0.0, 0.0, 1.0), vec3f(1.0, 0.0, 0.0), abs(axis_c.z) > 0.9);
+            let tx_s = normalize(cross(up_s, axis_c));
+            let ty_s = cross(axis_c, tx_s);
+            wi_l = normalize(tx_s * (sin_t * cos(phi_s)) + ty_s * (sin_t * sin(phi_s)) + axis_c * cos_t);
+            dist = max(d * cos_t - sqrt(max(r2 - d2 + d2 * cos_t * cos_t, 0.0)), 1e-4);
+            var spot_att = 1.0;
+            if (kind == 6u) {
+                let cos_ang = dot(-wi_l, normalize(lr.e1_cdf.xyz));
+                spot_att = smoothstep(0.0, 1.0, (cos_ang - lr.e1_cdf.w) * lr.rad_pdf.w);
+                if (spot_att <= 1e-6) { continue; }
+            }
+            light_scale = lr.e2_idx.rgb * (lr.e2_idx.w * spot_att * omc / max(6.28318530718 * r2, 1e-8));
+        } else {
+            var lp = lr.v0_area.xyz;
+            var area_fac = 0.0795774715;
+            var spot_att = 1.0;
+            if (kind == 2u) {
+                let su = pcg(rng) - 0.5;
+                let sv = pcg(rng) - 0.5;
+                lp = lr.v0_area.xyz + lr.e1_cdf.xyz * (su * lr.e1_cdf.w) + lr.rad_pdf.xyz * (sv * lr.rad_pdf.w);
+            } else if (kind == 7u) {
+                let su = pcg(rng) - 0.5;
+                let sv = pcg(rng) - 0.5;
+                lp = lr.v0_area.xyz + lr.e1_cdf.xyz * su + lr.rad_pdf.xyz * sv;
+            } else if (kind == 8u) {
+                let rr = sqrt(pcg(rng)) * 0.5;
+                let ph = 6.28318530718 * pcg(rng);
+                lp = lr.v0_area.xyz + lr.e1_cdf.xyz * (rr * cos(ph)) + lr.rad_pdf.xyz * (rr * sin(ph));
+            } else if (kind == 5u) {
+                let rr = sqrt(pcg(rng)) * 0.5;
+                let ph = 6.28318530718 * pcg(rng);
+                lp = lr.v0_area.xyz + lr.e1_cdf.xyz * (rr * cos(ph) * lr.e1_cdf.w) + lr.rad_pdf.xyz * (rr * sin(ph) * lr.rad_pdf.w);
+            }
+            let to_l = lp - wp;
+            let dist2 = dot(to_l, to_l);
+            if (dist2 <= 1e-6) { continue; }
+            dist = sqrt(dist2);
+            wi_l = to_l / dist;
+            if (kind == 1u) {
+                let cos_ang = dot(-wi_l, normalize(lr.e1_cdf.xyz));
+                spot_att = smoothstep(0.0, 1.0, (cos_ang - lr.e1_cdf.w) * lr.rad_pdf.w);
+                if (spot_att <= 1e-6) { continue; }
+            } else if (kind == 2u || kind == 5u || kind == 7u || kind == 8u) {
+                let ln = normalize(cross(lr.e1_cdf.xyz, lr.rad_pdf.xyz));
+                let cos_em = max(dot(ln, -wi_l), 0.0);
+                if (cos_em <= 1e-6) { continue; }
+                area_fac = cos_em * 0.318309886;
+                if ((kind == 7u || kind == 8u) && lr.e1_cdf.w < 1e20) {
+                    let tan_a = sqrt(max(1.0 - cos_em * cos_em, 0.0)) / max(cos_em, 1e-8);
+                    let sp = select(max((lr.e1_cdf.w - tan_a) * lr.rad_pdf.w, 0.0), select(0.0, 3.14159265359, tan_a <= 1e-5), lr.e1_cdf.w == 0.0);
+                    if (sp <= 1e-6) { continue; }
+                    area_fac = area_fac * sp;
+                }
+            }
+            light_scale = lr.e2_idx.rgb * (lr.e2_idx.w * spot_att * area_fac / dist2);
         }
         let vis = shadow_visibility(wp, wi_l, dist - 2e-3, rng);
         if (max(vis.x, max(vis.y, vis.z)) <= 1e-4) { continue; }
         let tr_l = exp(-vol_tau_segment(wp, wi_l, dist) * sigma_col);
         let phase = vol_phase_hg(g, dot(rd, wi_l));
-        sum = sum + lr.e2_idx.rgb * vis * tr_l * (lr.e2_idx.w * spot_att * area_fac * phase / dist2);
+        sum = sum + light_scale * vis * tr_l * phase;
     }
     return sum;
 }
@@ -413,6 +485,65 @@ fn trace_scene(orig: vec3f, dir: vec3f) -> vec4f {
     return vec4f(best_t, best_i, best_u, best_v);
 }
 
+fn trace_scene_local(orig: vec3f, dir: vec3f, obj_id: u32, max_t: f32) -> vec4f {
+    // Object-local BVH traversal (`svm/ao.h:83-87`, `svm/bevel.h:208`).
+    var best_t = max_t;
+    var best_i = -1.0;
+    var best_u = 0.0;
+    var best_v = 0.0;
+    let safe_d = select(dir, vec3f(1e-8), abs(dir) < vec3f(1e-8));
+    let inv_d = 1.0 / safe_d;
+    var stack: array<u32, 32>;
+    var sp = 1u;
+    stack[0] = 0u;
+    while (sp > 0u) {
+        sp = sp - 1u;
+        let node = bvh[stack[sp]];
+        if (hit_aabb(node.bmin_first.xyz, node.bmax_count.xyz, orig, inv_d, best_t) >= 1e29) {
+            continue;
+        }
+        let first = bitcast<u32>(node.bmin_first.w);
+        let cnt = bitcast<u32>(node.bmax_count.w);
+        if (cnt > 0u) {
+            for (var i = first; i < first + cnt; i = i + 1u) {
+                let tr = tris[i];
+                if (u32(tr.uv2_flag.w) != obj_id) { continue; }
+                let h = cross(dir, tr.e2.xyz);
+                let a = dot(tr.e1.xyz, h);
+                if (abs(a) < 1e-6) { continue; }
+                let f = 1.0 / a;
+                let s = orig - tr.v0.xyz;
+                let u = f * dot(s, h);
+                if (u < 0.0 || u > 1.0) { continue; }
+                let q = cross(s, tr.e1.xyz);
+                let v = f * dot(dir, q);
+                if (v < 0.0 || u + v > 1.0) { continue; }
+                let t = f * dot(tr.e2.xyz, q);
+                if (t > 1e-5 && t < best_t) {
+                    best_t = t;
+                    best_i = f32(i);
+                    best_u = u;
+                    best_v = v;
+                }
+            }
+        } else if (sp + 2u <= 32u) {
+            let nl = bvh[first];
+            let nr = bvh[first + 1u];
+            let dl = hit_aabb(nl.bmin_first.xyz, nl.bmax_count.xyz, orig, inv_d, best_t);
+            let dr = hit_aabb(nr.bmin_first.xyz, nr.bmax_count.xyz, orig, inv_d, best_t);
+            if (dl < dr) {
+                if (dr < 1e29) { stack[sp] = first + 1u; sp = sp + 1u; }
+                if (dl < 1e29) { stack[sp] = first; sp = sp + 1u; }
+            } else {
+                if (dl < 1e29) { stack[sp] = first; sp = sp + 1u; }
+                if (dr < 1e29) { stack[sp] = first + 1u; sp = sp + 1u; }
+            }
+        }
+    }
+    if (best_i < 0.0) { return vec4f(1e20, -1.0, 0.0, 0.0); }
+    return vec4f(best_t, best_i, best_u, best_v);
+}
+
 fn occluded_scene(orig: vec3f, dir: vec3f) -> bool {
     let safe_d = select(dir, vec3f(1e-8), abs(dir) < vec3f(1e-8));
     let inv_d = 1.0 / safe_d;
@@ -468,10 +599,11 @@ fn shadow_visibility(orig: vec3f, dir: vec3f, max_t: f32, rng: ptr<function, u32
         let up_tb = select(vec3f(0.0, 0.0, 1.0), vec3f(1.0, 0.0, 0.0), abs(n.z) > 0.9);
         let tangent = normalize(cross(up_tb, n));
         let bitangent = cross(n, tangent);
-        let sf = shade(u32(tr.uv2_flag.w), tr.albedo.rgb, uv, tr.uv2_flag.z > 0.5, pos, vec3f(tr.v0.w, tr.e1.w, tr.albedo.w), max(dot(n, -dir), 0.0), min(bw, min(hit.z, hit.w)), n, tangent, bitangent, rng);
+        let ri_sh = RayInfo(n, hit.x, -dir, select(0.0, 1.0, dot(geo_n, dir) > 0.0), vec3f(bw, hit.z, 0.0), 2u, vec4u(1u, 0u, 0u, 0u), 0u);
+        let sf = shade(u32(tr.uv2_flag.w), tr.albedo.rgb, uv, tr.uv2_flag.z > 0.5, pos, vec3f(tr.v0.w, tr.e1.w, tr.albedo.w), max(dot(n, -dir), 0.0), min(bw, min(hit.z, hit.w)), 1.0, n, tangent, bitangent, ri_sh, u32(hit.y), rng);
         if (sf.kind == 2u) {
             vis = vis * clamp(sf.col, vec3f(0.0), vec3f(1.0));
-        } else if (sf.kind == 0u && (sf.alpha < 1.0 || sf.mix_w < 1.0)) {
+        } else if ((sf.kind == 0u || sf.kind == 21u) && (sf.alpha < 1.0 || sf.mix_w < 1.0)) {
             let op = clamp(sf.alpha, 0.0, 1.0) * clamp(sf.mix_w, 0.0, 1.0);
             vis = vis * (1.0 - op);
         } else {
@@ -713,6 +845,36 @@ fn ggx_iso_eval(n: vec3f, wi: vec3f, wo: vec3f, rough_in: f32) -> f32 {
     return d_c * g_i * g_o / max(4.0 * c_ni * c_no, 1e-6) * c_no;
 }
 
+fn ggx_iso_ndf_pdf(n: vec3f, wi: vec3f, wo: vec3f, rough_in: f32) -> f32 {
+    let c_no = max(dot(n, wo), 0.0);
+    let c_ni = max(dot(n, wi), 0.0);
+    if (c_no <= 1e-6 || c_ni <= 1e-6) { return 0.0; }
+    let r = clamp(rough_in, 1e-3, 1.0);
+    let ca = max(r * r, 1e-4);
+    let ca2 = ca * ca;
+    let hv = normalize(wo + wi);
+    let nh = max(dot(n, hv), 0.0);
+    let vh = max(dot(wi, hv), 1e-6);
+    let dn = nh * nh * (ca2 - 1.0) + 1.0;
+    let d_c = ca2 / max(3.14159265 * dn * dn, 1e-12);
+    return d_c * nh / (4.0 * vh);
+}
+
+fn ggx_iso_sample_h(n: vec3f, rough_in: f32, rng: ptr<function, u32>) -> vec3f {
+    let r = clamp(rough_in, 1e-3, 1.0);
+    let ca = max(r * r, 1e-4);
+    let ca2 = ca * ca;
+    let u1 = pcg(rng);
+    let u2 = pcg(rng);
+    let phi = 6.28318530718 * u1;
+    let cos_t = sqrt(max((1.0 - u2) / max(1.0 + (ca2 - 1.0) * u2, 1e-8), 0.0));
+    let sin_t = sqrt(max(1.0 - cos_t * cos_t, 0.0));
+    let up = select(vec3f(0.0, 0.0, 1.0), vec3f(1.0, 0.0, 0.0), abs(n.z) > 0.9);
+    let tx = normalize(cross(up, n));
+    let ty = cross(n, tx);
+    return normalize(tx * (sin_t * cos(phi)) + ty * (sin_t * sin(phi)) + n * cos_t);
+}
+
 fn ggx_sample_vndf_world(n: vec3f, wi: vec3f, rough_in: f32, rng: ptr<function, u32>) -> vec3f {
     // Heitz 2018 GGX VNDF (upstream/blender/intern/cycles/kernel/closure/bsdf_microfacet.h:230-260)
     let r = clamp(rough_in, 1e-3, 1.0);
@@ -924,6 +1086,304 @@ fn chiang_eval_core(cp: ChiangParams, sin_to: f32, cos_to: f32, phi_o: f32, sin_
     let pdf = w0 * (m0 * n0) + w1 * (m1 * n1) + w2 * (m2 * n2) + w3 * (m3 * n3);
     return ChiangEval(col, pdf);
 }
+
+// Exact Cycles Principled Hair BSDF (Huang et al. 2022, intern/cycles/kernel/closure/bsdf_principled_hair_huang.h)
+// Zero `sinh()` and zero dynamic local array indexing for AMDVLK safety.
+fn huang_is_circular(b: f32) -> bool { return abs(b - 1.0) < 1e-5; }
+fn huang_cos_theta(w: vec3f) -> f32 { return sqrt(max(w.x * w.x + w.z * w.z, 0.0)); }
+fn huang_dir_phi(w: vec3f) -> f32 { return atan2(w.x, w.z); }
+fn huang_to_phi(gamma: f32, b: f32) -> f32 {
+    if (huang_is_circular(b)) { return gamma; }
+    return atan2(b * sin(gamma), cos(gamma));
+}
+fn huang_h_to_gamma(h_div_r: f32, b: f32, wi: vec3f) -> f32 {
+    let hc = clamp(h_div_r, -0.9999, 0.9999);
+    if (huang_is_circular(b)) { return -asin(hc); }
+    return atan2(wi.z, -b * wi.x) - acos(-hc);
+}
+fn huang_d_gamma_d_h(sc_phi: vec2f, gamma: f32, b: f32) -> f32 {
+    if (huang_is_circular(b)) { return 1.0 / max(abs(cos(gamma)), 1e-5); }
+    let d = sc_phi.y * cos(gamma) + b * sc_phi.x * sin(gamma);
+    return select(1.0 / d, 0.0, abs(d) < 1e-6);
+}
+fn huang_phi_to_h(phi: f32, b: f32, wi: vec3f) -> f32 {
+    if (huang_is_circular(b)) { return -sin(phi); }
+    let g = atan2(sin(phi), b * cos(phi));
+    let c = max(huang_cos_theta(wi), 1e-6);
+    return -(wi.z / c) * sin(g) + b * (wi.x / c) * cos(g);
+}
+fn huang_sphg_dir(theta: f32, gamma: f32, b: f32) -> vec3f {
+    let st = sin(theta); let ct = cos(theta);
+    let sg = sin(gamma); let cg = cos(gamma);
+    var sp = sg; var cp = cg;
+    if (!huang_is_circular(b) && abs(cg) >= 1e-6) {
+        let tp = b * (sg / cg);
+        cp = select(-1.0, 1.0, cg >= 0.0) * inverseSqrt(tp * tp + 1.0);
+        sp = cp * tp;
+    }
+    return vec3f(sp * ct, st, cp * ct);
+}
+fn huang_arc_len(e2: f32, gamma: f32) -> f32 {
+    if (e2 <= 0.0) { return 1.0; }
+    let sg = sin(gamma);
+    return sqrt(max(1.0 - e2 * sg * sg, 0.0));
+}
+fn huang_to_point(gamma: f32, b: f32) -> vec2f { return vec2f(sin(gamma), b * cos(gamma)); }
+fn huang_energy_scale(mu: f32, sqrt_r: f32, ior: f32) -> f32 {
+    let inv = ior < 1.0;
+    let ofs = select(7200u, 11552u, inv);
+    let z = sqrt(abs((ior - 1.0) / (ior + 1.0)));
+    return 1.0 / max(cycles_lut_3d(clamp(sqrt_r, 1e-3, 1.0), clamp(mu, 0.0, 1.0), z, ofs, 16u, 16u, 16u), 1e-4);
+}
+fn huang_d_ggx(a2: f32, cos_mh: f32) -> f32 {
+    if (cos_mh <= 0.0) { return 0.0; }
+    let d = (a2 - 1.0) * cos_mh * cos_mh + 1.0;
+    return a2 / max(3.14159265359 * d * d, 1e-12);
+}
+fn huang_lambda_ggx(a2: f32, cos_n: f32) -> f32 {
+    let c2 = max(cos_n * cos_n, 1e-12);
+    return 0.5 * (sqrt(1.0 + a2 * max(1.0 - c2, 0.0) / c2) - 1.0);
+}
+fn huang_g_ggx(a2: f32, ci: f32, co: f32) -> f32 {
+    return 1.0 / (1.0 + huang_lambda_ggx(a2, ci) + huang_lambda_ggx(a2, co));
+}
+fn huang_go_ggx(a2: f32, ci: f32, co: f32) -> f32 {
+    let li = huang_lambda_ggx(a2, ci);
+    let lo = huang_lambda_ggx(a2, co);
+    return (1.0 + li) / (1.0 + li + lo);
+}
+fn huang_fresnel_ct(cos_i_in: f32, eta: f32) -> vec2f {
+    // Returns vec2f(F, cos_theta_t) matching Cycles bsdf_util.h:47-99 (cos_theta_t <= 0)
+    let sq = eta * eta - (1.0 - cos_i_in * cos_i_in);
+    if (sq <= 0.0) { return vec2f(1.0, 0.0); }
+    let ci = abs(cos_i_in);
+    let ct = -sqrt(sq) / eta;
+    let rs = (ci + eta * ct) / (ci - eta * ct);
+    let rp = (ct + eta * ci) / (eta * ci - ct);
+    return vec2f(0.5 * (rs * rs + rp * rp), ct);
+}
+fn huang_refract_angle(inc: vec3f, nrm: vec3f, ct: f32, inv_eta: f32) -> vec3f {
+    return (inv_eta * dot(nrm, inc) + ct) * nrm - inv_eta * inc;
+}
+fn huang_sample_wh(r: f32, wi: vec3f, wm: vec3f, rng: ptr<function, u32>) -> vec3f {
+    let up = select(vec3f(0.0, 0.0, 1.0), vec3f(1.0, 0.0, 0.0), abs(wm.z) > 0.99);
+    let s = normalize(cross(up, wm));
+    let t = cross(wm, s);
+    let wi_l = vec3f(dot(wi, s), dot(wi, t), dot(wi, wm));
+    let vh = normalize(vec3f(r * wi_l.x, r * wi_l.y, max(wi_l.z, 1e-6)));
+    let lensq = vh.x * vh.x + vh.y * vh.y;
+    let t1 = select(vec3f(1.0, 0.0, 0.0), vec3f(-vh.y, vh.x, 0.0) * inverseSqrt(lensq), lensq > 1e-12);
+    let t2 = cross(vh, t1);
+    let rad = sqrt(pcg(rng));
+    let phi = 6.28318530718 * pcg(rng);
+    let p1 = rad * cos(phi);
+    var p2 = rad * sin(phi);
+    let sm = 0.5 * (1.0 + vh.z);
+    p2 = (1.0 - sm) * sqrt(max(1.0 - p1 * p1, 0.0)) + sm * p2;
+    let nh = p1 * t1 + p2 * t2 + sqrt(max(1.0 - p1 * p1 - p2 * p2, 0.0)) * vh;
+    let wh_l = normalize(vec3f(r * nh.x, r * nh.y, max(nh.z, 0.0)));
+    return normalize(s * wh_l.x + t * wh_l.y + wm * wh_l.z);
+}
+fn huang_trrt_series(t1: f32, r2: f32, a_t: vec3f) -> vec3f {
+    let t_avg = max(1.0 - r2, 1e-5);
+    let num = (t1 * r2 * r2 * t_avg) * a_t * a_t * a_t;
+    return num / max(vec3f(1.0) - a_t * (1.0 - t_avg), vec3f(1e-6));
+}
+struct HuangParams {
+    sigma: vec3f, r: f32, tilt: f32, eta: f32, b: f32, e2: f32,
+    rw: f32, ttw: f32, trtw: f32, h: f32,
+    x: vec3f, y: vec3f, z: vec3f, wi_l: vec3f,
+};
+fn huang_setup(geo_n: vec3f, tangent: vec3f, wi: vec3f, surface: Surface, base_col: vec3f) -> HuangParams {
+    let r_in = clamp(surface.rough, 0.001, 1.0);
+    let sr = (((((0.245 * r_in) + 5.574) * r_in - 10.73) * r_in + 2.532) * r_in - 0.215) * r_in + 5.969;
+    var sigma = vec3f(0.0);
+    if (surface.sss_aniso < 0.5) {
+        let t = log(max(base_col, vec3f(1e-6))) / sr;
+        sigma = t * t;
+    } else if (surface.sss_aniso < 1.5) {
+        let mel = -log(max(1.0 - clamp(surface.sss_w, 0.0, 1.0), 0.0001));
+        let red = clamp(surface.sss_r, 0.0, 1.0);
+        let eum = mel * (1.0 - red);
+        let pheo = mel * red;
+        let ms = eum * vec3f(0.506, 0.841, 1.653) + pheo * vec3f(0.343, 0.733, 1.924);
+        let tt = log(max(surface.coat_tint, vec3f(1e-6))) / sr;
+        sigma = ms + tt * tt;
+    } else {
+        sigma = max(base_col, vec3f(0.0));
+    }
+    var b_val = clamp(surface.metal, 0.05, 10.0);
+    if (b_val > 1.0) { b_val = 1.0 / b_val; }
+    let e2 = 1.0 - b_val * b_val;
+    let raw_t = select(tangent, surface.tang, dot(surface.tang, surface.tang) > 1e-6);
+    let y_ax = normalize(raw_t);
+    let cx = cross(y_ax, wi);
+    let x_ax = select(normalize(cx), normalize(cross(y_ax, select(vec3f(0.0, 0.0, 1.0), vec3f(0.0, 1.0, 0.0), abs(y_ax.z) > 0.9))), dot(cx, cx) < 1e-10);
+    let z_ax = normalize(cross(x_ax, y_ax));
+    let wi_l = vec3f(dot(wi, x_ax), dot(wi, y_ax), dot(wi, z_ax));
+    let auto_h = clamp(-dot(x_ax, geo_n), -0.999, 0.999);
+    let h_val = select(clamp(surface.diff_r, -0.999, 0.999), auto_h, abs(surface.diff_r) > 1.5);
+    return HuangParams(
+        sigma, r_in, -surface.aniso_rot, max(surface.ior, 1.01), b_val, e2,
+        max(surface.coat_w, 0.0), max(surface.coat_r, 0.0), max(surface.coat_ior, 0.0),
+        h_val, x_ax, y_ax, z_ax, wi_l,
+    );
+}
+fn huang_eval(geo_n: vec3f, tangent: vec3f, wi: vec3f, wo: vec3f, surface: Surface, base_col: vec3f, rng: ptr<function, u32>) -> vec3f {
+    let hp = huang_setup(geo_n, tangent, wi, surface, base_col);
+    let li = hp.wi_l;
+    let lo = vec3f(dot(wo, hp.x), dot(wo, hp.y), dot(wo, hp.z));
+    let tan_tilt = tan(hp.tilt);
+    let ct_o = huang_cos_theta(lo);
+    let ct_i = huang_cos_theta(li);
+    if (ct_o < 1e-5 || ct_i < 1e-5) { return vec3f(0.0); }
+    if (tan_tilt * (lo.y / ct_o) < -1.0) { return vec3f(0.0); }
+    let arg = max(-tan_tilt * (li.y / ct_i), 0.0);
+    if (arg > 1.0) { return vec3f(0.0); }
+    let half_span = acos(arg);
+    let phi_i = select(huang_dir_phi(li), 0.0, huang_is_circular(hp.b));
+    let ha = huang_phi_to_h(phi_i + half_span, hp.b, li);
+    let hb = huang_phi_to_h(phi_i - half_span, hp.b, li);
+    let h_min = max(min(ha, hb), -0.999);
+    let h_max = min(max(ha, hb), 0.999);
+    let h_range = h_max - h_min;
+    if (h_range <= 1e-5) { return vec3f(0.0); }
+
+    let r = hp.r;
+    let r2 = r * r;
+    let sqrt_r = sqrt(r);
+    let eta = hp.eta;
+    let inv_eta = 1.0 / eta;
+    let sc_phi = vec2f(li.x / ct_i, li.z / ct_i);
+    let proj_area = ct_i * 2.0;
+
+    // R lobe (Composite Simpson 1/3)
+    var r_col = vec3f(0.0);
+    if (hp.rw > 0.0) {
+        let wh = normalize(li + lo);
+        let iv_r = clamp(2u * u32(ceil(h_range / max(r * 0.7, 0.02) * 0.5)), 2u, 48u);
+        let step_r = h_range / f32(iv_r);
+        var integ = 0.0;
+        for (var i = 0u; i <= iv_r; i = i + 1u) {
+            let hv = h_min + f32(i) * step_r;
+            let gm = huang_h_to_gamma(hv, hp.b, li);
+            let wm = huang_sphg_dir(hp.tilt, gm, hp.b);
+            let wm_mac = vec3f(wm.x, 0.0, wm.z);
+            if (dot(li, wm_mac) > 0.0 && dot(li, wh) > 0.0 && dot(lo, wm_mac) > 0.0 && dot(lo, wh) > 0.0) {
+                let jac = huang_d_gamma_d_h(sc_phi, gm, hp.b);
+                let sw = select(select(1.0, 2.0, (i & 1u) == 1u), 0.5, i == 0u || i == iv_r) * jac;
+                let cos_mi = dot(wm, li);
+                let g_v = huang_g_ggx(r2, cos_mi, dot(wm, lo));
+                integ = integ + sw * huang_d_ggx(r2, dot(wm, wh)) * g_v * huang_arc_len(hp.e2, gm) * huang_energy_scale(cos_mi, sqrt_r, eta);
+            }
+        }
+        let fr = fresnel_dielectric_cos(dot(li, wh), eta);
+        r_col = vec3f(hp.rw * 0.25 * fr * integ * (2.0 / 3.0 * step_r));
+    }
+
+    // Residual lobes: TT + TRT + TRRT+
+    var res_col = vec3f(0.0);
+    if (hp.ttw > 0.0 || hp.trtw > 0.0) {
+        let iv_q = clamp(2u * u32(ceil(h_range / max(r * 0.8, 0.03) * 0.5)), 2u, 40u);
+        let step_q = h_range / f32(iv_q);
+        var s_tt = vec3f(0.0);
+        var s_trt = vec3f(0.0);
+        var s_trrt = vec3f(0.0);
+        for (var i = 0u; i <= iv_q; i = i + 1u) {
+            let hv = h_min + f32(i) * step_q;
+            let g_mi = huang_h_to_gamma(hv, hp.b, li);
+            let wmi = huang_sphg_dir(hp.tilt, g_mi, hp.b);
+            let wmi_m = huang_sphg_dir(0.0, g_mi, hp.b);
+            let wh1 = huang_sample_wh(r, li, wmi, rng);
+            let cos_hi1 = dot(li, wh1);
+            if (!(cos_hi1 > 0.0)) { continue; }
+            let cos_mi1 = dot(li, wmi);
+            let f1_ct = huang_fresnel_ct(cos_hi1, eta);
+            let t1 = 1.0 - f1_ct.x;
+            let sc1 = huang_energy_scale(cos_mi1, sqrt_r, eta);
+            let wt = huang_refract_angle(li, wh1, f1_ct.y, inv_eta);
+            let phi_t = huang_dir_phi(wt);
+            let g_mt = 2.0 * huang_to_phi(phi_t, hp.b) - g_mi;
+            let wmt = huang_sphg_dir(-hp.tilt, g_mt, hp.b);
+            let wmt_m = huang_sphg_dir(0.0, g_mt, hp.b);
+            let cos_mo1 = dot(-wt, wmi);
+            let cos_mi2 = dot(-wt, wmt);
+            if (!(dot(li, wmi) > 0.0 && dot(li, wh1) > 0.0 && dot(-wt, wmi) > 0.0 && dot(-wt, wh1) > 0.0 &&
+                  dot(li, wmi_m) > 0.0 && dot(-wt, wmi_m) > 0.0 && abs(cos_mo1) > 1e-6)) { continue; }
+            let g1o = huang_go_ggx(r2, cos_mi1, cos_mo1);
+            let jac = huang_d_gamma_d_h(sc_phi, g_mi, hp.b);
+            let sw = select(select(1.0, 2.0, (i & 1u) == 1u), 0.5, i == 0u || i == iv_q) * jac;
+            let path_len = select(-length(huang_to_point(g_mi, hp.b) - huang_to_point(g_mt + 3.14159265359, hp.b)), 2.0 * cos(g_mi - phi_t), huang_is_circular(hp.b));
+            let a_t = exp(hp.sigma / max(huang_cos_theta(wt), 1e-5) * path_len);
+            let sc2 = huang_energy_scale(cos_mi2, sqrt_r, inv_eta);
+            if (hp.ttw > 0.0 && dot(lo, wt) >= inv_eta - 1e-5) {
+                var wh2 = -wt + inv_eta * lo;
+                let rn = 1.0 / max(length(wh2), 1e-6);
+                wh2 = wh2 * rn;
+                let cos_mh2 = dot(wmt, wh2);
+                if (cos_mh2 >= 0.0) {
+                    let cos_hi2 = dot(-wt, wh2);
+                    let cos_ho2 = dot(-lo, wh2);
+                    let cos_mo2 = dot(-lo, wmt);
+                    let t2 = (1.0 - fresnel_dielectric_cos(cos_hi2, inv_eta)) * sc2;
+                    let d2 = huang_d_ggx(r2, cos_mh2);
+                    let g2 = huang_g_ggx(r2, cos_mi2, cos_mo2);
+                    let tt_v = (sw * t1 * sc1 * t2 * d2 * g1o * g2 * a_t / cos_mo1) * (cos_mi1 * cos_hi2 * cos_ho2 * rn * rn);
+                    if (all(tt_v == tt_v)) {
+                        s_tt = s_tt + hp.ttw * tt_v * huang_arc_len(hp.e2, g_mt);
+                    }
+                }
+            }
+            if (hp.trtw > 0.0) {
+                let wh2 = huang_sample_wh(r, -wt, wmt, rng);
+                let cos_hi2 = dot(-wt, wh2);
+                if (!(cos_hi2 > 0.0)) { continue; }
+                let r2_f = fresnel_dielectric_cos(cos_hi2, inv_eta);
+                let wtr = -reflect(wt, wh2);
+                if (dot(-wtr, lo) < inv_eta - 1e-5) {
+                    s_trrt = s_trrt + sw * huang_trrt_series(t1, r2_f, a_t);
+                    continue;
+                }
+                if (!(dot(-wt, wmt) > 0.0 && dot(-wt, wh2) > 0.0 && dot(-wtr, wmt) > 0.0 && dot(-wtr, wh2) > 0.0 &&
+                      dot(-wt, wmt_m) > 0.0 && dot(-wtr, wmt_m) > 0.0)) { continue; }
+                let phi_tr = huang_dir_phi(wtr);
+                let g_mtr = g_mi - 2.0 * (huang_to_phi(phi_t, hp.b) - huang_to_phi(phi_tr, hp.b)) + 3.14159265359;
+                let wmtr = huang_sphg_dir(-hp.tilt, g_mtr, hp.b);
+                let wmtr_m = huang_sphg_dir(0.0, g_mtr, hp.b);
+                var wh3 = wtr + inv_eta * lo;
+                let rn3 = 1.0 / max(length(wh3), 1e-6);
+                wh3 = wh3 * rn3;
+                let cos_mh3 = dot(wmtr, wh3);
+                if (cos_mh3 < 0.0 || !(dot(wtr, wmtr) > 0.0 && dot(wtr, wh3) > 0.0 && dot(-lo, wmtr) > 0.0 && dot(-lo, wh3) > 0.0 &&
+                    dot(wtr, wmtr_m) > 0.0 && dot(-lo, wmtr_m) > 0.0)) {
+                    s_trrt = s_trrt + sw * huang_trrt_series(t1, r2_f, a_t);
+                    continue;
+                }
+                let cos_hi3 = dot(wh3, wtr);
+                let cos_ho3 = dot(wh3, -lo);
+                let cos_mi3 = dot(wmtr, wtr);
+                let t3 = (1.0 - fresnel_dielectric_cos(cos_hi3, inv_eta)) * huang_energy_scale(cos_mi3, sqrt_r, inv_eta);
+                let d3 = huang_d_ggx(r2, cos_mh3);
+                let plen2 = select(-length(huang_to_point(g_mtr, hp.b) - huang_to_point(g_mt, hp.b)), -2.0 * abs(cos(phi_tr - g_mt)), huang_is_circular(hp.b));
+                let a_tr = exp(hp.sigma / max(huang_cos_theta(wtr), 1e-5) * plen2);
+                let cos_mo2 = dot(wmt, -wtr);
+                if (abs(cos_mo2) > 1e-6) {
+                    let g2o = huang_go_ggx(r2, cos_mi2, cos_mo2);
+                    let g3 = huang_g_ggx(r2, cos_mi3, dot(wmtr, -lo));
+                    let trt_v = (sw * t1 * sc1 * r2_f * sc2 * t3 * d3 * g1o * g2o * g3 * a_t * a_tr / (cos_mo1 * cos_mo2)) *
+                        (cos_mi1 * cos_mi2 * cos_hi3 * cos_ho3 * rn3 * rn3);
+                    if (all(trt_v == trt_v)) {
+                        s_trt = s_trt + hp.trtw * trt_v * huang_arc_len(hp.e2, g_mtr);
+                    }
+                }
+                s_trrt = s_trrt + sw * huang_trrt_series(t1, r2_f, a_t);
+            }
+        }
+        let m_trrt = chiang_longitudinal(li.y, ct_i, lo.y, ct_o, 4.0 * r);
+        res_col = ((s_tt + s_trt) * (inv_eta * inv_eta) + s_trrt * m_trrt * 0.101321184) * (2.0 / 3.0 * step_q);
+    }
+    return max((r_col + res_col) / max(proj_area, 1e-6), vec3f(0.0));
+}
 fn chiang_eval(geo_n: vec3f, tangent: vec3f, wi: vec3f, wo: vec3f, surface: Surface, base_col: vec3f) -> ChiangEval {
     let cp = chiang_setup(geo_n, tangent, wi, surface, base_col);
     let lo = vec3f(dot(wi, cp.x), dot(wi, cp.y), dot(wi, cp.z));
@@ -1091,6 +1551,75 @@ fn sample_area_emitter_mis(
     return bsdf_ev * em.rad_pdf.rgb * (w_nee / max(pdf_nee, 1e-8));
 }
 
+struct FiniteLightHit { hit: bool, dist: f32, pdf: f32, rad: vec3f, };
+
+fn intersect_finite_light(
+    lr: EmTri,
+    kind: u32,
+    pos: vec3f,
+    wi_m: vec3f,
+    l_rad2: f32,
+    l_ax_u: vec3f,
+    l_ax_v: vec3f,
+    l_len_u: f32,
+    l_len_v: f32,
+    l_ln: vec3f,
+    l_z0: f32,
+    l_solid_a: f32,
+    l_use_sa: bool,
+    pdf_l_sphere: f32,
+) -> FiniteLightHit {
+    if (kind == 4u || kind == 6u) {
+        let to_cm = lr.v0_area.xyz - pos;
+        let bm = dot(wi_m, to_cm);
+        let d2m = dot(to_cm, to_cm);
+        let disc_m = bm * bm - (d2m - l_rad2);
+        if (bm > 0.0 && disc_m >= 0.0) {
+            let dist_m = bm - sqrt(disc_m);
+            if (dist_m > 1e-4) {
+                var sa_m = 1.0;
+                if (kind == 6u) {
+                    sa_m = smoothstep(0.0, 1.0, (dot(-wi_m, normalize(lr.e1_cdf.xyz)) - lr.e1_cdf.w) * lr.rad_pdf.w);
+                }
+                if (sa_m > 1e-6) {
+                    return FiniteLightHit(true, dist_m, pdf_l_sphere, lr.e2_idx.rgb * (lr.e2_idx.w * sa_m / max(39.4784176 * l_rad2, 1e-8)));
+                }
+            }
+        }
+    } else if (kind == 2u || kind == 7u || kind == 5u || kind == 8u) {
+        let den_m = dot(wi_m, l_ln);
+        if (den_m < -1e-6) {
+            let dist_m = l_z0 / den_m;
+            if (dist_m > 1e-4) {
+                let rel_m = pos + wi_m * dist_m - lr.v0_area.xyz;
+                let um = dot(rel_m, l_ax_u);
+                let vm = dot(rel_m, l_ax_v);
+                let is_rect = kind == 2u || kind == 7u;
+                let inside = select(
+                    (2.0 * um / max(l_len_u, 1e-6)) * (2.0 * um / max(l_len_u, 1e-6))
+                        + (2.0 * vm / max(l_len_v, 1e-6)) * (2.0 * vm / max(l_len_v, 1e-6)) <= 1.0,
+                    abs(um) <= 0.5 * l_len_u && abs(vm) <= 0.5 * l_len_v,
+                    is_rect
+                );
+                if (inside) {
+                    let cos_em_m = -den_m;
+                    var sp_m = 1.0;
+                    if ((kind == 7u || kind == 8u) && lr.e1_cdf.w < 1e20) {
+                        let tan_am = sqrt(max(1.0 - cos_em_m * cos_em_m, 0.0)) / max(cos_em_m, 1e-8);
+                        sp_m = select(max((lr.e1_cdf.w - tan_am) * lr.rad_pdf.w, 0.0), select(0.0, 3.14159265359, tan_am <= 1e-5), lr.e1_cdf.w == 0.0);
+                    }
+                    if (sp_m > 1e-6) {
+                        let area_m = max(select(0.7853981634, 1.0, is_rect) * l_len_u * l_len_v, 1e-8);
+                        let pdf_lm = select(dist_m * dist_m / max(area_m * cos_em_m, 1e-12), 1.0 / max(l_solid_a, 1e-12), is_rect && l_use_sa);
+                        return FiniteLightHit(true, dist_m, pdf_lm, lr.e2_idx.rgb * (lr.e2_idx.w * 0.318309886 * sp_m / area_m));
+                    }
+                }
+            }
+        }
+    }
+    return FiniteLightHit(false, 0.0, 0.0, vec3f(0.0));
+}
+
 fn eval_analytic_lights(
     pos: vec3f,
     shadow_n: vec3f,
@@ -1114,34 +1643,308 @@ fn eval_analytic_lights(
     for (var li = 0u; li < lcount; li = li + 1u) {
         let lr = em_tris[p.counts.z + li];
         let kind = bitcast<u32>(lr.v0_area.w);
-        var lp = lr.v0_area.xyz;
-        var area_fac = 0.0795774715; // 1 / (4 * PI) for Point/Spot
-        var spot_att = 1.0;
-        if (kind == 2u) {
-            let su = pcg(rng) - 0.5;
-            let sv = pcg(rng) - 0.5;
-            lp = lr.v0_area.xyz + lr.e1_cdf.xyz * (su * lr.e1_cdf.w) + lr.rad_pdf.xyz * (sv * lr.rad_pdf.w);
-        }
-        let to_l = lp - pos;
-        let dist2 = dot(to_l, to_l);
-        if (dist2 <= 1e-8) { continue; }
-        let dist = sqrt(dist2);
-        let wi_l = to_l / dist;
-        let ndl_l = max(dot(n, wi_l), 0.0);
         let nc_l = select(n, normalize(surface.coat_nrm), dot(surface.coat_nrm, surface.coat_nrm) > 0.25);
-        let allows_back = (surface.kind == 0u && surface.sss_w > 0.0 && surface.thin_wall > 0.5) || surface.kind == 5u || surface.kind == 16u;
-        if (!allows_back && ndl_l <= 1e-6 && !(surface.coat_w > 0.0 && dot(nc_l, wi_l) > 1e-6)) { continue; }
-        if (kind == 1u) {
-            let cos_ang = dot(-wi_l, normalize(lr.e1_cdf.xyz));
-            spot_att = smoothstep(0.0, 1.0, (cos_ang - lr.e1_cdf.w) * lr.rad_pdf.w);
-            if (spot_att <= 1e-6) { continue; }
-        } else if (kind == 2u) {
-            let ln = normalize(cross(lr.e1_cdf.xyz, lr.rad_pdf.xyz));
+        let allows_back = (surface.kind == 0u && surface.sss_w > 0.0 && surface.thin_wall > 0.5) || surface.kind == 5u || surface.kind == 16u || surface.kind == 17u;
+        var wi_l = vec3f(0.0);
+        var dist = 1e20;
+        var light_scale = vec3f(0.0);
+        var ndl_l = 0.0;
+        var pdf_l_coat = 0.0;
+        var coat_mis_en = false;
+        var l_omc = 0.0;
+        var l_rad2 = 0.0;
+        var l_solid_a = 0.0;
+        var l_use_sa = false;
+        var l_ax_u = vec3f(0.0);
+        var l_ax_v = vec3f(0.0);
+        var l_len_u = 0.0;
+        var l_len_v = 0.0;
+        var l_ln = vec3f(0.0);
+        var l_z0 = 0.0;
+        var light_skip = false;
+        if (kind == 3u) {
+            wi_l = normalize(lr.e1_cdf.xyz);
+            if (lr.e1_cdf.w > 1e-5) {
+                let cos_max = cos(0.5 * lr.e1_cdf.w);
+                let cos_a = 1.0 - pcg(rng) * (1.0 - cos_max);
+                let sin_a = sqrt(max(1.0 - cos_a * cos_a, 0.0));
+                let phi_s = 6.28318530718 * pcg(rng);
+                let up_s = select(vec3f(0.0, 0.0, 1.0), vec3f(1.0, 0.0, 0.0), abs(wi_l.z) > 0.9);
+                let tx_s = normalize(cross(up_s, wi_l));
+                let ty_s = cross(wi_l, tx_s);
+                wi_l = normalize(tx_s * (sin_a * cos(phi_s)) + ty_s * (sin_a * sin(phi_s)) + wi_l * cos_a);
+            }
+            ndl_l = max(dot(n, wi_l), 0.0);
+            if (!allows_back && ndl_l <= 1e-6 && !(surface.coat_w > 0.0 && dot(nc_l, wi_l) > 1e-6)) { continue; }
+            light_scale = lr.e2_idx.rgb * lr.e2_idx.w;
+        } else if (kind == 4u || kind == 6u) {
+            // Exact Cycles spherical Point/Spot solid-angle cone sampling (`light/point.h:34-63`).
+            let rad_l = select(lr.rad_pdf.x, lr.e1_cdf.w, kind == 4u);
+            let to_c = lr.v0_area.xyz - pos;
+            let d2 = dot(to_c, to_c);
+            let r2 = rad_l * rad_l;
+            if (d2 <= max(r2, 1e-8)) { continue; }
+            let d = sqrt(d2);
+            let axis_c = to_c / d;
+            let omc = r2 / (d2 * (1.0 + sqrt(max(1.0 - r2 / d2, 0.0))));
+            l_omc = omc;
+            l_rad2 = r2;
+            pdf_l_coat = 1.0 / max(6.28318530718 * omc, 1e-12);
+            coat_mis_en = surface.kind == 0u && surface.coat_w > 0.0;
+            let cos_t = 1.0 - pcg(rng) * omc;
+            let sin_t = sqrt(max(1.0 - cos_t * cos_t, 0.0));
+            let phi_s = 6.28318530718 * pcg(rng);
+            let up_s = select(vec3f(0.0, 0.0, 1.0), vec3f(1.0, 0.0, 0.0), abs(axis_c.z) > 0.9);
+            let tx_s = normalize(cross(up_s, axis_c));
+            let ty_s = cross(axis_c, tx_s);
+            wi_l = normalize(tx_s * (sin_t * cos(phi_s)) + ty_s * (sin_t * sin(phi_s)) + axis_c * cos_t);
+            dist = max(d * cos_t - sqrt(max(r2 - d2 + d2 * cos_t * cos_t, 0.0)), 1e-4);
+            ndl_l = max(dot(n, wi_l), 0.0);
+            if (!allows_back && ndl_l <= 1e-6 && !(surface.coat_w > 0.0 && dot(nc_l, wi_l) > 1e-6)) { light_skip = true; }
+            var spot_att = 1.0;
+            if (!light_skip && kind == 6u) {
+                let cos_ang = dot(-wi_l, normalize(lr.e1_cdf.xyz));
+                spot_att = smoothstep(0.0, 1.0, (cos_ang - lr.e1_cdf.w) * lr.rad_pdf.w);
+                if (spot_att <= 1e-6) { light_skip = true; }
+            }
+            light_scale = lr.e2_idx.rgb * (lr.e2_idx.w * spot_att * omc / max(6.28318530718 * r2, 1e-8));
+        } else if (kind == 2u || kind == 7u) {
+            // Exact Cycles Urena 2013 spherical-rectangle sampling (`light/area.h:19-121`).
+            let len_u = select(length(lr.e1_cdf.xyz), lr.e1_cdf.w, kind == 2u);
+            let len_v = select(length(lr.rad_pdf.xyz), lr.rad_pdf.w, kind == 2u);
+            let ax_u = select(lr.e1_cdf.xyz / max(len_u, 1e-8), lr.e1_cdf.xyz, kind == 2u);
+            let ax_v = select(lr.rad_pdf.xyz / max(len_v, 1e-8), lr.rad_pdf.xyz, kind == 2u);
+            let ln = normalize(cross(ax_u, ax_v));
+            let d_ctr = lr.v0_area.xyz - pos;
+            let z0 = dot(d_ctr, ln);
+            if (z0 >= -1e-6) { continue; }
+            l_ax_u = ax_u; l_ax_v = ax_v; l_len_u = len_u; l_len_v = len_v; l_ln = ln; l_z0 = z0;
+            let xc = dot(d_ctr, ax_u);
+            let yc = dot(d_ctr, ax_v);
+            let x0 = xc - 0.5 * len_u;
+            let x1 = xc + 0.5 * len_u;
+            let y0 = yc - 0.5 * len_v;
+            let y1 = yc + 0.5 * len_v;
+            var nz = vec4f(-y0, x1, y1, -x0);
+            nz = nz / sqrt(nz * nz + z0 * z0);
+            let g0 = asin(clamp(-nz.x * nz.y, -1.0, 1.0));
+            let g1 = asin(clamp(-nz.y * nz.z, -1.0, 1.0));
+            let g2 = asin(clamp(-nz.z * nz.w, -1.0, 1.0));
+            let g3 = asin(clamp(-nz.w * nz.x, -1.0, 1.0));
+            let solid_a = -(g0 + g1 + g2 + g3);
+            let min_nz2 = min(min(nz.x * nz.x, nz.y * nz.y), min(nz.z * nz.z, nz.w * nz.w));
+            var lp = lr.v0_area.xyz;
+            var use_sa = false;
+            if (solid_a >= 1e-5 && min_nz2 <= 0.99999) {
+                let ru = pcg(rng);
+                let rv = pcg(rng);
+                let b0 = nz.x;
+                let b1 = nz.z;
+                let au = ru * solid_a + g2 + g3;
+                let sa_sin = sin(au);
+                let fu = (cos(au) * b0 + b1) / select(sa_sin, 1e-7, abs(sa_sin) < 1e-7);
+                let cu = clamp(sign(select(1.0, fu, fu != 0.0)) / sqrt(fu * fu + b0 * b0), -1.0, 1.0);
+                let xu = clamp(-(cu * z0) / max(sqrt(max(1.0 - cu * cu, 0.0)), 1e-7), x0, x1);
+                let dd2 = xu * xu + z0 * z0;
+                let h0 = y0 / sqrt(dd2 + y0 * y0);
+                let h1 = y1 / sqrt(dd2 + y1 * y1);
+                let hv = h0 + rv * (h1 - h0);
+                let hv2 = hv * hv;
+                let yv = select(y1, hv * sqrt(dd2 / max(1.0 - hv2, 1e-7)), hv2 < 1.0 - 1e-6);
+                lp = pos + ax_u * xu + ax_v * yv + ln * z0;
+                use_sa = true;
+            } else {
+                lp = lr.v0_area.xyz + ax_u * ((pcg(rng) - 0.5) * len_u) + ax_v * ((pcg(rng) - 0.5) * len_v);
+            }
+            l_solid_a = solid_a;
+            l_use_sa = use_sa;
+            coat_mis_en = surface.kind == 0u && surface.coat_w > 0.0;
+            let to_l = lp - pos;
+            let dist2 = dot(to_l, to_l);
+            if (dist2 <= 1e-8) { light_skip = true; }
+            dist = sqrt(max(dist2, 1e-8));
+            wi_l = to_l / dist;
+            ndl_l = max(dot(n, wi_l), 0.0);
+            if (!light_skip && !allows_back && ndl_l <= 1e-6 && !(surface.coat_w > 0.0 && dot(nc_l, wi_l) > 1e-6)) { light_skip = true; }
             let cos_em = max(dot(ln, -wi_l), 0.0);
-            if (cos_em <= 1e-6) { continue; }
-            area_fac = cos_em * 0.318309886; // normalized AREA light: energy * cos_em / (PI * d^2)
+            if (!light_skip && cos_em <= 1e-6) { light_skip = true; }
+            var sp_att = 1.0;
+            if (!light_skip && kind == 7u && lr.e1_cdf.w < 1e20) {
+                let tan_a = sqrt(max(1.0 - cos_em * cos_em, 0.0)) / max(cos_em, 1e-8);
+                sp_att = select(max((lr.e1_cdf.w - tan_a) * lr.rad_pdf.w, 0.0), select(0.0, 3.14159265359, tan_a <= 1e-5), lr.e1_cdf.w == 0.0);
+                if (sp_att <= 1e-6) { light_skip = true; }
+            }
+            let area_val = max(len_u * len_v, 1e-8);
+            pdf_l_coat = select(dist2 / max(area_val * cos_em, 1e-12), 1.0 / max(solid_a, 1e-12), use_sa);
+            let geom_fac = select(cos_em * 0.318309886 / dist2, solid_a * 0.318309886 / area_val, use_sa);
+            light_scale = lr.e2_idx.rgb * (lr.e2_idx.w * geom_fac * sp_att);
+        } else {
+            var lp = lr.v0_area.xyz;
+            var area_fac = 0.0795774715; // 1 / (4 * PI) for Point/Spot
+            var spot_att = 1.0;
+            if (kind == 2u) {
+                let su = pcg(rng) - 0.5;
+                let sv = pcg(rng) - 0.5;
+                lp = lr.v0_area.xyz + lr.e1_cdf.xyz * (su * lr.e1_cdf.w) + lr.rad_pdf.xyz * (sv * lr.rad_pdf.w);
+            } else if (kind == 5u) {
+                // Uniform AreaDisk / AreaEllipse (`size_x` != `size_y`).
+                l_len_u = lr.e1_cdf.w; l_len_v = lr.rad_pdf.w;
+                l_ax_u = lr.e1_cdf.xyz; l_ax_v = lr.rad_pdf.xyz;
+                l_ln = normalize(cross(l_ax_u, l_ax_v));
+                l_z0 = dot(lr.v0_area.xyz - pos, l_ln);
+                coat_mis_en = surface.kind == 0u && surface.coat_w > 0.0 && l_z0 < -1e-6;
+                let rr = sqrt(pcg(rng)) * 0.5;
+                let ph = 6.28318530718 * pcg(rng);
+                lp = lr.v0_area.xyz + lr.e1_cdf.xyz * (rr * cos(ph) * lr.e1_cdf.w) + lr.rad_pdf.xyz * (rr * sin(ph) * lr.rad_pdf.w);
+            } else if (kind == 8u) {
+                // Uniform AreaDiskSpread / AreaEllipseSpread (axis lengths encode size_x/size_y).
+                l_len_u = length(lr.e1_cdf.xyz); l_len_v = length(lr.rad_pdf.xyz);
+                l_ax_u = lr.e1_cdf.xyz / max(l_len_u, 1e-8); l_ax_v = lr.rad_pdf.xyz / max(l_len_v, 1e-8);
+                l_ln = normalize(cross(l_ax_u, l_ax_v));
+                l_z0 = dot(lr.v0_area.xyz - pos, l_ln);
+                coat_mis_en = surface.kind == 0u && surface.coat_w > 0.0 && l_z0 < -1e-6;
+                let rr = sqrt(pcg(rng)) * 0.5;
+                let ph = 6.28318530718 * pcg(rng);
+                lp = lr.v0_area.xyz + lr.e1_cdf.xyz * (rr * cos(ph)) + lr.rad_pdf.xyz * (rr * sin(ph));
+            }
+            let to_l = lp - pos;
+            let dist2 = dot(to_l, to_l);
+            if (dist2 <= 1e-8) { light_skip = true; }
+            dist = sqrt(max(dist2, 1e-8));
+            wi_l = to_l / dist;
+            ndl_l = max(dot(n, wi_l), 0.0);
+            if (!light_skip && !allows_back && ndl_l <= 1e-6 && !(surface.coat_w > 0.0 && dot(nc_l, wi_l) > 1e-6)) { light_skip = true; }
+            if (!light_skip && kind == 1u) {
+                let cos_ang = dot(-wi_l, normalize(lr.e1_cdf.xyz));
+                spot_att = smoothstep(0.0, 1.0, (cos_ang - lr.e1_cdf.w) * lr.rad_pdf.w);
+                if (spot_att <= 1e-6) { light_skip = true; }
+            } else if (!light_skip && (kind == 2u || kind == 5u || kind == 8u)) {
+                let cos_em = max(dot(l_ln, -wi_l), 0.0);
+                if (cos_em <= 1e-6) { light_skip = true; }
+                area_fac = cos_em * 0.318309886; // normalized AREA light: energy * cos_em / (PI * d^2)
+                if (kind == 5u || kind == 8u) {
+                    let area_d = max(0.7853981634 * l_len_u * l_len_v, 1e-8);
+                    pdf_l_coat = dist2 / max(area_d * cos_em, 1e-12);
+                }
+                if (!light_skip && kind == 8u && lr.e1_cdf.w < 1e20) {
+                    let tan_a = sqrt(max(1.0 - cos_em * cos_em, 0.0)) / max(cos_em, 1e-8);
+                    let sp = select(max((lr.e1_cdf.w - tan_a) * lr.rad_pdf.w, 0.0), select(0.0, 3.14159265359, tan_a <= 1e-5), lr.e1_cdf.w == 0.0);
+                    if (sp <= 1e-6) { light_skip = true; }
+                    area_fac = area_fac * sp;
+                }
+            }
+            light_scale = lr.e2_idx.rgb * (lr.e2_idx.w * spot_att * area_fac / max(dist2, 1e-8));
         }
-        let light_scale = lr.e2_idx.rgb * (lr.e2_idx.w * spot_att * area_fac / dist2);
+        if (coat_mis_en) {
+            let cw_m = clamp(surface.coat_w, 0.0, 1.0);
+            let cr_m = clamp(surface.coat_r, 1e-3, 1.0);
+            let cior_m = max(surface.coat_ior, 1.0);
+            let c_ni_m = max(dot(nc_l, vi), 0.0);
+            if (c_ni_m > 1e-6) {
+                let hm = ggx_iso_sample_h(nc_l, cr_m, rng);
+                let vh_m = dot(vi, hm);
+                let wi_m = 2.0 * vh_m * hm - vi;
+                let c_no_m = dot(nc_l, wi_m);
+                if (vh_m > 1e-6 && c_no_m > 1e-6) {
+                    let lh = intersect_finite_light(lr, kind, pos, wi_m, l_rad2, l_ax_u, l_ax_v, l_len_u, l_len_v, l_ln, l_z0, l_solid_a, l_use_sa, pdf_l_coat);
+                    if (lh.hit) {
+                        let sh_m = shadow_visibility(pos + shadow_n * 1e-3, wi_m, lh.dist - 2e-3, rng);
+                        if (max(sh_m.x, max(sh_m.y, sh_m.z)) > 1e-4) {
+                            let ca_m = max(cr_m * cr_m, 1e-4);
+                            let ca2_m = ca_m * ca_m;
+                            let gi_m = 2.0 * c_ni_m / (c_ni_m + sqrt(ca2_m + (1.0 - ca2_m) * c_ni_m * c_ni_m));
+                            let go_m = 2.0 * c_no_m / (c_no_m + sqrt(ca2_m + (1.0 - ca2_m) * c_no_m * c_no_m));
+                            let nh_m = max(dot(nc_l, hm), 1e-6);
+                            let pdf_bm = ggx_iso_ndf_pdf(nc_l, vi, wi_m, cr_m);
+                            let w_bm = pdf_bm / max(lh.pdf + pdf_bm, 1e-12);
+                            let f_cm = fresnel_dielectric_cos(max(vh_m, 0.0), cior_m);
+                            var w_sh_b = vec3f(1.0);
+                            if (surface.sheen_w > 1e-5) {
+                                let sh_evb = eval_sheen_ltc(n, vi, wi_m, surface.sheen_r);
+                                let stb = max(surface.sheen_tint, vec3f(0.0));
+                                w_sh_b = vec3f(clamp(1.0 - surface.sheen_w * sh_evb.x * max(stb.x, max(stb.y, stb.z)), 0.0, 1.0));
+                            }
+                            sum = sum + w_sh_b * vec3f(cw_m * f_cm * w_bm * (gi_m * go_m * vh_m / max(c_ni_m * nh_m, 1e-6))) * (lh.rad * sh_m);
+                        }
+                    }
+                }
+            }
+        }
+        let diel_w_mis = (1.0 - metal) * (1.0 - tw_c);
+        let is_fin_l = kind == 4u || kind == 6u || kind == 2u || kind == 7u || ((kind == 5u || kind == 8u) && l_z0 < -1e-6);
+        let base_mis_en = principled_cycles && is_fin_l && clamp(surface.aniso, 0.0, 1.0) <= 1e-5
+            && (metal > 1e-5 || (diel_w_mis > 1e-5 && (f0_spec > 1e-5 || surface.tf_thick > 0.1)));
+        if (base_mis_en && cos_t > 1e-6) {
+            let r_bm = max(rough, 1e-3);
+            let h_bm = ggx_iso_sample_h(n, r_bm, rng);
+            let vh_b = dot(vi, h_bm);
+            let wi_b = 2.0 * vh_b * h_bm - vi;
+            let c_no_b = dot(n, wi_b);
+            if (vh_b > 1e-6 && c_no_b > 1e-6) {
+                let lh_b = intersect_finite_light(lr, kind, pos, wi_b, l_rad2, l_ax_u, l_ax_v, l_len_u, l_len_v, l_ln, l_z0, l_solid_a, l_use_sa, pdf_l_coat);
+                if (lh_b.hit) {
+                    let sh_b = shadow_visibility(pos + shadow_n * 1e-3, wi_b, lh_b.dist - 2e-3, rng);
+                    if (max(sh_b.x, max(sh_b.y, sh_b.z)) > 1e-4) {
+                        var w_pre = vec3f(1.0);
+                        if (surface.sheen_w > 1e-5) {
+                            let sh_evb = eval_sheen_ltc(n, vi, wi_b, surface.sheen_r);
+                            let stb = max(surface.sheen_tint, vec3f(0.0));
+                            w_pre = w_pre * clamp(1.0 - surface.sheen_w * sh_evb.x * max(stb.x, max(stb.y, stb.z)), 0.0, 1.0);
+                        }
+                        if (surface.coat_w > 0.0) {
+                            let cw_b = clamp(surface.coat_w, 0.0, 1.0);
+                            let cior_b = max(surface.coat_ior, 1.0);
+                            let cos_tcb = max(dot(nc_l, vi), 0.0);
+                            let f_cb = fresnel_dielectric_cos(cos_tcb, cior_b);
+                            let cos_ntb = sqrt(max(1.0 - (1.0 / (cior_b * cior_b)) * (1.0 - cos_tcb * cos_tcb), 1e-6));
+                            let ca_tint = mix(vec3f(1.0), pow(max(surface.coat_tint, vec3f(0.0)), vec3f(1.0 / cos_ntb)), cw_b);
+                            w_pre = w_pre * (1.0 - cw_b * f_cb) * ca_tint;
+                        }
+                        let ca_b = max(r_bm * r_bm, 1e-4);
+                        let ca2_b = ca_b * ca_b;
+                        let gi_b = 2.0 * cos_t / (cos_t + sqrt(ca2_b + (1.0 - ca2_b) * cos_t * cos_t));
+                        let go_b = 2.0 * c_no_b / (c_no_b + sqrt(ca2_b + (1.0 - ca2_b) * c_no_b * c_no_b));
+                        let nh_b = max(dot(n, h_bm), 1e-6);
+                        let pdf_bb = ggx_iso_ndf_pdf(n, vi, wi_b, r_bm);
+                        let w_bb = pdf_bb / max(lh_b.pdf + pdf_bb, 1e-12);
+                        let ratio_b = w_bb * (gi_b * go_b * vh_b / max(cos_t * nh_b, 1e-6));
+                        var bsdf_b = vec3f(0.0);
+                        if (metal > 1e-5) {
+                            let bc_b = clamp(base_col, vec3f(0.0), vec3f(1.0));
+                            var f_mb = fresnel_f82_tint(max(vh_b, 0.0), bc_b, sp_tint);
+                            let f_fss_b = fresnel_f82_fss(bc_b, sp_tint);
+                            if (surface.tf_thick > 0.1) {
+                                f_mb = fresnel_conductor_iridescence(bc_b, sp_tint, surface.tf_thick, surface.tf_ior, max(vh_b, 0.0));
+                            }
+                            bsdf_b = bsdf_b + metal * f_mb * ggx_multiscatter_boost(f_fss_b, rough, cos_t);
+                        }
+                        if (diel_w_mis > 1e-5 && (f0_spec > 1e-5 || surface.tf_thick > 0.1)) {
+                            let sq_b = sqrt(clamp(f0_spec, 0.0, 0.99));
+                            let eta_b = (1.0 + sq_b) / (1.0 - sq_b);
+                            let rf0_b = fresnel_dielectric_cos(1.0, eta_b);
+                            let tf_b = clamp((fresnel_dielectric_cos(max(vh_b, 0.0), eta_b) - rf0_b) / max(1.0 - rf0_b, 1e-6), 0.0, 1.0);
+                            var f_sb = mix(min(f0_spec * sp_tint, vec3f(1.0)), vec3f(1.0), tf_b);
+                            if (surface.tf_thick > 0.1) {
+                                var fs_tfb = vec3f(0.0);
+                                let f0_tb = min(f0_spec * sp_tint, vec3f(1.0));
+                                for (var ch = 0u; ch < 3u; ch = ch + 1u) {
+                                    var fl_b = fresnel_iridescence_channel(ch, surface.tf_thick, surface.tf_ior, eta_b, 0.0, -1.0, max(vh_b, 0.0), false);
+                                    if (rf0_b > 1e-5) {
+                                        let sl_b = clamp((fl_b - 1.0) / (rf0_b - 1.0), 0.0, 1.0);
+                                        fl_b = fl_b * mix(1.0, f0_tb[ch] / rf0_b, sl_b);
+                                    }
+                                    fs_tfb[ch] = fl_b;
+                                }
+                                f_sb = fs_tfb;
+                            }
+                            bsdf_b = bsdf_b + diel_w_mis * f_sb * ggx_multiscatter_boost(f_sb, rough, cos_t);
+                        }
+                        sum = sum + w_pre * bsdf_b * ratio_b * (lh_b.rad * sh_b);
+                    }
+                }
+            }
+        }
+        if (light_skip) { continue; }
         let sh_orig = select(pos + shadow_n * 1e-3, pos - shadow_n * 1e-3, allows_back && ndl_l <= 1e-6);
         let sh_vis = shadow_visibility(sh_orig, wi_l, dist - 2e-3, rng);
         if (max(sh_vis.x, max(sh_vis.y, sh_vis.z)) <= 1e-4) { continue; }
@@ -1202,6 +2005,8 @@ fn eval_analytic_lights(
         } else if (surface.kind == 16u) {
             let ce = chiang_eval(shadow_n, tangent, vi, wi_l, surface, base_col);
             sum = sum + ce.f * irrad;
+        } else if (surface.kind == 17u) {
+            sum = sum + huang_eval(shadow_n, tangent, vi, wi_l, surface, base_col, rng) * irrad;
         } else if (surface.kind == 11u && ndl_l > 0.0) {
             let r1 = clamp(surface.metal, 0.001, 1.0);
             let r2 = clamp(surface.ior, 0.001, 1.0);
@@ -1230,6 +2035,10 @@ fn eval_analytic_lights(
                     sum = sum + base_col * (phi_pdf * theta_pdf) * irrad;
                 }
             }
+        } else if (surface.kind == 20u) {
+            sum = sum + metallic_bsdf_eval(surface, n, tangent, vi, wi_l) * irrad;
+        } else if (surface.kind == 21u) {
+            sum = sum + eevee_specular_direct_eval(surface, n, vi, wi_l) * irrad;
         } else if (surface.kind == 0u) {
             var w_l = vec3f(1.0);
             if (surface.sheen_w > 1e-5 && ndl_l > 0.0) {
@@ -1246,7 +2055,14 @@ fn eval_analytic_lights(
                 let cos_tc = max(dot(nc_l, vi), 0.0);
                 let f_coat = fresnel_dielectric_cos(cos_tc, cior);
                 if (dot(nc_l, wi_l) > 0.0) {
-                    sum = sum + w_l * vec3f(cw * f_coat * ggx_iso_eval(nc_l, vi, wi_l, cr)) * irrad;
+                    let hv_c = normalize(wi_l + vi);
+                    let f_coat_l = fresnel_dielectric_cos(max(dot(wi_l, hv_c), 0.0), cior);
+                    let w_lc = select(
+                        1.0,
+                        pdf_l_coat / max(pdf_l_coat + ggx_iso_ndf_pdf(nc_l, vi, wi_l, cr), 1e-12),
+                        coat_mis_en
+                    );
+                    sum = sum + w_l * vec3f(cw * f_coat_l * w_lc * ggx_iso_eval(nc_l, vi, wi_l, cr)) * irrad;
                 }
                 let cos_nt = sqrt(max(1.0 - (1.0 / (cior * cior)) * (1.0 - cos_tc * cos_tc), 1e-6));
                 let coat_att = mix(vec3f(1.0), pow(max(surface.coat_tint, vec3f(0.0)), vec3f(1.0 / cos_nt)), cw);
@@ -1257,16 +2073,20 @@ fn eval_analytic_lights(
                 let cos_lh = max(dot(wi_l, hv), 0.0);
                 let raw_t_l = surface.tang - n * dot(n, surface.tang);
                 let t_eff_l = select(tangent, normalize(raw_t_l), dot(raw_t_l, raw_t_l) > 1e-6);
+                let w_lb = select(
+                    1.0,
+                    pdf_l_coat / max(pdf_l_coat + ggx_iso_ndf_pdf(n, vi, wi_l, max(rough, 1e-3)), 1e-12),
+                    base_mis_en
+                );
                 if (metal > 1e-5 && ndl_l > 0.0) {
                     let bc_m = clamp(base_col, vec3f(0.0), vec3f(1.0));
                     var f_met = fresnel_f82_tint(cos_lh, bc_m, sp_tint);
-                    var f_fss = fresnel_f82_fss(bc_m, sp_tint);
+                    let f_fss = fresnel_f82_fss(bc_m, sp_tint);
                     if (surface.tf_thick > 0.1) {
                         f_met = fresnel_conductor_iridescence(bc_m, sp_tint, surface.tf_thick, surface.tf_ior, cos_lh);
-                        f_fss = f_met;
                     }
                     let m_spec = ggx_eval_aniso(n, t_eff_l, vi, wi_l, max(rough, 1e-3), surface.aniso, surface.aniso_rot);
-                    sum = sum + w_l * metal * f_met * ggx_multiscatter_boost(f_fss, rough, cos_t) * m_spec * irrad;
+                    sum = sum + w_l * metal * f_met * ggx_multiscatter_boost(f_fss, rough, cos_t) * (w_lb * m_spec) * irrad;
                 }
                 let diel_w = (1.0 - metal) * (1.0 - tw_c);
                 var att_s = 1.0;
@@ -1300,7 +2120,7 @@ fn eval_analytic_lights(
                     }
                     if (ndl_l > 0.0) {
                         let d_spec = ggx_eval_aniso(n, t_eff_l, vi, wi_l, max(rough, 1e-3), surface.aniso, surface.aniso_rot);
-                        sum = sum + w_l * diel_w * f_s * ggx_multiscatter_boost(f_s, rough, cos_t) * d_spec * irrad;
+                        sum = sum + w_l * diel_w * f_s * ggx_multiscatter_boost(f_s, rough, cos_t) * (w_lb * d_spec) * irrad;
                     }
                     att_s = clamp(1.0 - max(f_v.x, max(f_v.y, f_v.z)) * cycles_lut_2d(max(rough, 1e-3), cos_t, 3072u, 32u, 32u), 0.0, 1.0);
                 }
@@ -1400,6 +2220,9 @@ fn main(@builtin(global_invocation_id) gid: vec3u) {
         var prev_did_nee = false;
         var prev_did_env_nee = false;
         var prev_bsdf_pdf = 0.0;
+        var lp_flags = 1u;
+        var lp_depths = vec4u(0u);
+        var lp_transm_d = 0u;
         var vol_bounces_left = p.tex_dims.w >> 8u;
         let vol_mode = p.tex_dims.w & 255u;
         let is_vol_abs = vol_mode == 1u;
@@ -1523,6 +2346,8 @@ fn main(@builtin(global_invocation_id) gid: vec3u) {
                             prev_did_nee = false;
                             prev_did_env_nee = false;
                             prev_bsdf_pdf = 0.0;
+                            lp_flags = 128u;
+                            lp_depths.x = lp_depths.x + 1u;
                             continue;
                         } else {
                             throughput = tr_entry * (tr_seg / (1.0 - p_scat));
@@ -1566,9 +2391,11 @@ fn main(@builtin(global_invocation_id) gid: vec3u) {
             let bw = 1.0 - hit.z - hit.w;
             let uv = tr.uv01.xy * bw + tr.uv01.zw * hit.z + tr.uv2_flag.xy * hit.w;
             let pos = ro + rd * hit.x;
-            var n = normalize(cross(tr.e1.xyz, tr.e2.xyz));
+            let geo_n_raw = normalize(cross(tr.e1.xyz, tr.e2.xyz));
+            var n = geo_n_raw;
             let exiting=dot(n,rd)>0.0;
             if (exiting) { n=-n; }
+            let geo_nf = n;
             let up_tb = select(vec3f(0.0, 0.0, 1.0), vec3f(1.0, 0.0, 0.0), abs(n.z) > 0.9);
             var tangent = normalize(cross(up_tb, n));
             var bitangent = cross(n, tangent);
@@ -1588,7 +2415,36 @@ fn main(@builtin(global_invocation_id) gid: vec3u) {
                     }
                 }
             }
-            let surface = shade(u32(tr.uv2_flag.w),tr.albedo.rgb,uv,tr.uv2_flag.z>0.5,pos,vec3f(tr.v0.w,tr.e1.w,tr.albedo.w),max(dot(n,-rd),0.0),min(bw,min(hit.z,hit.w)),n,tangent,bitangent,&rng);
+            let v0w = tr.v0.xyz;
+            let v1w = v0w + tr.e1.xyz;
+            let v2w = v0w + tr.e2.xyz;
+            let c0e = cross(v0w - v2w, pos - v0w);
+            let c1e = cross(v1w - v0w, pos - v1w);
+            let c2e = cross(v2w - v1w, pos - v2w);
+            let d0e = dot(c0e, c0e) / max(dot(v0w - v2w, v0w - v2w), 1e-12);
+            let d1e = dot(c1e, c1e) / max(dot(v1w - v0w, v1w - v0w), 1e-12);
+            let d2e = dot(c2e, c2e) / max(dot(v2w - v1w, v2w - v1w), 1e-12);
+            let edge_m = sqrt(min(d0e, min(d1e, d2e)));
+            var px_w = 1.0;
+            if (b == 0u) {
+                // Exact Cycles ray-differential pixel width projected perpendicular to `wi = -rd`
+                // (`intern/cycles/kernel/svm/wireframe.h:54-61`).
+                let rdx = normalize(fwd_s + right_s * ((jx + 2.0 / f32(w)) * p.cam_pos.w * p.cam_fwd.w) + up_s * (jy * p.cam_pos.w));
+                let rdy = normalize(fwd_s + right_s * (jx * p.cam_pos.w * p.cam_fwd.w) + up_s * ((jy - 2.0 / f32(h)) * p.cam_pos.w));
+                let d_plane = dot(pos - ro, n);
+                let den_x = dot(rdx, n);
+                let den_y = dot(rdy, n);
+                if (abs(den_x) > 1e-6 && abs(den_y) > 1e-6) {
+                    let wi_px = -rd;
+                    let dpx = ro + rdx * (d_plane / den_x) - pos;
+                    let dpy = ro + rdy * (d_plane / den_y) - pos;
+                    let px_x = length(dpx - dot(dpx, wi_px) * wi_px);
+                    let px_y = length(dpy - dot(dpy, wi_px) * wi_px);
+                    px_w = (px_x + px_y) * 0.5;
+                }
+            }
+            let ri = RayInfo(geo_nf, hit.x, -rd, select(0.0, 1.0, exiting), vec3f(bw, hit.z, 0.0), lp_flags, lp_depths, lp_transm_d);
+            let surface = shade(u32(tr.uv2_flag.w),tr.albedo.rgb,uv,tr.uv2_flag.z>0.5,pos,vec3f(tr.v0.w,tr.e1.w,tr.albedo.w),max(dot(n,-rd),0.0),edge_m,px_w,n,tangent,bitangent,ri,u32(hit.y),&rng);
             if (dot(surface.normal, surface.normal) > 0.25) {
                 let sn = normalize(surface.normal);
                 if (dot(sn, -rd) > -0.2) { n = sn; }
@@ -1604,6 +2460,7 @@ fn main(@builtin(global_invocation_id) gid: vec3u) {
             if (surface.kind == 0u && surface.mix_w < 1.0) {
                 if (pcg(&rng) >= clamp(surface.mix_w, 0.0, 1.0)) {
                     ro = pos + rd * 1e-3;
+                    lp_depths.w = lp_depths.w + 1u;
                     continue;
                 }
             }
@@ -1611,6 +2468,7 @@ fn main(@builtin(global_invocation_id) gid: vec3u) {
                 // Cycles Principled BSDF Alpha transparency (svm/closure.h:109-113)
                 if (pcg(&rng) < 1.0 - clamp(surface.alpha, 0.0, 1.0)) {
                     ro = pos + rd * 1e-3;
+                    lp_depths.w = lp_depths.w + 1u;
                     continue;
                 }
             }
@@ -1651,10 +2509,58 @@ fn main(@builtin(global_invocation_id) gid: vec3u) {
                 }
                 continue;
             }
+            // Exact Cycles `ShaderNodeVolumeCoefficients` (`svm/closure.h:1254-1298`), homogeneous closed shell.
+            if (surface.kind == 19u) {
+                ro = pos + rd * 1e-4;
+                if (!exiting) {
+                    let segment = trace_scene(ro, rd);
+                    if (segment.y >= 0.0) {
+                        let seg_l = segment.x;
+                        let sigma_s = max(base_col, vec3f(0.0));
+                        let sigma_a = max(surface.coat_nrm, vec3f(0.0));
+                        let sigma_t = sigma_s + sigma_a;
+                        let em_c = max(surface.tang, vec3f(0.0));
+                        let tr_v = exp(-sigma_t * seg_l);
+                        let em_int = select((vec3f(1.0) - tr_v) / max(sigma_t, vec3f(1e-6)), vec3f(seg_l), sigma_t < vec3f(1e-6));
+                        rad += throughput * em_c * em_int;
+                        if (p.sun.w > 0.0 && max(sigma_s.x, max(sigma_s.y, sigma_s.z)) > 0.0) {
+                            let g = clamp(surface.metal, -0.98, 0.98);
+                            let phase = (1.0 - g * g) / pow(1.0 + g * g - 2.0 * g * dot(rd, sun_dir), 1.5);
+                            let alb_v = sigma_s / max(sigma_t, vec3f(1e-6));
+                            rad += throughput * alb_v * (vec3f(1.0) - tr_v) * (phase * p.sun.w * 0.07957747);
+                        }
+                        throughput *= tr_v;
+                    }
+                }
+                continue;
+            }
+            // Exact Cycles `ShaderNodeBsdfRayPortal` (`closure/bsdf_ray_portal.h:22-58`).
+            if (surface.kind == 18u) {
+                let p_dir = select(normalize(surface.tang), rd, dot(surface.tang, surface.tang) < 1e-12);
+                ro = select(surface.coat_nrm + p_dir * 1e-3, surface.coat_nrm, surface.mix_w > 0.5);
+                rd = p_dir;
+                throughput *= base_col;
+                prev_did_nee = false;
+                prev_did_env_nee = false;
+                prev_bsdf_pdf = 0.0;
+                lp_flags = 4u | 16u;
+                lp_depths.w = lp_depths.w + 1u;
+                continue;
+            }
+            if (surface.kind == 21u) {
+                // EEVEE Specular BSDF: emissive is unattenuated by Transparency (gpu_shader_material_eevee_specular.glsl:33-42).
+                rad = rad + throughput * max(surface.em_col, vec3f(0.0));
+                if (surface.alpha < 1.0 && pcg(&rng) >= clamp(surface.alpha, 0.0, 1.0)) {
+                    ro = pos + rd * 1e-3;
+                    lp_depths.w = lp_depths.w + 1u;
+                    continue;
+                }
+            }
             if (surface.kind==1u) {break;} // emission only
             if (surface.kind==2u) { // transparent
                 ro=pos+rd*1e-3;
                 throughput*=base_col;
+                lp_depths.w = lp_depths.w + 1u;
                 continue;
             }
             if (surface.kind==3u || surface.kind==4u) {
@@ -1687,6 +2593,9 @@ fn main(@builtin(global_invocation_id) gid: vec3u) {
                 prev_did_nee = false;
                 prev_did_env_nee = false;
                 prev_bsdf_pdf = 0.0;
+                lp_flags = select(8u, 24u, surface.rough < 1e-3) | select(64u, 32u, do_ref);
+                lp_depths.x = lp_depths.x + 1u;
+                if (do_ref) { lp_depths.z = lp_depths.z + 1u; } else { lp_transm_d = lp_transm_d + 1u; }
                 ro = pos + select(-n, n, do_ref) * 1e-3;
                 continue;
             }
@@ -1765,6 +2674,13 @@ fn main(@builtin(global_invocation_id) gid: vec3u) {
                 let ce = chiang_eval(select(-geo_nh, geo_nh, dot(geo_nh, -rd) >= 0.0), tangent, -rd, sun_dir, surface, base_col);
                 let sv_h = shadow_visibility(pos + select(-geo_nh, geo_nh, dot(geo_nh, sun_dir) >= 0.0) * 1e-3, sun_dir, 1e20, &rng);
                 rad = rad + throughput * ce.f * sv_h * p.sun.w;
+            } else if (surface.kind == 17u) {
+                // Exact Cycles Principled Hair BSDF (Huang 2022)
+                exact_cycles_nee = true;
+                let geo_nh = normalize(cross(tr.e1.xyz, tr.e2.xyz));
+                let hf = huang_eval(select(-geo_nh, geo_nh, dot(geo_nh, -rd) >= 0.0), tangent, -rd, sun_dir, surface, base_col, &rng);
+                let sv_h = shadow_visibility(pos + select(-geo_nh, geo_nh, dot(geo_nh, sun_dir) >= 0.0) * 1e-3, sun_dir, 1e20, &rng);
+                rad = rad + throughput * hf * sv_h * p.sun.w;
             } else if (surface.kind == 11u) {
                 // Cycles Hair Reflection BSDF (intern/cycles/kernel/closure/bsdf_hair.h)
                 exact_cycles_nee = true;
@@ -1798,6 +2714,14 @@ fn main(@builtin(global_invocation_id) gid: vec3u) {
                         }
                     }
                 }
+            } else if (surface.kind == 20u) {
+                // Cycles Metallic BSDF: Physical Conductor or F82-Tint, GGX / Multi-GGX, Anisotropy.
+                exact_cycles_nee = true;
+                exact_cycles_eval = metallic_bsdf_eval(surface, n, tangent, -rd, sun_dir) * p.sun.w;
+            } else if (surface.kind == 21u) {
+                // EEVEE Specular BSDF direct diffuse + single-scatter GGX + clearcoat.
+                exact_cycles_nee = true;
+                exact_cycles_eval = eevee_specular_direct_eval(surface, n, -rd, sun_dir) * p.sun.w;
             } else if (surface.kind == 15u) {
                 // Cycles Christensen-Burley (ior <= 1.01) or 3D thin-shell Random Walk SSS
                 exact_cycles_nee = true;
@@ -1807,7 +2731,7 @@ fn main(@builtin(global_invocation_id) gid: vec3u) {
                     exact_cycles_eval = base_col * (ndl * 0.318309886 * p.sun.w);
                 }
             }
-            let principled_cycles = surface.kind == 0u && (surface.coat_w > 0.0 || surface.trans_w > 0.0 || surface.sss_w > 0.0 || surface.sheen_w > 1e-5 || surface.diff_r >= 1e-5 || surface.alpha < 1.0 || surface.metal > 0.0 || surface.tf_thick > 0.1 || surface.aniso > 1e-4 || surface.thin_wall > 0.5 || (surface.em_col.x >= 0.0 && surface.emission > 0.0) || any(abs(surface.spec_tint - vec3f(1.0)) > vec3f(1e-4)) || abs(surface.spec_ior_level - 0.5) > 1e-4);
+            let principled_cycles = surface.kind == 0u && ((surface.is_pbr > 0.5 && !(surface.emission > 0.0 && surface.em_col.x < 0.0)) || surface.coat_w > 0.0 || surface.trans_w > 0.0 || surface.sss_w > 0.0 || surface.sheen_w > 1e-5 || surface.diff_r >= 1e-5 || surface.alpha < 1.0 || surface.metal > 0.0 || surface.tf_thick > 0.1 || surface.aniso > 1e-4 || surface.thin_wall > 0.5 || (surface.em_col.x >= 0.0 && surface.emission > 0.0) || any(abs(surface.spec_tint - vec3f(1.0)) > vec3f(1e-4)) || abs(surface.spec_ior_level - 0.5) > 1e-4);
             if (exact_cycles_nee) {
                 if (any(exact_cycles_eval > vec3f(0.0))) {
                     let geo_n = normalize(cross(tr.e1.xyz, tr.e2.xyz));
@@ -1834,13 +2758,15 @@ fn main(@builtin(global_invocation_id) gid: vec3u) {
                 }
                 if (bump_g > 0.0) {
                     let sv = shadow_visibility(pos + shadow_n * 1e-3, sun_dir, 1e20, &rng);
-                    rad = rad + throughput * base_col * sv * (ndl * bump_g * p.sun.w * 0.25);
+                    let diff_inv_pi = select(0.25, 0.318309886, surface.kind == 6u);
+                    rad = rad + throughput * base_col * sv * (ndl * bump_g * p.sun.w * diff_inv_pi);
                 }
             }
             let rough = clamp(surface.rough, 0.0, 1.0);
             let metal = clamp(surface.metal, 0.0, 1.0);
             let cos_t = max(dot(n, -rd), 0.0);
             let sun_vis_n = select(vec3f(0.0), shadow_visibility(pos + n * 1e-3, sun_dir, 1e20, &rng), ndl > 0.0);
+            let orig_thru_l = throughput;
             if (surface.kind == 0u && surface.sheen_w > 1e-5) {
                 // Cycles Principled BSDF Sheen first layer (svm/closure.h:119-144)
                 let sh = eval_sheen_ltc(n, -rd, sun_dir, surface.sheen_r);
@@ -1867,8 +2793,10 @@ fn main(@builtin(global_invocation_id) gid: vec3u) {
                 let f_coat = fresnel_dielectric_cos(cos_tc, cior);
                 let coat_spec = ggx_iso_eval(coat_n, -rd, sun_dir, cr);
                 if (coat_spec > 0.0) {
+                    let hv_c = normalize(sun_dir - rd);
+                    let f_coat_s = fresnel_dielectric_cos(max(dot(sun_dir, hv_c), 0.0), cior);
                     let sv_c = shadow_visibility(pos + coat_n * 1e-3, sun_dir, 1e20, &rng);
-                    rad = rad + throughput * sv_c * (cw * f_coat * coat_spec * p.sun.w);
+                    rad = rad + throughput * sv_c * (cw * f_coat_s * coat_spec * p.sun.w);
                 }
                 // Beer's law Coat Tint attenuation (svm/closure.h:196-201)
                 let cos_nt = sqrt(max(1.0 - (1.0 / (cior * cior)) * (1.0 - cos_tc * cos_tc), 1e-6));
@@ -1888,7 +2816,7 @@ fn main(@builtin(global_invocation_id) gid: vec3u) {
             let geo_n_em = normalize(cross(tr.e1.xyz, tr.e2.xyz));
             let shadow_n_em = select(-geo_n_em, geo_n_em, dot(geo_n_em, -rd) >= 0.0);
             if (p.counts.w > 0u) {
-                rad = rad + throughput * eval_analytic_lights(pos, shadow_n_em, n, tangent, -rd, surface, base_col, principled_cycles, &rng);
+                rad = rad + orig_thru_l * eval_analytic_lights(pos, shadow_n_em, n, tangent, -rd, surface, base_col, principled_cycles, &rng);
             }
             if (surface.kind == 6u && p.counts.z > 0u) {
                 did_em_nee = true;
@@ -1908,10 +2836,9 @@ fn main(@builtin(global_invocation_id) gid: vec3u) {
                     // Cycles Metallic GGX + F82 Tint + optional Belcour-Barla Thin Film (bsdf_microfacet.h:397-407, 1021)
                     let bc_m = clamp(base_col, vec3f(0.0), vec3f(1.0));
                     var f_met = fresnel_f82_tint(cos_lh, bc_m, sp_tint);
-                    var f_fss = fresnel_f82_fss(bc_m, sp_tint);
+                    let f_fss = fresnel_f82_fss(bc_m, sp_tint);
                     if (surface.tf_thick > 0.1) {
                         f_met = fresnel_conductor_iridescence(bc_m, sp_tint, surface.tf_thick, surface.tf_ior, cos_lh);
-                        f_fss = f_met;
                     }
                     let raw_t_p = surface.tang - n * dot(n, surface.tang);
                     let t_eff_p = select(tangent, normalize(raw_t_p), dot(raw_t_p, raw_t_p) > 1e-6);
@@ -2028,6 +2955,9 @@ fn main(@builtin(global_invocation_id) gid: vec3u) {
                 prev_did_nee = false;
                 prev_did_env_nee = false;
                 prev_bsdf_pdf = 0.0;
+                lp_flags = 40u | select(0u, 16u, coat_cr < 1e-3);
+                lp_depths.x = lp_depths.x + 1u;
+                lp_depths.z = lp_depths.z + 1u;
                 let geo_nc = normalize(cross(tr.e1.xyz, tr.e2.xyz));
                 ro = pos + select(-geo_nc, geo_nc, dot(geo_nc, rd) >= 0.0) * 1e-3;
                 continue;
@@ -2099,6 +3029,9 @@ fn main(@builtin(global_invocation_id) gid: vec3u) {
                     prev_did_nee = false;
                     prev_did_env_nee = false;
                     prev_bsdf_pdf = 0.0;
+                    lp_flags = select(8u, 24u, alpha_in <= 1.01e-4) | select(64u, 32u, do_ref);
+                    lp_depths.x = lp_depths.x + 1u;
+                    if (do_ref) { lp_depths.z = lp_depths.z + 1u; } else { lp_transm_d = lp_transm_d + 1u; }
                     continue;
                 }
                 // Exact Cycles Principled Transmission (svm/closure.h:395-417):
@@ -2142,6 +3075,9 @@ fn main(@builtin(global_invocation_id) gid: vec3u) {
                 prev_did_nee = false;
                 prev_did_env_nee = false;
                 prev_bsdf_pdf = 0.0;
+                lp_flags = select(8u, 24u, rough < 1e-3) | select(64u, 32u, do_ref);
+                lp_depths.x = lp_depths.x + 1u;
+                if (do_ref) { lp_depths.z = lp_depths.z + 1u; } else { lp_transm_d = lp_transm_d + 1u; }
                 ro = pos + select(-n, n, do_ref) * 1e-3;
                 continue;
             }
@@ -2210,7 +3146,152 @@ fn main(@builtin(global_invocation_id) gid: vec3u) {
                 prev_did_nee = false;
                 prev_did_env_nee = false;
                 prev_bsdf_pdf = 0.0;
+                lp_flags = 40u;
+                lp_depths.x = lp_depths.x + 1u;
+                lp_depths.z = lp_depths.z + 1u;
                 ro = pos + select(-geo_nh, geo_nh, dot(geo_nh, rd) >= 0.0) * 1e-3;
+                continue;
+            }
+            if (surface.kind == 17u) {
+                // Exact Cycles Huang 2022 Principled Hair BSDF importance sampling (bsdf_principled_hair_huang.h:620-836)
+                let geo_nh = normalize(cross(tr.e1.xyz, tr.e2.xyz));
+                let gn_h = select(-geo_nh, geo_nh, dot(geo_nh, -rd) >= 0.0);
+                let hp = huang_setup(gn_h, tangent, -rd, surface, base_col);
+                let li = hp.wi_l;
+                let r = hp.r; let r2 = r * r; let sqrt_r = sqrt(r);
+                let eta = hp.eta; let inv_eta = 1.0 / eta;
+                let h_div_r = pcg(&rng) * 2.0 - 1.0;
+                let g_mi = huang_h_to_gamma(h_div_r, hp.b, li);
+                let wmi_m = huang_sphg_dir(0.0, g_mi, hp.b);
+                let st_t = sin(hp.tilt); let ct_t = cos(hp.tilt);
+                let wmi = vec3f(wmi_m.x * ct_t, st_t, wmi_m.z * ct_t);
+                let cos_mi1 = dot(wmi, li);
+                if (cos_mi1 < 0.0 || dot(wmi_m, li) < 0.0) { break; }
+                let wh1 = huang_sample_wh(r, li, wmi, &rng);
+                if (!(dot(li, wmi_m) > 0.0 && dot(li, wh1) > 0.0)) { break; }
+                let wr = -reflect(li, wh1);
+                let f1_ct = huang_fresnel_ct(dot(li, wh1), eta);
+                let sc1 = huang_energy_scale(cos_mi1, sqrt_r, eta);
+                let r_vis = select(0.0, 1.0, dot(wr, wmi_m) > 0.0 && dot(wr, wh1) > 0.0);
+                let e_r = hp.rw * f1_ct.x * sc1 * r_vis * huang_go_ggx(r2, cos_mi1, dot(wmi, wr));
+                let wt = huang_refract_angle(li, wh1, f1_ct.y, inv_eta);
+                let phi_t = huang_dir_phi(wt);
+                let g_mt = 2.0 * huang_to_phi(phi_t, hp.b) - g_mi;
+                let wmt = huang_sphg_dir(-hp.tilt, g_mt, hp.b);
+                let wmt_m = huang_sphg_dir(0.0, g_mt, hp.b);
+                let wh2 = huang_sample_wh(r, -wt, wmt, &rng);
+                let wtr = -reflect(wt, wh2);
+                var wtt = vec3f(0.0, 0.0, 1.0);
+                var wtrt = vec3f(0.0, 0.0, 1.0);
+                var wtrrt = vec3f(0.0, 0.0, 1.0);
+                var tt_c = vec3f(0.0); var trt_c = vec3f(0.0); var trrt_c = vec3f(0.0);
+                let cos_mi2 = dot(-wt, wmt);
+                if (cos_mi2 > 0.0 && dot(-wt, wmi_m) > 0.0 && dot(-wt, wh1) > 0.0 && dot(-wt, wmt_m) > 0.0 && dot(-wt, wh2) > 0.0) {
+                    let plen = select(-length(huang_to_point(g_mi, hp.b) - huang_to_point(g_mt + 3.14159265359, hp.b)), 2.0 * cos(phi_t - g_mi), huang_is_circular(hp.b));
+                    let a_t = exp(hp.sigma / max(huang_cos_theta(wt), 1e-5) * plen);
+                    let f2_ct = huang_fresnel_ct(dot(-wt, wh2), inv_eta);
+                    let t1 = (1.0 - f1_ct.x) * sc1 * huang_go_ggx(r2, cos_mi1, dot(wmi, -wt));
+                    let t2 = 1.0 - f2_ct.x;
+                    let sc2 = huang_energy_scale(cos_mi2, sqrt_r, inv_eta);
+                    wtt = huang_refract_angle(-wt, wh2, f2_ct.y, eta);
+                    if (dot(wmt, -wtt) > 0.0 && t2 > 0.0 && dot(-wtt, wmt_m) > 0.0 && dot(-wtt, wh2) > 0.0) {
+                        tt_c = hp.ttw * t1 * a_t * t2 * sc2 * huang_go_ggx(r2, cos_mi2, dot(wmt, -wtt));
+                    }
+                    let phi_tr = huang_dir_phi(wtr);
+                    let g_mtr = g_mi - 2.0 * (huang_to_phi(phi_t, hp.b) - huang_to_phi(phi_tr, hp.b)) + 3.14159265359;
+                    let wmtr = huang_sphg_dir(-hp.tilt, g_mtr, hp.b);
+                    let wh3 = huang_sample_wh(r, wtr, wmtr, &rng);
+                    let f3_ct = huang_fresnel_ct(dot(wtr, wh3), inv_eta);
+                    wtrt = huang_refract_angle(wtr, wh3, f3_ct.y, eta);
+                    let cos_mi3 = dot(wmtr, wtr);
+                    if (cos_mi3 > 0.0) {
+                        let plen2 = select(-length(huang_to_point(g_mt, hp.b) - huang_to_point(g_mtr, hp.b)), -2.0 * abs(cos(phi_tr - g_mt)), huang_is_circular(hp.b));
+                        let a_tr = exp(hp.sigma / max(huang_cos_theta(wtr), 1e-5) * plen2);
+                        let tr = t1 * f2_ct.x * sc2 * a_t * a_tr * huang_energy_scale(cos_mi3, sqrt_r, inv_eta) * huang_go_ggx(r2, cos_mi2, dot(wmt, -wtr));
+                        let t3 = 1.0 - f3_ct.x;
+                        let wm_mac = vec3f(wmtr.x, 0.0, wmtr.z);
+                        if (t3 > 0.0 && dot(wtr, wm_mac) > 0.0 && dot(wtr, wh3) > 0.0 && dot(-wtrt, wm_mac) > 0.0 && dot(-wtrt, wh3) > 0.0) {
+                            trt_c = hp.trtw * tr * t3 * huang_go_ggx(r2, cos_mi3, dot(wmtr, -wtrt));
+                        }
+                        let rt = max(pcg(&rng), 1e-5);
+                        let fac = clamp(1.0 + 4.0 * r * log(max(rt + (1.0 - rt) * exp(max(-0.5 / r, -88.0)), 1e-30)), -1.0, 1.0);
+                        let cti = huang_cos_theta(li);
+                        let sin_to = clamp(-fac * li.y + sqrt(max(1.0 - fac * fac, 0.0)) * cos(6.28318530718 * pcg(&rng)) * cti, -1.0, 1.0);
+                        let cos_to = sqrt(max(1.0 - sin_to * sin_to, 0.0));
+                        let phi_o = 6.28318530718 * pcg(&rng);
+                        wtrrt = vec3f(sin(phi_o) * cos_to, sin_to, cos(phi_o) * cos_to);
+                        let a_avg = sqrt(max(a_t * a_tr, vec3f(0.0)));
+                        let t_avg = max(0.5 * (t2 + t3), 1e-5);
+                        let a_res = a_avg * t_avg / max(vec3f(1.0) - a_avg * (1.0 - t_avg), vec3f(1e-6));
+                        trrt_c = tr * f3_ct.x * a_res * huang_go_ggx(r2, cos_mi3, dot(wmtr, -reflect(wtr, wh3)));
+                    }
+                }
+                let e_tt = (tt_c.x + tt_c.y + tt_c.z) * 0.3333333;
+                let e_trt = (trt_c.x + trt_c.y + trt_c.z) * 0.3333333;
+                let e_trrt = (trrt_c.x + trrt_c.y + trrt_c.z) * 0.3333333;
+                let tot_e = e_r + e_tt + e_trt + e_trrt;
+                if (tot_e <= 1e-8) { break; }
+                let sl = pcg(&rng) * tot_e;
+                var loc_o = wtrrt;
+                var wgt = vec3f(tot_e);
+                if (sl < e_r) {
+                    loc_o = wr; wgt = vec3f(tot_e);
+                } else if (sl < e_r + e_tt && e_tt > 1e-8) {
+                    loc_o = wtt; wgt = tt_c * (tot_e / e_tt);
+                } else if (sl < e_r + e_tt + e_trt && e_trt > 1e-8) {
+                    loc_o = wtrt; wgt = trt_c * (tot_e / e_trt);
+                } else if (e_trrt > 1e-8) {
+                    loc_o = wtrrt; wgt = trrt_c * (tot_e / e_trrt);
+                } else { break; }
+                rd = normalize(hp.x * loc_o.x + hp.y * loc_o.y + hp.z * loc_o.z);
+                throughput = throughput * wgt;
+                prev_did_nee = false;
+                prev_did_env_nee = false;
+                prev_bsdf_pdf = 0.0;
+                lp_flags = 40u;
+                lp_depths.x = lp_depths.x + 1u;
+                lp_depths.z = lp_depths.z + 1u;
+                ro = pos + select(-geo_nh, geo_nh, dot(geo_nh, rd) >= 0.0) * 1e-3;
+                continue;
+            }
+            if (surface.kind == 20u) {
+                let wi_m = -rd;
+                let r_m = max(clamp(surface.rough, 0.0, 1.0), 1e-3);
+                let h_m = ggx_sample_vndf_world(n, wi_m, r_m, &rng);
+                let wo_m = reflect(rd, h_m);
+                let cos_ni_m = max(dot(n, wi_m), 1e-6);
+                let cos_no_m = dot(n, wo_m);
+                if (cos_no_m <= 0.0) { break; }
+                let cos_lh_m = max(dot(wo_m, h_m), 0.0);
+                var f_met = vec3f(0.0);
+                var f_fss = vec3f(0.0);
+                if (surface.is_pbr > 0.5) {
+                    f_met = fresnel_conductor_rgb(cos_lh_m, surface.coat_nrm, surface.tang);
+                    f_fss = fresnel_conductor_fss_exact(surface.coat_nrm, surface.tang);
+                } else {
+                    let bc_m = clamp(base_col, vec3f(0.0), vec3f(1.0));
+                    let sp_tint_m = clamp(surface.spec_tint, vec3f(0.0), vec3f(1.0));
+                    f_met = fresnel_f82_tint(cos_lh_m, bc_m, sp_tint_m);
+                    f_fss = fresnel_f82_fss(bc_m, sp_tint_m);
+                }
+                let alpha_m = max(r_m * r_m, 1e-4);
+                let g_w = select(
+                    (1.0 + ggx_lambda_iso(alpha_m * alpha_m, cos_ni_m))
+                        / (1.0 + ggx_lambda_iso(alpha_m * alpha_m, cos_ni_m) + ggx_lambda_iso(alpha_m * alpha_m, cos_no_m)),
+                    1.0,
+                    alpha_m <= 1.01e-4
+                );
+                let m_ms = select(vec3f(1.0), ggx_multiscatter_boost(f_fss, r_m, cos_ni_m), surface.mix_w > 0.5);
+                rd = normalize(wo_m);
+                throughput = throughput * f_met * g_w * m_ms;
+                prev_did_nee = false;
+                prev_did_env_nee = false;
+                prev_bsdf_pdf = 0.0;
+                lp_flags = 40u | select(0u, 16u, r_m < 1e-3);
+                lp_depths.x = lp_depths.x + 1u;
+                lp_depths.z = lp_depths.z + 1u;
+                let geo_nm = normalize(cross(tr.e1.xyz, tr.e2.xyz));
+                ro = pos + select(-geo_nm, geo_nm, dot(geo_nm, rd) >= 0.0) * 1e-3;
                 continue;
             }
             if (principled_cycles && metal > 0.0 && pcg(&rng) < metal) {
@@ -2226,10 +3307,9 @@ fn main(@builtin(global_invocation_id) gid: vec3u) {
                 let sp_tint_m = clamp(surface.spec_tint, vec3f(0.0), vec3f(1.0));
                 let bc_m = clamp(base_col, vec3f(0.0), vec3f(1.0));
                 var f_met = fresnel_f82_tint(cos_lh_m, bc_m, sp_tint_m);
-                var f_fss = fresnel_f82_fss(bc_m, sp_tint_m);
+                let f_fss = fresnel_f82_fss(bc_m, sp_tint_m);
                 if (surface.tf_thick > 0.1) {
                     f_met = fresnel_conductor_iridescence(bc_m, sp_tint_m, surface.tf_thick, surface.tf_ior, cos_lh_m);
-                    f_fss = f_met;
                 }
                 let alpha_m = max(r_m * r_m, 1e-4);
                 let g_w = select(
@@ -2244,6 +3324,9 @@ fn main(@builtin(global_invocation_id) gid: vec3u) {
                 prev_did_nee = false;
                 prev_did_env_nee = false;
                 prev_bsdf_pdf = 0.0;
+                lp_flags = 40u | select(0u, 16u, r_m < 1e-3);
+                lp_depths.x = lp_depths.x + 1u;
+                lp_depths.z = lp_depths.z + 1u;
                 let geo_nm = normalize(cross(tr.e1.xyz, tr.e2.xyz));
                 ro = pos + select(-geo_nm, geo_nm, dot(geo_nm, rd) >= 0.0) * 1e-3;
                 continue;
@@ -2271,6 +3354,14 @@ fn main(@builtin(global_invocation_id) gid: vec3u) {
                 prev_did_env_nee = false;
                 prev_bsdf_pdf = 0.0;
             }
+            if (use_spec) {
+                lp_flags = 40u | select(0u, 16u, rough < 1e-3);
+                lp_depths.z = lp_depths.z + 1u;
+            } else {
+                lp_flags = 4u;
+                lp_depths.y = lp_depths.y + 1u;
+            }
+            lp_depths.x = lp_depths.x + 1u;
             let geo_n2 = normalize(cross(tr.e1.xyz, tr.e2.xyz));
             let off_n = select(-geo_n2, geo_n2, dot(geo_n2, rd) >= 0.0);
             ro = pos + off_n * 1e-3;
@@ -2327,6 +3418,36 @@ pub enum GpuLight {
     Spot { pos: [f32; 3], dir: [f32; 3], color: [f32; 3], energy: f32, spot_size: f32, spot_blend: f32 },
     /// One-sided rectangular Area light matching Blender Cycles `AREA` (`normalize = true`, emits along `cross(axis_u, axis_v)`).
     AreaRect { pos: [f32; 3], axis_u: [f32; 3], axis_v: [f32; 3], size_x: f32, size_y: f32, color: [f32; 3], energy: f32 },
+    /// Distant directional Sun light matching Blender Cycles `SUN` (`dir` points toward the sun, `angle_rad` full angular diameter).
+    Sun { dir: [f32; 3], color: [f32; 3], irradiance: f32, angle_rad: f32 },
+    /// Spherical Point light matching Blender Cycles `POINT` with `shadow_soft_size = radius` (`is_sphere = true`).
+    PointSphere { pos: [f32; 3], color: [f32; 3], energy: f32, radius: f32 },
+    /// One-sided circular Disk (`size_x == size_y`) or Elliptical (`size_x != size_y`) Area light (`normalize = true`, emits along `cross(axis_u, axis_v)`).
+    AreaDisk { pos: [f32; 3], axis_u: [f32; 3], axis_v: [f32; 3], size_x: f32, size_y: f32, color: [f32; 3], energy: f32 },
+    /// Spherical Spot light matching Blender Cycles `SPOT` with `shadow_soft_size = radius` (`is_sphere = true`).
+    SpotSphere { pos: [f32; 3], dir: [f32; 3], color: [f32; 3], energy: f32, spot_size: f32, spot_blend: f32, radius: f32 },
+    /// Rectangular Area light with soft-box louver spread (`light/area.h:106-121`, `spread_rad` in `[0, PI]`).
+    AreaRectSpread { pos: [f32; 3], axis_u: [f32; 3], axis_v: [f32; 3], size_x: f32, size_y: f32, color: [f32; 3], energy: f32, spread_rad: f32 },
+    /// Disk (`size_x == size_y`) or Elliptical (`size_x != size_y`) Area light with soft-box louver spread (`spread_rad` in `[0, PI]`).
+    AreaDiskSpread { pos: [f32; 3], axis_u: [f32; 3], axis_v: [f32; 3], size_x: f32, size_y: f32, color: [f32; 3], energy: f32, spread_rad: f32 },
+}
+
+/// Splits a `NishitaSkyState`'s solar disc into a low-variance analytic `GpuLight::Sun`
+/// to be paired with `sky.bake_equirect_no_disc(w, h)` (zero double-counting).
+pub fn bake_nishita_sun_light(sky: &crate::sky_nishita::NishitaSkyState) -> GpuLight {
+    let irr = sky.sun_disc_irradiance_rgb();
+    let max_c = irr[0].max(irr[1]).max(irr[2]);
+    let color = if max_c > 0.0 {
+        [irr[0] / max_c, irr[1] / max_c, irr[2] / max_c]
+    } else {
+        [1.0; 3]
+    };
+    GpuLight::Sun {
+        dir: sky.sun_direction(),
+        color,
+        irradiance: max_c,
+        angle_rad: sky.angular_diameter.max(0.0),
+    }
 }
 
 #[derive(Debug, Clone)]
@@ -2353,6 +3474,7 @@ struct TriRec {
     bmax: [f32; 3],
     ctr: [f32; 3],
     obj_idx: u32,
+    orig_tri: u32,
 }
 
 struct BvhNodeRec {
@@ -2845,7 +3967,7 @@ fn main(@builtin(global_invocation_id) gid: vec3u) {
                         0.0, 0.0, 0.0, 0.0,
                         0.0, 0.0, 0.0, f32::from_bits(orig_tri_counter),
                     ],
-                    bmin, bmax, ctr, obj_idx: obj_id as u32,
+                    bmin, bmax, ctr, obj_idx: obj_id as u32, orig_tri: 0,
                 });
             }
         }
@@ -2917,23 +4039,27 @@ fn main(@builtin(global_invocation_id) gid: vec3u) {
     cmd.copy_buffer_to_buffer(&pd_buf, 0, &r_pd, 0, bytes);
     cmd.copy_buffer_to_buffer(&nid_buf, 0, &r_nid, 0, bytes);
     cmd.copy_buffer_to_buffer(&ids_buf, 0, &r_ids, 0, id_bytes);
-    queue.submit([cmd.finish()]);
-    let (tx1, rx1) = std::sync::mpsc::channel();
-    let (tx2, rx2) = std::sync::mpsc::channel();
-    let (tx3, rx3) = std::sync::mpsc::channel();
-    r_pd.slice(..).map_async(w::MapMode::Read, move |r| { let _ = tx1.send(r); });
-    r_nid.slice(..).map_async(w::MapMode::Read, move |r| { let _ = tx2.send(r); });
-    r_ids.slice(..).map_async(w::MapMode::Read, move |r| { let _ = tx3.send(r); });
-    device.poll(w::Maintain::Wait);
-    rx1.recv().map_err(|e| e.to_string())?.map_err(|e| e.to_string())?;
-    rx2.recv().map_err(|e| e.to_string())?.map_err(|e| e.to_string())?;
-    rx3.recv().map_err(|e| e.to_string())?.map_err(|e| e.to_string())?;
-    let raw_pd = r_pd.slice(..).get_mapped_range().to_vec();
-    let raw_nid = r_nid.slice(..).get_mapped_range().to_vec();
-    let raw_ids = r_ids.slice(..).get_mapped_range().to_vec();
-    r_pd.unmap();
-    r_nid.unmap();
-    r_ids.unmap();
+    let (raw_pd, raw_nid, raw_ids) = {
+        let _gpu_guard = super::vulkan_submit_lock();
+        queue.submit([cmd.finish()]);
+        let (tx1, rx1) = std::sync::mpsc::channel();
+        let (tx2, rx2) = std::sync::mpsc::channel();
+        let (tx3, rx3) = std::sync::mpsc::channel();
+        r_pd.slice(..).map_async(w::MapMode::Read, move |r| { let _ = tx1.send(r); });
+        r_nid.slice(..).map_async(w::MapMode::Read, move |r| { let _ = tx2.send(r); });
+        r_ids.slice(..).map_async(w::MapMode::Read, move |r| { let _ = tx3.send(r); });
+        device.poll(w::Maintain::Wait);
+        rx1.recv().map_err(|e| e.to_string())?.map_err(|e| e.to_string())?;
+        rx2.recv().map_err(|e| e.to_string())?.map_err(|e| e.to_string())?;
+        rx3.recv().map_err(|e| e.to_string())?.map_err(|e| e.to_string())?;
+        let raw_pd = r_pd.slice(..).get_mapped_range().to_vec();
+        let raw_nid = r_nid.slice(..).get_mapped_range().to_vec();
+        let raw_ids = r_ids.slice(..).get_mapped_range().to_vec();
+        r_pd.unmap();
+        r_nid.unmap();
+        r_ids.unmap();
+        (raw_pd, raw_nid, raw_ids)
+    };
     let mut depth = Vec::with_capacity(n);
     let mut world_pos = Vec::with_capacity(n);
     let mut normal = Vec::with_capacity(n);
@@ -3075,6 +4201,114 @@ fn dispatch_pathtrace_ext(
     dispatch_pathtrace_ext_pv(objects, cfg, volume, vol_opts, None, graph_code, atlas, texture_count, graph_count, hdr_mode, black_world, emissive_override, lights, env)
 }
 
+#[derive(Debug, Clone)]
+pub(super) enum AttrReqKind {
+    Named { name: String },
+    VertexColor { layer_name: String },
+    UvLayer { index: usize },
+}
+
+#[derive(Debug, Clone)]
+pub(super) struct AttrReq {
+    pub(super) obj_id: usize,
+    pub(super) kind: AttrReqKind,
+}
+
+fn pack_mesh_attr_corners(mesh: &Mesh, kind: &AttrReqKind) -> Option<(Vec<[f32; 4]>, u32)> {
+    use aether_geometry::AttributeValues;
+    let total_corners: usize = mesh.faces.iter().map(|f| f.vertices.len()).sum();
+    let push_tri_vals = |src: &[[f32; 4]], domain: &str, out: &mut Vec<[f32; 4]>| -> Option<u32> {
+        let mut corner_base = 0usize;
+        let mut count = 0u32;
+        for (fi, f) in mesh.faces.iter().enumerate() {
+            let n = f.vertices.len();
+            if n >= 3 {
+                for k in 1..(n - 1) {
+                    let (a, b, c) = match domain {
+                        "CORNER" => (
+                            src.get(corner_base)?,
+                            src.get(corner_base + k)?,
+                            src.get(corner_base + k + 1)?,
+                        ),
+                        "FACE" => (src.get(fi)?, src.get(fi)?, src.get(fi)?),
+                        "OBJECT" => (src.first()?, src.first()?, src.first()?),
+                        _ => (
+                            src.get(f.vertices[0] as usize)?,
+                            src.get(f.vertices[k] as usize)?,
+                            src.get(f.vertices[k + 1] as usize)?,
+                        ),
+                    };
+                    out.extend_from_slice(&[*a, *b, *c]);
+                    count += 1;
+                }
+            }
+            corner_base += n;
+        }
+        Some(count)
+    };
+    let mut out = Vec::new();
+    match kind {
+        AttrReqKind::UvLayer { index } => {
+            let layer = mesh.uv_layers.get(*index).or_else(|| mesh.uv_layers.first())?;
+            let mut count = 0u32;
+            for (fi, f) in mesh.faces.iter().enumerate() {
+                if f.vertices.len() < 3 { continue; }
+                let f_uv = layer.face_corner_uvs.get(fi).filter(|c| c.len() == f.vertices.len())?;
+                for k in 1..(f.vertices.len() - 1) {
+                    out.push([f_uv[0][0], f_uv[0][1], 0.0, 1.0]);
+                    out.push([f_uv[k][0], f_uv[k][1], 0.0, 1.0]);
+                    out.push([f_uv[k + 1][0], f_uv[k + 1][1], 0.0, 1.0]);
+                    count += 1;
+                }
+            }
+            Some((out, count))
+        }
+        AttrReqKind::VertexColor { layer_name } => {
+            let vals = if layer_name.is_empty() {
+                mesh.vertex_colors.values().next()?
+            } else {
+                mesh.vertex_colors.get(layer_name)?
+            };
+            let dom = if vals.len() == total_corners {
+                "CORNER"
+            } else if vals.len() == mesh.vertices.len() {
+                "POINT"
+            } else if vals.len() == mesh.faces.len() {
+                "FACE"
+            } else {
+                return None;
+            };
+            let count = push_tri_vals(vals, dom, &mut out)?;
+            Some((out, count))
+        }
+        AttrReqKind::Named { name } => {
+            if let Some(attr) = mesh.custom_attributes.iter().find(|a| a.name == *name) {
+                let vals: Vec<[f32; 4]> = match &attr.values {
+                    AttributeValues::Float(v) => v.iter().map(|&x| [x, x, x, 1.0]).collect(),
+                    AttributeValues::Int(v) => v.iter().map(|&x| [x as f32, x as f32, x as f32, 1.0]).collect(),
+                    AttributeValues::Bool(v) => v.iter().map(|&b| { let x = if b { 1.0 } else { 0.0 }; [x, x, x, 1.0] }).collect(),
+                    AttributeValues::Vec3(v) => v.iter().map(|&c| [c[0], c[1], c[2], 1.0]).collect(),
+                };
+                let dom = attr.domain.as_str();
+                let count = push_tri_vals(&vals, dom, &mut out)?;
+                return Some((out, count));
+            }
+            let vals = mesh.vertex_colors.get(name)?;
+            let dom = if vals.len() == total_corners {
+                "CORNER"
+            } else if vals.len() == mesh.vertices.len() {
+                "POINT"
+            } else if vals.len() == mesh.faces.len() {
+                "FACE"
+            } else {
+                return None;
+            };
+            let count = push_tri_vals(vals, dom, &mut out)?;
+            Some((out, count))
+        }
+    }
+}
+
 #[allow(clippy::too_many_arguments)]
 fn dispatch_pathtrace_ext_pv(
     objects: &[GpuPathTraceObject<'_>],
@@ -3092,6 +4326,30 @@ fn dispatch_pathtrace_ext_pv(
     lights: &[GpuLight],
     env: Option<&GpuEnvMap<'_>>,
 ) -> Result<(Vec<u8>, Option<Vec<u8>>), String> {
+    dispatch_pathtrace_core(
+        objects, cfg, volume, vol_opts, principled_vol, graph_code, atlas,
+        texture_count, graph_count, hdr_mode, black_world, emissive_override, lights, env, &[],
+    )
+}
+
+#[allow(clippy::too_many_arguments)]
+pub(super) fn dispatch_pathtrace_core(
+    objects: &[GpuPathTraceObject<'_>],
+    cfg: &GpuPathTraceConfig,
+    volume: Option<&GpuVolume<'_>>,
+    vol_opts: GpuVolumeOptions,
+    principled_vol: Option<&GpuPrincipledVolume>,
+    mut graph_code: String,
+    mut atlas: Vec<u8>,
+    texture_count: usize,
+    graph_count: usize,
+    hdr_mode: bool,
+    black_world: bool,
+    emissive_override: Option<&[Option<[f32; 3]>]>,
+    lights: &[GpuLight],
+    env: Option<&GpuEnvMap<'_>>,
+    attr_reqs: &[AttrReq],
+) -> Result<(Vec<u8>, Option<Vec<u8>>), String> {
     if cfg.width == 0 || cfg.height == 0 || u64::from(cfg.width)*u64::from(cfg.height) > 2_073_600 {
         return Err("Invalid path-trace resolution".into());
     }
@@ -3099,6 +4357,7 @@ fn dispatch_pathtrace_ext_pv(
     for (obj_id,ob) in objects.iter().enumerate() {
         let graph_id=if graph_count>1 {obj_id as f32}else{0.0};
         let uv_layer = ob.mesh.uv_layers.first();
+        let mut local_tri = 0u32;
         for (fi, f) in ob.mesh.faces.iter().enumerate() {
             if f.vertices.len() < 3 { continue; }
             let f_uv = uv_layer.and_then(|l| l.face_corner_uvs.get(fi)).filter(|c| c.len() == f.vertices.len());
@@ -3127,7 +4386,9 @@ fn dispatch_pathtrace_ext_pv(
                     ],
                     bmin, bmax, ctr,
                     obj_idx: obj_id as u32,
+                    orig_tri: local_tri,
                 });
+                local_tri += 1;
             }
         }
     }
@@ -3135,6 +4396,36 @@ fn dispatch_pathtrace_ext_pv(
         return Err("No triangles for GPU path tracing".into());
     }
     let bvh_nodes = build_gpu_bvh(&mut tris);
+    if !attr_reqs.is_empty() {
+        let remap_base = atlas.len() / 4;
+        if remap_base + tris.len() > (128 << 20) / 4 {
+            return Err("Mesh attribute remap exceeds shader atlas budget".into());
+        }
+        for tr in &tris {
+            atlas.extend_from_slice(&tr.orig_tri.to_le_bytes());
+        }
+        graph_code = graph_code.replace("/*ATTR_REMAP*/0u", &format!("{remap_base}u"));
+        for (ri, req) in attr_reqs.iter().enumerate() {
+            let token = format!("/*ATTR_SLOT_{ri}*/0u,0u");
+            if let Some(ob) = objects.get(req.obj_id) {
+                if let Some((corners, count)) = pack_mesh_attr_corners(ob.mesh, &req.kind) {
+                    let slot_base = atlas.len() / 4;
+                    if slot_base + corners.len() * 4 > (128 << 20) / 4 {
+                        return Err("Mesh attribute table exceeds shader atlas budget".into());
+                    }
+                    for c in &corners {
+                        for &v in c {
+                            if !v.is_finite() {
+                                return Err("Non-finite mesh attribute value".into());
+                            }
+                            atlas.extend_from_slice(&v.to_bits().to_le_bytes());
+                        }
+                    }
+                    graph_code = graph_code.replace(&token, &format!("{slot_base}u,{count}u"));
+                }
+            }
+        }
+    }
     let mut em_raw: Vec<([f32; 3], f32, [f32; 3], [f32; 3], u32, [f32; 3], f32)> = Vec::new();
     let mut total_em_power = 0.0f32;
     for (ti, tr) in tris.iter().enumerate() {
@@ -3217,6 +4508,42 @@ fn dispatch_pathtrace_ext_pv(
                 }
                 GpuLight::AreaRect { pos, axis_u, axis_v, size_x, size_y, color, energy } => {
                     (pos, 2, norm3(axis_u), size_x.max(1e-4), color, energy.max(0.0), norm3(axis_v), size_y.max(1e-4))
+                }
+                GpuLight::Sun { dir, color, irradiance, angle_rad } => {
+                    ([0.0; 3], 3, norm3(dir), angle_rad.clamp(0.0, std::f32::consts::FRAC_PI_2), color, irradiance.max(0.0), [0.0; 3], 0.0)
+                }
+                GpuLight::PointSphere { pos, color, energy, radius } => {
+                    (pos, 4, [0.0; 3], radius.max(1e-4), color, energy.max(0.0), [0.0; 3], 0.0)
+                }
+                GpuLight::AreaDisk { pos, axis_u, axis_v, size_x, size_y, color, energy } => {
+                    (pos, 5, norm3(axis_u), size_x.max(1e-4), color, energy.max(0.0), norm3(axis_v), size_y.max(1e-4))
+                }
+                GpuLight::SpotSphere { pos, dir, color, energy, spot_size, spot_blend, radius } => {
+                    let cos_half = (spot_size.clamp(1e-3, std::f32::consts::PI) * 0.5).cos();
+                    let denom = ((1.0 - cos_half) * spot_blend.clamp(1e-4, 1.0)).max(1e-6);
+                    (pos, 6, norm3(dir), cos_half, color, energy.max(0.0), [radius.max(1e-4), 0.0, 0.0], 1.0 / denom)
+                }
+                GpuLight::AreaRectSpread { pos, axis_u, axis_v, size_x, size_y, color, energy, spread_rad }
+                | GpuLight::AreaDiskSpread { pos, axis_u, axis_v, size_x, size_y, color, energy, spread_rad } => {
+                    let kind_id = if matches!(*l, GpuLight::AreaRectSpread { .. }) { 7 } else { 8 };
+                    let sx = size_x.max(1e-4);
+                    let sy = size_y.max(1e-4);
+                    let au = norm3(axis_u);
+                    let av = norm3(axis_v);
+                    let sp = spread_rad.clamp(0.0, std::f32::consts::PI);
+                    let half = 0.5 * sp;
+                    let (tan_hs, norm_sp) = if sp >= std::f32::consts::PI - 1e-5 {
+                        (1e30f32, 0.0f32)
+                    } else {
+                        let th = half.tan();
+                        let ns = if half > 0.0 {
+                            if half > 0.05 { 1.0 / (th - half) } else { 3.0 / (half * half * half) }
+                        } else {
+                            1e30
+                        };
+                        (th, ns)
+                    };
+                    (pos, kind_id, [au[0] * sx, au[1] * sx, au[2] * sx], tan_hs, color, energy.max(0.0), [av[0] * sy, av[1] * sy, av[2] * sy], norm_sp)
                 }
             };
             for f in pos { em_bytes.extend_from_slice(&f.to_le_bytes()); }
@@ -3314,7 +4641,77 @@ fn dispatch_pathtrace_ext_pv(
     }
 
     let (device, queue, _) = super::vulkan_device()?;
-    let source=PATHTRACE_WGSL.replace("// COLOR_GRAPH",&graph_code)+tree::HELPERS;
+    let extra_v = if graph_code.contains("voronoi_mode(") || graph_code.contains("voronoi_metric(") || graph_code.contains("voronoi_frac_3d_eval(") { tree::VORONOI_EXTRA_WGSL } else { "" };
+    let extra_vm = if graph_code.contains("voronoi_metric(") { tree::VORONOI_METRIC_WGSL } else { "" };
+    let extra_g = if graph_code.contains("gradient_exact(") { tree::GRADIENT_EXTRA_WGSL } else { "" };
+    let extra_w = if graph_code.contains("wave_mode(") { tree::WAVE_MODE_WGSL } else { "" };
+    let extra_wd = if graph_code.contains("wave_detail(") { tree::WAVE_DETAIL_WGSL } else { "" };
+    let extra_r = if graph_code.contains("ramp_blend(") { tree::RAMP_BLEND_WGSL } else { "" };
+    let extra_m = if graph_code.contains("mapping_point_rot(") { tree::MAPPING_EXTRA_WGSL } else { "" };
+    let extra_mm = if graph_code.contains("mapping_apply_mode(") { tree::MAPPING_MODES_WGSL } else { "" };
+    let has_nct12 = graph_code.contains("noise_color_type_1d(") || graph_code.contains("noise_color_type_2d(");
+    let has_nct3 = graph_code.contains("noise_color_type_3d(");
+    let has_nct4 = graph_code.contains("noise_color_type_4d(");
+    let has_vsf12 = graph_code.contains("voronoi_frac_smooth_1d(") || graph_code.contains("voronoi_frac_smooth_2d(");
+    let has_vsf3 = graph_code.contains("voronoi_frac_smooth_3d(");
+    let extra_nd = if has_nct12 || has_nct3 || has_nct4 || graph_code.contains("noise_distorted(") || graph_code.contains("noise_color_3d(") || graph_code.contains("noise_color_4d(") || graph_code.contains("noise_color_2d(") { tree::NOISE_DIST_WGSL } else { "" };
+    let extra_nc = if graph_code.contains("noise_color_3d(") { tree::NOISE_COLOR_WGSL } else { "" };
+    let extra_vc = if graph_code.contains("voronoi_color_f1(") { tree::VORONOI_COLOR_WGSL } else { "" };
+    let extra_ve = if graph_code.contains("voronoi_ext_out(") { tree::VORONOI_EXT_WGSL } else { "" };
+    let has_vfd = graph_code.contains("voronoi_frac_1d_eval(") || graph_code.contains("voronoi_frac_2d_eval(") || graph_code.contains("voronoi_frac_4d_eval(") || graph_code.contains("voronoi_frac_3d_ext(");
+    let extra_nt = if has_nct12 || has_nct3 || has_nct4 || has_vfd || graph_code.contains("noise_type_3d(") || graph_code.contains("noise_type_4d(") || graph_code.contains("noise_color_4d(") || graph_code.contains("gabor_eval(") || graph_code.contains("white_noise_eval(") || graph_code.contains("noise_color_1d(") { tree::NOISE_TYPES_WGSL } else { "" };
+    let extra_rs = if graph_code.contains("ramp_spline_weights(") { tree::RAMP_SPLINE_WGSL } else { "" };
+    let extra_mb = if graph_code.contains("mix_color_blend(") { tree::MIX_BLEND_WGSL } else { "" };
+    let has_rcr = graph_code.contains("vector_rotate_eval(") || graph_code.contains("combine_color_mode(") || graph_code.contains("separate_color_mode(") || graph_code.contains("map_range_vec_eval(");
+    let extra_mr = if has_rcr || graph_code.contains("map_range_mode(") { tree::MAP_RANGE_EXTRA_WGSL } else { "" };
+    let extra_vr = if has_vsf3 || graph_code.contains("voronoi_rand(") || graph_code.contains("voronoi_frac_3d_eval(") { tree::VORONOI_RAND_WGSL } else { "" };
+    let extra_rh = if has_rcr || graph_code.contains("ramp_hsv_blend(") { tree::RAMP_HSV_WGSL } else { "" };
+    let has_n12t = has_nct12 || graph_code.contains("noise_type_1d(") || graph_code.contains("noise_type_2d(");
+    let extra_ndm = if has_nct12 || has_vsf12 || has_vfd || has_n12t || graph_code.contains("noise_dim_eval(") || graph_code.contains("white_noise_eval(") || graph_code.contains("voronoi_1d_mode(") || graph_code.contains("noise_color_1d(") { tree::NOISE_DIMS_WGSL } else { "" };
+    let extra_v2d = if has_vsf12 || has_vfd || graph_code.contains("voronoi_2d_mode(") || graph_code.contains("voronoi_2d_out(") { tree::VORONOI_2D_WGSL } else { "" };
+    let extra_gb = if graph_code.contains("gabor_eval(") { tree::GABOR_EXT_WGSL } else { "" };
+    let extra_wn = if has_nct12 || graph_code.contains("white_noise_eval(") || graph_code.contains("noise_color_1d(") { tree::WHITE_NOISE_EXT_WGSL } else { "" };
+    let extra_v1d = if has_vsf12 || has_vfd || graph_code.contains("voronoi_1d_mode(") { tree::VORONOI_1D_WGSL } else { "" };
+    let extra_n4c = if has_nct4 || graph_code.contains("noise_color_4d(") { tree::NOISE_4D_COLOR_WGSL } else { "" };
+    let extra_v4d = if has_vfd || graph_code.contains("voronoi_4d_eval(") { tree::VORONOI_4D_WGSL } else { "" };
+    let extra_vf = if graph_code.contains("voronoi_frac_3d_eval(") { tree::VORONOI_FRACTAL_WGSL } else { "" };
+    let extra_vfd = if has_vfd { tree::VORONOI_FRACTAL_DIMS_WGSL } else { "" };
+    let extra_n12c = if has_nct12 || graph_code.contains("noise_color_1d(") { tree::NOISE_1D2D_COLOR_WGSL } else { "" };
+    let extra_tev = if graph_code.contains("sample_tex_env(") { tree::TEX_ENV_PROJ_WGSL } else { "" };
+    let extra_tip = if graph_code.contains("sample_tex_proj(") { tree::TEX_IMAGE_PROJ_WGSL } else { "" };
+    let extra_tim = if extra_tev != "" || extra_tip != "" || graph_code.contains("sample_tex_mode(") { tree::TEX_IMAGE_MODE_WGSL } else { "" };
+    let extra_n12t = if has_n12t { tree::NOISE_1D2D_TYPES_WGSL } else { "" };
+    let extra_nct12 = if has_nct12 { tree::NOISE_COLOR_TYPES_12_WGSL } else { "" };
+    let extra_nct3 = if has_nct3 { tree::NOISE_COLOR_TYPES_3_WGSL } else { "" };
+    let extra_nct4 = if has_nct4 { tree::NOISE_COLOR_TYPES_4_WGSL } else { "" };
+    let extra_vsf12 = if has_vsf12 { tree::VORONOI_SMOOTH_FRAC_12_WGSL } else { "" };
+    let extra_vsf3 = if has_vsf3 { tree::VORONOI_SMOOTH_FRAC_3_WGSL } else { "" };
+    let extra_sm = if graph_code.contains("svm_gamma_c(") || graph_code.contains("svm_light_falloff(") || graph_code.contains("ambient_ms(") { tree::SVM_MISC_WGSL } else { "" };
+    let extra_nm = if graph_code.contains("normal_map_eval(") { tree::NORMAL_MAP_EXT_WGSL } else { "" };
+    let extra_rt = if graph_code.contains("radial_tiling_eval(") { tree::RADIAL_TILING_WGSL } else { "" };
+    let extra_bp = if graph_code.contains("bump_cycles_eval(") { tree::BUMP_EXACT_WGSL } else { "" };
+    let extra_bv = if graph_code.contains("bevel_cycles_eval(") { tree::BEVEL_WGSL } else { "" };
+    let extra_rc = if graph_code.contains("raycast_cycles_eval(") { tree::RAYCAST_WGSL } else { "" };
+    let extra_cd = if graph_code.contains("camera_data_eval(") { tree::CAMERA_DATA_WGSL } else { "" };
+    let extra_ng = if graph_code.contains("new_geometry_eval(") { tree::NEW_GEOMETRY_WGSL } else { "" };
+    let extra_lp = if graph_code.contains("light_path_eval(") { tree::LIGHT_PATH_WGSL } else { "" };
+    let extra_oi = if graph_code.contains("object_info_cycles_eval(") { tree::OBJECT_INFO_WGSL } else { "" };
+    let extra_vd = if graph_code.contains("vec_disp_cycles_eval(") { tree::VECTOR_DISPLACE_WGSL } else { "" };
+    let extra_vt = if graph_code.contains("vector_transform_eval(") { tree::VECTOR_TRANSFORM_WGSL } else { "" };
+    let extra_ie = if graph_code.contains("ies_eval_atlas(") { tree::IES_WGSL } else { "" };
+    let extra_mv = if graph_code.contains("vec_math_eval(") || graph_code.contains("math_op_eval(") { tree::MATH_VECTOR_EXTRA_WGSL } else { "" };
+    let extra_rcr = if has_rcr { tree::ROT_COLOR_RANGE_WGSL } else { "" };
+    let extra_br = if graph_code.contains("brick_exact(") { tree::BRICK_EXTRA_WGSL } else { "" };
+    let extra_sk = if graph_code.contains("sky_preetham_exact(") { tree::SKY_PREETHAM_WGSL } else { "" };
+    let extra_nt_w275 = if graph_code.contains("svm_normal_eval(") || graph_code.contains("svm_tangent_eval(") { tree::NORMAL_TANGENT_WGSL } else { "" };
+    let extra_ma_w286 = if graph_code.contains("mesh_attr_eval(") { tree::MESH_ATTR_WGSL } else { "" };
+    let has_s2rgb_w286 = graph_code.contains("shader_to_rgb_eval(");
+    let has_met_w286 = has_s2rgb_w286 || graph_code.contains("20u,");
+    let has_eevee_w286 = has_s2rgb_w286 || graph_code.contains("21u,");
+    let extra_met_w286 = if has_met_w286 { tree::W286_METALLIC_WGSL } else { tree::W286_METALLIC_STUB_WGSL };
+    let extra_eevee_w286 = if has_eevee_w286 { tree::W286_EEVEE_SPEC_WGSL } else { tree::W286_EEVEE_SPEC_STUB_WGSL };
+    let extra_s2rgb_w286 = if has_s2rgb_w286 { tree::W286_SHADER_TO_RGB_WGSL } else { "" };
+    let source=format!("{}{}{}{}{}{}{}{}{}{}{}", PATHTRACE_WGSL.replace("// COLOR_GRAPH",&graph_code), tree::HELPERS, extra_v, extra_vm, extra_g, extra_w, extra_wd, extra_r, extra_m, extra_mm, format_args!("{extra_nd}{extra_nc}{extra_vc}{extra_ve}{extra_nt}{extra_rs}{extra_mb}{extra_mr}{extra_vr}{extra_rh}{extra_ndm}{extra_v2d}{extra_gb}{extra_wn}{extra_v1d}{extra_n4c}{extra_v4d}{extra_vf}{extra_vfd}{extra_n12c}{extra_tim}{extra_tip}{extra_tev}{extra_n12t}{extra_nct12}{extra_nct3}{extra_nct4}{extra_vsf12}{extra_vsf3}{extra_sm}{extra_nm}{extra_rt}{extra_bp}{extra_bv}{extra_rc}{extra_cd}{extra_ng}{extra_lp}{extra_oi}{extra_vd}{extra_vt}{extra_ie}{extra_mv}{extra_rcr}{extra_br}{extra_sk}{extra_nt_w275}{extra_ma_w286}{extra_met_w286}{extra_eevee_w286}{extra_s2rgb_w286}"));
     let module=w::naga::front::wgsl::parse_str(&source).map_err(|e| e.emit_to_string(&source))?;
     w::naga::valid::Validator::new(w::naga::valid::ValidationFlags::all(),w::naga::valid::Capabilities::empty())
         .validate(&module).map_err(|e|e.emit_to_string(&source))?;
@@ -3431,27 +4828,31 @@ fn dispatch_pathtrace_ext_pv(
     if let Some(ref gr) = guide_read_buf {
         cmd.copy_buffer_to_buffer(&guide_buf, 0, gr, 0, guide_bytes);
     }
-    queue.submit([cmd.finish()]);
-    let slice = read_buf.slice(..);
-    let (tx, rx) = std::sync::mpsc::channel();
-    slice.map_async(w::MapMode::Read, move |r| { let _ = tx.send(r); });
-    let g_rx = guide_read_buf.as_ref().map(|gr| {
-        let (gtx, grx) = std::sync::mpsc::channel();
-        gr.slice(..).map_async(w::MapMode::Read, move |r| { let _ = gtx.send(r); });
-        grx
-    });
-    device.poll(w::Maintain::Wait);
-    rx.recv().map_err(|e| e.to_string())?.map_err(|e| e.to_string())?;
-    let color_raw = slice.get_mapped_range().to_vec();
-    read_buf.unmap();
-    let guides_raw = match (guide_read_buf, g_rx) {
-        (Some(gr), Some(grx)) => {
-            grx.recv().map_err(|e| e.to_string())?.map_err(|e| e.to_string())?;
-            let bytes = gr.slice(..).get_mapped_range().to_vec();
-            gr.unmap();
-            Some(bytes)
-        }
-        _ => None,
+    let (color_raw, guides_raw) = {
+        let _gpu_guard = super::vulkan_submit_lock();
+        queue.submit([cmd.finish()]);
+        let slice = read_buf.slice(..);
+        let (tx, rx) = std::sync::mpsc::channel();
+        slice.map_async(w::MapMode::Read, move |r| { let _ = tx.send(r); });
+        let g_rx = guide_read_buf.as_ref().map(|gr| {
+            let (gtx, grx) = std::sync::mpsc::channel();
+            gr.slice(..).map_async(w::MapMode::Read, move |r| { let _ = gtx.send(r); });
+            grx
+        });
+        device.poll(w::Maintain::Wait);
+        rx.recv().map_err(|e| e.to_string())?.map_err(|e| e.to_string())?;
+        let color_raw = slice.get_mapped_range().to_vec();
+        read_buf.unmap();
+        let guides_raw = match (guide_read_buf, g_rx) {
+            (Some(gr), Some(grx)) => {
+                grx.recv().map_err(|e| e.to_string())?.map_err(|e| e.to_string())?;
+                let bytes = gr.slice(..).get_mapped_range().to_vec();
+                gr.unmap();
+                Some(bytes)
+            }
+            _ => None,
+        };
+        (color_raw, guides_raw)
     };
     Ok((color_raw, guides_raw))
 }
@@ -3560,6 +4961,28 @@ fn render_program_hdr_vol_ex(
 ) -> Result<GpuPathTraceHdrOutput, String> {
     let (color_raw, guides_raw) = dispatch_pathtrace_ext(
         objects, cfg, volume, vol_opts, graph_code, atlas, texture_count, graph_count, true, black_world, emissive_override, lights, env,
+    )?;
+    decode_hdr_and_guides(cfg, color_raw, guides_raw)
+}
+
+#[allow(clippy::too_many_arguments)]
+pub(super) fn render_program_hdr_core(
+    objects: &[GpuPathTraceObject<'_>],
+    cfg: &GpuPathTraceConfig,
+    volume: Option<&GpuVolume<'_>>,
+    vol_opts: GpuVolumeOptions,
+    graph_code: String,
+    atlas: Vec<u8>,
+    texture_count: usize,
+    graph_count: usize,
+    black_world: bool,
+    emissive_override: Option<&[Option<[f32; 3]>]>,
+    lights: &[GpuLight],
+    env: Option<&GpuEnvMap<'_>>,
+    attr_reqs: &[AttrReq],
+) -> Result<GpuPathTraceHdrOutput, String> {
+    let (color_raw, guides_raw) = dispatch_pathtrace_core(
+        objects, cfg, volume, vol_opts, None, graph_code, atlas, texture_count, graph_count, true, black_world, emissive_override, lights, env, attr_reqs,
     )?;
     decode_hdr_and_guides(cfg, color_raw, guides_raw)
 }

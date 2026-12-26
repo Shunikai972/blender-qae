@@ -1,0 +1,296 @@
+{
+  "wave": "W277",
+  "suite": "a2_core_scene_rna_parity",
+  "blender_version": "5.2.2 LTS",
+  "build_hash": "d13f752e3b9c",
+  "passed": 27,
+  "failed": 0,
+  "total": 27,
+  "max_abs_error": 3.793816893971069e-07,
+  "checks": [
+    {
+      "id": "rna.array.location",
+      "status": "PASS",
+      "max_abs_error": 4.644895579275499e-13,
+      "detail": {
+        "rust": [
+          1.299999952316,
+          -2.700000047684,
+          0.15000000596
+        ],
+        "blender": [
+          1.2999999523162842,
+          -2.700000047683716,
+          0.15000000596046448
+        ]
+      }
+    },
+    {
+      "id": "rna.array.scale",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "rust": [
+          2.0,
+          0.5,
+          1.25
+        ],
+        "blender": [
+          2.0,
+          0.5,
+          1.25
+        ]
+      }
+    },
+    {
+      "id": "rna.array.diffuse_color",
+      "status": "PASS",
+      "max_abs_error": 7.105427357601002e-14,
+      "detail": {
+        "rust": [
+          0.0,
+          0.300000011921,
+          1.5,
+          0.699999988079
+        ],
+        "blender": [
+          0.0,
+          0.30000001192092896,
+          1.5,
+          0.699999988079071
+        ]
+      }
+    },
+    {
+      "id": "rna.array.matrix_world_shape_readonly",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "rust_shape": [
+          4,
+          4
+        ],
+        "bl_len": 16,
+        "ro": false
+      }
+    },
+    {
+      "id": "rna.scalar.bevel_width_f32_round",
+      "status": "PASS",
+      "max_abs_error": 1.6392442958590436e-13,
+      "detail": {
+        "rust": 0.270000010729,
+        "blender": 0.27000001072883606
+      }
+    },
+    {
+      "id": "rna.scalar.bevel_segments_clamp",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "rust": 1000,
+        "blender": 1000
+      }
+    },
+    {
+      "id": "rna.enum.scalar_and_flag",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "offset_type": "WIDTH",
+        "snap": [
+          "EDGE",
+          "VERTEX"
+        ]
+      }
+    },
+    {
+      "id": "rna.guard.reject_short_arr",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "rust": true,
+        "blender": true
+      }
+    },
+    {
+      "id": "rna.guard.reject_long_arr",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "rust": true,
+        "blender": true
+      }
+    },
+    {
+      "id": "rna.guard.reject_nan",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "rust": true,
+        "blender": null
+      }
+    },
+    {
+      "id": "rna.guard.reject_inf",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "rust": true,
+        "blender": null
+      }
+    },
+    {
+      "id": "rna.guard.reject_neg_inf",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "rust": true,
+        "blender": null
+      }
+    },
+    {
+      "id": "rna.guard.reject_frac_int",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "rust": true,
+        "blender": null
+      }
+    },
+    {
+      "id": "rna.guard.reject_readonly",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "rust": true,
+        "blender": true
+      }
+    },
+    {
+      "id": "rna.guard.reject_scalar_enum_flag",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "rust": true,
+        "blender": null
+      }
+    },
+    {
+      "id": "rna.guard.reject_flag_enum_scalar",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "rust": true,
+        "blender": null
+      }
+    },
+    {
+      "id": "rna.guard.reject_bad_flag",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "rust": true,
+        "blender": true
+      }
+    },
+    {
+      "id": "rna.guard.reject_bad_ptr_subtype",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "rust": true,
+        "blender": null
+      }
+    },
+    {
+      "id": "rna.guard.reject_bad_col_subtype",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "rust": true,
+        "blender": null
+      }
+    },
+    {
+      "id": "rna.guard.unchanged_after_rejects",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "rust": true,
+        "blender": null
+      }
+    },
+    {
+      "id": "scene.parent.ch_world_before",
+      "status": "PASS",
+      "max_abs_error": 7.100180188235328e-08,
+      "detail": {
+        "max_abs": 7.100180188235328e-08
+      }
+    },
+    {
+      "id": "scene.parent.ch_world_after_p1",
+      "status": "PASS",
+      "max_abs_error": 2.861022939670832e-07,
+      "detail": {
+        "max_abs": 2.861022939670832e-07
+      }
+    },
+    {
+      "id": "scene.parent.ch_world_after_p2",
+      "status": "PASS",
+      "max_abs_error": 2.8725939560381164e-07,
+      "detail": {
+        "max_abs": 2.8725939560381164e-07
+      }
+    },
+    {
+      "id": "scene.parent.ch_parent_inv_p2",
+      "status": "PASS",
+      "max_abs_error": 3.793816893971069e-07,
+      "detail": {
+        "max_abs": 3.793816893971069e-07
+      }
+    },
+    {
+      "id": "scene.parent.reload_and_cycle_guard",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "reload_delta": 0.0,
+        "cycle_rejected": true,
+        "bad_schema_rejected": true
+      }
+    },
+    {
+      "id": "scene.shared_mesh_users",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "rust": {
+          "mesh_users_linked": 2,
+          "mesh_edit_propagated_both": true,
+          "mesh_users_after_single": 1,
+          "conflict_copy_rejected": true
+        },
+        "blender": {
+          "users_linked": 3,
+          "users_after_single": 2
+        }
+      }
+    },
+    {
+      "id": "assets.catalog_reload_overlays",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "catalog_bad_versions_rejected": true,
+        "catalog_nul_rejected": true,
+        "catalog_unsaved_deleted_preserved": true,
+        "catalog_tombstone_suppressed": true,
+        "catalog_first_loaded_kept": true
+      }
+    }
+  ]
+}

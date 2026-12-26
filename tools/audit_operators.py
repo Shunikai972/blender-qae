@@ -1,4 +1,5 @@
 """Static inventory of routed IDs, not behavioural parity or an execution probe."""
+import sys
 import json
 import re
 from collections import Counter
@@ -205,11 +206,9 @@ def main():
         labels.pop(name, None)
     # No writable non-local brush asset and restore provenance in the native scene IR.
     unsupported.add("brush.asset_revert")
-    # Explicit fail-closed until canonical persistent object constraint stack.
-    unsupported.add("object.constraint_add")
     # W2 editor exact explicit-context fixtures; promotion does not imply full UI parity.
-    w2_timeline_verified = {"sequencer.duplicate_move", "sequencer.duplicate_move_linked",
-                            "sequencer.select_handles", "clip.track_settings_to_track", "clip.open", "clip.reload", "wm.drop_import_file", "grease_pencil.duplicate_move", "anim.version_bone_hide_property",
+    w2_timeline_verified = {"object.constraint_add", "sequencer.duplicate_move", "sequencer.duplicate_move_linked",
+                            "sequencer.select_handles", "clip.track_settings_to_track", "clip.open", "clip.reload", "wm.drop_import_file", "grease_pencil.duplicate_move", "anim.version_bone_hide_property", "image.open_images", "image.reload", "image.replace", "sequencer.movie_strip_add",
                             "node.closure_input_item_move",
                             "node.closure_output_item_move",
                             "node.closure_to_list_item_move",
@@ -260,7 +259,7 @@ def main():
         "routed_not_described": sorted((routed & ids) - described_routes),
         "described_not_routed": sorted((described & ids) - routed),
     }
-    out = ROOT / "mapping/wave84_operator_audit.json"
+    out = ROOT / ("mapping/codex_w2_r11_static_operator_audit.json" if "--codex-r11" in sys.argv else "mapping/wave84_operator_audit.json")
     out.write_text(json.dumps(report, indent=2), encoding="utf8")
     print({k: v for k, v in report.items() if isinstance(v, int)})
 

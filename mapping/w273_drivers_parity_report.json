@@ -1,0 +1,192 @@
+{
+  "tranche": "W273",
+  "feature": "rigging.drivers",
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "passed": 19,
+  "failed": 0,
+  "cases": {
+    "lazy_div0_false": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "rust": {
+        "ok": true,
+        "value": 2
+      },
+      "blender": 2.0
+    },
+    "lazy_missing_var_false": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "rust": {
+        "ok": true,
+        "value": 2
+      },
+      "blender": 2.0
+    },
+    "lazy_missing_var_true": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "rust": {
+        "ok": true,
+        "value": 2
+      },
+      "blender": 2.0
+    },
+    "lazy_sqrt_neg_false": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "rust": {
+        "ok": true,
+        "value": 1
+      },
+      "blender": 1.0
+    },
+    "lazy_nested_ternary": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "rust": {
+        "ok": true,
+        "value": 3.5
+      },
+      "blender": 3.5
+    },
+    "lazy_or_short": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "rust": {
+        "ok": true,
+        "value": 5
+      },
+      "blender": 5.0
+    },
+    "lazy_and_short": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "rust": {
+        "ok": true,
+        "value": 0
+      },
+      "blender": 0.0
+    },
+    "lazy_chain_short": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "rust": {
+        "ok": true,
+        "value": 0
+      },
+      "blender": 0.0
+    },
+    "mod_neg_divisor": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "rust": {
+        "ok": true,
+        "value": -2
+      },
+      "blender": -2.0
+    },
+    "mod_neg_dividend": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "rust": {
+        "ok": true,
+        "value": 2
+      },
+      "blender": 2.0
+    },
+    "pow_unary_prec": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "rust": {
+        "ok": true,
+        "value": -3.875
+      },
+      "blender": -3.875
+    },
+    "floor_div_neg": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "rust": {
+        "ok": true,
+        "value": -4
+      },
+      "blender": -4.0
+    },
+    "trig_pi": {
+      "pass": true,
+      "max_abs_error": 1.2101617263837738e-08,
+      "tolerance": 1e-06,
+      "rust": {
+        "ok": true,
+        "value": 0.7071067811865477
+      },
+      "blender": 0.7071067690849304
+    },
+    "chain_cmp_ternary": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "rust": {
+        "ok": true,
+        "value": 2.5
+      },
+      "blender": 2.5
+    },
+    "clamp_lerp_smooth": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "rust": {
+        "ok": true,
+        "value": 3.5
+      },
+      "blender": 3.5
+    },
+    "active_div0_err": {
+      "pass": true,
+      "expected_error": true,
+      "got": {
+        "ok": false,
+        "error": "InvalidInput: Driver division by zero"
+      }
+    },
+    "active_missing_var_err": {
+      "pass": true,
+      "expected_error": true,
+      "got": {
+        "ok": false,
+        "error": "NotFound: Driver var 'missing_x'"
+      }
+    },
+    "unsafe_rejected": {
+      "pass": true,
+      "expected_error": true,
+      "got": {
+        "ok": false,
+        "error": "ParseError: Unexpected token Some(39) in driver"
+      }
+    },
+    "syntax_err_untaken": {
+      "pass": true,
+      "expected_error": true,
+      "got": {
+        "ok": false,
+        "error": "ParseError: Unexpected token Some(41) in driver"
+      }
+    }
+  }
+}

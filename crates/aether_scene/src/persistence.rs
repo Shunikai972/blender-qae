@@ -44,12 +44,13 @@ impl Scene{
         }
         if self.allocator.peek_next()<=max||self.allocator.peek_next()==u64::MAX{return Err(invalid("ID allocator collision or exhaustion"))}
         if self.edit_selections.keys().any(|id|!self.objects.contains_key(id)){return Err(invalid("Dangling selection"))}
-        Ok(())
+        self.validate_object_constraints()?;Ok(())
     }
     /// Serialize in memory then write/sync a fresh sibling, rename only on success.
     /// No preexisting file is removed by this function; concurrent writers use
     /// distinct siblings. Last successful rename wins for the named scene path.
     pub fn save_json_atomic(&self,path:&Path)->Result<(),AetherError>{
+        self.validate_object_constraints()?;
         write_json_atomic(self,path)
     }
     pub fn load_json_checked(path:&Path,max_bytes:u64)->Result<Self,AetherError>{

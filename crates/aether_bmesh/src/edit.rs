@@ -828,7 +828,9 @@ pub fn extrude_region_with_attrs(
     (out, new_sel, stats)
 }
 
-/// Real `mesh.extrude_faces_indiv`: extrudes every selected face along its own normal.
+/// Real `mesh.extrude_faces_indiv` / `bmesh.ops.extrude_discrete_faces`:
+/// extrudes every selected face along its own normal, removing open-sheet base
+/// faces (`DEL_ONLYFACES`) and preserving materials, smooth shading, and UVs.
 pub fn extrude_faces_individual(
     mesh: &Mesh,
     sel: &MeshSelection,
@@ -843,11 +845,48 @@ pub fn extrude_faces_individual(
     let orig_e = mesh.edges.len();
     let orig_f = mesh.faces.len();
     let mut bm = BMesh::from_mesh(mesh);
+    let mut new_uv_rows: Vec<Vec<Vec<[f32; 2]>>> = mesh.uv_layers.iter().map(|u| u.face_corner_uvs.clone()).collect();
     for &fi in &target_faces {
-        bm.extrude_region(&[fi], distance);
+        if fi >= bm.faces.len() || !bm.faces[fi].alive {
+            continue;
+        }
+        let f_orig = bm.faces[fi].clone();
+        let n = f_orig.verts.len();
+        let dir = bm.face_normal(fi) * distance;
+        let new_verts: Vec<u32> = f_orig
+            .verts
+            .iter()
+            .map(|&v| bm.add_vert(bm.verts[v as usize].co + dir))
+            .collect();
+        for i in 0..n {
+            let j = (i + 1) % n;
+            bm.add_face(
+                vec![f_orig.verts[i], f_orig.verts[j], new_verts[j], new_verts[i]],
+                f_orig.material_index,
+                f_orig.smooth,
+            );
+            for (li, rows) in new_uv_rows.iter_mut().enumerate() {
+                if let Some(base_uv) = mesh.uv_layers[li].face_corner_uvs.get(fi) {
+                    if base_uv.len() == n {
+                        rows.push(vec![base_uv[i], base_uv[j], base_uv[j], base_uv[i]]);
+                        continue;
+                    }
+                }
+                rows.push(vec![[0.0, 0.0]; 4]);
+            }
+        }
+        // Matches `bmo_extrude_discrete_faces`: original face is replaced by the extruded top cap
+        // (`DEL_ONLYFACES` leaves no internal/bottom duplicate on open sheets).
+        bm.faces[fi].verts = new_verts;
     }
     let mut out = bm.to_mesh();
     out.material_slots = mesh.material_slots.clone();
+    for (li, uv) in mesh.uv_layers.iter().enumerate() {
+        out.uv_layers.push(UvLayer {
+            name: uv.name.clone(),
+            face_corner_uvs: new_uv_rows[li].clone(),
+        });
+    }
     let mut new_sel = MeshSelection { mode: SelectMode::Face, ..Default::default() };
     for &fi in &target_faces {
         if fi < out.faces.len() { new_sel.faces.insert(fi as u32); }
@@ -857,6 +896,7 @@ pub fn extrude_faces_individual(
         added_verts: out.vertices.len().saturating_sub(orig_v),
         added_edges: out.edges.len().saturating_sub(orig_e),
         added_faces: out.faces.len().saturating_sub(orig_f),
+        preserved_uv_layers: out.uv_layers.len(),
         ..Default::default()
     };
     (out, new_sel, stats)
@@ -1029,8 +1069,439 @@ pub fn fill_boundary_holes(mesh: &Mesh, sides: usize) -> (Mesh, usize) {
     (out, filled)
 }
 
+/// Real `bmesh.ops.grid_fill` (`bmo_fill_grid.cc`) matching Blender 5.2.2 LTS:
+/// accepts either two open opposite edge loops (`rail_a_edges`, `rail_b_edges`) connected by
+/// boundary/wire paths, or a single closed even-length loop in `rail_a_edges` (when `rail_b_edges`
+/// is empty) split with `span` and `offset`.
+///
+/// Supports both `use_interp_simple == false` (exact `transform_point_by_tri_v3` barycentric
+/// curvature interpolation) and `use_interp_simple == true` (exact `barycentric_weights_v2_quad`
+/// mean-value coordinates).
+pub fn grid_fill_rails(
+    mesh: &Mesh,
+    rail_a_edges: &[[u32; 2]],
+    rail_b_edges: &[[u32; 2]],
+    span: Option<usize>,
+    offset: i64,
+    use_interp_simple: bool,
+) -> Result<(Mesh, usize), String> {
+    let mut out = mesh.clone();
+    let v_pos = |m: &Mesh, vi: u32| Vec3::from_array(m.vertices[vi as usize]);
+
+    // Trace one chain from a list of edges; returns (ordered_verts, is_closed).
+    fn trace_chain(edges: &[[u32; 2]]) -> Result<(Vec<u32>, bool), String> {
+        if edges.is_empty() {
+            return Err("empty edge loop".into());
+        }
+        let mut adj: BTreeMap<u32, Vec<u32>> = BTreeMap::new();
+        for &[a, b] in edges {
+            if a == b {
+                return Err("degenerate zero-length edge in grid fill".into());
+            }
+            adj.entry(a).or_default().push(b);
+            adj.entry(b).or_default().push(a);
+        }
+        if adj.values().any(|ns| ns.len() > 2) {
+            return Err("non-simple edge loop (branch vertex degree > 2)".into());
+        }
+        let ends: Vec<u32> = adj.iter().filter(|(_, ns)| ns.len() == 1).map(|(&k, _)| k).collect();
+        let closed = ends.is_empty();
+        if !closed && ends.len() != 2 {
+            return Err("grid fill rail must be a single connected path or loop".into());
+        }
+        let start = if closed { edges[0][0] } else { ends[0] };
+        let mut ord = vec![start];
+        let mut prev = u32::MAX;
+        let mut cur = start;
+        loop {
+            let Some(ns) = adj.get(&cur) else { break };
+            let Some(&nxt) = ns.iter().find(|&&x| x != prev) else { break };
+            if closed && nxt == start {
+                break;
+            }
+            if ord.len() > edges.len() + 1 {
+                return Err("non-simple edge loop".into());
+            }
+            ord.push(nxt);
+            prev = cur;
+            cur = nxt;
+        }
+        let expected_v = if closed { edges.len() } else { edges.len() + 1 };
+        if ord.len() != expected_v {
+            return Err("grid fill loop has disconnected components".into());
+        }
+        Ok((ord, closed))
+    }
+
+    let (loop_a, loop_b, rail_l, rail_r) = if rail_b_edges.is_empty() {
+        let (mut ring, closed) = trace_chain(rail_a_edges)?;
+        if !closed || ring.len() < 4 || ring.len() % 2 != 0 {
+            return Err("Select two open edge loops or a single even closed loop".into());
+        }
+        let total = ring.len();
+        let rot = offset.rem_euclid(total as i64) as usize;
+        ring.rotate_left(rot);
+        let half = total / 2;
+        let nx = span.unwrap_or(half / 2).clamp(1, half - 1);
+        let ny = half - nx;
+        let a: Vec<u32> = (0..=nx).map(|i| ring[i]).collect();
+        let rr: Vec<u32> = (0..=ny).map(|j| ring[nx + j]).collect();
+        let b: Vec<u32> = (0..=nx).map(|i| ring[nx + ny + nx - i]).collect();
+        let rl: Vec<u32> = (0..=ny).map(|j| ring[(total - j) % total]).collect();
+        (a, b, rl, rr)
+    } else {
+        let (mut la, ca) = trace_chain(rail_a_edges)?;
+        let (mut lb, cb) = trace_chain(rail_b_edges)?;
+        if ca || cb {
+            return Err("Closed loops unsupported".into());
+        }
+        // bm_loop_build adds the v2 side of the seed edge at the head.
+        // Expansion is directional (the sparse range breaks ties toward the head).
+        if la.len()!=lb.len() && la.windows(2).any(|w| w == rail_a_edges[0]) {
+            la.reverse();
+        }
+        // Build boundary/wire adjacency excluding edges in `rail_a_edges` and `rail_b_edges`.
+        let excluded: BTreeSet<[u32; 2]> = rail_a_edges
+            .iter()
+            .chain(rail_b_edges.iter())
+            .map(|&[a, b]| canon_edge(a, b))
+            .collect();
+        let edge_faces = build_edge_to_faces(&out);
+        let mut bw_adj: BTreeMap<u32, Vec<u32>> = BTreeMap::new();
+        for &[a, b] in &out.edges {
+            let key = canon_edge(a, b);
+            if excluded.contains(&key) {
+                continue;
+            }
+            let face_cnt = edge_faces.get(&key).map_or(0, Vec::len);
+            if face_cnt <= 1 {
+                bw_adj.entry(a).or_default().push(b);
+                bw_adj.entry(b).or_default().push(a);
+            }
+        }
+        let find_path = |src: u32, dst: u32| -> Option<Vec<u32>> {
+            let mut prev_map: BTreeMap<u32, u32> = BTreeMap::new();
+            let mut q = VecDeque::new();
+            prev_map.insert(src, u32::MAX);
+            q.push_back(src);
+            while let Some(u) = q.pop_front() {
+                if u == dst {
+                    let mut path = vec![dst];
+                    let mut cur = dst;
+                    while prev_map[&cur] != u32::MAX {
+                        cur = prev_map[&cur];
+                        path.push(cur);
+                    }
+                    path.reverse();
+                    return Some(path);
+                }
+                if let Some(ns) = bw_adj.get(&u) {
+                    for &nx in ns {
+                        if let std::collections::btree_map::Entry::Vacant(e) = prev_map.entry(nx) {
+                            e.insert(u);
+                            q.push_back(nx);
+                        }
+                    }
+                }
+            }
+            None
+        };
+        let (rl, rr) = if let (Some(p0), Some(p1)) = (
+            find_path(*la.first().unwrap(), *lb.first().unwrap()),
+            find_path(*la.last().unwrap(), *lb.last().unwrap()),
+        ) {
+            (p0, p1)
+        } else if let (Some(p0), Some(p1)) = (
+            find_path(*la.first().unwrap(), *lb.last().unwrap()),
+            find_path(*la.last().unwrap(), *lb.first().unwrap()),
+        ) {
+            lb.reverse();
+            (p0, p1)
+        } else {
+            return Err("Loops are not connected by wire/boundary edges".into());
+        };
+        let set_l: BTreeSet<u32> = rl.iter().copied().collect();
+        if rr.iter().any(|v| set_l.contains(v)) {
+            return Err("Connecting edge loops overlap".into());
+        }
+        (la, lb, rl, rr)
+    };
+
+    // BM_edgeloop_expand: zero-distance splits collapse after interpolation.
+    // Reusing the endpoint index gives the same coordinates without transient geometry.
+    fn expand(mut chain: Vec<u32>, target: usize) -> Vec<u32> {
+        let mut copy_current = true;
+        while chain.len() < target {
+            let n = chain.len();
+            let extra = (target - n).min(n);
+            let mut out = Vec::with_capacity(n + extra);
+            // BLI_FOREACH_SPARSE_RANGE picks the lower index on midpoint ties.
+            let mut splits = (0..extra).map(|k| ((2*k+1)*n-1)/(2*extra)).peekable();
+            for (i,&v) in chain.iter().enumerate() {
+                if splits.peek() == Some(&i) {
+                    splits.next();
+                    if i+1 == n {
+                        out.push(if copy_current { v } else { out[out.len()-1] });
+                        out.push(v);
+                    } else {
+                        out.push(v);
+                        out.push(if copy_current {v} else {chain[i+1]});
+                    }
+                    copy_current = !copy_current;
+                } else { out.push(v); }
+            }
+            chain = out;
+            copy_current = !copy_current;
+        }
+        chain
+    }
+    if loop_a.iter().chain(&loop_b).chain(&rail_l).chain(&rail_r).any(|&v| v as usize >= out.vertices.len()) {
+        return Err("Grid fill vertex out of bounds".into());
+    }
+    let nx = loop_a.len().max(loop_b.len());
+    let ny = rail_l.len().max(rail_r.len());
+    let (loop_a, loop_b) = (expand(loop_a,nx),expand(loop_b,nx));
+    let (rail_l, rail_r) = (expand(rail_l,ny),expand(rail_r,ny));
+    let xtot = loop_a.len();
+    let ytot = rail_l.len();
+    if xtot < 2 || ytot < 2 {
+        return Err("Grid fill loops must have at least 2 vertices".into());
+    }
+
+    let mut v_grid = vec![vec![0u32; xtot]; ytot];
+    for i in 0..xtot {
+        v_grid[0][i] = loop_a[i];
+        v_grid[ytot - 1][i] = loop_b[i];
+    }
+    for j in 0..ytot {
+        v_grid[j][0] = rail_l[j];
+        v_grid[j][xtot - 1] = rail_r[j];
+    }
+
+    // Detect winding flip against adjacent boundary loops (`bmo_fill_grid.cc:535-553`).
+    let mut dir_edge_start: BTreeMap<[u32; 2], u32> = BTreeMap::new();
+    let edge_faces = build_edge_to_faces(&out);
+    for f in &out.faces {
+        let n = f.vertices.len();
+        for i in 0..n {
+            let a = f.vertices[i];
+            let b = f.vertices[(i + 1) % n];
+            let key = canon_edge(a, b);
+            if edge_faces.get(&key).is_some_and(|fs| fs.len() == 1) {
+                dir_edge_start.insert(key, a);
+            }
+        }
+    }
+    let mut votes = 0i32;
+    let sides: [(&[u32], i32); 4] = [(&loop_a, -1), (&loop_b, 1), (&rail_l, 1), (&rail_r, -1)];
+    for (chain, sdir) in sides {
+        for w in chain.windows(2) {
+            if let Some(&l_v) = dir_edge_start.get(&canon_edge(w[0], w[1])) {
+                votes += if l_v == w[0] { sdir } else { -sdir };
+            }
+        }
+    }
+    let use_flip = votes < 0;
+
+    // Exact `barycentric_weights_v2_quad` (`math_geom.cc:3893-4000`).
+    fn barycentric_weights_v2_quad(v1: [f64; 2], v2: [f64; 2], v3: [f64; 2], v4: [f64; 2], co: [f64; 2]) -> [f64; 4] {
+        let vs = [v1, v2, v3, v4];
+        let mut dirs = [[0.0f64; 2]; 4];
+        let mut lens = [0.0f64; 4];
+        for i in 0..4 {
+            dirs[i] = [vs[i][0] - co[0], vs[i][1] - co[1]];
+            lens[i] = (dirs[i][0] * dirs[i][0] + dirs[i][1] * dirs[i][1]).sqrt();
+            if lens[i] < f32::EPSILON as f64 {
+                let mut w = [0.0; 4];
+                w[i] = 1.0;
+                return w;
+            }
+        }
+        let mut areas = [0.0; 4];
+        let mut dots = [0.0; 4];
+        let mut lp = [0.0; 4];
+        for i in 0..4 {
+            let j = (i + 1) & 3;
+            areas[i] = dirs[i][0] * dirs[j][1] - dirs[i][1] * dirs[j][0];
+            dots[i] = dirs[i][0] * dirs[j][0] + dirs[i][1] * dirs[j][1];
+            lp[i] = lens[i] * lens[j];
+            if areas[i].abs() < 1e-12 * lp[i] && dots[i] <= 0.0 {
+                let mut w = [0.0; 4];
+                let sum = lens[i] + lens[j];
+                w[i] = lens[j] / sum;
+                w[j] = lens[i] / sum;
+                return w;
+            }
+        }
+        let t = [0, 1, 2, 3].map(|i| {
+            if areas[i] != 0.0 { ((lp[i] - dots[i]) / areas[i]).abs() } else { 0.0 }
+        });
+        let mut w = [
+            (t[3] + t[0]) / lens[0],
+            (t[0] + t[1]) / lens[1],
+            (t[1] + t[2]) / lens[2],
+            (t[2] + t[3]) / lens[3],
+        ];
+        let wtot: f64 = w.iter().sum();
+        if wtot != 0.0 && wtot.is_finite() {
+            for x in &mut w { *x /= wtot; }
+            w
+        } else {
+            [0.25; 4]
+        }
+    }
+
+    // Exact `quad_edges_to_normal` + `quad_verts_to_barycentric_tri` (`bmo_fill_grid.cc:36-85`).
+    fn quad_edges_to_no(a1: Vec3, a2: Vec3, b1: Vec3, b2: Vec3) -> Vec3 {
+        let da = (a2 - a1).try_normalize().unwrap_or(Vec3::ZERO);
+        let db = (b2 - b1).try_normalize().unwrap_or(Vec3::ZERO);
+        (da + db).try_normalize().unwrap_or(Vec3::ZERO)
+    }
+    fn quad_verts_to_tri(
+        a: Vec3, b: Vec3, a_next: Vec3, b_next: Vec3, a_prev: Option<Vec3>, b_prev: Option<Vec3>, is_flip: bool,
+    ) -> [Vec3; 3] {
+        let mut no = quad_edges_to_no(a, a_next, b, b_next);
+        if let (Some(ap), Some(bp)) = (a_prev, b_prev) {
+            no = (no + quad_edges_to_no(ap, a, bp, b)).try_normalize().unwrap_or(no);
+        }
+        if is_flip {
+            no = -no;
+        }
+        no = no * a.distance(b);
+        [a, b, (a + b) * 0.5 + no]
+    }
+    // Exact `ortho_basis_v3v3_v3` + `axis_dominant_v3_to_m3` (`math_vector.cc:568-591`, `math_geom.cc:3646-3661`).
+    fn mul_axis_dominant_m3(normal: Vec3, p: Vec3) -> Vec3 {
+        let eps = f32::EPSILON as f64;
+        let f = normal.x * normal.x + normal.y * normal.y;
+        let (r0, r1) = if f > eps {
+            let d = 1.0 / f.sqrt();
+            let n1 = Vec3::new(normal.y * d, -normal.x * d, 0.0);
+            let n2 = Vec3::new(
+                -normal.z * n1.y,
+                normal.z * n1.x,
+                normal.x * n1.y - normal.y * n1.x,
+            );
+            (n1, n2)
+        } else {
+            let n1 = Vec3::new(if normal.z < 0.0 { -1.0 } else { 1.0 }, 0.0, 0.0);
+            let n2 = Vec3::new(0.0, 1.0, 0.0);
+            (n1, n2)
+        };
+        // transposed columns -> dot products with r0, r1, normal
+        Vec3::new(r0.dot(p), r1.dot(p), normal.dot(p))
+    }
+    fn cross_tri_v2(v1: [f64; 2], v2: [f64; 2], v3: [f64; 2]) -> f64 {
+        (v1[0] - v2[0]) * (v2[1] - v3[1]) + (v1[1] - v2[1]) * (v3[0] - v2[0])
+    }
+    fn tri_area_v3(a: Vec3, b: Vec3, c: Vec3) -> f64 {
+        0.5 * (b - a).cross(c - a).length()
+    }
+    // Exact `transform_point_by_tri_v3` (`math_geom.cc:4002-4044`).
+    fn transform_point_by_tri(pt_src: Vec3, tar: [Vec3; 3], src: [Vec3; 3]) -> Vec3 {
+        let no_tar = (tar[1] - tar[0]).cross(tar[2] - tar[0]).try_normalize().unwrap_or(Vec3::Z);
+        let no_src = (src[1] - src[0]).cross(src[2] - src[0]).try_normalize().unwrap_or(Vec3::Z);
+        let pt_xy = mul_axis_dominant_m3(no_src, pt_src);
+        let s0 = mul_axis_dominant_m3(no_src, src[0]);
+        let s1 = mul_axis_dominant_m3(no_src, src[1]);
+        let s2 = mul_axis_dominant_m3(no_src, src[2]);
+        let w0 = cross_tri_v2([s1.x, s1.y], [s2.x, s2.y], [pt_xy.x, pt_xy.y]);
+        let w1 = cross_tri_v2([s2.x, s2.y], [s0.x, s0.y], [pt_xy.x, pt_xy.y]);
+        let w2 = cross_tri_v2([s0.x, s0.y], [s1.x, s1.y], [pt_xy.x, pt_xy.y]);
+        let wtot = w0 + w1 + w2;
+        let w = if wtot != 0.0 && wtot.is_finite() {
+            [w0 / wtot, w1 / wtot, w2 / wtot]
+        } else {
+            [1.0 / 3.0; 3]
+        };
+        let mut pt_tar = tar[0] * w[0] + tar[1] * w[1] + tar[2] * w[2];
+        let area_tar = tri_area_v3(tar[0], tar[1], tar[2]).sqrt();
+        let area_src = (0.5 * cross_tri_v2([s0.x, s0.y], [s1.x, s1.y], [s2.x, s2.y]).abs()).sqrt();
+        if area_src > 1e-12 {
+            let z_ofs = pt_xy.z - s0.z;
+            pt_tar = pt_tar + no_tar * ((z_ofs / area_src) * area_tar);
+        }
+        pt_tar
+    }
+
+    let tri_a = quad_verts_to_tri(
+        v_pos(&out, v_grid[0][0]), v_pos(&out, v_grid[0][xtot - 1]),
+        v_pos(&out, v_grid[1][0]), v_pos(&out, v_grid[1][xtot - 1]),
+        None, None, false,
+    );
+    let tri_b = quad_verts_to_tri(
+        v_pos(&out, v_grid[ytot - 1][0]), v_pos(&out, v_grid[ytot - 1][xtot - 1]),
+        v_pos(&out, v_grid[ytot - 2][0]), v_pos(&out, v_grid[ytot - 2][xtot - 1]),
+        None, None, true,
+    );
+
+    let x_step = 1.0 / (xtot - 1) as f64;
+    let y_step = 1.0 / (ytot - 1) as f64;
+    for y in 1..(ytot - 1) {
+        let tri_t = quad_verts_to_tri(
+            v_pos(&out, v_grid[y][0]), v_pos(&out, v_grid[y][xtot - 1]),
+            v_pos(&out, v_grid[y + 1][0]), v_pos(&out, v_grid[y + 1][xtot - 1]),
+            Some(v_pos(&out, v_grid[y - 1][0])), Some(v_pos(&out, v_grid[y - 1][xtot - 1])),
+            false,
+        );
+        let yf = y_step * y as f64;
+        for x in 1..(xtot - 1) {
+            let xf = x_step * x as f64;
+            let co = if !use_interp_simple {
+                let co_a = transform_point_by_tri(v_pos(&out, v_grid[0][x]), tri_t, tri_a);
+                let co_b = transform_point_by_tri(v_pos(&out, v_grid[ytot - 1][x]), tri_t, tri_b);
+                co_a + (co_b - co_a) * yf
+            } else {
+                let w = barycentric_weights_v2_quad([xf, 0.0], [0.0, yf], [xf, 1.0], [1.0, yf], [xf, yf]);
+                v_pos(&out, v_grid[0][x]) * w[0]
+                    + v_pos(&out, v_grid[y][0]) * w[1]
+                    + v_pos(&out, v_grid[ytot - 1][x]) * w[2]
+                    + v_pos(&out, v_grid[y][xtot - 1]) * w[3]
+            };
+            let vid = out.vertices.len() as u32;
+            out.vertices.push(co.to_array());
+            v_grid[y][x] = vid;
+        }
+    }
+
+    let mut added = 0usize;
+    for x in 0..(xtot - 1) {
+        for y in 0..(ytot - 1) {
+            let mut fv = if use_flip {
+                vec![v_grid[y][x], v_grid[y + 1][x], v_grid[y + 1][x + 1], v_grid[y][x + 1]]
+            } else {
+                vec![v_grid[y][x + 1], v_grid[y + 1][x + 1], v_grid[y + 1][x], v_grid[y][x]]
+            };
+            fv.dedup();
+            if fv.first() == fv.last() { fv.pop(); }
+            if fv.len() < 3 { continue; }
+            out.faces.push(Face { vertices: fv, material_index: 0, smooth: false });
+            added += 1;
+        }
+    }
+    // Grid fill adds faces and edges, never deleting untouched wire edges.
+    let mut old_edges: BTreeSet<_> = out.edges.iter().map(|&[a,b]| canon_edge(a,b)).collect();
+    for edge in derive_edges_from_faces(&out.faces) {
+        if old_edges.insert(edge) {
+            out.edges.push(edge);
+        }
+    }
+    out.recompute_normals();
+    Ok((out, added))
+}
+
 /// Real `mesh.fill_grid`: builds a bilinear Coons quad grid across a closed even-length boundary loop.
 pub fn fill_grid_loop(mesh: &Mesh, sel: &MeshSelection, span_opt: Option<usize>) -> Result<(Mesh, usize), String> {
+    fill_grid_loop_with_offset(mesh, sel, span_opt, 0)
+}
+
+/// Grid fill with explicit corner anchor `offset` (matching `bmesh.ops.grid_fill(span, offset)`).
+pub fn fill_grid_loop_with_offset(
+    mesh: &Mesh,
+    sel: &MeshSelection,
+    span_opt: Option<usize>,
+    offset: usize,
+) -> Result<(Mesh, usize), String> {
     // Gather boundary or selected edges
     let adj = build_edge_to_faces(mesh);
     let edge_list: Vec<[u32; 2]> = if !sel.edges.is_empty() {
@@ -1049,23 +1520,35 @@ pub fn fill_grid_loop(mesh: &Mesh, sel: &MeshSelection, span_opt: Option<usize>)
         nbrs.entry(*a).or_default().push(*b);
         nbrs.entry(*b).or_default().push(*a);
     }
+    if nbrs.values().any(|ns| ns.len() != 2) {
+        return Err("Grid fill requires a single closed simple loop (every vertex degree 2)".into());
+    }
     let start = edge_list[0][0];
     let mut loop_v = vec![start];
     let mut prev = u32::MAX;
     let mut cur = start;
+    let mut closed = false;
     loop {
         let Some(ns) = nbrs.get(&cur) else { break };
         let Some(&nxt) = ns.iter().find(|&&v| v != prev) else { break };
-        if nxt == start { break; }
+        if nxt == start {
+            closed = true;
+            break;
+        }
         if loop_v.len() > edge_list.len() + 1 { return Err("Non-simple boundary loop".into()); }
         loop_v.push(nxt);
         prev = cur;
         cur = nxt;
     }
+    if !closed || loop_v.len() != edge_list.len() {
+        return Err("Grid fill requires a single closed boundary loop".into());
+    }
     let total = loop_v.len();
     if total < 4 || total % 2 != 0 {
         return Err(format!("Grid fill requires an even closed loop (got {total} verts)"));
     }
+    let rot = offset % total;
+    loop_v.rotate_left(rot);
     let half = total / 2;
     let nx = span_opt.unwrap_or(half / 2).clamp(1, half - 1);
     let ny = half - nx;
@@ -1112,7 +1595,13 @@ pub fn fill_grid_loop(mesh: &Mesh, sel: &MeshSelection, span_opt: Option<usize>)
             added += 1;
         }
     }
-    out.edges = derive_edges_from_faces(&out.faces);
+    // Grid fill adds faces and edges, never deleting untouched wire edges.
+    let mut old_edges: BTreeSet<_> = out.edges.iter().map(|&[a,b]| canon_edge(a,b)).collect();
+    for edge in derive_edges_from_faces(&out.faces) {
+        if old_edges.insert(edge) {
+            out.edges.push(edge);
+        }
+    }
     out.recompute_normals();
     Ok((out, added))
 }
@@ -1205,58 +1694,205 @@ pub fn dissolve_edges_selected(mesh: &Mesh, sel: &MeshSelection) -> (Mesh, MeshS
     (out, nsel, dissolved)
 }
 
-/// Real `mesh.dissolve_verts`: merges all incident faces around each selected vertex.
+/// Real `mesh.dissolve_verts`: merges all incident faces around each selected vertex
+/// into one outer boundary polygon without leaving pinched seams or duplicate vertices.
 pub fn dissolve_verts_selected(mesh: &Mesh, sel: &MeshSelection) -> (Mesh, MeshSelection, usize) {
     let mut bm = BMesh::from_mesh(mesh);
     let mut dissolved = 0usize;
     for &vi in &sel.verts {
-        let mut inc: Vec<usize> = bm
+        let inc: Vec<usize> = bm
             .faces
             .iter()
             .enumerate()
             .filter(|(_, f)| f.alive && f.verts.contains(&vi))
             .map(|(i, _)| i)
             .collect();
-        if inc.len() < 2 {
-            if let Some(&only) = inc.first() {
-                let mut f = bm.faces[only].verts.clone();
-                f.retain(|&x| x != vi);
-                if f.len() >= 3 {
-                    bm.faces[only].verts = f;
-                    bm.verts[vi as usize].alive = false;
-                    dissolved += 1;
-                }
-            }
+        if inc.is_empty() {
             continue;
         }
-        let mut merged_any = false;
-        let anchor = inc.remove(0);
-        let mut progress = true;
-        while !inc.is_empty() && progress {
-            progress = false;
-            let mut next_rem = Vec::new();
-            for other in inc {
-                if bm.dissolve_face_pair(anchor, other) {
-                    progress = true;
-                    merged_any = true;
-                } else {
-                    next_rem.push(other);
-                }
-            }
-            inc = next_rem;
-        }
-        if merged_any && bm.faces[anchor].alive {
-            bm.faces[anchor].verts.retain(|&x| x != vi);
-            if bm.faces[anchor].verts.len() >= 3 {
+        if inc.len() == 1 {
+            let only = inc[0];
+            let mut f = bm.faces[only].verts.clone();
+            f.retain(|&x| x != vi);
+            if f.len() >= 3 {
+                bm.faces[only].verts = f;
                 bm.verts[vi as usize].alive = false;
                 dissolved += 1;
             }
+            continue;
+        }
+        // Collect directed boundary edges of all incident faces not touching `vi`.
+        let mut next_map: BTreeMap<u32, u32> = BTreeMap::new();
+        let mut ok = true;
+        for &fi in &inc {
+            let fv = &bm.faces[fi].verts;
+            let n = fv.len();
+            for k in 0..n {
+                let a = fv[k];
+                let b = fv[(k + 1) % n];
+                if a == vi || b == vi {
+                    continue;
+                }
+                if next_map.insert(a, b).is_some() {
+                    ok = false;
+                    break;
+                }
+            }
+            if !ok {
+                break;
+            }
+        }
+        if !ok || next_map.len() < 3 {
+            continue;
+        }
+        // If `vi` lies on a mesh boundary, also connect the two open ends directly.
+        let targets: BTreeSet<u32> = next_map.values().copied().collect();
+        let starts: Vec<u32> = next_map.keys().copied().filter(|k| !targets.contains(k)).collect();
+        let ends: Vec<u32> = targets.iter().copied().filter(|t| !next_map.contains_key(t)).collect();
+        if starts.len() == 1 && ends.len() == 1 {
+            next_map.insert(ends[0], starts[0]);
+        } else if !starts.is_empty() || !ends.is_empty() {
+            continue;
+        }
+        let start = *next_map.keys().next().unwrap();
+        let mut ring = Vec::with_capacity(next_map.len());
+        let mut cur = start;
+        let mut closed = false;
+        for _ in 0..=next_map.len() {
+            ring.push(cur);
+            let Some(&nxt) = next_map.get(&cur) else { break };
+            if nxt == start {
+                closed = true;
+                break;
+            }
+            cur = nxt;
+        }
+        if closed && ring.len() == next_map.len() && ring.len() >= 3 {
+            let mat = bm.faces[inc[0]].material_index;
+            let sm = bm.faces[inc[0]].smooth;
+            for &fi in &inc {
+                bm.faces[fi].alive = false;
+            }
+            bm.add_face(ring, mat, sm);
+            bm.verts[vi as usize].alive = false;
+            dissolved += 1;
         }
     }
     let out = bm.to_mesh();
     let mut nsel = MeshSelection { mode: sel.mode, ..Default::default() };
     nsel.prune_to_mesh(&out);
     (out, nsel, dissolved)
+}
+
+/// Real `bmesh.ops.bisect_plane` (`bmo_bisect_plane.cc:28-96`), using `modal_w2::knife_plane`
+/// for exact attribute/UV-preserving face splits plus `clear_outer`/`clear_inner` filtering.
+pub fn bisect_plane(
+    mesh: &Mesh,
+    plane_co: [f64; 3],
+    plane_no: [f64; 3],
+    dist: f64,
+    clear_outer: bool,
+    clear_inner: bool,
+    use_snap_center: bool,
+) -> Result<(Mesh, usize), String> {
+    if plane_co.iter().chain(&plane_no).any(|x| !x.is_finite()) || !dist.is_finite() || dist < 0.0 {
+        return Err("invalid bisect_plane parameters".into());
+    }
+    let n = Vec3::from_array(plane_no).try_normalize().ok_or("Zero normal given")?;
+    let p0 = Vec3::from_array(plane_co);
+    let eps = dist.max(1e-7);
+    let (mut cut_mesh, cut_verts) = match crate::modal_w2::knife_plane(mesh, plane_co, plane_no, eps) {
+        Ok(preview) => (preview.mesh, preview.inserted_vertices),
+        Err(e) if e == "knife plane did not intersect geometry" => (mesh.clone(), Vec::new()),
+        Err(e) => return Err(e),
+    };
+    if use_snap_center {
+        for co in &mut cut_mesh.vertices {
+            let p = Vec3::from_array(*co);
+            let d = (p - p0).dot(n);
+            if d.abs() <= eps {
+                *co = (p - n * d).to_array();
+            }
+        }
+    }
+    if clear_outer || clear_inner {
+        let keep_verts: Vec<u32> = (0..cut_mesh.vertices.len() as u32)
+            .filter(|&vi| {
+                let d = (Vec3::from_array(cut_mesh.vertices[vi as usize]) - p0).dot(n);
+                let drop_out = clear_outer && d > eps;
+                let drop_in = clear_inner && d < -eps;
+                !(drop_out || drop_in)
+            })
+            .collect();
+        let keep_set: BTreeSet<u32> = keep_verts.iter().copied().collect();
+        let keep_faces: Vec<u32> = (0..cut_mesh.faces.len() as u32)
+            .filter(|&fi| cut_mesh.faces[fi as usize].vertices.iter().all(|v| keep_set.contains(v)))
+            .collect();
+        let keep_edges: Vec<[u32; 2]> = cut_mesh
+            .edges
+            .iter()
+            .copied()
+            .filter(|&[a, b]| keep_set.contains(&a) && keep_set.contains(&b))
+            .collect();
+        let (filtered, _, _) = build_submesh_with_attrs(&cut_mesh, &cut_mesh.name, &keep_verts, &keep_edges, &keep_faces);
+        cut_mesh = filtered;
+    }
+    cut_mesh.recompute_normals();
+    Ok((cut_mesh, cut_verts.len()))
+}
+
+/// Real `bmesh.ops.symmetrize` (`bmo_symmetrize.cc:20-102`):
+/// bisects along `direction` (`"-X"|"-Y"|"-Z"|"X"|"Y"|"Z"`), mirrors the kept half,
+/// reverses duplicated face winding, and welds vertices on the symmetry plane.
+pub fn symmetrize(mesh: &Mesh, direction: &str, dist: f64) -> Result<(Mesh, usize), String> {
+    let plane_no = match direction {
+        "-X" => [1.0, 0.0, 0.0],
+        "-Y" => [0.0, 1.0, 0.0],
+        "-Z" => [0.0, 0.0, 1.0],
+        "X" => [-1.0, 0.0, 0.0],
+        "Y" => [0.0, -1.0, 0.0],
+        "Z" => [0.0, 0.0, -1.0],
+        _ => return Err(format!("invalid symmetrize direction '{direction}'")),
+    };
+    let axis = match direction {
+        "-X" | "X" => 0,
+        "-Y" | "Y" => 1,
+        _ => 2,
+    };
+    let eps = dist.max(1e-6);
+    let (half, _) = bisect_plane(mesh, [0.0, 0.0, 0.0], plane_no, eps, true, false, true)?;
+    let mut out = half.clone();
+    let mut v_map: Vec<u32> = Vec::with_capacity(half.vertices.len());
+    for v in &half.vertices {
+        if v[axis].abs() <= eps {
+            v_map.push(v_map.len() as u32);
+        } else {
+            let mut m = *v;
+            m[axis] = -m[axis];
+            let id = out.vertices.len() as u32;
+            out.vertices.push(m);
+            v_map.push(id);
+        }
+    }
+    let mut welded = 0usize;
+    for (i, v) in half.vertices.iter().enumerate() {
+        if v[axis].abs() <= eps {
+            v_map[i] = i as u32;
+            welded += 1;
+        }
+    }
+    for f in &half.faces {
+        let mut verts: Vec<u32> = f.vertices.iter().map(|&vi| v_map[vi as usize]).collect();
+        verts.reverse();
+        out.faces.push(Face {
+            vertices: verts,
+            material_index: f.material_index,
+            smooth: f.smooth,
+        });
+    }
+    out.edges = derive_edges_from_faces(&out.faces);
+    out.recompute_normals();
+    Ok((out, welded))
 }
 
 /// Real `mesh.delete_edgeloop`: dissolves selected edge loop without creating holes.
@@ -1765,6 +2401,73 @@ mod tests {
     use super::*;
     use aether_geometry::{CustomAttribute, UvLayer};
 
+    #[test]
+    fn grid_fill_rails_preserves_untouched_wire_edges() {
+        let vertices = vec![
+            [0.0, 0.0, 0.0],
+            [2.0, 0.0, 0.0],
+            [0.0, 1.0, 0.0],
+            [1.0, 1.0, 0.0],
+            [2.0, 1.0, 0.0],
+            [8.0, 8.0, 0.0],
+            [9.0, 9.0, 0.0],
+        ];
+        let mut mesh = Mesh::new("grid_fill_rails", vertices, vec![]);
+        mesh.edges = vec![[0, 1], [2, 3], [3, 4], [0, 2], [1, 4], [5, 6]];
+        let original_edges = mesh.edges.clone();
+
+        let (out, added) = grid_fill_rails(
+            &mesh,
+            &[[0, 1]],
+            &[[2, 3], [3, 4]],
+            None,
+            0,
+            true,
+        )
+        .unwrap();
+
+        assert_eq!(added, 2);
+        let mut faces: Vec<_> = out.faces.iter().map(|f| f.vertices.clone()).collect();
+        for face in &mut faces {
+            face.sort_unstable();
+        }
+        faces.sort();
+        assert_eq!(faces, vec![vec![0, 1, 2, 3], vec![1, 3, 4]]);
+
+        assert_eq!(
+            &out.edges[..original_edges.len()],
+            original_edges.as_slice()
+        );
+        let mut edges = out.edges.clone();
+        edges.sort_unstable();
+        assert_eq!(
+            edges,
+            vec![[0, 1], [0, 2], [1, 3], [1, 4], [2, 3], [3, 4], [5, 6]]
+        );
+    }
+
+    #[test]
+    fn fill_grid_loop_preserves_detached_wire_edge() {
+        let vertices = vec![
+            [0.0, 0.0, 0.0],
+            [1.0, 0.0, 0.0],
+            [1.0, 1.0, 0.0],
+            [0.0, 1.0, 0.0],
+            [4.0, 4.0, 0.0],
+            [5.0, 5.0, 0.0],
+        ];
+        let mut mesh = Mesh::new("fill_grid_loop", vertices, vec![]);
+        mesh.edges = vec![[0, 1], [1, 2], [2, 3], [3, 0], [4, 5]];
+
+        let mut sel = MeshSelection::default();
+        sel.select_by_indices(&mesh, &[], &[0, 1, 2, 3], &[], false);
+        let (out, _) = fill_grid_loop(&mesh, &sel, Some(1)).unwrap();
+
+        assert_eq!(out.faces.len(), 1);
+        assert_eq!(out.edges, mesh.edges);
+        assert!(out.edges.contains(&[4, 5]));
+    }
+
     fn cube_with_uv_and_attr() -> Mesh {
         let mut m = Mesh::create_box("Cube", [2.0, 2.0, 2.0]);
         m.uv_layers.push(UvLayer {
@@ -1878,5 +2581,55 @@ mod tests {
         let (prop, touched) = translate_selected_proportional(&cube, &psel, [0.0, 0.0, 1.0], 2.5, "LINEAR");
         assert!(touched > 1);
         assert!((prop.vertices[4][2] - 2.0).abs() < 1e-9);
+    }
+
+    #[test]
+    fn extrude_discrete_open_dissolve_interior_bisect_and_symmetrize() {
+        // Open quad extrude_faces_individual matches Blender extrude_discrete_faces (8v, 5f).
+        let q = Mesh::new("Q", vec![
+            [0.0, 0.0, 0.0], [2.0, 0.0, 0.0], [2.0, 1.0, 0.0], [0.0, 1.0, 0.0],
+        ], vec![Face { vertices: vec![0, 1, 2, 3], material_index: 1, smooth: true }]);
+        let (ext, _, _) = extrude_faces_individual(&q, &MeshSelection::default(), 1.0);
+        assert_eq!(ext.vertices.len(), 8);
+        assert_eq!(ext.faces.len(), 5);
+        assert!(ext.faces.iter().all(|f| f.material_index == 1 && f.smooth));
+
+        // Open chain must be rejected by fill_grid_loop.
+        let mut open = Mesh::new("Open", vec![
+            [0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [2.0, 0.0, 0.0],
+            [2.0, 1.0, 0.0], [2.0, 2.0, 0.0], [1.0, 2.0, 0.0], [0.0, 2.0, 0.0],
+        ], vec![]);
+        open.edges = (0..6u32).map(|i| canon_edge(i, i + 1)).collect();
+        assert!(fill_grid_loop(&open, &MeshSelection::default(), Some(2)).is_err());
+
+        // Dissolve center vertex of 2x2 grid -> 8 verts, 1 8-gon face.
+        let gv = vec![
+            [-1.0, -1.0, 0.0], [0.0, -1.0, 0.0], [1.0, -1.0, 0.0],
+            [-1.0,  0.0, 0.0], [0.0,  0.0, 0.0], [1.0,  0.0, 0.0],
+            [-1.0,  1.0, 0.0], [0.0,  1.0, 0.0], [1.0,  1.0, 0.0],
+        ];
+        let g = Mesh::new("Grid", gv, vec![
+            Face { vertices: vec![0, 1, 4, 3], material_index: 0, smooth: false },
+            Face { vertices: vec![1, 2, 5, 4], material_index: 0, smooth: false },
+            Face { vertices: vec![3, 4, 7, 6], material_index: 0, smooth: false },
+            Face { vertices: vec![4, 5, 8, 7], material_index: 0, smooth: false },
+        ]);
+        let mut vsel = MeshSelection::default();
+        vsel.select_by_indices(&g, &[4], &[], &[], false);
+        let (dg, _, cnt) = dissolve_verts_selected(&g, &vsel);
+        assert_eq!(cnt, 1);
+        assert_eq!(dg.vertices.len(), 8);
+        assert_eq!(dg.faces.len(), 1);
+        assert_eq!(dg.faces[0].vertices.len(), 8);
+
+        // Bisect & symmetrize on asymmetric box.
+        let mut asym = Mesh::create_box("Asym", [2.0, 2.0, 2.0]);
+        for v in &mut asym.vertices {
+            if v[0] > 0.0 { v[0] *= 1.7; v[2] += 0.3; }
+        }
+        let (sym, welded) = symmetrize(&asym, "X", 1e-4).unwrap();
+        assert_eq!(welded, 4);
+        assert!(TopologyGraph::from_mesh(&sym).is_watertight_manifold());
+        assert!(sym.signed_volume() > 0.0);
     }
 }

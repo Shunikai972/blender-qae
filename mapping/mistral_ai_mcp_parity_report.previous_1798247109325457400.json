@@ -1,0 +1,94 @@
+{
+  "scope": "native-only AI MCP; no Blender differential claim",
+  "blender_differential": false,
+  "build_command": [
+    "cargo",
+    "build",
+    "--locked",
+    "--offline",
+    "-j1",
+    "--target-dir",
+    "target/mistral_supervisor/build",
+    "-p",
+    "aether_cli",
+    "--bin",
+    "aether"
+  ],
+  "executable": "target\\mistral_supervisor\\build\\debug\\aether.exe",
+  "executable_sha256": "2248555374cefc461d2d409bfb633030df2bc403c74aa9d87c6bc12a1573de34",
+  "build_exit": 0,
+  "build_stdout": "",
+  "build_stderr": "   Compiling aether_geometry v0.1.0 (REPO_ROOT\\crates\\aether_geometry)\n   Compiling aether_rigging v0.1.0 (REPO_ROOT\\crates\\aether_rigging)\n   Compiling libdeflate_nrp v0.4.0\n   Compiling openexr_nrp v0.4.0\n   Compiling tinyexr_nrp v0.5.0\n   Compiling aether_dna v0.1.0 (REPO_ROOT\\crates\\aether_dna)\n   Compiling aether_bmesh v0.1.0 (REPO_ROOT\\crates\\aether_bmesh)\n   Compiling aether_physics v0.1.0 (REPO_ROOT\\crates\\aether_physics)\n   Compiling aether_volumes v0.1.0 (REPO_ROOT\\crates\\aether_volumes)\n   Compiling aether_materials v0.1.0 (REPO_ROOT\\crates\\aether_materials)\n   Compiling murmur3 v0.6.1\n   Compiling aether_io v0.1.0 (REPO_ROOT\\crates\\aether_io)\n   Compiling aether_modifiers v0.1.0 (REPO_ROOT\\crates\\aether_modifiers)\n   Compiling aether_render v0.1.0 (REPO_ROOT\\crates\\aether_render)\n   Compiling aether_semantics v0.1.0 (REPO_ROOT\\crates\\aether_semantics)\n   Compiling aether_scene v0.1.0 (REPO_ROOT\\crates\\aether_scene)\n   Compiling aether_cinematics v0.1.0 (REPO_ROOT\\crates\\aether_cinematics)\n   Compiling aether_nodes v0.1.0 (REPO_ROOT\\crates\\aether_nodes)\n   Compiling aether_compositor v0.1.0 (REPO_ROOT\\crates\\aether_compositor)\n   Compiling aether_sculpt v0.1.0 (REPO_ROOT\\crates\\aether_sculpt)\n   Compiling aether_python v0.1.0 (REPO_ROOT\\crates\\aether_python)\n   Compiling aether_animation v0.1.0 (REPO_ROOT\\crates\\aether_animation)\n   Compiling aether_audio v0.1.0 (REPO_ROOT\\crates\\aether_audio)\n   Compiling aether_sequencer v0.1.0 (REPO_ROOT\\crates\\aether_sequencer)\n   Compiling aether_rna v0.1.0 (REPO_ROOT\\crates\\aether_rna)\n   Compiling aether_mcp v0.1.0 (REPO_ROOT\\crates\\aether_mcp)\n   Compiling aether_ui v0.1.0 (REPO_ROOT\\crates\\aether_ui)\n   Compiling aether_cli v0.1.0 (REPO_ROOT\\crates\\aether_cli)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 7m 43s\n",
+  "transports": {
+    "stdio": {
+      "evidence": [
+        {
+          "method": "initialize",
+          "raw": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "result": {
+              "capabilities": {
+                "resources": {
+                  "listChanged": false
+                },
+                "tools": {
+                  "listChanged": false
+                }
+              },
+              "instructions": "AETHER AI-Native 3D Engine MCP server. Use capabilities.search or operator.search to discover capabilities progressively. Arbitrary script execution is disabled by default.",
+              "protocolVersion": "2025-11-25",
+              "serverInfo": {
+                "name": "aether-mcp",
+                "version": "0.1.0"
+              }
+            }
+          }
+        }
+      ],
+      "errors": [
+        "Traceback (most recent call last):\n  File \"REPO_ROOT\\tests\\differential\\verify_mistral_ai_mcp.py\", line 105, in exercise\n    ok(\"mesh.create\", name=\"Outer\", size=4, location=[0, 0, 0])\nTypeError: exercise.<locals>.ok() got multiple values for argument 'name'\n"
+      ]
+    },
+    "http": {
+      "evidence": [
+        {
+          "method": "initialize",
+          "raw": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "result": {
+              "capabilities": {
+                "resources": {
+                  "listChanged": false
+                },
+                "tools": {
+                  "listChanged": false
+                }
+              },
+              "instructions": "AETHER AI-Native 3D Engine MCP server. Use capabilities.search or operator.search to discover capabilities progressively. Arbitrary script execution is disabled by default.",
+              "protocolVersion": "2025-11-25",
+              "serverInfo": {
+                "name": "aether-mcp",
+                "version": "0.1.0"
+              }
+            }
+          }
+        }
+      ],
+      "errors": [
+        "Traceback (most recent call last):\n  File \"REPO_ROOT\\tests\\differential\\verify_mistral_ai_mcp.py\", line 105, in exercise\n    ok(\"mesh.create\", name=\"Outer\", size=4, location=[0, 0, 0])\nTypeError: exercise.<locals>.ok() got multiple values for argument 'name'\n"
+      ]
+    }
+  },
+  "errors": [
+    {
+      "transport": "stdio",
+      "error": "Traceback (most recent call last):\n  File \"REPO_ROOT\\tests\\differential\\verify_mistral_ai_mcp.py\", line 105, in exercise\n    ok(\"mesh.create\", name=\"Outer\", size=4, location=[0, 0, 0])\nTypeError: exercise.<locals>.ok() got multiple values for argument 'name'\n"
+    },
+    {
+      "transport": "http",
+      "error": "Traceback (most recent call last):\n  File \"REPO_ROOT\\tests\\differential\\verify_mistral_ai_mcp.py\", line 105, in exercise\n    ok(\"mesh.create\", name=\"Outer\", size=4, location=[0, 0, 0])\nTypeError: exercise.<locals>.ok() got multiple values for argument 'name'\n"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "wave": "271_a",
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "passed": 18,
+  "failed": 0,
+  "cases": {
+    "blur_flat_sep": {
+      "pass": true,
+      "max_abs_error": 2.5386047375342002e-08,
+      "tolerance": 3e-06
+    },
+    "blur_flat_2d": {
+      "pass": true,
+      "max_abs_error": 2.973785395710138e-08,
+      "tolerance": 3e-06
+    },
+    "blur_tent_sep": {
+      "pass": true,
+      "max_abs_error": 2.8610229518832853e-08,
+      "tolerance": 3e-06
+    },
+    "blur_tent_2d": {
+      "pass": true,
+      "max_abs_error": 2.8610229518832853e-08,
+      "tolerance": 3e-06
+    },
+    "blur_quad_2d": {
+      "pass": true,
+      "max_abs_error": 2.853927616452978e-08,
+      "tolerance": 3e-06
+    },
+    "blur_cubic_sep": {
+      "pass": true,
+      "max_abs_error": 2.9733276396548547e-08,
+      "tolerance": 3e-06
+    },
+    "blur_gauss": {
+      "pass": true,
+      "max_abs_error": 2.945327759462657e-08,
+      "tolerance": 3e-06
+    },
+    "blur_fast_gauss_small": {
+      "pass": true,
+      "max_abs_error": 2.945327759462657e-08,
+      "tolerance": 3e-06
+    },
+    "blur_fast_gauss_deriche": {
+      "pass": true,
+      "max_abs_error": 2.9505920373651406e-08,
+      "tolerance": 3e-06
+    },
+    "blur_fast_gauss_van_vliet": {
+      "pass": true,
+      "max_abs_error": 2.9671478274373442e-08,
+      "tolerance": 3e-06
+    },
+    "convolve_float_norm": {
+      "pass": true,
+      "max_abs_error": 7.905426024912288e-08,
+      "tolerance": 3e-06
+    },
+    "convolve_float_unnorm": {
+      "pass": true,
+      "max_abs_error": 4.861022948610128e-07,
+      "tolerance": 3e-06
+    },
+    "convolve_color_norm": {
+      "pass": true,
+      "max_abs_error": 6.447631833994549e-08,
+      "tolerance": 3e-06
+    },
+    "bilateral_blur": {
+      "pass": true,
+      "max_abs_error": 2.8474426261304586e-08,
+      "tolerance": 3e-06
+    },
+    "mask_to_sdf": {
+      "pass": true,
+      "max_abs_error": 3.8169860827608204e-08,
+      "tolerance": 3e-06
+    },
+    "z_combine_no_alpha": {
+      "pass": true,
+      "max_abs_error": 2.384185793236071e-08,
+      "tolerance": 3e-06
+    },
+    "z_combine_use_alpha": {
+      "pass": true,
+      "max_abs_error": 2.384185793236071e-08,
+      "tolerance": 3e-06
+    },
+    "z_combine_depth": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 3e-06
+    }
+  }
+}

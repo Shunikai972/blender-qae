@@ -1,0 +1,279 @@
+{
+  "wave": "278_func",
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "node_count": 37,
+  "passed": 46,
+  "failed": 0,
+  "nodes": [
+    "FunctionNodeAlignEulerToVector",
+    "FunctionNodeAxesToRotation",
+    "FunctionNodeBitMath",
+    "FunctionNodeCombineColor",
+    "FunctionNodeCombineMatrix",
+    "FunctionNodeCombineTransform",
+    "FunctionNodeFindInString",
+    "FunctionNodeFloatToInt",
+    "FunctionNodeFormatString",
+    "FunctionNodeInputBool",
+    "FunctionNodeInputColor",
+    "FunctionNodeInputInt",
+    "FunctionNodeInputIntVector",
+    "FunctionNodeInputMenu",
+    "FunctionNodeInputRotation",
+    "FunctionNodeInputSpecialCharacters",
+    "FunctionNodeInputString",
+    "FunctionNodeInputVector",
+    "FunctionNodeInvertRotation",
+    "FunctionNodeMatchString",
+    "FunctionNodeMatrixSVD",
+    "FunctionNodeReplaceString",
+    "FunctionNodeReverseString",
+    "FunctionNodeRotateRotation",
+    "FunctionNodeRotationToAxisAngle",
+    "FunctionNodeRotationToEuler",
+    "FunctionNodeRotationToQuaternion",
+    "FunctionNodeSeparateColor",
+    "FunctionNodeSeparateMatrix",
+    "FunctionNodeSeparateTransform",
+    "FunctionNodeSetStringCase",
+    "FunctionNodeSliceString",
+    "FunctionNodeSplitString",
+    "FunctionNodeStringLength",
+    "FunctionNodeStringToValue",
+    "FunctionNodeTrimString",
+    "FunctionNodeValueToString"
+  ],
+  "cases": {
+    "align_euler_to_vector": {
+      "pass": true,
+      "max_abs_error": 1.9233868783774533e-07,
+      "tolerance": 1e-05
+    },
+    "axes_to_rotation": {
+      "pass": true,
+      "max_abs_error": 5.960464477539063e-08,
+      "tolerance": 1e-05
+    },
+    "bit_math": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "combine_color": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "combine_matrix": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "combine_transform": {
+      "pass": true,
+      "max_abs_error": 2.384185791015625e-07,
+      "tolerance": 1e-05
+    },
+    "find_in_string": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "float_to_int": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "format_string": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "input_bool": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "input_color": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "input_int": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "input_int_vec3": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "input_int_vec2": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "input_menu": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "input_rotation": {
+      "pass": true,
+      "max_abs_error": 5.960464477539063e-08,
+      "tolerance": 1e-05
+    },
+    "input_special_characters": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "input_string": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "input_vector3": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "invert_rotation": {
+      "pass": true,
+      "max_abs_error": 1.4901161193847656e-08,
+      "tolerance": 1e-05
+    },
+    "match_string": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "svd_u": {
+      "pass": true,
+      "max_abs_error": 4.997195679479205e-08,
+      "tolerance": 1e-05
+    },
+    "svd_s": {
+      "pass": true,
+      "max_abs_error": 9.5367431640625e-07,
+      "tolerance": 1e-05
+    },
+    "svd_v": {
+      "pass": true,
+      "max_abs_error": 4.997195679479205e-08,
+      "tolerance": 1e-05
+    },
+    "svd_sing_u": {
+      "pass": true,
+      "max_abs_error": 5.278587762447273e-07,
+      "tolerance": 1e-05
+    },
+    "svd_sing_s": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "svd_sing_v": {
+      "pass": true,
+      "max_abs_error": 5.278587762447273e-07,
+      "tolerance": 1e-05
+    },
+    "replace_string": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "reverse_string": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "rotate_rotation": {
+      "pass": true,
+      "max_abs_error": 5.960464477539063e-08,
+      "tolerance": 1e-05
+    },
+    "rot_to_axis_angle_axis": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "rot_to_axis_angle_angle": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "rot_to_euler": {
+      "pass": true,
+      "max_abs_error": 7.50196442744766e-08,
+      "tolerance": 1e-05
+    },
+    "rot_to_quat": {
+      "pass": true,
+      "max_abs_error": 1.4901161193847656e-08,
+      "tolerance": 1e-05
+    },
+    "separate_color": {
+      "pass": true,
+      "max_abs_error": 5.960464477539063e-08,
+      "tolerance": 1e-05
+    },
+    "separate_matrix": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "separate_transform_t": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "separate_transform_r": {
+      "pass": true,
+      "max_abs_error": 2.9802322387695312e-08,
+      "tolerance": 1e-05
+    },
+    "separate_transform_s": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "set_string_case": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "slice_string": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "split_string": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "string_length": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "string_to_value": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "trim_string": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "value_to_string": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    }
+  }
+}

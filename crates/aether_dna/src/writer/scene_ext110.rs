@@ -163,7 +163,7 @@ pub(super) fn emit_geometry_node_tree(
     spec: &BlendGeoNodeTreeSpec<'_>,
     nt_ptr: u64,
     alloc: &mut impl FnMut() -> u64,
-) {
+) -> Result<(), AetherError> {
     let idx = |n: &str| schema.struct_by_name[n] as i32;
     let off = |ty: &str, n: &str| schema.field_path_offset(ty, n).unwrap_or_else(|| panic!("Missing SDNA {ty}.{n}"));
     let blank = |n: &str| vec![0u8; schema.structs[idx(n) as usize].size];
@@ -186,7 +186,7 @@ pub(super) fn emit_geometry_node_tree(
     let iface_arr = alloc();
 
     let mut nt = blank("bNodeTree");
-    write_id_name(&mut nt, off("ID", "name"), "NT", spec.name);
+    IdNameField::from_schema(schema).write(&mut nt, b"NT", spec.name)?;
     write_i32_at(&mut nt, off("ID", "us"), 1);
     put_cstr(&mut nt, off("bNodeTree", "idname"), 64, "GeometryNodeTree");
     write_i32_at(&mut nt, off("bNodeTree", "type"), 3); // NTREE_GEOMETRY
@@ -204,10 +204,14 @@ pub(super) fn emit_geometry_node_tree(
     write_large_bhead8(out, "NT", idx("bNodeTree"), nt_ptr, &nt, 1);
 
     // Emit NodeTreeInterface strings AFTER the NT ID block so they live inside NT's DATA map!
-    let s_empty = emit_cstr_block(out, "", alloc);
+    // Blender frees each interface string independently, so empty strings still need distinct allocations.
+    let s_desc_in = emit_cstr_block(out, "", alloc);
+    let s_default_attr_in = emit_cstr_block(out, "", alloc);
     let s_geo_name_in = emit_cstr_block(out, "Geometry", alloc);
     let s_geo_type_in = emit_cstr_block(out, "NodeSocketGeometry", alloc);
     let s_geo_id_in = emit_cstr_block(out, "Socket_0", alloc);
+    let s_desc_out = emit_cstr_block(out, "", alloc);
+    let s_default_attr_out = emit_cstr_block(out, "", alloc);
     let s_geo_name_out = emit_cstr_block(out, "Geometry", alloc);
     let s_geo_type_out = emit_cstr_block(out, "NodeSocketGeometry", alloc);
     let s_geo_id_out = emit_cstr_block(out, "Socket_1", alloc);
@@ -218,15 +222,15 @@ pub(super) fn emit_geometry_node_tree(
     arr_bytes.extend_from_slice(&iface_out.to_le_bytes());
     write_large_bhead8(out, "DATA", 0, iface_arr, &arr_bytes, 1);
 
-    for (ptr, nm, st, idp, flag) in [
-        (iface_in, s_geo_name_in, s_geo_type_in, s_geo_id_in, 1i32),   // INPUT
-        (iface_out, s_geo_name_out, s_geo_type_out, s_geo_id_out, 2i32), // OUTPUT
+    for (ptr, nm, desc, default_attr, st, idp, flag) in [
+        (iface_in, s_geo_name_in, s_desc_in, s_default_attr_in, s_geo_type_in, s_geo_id_in, 1i32), // INPUT
+        (iface_out, s_geo_name_out, s_desc_out, s_default_attr_out, s_geo_type_out, s_geo_id_out, 2i32), // OUTPUT
     ] {
         let mut isock = blank("bNodeTreeInterfaceSocket");
         isock[off("bNodeTreeInterfaceItem", "item_type")] = 1; // NodeTreeInterfaceItemType::Socket
         write_u64_at(&mut isock, off("bNodeTreeInterfaceSocket", "name"), nm);
-        write_u64_at(&mut isock, off("bNodeTreeInterfaceSocket", "description"), s_empty);
-        write_u64_at(&mut isock, off("bNodeTreeInterfaceSocket", "default_attribute_name"), s_empty);
+        write_u64_at(&mut isock, off("bNodeTreeInterfaceSocket", "description"), desc);
+        write_u64_at(&mut isock, off("bNodeTreeInterfaceSocket", "default_attribute_name"), default_attr);
         write_u64_at(&mut isock, off("bNodeTreeInterfaceSocket", "socket_type"), st);
         write_u64_at(&mut isock, off("bNodeTreeInterfaceSocket", "identifier"), idp);
         write_i32_at(&mut isock, off("bNodeTreeInterfaceSocket", "flag"), flag);
@@ -329,6 +333,7 @@ pub(super) fn emit_geometry_node_tree(
     write_u64_at(&mut l2, off("bNodeLink", "tosock"), s_out_geo);
     write_i32_at(&mut l2, off("bNodeLink", "flag"), 1);
     write_large_bhead8(out, "DATA", idx("bNodeLink"), lk2, &l2, 1);
+    Ok(())
 }
 
 /// Emit a standalone `"GP"` `GreasePencil` v3 ID datablock (`OB_GREASE_PENCIL = 30`) with one
@@ -359,7 +364,7 @@ pub(super) fn emit_grease_pencil(
     let offs_ptr = alloc();
 
     let mut gp = blank("GreasePencil");
-    write_id_name(&mut gp, off("ID", "name"), "GP", spec.name);
+    IdNameField::from_schema(schema).write(&mut gp, b"GP", spec.name)?;
     write_i32_at(&mut gp, off("ID", "us"), 1);
     write_u64_at(&mut gp, off("GreasePencil", "drawing_array"), d_arr_ptr);
     write_i32_at(&mut gp, off("GreasePencil", "drawing_array_size"), 1);

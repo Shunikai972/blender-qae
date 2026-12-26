@@ -1,0 +1,53 @@
+{
+  "reference": "Blender 5.2.2 d13f752e3b9c + bundled Alembic SDK",
+  "cases": [
+    {
+      "id": "inherit",
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 4.470348358154297e-08,
+      "tol": 2e-07
+    },
+    {
+      "id": "rotations",
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 5.960464477539063e-08,
+      "tol": 1e-05
+    },
+    {
+      "id": "acyclic_SDK_times",
+      "status": "EXACT_MATCH",
+      "sdk": "\nTime Samplings: \n0 Uniform Sampling. Start time: 0 Time per cycle: 1\nMax Num Samples: 1\n1 Acyclic Sampling.\n0, 0.125, 0.5, 1.25\nMax Num Samples: 4\n\n\u001b[1;32mTimed\u001b[0m   \u001b[0m\n",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "acyclic_Blender_samples",
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 0.0,
+      "blender": [
+        0.0,
+        1.0,
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "id": "cyclic_SDK_times",
+      "status": "EXACT_MATCH",
+      "sdk": "\nTime Samplings: \n0 Uniform Sampling. Start time: 0 Time per cycle: 1\nMax Num Samples: 1\n1 Cyclic Sampling. Time per cycle:0.5\nStart cycle times: 0, 0.125\nMax Num Samples: 4\n\n\u001b[1;32mTimed\u001b[0m   \u001b[0m\n",
+      "max_abs_error": 0.0
+    },
+    {
+      "id": "cyclic_Blender_samples",
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 0.0,
+      "blender": [
+        0.0,
+        1.0,
+        2.0,
+        3.0
+      ]
+    }
+  ],
+  "passed": 6,
+  "failed": 0
+}

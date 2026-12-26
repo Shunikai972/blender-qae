@@ -1,0 +1,89 @@
+{
+  "wave": 207,
+  "blender_version": "5.2.2 LTS",
+  "passed": 5,
+  "total": 5,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "tex_noise",
+      "pass": true,
+      "max_error": 1.8e-05,
+      "tolerance": 0.0005,
+      "aether": [
+        0.432605,
+        0.432605,
+        0.432605
+      ],
+      "blender": [
+        0.432623,
+        0.432623,
+        0.432623
+      ]
+    },
+    {
+      "name": "tex_wave_distorted",
+      "pass": true,
+      "max_error": 1.5e-05,
+      "tolerance": 0.0005,
+      "aether": [
+        0.529956,
+        0.529956,
+        0.529956
+      ],
+      "blender": [
+        0.529971,
+        0.529971,
+        0.529971
+      ]
+    },
+    {
+      "name": "tex_voronoi_f1",
+      "pass": true,
+      "max_error": 1.5e-05,
+      "tolerance": 0.0005,
+      "aether": [
+        0.739772,
+        0.739772,
+        0.739772
+      ],
+      "blender": [
+        0.739787,
+        0.739787,
+        0.739787
+      ]
+    },
+    {
+      "name": "tex_white_noise",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.966164,
+        0.966164,
+        0.966164
+      ],
+      "blender": [
+        0.966164,
+        0.966164,
+        0.966164
+      ]
+    },
+    {
+      "name": "tex_gabor_2d",
+      "pass": true,
+      "max_error": 2.9e-05,
+      "tolerance": 0.0005,
+      "aether": [
+        0.412631,
+        0.412631,
+        0.412631
+      ],
+      "blender": [
+        0.41266,
+        0.41266,
+        0.41266
+      ]
+    }
+  ]
+}

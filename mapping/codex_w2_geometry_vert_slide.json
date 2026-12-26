@@ -1,0 +1,622 @@
+{
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "duration_seconds": 8.344000000040978,
+  "cases": {
+    "quarter": {
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "native": [
+        [
+          0.5,
+          0.0,
+          0.0
+        ],
+        [
+          2.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "blender": {
+        "ret": [
+          "FINISHED"
+        ],
+        "vertices": [
+          [
+            0.5,
+            0.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "source": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "rails": [
+          [
+            0,
+            1
+          ]
+        ],
+        "factor": 0.25,
+        "even": false,
+        "flipped": false,
+        "clamp": true
+      },
+      "context": "Explicit destination rails, [0,1] clamp, active vertex from only selection or known coincident projected tie first index."
+    },
+    "negative": {
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "native": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          2.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "blender": {
+        "ret": [
+          "FINISHED"
+        ],
+        "vertices": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "source": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "rails": [
+          [
+            0,
+            1
+          ]
+        ],
+        "factor": -0.3,
+        "even": false,
+        "flipped": false,
+        "clamp": true
+      },
+      "context": "Explicit destination rails, [0,1] clamp, active vertex from only selection or known coincident projected tie first index."
+    },
+    "unclamped_negative": {
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 2.384185793236071e-08,
+      "tolerance": 1e-06,
+      "native": [
+        [
+          -0.6,
+          0.0,
+          0.0
+        ],
+        [
+          2.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "blender": {
+        "ret": [
+          "FINISHED"
+        ],
+        "vertices": [
+          [
+            -0.6000000238418579,
+            0.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "source": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "rails": [
+          [
+            0,
+            1
+          ]
+        ],
+        "factor": -0.3,
+        "even": false,
+        "flipped": false,
+        "clamp": false
+      },
+      "context": "Explicit destination rails, [0,1] clamp, active vertex from only selection or known coincident projected tie first index."
+    },
+    "clamped_over": {
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06,
+      "native": [
+        [
+          2.0,
+          0.0,
+          0.0
+        ],
+        [
+          2.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "blender": {
+        "ret": [
+          "FINISHED"
+        ],
+        "vertices": [
+          [
+            2.0,
+            0.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "source": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "rails": [
+          [
+            0,
+            1
+          ]
+        ],
+        "factor": 1.5,
+        "even": false,
+        "flipped": false,
+        "clamp": true
+      },
+      "context": "Explicit destination rails, [0,1] clamp, active vertex from only selection or known coincident projected tie first index."
+    },
+    "even": {
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 1.1920928910669204e-08,
+      "tolerance": 1e-06,
+      "native": [
+        [
+          0.8,
+          0.0,
+          0.0
+        ],
+        [
+          2.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "blender": {
+        "ret": [
+          "FINISHED"
+        ],
+        "vertices": [
+          [
+            0.800000011920929,
+            0.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "source": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "rails": [
+          [
+            0,
+            1
+          ]
+        ],
+        "factor": 0.4,
+        "even": true,
+        "flipped": false,
+        "clamp": true
+      },
+      "context": "Explicit destination rails, [0,1] clamp, active vertex from only selection or known coincident projected tie first index."
+    },
+    "even_flipped": {
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 4.768371586472142e-08,
+      "tolerance": 1e-06,
+      "native": [
+        [
+          1.2,
+          0.0,
+          0.0
+        ],
+        [
+          2.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "blender": {
+        "ret": [
+          "FINISHED"
+        ],
+        "vertices": [
+          [
+            1.2000000476837158,
+            0.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "source": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "rails": [
+          [
+            0,
+            1
+          ]
+        ],
+        "factor": 0.4,
+        "even": true,
+        "flipped": true,
+        "clamp": true
+      },
+      "context": "Explicit destination rails, [0,1] clamp, active vertex from only selection or known coincident projected tie first index."
+    },
+    "multi_even": {
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 1.1920928910669204e-08,
+      "tolerance": 1e-06,
+      "native": [
+        [
+          0.8,
+          0.0,
+          0.0
+        ],
+        [
+          2.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.8,
+          0.0
+        ],
+        [
+          0.0,
+          4.0,
+          0.0
+        ]
+      ],
+      "blender": {
+        "ret": [
+          "FINISHED"
+        ],
+        "vertices": [
+          [
+            0.800000011920929,
+            0.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.800000011920929,
+            0.0
+          ],
+          [
+            0.0,
+            4.0,
+            0.0
+          ]
+        ],
+        "source": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            4.0,
+            0.0
+          ]
+        ],
+        "rails": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "factor": 0.4,
+        "even": true,
+        "flipped": false,
+        "clamp": true
+      },
+      "context": "Explicit destination rails, [0,1] clamp, active vertex from only selection or known coincident projected tie first index."
+    },
+    "multi_flip": {
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 4.768371586472142e-08,
+      "tolerance": 1e-06,
+      "native": [
+        [
+          1.2,
+          0.0,
+          0.0
+        ],
+        [
+          2.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          3.2,
+          0.0
+        ],
+        [
+          0.0,
+          4.0,
+          0.0
+        ]
+      ],
+      "blender": {
+        "ret": [
+          "FINISHED"
+        ],
+        "vertices": [
+          [
+            1.2000000476837158,
+            0.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            3.200000047683716,
+            0.0
+          ],
+          [
+            0.0,
+            4.0,
+            0.0
+          ]
+        ],
+        "source": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            4.0,
+            0.0
+          ]
+        ],
+        "rails": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "factor": 0.4,
+        "even": true,
+        "flipped": true,
+        "clamp": true
+      },
+      "context": "Explicit destination rails, [0,1] clamp, active vertex from only selection or known coincident projected tie first index."
+    },
+    "multi_proportion": {
+      "status": "NUMERICAL_MATCH",
+      "max_abs_error": 2.3841857821338408e-08,
+      "tolerance": 1e-06,
+      "native": [
+        [
+          0.8,
+          0.0,
+          0.0
+        ],
+        [
+          2.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.6,
+          0.0
+        ],
+        [
+          0.0,
+          4.0,
+          0.0
+        ]
+      ],
+      "blender": {
+        "ret": [
+          "FINISHED"
+        ],
+        "vertices": [
+          [
+            0.800000011920929,
+            0.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.600000023841858,
+            0.0
+          ],
+          [
+            0.0,
+            4.0,
+            0.0
+          ]
+        ],
+        "source": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            4.0,
+            0.0
+          ]
+        ],
+        "rails": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "factor": 0.4,
+        "even": false,
+        "flipped": false,
+        "clamp": true
+      },
+      "context": "Explicit destination rails, [0,1] clamp, active vertex from only selection or known coincident projected tie first index."
+    }
+  }
+}

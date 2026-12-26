@@ -1,0 +1,91 @@
+{
+  "tranche": "W273",
+  "features": [
+    "fbx.multilayer",
+    "fbx.blends.inbetween",
+    "fbx.normals.smooth"
+  ],
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "passed": 10,
+  "failed": 0,
+  "cases": {
+    "fbx.multilayer.layer_count": {
+      "pass": true,
+      "count": 3
+    },
+    "fbx.multilayer.meta_mute_weight": {
+      "pass": true,
+      "layers": [
+        {
+          "blend_mode": 0,
+          "id": 201,
+          "mute": false,
+          "name": "BaseLayer",
+          "rotation_accumulation": 0,
+          "scale_accumulation": 0,
+          "solo": false,
+          "weight": 1.0
+        },
+        {
+          "blend_mode": 0,
+          "id": 202,
+          "mute": false,
+          "name": "AddLayer",
+          "rotation_accumulation": 0,
+          "scale_accumulation": 0,
+          "solo": false,
+          "weight": 0.5
+        },
+        {
+          "blend_mode": 1,
+          "id": 203,
+          "mute": true,
+          "name": "MutedLayer",
+          "rotation_accumulation": 0,
+          "scale_accumulation": 0,
+          "solo": false,
+          "weight": 1.0
+        }
+      ]
+    },
+    "fbx.multilayer.t0_matrix": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-09
+    },
+    "fbx.multilayer.t1_matrix": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-09
+    },
+    "fbx.multilayer.blender_loaded": {
+      "pass": true
+    },
+    "fbx.blends.inbetween.full_weights": {
+      "pass": true,
+      "got": [
+        50.0,
+        100.0
+      ]
+    },
+    "fbx.blends.inbetween.piecewise_v1": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06
+    },
+    "fbx.blends.inbetween.blender_loaded": {
+      "pass": true
+    },
+    "fbx.normals.smooth.vs_blender": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0.002
+    },
+    "fbx.normals.smooth.shared_fan_vs_blender": {
+      "pass": true,
+      "max_abs_error": 3.202259540557861e-05,
+      "tolerance": 0.002
+    }
+  }
+}

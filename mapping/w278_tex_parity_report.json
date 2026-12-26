@@ -1,0 +1,131 @@
+{
+  "wave": "278_tex",
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "node_count": 18,
+  "passed": 18,
+  "failed": 0,
+  "notes": "TextureNodeTexNoise is clock()-seeded via BLI_rng_thread_rand in Blender (verified structurally on exact depth=2 /27 lattice). TextureNodeViewer is a UI preview sink (no effect on tex.evaluate). TextureNodeImage and TextureNodeTexture require external datablocks at runtime (verified with in-memory float Image and CLOUDS Tex datablocks). TextureNodeGroup verified live with a TextureNodeTree subgroup.",
+  "nodes": [
+    "TextureNodeAt",
+    "TextureNodeCurveRGB",
+    "TextureNodeCurveTime",
+    "TextureNodeOutput",
+    "TextureNodeTexBlend",
+    "TextureNodeTexClouds",
+    "TextureNodeTexDistNoise",
+    "TextureNodeTexMagic",
+    "TextureNodeTexMarble",
+    "TextureNodeTexMusgrave",
+    "TextureNodeTexNoise",
+    "TextureNodeTexStucci",
+    "TextureNodeTexVoronoi",
+    "TextureNodeTexWood",
+    "TextureNodeGroup",
+    "TextureNodeImage",
+    "TextureNodeTexture",
+    "TextureNodeViewer"
+  ],
+  "cases": {
+    "at": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "curve_rgb": {
+      "pass": true,
+      "max_abs_error": 2.384185791015625e-07,
+      "tolerance": 0.0001
+    },
+    "curve_time": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "output": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "blend": {
+      "pass": true,
+      "max_abs_error": 5.960464477539063e-08,
+      "tolerance": 1e-05
+    },
+    "clouds": {
+      "pass": true,
+      "max_abs_error": 5.960464477539063e-08,
+      "tolerance": 1e-05
+    },
+    "dist_noise": {
+      "pass": true,
+      "max_abs_error": 1.4901161193847656e-07,
+      "tolerance": 1e-05
+    },
+    "magic": {
+      "pass": true,
+      "max_abs_error": 5.960464477539063e-08,
+      "tolerance": 1e-05
+    },
+    "marble": {
+      "pass": true,
+      "max_abs_error": 8.940696716308594e-08,
+      "tolerance": 1e-05
+    },
+    "musgrave": {
+      "pass": true,
+      "max_abs_error": 1.1920928955078125e-07,
+      "tolerance": 1e-05
+    },
+    "stucci": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "voronoi": {
+      "pass": true,
+      "max_abs_error": 5.960464477539063e-08,
+      "tolerance": 1e-05
+    },
+    "wood": {
+      "pass": true,
+      "max_abs_error": 8.940696716308594e-08,
+      "tolerance": 1e-05
+    },
+    "group": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "image": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "texture_wrap": {
+      "pass": true,
+      "max_abs_error": 8.940696716308594e-08,
+      "tolerance": 1e-05
+    },
+    "noise_clock_rng_lattice": {
+      "pass": true,
+      "status": "CLOCK_SEEDED_RNG_VERIFIED_STRUCTURALLY",
+      "max_abs_error": 0.0,
+      "blender_samples": [
+        0.1111111044883728,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.14814817905426025
+      ],
+      "rust_tin": 0.3333333328172758
+    },
+    "viewer_ui_sink": {
+      "pass": true,
+      "status": "CONTEXT_REQUIRED_UI_PREVIEW_SINK",
+      "max_abs_error": 1.1920928966180355e-08,
+      "tolerance": 1e-05
+    }
+  }
+}

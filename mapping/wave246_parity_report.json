@@ -1,0 +1,118 @@
+{
+  "wave": 246,
+  "blender_version": "5.2.2 LTS",
+  "blender_commit": "d13f752e3b9c4f8c261cda552b1021f8bcc0382c",
+  "total": 6,
+  "passed": 6,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "ies_nadir",
+      "aether_gpu": [
+        8.391476,
+        8.391476,
+        8.391476
+      ],
+      "aether_cpu": 8.391476,
+      "blender": [
+        8.39147663116455,
+        8.39147663116455,
+        8.39147663116455
+      ],
+      "max_abs": 6.311645499579299e-07,
+      "cpu_gpu_diff": 0.0,
+      "tolerance": 0.0005,
+      "pass": true
+    },
+    {
+      "name": "ies_mid_h0",
+      "aether_gpu": [
+        6.410302,
+        6.410302,
+        6.410302
+      ],
+      "aether_cpu": 6.4103017,
+      "blender": [
+        6.410301208496094,
+        6.410301208496094,
+        6.410301208496094
+      ],
+      "max_abs": 7.915039059724904e-07,
+      "cpu_gpu_diff": 2.9999999995311555e-07,
+      "tolerance": 0.0005,
+      "pass": true
+    },
+    {
+      "name": "ies_mid_asym",
+      "aether_gpu": [
+        8.404685,
+        8.404685,
+        8.404685
+      ],
+      "aether_cpu": 8.404681,
+      "blender": [
+        8.404681205749512,
+        8.404681205749512,
+        8.404681205749512
+      ],
+      "max_abs": 3.7942504889088013e-06,
+      "cpu_gpu_diff": 4.000000000559112e-06,
+      "tolerance": 0.0005,
+      "pass": true
+    },
+    {
+      "name": "ies_quadrant3",
+      "aether_gpu": [
+        3.623366,
+        3.623366,
+        3.623366
+      ],
+      "aether_cpu": 3.6233668,
+      "blender": [
+        3.6233668327331543,
+        3.6233668327331543,
+        3.6233668327331543
+      ],
+      "max_abs": 8.327331544322192e-07,
+      "cpu_gpu_diff": 8.000000000230045e-07,
+      "tolerance": 0.0005,
+      "pass": true
+    },
+    {
+      "name": "ies_interp_bicubic",
+      "aether_gpu": [
+        3.340389,
+        3.340389,
+        3.340389
+      ],
+      "aether_cpu": 3.3403904,
+      "blender": [
+        3.340390920639038,
+        3.340390920639038,
+        3.340390920639038
+      ],
+      "max_abs": 1.9206390380333005e-06,
+      "cpu_gpu_diff": 1.3999999999292356e-06,
+      "tolerance": 0.0005,
+      "pass": true
+    },
+    {
+      "name": "ies_above_horizon_zero",
+      "aether_gpu": [
+        0,
+        0,
+        0
+      ],
+      "aether_cpu": 0,
+      "blender": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_abs": 0.0,
+      "cpu_gpu_diff": 0,
+      "tolerance": 0.0005,
+      "pass": true
+    }
+  ]
+}

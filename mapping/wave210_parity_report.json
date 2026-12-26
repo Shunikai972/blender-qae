@@ -1,0 +1,169 @@
+{
+  "wave": 210,
+  "blender_version": "5.2.2 LTS",
+  "passed": 10,
+  "total": 10,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "ramp_constant",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.1,
+        0.2,
+        0.8
+      ],
+      "blender": [
+        0.1,
+        0.2,
+        0.8
+      ]
+    },
+    {
+      "name": "ramp_ease",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.7272,
+        0.2784,
+        0.2512
+      ],
+      "blender": [
+        0.7272,
+        0.2784,
+        0.2512
+      ]
+    },
+    {
+      "name": "grad_radial",
+      "pass": true,
+      "max_error": 1e-06,
+      "tolerance": 0.0005,
+      "aether": [
+        0.657314,
+        0.657314,
+        0.657314
+      ],
+      "blender": [
+        0.657315,
+        0.657315,
+        0.657315
+      ]
+    },
+    {
+      "name": "grad_easing",
+      "pass": true,
+      "max_error": 1.2e-05,
+      "tolerance": 0.0005,
+      "aether": [
+        0.179341,
+        0.179341,
+        0.179341
+      ],
+      "blender": [
+        0.179329,
+        0.179329,
+        0.179329
+      ]
+    },
+    {
+      "name": "grad_spherical",
+      "pass": true,
+      "max_error": 1.3e-05,
+      "tolerance": 0.0005,
+      "aether": [
+        0.509079,
+        0.509079,
+        0.509079
+      ],
+      "blender": [
+        0.509092,
+        0.509092,
+        0.509092
+      ]
+    },
+    {
+      "name": "voronoi_f2",
+      "pass": true,
+      "max_error": 4.8e-05,
+      "tolerance": 0.0005,
+      "aether": [
+        0.785906,
+        0.785906,
+        0.785906
+      ],
+      "blender": [
+        0.785954,
+        0.785954,
+        0.785954
+      ]
+    },
+    {
+      "name": "voronoi_dte",
+      "pass": true,
+      "max_error": 6e-06,
+      "tolerance": 0.0005,
+      "aether": [
+        0.033496,
+        0.033496,
+        0.033496
+      ],
+      "blender": [
+        0.03349,
+        0.03349,
+        0.03349
+      ]
+    },
+    {
+      "name": "voronoi_smooth_f1",
+      "pass": true,
+      "max_error": 9e-06,
+      "tolerance": 0.0005,
+      "aether": [
+        0.702882,
+        0.702882,
+        0.702882
+      ],
+      "blender": [
+        0.702891,
+        0.702891,
+        0.702891
+      ]
+    },
+    {
+      "name": "wave_rings_saw",
+      "pass": true,
+      "max_error": 6.4e-05,
+      "tolerance": 0.0005,
+      "aether": [
+        0.455383,
+        0.455383,
+        0.455383
+      ],
+      "blender": [
+        0.455319,
+        0.455319,
+        0.455319
+      ]
+    },
+    {
+      "name": "wave_bands_tri",
+      "pass": true,
+      "max_error": 7.6e-05,
+      "tolerance": 0.0005,
+      "aether": [
+        0.581905,
+        0.581905,
+        0.581905
+      ],
+      "blender": [
+        0.581829,
+        0.581829,
+        0.581829
+      ]
+    }
+  ]
+}

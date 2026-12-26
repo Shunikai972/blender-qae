@@ -107,35 +107,160 @@ pub fn eval_context_node(bl_idname: &str, inputs: &BTreeMap<String, V>) -> Optio
             _ => err("missing Image bytes or name"),
         },
         "GeometryNodeImageTexture" => {
+            fn map_index(i: i64, dim: i64, ext: &str, closest: bool) -> Option<usize> {
+                if closest && ext == "CLIP" {
+                    if i < 0 || i > dim {
+                        return None;
+                    }
+                    return Some(i.min(dim - 1) as usize);
+                }
+                match ext {
+                    "REPEAT" => Some(i.rem_euclid(dim) as usize),
+                    "EXTEND" => Some(i.clamp(0, dim - 1) as usize),
+                    "CLIP" => {
+                        if i < 0 || i >= dim {
+                            None
+                        } else {
+                            Some(i as usize)
+                        }
+                    }
+                    "MIRROR" => {
+                        let period = dim * 2;
+                        let m = i.rem_euclid(period);
+                        let m = if m >= dim { period - m - 1 } else { m };
+                        Some(m as usize)
+                    }
+                    _ => None,
+                }
+            }
+
+            fn axis_coord(x: f32) -> Option<(i64, f32)> {
+                if !x.is_finite() {
+                    return None;
+                }
+                let xf = x as f64;
+                const MARGIN: f64 = 8.0;
+                if xf < i32::MIN as f64 + MARGIN || xf > i32::MAX as f64 - MARGIN {
+                    return None;
+                }
+                let index = x.trunc() as i64 - if x < 0.0 { 1 } else { 0 };
+                let frac = x - index as f32;
+                if !frac.is_finite() || frac < 0.0 || frac > 1.0 {
+                    return None;
+                }
+                Some((index, frac))
+            }
+
+            fn axis_taps(
+                coord: f32,
+                dim: i64,
+                ext: &str,
+                interpolation: &str,
+            ) -> Option<([Option<usize>; 4], [f32; 4], usize)> {
+                let closest = interpolation == "CLOSEST";
+                let cubic = interpolation == "CUBIC" || interpolation == "SMART";
+                let x = if closest {
+                    coord * dim as f32
+                } else {
+                    coord * dim as f32 - 0.5
+                };
+                let (index, t) = axis_coord(x)?;
+                if closest {
+                    let mut taps = [None; 4];
+                    taps[0] = map_index(index, dim, ext, true);
+                    return Some((taps, [1.0, 0.0, 0.0, 0.0], 1));
+                }
+                if !cubic {
+                    let mut taps = [None; 4];
+                    taps[0] = map_index(index, dim, ext, false);
+                    taps[1] = map_index(index + 1, dim, ext, false);
+                    return Some((taps, [1.0 - t, t, 0.0, 0.0], 2));
+                }
+                let weights = [
+                    (((-1.0 / 6.0 * t + 0.5) * t - 0.5) * t + 1.0 / 6.0),
+                    ((0.5 * t - 1.0) * t) * t + 2.0 / 3.0,
+                    ((-0.5 * t + 0.5) * t + 0.5) * t + 1.0 / 6.0,
+                    1.0 / 6.0 * t * t * t,
+                ];
+                let indices = [index - 1, index, index + 1, index + 2];
+                let mut taps = [None; 4];
+                for k in 0..4 {
+                    taps[k] = map_index(indices[k], dim, ext, false);
+                }
+                Some((taps, weights, 4))
+            }
+
             let Some(V::Bytes(rgba)) = inputs.get("Image") else {
                 return err("missing RGBA8 Image bytes");
             };
             let w = get_i(inputs, "Width", 0);
             let h = get_i(inputs, "Height", 0);
-            if w <= 0 || h <= 0 || (w as usize).checked_mul(h as usize).and_then(|n| n.checked_mul(4)) != Some(rgba.len()) {
+            if w <= 0 || h <= 0 {
                 return err("Image dimensions do not match RGBA8 byte length");
             }
-            let uv = get_v3(inputs, "Vector").unwrap_or([0.0, 0.0, 0.0]);
-            let ext = get_str(inputs, "Extension").unwrap_or("REPEAT");
-            let map_c = |t: f64, dim: i64| -> usize {
-                let u = match ext {
-                    "EXTEND" | "CLIP" => t.clamp(0.0, 0.999_999),
-                    _ => t.rem_euclid(1.0),
-                };
-                ((u * dim as f64).floor() as i64).clamp(0, dim - 1) as usize
-            };
-            if ext == "CLIP" && (uv[0] < 0.0 || uv[0] > 1.0 || uv[1] < 0.0 || uv[1] > 1.0) {
-                return Some(V::Color([0.0, 0.0, 0.0, 0.0]));
+            if w > i32::MAX as i64 || h > i32::MAX as i64 {
+                return err("Image dimensions exceed supported range");
             }
-            let tx = map_c(uv[0], w);
-            let ty = map_c(uv[1], h);
-            let off = (ty * w as usize + tx) * 4;
-            Some(V::Color([
-                rgba[off] as f32 / 255.0,
-                rgba[off + 1] as f32 / 255.0,
-                rgba[off + 2] as f32 / 255.0,
-                rgba[off + 3] as f32 / 255.0,
-            ]))
+            if (w as usize).checked_mul(h as usize).and_then(|n| n.checked_mul(4)) != Some(rgba.len()) {
+                return err("Image dimensions do not match RGBA8 byte length");
+            }
+            let interpolation = match inputs.get("Interpolation") {
+                None => "LINEAR",
+                Some(V::Text(s)) => s.as_str(),
+                _ => return err("invalid Image Texture interpolation"),
+            };
+            if !matches!(interpolation, "LINEAR" | "CLOSEST" | "CUBIC" | "SMART") {
+                return err("invalid Image Texture interpolation");
+            }
+            let ext = match inputs.get("Extension") {
+                None => "REPEAT",
+                Some(V::Text(s)) => s.as_str(),
+                _ => return err("invalid Image Texture extension"),
+            };
+            if !matches!(ext, "REPEAT" | "EXTEND" | "CLIP" | "MIRROR") {
+                return err("invalid Image Texture extension");
+            }
+            let uv = match inputs.get("Vector") {
+                None => [0.0, 0.0, 0.0],
+                Some(V::Vec3(uv)) if uv.iter().all(|v| v.is_finite()) => *uv,
+                _ => return err("Image Texture UV must be a finite vector"),
+            };
+            let u = uv[0] as f32;
+            let v = uv[1] as f32;
+            if !u.is_finite() || !v.is_finite() {
+                return err("Image Texture UV must be finite");
+            }
+            let zero = [0.0f32; 4];
+            // Clip is applied to individual taps, not the entire UV: filters
+            // retain partial contributions across the image perimeter.
+            let (xs, wx, nx) = match axis_taps(u, w, ext, interpolation) {
+                Some(value) => value,
+                None => return err("Image Texture UV coordinate out of range"),
+            };
+            let (ys, wy, ny) = match axis_taps(v, h, ext, interpolation) {
+                Some(value) => value,
+                None => return err("Image Texture UV coordinate out of range"),
+            };
+            let mut out = zero;
+            for yi in 0..ny {
+                let Some(ty) = ys[yi] else {
+                    continue;
+                };
+                for xi in 0..nx {
+                    let Some(tx) = xs[xi] else {
+                        continue;
+                    };
+                    let weight = wx[xi] * wy[yi];
+                    let off = (ty * w as usize + tx) * 4;
+                    let Some(pixel) = rgba.get(off..off + 4) else {
+                        return err("Image Texture pixel index out of range");
+                    };
+                    for c in 0..4 {
+                        out[c] += pixel[c] as f32 / 255.0 * weight;
+                    }
+                }
+            }
+            Some(V::Color(out))
         }
         "GeometryNodeInputActiveCamera" => {
             if let Some(loc) = get_v3(inputs, "Location") {
@@ -282,14 +407,43 @@ pub fn eval_context_node(bl_idname: &str, inputs: &BTreeMap<String, V>) -> Optio
             let Some(V::Geometry(orig)) = inputs.get("Geometry") else {
                 return err("missing Geometry context");
             };
+            let n = orig.faces.len();
+            let fs = match inputs.get("Face Set") {
+                None => 1,
+                Some(V::Int(i)) => match i32::try_from(*i) {
+                    Ok(fs) => fs,
+                    Err(_) => return err("invalid Face Set"),
+                },
+                Some(V::Float(f)) => {
+                    let value = *f as f64;
+                    if !value.is_finite()
+                        || value.fract() != 0.0
+                        || value < i32::MIN as f64
+                        || value > i32::MAX as f64
+                    {
+                        return err("invalid Face Set");
+                    }
+                    value as i32
+                }
+                Some(_) => return err("invalid Face Set"),
+            };
+            let sel = match inputs.get("Selection") {
+                None => true,
+                Some(V::Bool(sel)) => *sel,
+                Some(_) => return err("invalid Selection"),
+            };
+            let target_idx = match inputs.get("Index") {
+                None => None,
+                Some(V::Int(i)) => {
+                    let idx = usize::try_from(*i).ok().filter(|idx| *idx < n);
+                    match idx {
+                        Some(idx) => Some(idx),
+                        None => return err("invalid Index"),
+                    }
+                }
+                Some(_) => return err("invalid Index"),
+            };
             let mut m = orig.clone();
-            let fs = get_i(inputs, "Face Set", 1) as i32;
-            let sel = get_b(inputs, "Selection", true);
-            let n = m.faces.len();
-            let target_idx = inputs.get("Index").and_then(|v| match v {
-                V::Int(i) if *i >= 0 && (*i as usize) < n => Some(*i as usize),
-                _ => None,
-            });
             let mut vals = m
                 .custom_attributes
                 .iter()
@@ -317,13 +471,24 @@ pub fn eval_context_node(bl_idname: &str, inputs: &BTreeMap<String, V>) -> Optio
             let Some(V::Geometry(orig)) = inputs.get("Geometry") else {
                 return err("missing Geometry context");
             };
+            let n = orig.vertices.len();
+            let sel = match inputs.get("Selection") {
+                None => true,
+                Some(V::Bool(sel)) => *sel,
+                Some(_) => return err("invalid Selection"),
+            };
+            let target_idx = match inputs.get("Index") {
+                None => None,
+                Some(V::Int(i)) => {
+                    let idx = usize::try_from(*i).ok().filter(|idx| *idx < n);
+                    match idx {
+                        Some(idx) => Some(idx),
+                        None => return err("invalid Index"),
+                    }
+                }
+                Some(_) => return err("invalid Index"),
+            };
             let mut m = orig.clone();
-            let sel = get_b(inputs, "Selection", true);
-            let n = m.vertices.len();
-            let target_idx = inputs.get("Index").and_then(|v| match v {
-                V::Int(i) if *i >= 0 && (*i as usize) < n => Some(*i as usize),
-                _ => None,
-            });
             let mut vals = m
                 .custom_attributes
                 .iter()

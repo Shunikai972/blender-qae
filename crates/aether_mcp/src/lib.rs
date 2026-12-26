@@ -62,6 +62,9 @@ pub mod ops_codex_w2_drop;
 pub mod ops_codex_w2_gp;
 mod ops_codex_w2_track_to;
 mod ops_codex_w2_copy_limits;
+mod ops_codex_w2_persistent_constraints;
+mod ops_codex_w2_png;
+mod ops_codex_w2_image;
 pub mod ops_codex_w2_slots;
 pub mod ops_codex_w2_socket_items;
 pub mod ops_codex_w2_sculpt;
@@ -252,21 +255,36 @@ impl AetherEngine {
             "scene.evaluate_frame" => ops_codex_w2_frame::execute(self, args),
             "sequencer.movie_info" | "sequencer.movie_frame" => ops_codex_w2_timeline::movie_tool(self, name, args),
             "clip.media_info" | "clip.media_frame" => ops_codex_w2_clip::media_tool(self,name,args),
+            "image.file_info" => ops_codex_w2_image::info(self,args),
+            "image.file_pixels" => ops_codex_w2_image::pixels(self,args),
+            "constraint.inspect" => ops_codex_w2_persistent_constraints::inspect(self,args),
+            "constraint.configure" => ops_codex_w2_persistent_constraints::configure(self,args),
             "scene.inspect" => {
                 self.scene.refresh_spatial_semantics_checked(1e-4)?;
+                let mut constraint_frame=aether_scene::frame::FrameRuntime::default();
+                let has_constraints=!self.scene.object_constraints.is_empty();
+                if has_constraints {
+                    constraint_frame.evaluate_demand(&self.scene,&aether_scene::frame::FrameOptions::default(),
+                        &aether_scene::frame::FrameDemand::default(),1)?;
+                }
                 let objs: Vec<Value> = self
                     .scene
                     .objects
                     .values()
                     .map(|o| {
-                        let (eval_w, notes) = self.scene.evaluate_object_world_mesh(o.id)?;
-                        let matrix = self.scene.object_world_matrix(o.id)?;
+                        let (eval_w,notes,matrix)=if has_constraints {
+                            let matrix=constraint_frame.matrix(o.id).ok_or_else(||AetherError::InvalidInput("Missing evaluated constraint matrix".into()))?;
+                            let (local,notes)=o.evaluate_local_mesh();(local.transformed(matrix),notes,matrix)
+                        }else{
+                            let (m,n)=self.scene.evaluate_object_world_mesh(o.id)?;(m,n,self.scene.object_world_matrix(o.id)?)
+                        };
                         let b = eval_w.bounds();
                         Ok(json!({
                             "id": o.id.to_string(),
                             "name": o.name,
                             "location": o.transform.location,
                             "world_location_m": [matrix.m[0][3], matrix.m[1][3], matrix.m[2][3]],
+                            "world_matrix_context": if has_constraints {"canonical_constraint_graph"}else{"raw_parent_world"},
                             "modifiers": o.modifiers.iter().map(|m| &m.name).collect::<Vec<_>>(),
                             "source_counts": { "v": o.source_mesh.vertices.len(), "e": o.source_mesh.edges.len(), "f": o.source_mesh.faces.len() },
                             "evaluated_counts": { "v": eval_w.vertices.len(), "e": eval_w.edges.len(), "f": eval_w.faces.len() },
@@ -952,11 +970,7 @@ impl AetherEngine {
                 let lod = args.get("lod").and_then(|v| v.as_u64()).unwrap_or(2) as u8;
                 let stage = args.get("stage").and_then(|v| v.as_str()).unwrap_or("evaluated");
                 let obj = self.get_obj(&obj_name)?;
-                let (mesh, rep_stage) = if stage.eq_ignore_ascii_case("source") {
-                    (obj.source_mesh.clone(), RepresentationStage::Source)
-                } else {
-                    (obj.evaluate_world_mesh().0, RepresentationStage::Evaluated)
-                };
+                let (mesh, rep_stage) = self.mesh_for_stage(&obj_name, stage)?;
                 let g_ref = format!("aether://mesh/{}/revision/{}", obj.mesh_id.0, self.scene.revision.0);
                 let data = mesh.lod_summary(lod, &g_ref);
                 Ok(serde_json::to_value(ResponseEnvelope::new(
@@ -1010,6 +1024,50 @@ impl AetherEngine {
                 Ok(serde_json::to_value(ResponseEnvelope::new(
                     self.meta(Some(&obj_name), rep, "exact_faces_paginated", Certainty::Exact, 0.0, "rust_native"),
                     json!({ "total": total, "offset": offset, "faces": slice }),
+                )).unwrap())
+            }
+            "geometry.diagnose" => {
+                let obj_name = req_str(args, "object")?;
+                let stage = match args.get("stage") {
+                    None => "source",
+                    Some(value) => value.as_str().ok_or_else(|| AetherError::InvalidInput("stage must be 'source' or 'evaluated'".into()))?,
+                };
+                if stage != "source" && stage != "evaluated" {
+                    return Err(AetherError::InvalidInput("stage must be 'source' or 'evaluated'".into()));
+                }
+                let offset = match args.get("offset") {
+                    None => 0usize,
+                    Some(value) => {
+                        let offset = value.as_u64().ok_or_else(|| AetherError::InvalidInput("offset must be a non-negative integer".into()))?;
+                        usize::try_from(offset).map_err(|_| AetherError::InvalidInput("offset is too large for this platform".into()))?
+                    }
+                };
+                let limit = match args.get("limit") {
+                    None => 64usize,
+                    Some(value) => {
+                        let limit = value.as_u64().ok_or_else(|| AetherError::InvalidInput("limit must be an integer from 1 to 256".into()))?;
+                        if !(1..=256).contains(&limit) {
+                            return Err(AetherError::InvalidInput("limit must be from 1 to 256".into()));
+                        }
+                        usize::try_from(limit).map_err(|_| AetherError::InvalidInput("limit is too large for this platform".into()))?
+                    }
+                };
+                if stage == "evaluated" {
+                    let source = &self.get_obj(&obj_name)?.source_mesh;
+                    if aether_geometry::diagnostics::diagnose(source,0,0).total != 0 {
+                        return Err(AetherError::InvalidInput("Source mesh has diagnosed defects; inspect source before evaluation".into()));
+                    }
+                }
+                let (mesh, rep) = self.mesh_for_stage(&obj_name, stage)?;
+                let report = aether_geometry::diagnostics::diagnose(&mesh, offset, limit);
+                let mut meta = self.meta(Some(&obj_name), rep, "geometry_diagnostics", Certainty::Exact, 0.0, "rust_native");
+                if stage == "source" { meta.coordinate_space = CoordinateSpace::Local; }
+                Ok(serde_json::to_value(ResponseEnvelope::new(
+                    meta,
+                    json!({
+                        "report": report,
+                        "coverage": "read-only diagnostics; not all errors are covered"
+                    }),
                 )).unwrap())
             }
             "geometry.get_topology" => {
@@ -1079,7 +1137,7 @@ impl AetherEngine {
             "geometry.get_evaluated_mesh" => {
                 let obj_name = req_str(args, "object")?;
                 let obj = self.get_obj(&obj_name)?;
-                let (eval_m, notes) = obj.evaluate_world_mesh();
+                let (eval_m, notes) = self.evaluated_mesh_with_notes(&obj_name)?;
                 let b = eval_m.bounds();
                 Ok(serde_json::to_value(ResponseEnvelope::new(
                     self.meta(Some(&obj_name), RepresentationStage::Evaluated, "modifier_stack_eval", Certainty::Exact, 0.0, "rust_native"),
@@ -1455,6 +1513,9 @@ impl AetherEngine {
             "operator.execute" => {
                 let idname = req_str(args, "idname")?;
                 let params = args.get("params").cloned().unwrap_or_else(|| json!({}));
+                if ops_codex_w2_image::supports_operator(&idname) || ops_codex_w2_image::explicit_history(&idname,&params) {
+                    return ops_codex_w2_image::execute(self,&idname,&params);
+                }
                 if ops_codex_w2_sculpt::supports_operator(&idname) {
                     return ops_codex_w2_sculpt::execute(self, &idname, &params);
                 }
@@ -1472,6 +1533,9 @@ impl AetherEngine {
                 }
                 if ops_codex_w2_drop::supports_operator(&idname) || ops_codex_w2_drop::explicit_history(&idname, &params) {
                     return ops_codex_w2_drop::execute(self, &idname, &params);
+                }
+                if ops_codex_w2_persistent_constraints::supports_operator(&idname) {
+                    return ops_codex_w2_persistent_constraints::execute(self,&idname,&params);
                 }
                 if ops_codex_w2_clip::supports_operator(&idname) || ops_codex_w2_clip::explicit_history(&idname, &params) {
                     return ops_codex_w2_clip::execute(self, &idname, &params);
@@ -1514,9 +1578,6 @@ impl AetherEngine {
                 }
                 if route_index::EXTRA.binary_search_by_key(&idname.as_str(), |&(name,_)|name)
                     .is_ok_and(|i|route_index::EXTRA[i].1=="UNSUPPORTED"){
-                    if idname=="object.constraint_add" {
-                        return Err(AetherError::InvalidInput("No headless implementation: object.constraint_add requires a real persistent object constraint datablock/stack; use explicit rig.apply_constraint only for one-shot transform evaluation".into()));
-                    }
                     return Err(AetherError::InvalidInput(format!("No headless implementation: {idname}")));
                 }
                 if ops_wave85::supports_operator(&idname) {
@@ -1603,20 +1664,8 @@ impl AetherEngine {
                     "object.modifier_apply" => self.call_tool("modifier.apply", &params),
                     "object.transform_apply" => self.call_tool("mesh.apply_transform", &params),
                     "object.join" => self.call_tool("mesh.join", &params),
-                    "object.duplicate" => {
-                        let src_n = params.get("object").and_then(|v| v.as_str()).unwrap_or("Cube");
-                        let dst_n = params.get("new_name").and_then(|v| v.as_str()).map(String::from).unwrap_or_else(|| format!("{src_n}.001"));
-                        let src = self.get_obj(src_n)?.clone();
-                        let id = self.scene.add_object(&dst_n, src.source_mesh, src.transform);
-                        Ok(json!({ "object_id": id.to_string(), "name": dst_n, "backend": "rust_native" }))
-                    }
-                    "object.delete" => {
-                        let o_n = params.get("object").and_then(|v| v.as_str()).unwrap_or("");
-                        let id = self.get_obj(o_n)?.id;
-                        self.scene.objects.remove(&id);
-                        self.scene.bump_revision(format!("delete '{o_n}'"));
-                        Ok(json!({ "deleted": o_n, "backend": "rust_native" }))
-                    }
+                    "object.duplicate" => ops_codex_w2_persistent_constraints::duplicate(self,&params),
+                    "object.delete" => ops_codex_w2_persistent_constraints::delete(self,&params),
                     "object.location_clear" => {
                         let o_n = params.get("object").and_then(|v| v.as_str()).unwrap_or("Cube");
                         self.scene.set_location(o_n, [0.0, 0.0, 0.0])?;
@@ -1782,17 +1831,15 @@ impl AetherEngine {
                     "object.parent_set" => {
                         let child = params.get("object").and_then(|v| v.as_str()).unwrap_or("");
                         let par = params.get("parent").and_then(|v| v.as_str()).unwrap_or("");
+                        let cid = self.get_obj(child)?.id;
                         let pid = self.get_obj(par)?.id;
-                        let obj = self.scene.find_by_name_mut(child).ok_or_else(|| AetherError::NotFound(child.into()))?;
-                        obj.parent = Some(pid);
-                        self.scene.bump_revision(format!("parent_set '{child}' -> '{par}'"));
+                        self.scene.set_parent(cid, Some(pid))?;
                         Ok(json!({ "object": child, "parent": par, "backend": "rust_native" }))
                     }
                     "object.parent_clear" => {
                         let child = params.get("object").and_then(|v| v.as_str()).unwrap_or("");
-                        let obj = self.scene.find_by_name_mut(child).ok_or_else(|| AetherError::NotFound(child.into()))?;
-                        obj.parent = None;
-                        self.scene.bump_revision(format!("parent_clear '{child}'"));
+                        let cid = self.get_obj(child)?.id;
+                        self.scene.set_parent(cid, None)?;
                         Ok(json!({ "object": child, "parent": null, "backend": "rust_native" }))
                     }
                     "object.modifier_remove" => {
@@ -1897,7 +1944,6 @@ impl AetherEngine {
                     }
                     "mesh.boolean" => self.call_tool("modifier.boolean", &params),
                     "mesh.shrinkwrap" => self.call_tool("modifier.shrinkwrap", &params),
-                    "object.constraint_add" => Err(AetherError::InvalidInput("No headless implementation: object.constraint_add requires a real persistent object constraint datablock/stack; use explicit rig.apply_constraint only for one-shot transform evaluation".into())),
                     "object.multires_subdivide" => {
                         let o_n = params.get("object").and_then(|v| v.as_str()).unwrap_or("Cube");
                         self.call_tool("modifier.add", &json!({ "object": o_n, "type": "SUBSURF", "levels": 1 }))?;
@@ -2052,7 +2098,14 @@ impl AetherEngine {
                         Ok(json!({ "object": o_n, "backend": "rust_native" }))
                     }
                     "object.duplicate_move" => {
-                        let dup = self.call_tool("operator.execute", &json!({ "idname": "object.duplicate", "params": params }))?;
+                        let source=params.get("object").and_then(Value::as_str).unwrap_or("Cube");
+                        let source_id=self.get_obj(source)?.id;
+                        if self.scene.has_effective_object_constraints_in_ancestry(source_id)?{
+                            return Err(AetherError::InvalidInput("Constrained duplicate_move requires explicit evaluated transform context".into()));
+                        }
+                        let mut dup_params=json!({"object":source});
+                        for key in ["new_name","linked"]{if let Some(v)=params.get(key){dup_params[key]=v.clone();}}
+                        let dup = self.call_tool("operator.execute", &json!({ "idname": "object.duplicate", "params": dup_params }))?;
                         if let (Some(n), Some(off)) = (dup.get("name").and_then(|v| v.as_str()), opt_vec3(&params, "value")) {
                             if let Some(obj) = self.scene.find_by_name_mut(n) {
                                 obj.transform.location[0] += off[0];
@@ -3297,7 +3350,7 @@ impl AetherEngine {
                         tree.add_node(&nid, &nid, kind);
                         Ok(json!({ "tree": tname, "node_id": nid, "node_count": tree.nodes.len(), "op": idname, "backend": "rust_native" }))
                     }
-                    "sequencer.connect" | "sequencer.disconnect" | "sequencer.duplicate_move" | "sequencer.duplicate_move_linked" | "sequencer.enable_proxies" | "sequencer.export_subtitles" | "sequencer.mask_strip_add" | "sequencer.meta_make" | "sequencer.meta_separate" | "sequencer.meta_toggle" | "sequencer.movie_strip_add" | "sequencer.movieclip_strip_add" | "sequencer.mute" => {
+                    "sequencer.connect" | "sequencer.disconnect" | "sequencer.enable_proxies" | "sequencer.export_subtitles" | "sequencer.mask_strip_add" | "sequencer.meta_make" | "sequencer.meta_separate" | "sequencer.meta_toggle" | "sequencer.movieclip_strip_add" | "sequencer.mute" => {
                         if idname.ends_with("_strip_add") {
                             let nm = params.get("name").and_then(|v| v.as_str()).unwrap_or("SeqStrip");
                             self.sequencer.add_strip(aether_sequencer::Strip { name: nm.into(), kind: aether_sequencer::StripKind::Scene, channel: 1, frame_start: 1, frame_duration: 24, opacity: 1.0, source_ref: nm.into(), muted: false, locked: false });
@@ -3486,12 +3539,26 @@ impl AetherEngine {
             .ok_or_else(|| AetherError::NotFound(format!("Object '{name}'")))
     }
 
+    fn evaluated_mesh_with_notes(&self, name: &str) -> Result<(Mesh, Vec<String>), AetherError> {
+        let obj = self.get_obj(name)?;
+        let has_constraints = !self.scene.object_constraints.is_empty();
+        if has_constraints {
+            let mut constraint_frame = aether_scene::frame::FrameRuntime::default();
+            constraint_frame.evaluate_demand(&self.scene, &aether_scene::frame::FrameOptions::default(),
+                &aether_scene::frame::FrameDemand::default(), 1)?;
+            let matrix = constraint_frame.matrix(obj.id).ok_or_else(|| AetherError::InvalidInput("Missing evaluated constraint matrix".into()))?;
+            let (local, notes) = obj.evaluate_local_mesh();
+            Ok((local.transformed(matrix), notes))
+        } else {
+            self.scene.evaluate_object_world_mesh(obj.id)
+        }
+    }
     fn mesh_for_stage(&self, name: &str, stage: &str) -> Result<(Mesh, RepresentationStage), AetherError> {
         let obj = self.get_obj(name)?;
         if stage.eq_ignore_ascii_case("source") {
             Ok((obj.source_mesh.clone(), RepresentationStage::Source))
         } else {
-            Ok((obj.evaluate_world_mesh().0, RepresentationStage::Evaluated))
+            Ok((self.evaluated_mesh_with_notes(name)?.0, RepresentationStage::Evaluated))
         }
     }
 
@@ -3777,6 +3844,12 @@ fn build_tool_specs() -> Vec<ToolSpec> {
         t("clip.media_frame", "CLIP", "rust_native", "Read raw source RGB24 BOTTOM_UP bytes from explicit native AVI clip 1-based source frame, no color management/audio.", json!({"type":"object","required":["clip_frame"],"properties":{"clip_frame":{"type":"integer","minimum":1}}})),
         t("sequencer.movie_info", "SEQUENCER", "rust_native", "Inspect bounded native AVI MovieStrips and actual selected/deinterlace flags.", json!({"type":"object","properties":{}})),
         t("sequencer.movie_frame", "SEQUENCER", "rust_native", "Read raw source RGB24 BOTTOM_UP bytes of a native MovieStrip at a timeline frame. Deinterlace flag honored, no color management/composite/audio.", json!({"type":"object","required":["strip","timeline_frame"],"properties":{"strip":{"type":"string"},"timeline_frame":{"type":"integer"}}})),
+        t("constraint.inspect","RIGGING","rust_native","Inspect canonical persistent object COPY_LOCATION stack, stable IDs, raw transform and evaluated world matrix.",json!({"type":"object","required":["object"],"properties":{"object":{"type":"string"}}})),
+        t("constraint.configure","RIGGING","rust_native","Atomically configure existing canonical persistent WORLD COPY_LOCATION constraint; stable constraint ID string or exact name, actual target and flags, native scene undo.",json!({
+            "type":"object","required":["object"],"properties":{"object":{"type":"string"},"constraint":{"type":"string"},"constraint_id":{"type":"string"},
+            "name":{"type":"string"},"target_object":{"type":["string","null"]},"influence":{"type":"number"},"mute":{"type":"boolean"},
+            "axes":{"type":"array","minItems":3,"maxItems":3,"items":{"type":"boolean"}},"invert":{"type":"array","minItems":3,"maxItems":3,"items":{"type":"boolean"}},
+            "use_offset":{"type":"boolean"}}})),
         t("scene.evaluate_frame", "SCENE", "rust_native", "Evaluate a request-local frame graph from explicit native transform, constraint and instance options; source scene unchanged.", json!({"type":"object","required":["frame"],"properties":{"frame":{"type":"number"},"workers":{"type":"integer","minimum":1,"maximum":4},"options":{"type":"object","properties":{"parent_inverse":{"type":"object"},"tracks":{"type":"object"},"copy_location":{"type":"object"},"collections":{"type":"object"},"root_instancers":{"type":"array","items":{"type":"integer"}}}}}})),
         t("scene.inspect", "SCENE", "rust_native", "Inspect scene objects, modifiers, evaluated bounds, and mathematically inferred semantic relations.", json!({"type":"object","properties":{}})),
         t("scene.snapshot", "SCENE", "rust_native", "Save a named in-memory scene snapshot for diff/restore.", json!({"type":"object","required":["label"],"properties":{"label":{"type":"string"}}})),
@@ -3826,6 +3899,7 @@ fn build_tool_specs() -> Vec<ToolSpec> {
         t("geometry.get_vertices", "GEOMETRY", "rust_native", "Paginated exact vertex positions.", json!({"type":"object","required":["object"],"properties":{"object":{"type":"string"},"stage":{"type":"string"},"offset":{"type":"integer"},"limit":{"type":"integer"}}})),
         t("geometry.get_edges", "GEOMETRY", "rust_native", "Paginated exact edge index pairs.", json!({"type":"object","required":["object"],"properties":{"object":{"type":"string"},"stage":{"type":"string"},"offset":{"type":"integer"},"limit":{"type":"integer"}}})),
         t("geometry.get_faces", "GEOMETRY", "rust_native", "Paginated exact polygon faces and normals.", json!({"type":"object","required":["object"],"properties":{"object":{"type":"string"},"stage":{"type":"string"},"offset":{"type":"integer"},"limit":{"type":"integer"}}})),
+        t("geometry.diagnose", "GEOMETRY", "rust_native", "Read-only mesh diagnostics with bounded offset/limit; not exhaustive error coverage.", json!({"type":"object","required":["object"],"properties":{"object":{"type":"string"},"stage":{"type":"string","enum":["source","evaluated"],"default":"source"},"offset":{"type":"integer","minimum":0},"limit":{"type":"integer","minimum":1,"maximum":256,"default":64}}})),
         t("geometry.get_topology", "GEOMETRY", "rust_native", "Topology analysis (components, boundary, non-manifold, Euler, genus, valence).", json!({"type":"object","required":["object"],"properties":{"object":{"type":"string"},"stage":{"type":"string"}}})),
         t("geometry.get_bounds", "GEOMETRY", "rust_native", "World AABB, dimensions, surface area, and exact signed volume (when watertight).", json!({"type":"object","required":["object"],"properties":{"object":{"type":"string"},"stage":{"type":"string"}}})),
         t("geometry.get_curvature", "GEOMETRY", "rust_native", "Discrete angle-defect vertex curvature summary.", json!({"type":"object","required":["object"],"properties":{"object":{"type":"string"}}})),
@@ -3864,6 +3938,8 @@ fn build_tool_specs() -> Vec<ToolSpec> {
         t("capabilities.search", "DISCOVERY", "rust_native", "Search implemented MCP tools dynamically to conserve context budget.", json!({"type":"object","properties":{"query":{"type":"string"},"limit":{"type":"integer"}}})),
         t("capabilities.describe", "DISCOVERY", "rust_native", "Get full JSON Schema for a specific tool.", json!({"type":"object","required":["name"],"properties":{"name":{"type":"string"}}})),
         t("operator.search", "DISCOVERY", "rust_native", "Search the indexed catalog of Blender 5.2.2 LTS operators (mapping/operators.json).", json!({"type":"object","properties":{"query":{"type":"string"},"limit":{"type":"integer"}}})),
+        t("image.file_info", "DISCOVERY", "rust_native", "Read session PNG file identities, sizes and active image.", json!({"type":"object","additionalProperties":false})),
+        t("image.file_pixels", "DISCOVERY", "rust_native", "Read bottom-up RGBA pixels for a loaded PNG (max 65536 pixels).", json!({"type":"object","properties":{"name":{"type":"string"}},"additionalProperties":false})),
         t("operator.describe", "DISCOVERY", "rust_native", "Describe an indexed Blender operator and report Rust port status.", json!({"type":"object","required":["idname"],"properties":{"idname":{"type":"string"}}})),
         t("operator.execute", "DISCOVERY", "rust_native", "Execute a supported Blender-compatible operator ID in Rust native backend.", json!({"type":"object","required":["idname"],"properties":{"idname":{"type":"string"},"params":{"type":"object"}}})),
         t("blender.inspect_blend", "BRIDGE", "rust_native_default_bridge_opt_in", "Inspect .blend natively via pure-Rust aether_dna by default; pass use_blender_bridge=true to invoke Blender 5.2.2 LTS.", json!({"type":"object","required":["path"],"properties":{"path":{"type":"string"},"use_blender_bridge":{"type":"boolean"}}})),
@@ -3876,6 +3952,31 @@ fn build_tool_specs() -> Vec<ToolSpec> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn mistral_diagnostics_localizes_and_rechecks_defects() {
+        let mut engine=AetherEngine::new(".");
+        engine.call_tool("mesh.create",&json!({"name":"DiagnosticCube","size":2.0,"location":[5.0,0.0,0.0]})).unwrap();
+        let original=engine.scene.find_by_name("DiagnosticCube").unwrap().source_mesh.clone();
+        let before=engine.call_tool("geometry.diagnose",&json!({"object":"DiagnosticCube"})).unwrap();
+        assert_eq!(before["data"]["report"]["total"],0);
+        let source=&mut engine.scene.find_by_name_mut("DiagnosticCube").unwrap().source_mesh;
+        source.faces[0].vertices=vec![0,0,999];
+        source.faces[0].material_index=5;
+        let revision=engine.scene.revision;
+        let bad=engine.call_tool("geometry.diagnose",&json!({"object":"DiagnosticCube","stage":"source","limit":1})).unwrap();
+        assert_eq!(bad["data"]["report"]["total"],3);
+        assert_eq!(bad["data"]["report"]["issues"][0]["code"],"invalid_face_index");
+        assert_eq!(bad["data"]["report"]["issues"][0]["index"],0);
+        assert_eq!(bad["data"]["report"]["issues"][0]["related_indices"][0],999);
+        assert_eq!(engine.scene.revision,revision);
+        assert!(engine.call_tool("geometry.diagnose",&json!({"object":"DiagnosticCube","stage":"evaluated"})).is_err());
+        assert!(engine.call_tool("geometry.diagnose",&json!({"object":"DiagnosticCube","limit":257})).is_err());
+        assert!(engine.call_tool("geometry.diagnose",&json!({"object":"DiagnosticCube","stage":"unknown"})).is_err());
+        engine.scene.find_by_name_mut("DiagnosticCube").unwrap().source_mesh=original;
+        let after=engine.call_tool("geometry.diagnose",&json!({"object":"DiagnosticCube","stage":"evaluated"})).unwrap();
+        assert_eq!(after["data"]["report"]["total"],0);
+    }
 
     #[test]
     fn mcp_lifecycle_and_autonomous_correction_loop() {

@@ -7,3 +7,4 @@ license.workspace = true
 [dependencies]
 serde.workspace = true
 aether_materials.workspace = true
+aether_io.workspace = true

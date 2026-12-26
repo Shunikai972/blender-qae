@@ -22,6 +22,19 @@ fn describe_matches_route_inventory_and_denies_script_execution() {
         let extra = &audit["route_classification"][id];
         assert_eq!(desc["routed"], !missing, "{id}");
         assert_eq!(desc["rust_native_available"], !missing && extra.is_null(), "{id}");
+        // A registered handler still has to reject an incomplete invocation.
+        if matches!(id, "image.open_images" | "image.reload" | "image.replace" | "sequencer.movie_strip_add") {
+            assert_eq!(desc["status"], "IMPLEMENTED", "{id}");
+            let before = serde_json::to_value(&engine.scene).unwrap();
+            let err = engine.call_tool("operator.execute", &args).unwrap_err();
+            let expected = match id {
+                "image.open_images" => "Explicit sequence and UDIM detection false required for bounded standalone PNG batch",
+                "sequencer.movie_strip_add" => "Explicit sound:false required for supported silent AVI subset",
+                _ => "No actual active file image",
+            };
+            assert_eq!(err.to_string(), format!("InvalidInput: {expected}"), "{id}");
+            assert_eq!(before, serde_json::to_value(&engine.scene).unwrap(), "{id}");
+        }
         if extra == "UNSUPPORTED" {
             let before=(engine.scene.revision.0,engine.scene.objects.len(),engine.scene.memory.modification_log.len());
             let err=engine.call_tool("operator.execute", &args).unwrap_err();

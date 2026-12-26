@@ -1,0 +1,1226 @@
+{
+  "status": "PARTIAL_VALIDATED_DELIVERY",
+  "scope_complete": false,
+  "updated_utc": "2026-12-26T00:09:34.279238+00:00",
+  "reference_blender": "5.2.2 LTS",
+  "reference_commit": "d13f752e3b9c4f8c261cda552b1021f8bcc0382c",
+  "agents": {
+    "count": 4,
+    "model": "gpt-6.2-astra",
+    "reasoning": "ultra"
+  },
+  "unit_total": {
+    "passed": 241,
+    "failed": 0,
+    "rust_warnings": 0,
+    "scope": "latest tested suites per crate, BMesh deduplicated; no whole-workspace test under parallel Gemini"
+  },
+  "blocks": {
+    "A": {
+      "unit_pass": 94,
+      "unit_fail": 0,
+      "rust_warnings": 0,
+      "advanced_assertions": 44,
+      "advanced_prior": 40,
+      "advanced_repeat_not_additive": true,
+      "mesh_baseline_error_m": 0.5,
+      "mesh_final_error_m": 0.0,
+      "mesh_tolerance_m": 0.0,
+      "id_count": 8,
+      "id_utf8_bytes": 255,
+      "id_types": 6,
+      "io": {
+        "tiff_max_abs": 7.433049820093629e-08,
+        "tiff_tol": 1.2e-07,
+        "png_max_abs": 2.9754573138696117e-08,
+        "png_tol": 1.2e-07,
+        "version": "5.2.2 LTS",
+        "scene_roundtrip": "PASS",
+        "scene_max_abs": 0,
+        "scene_tol": 0,
+        "png16_adam7": "PASS",
+        "tiff_raw_deflate": "PASS",
+        "hdr_metadata_unit": "PASS"
+      },
+      "status": "PARTIAL_VALIDATED",
+      "unresolved": [
+        "scene110 driver SUM + Geometry Nodes: native save warnings and process exit 3221225477, cause not established",
+        "UI restoration and exhaustive standalone .blend parity not verified",
+        "All FBX/USDC/Alembic/OpenVDB/EXR/codecs variants not exhaustively validated"
+      ],
+      "historical_not_new": [
+        "archives 21/21",
+        "JPEG 2/2",
+        "advanced FBX/USDC prior tests"
+      ],
+      "modified": [
+        {
+          "path": "crates/aether_dna/src/lib.rs",
+          "bytes": 49403,
+          "sha256": "fdeb5024781639ed956dd941ee10b9d23a290cebb36a37f0c1fd9cdb5e5e6d91"
+        },
+        {
+          "path": "crates/aether_dna/src/codex_deform.rs",
+          "bytes": 1897,
+          "sha256": "80816736c16c6b1dae9c7629a7204f26dbfa171dd17ea42b1e2c175bb24f3fce"
+        },
+        {
+          "path": "crates/aether_dna/src/writer/scene_full.rs",
+          "bytes": 36830,
+          "sha256": "0ac5078da0a4530b0b4b60d4a07a88113efb84ca24336d287654688b4fa4de7a"
+        },
+        {
+          "path": "crates/aether_dna/src/writer/scene_rig_anim.rs",
+          "bytes": 17932,
+          "sha256": "2bb9765a59b3a089cbddba15146f278aa2442c12971283d7d2ea629dad69db96"
+        },
+        {
+          "path": "crates/aether_dna/src/writer/scene_ext110.rs",
+          "bytes": 23732,
+          "sha256": "1b2af6f32a6c205952d36281df6892471fb5f06a3ce49ec924a20966b36d675a"
+        },
+        {
+          "path": "crates/aether_dna/src/writer/scene_ext101.rs",
+          "bytes": 15181,
+          "sha256": "9b91aad0ca92eb4229088a854a9950615f5298b7e0d9619059c3c1b8bf9f7f49"
+        },
+        {
+          "path": "tests/differential/verify_codex_io_dna.py",
+          "bytes": 3356,
+          "sha256": "7b8dfc3bd7bd174dfd9d12fa99987045483019542f9450a676d4e2ab422ab8bb"
+        },
+        {
+          "path": "docs/VALIDATION_CODEX_IO_DNA.md",
+          "bytes": 4634,
+          "sha256": "08b6afbb76501f4461e4b811fb86feaeb796fc5a04d971263105589bea4902b3"
+        }
+      ],
+      "created": [
+        {
+          "path": "crates/aether_dna/examples/codex_full_ids.rs",
+          "bytes": 3090,
+          "sha256": "938c3e718a7164c04d2aded616a3c08c8fb4ab51298ba86864bf327956c3b25a"
+        },
+        {
+          "path": "tests/differential/verify_codex_full_ids.py",
+          "bytes": 2684,
+          "sha256": "331a73b94a8a538b9064169e15d5e0b3139cd09218e93e960444eff453eb189c"
+        },
+        {
+          "path": "tests/differential/verify_codex_full_advanced.py",
+          "bytes": 5504,
+          "sha256": "2ac2f1b830eea7238cd12d5c23c235115e1c9f1c13f38e6d31891f2a57181b93"
+        },
+        {
+          "path": "docs/VALIDATION_CODEX_FULL_IDS.md",
+          "bytes": 6488,
+          "sha256": "5e03b2f0ad72885ce04ae8b4f5d6ebeaf57dfb7ceeefdb6a45b5422f9c8dfa03"
+        },
+        {
+          "path": "docs/VALIDATION_CODEX_FULL_ADVANCED.md",
+          "bytes": 5633,
+          "sha256": "b616493908939ee0ceba3b5923974e0871fb5c80830fb83502ed649a1525584d"
+        },
+        {
+          "path": "mapping/codex_mesh_scope_baseline.json",
+          "bytes": 978,
+          "sha256": "bcd6b4cc60db4e1c2611e4af3e4c30eee8b4c75b05b2429e68d616b696a2340b"
+        },
+        {
+          "path": "mapping/codex_io_dna_parity_report.json",
+          "bytes": 322,
+          "sha256": "1dc7cc9d6b028576e8b5758564913f52913d6a3e306b57afec4845b24720f01f"
+        },
+        {
+          "path": "mapping/codex_full_ids_parity_report.json",
+          "bytes": 539,
+          "sha256": "93fd76de8d4f5858cba552e8e574c0e3042648c7e8bdb049e0a4c5793653a028"
+        },
+        {
+          "path": "mapping/codex_full_advanced_parity_report.json",
+          "bytes": 14867,
+          "sha256": "7f47f18253fa50acdde90cff196a9fd2e647b9180898d9848d62203407458c43"
+        },
+        {
+          "path": "mapping/codex_full_advanced_after_report.json",
+          "bytes": 14863,
+          "sha256": "f8fff2e93c81c23a7f38d357181dfe7327f34b1b36ddf7ba7d4cfa9bffb1b9e3"
+        },
+        {
+          "path": "mapping/codex_full_advanced_cargo_report.json",
+          "bytes": 14863,
+          "sha256": "340a3bd08b2cc099caabb06e62bb1c66267c1fd2b05fab9bff26ba1696d76ab8"
+        },
+        {
+          "path": "mapping/codex_full_reprise_manifest.json",
+          "bytes": 6256,
+          "sha256": "1b30e5c558b1ae47685c6f2358172fc0f688cac564732831e1c3836c9f1d66c4"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "mapping/codex_full_reprise_manifest.json",
+          "bytes": 6256,
+          "sha256": "1b30e5c558b1ae47685c6f2358172fc0f688cac564732831e1c3836c9f1d66c4"
+        },
+        {
+          "path": "mapping/codex_mesh_scope_baseline.json",
+          "bytes": 978,
+          "sha256": "bcd6b4cc60db4e1c2611e4af3e4c30eee8b4c75b05b2429e68d616b696a2340b"
+        },
+        {
+          "path": "mapping/codex_io_dna_parity_report.json",
+          "bytes": 322,
+          "sha256": "1dc7cc9d6b028576e8b5758564913f52913d6a3e306b57afec4845b24720f01f"
+        },
+        {
+          "path": "mapping/codex_full_ids_parity_report.json",
+          "bytes": 539,
+          "sha256": "93fd76de8d4f5858cba552e8e574c0e3042648c7e8bdb049e0a4c5793653a028"
+        },
+        {
+          "path": "mapping/codex_full_advanced_parity_report.json",
+          "bytes": 14867,
+          "sha256": "7f47f18253fa50acdde90cff196a9fd2e647b9180898d9848d62203407458c43"
+        },
+        {
+          "path": "mapping/codex_full_advanced_after_report.json",
+          "bytes": 14863,
+          "sha256": "f8fff2e93c81c23a7f38d357181dfe7327f34b1b36ddf7ba7d4cfa9bffb1b9e3"
+        },
+        {
+          "path": "mapping/codex_full_advanced_cargo_report.json",
+          "bytes": 14863,
+          "sha256": "340a3bd08b2cc099caabb06e62bb1c66267c1fd2b05fab9bff26ba1696d76ab8"
+        },
+        {
+          "path": "mapping/codex_archives_parity_report.json",
+          "bytes": 2341,
+          "sha256": "ae07b8f9e3827821dd1dbee9892adf0fd260643e30adbf27e6b89fd58bdb5a02"
+        },
+        {
+          "path": "mapping/codex_jpeg_parity_report.json",
+          "bytes": 196,
+          "sha256": "5c6b4e57030fab208f22e3c419244901559cde2b663e90ffda1771972964be46"
+        }
+      ]
+    },
+    "B": {
+      "unit_pass": 69,
+      "unit_fail": 0,
+      "rust_warnings": 0,
+      "unit_accounting": "67 initial, 9 BMesh replaced by 11 = 69 distinct",
+      "differential_pass": 57,
+      "differential_fail": 0,
+      "surface": {
+        "passed": 3,
+        "failed": 0,
+        "voxel_size_m": 0.125,
+        "cases": [
+          {
+            "frame": 1,
+            "rust_counts": [
+              16,
+              12
+            ],
+            "blender_counts": [
+              16,
+              12
+            ],
+            "rust_topology": {
+              "components": 2,
+              "euler": 4,
+              "non_two_incident": 0,
+              "loose": 0
+            },
+            "blender_topology": {
+              "components": 2,
+              "euler": 4,
+              "non_two_incident": 0,
+              "loose": 0
+            },
+            "exact_topology": true,
+            "vertex_hausdorff_m": 0.0231971097980823,
+            "tolerance_m": 0.125,
+            "status": "PASS"
+          },
+          {
+            "frame": 2,
+            "rust_counts": [
+              16,
+              12
+            ],
+            "blender_counts": [
+              16,
+              12
+            ],
+            "rust_topology": {
+              "components": 2,
+              "euler": 4,
+              "non_two_incident": 0,
+              "loose": 0
+            },
+            "blender_topology": {
+              "components": 2,
+              "euler": 4,
+              "non_two_incident": 0,
+              "loose": 0
+            },
+            "exact_topology": true,
+            "vertex_hausdorff_m": 0.0231971097980823,
+            "tolerance_m": 0.125,
+            "status": "PASS"
+          },
+          {
+            "frame": 3,
+            "rust_counts": [
+              142,
+              140
+            ],
+            "blender_counts": [
+              142,
+              140
+            ],
+            "rust_topology": {
+              "components": 1,
+              "euler": 2,
+              "non_two_incident": 0,
+              "loose": 0
+            },
+            "blender_topology": {
+              "components": 1,
+              "euler": 2,
+              "non_two_incident": 0,
+              "loose": 0
+            },
+            "exact_topology": true,
+            "vertex_hausdorff_m": 2.537296433949819e-08,
+            "tolerance_m": 0.125,
+            "status": "PASS"
+          }
+        ],
+        "cargo_warnings": []
+      },
+      "cloth": {
+        "passed": 3,
+        "failed": 0,
+        "ablation": {
+          "0.0": 1.119763170748644e-06,
+          "3.0": 2.173642806603924e-05,
+          "-3.0": 0.0007361001287967164
+        },
+        "cases": [
+          {
+            "pressure": 0.0,
+            "status": "PASS",
+            "max_vertex_error_m": 1.1637297394694574e-06,
+            "max_volume_error_m3": 6.451167650745049e-06,
+            "max_bmesh_evaluation_error_m3": 6.437303170514497e-06
+          },
+          {
+            "pressure": 3.0,
+            "status": "PASS",
+            "max_vertex_error_m": 4.6209404195146515e-07,
+            "max_volume_error_m3": 1.7026201888370451e-06,
+            "max_bmesh_evaluation_error_m3": 2.120086575629898e-06
+          },
+          {
+            "pressure": -3.0,
+            "status": "PASS",
+            "max_vertex_error_m": 1.0873518338258925e-06,
+            "max_volume_error_m3": 4.0772553866474937e-07,
+            "max_bmesh_evaluation_error_m3": 8.796157979773511e-07
+          }
+        ],
+        "cargo_warnings": []
+      },
+      "cloth_holdout": {
+        "passed": 3,
+        "failed": 0,
+        "ablation": {
+          "0.0": 4.620626568381859e-07,
+          "3.0": 0.000378090907420667,
+          "-3.0": 0.0024990967596610616
+        },
+        "cases": [
+          {
+            "pressure": 0.0,
+            "status": "PASS",
+            "max_vertex_error_m": 4.620626568381859e-07,
+            "max_volume_error_m3": 1.967986817952294e-06,
+            "max_bmesh_evaluation_error_m3": 1.9679868183963833e-06
+          },
+          {
+            "pressure": 3.0,
+            "status": "PASS",
+            "max_vertex_error_m": 2.538882191630312e-07,
+            "max_volume_error_m3": 2.8019617825947307e-07,
+            "max_bmesh_evaluation_error_m3": 2.724715644220055e-07
+          },
+          {
+            "pressure": -3.0,
+            "status": "PASS",
+            "max_vertex_error_m": 3.8842786333570173e-07,
+            "max_volume_error_m3": 2.661902045453246e-07,
+            "max_bmesh_evaluation_error_m3": 3.1315919457597374e-07
+          }
+        ],
+        "cargo_warnings": []
+      },
+      "bevel": {
+        "passed": 48,
+        "failed": 0,
+        "max_vertex_error_m": 1.4872570547932538e-07,
+        "warning_count": 0
+      },
+      "before": {
+        "cloth": {
+          "cases_passed": 5,
+          "cases_failed": 2,
+          "pressure_3_max_error_m3": 0.12666806549,
+          "pressure_minus3_max_error_m3": 2.0640564334
+        },
+        "bevel": {
+          "passed": 24,
+          "failed": 24
+        }
+      },
+      "status": "PARTIAL_VALIDATED",
+      "unresolved": [
+        "general interior trilinear ambiguities, full OpenVDB and SDF fillet",
+        "cloth collisions with mesh objects, general self-contact, per-vertex materials, sewing, closed/open topology variation",
+        "advanced BMesh bevel joins, UV and exact booleans",
+        "full sculpt PBVH, automasking, Dyntopo/Multires",
+        "general rigid-body collision, stacks, constraints and Bullet parity",
+        "production editor / Gemini routes untouched",
+        "harden_normals, UV, ARC/PATCH, custom profile and open fan bevel not verified"
+      ],
+      "modified": [
+        {
+          "path": "crates/aether_bmesh/src/bevel.rs",
+          "bytes": 80795,
+          "sha256": "e1d9683f17f19d591b0f3daa6704d121995d1a93fead05ddaed391875247de97"
+        },
+        {
+          "path": "crates/aether_physics/src/implicit.rs",
+          "bytes": 8965,
+          "sha256": "cb4268587ed954094a1f3c1ec13c691613ae7b02df740f276ccd66bdb9a35d97"
+        },
+        {
+          "path": "crates/aether_volumes/src/lib.rs",
+          "bytes": 11693,
+          "sha256": "360b0a6b00f200e24f6235c7f4bccfb64de1e9f568cd1e9cd472124a1dd7cc62"
+        }
+      ],
+      "created": [
+        {
+          "path": "crates/aether_bmesh/src/codex_bevel_flags.rs",
+          "bytes": 5544,
+          "sha256": "21acf9c1844fbeb4e84a1de22469b7fb544c48391787faa5e98438f11ff50e36"
+        },
+        {
+          "path": "crates/aether_physics/src/codex_cloth_laws.rs",
+          "bytes": 9258,
+          "sha256": "693c797234e744f2e76820d13f5f04aa05029efeb5138689d2f334acdef9ae0a"
+        },
+        {
+          "path": "crates/aether_volumes/src/codex_surface_nets.rs",
+          "bytes": 6868,
+          "sha256": "02f883025290a7fc0495678fd6edf9043059660ff279cb3f54085a19d75cfcfe"
+        },
+        {
+          "path": "crates/aether_bmesh/examples/codex_bevel_edge_data.rs",
+          "bytes": 2401,
+          "sha256": "7317a76378462d75c060bb087ccac4bb034a433c0363d177a5564021370c6e18"
+        },
+        {
+          "path": "crates/aether_physics/examples/codex_cloth_angular.rs",
+          "bytes": 2373,
+          "sha256": "1db2d37dcd20b07a611b46ce5f044ec3b8e385781c20cfa3cebbaaedb9115a8d"
+        },
+        {
+          "path": "crates/aether_volumes/examples/codex_surface_nets.rs",
+          "bytes": 1077,
+          "sha256": "428a9d13ca02c4599d01bf06fa627c53ae7d0cb31690baf9170b9bfb8bc8e723"
+        },
+        {
+          "path": "tests/differential/verify_codex_bevel_edge_data.py",
+          "bytes": 5160,
+          "sha256": "7b112fa8826ab7ff7a962724f580c65f6094098afdd00f551bb8519518703735"
+        },
+        {
+          "path": "tests/differential/verify_codex_cloth_angular.py",
+          "bytes": 6748,
+          "sha256": "965c85751f7512ac410e7bb24c054c507feb81ff3235fbb7ad23e0ef1190aaa1"
+        },
+        {
+          "path": "tests/differential/verify_codex_cloth_angular_holdout.py",
+          "bytes": 967,
+          "sha256": "14bfb4867004ebb3388d3250fea1e4efe332a70ed5f5d5a868400fe5991765e4"
+        },
+        {
+          "path": "tests/differential/verify_codex_surface_nets.py",
+          "bytes": 5128,
+          "sha256": "6c1d67ca24dd4d306b3c3eb391cab06174157f5a279fa3ded5a0fe5046857f89"
+        },
+        {
+          "path": "docs/VALIDATION_CODEX_GEOM_PHYS_REPRISE.md",
+          "bytes": 6335,
+          "sha256": "b925d44b31ef67e0b6253c0423ca12baf8650e69abafd00ae21985ddb8c3d0d3"
+        },
+        {
+          "path": "docs/VALIDATION_CODEX_BEVEL_EDGE_DATA.md",
+          "bytes": 3882,
+          "sha256": "7fa4211b2679e65435e80651699be6608c9473726a9eea3de4e87b38bdf1fb0b"
+        },
+        {
+          "path": "mapping/codex_geom_phys_reprise_summary.json",
+          "bytes": 5688,
+          "sha256": "45b6b639707756ce1cf1e09db4d84aed24861dbe8611b4417ac330e098f02ff4"
+        },
+        {
+          "path": "mapping/codex_surface_nets_parity_report.json",
+          "bytes": 1962,
+          "sha256": "7091dec87a4ca3ae779e774c29ee1f19c817d0ef70886ec9f4f9222aaff53156"
+        },
+        {
+          "path": "mapping/codex_cloth_angular_parity_report.json",
+          "bytes": 42378,
+          "sha256": "8d594246b56ae4e6d19e12329f9d10ae712c81f97f5e1c813d70722c9f890540"
+        },
+        {
+          "path": "mapping/codex_cloth_angular_holdout_report.json",
+          "bytes": 44755,
+          "sha256": "ee7f3e1e1fec9134b40df05f0dc1f12c7ff418c01d386025b38976b537c9ab5e"
+        },
+        {
+          "path": "mapping/codex_bevel_edge_data_summary.json",
+          "bytes": 947,
+          "sha256": "9db42bec46d565a12897ca67bee6f8570d8a2fbdd8e192d1fbe9d1e0a24f032d"
+        },
+        {
+          "path": "mapping/codex_bevel_edge_data_R1_diagnostics.json",
+          "bytes": 33929,
+          "sha256": "4de0e1fa7d0cde75a1f36d887bf0d9f7b7dcd971f27fdb1c112377f93021fc25"
+        },
+        {
+          "path": "mapping/codex_bevel_edge_data_parity_report.json",
+          "bytes": 32102,
+          "sha256": "a722bc78e8ab93d9e39939957ce9bb14e20f977487cc708860d1f999d973113a"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "mapping/codex_geom_phys_reprise_summary.json",
+          "bytes": 5688,
+          "sha256": "45b6b639707756ce1cf1e09db4d84aed24861dbe8611b4417ac330e098f02ff4"
+        },
+        {
+          "path": "mapping/codex_geom_phys_parity_report.json",
+          "bytes": 3303,
+          "sha256": "c8f7428372c9836d61774168e6a34b1b77256b48db9f09627e3eac3516bf02ec"
+        },
+        {
+          "path": "mapping/codex_surface_nets_parity_report.json",
+          "bytes": 1962,
+          "sha256": "7091dec87a4ca3ae779e774c29ee1f19c817d0ef70886ec9f4f9222aaff53156"
+        },
+        {
+          "path": "mapping/codex_cloth_angular_parity_report.json",
+          "bytes": 42378,
+          "sha256": "8d594246b56ae4e6d19e12329f9d10ae712c81f97f5e1c813d70722c9f890540"
+        },
+        {
+          "path": "mapping/codex_cloth_angular_holdout_report.json",
+          "bytes": 44755,
+          "sha256": "ee7f3e1e1fec9134b40df05f0dc1f12c7ff418c01d386025b38976b537c9ab5e"
+        },
+        {
+          "path": "mapping/codex_bevel_edge_data_summary.json",
+          "bytes": 947,
+          "sha256": "9db42bec46d565a12897ca67bee6f8570d8a2fbdd8e192d1fbe9d1e0a24f032d"
+        },
+        {
+          "path": "mapping/codex_bevel_edge_data_R1_diagnostics.json",
+          "bytes": 33929,
+          "sha256": "4de0e1fa7d0cde75a1f36d887bf0d9f7b7dcd971f27fdb1c112377f93021fc25"
+        },
+        {
+          "path": "mapping/codex_bevel_edge_data_parity_report.json",
+          "bytes": 32102,
+          "sha256": "a722bc78e8ab93d9e39939957ce9bb14e20f977487cc708860d1f999d973113a"
+        }
+      ]
+    },
+    "C": {
+      "unit_pass": 26,
+      "unit_fail": 0,
+      "rust_warnings": 0,
+      "cargo_check_all_targets": "PASS",
+      "differential_pass": 92,
+      "differential_fail": 0,
+      "linear": {
+        "passed": 36,
+        "max_error": 2.384185791015625e-07,
+        "tolerance": 3e-06,
+        "alpha_error": 0.0
+      },
+      "track": {
+        "passed": 32,
+        "max_error": 0.0,
+        "tolerance": 0.0
+      },
+      "keying": {
+        "passed": 24,
+        "max_error": 0.0,
+        "tolerance": 3e-06
+      },
+      "prior_18_rerun_not_new": 18,
+      "status": "PARTIAL_VALIDATED",
+      "unresolved": [
+        "complete OCIO view transforms and AgX",
+        "tracking requires clip/markers supplied; other MovieClip and tracker/police nodes CONTEXT_REQUIRED",
+        "Keying chroma preblur and feather, full Defocus and remaining context nodes not exhaustively verified"
+      ],
+      "modified": [
+        {
+          "path": "crates/aether_compositor/src/lib.rs",
+          "bytes": 66523,
+          "sha256": "8ed44e84b19854b1113f820fcb8bc05ec34ac4d576cb009a081b3b72606a9c8c"
+        },
+        {
+          "path": "crates/aether_compositor/src/codex_context.rs",
+          "bytes": 16096,
+          "sha256": "626990e3e00940344f83dfd07d7be19e3756c650167420b64898ae64c53391ba"
+        }
+      ],
+      "created": [
+        {
+          "path": "crates/aether_compositor/src/codex_linear_space.rs",
+          "bytes": 4191,
+          "sha256": "da502caa31173229e735fb5972d075e57f3139f05eec82dd722290a479a261d1"
+        },
+        {
+          "path": "crates/aether_compositor/src/codex_track_position.rs",
+          "bytes": 3076,
+          "sha256": "e9e5d4f14808711aa38fb95e5ee852a46031605ed6df29eac5de9dd20d2b2407"
+        },
+        {
+          "path": "crates/aether_compositor/src/codex_key_post.rs",
+          "bytes": 4202,
+          "sha256": "ea1b1844d9b8951ed6e351b1a7f5aeada531f63163a1603a1c9f6796424d1755"
+        },
+        {
+          "path": "crates/aether_compositor/examples/codex_linear_space.rs",
+          "bytes": 1443,
+          "sha256": "13343322ec0d89ee9af90251a25246640341aadc56f5542301de580cbe15bb22"
+        },
+        {
+          "path": "crates/aether_compositor/examples/codex_track_position.rs",
+          "bytes": 723,
+          "sha256": "e7ace973a4f33ffdf64532f762606590a1ae4648fb1a9258182f4535acc44b4c"
+        },
+        {
+          "path": "crates/aether_compositor/examples/codex_key_post.rs",
+          "bytes": 1316,
+          "sha256": "beda8bf2f16e5b06cd7826b013b4479bcacd194c57e22a4c16e2e6ec9508f281"
+        },
+        {
+          "path": "tests/differential/verify_codex_linear_space.py",
+          "bytes": 5676,
+          "sha256": "8694982b87fe2d977f686ff15ba8825ea9dbada420f0453eae7ec6994fbf13c7"
+        },
+        {
+          "path": "tests/differential/verify_codex_track_position.py",
+          "bytes": 5243,
+          "sha256": "973d44de3fbef2b2fdb77220d69b18e3a43c1b5e25e1dfec3c6eac0592ec13fe"
+        },
+        {
+          "path": "tests/differential/verify_codex_key_post.py",
+          "bytes": 5444,
+          "sha256": "368522f6e869c1029182b023653c50a0985b2d6c3c19384fef3247fe81c3df9a"
+        },
+        {
+          "path": "docs/VALIDATION_CODEX_COMP_LINEAR_TRACK.md",
+          "bytes": 6120,
+          "sha256": "10da8309b6a46499edc353626eb7a8b7819daeb08133ed1c6c72e4e8962f1a9c"
+        },
+        {
+          "path": "docs/VALIDATION_CODEX_COMP_KEYING_POST.md",
+          "bytes": 3391,
+          "sha256": "3ec7352eb8ed316b2e8d8134d91d47a595576ef98b271919cbfd39250054fde1"
+        },
+        {
+          "path": "mapping/codex_linear_space_parity_report.json",
+          "bytes": 10676,
+          "sha256": "c2673320a58be00a3ea9bc127b1fee51a4cbebc5959d773331f8421105e92f6f"
+        },
+        {
+          "path": "mapping/codex_track_position_parity_report.json",
+          "bytes": 10496,
+          "sha256": "6321b0f61ceb9400d6ab9404789fd6398ed13434d05bc76ecda3ae27064a411c"
+        },
+        {
+          "path": "mapping/codex_key_post_parity_report.json",
+          "bytes": 4989,
+          "sha256": "7a29300d5e231be7253b480226aa83017bdacfffd362cf8f4514b55dfbc58ff3"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "mapping/codex_comp_parity_report.json",
+          "bytes": 7438,
+          "sha256": "676694e87de7b9505edfc2453e18c5f98538f348deefe18147aa6692baa2add5"
+        },
+        {
+          "path": "mapping/codex_linear_space_parity_report.json",
+          "bytes": 10676,
+          "sha256": "c2673320a58be00a3ea9bc127b1fee51a4cbebc5959d773331f8421105e92f6f"
+        },
+        {
+          "path": "mapping/codex_track_position_parity_report.json",
+          "bytes": 10496,
+          "sha256": "6321b0f61ceb9400d6ab9404789fd6398ed13434d05bc76ecda3ae27064a411c"
+        },
+        {
+          "path": "mapping/codex_key_post_parity_report.json",
+          "bytes": 4989,
+          "sha256": "7a29300d5e231be7253b480226aa83017bdacfffd362cf8f4514b55dfbc58ff3"
+        }
+      ]
+    },
+    "D": {
+      "unit_pass": 52,
+      "unit_fail": 0,
+      "rust_warnings": 0,
+      "surface_rows": [
+        {
+          "frames": 2,
+          "full_world_mesh_ns": [
+            2502200,
+            2657200
+          ],
+          "includes_file_io_in_timings": false,
+          "objects": 10,
+          "precision": "f64 little endian XYZ",
+          "triangles": 17820,
+          "vertices": 10000,
+          "reference": {
+            "version": "5.2.2 LTS",
+            "commit": "d13f752e3b9c",
+            "objects": 10,
+            "frames": 2,
+            "faces_per_object": 1782,
+            "vertices_per_object": 1000
+          },
+          "peak_working_set_sampled_bytes": 9199616,
+          "max_position_component_error": 0.0,
+          "max_face_normal_component_error": 6.018428766463302e-08,
+          "compared_vertices": 20000,
+          "compared_face_normals": 35640,
+          "status": "PASS"
+        },
+        {
+          "frames": 2,
+          "full_world_mesh_ns": [
+            25552000,
+            23380300
+          ],
+          "includes_file_io_in_timings": false,
+          "objects": 10,
+          "precision": "f64 little endian XYZ",
+          "triangles": 196020,
+          "vertices": 100000,
+          "reference": {
+            "version": "5.2.2 LTS",
+            "commit": "d13f752e3b9c",
+            "objects": 10,
+            "frames": 2,
+            "faces_per_object": 19602,
+            "vertices_per_object": 10000
+          },
+          "peak_working_set_sampled_bytes": 33808384,
+          "max_position_component_error": 0.0,
+          "max_face_normal_component_error": 6.018428766463302e-08,
+          "compared_vertices": 200000,
+          "compared_face_normals": 392040,
+          "status": "PASS"
+        },
+        {
+          "frames": 2,
+          "full_world_mesh_ns": [
+            222307500,
+            226028000
+          ],
+          "includes_file_io_in_timings": false,
+          "objects": 10,
+          "precision": "f64 little endian XYZ",
+          "triangles": 1978020,
+          "vertices": 1000000,
+          "reference": {
+            "version": "5.2.2 LTS",
+            "commit": "d13f752e3b9c",
+            "objects": 10,
+            "frames": 2,
+            "faces_per_object": 197802,
+            "vertices_per_object": 100000
+          },
+          "peak_working_set_sampled_bytes": 280141824,
+          "max_position_component_error": 0.0,
+          "max_face_normal_component_error": 6.018428766463302e-08,
+          "compared_vertices": 2000000,
+          "compared_face_normals": 3956040,
+          "status": "PASS"
+        }
+      ],
+      "http_checks": 47,
+      "http_status": "PASS",
+      "http_transport": 30,
+      "browser_checks": 17,
+      "point_recheck": {
+        "trials": 9,
+        "max_error": 0.0,
+        "binary": "27a7eabb6cbd8d71830f964a3592740b2532d8aef8524714bff3a59413867628",
+        "scope": "existing independently re-executed release binary, point cloud",
+        "10000": {
+          "full_ns": 331600,
+          "cache_hit_mean_ns": 9,
+          "arc_snapshot_ns": 2400,
+          "invalidate_two_ns": 1100,
+          "lazy_one_ns": 30700,
+          "peak_rss_bytes": 6746112
+        },
+        "100000": {
+          "full_ns": 2304300,
+          "cache_hit_mean_ns": 9,
+          "arc_snapshot_ns": 2700,
+          "invalidate_two_ns": 800,
+          "lazy_one_ns": 197900,
+          "peak_rss_bytes": 16048128
+        },
+        "1000000": {
+          "full_ns": 24219100,
+          "cache_hit_mean_ns": 9,
+          "arc_snapshot_ns": 3600,
+          "invalidate_two_ns": 1700,
+          "lazy_one_ns": 2460000,
+          "peak_rss_bytes": 108761088
+        }
+      },
+      "native_runtime": {
+        "OSL": "PASS",
+        "OIDN_CPU": "PASS",
+        "AVIF": "PASS",
+        "JPEG2000": "PASS",
+        "WebP": "PASS",
+        "scope": "Blender/native runtime only; no pure Rust host or codec parity"
+      },
+      "msvc": "BLOCKED",
+      "scope_limit": [
+        "Le test HTTP emploie le même serveur que la CLI sur une scène jetable. Ni le picking ni le rendu Vulkan ne sont validés ; le chemin GPU actuel évalue chaque objet seul, distinct du chemin hiérarchique CPU mesuré. Aucune parité générale de l’interface et aucun backend Rust autonome OSL/OIDN/AVIF/JP2/WebP.",
+        "Le différentiel CPU porte sur des surfaces triangulées en relief parentées, des translations et des échelles positives dyadiques. Aucun déformeur ni rotation dans cette nouvelle série ; aucun gain avant/après chiffré.",
+        "La sauvegarde couvre Scene, pas toutes les tables du moteur. Les anciens clients HTTP basés sur des indices restent compatibles. Le jeton décrit l’état pendant une session serveur. Une sélection ambiguë par nom n’est pas appliquée au mauvais objet. La timeline change une image ; pas de simulation de lecture."
+      ],
+      "status": "PARTIAL_VALIDATED",
+      "modified": [
+        {
+          "path": "crates/aether_ui/src/codex_editor.html",
+          "bytes": 6964,
+          "sha256": "5d6a62298cf6b9079026c691e593c784ce9d6f8a8c6a58a1007a7418596d7333"
+        },
+        {
+          "path": "crates/aether_ui/src/codex_editor.rs",
+          "bytes": 6641,
+          "sha256": "edee2a8f33246b0b53d773ff0059edc7ba292dfa6ab81e32542a30c38cc1393a"
+        },
+        {
+          "path": "crates/aether_ui/src/lib.rs",
+          "bytes": 24260,
+          "sha256": "029177529bef6fb09574cdd70ad5e44dad92181b9893da4460732b62248f72de"
+        },
+        {
+          "path": "crates/aether_scene/src/lib.rs",
+          "bytes": 30207,
+          "sha256": "51e896ca8f2d837752d5662b1e14279c2c8b6777bb7689f41aaa23eae3a21205"
+        },
+        {
+          "path": "crates/aether_scene/src/datablocks.rs",
+          "bytes": 7523,
+          "sha256": "61850a5a9424750efbacea9ac1d79fd49d102d4c569fb6af27b5b080fa8560b9"
+        },
+        {
+          "path": "crates/aether_scene/src/object_constraints.rs",
+          "bytes": 13784,
+          "sha256": "b7c1fd3827657cba8094441e3a8d6382d6a6e3a5f2ac73abec4f5abc177b11c9"
+        },
+        {
+          "path": "docs/VALIDATION_CODEX_BLOCKERS.md",
+          "bytes": 5983,
+          "sha256": "32ed778065db22ad602c52a4c6345814228eae179a9222a58709256f153aa59d"
+        },
+        {
+          "path": "docs/VALIDATION_CODEX_CORE_UI.md",
+          "bytes": 3649,
+          "sha256": "218f560f856c90348bf68d77a59e6c744a7ee2a4fc1bd7c4123402dfaa0e2833"
+        },
+        {
+          "path": "mapping/codex_benchmark_results.json",
+          "bytes": 5504,
+          "sha256": "4f6408808b1e9fb16a6bbec9896fe24949c145d30d176905c1db50586a6abda1"
+        },
+        {
+          "path": "tests/differential/verify_codex_core_ui.py",
+          "bytes": 4348,
+          "sha256": "59e90ff236672fdb211f335c07e75562367075c0cd021d0cc093bc841985fee5"
+        }
+      ],
+      "created": [
+        {
+          "path": "crates/aether_ui/examples/codex_editor_http.rs",
+          "bytes": 734,
+          "sha256": "7d37e352689359376660d4e598e0e8ea8bb6e285873bbdb6eadf892e9fc9f43d"
+        },
+        {
+          "path": "crates/aether_scene/examples/codex_surface_benchmark.rs",
+          "bytes": 2466,
+          "sha256": "027e5d429f02e0ed7b45609512d1b01128e532d622f81e338b0e8f73460dcdc5"
+        },
+        {
+          "path": "tests/differential/verify_codex_core_ui_http.py",
+          "bytes": 18367,
+          "sha256": "57ddef132522bba53655135ad037d7fcb2cd227149554c87e95df141d1da73db"
+        },
+        {
+          "path": "tests/differential/verify_codex_surface_benchmark.py",
+          "bytes": 7553,
+          "sha256": "8d9eb5b051e67eb1a2d638b87b6b259b18f7920f76368b99b7fce5293af335e4"
+        },
+        {
+          "path": "tests/differential/verify_codex_runtime_codecs.py",
+          "bytes": 5649,
+          "sha256": "d2ab496893a6273dc7b3d7c59beb1805a93c2e239fa7e794410c502d5424de3b"
+        },
+        {
+          "path": "tests/differential/verify_codex_runtime_oidn.py",
+          "bytes": 3295,
+          "sha256": "c2c5ba5ae3c1128d9ffe7d984be584509cca0c603e3ff82da5f4f3ec6739b723"
+        },
+        {
+          "path": "tests/differential/verify_codex_runtime_osl.py",
+          "bytes": 3915,
+          "sha256": "a144445f8de1b8379ce54c1f9692d8218ceeec06da0a9e5477550f971dcb5f7f"
+        },
+        {
+          "path": "tests/differential/verify_codex_windows_cpp.py",
+          "bytes": 1935,
+          "sha256": "ca723d30fdbaa7b1d39f14a37cbe8f4349bfb18429af67b28aa4fb3ad18a4082"
+        },
+        {
+          "path": "tests/differential/codex_core_ui_isolated_rustc.py",
+          "bytes": 5411,
+          "sha256": "ced66c6dcfcbef5fb1d761ce9ce789bdfc080657439a9c24433ae4f907bf8bd1"
+        },
+        {
+          "path": "tests/differential/codex_core_ui_summary.py",
+          "bytes": 14987,
+          "sha256": "bdb2316801cba149ecaac6408b26985f8b19c2e82d50c95bb10e67952bcfe7f0"
+        },
+        {
+          "path": "docs/VALIDATION_CODEX_CORE_UI_CONTINUATION.md",
+          "bytes": 8977,
+          "sha256": "c37680cd47d102d5f52180fc03a5340b42d68d05febe5d44aa6d8d171fd043ce"
+        },
+        {
+          "path": "mapping/codex_core_ui_continuation.json",
+          "bytes": 13426,
+          "sha256": "17e1f8256be5cbb825155cc5175c212ad87005d9c1051db42296d7d8f4ae34c6"
+        },
+        {
+          "path": "mapping/codex_surface_reference.json",
+          "bytes": 1770,
+          "sha256": "9d905bb1293e3247052e2d203a138e0542420eb74f8f0b2cf7dd160da603ff8e"
+        },
+        {
+          "path": "mapping/codex_point_benchmark_continuation.json",
+          "bytes": 3940,
+          "sha256": "51aa07fcc82301e6800dec64e94519cc98a5eecb8f215024ac1d4ad3cbea317d"
+        },
+        {
+          "path": "mapping/codex_point_environment_continuation.json",
+          "bytes": 4631,
+          "sha256": "cac667f2e7455e64ee3c85c8f14f279eb9923b8943682d500b079d9e68c41325"
+        },
+        {
+          "path": "mapping/codex_surface_benchmark_parity_report.json",
+          "bytes": 2732,
+          "sha256": "cc8cb26674e8f8e33e194eb7a4ba440a67dcb8354a4e317fa198b2005bf4681c"
+        },
+        {
+          "path": "mapping/codex_runtime_codecs_native_report.json",
+          "bytes": 1033,
+          "sha256": "9cbba0fe3cdc16b0e96436e80fcfaa3eab0fffb9c3c8d3e5b0852069bde39323"
+        },
+        {
+          "path": "mapping/codex_runtime_codecs_parity_report.json",
+          "bytes": 6129,
+          "sha256": "7a0634f725ae6141c4fec576198131cc35b3c81ef50d5ec33252d96c7ce43a41"
+        },
+        {
+          "path": "mapping/codex_runtime_osl_parity_report.json",
+          "bytes": 1679,
+          "sha256": "9e7a5ef0745396ace1a973158c2ca5951253e8bd6b73269073fdfbb5c15c555b"
+        },
+        {
+          "path": "mapping/codex_runtime_oidn_parity_report.json",
+          "bytes": 1363,
+          "sha256": "4f85bbb1c7eca65d23ff5361da5fc3aa37b4f8ec244290fd7157766853029d76"
+        },
+        {
+          "path": "mapping/codex_msvc_toolchain_probe.json",
+          "bytes": 1237,
+          "sha256": "14f8d5e13914753ff39c73bd47f9d753bb0892731b2449fcd74cba34414e59fa"
+        },
+        {
+          "path": "mapping/codex_core_ui_http_parity_report.json",
+          "bytes": 2945,
+          "sha256": "31b5e3060e6f4baf8cfd823321ce1595380dda31f9335875cf0e3f4d7e5b4b3f"
+        },
+        {
+          "path": "mapping/codex_editor_http_browser.png",
+          "bytes": 38621,
+          "sha256": "fb673405783edb882aa22aaa150751f9887cea49883311d1c5ece4943d2a4b86"
+        },
+        {
+          "path": "mapping/codex_editor_gizmo_regression_before.json",
+          "bytes": 1323,
+          "sha256": "d19e113472f1927a7ba947053f79f443698649d5e4baacf9cf6a038b7d9300f6"
+        },
+        {
+          "path": "mapping/codex_core_ui_uiunit_results.json",
+          "bytes": 580,
+          "sha256": "5620227386276600725e2b7237d152036140575544512a05eb0d52e946569408"
+        },
+        {
+          "path": "mapping/codex_core_ui_unit_results.json",
+          "bytes": 2362,
+          "sha256": "09ae895aeff3078e490f106bd0c881748aaf7f4655f3e482582008a8db6c834d"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "mapping/codex_core_ui_continuation.json",
+          "bytes": 13426,
+          "sha256": "17e1f8256be5cbb825155cc5175c212ad87005d9c1051db42296d7d8f4ae34c6"
+        },
+        {
+          "path": "mapping/codex_benchmark_results.json",
+          "bytes": 5504,
+          "sha256": "4f6408808b1e9fb16a6bbec9896fe24949c145d30d176905c1db50586a6abda1"
+        },
+        {
+          "path": "mapping/codex_point_benchmark_continuation.json",
+          "bytes": 3940,
+          "sha256": "51aa07fcc82301e6800dec64e94519cc98a5eecb8f215024ac1d4ad3cbea317d"
+        },
+        {
+          "path": "mapping/codex_surface_benchmark_parity_report.json",
+          "bytes": 2732,
+          "sha256": "cc8cb26674e8f8e33e194eb7a4ba440a67dcb8354a4e317fa198b2005bf4681c"
+        },
+        {
+          "path": "mapping/codex_core_ui_unit_results.json",
+          "bytes": 2362,
+          "sha256": "09ae895aeff3078e490f106bd0c881748aaf7f4655f3e482582008a8db6c834d"
+        },
+        {
+          "path": "mapping/codex_core_ui_http_parity_report.json",
+          "bytes": 2945,
+          "sha256": "31b5e3060e6f4baf8cfd823321ce1595380dda31f9335875cf0e3f4d7e5b4b3f"
+        },
+        {
+          "path": "mapping/codex_editor_gizmo_regression_before.json",
+          "bytes": 1323,
+          "sha256": "d19e113472f1927a7ba947053f79f443698649d5e4baacf9cf6a038b7d9300f6"
+        },
+        {
+          "path": "mapping/codex_runtime_codecs_parity_report.json",
+          "bytes": 6129,
+          "sha256": "7a0634f725ae6141c4fec576198131cc35b3c81ef50d5ec33252d96c7ce43a41"
+        },
+        {
+          "path": "mapping/codex_runtime_osl_parity_report.json",
+          "bytes": 1679,
+          "sha256": "9e7a5ef0745396ace1a973158c2ca5951253e8bd6b73269073fdfbb5c15c555b"
+        },
+        {
+          "path": "mapping/codex_runtime_oidn_parity_report.json",
+          "bytes": 1363,
+          "sha256": "4f85bbb1c7eca65d23ff5361da5fc3aa37b4f8ec244290fd7157766853029d76"
+        },
+        {
+          "path": "mapping/codex_msvc_toolchain_probe.json",
+          "bytes": 1237,
+          "sha256": "14f8d5e13914753ff39c73bd47f9d753bb0892731b2449fcd74cba34414e59fa"
+        }
+      ],
+      "unit_final_after_html": true,
+      "unit_final_evidence": {
+        "path": "target/codex_core_ui/codex_secondary_d/ui/codex_final_seven_crates.log",
+        "bytes": 5769,
+        "sha256": "2d915da90ea25739fa9157be29641c2e41d00593fcc5d7f65b5fcac57b2f9767"
+      },
+      "unit_result": {
+        "scope": "final seven-crate Cargo suite after HTML pointer-capture fix; no workspace-wide claim",
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "--lib",
+          "--tests",
+          "-j1",
+          "--target-dir",
+          "target/codex_core_ui",
+          "-p",
+          "aether_ui",
+          "-p",
+          "aether_scene",
+          "-p",
+          "aether_depsgraph",
+          "-p",
+          "aether_core",
+          "-p",
+          "aether_rna",
+          "-p",
+          "aether_cinematics",
+          "-p",
+          "aether_semantics"
+        ],
+        "exit_code": 0,
+        "suites": [
+          {
+            "target": "unittests src\\lib.rs",
+            "crate": "aether_cinematics",
+            "status": "ok",
+            "passed": 1,
+            "failed": 0,
+            "ignored": 0
+          },
+          {
+            "target": "unittests src\\lib.rs",
+            "crate": "aether_core",
+            "status": "ok",
+            "passed": 8,
+            "failed": 0,
+            "ignored": 0
+          },
+          {
+            "target": "unittests src\\lib.rs",
+            "crate": "aether_depsgraph",
+            "status": "ok",
+            "passed": 7,
+            "failed": 0,
+            "ignored": 0
+          },
+          {
+            "target": "unittests src\\lib.rs",
+            "crate": "aether_rna",
+            "status": "ok",
+            "passed": 7,
+            "failed": 0,
+            "ignored": 0
+          },
+          {
+            "target": "unittests src\\lib.rs",
+            "crate": "aether_scene",
+            "status": "ok",
+            "passed": 4,
+            "failed": 0,
+            "ignored": 0
+          },
+          {
+            "target": "tests\\codex_w2_datablocks.rs",
+            "crate": "aether_scene",
+            "status": "ok",
+            "passed": 17,
+            "failed": 0,
+            "ignored": 0
+          },
+          {
+            "target": "unittests src\\lib.rs",
+            "crate": "aether_semantics",
+            "status": "ok",
+            "passed": 2,
+            "failed": 0,
+            "ignored": 0
+          },
+          {
+            "target": "unittests src\\lib.rs",
+            "crate": "aether_ui",
+            "status": "ok",
+            "passed": 6,
+            "failed": 0,
+            "ignored": 0
+          }
+        ],
+        "warnings": 0,
+        "passed": 52,
+        "failed": 0,
+        "ignored": 0,
+        "stable_selection_unit_pass": true,
+        "source_log": "target\\codex_core_ui\\codex_secondary_d\\ui\\codex_final_seven_crates.log",
+        "by_crate": {
+          "aether_cinematics": 1,
+          "aether_core": 8,
+          "aether_depsgraph": 7,
+          "aether_rna": 7,
+          "aether_scene": 21,
+          "aether_semantics": 2,
+          "aether_ui": 6
+        },
+        "status": "PASS"
+      }
+    }
+  },
+  "interfaces_for_gemini": {
+    "volume_io": "aether_io::vdb_dense::{read_sparse_grid::<1/3>,read_sparse_mapped_grid,read_sparse_f64,read_sparse_vec3i,read_point_data_grid,SparseGrid::sample,active_regions,SparseAffineStream,write_sparse_archive,write_sparse_archive_with_instances,write_sparse_archive_with_points}",
+    "grid_ops": "aether_volumes::grid::{ScalarGrid, VectorGrid, Boolean}; scalar gradient/offset/boolean, vector curl/divergence, laplacian, sample, fixed-topology RK2 advection; preserve activation mask and background; no automatic aether_nodes integration.",
+    "physics": "aether_physics::implicit::blender_laws::BlenderSprings::{from_mesh,step} (new tested path; previous generic path retained)",
+    "bmesh": "bevel_mesh_with_edge_data, BevelEdgeDataOptions {mark_seam,mark_sharp}",
+    "compositor": "linear space graph node and public Rust track/key post functions; scene/clip/pass data provided explicitly.",
+    "ui": "serve_supervision_interactive loopback, stable object identities/token against stale view. Not Vulkan picking parity."
+  },
+  "environment_blocker": {
+    "scope": "Minimal isolated CMake C++ toolchain configure, not a Blender build",
+    "sdk_registry": {
+      "64": "No KitsRoot10 registration",
+      "32": "No KitsRoot10 registration"
+    },
+    "upstream_windows_devlibs": true,
+    "vswhere": {
+      "path": "C:\\Program Files (x86)\\Microsoft Visual Studio\\Installer\\vswhere.exe",
+      "exists": false
+    },
+    "executables": {
+      "cl": null,
+      "cmake": "USER_HOME\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\cmake.EXE",
+      "gcc": "D:\\msys64\\ucrt64\\bin\\gcc.EXE",
+      "clang": "D:\\msys64\\ucrt64\\bin\\clang.EXE"
+    },
+    "command": [
+      "USER_HOME\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\cmake.EXE",
+      "-S",
+      "REPO_ROOT\\tests\\codex_windows_cpp_kptkqwo3\\input",
+      "-B",
+      "REPO_ROOT\\tests\\codex_windows_cpp_kptkqwo3\\build",
+      "-G",
+      "Visual Studio 17 2022",
+      "-A",
+      "x64"
+    ],
+    "exit_code": 1,
+    "output": "-- Configuring incomplete, errors occurred!\nCMake Error at CMakeLists.txt:2 (project):\n  Generator\n\n    Visual Studio 17 2022\n\n  could not find any instance of Visual Studio.\n\n\n\n",
+    "status": "BLOCKED"
+  },
+  "policy": "Aether partial parity only. No global pass claim; prior failing cases remain preserved. No files outside assigned scopes intentionally modified; no new dependencies installed; no cargo clean or git push."
+}

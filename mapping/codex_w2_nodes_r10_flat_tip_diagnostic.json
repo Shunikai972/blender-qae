@@ -1,0 +1,305 @@
+{
+  "status": "DIAGNOSTIC_ONLY; R10 original FAILED status unchanged",
+  "reference_sha256": "78430d9973b18ff46648c4515d26919618f02757dec8a1fb3dbf525c29852422",
+  "case": "cone.flat_tip",
+  "original_tolerance": 3e-06,
+  "original_vertex_normal_error": 1.0,
+  "original_components": {
+    "verts": 0.0,
+    "edges": 0.0,
+    "faces": 0.0,
+    "face_normals": 0.0,
+    "vertex_normals": 1.0,
+    "materials": 0.0,
+    "smooth": 0.0,
+    "attributes": 0.0
+  },
+  "zero_sum_vertices": [
+    {
+      "vertex": 6,
+      "sum": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "terms": [
+        {
+          "face": 5,
+          "angle": 0.9424777930742502,
+          "normal": [
+            0.0,
+            0.0,
+            0.9999999403953552
+          ]
+        },
+        {
+          "face": 9,
+          "angle": 0.9424778658203783,
+          "normal": [
+            0.0,
+            -0.0,
+            1.0
+          ]
+        },
+        {
+          "face": 10,
+          "angle": 0.9424777930742502,
+          "normal": [
+            0.0,
+            0.0,
+            -0.9999999403953552
+          ]
+        },
+        {
+          "face": 14,
+          "angle": 0.9424778658203783,
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        }
+      ],
+      "blender_normal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "native_normal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "meaning": "zero vector cannot define a unit normal; finite-precision accumulation residual is not geometrically constrained"
+    },
+    {
+      "vertex": 7,
+      "sum": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "terms": [
+        {
+          "face": 5,
+          "angle": 0.9424777712128075,
+          "normal": [
+            0.0,
+            0.0,
+            0.9999999403953552
+          ]
+        },
+        {
+          "face": 6,
+          "angle": 0.9424777619655331,
+          "normal": [
+            0.0,
+            0.0,
+            0.9999999403953552
+          ]
+        },
+        {
+          "face": 10,
+          "angle": 0.9424777712128075,
+          "normal": [
+            0.0,
+            0.0,
+            -0.9999999403953552
+          ]
+        },
+        {
+          "face": 11,
+          "angle": 0.9424777619655331,
+          "normal": [
+            0.0,
+            0.0,
+            -0.9999999403953552
+          ]
+        }
+      ],
+      "blender_normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "native_normal": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "meaning": "zero vector cannot define a unit normal; finite-precision accumulation residual is not geometrically constrained"
+    },
+    {
+      "vertex": 8,
+      "sum": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "terms": [
+        {
+          "face": 6,
+          "angle": 0.9424777632565232,
+          "normal": [
+            0.0,
+            0.0,
+            0.9999999403953552
+          ]
+        },
+        {
+          "face": 7,
+          "angle": 0.9424777894701011,
+          "normal": [
+            -0.0,
+            0.0,
+            0.9999999403953552
+          ]
+        },
+        {
+          "face": 11,
+          "angle": 0.9424777632565232,
+          "normal": [
+            0.0,
+            0.0,
+            -0.9999999403953552
+          ]
+        },
+        {
+          "face": 12,
+          "angle": 0.9424777894701011,
+          "normal": [
+            0.0,
+            0.0,
+            -0.9999999403953552
+          ]
+        }
+      ],
+      "blender_normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "native_normal": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "meaning": "zero vector cannot define a unit normal; finite-precision accumulation residual is not geometrically constrained"
+    },
+    {
+      "vertex": 9,
+      "sum": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "terms": [
+        {
+          "face": 7,
+          "angle": 0.9424777775480809,
+          "normal": [
+            -0.0,
+            0.0,
+            0.9999999403953552
+          ]
+        },
+        {
+          "face": 8,
+          "angle": 0.9424777772708137,
+          "normal": [
+            0.0,
+            -0.0,
+            0.9999999403953552
+          ]
+        },
+        {
+          "face": 12,
+          "angle": 0.9424777775480809,
+          "normal": [
+            0.0,
+            0.0,
+            -0.9999999403953552
+          ]
+        },
+        {
+          "face": 13,
+          "angle": 0.9424777772708137,
+          "normal": [
+            -0.0,
+            0.0,
+            -0.9999999403953552
+          ]
+        }
+      ],
+      "blender_normal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "native_normal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "meaning": "zero vector cannot define a unit normal; finite-precision accumulation residual is not geometrically constrained"
+    },
+    {
+      "vertex": 10,
+      "sum": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "terms": [
+        {
+          "face": 8,
+          "angle": 0.9424778025469007,
+          "normal": [
+            0.0,
+            -0.0,
+            0.9999999403953552
+          ]
+        },
+        {
+          "face": 9,
+          "angle": 0.942477858603991,
+          "normal": [
+            0.0,
+            -0.0,
+            1.0
+          ]
+        },
+        {
+          "face": 13,
+          "angle": 0.9424778025469007,
+          "normal": [
+            -0.0,
+            0.0,
+            -0.9999999403953552
+          ]
+        },
+        {
+          "face": 14,
+          "angle": 0.942477858603991,
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        }
+      ],
+      "blender_normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "native_normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "meaning": "zero vector cannot define a unit normal; finite-precision accumulation residual is not geometrically constrained"
+    }
+  ],
+  "conclusion": "The exact angle-weighted vector sums cancel on actual observed overlapping coplanar faces. Source BKE finite-precision accumulation normalizes tiny residuals; sign is numerically ill-conditioned. Do not assign arbitrary +/-Z or loosen tolerance to claim numerical equivalence."
+}

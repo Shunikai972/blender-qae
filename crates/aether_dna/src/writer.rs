@@ -468,7 +468,7 @@ fn build_mesh_attr_blocks(
     let mut layer_names=std::collections::BTreeSet::new();
     for layer in &mesh.uv_layers {
         if layer.name.is_empty() || layer.name.len()>63 || layer.name.starts_with('.')
-            || layer.name=="position" || layer.name.contains('\0') || !layer_names.insert(&layer.name)
+            || matches!(layer.name.as_str(),"position"|"material_index"|"sharp_face") || layer.name.contains('\0') || !layer_names.insert(&layer.name)
             || layer.face_corner_uvs.len()!=mesh.faces.len()
             || layer.face_corner_uvs.iter().zip(&mesh.faces).any(|(row,f)|row.len()!=f.vertices.len())
             || layer.face_corner_uvs.iter().flatten().flatten().any(|v|!v.is_finite()){
@@ -478,6 +478,10 @@ fn build_mesh_attr_blocks(
     }
     for (layer,buf) in mesh.uv_layers.iter().zip(&uv_bytes){
         attr_defs.push((&layer.name,6,3,corner_verts.len() as i64,buf));
+    }
+    let materials: Vec<u8> = mesh.faces.iter().flat_map(|f| f.material_index.to_le_bytes()).collect();
+    if materials.iter().any(|&v| v != 0) {
+        attr_defs.push(("material_index", 3, 2, mesh.faces.len() as i64, &materials));
     }
     let sharp:Vec<u8>=mesh.faces.iter().map(|f|u8::from(!f.smooth)).collect();
     if sharp.contains(&1){attr_defs.push(("sharp_face",0,2,mesh.faces.len() as i64,&sharp));}
@@ -929,6 +933,7 @@ pub fn write_mesh_with_modifiers_blend_v5(
     Ok(final_bytes.len())
 }
 
+mod codex_deform;
 mod standalone;
 pub use standalone::export_blend_scene;
 mod scene_full;
@@ -936,7 +941,7 @@ pub use scene_full::ext141::{
     export_ext141_blend, BlendCurveSpec, BlendMetaBallSpec, BlendMetaElemSpec, BlendWorldSpec,
 };
 pub use scene_full::{
-    export_full_blend_scene, BlendActionSpec, BlendArmatureSpec, BlendCameraSpec, BlendDriverSpec,
+    export_full_blend_scene, export_full_blend_scene_with_world, BlendActionSpec, BlendArmatureSpec, BlendCameraSpec, BlendDriverSpec,
     BlendFCurveSpec, BlendFullScene, BlendGeoNodeTreeSpec, BlendGreasePencilSpec, BlendLightKind,
     BlendLightSpec, BlendLimitLocSpec, BlendMaterialSpec, BlendMeshSpec, BlendNlaStripSpec,
     BlendPoseChannelSpec,

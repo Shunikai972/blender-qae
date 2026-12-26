@@ -40,8 +40,8 @@ fn statements(script:&str)->Result<Vec<String>,AetherError>{
         match c{
             '#' =>comment=true,
             '\''|'"'=>{quote=Some(c);cur.push(c);}
-            '('|'['=>{stack.push(if c=='(' {')'}else{']'});if stack.len()>34{return Err(invalid())}cur.push(c);}
-            ')'|']'=>{if stack.pop()!=Some(c){return Err(invalid())}cur.push(c);}
+            '('|'['|'{'=>{stack.push(if c=='(' {')'}else if c=='[' {']'}else{'}'});if stack.len()>34{return Err(invalid())}cur.push(c);}
+            ')'|']'|'}'=>{if stack.pop()!=Some(c){return Err(invalid())}cur.push(c);}
             ';'|'\\'=>return Err(invalid()),
             '\n'=>{
                 if stack.is_empty(){
@@ -136,6 +136,30 @@ impl Literals<'_> {
         }
     }
 
+    fn string(&mut self, quote: char) -> Result<String, AetherError> {
+        self.take(quote);
+        let mut out = String::new();
+        let mut chars = self.0.chars();
+        while let Some(c) = chars.next() {
+            if c == quote {
+                self.0 = chars.as_str();
+                return Ok(out);
+            }
+            out.push(if c == '\\' {
+                match chars.next().ok_or_else(invalid)? {
+                    'n' => '\n',
+                    't' => '\t',
+                    'r' => '\r',
+                    k @ ('\'' | '"' | '\\') => k,
+                    _ => return Err(invalid()),
+                }
+            } else {
+                c
+            });
+        }
+        Err(invalid())
+    }
+
     fn literal(&mut self, depth: usize) -> Result<Value, AetherError> {
         if depth > 32 {
             return Err(invalid());
@@ -143,28 +167,39 @@ impl Literals<'_> {
         self.0 = self.0.trim_start();
         let first = self.0.chars().next().ok_or_else(invalid)?;
         match first {
-            '\'' | '"' => {
-                self.take(first);
-                let mut out = String::new();
-                let mut chars = self.0.chars();
-                while let Some(c) = chars.next() {
-                    if c == first {
-                        self.0 = chars.as_str();
-                        return Ok(Value::String(out));
-                    }
-                    out.push(if c == '\\' {
-                        match chars.next().ok_or_else(invalid)? {
-                            'n' => '\n',
-                            't' => '\t',
-                            'r' => '\r',
-                            k @ ('\'' | '"' | '\\') => k,
-                            _ => return Err(invalid()),
-                        }
-                    } else {
-                        c
-                    });
+            '\'' | '"' => self.string(first).map(Value::String),
+            '{' => {
+                self.take('{');
+                let mut map = Map::new();
+                if self.take('}') {
+                    return Ok(Value::Object(map));
                 }
-                Err(invalid())
+                loop {
+                    self.0 = self.0.trim_start();
+                    let quote = self.0.chars().next().ok_or_else(invalid)?;
+                    if quote != '\'' && quote != '"' {
+                        return Err(invalid());
+                    }
+                    let key = self.string(quote)?;
+                    if map.contains_key(&key) || map.len() >= 256 {
+                        return Err(invalid());
+                    }
+                    if !self.take(':') {
+                        return Err(invalid());
+                    }
+                    let value = self.literal(depth + 1)?;
+                    map.insert(key, value);
+                    if self.take('}') {
+                        break;
+                    }
+                    if !self.take(',') {
+                        return Err(invalid());
+                    }
+                    if self.take('}') {
+                        break;
+                    }
+                }
+                Ok(Value::Object(map))
             }
             '(' | '[' => {
                 self.take(first);
@@ -189,7 +224,7 @@ impl Literals<'_> {
             _ => {
                 let len = self
                     .0
-                    .find(|c: char| c.is_whitespace() || matches!(c, ',' | ']' | ')'))
+                    .find(|c: char| c.is_whitespace() || matches!(c, ',' | ']' | ')' | '}'))
                     .unwrap_or(self.0.len());
                 let (token, rest) = self.0.split_at(len);
                 self.0 = rest;
@@ -290,5 +325,72 @@ bpy.ops.object.modifier_add(object="Cube", type="BEVEL", width=0.2)
         assert_eq!(ok[0].operator_id, "mesh.primitive_cube_add");
         assert!(parse_safe_bpy_script("import os\nos.system('dir')").is_err());
         assert!(parse_safe_bpy_script("eval('1+1')").is_err());
+    }
+
+    #[test]
+    fn parses_nested_string_key_dictionaries_as_data() {
+        let parsed = parse_safe_bpy_script(
+            r#"bpy.ops.mesh.loopcut_slide(MESH_OT_loopcut={"number_cuts": 2, "object_index": 0}, TRANSFORM_OT_edge_slide={"value": 0.0})"#,
+        )
+        .unwrap();
+        assert_eq!(parsed.len(), 1);
+        assert_eq!(parsed[0].operator_id, "mesh.loopcut_slide");
+        assert_eq!(
+            serde_json::Value::Object(parsed[0].kwargs.clone()),
+            serde_json::json!({
+                "MESH_OT_loopcut": {"number_cuts": 2, "object_index": 0},
+                "TRANSFORM_OT_edge_slide": {"value": 0.0}
+            })
+        );
+
+        let parsed = parse_safe_bpy_script(
+            r#"bpy.ops.a.b(payload={"clé": {"été": "l'air", "": {}}, "empty": {}})"#,
+        )
+        .unwrap();
+        assert_eq!(
+            serde_json::Value::Object(parsed[0].kwargs.clone()),
+            serde_json::json!({
+                "payload": {"clé": {"été": "l'air", "": {}}, "empty": {}}
+            })
+        );
+    }
+
+    #[test]
+    fn rejects_unsafe_or_malformed_dictionaries_and_enforces_budgets() {
+        for script in [
+            r#"bpy.ops.a.b(x={"a": 1, "a": 2})"#,
+            r#"bpy.ops.a.b(x={1: 2})"#,
+            r#"bpy.ops.a.b(x={"a" 1})"#,
+            r#"bpy.ops.a.b(x={"a": 1 "b": 2})"#,
+            r#"bpy.ops.a.b(x={"a": 1 for a in [1]})"#,
+            r#"bpy.ops.a.b(x={**{"a": 1}})"#,
+            r#"bpy.ops.a.b(x={1, 2})"#,
+            r#"bpy.ops.a.b(x={"a": "\u0041"})"#,
+            r#"bpy.ops.a.b(x={"a": 1,,})"#,
+            r#"bpy.ops.a.b(x={"a": 1}); __import__("os").system("id")"#,
+        ] {
+            assert!(parse_safe_bpy_script(script).is_err(), "{script}");
+        }
+
+        let entries = (0..256)
+            .map(|i| format!("\"k{i}\":{i}"))
+            .collect::<Vec<_>>()
+            .join(",");
+        let parsed = parse_safe_bpy_script(&format!("bpy.ops.a.b(x={{{}}})", entries)).unwrap();
+        assert_eq!(parsed[0].kwargs["x"].as_object().unwrap().len(), 256);
+        let entries = (0..257)
+            .map(|i| format!("\"k{i}\":{i}"))
+            .collect::<Vec<_>>()
+            .join(",");
+        assert!(parse_safe_bpy_script(&format!("bpy.ops.a.b(x={{{}}})", entries)).is_err());
+
+        let deep = format!(
+            "bpy.ops.a.b(x={}1{})",
+            "{\"a\":".repeat(33),
+            "}".repeat(33)
+        );
+        assert!(parse_safe_bpy_script(&deep).is_err());
+        let oversized = format!("bpy.ops.a.b(x='{}')", "x".repeat(1_048_576));
+        assert!(parse_safe_bpy_script(&oversized).is_err());
     }
 }

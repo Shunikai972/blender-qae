@@ -5,7 +5,7 @@
 - **Tag / describe Git** : `v5.2.2`
 - **Commit Git verrouillé** : `d13f752e3b9c4f8c261cda552b1021f8bcc0382c`
 - **Date du commit** : `2026-09-14 17:14:06 +0200`
-- **Date d'analyse** : `2026-12-24T22:42:24.029895+00:00`
+- **Date d'analyse** : `2026-12-26T01:58:53.351042+00:00`
 
 ## Volumes mesurés sur le dépôt réel
 

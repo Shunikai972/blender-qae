@@ -1,0 +1,173 @@
+{
+  "reference": "5.2.2 LTS",
+  "workload": "10 point meshes, 1 worker, 3 processes per size; RSS bytes",
+  "rows": [
+    {
+      "arc_snapshot_ns": 4400,
+      "cache_hit_mean_ns": 10,
+      "full_ns": 595900,
+      "invalidate_two_ns": 1600,
+      "lazy_one_ns": 41100,
+      "objects": 10,
+      "vertices": 10000,
+      "world_point": [
+        0.5,
+        -1.0,
+        2.0
+      ],
+      "trial": 0,
+      "rss": 6746112,
+      "peak_rss": 6746112,
+      "error": 0.0
+    },
+    {
+      "arc_snapshot_ns": 2300,
+      "cache_hit_mean_ns": 9,
+      "full_ns": 311200,
+      "invalidate_two_ns": 700,
+      "lazy_one_ns": 29900,
+      "objects": 10,
+      "vertices": 10000,
+      "world_point": [
+        0.5,
+        -1.0,
+        2.0
+      ],
+      "trial": 1,
+      "rss": 6742016,
+      "peak_rss": 6742016,
+      "error": 0.0
+    },
+    {
+      "arc_snapshot_ns": 2400,
+      "cache_hit_mean_ns": 9,
+      "full_ns": 331600,
+      "invalidate_two_ns": 1100,
+      "lazy_one_ns": 30700,
+      "objects": 10,
+      "vertices": 10000,
+      "world_point": [
+        0.5,
+        -1.0,
+        2.0
+      ],
+      "trial": 2,
+      "rss": 6737920,
+      "peak_rss": 6737920,
+      "error": 0.0
+    },
+    {
+      "arc_snapshot_ns": 2700,
+      "cache_hit_mean_ns": 9,
+      "full_ns": 2100800,
+      "invalidate_two_ns": 700,
+      "lazy_one_ns": 213400,
+      "objects": 10,
+      "vertices": 100000,
+      "world_point": [
+        0.5,
+        -1.0,
+        2.0
+      ],
+      "trial": 0,
+      "rss": 16048128,
+      "peak_rss": 16048128,
+      "error": 0.0
+    },
+    {
+      "arc_snapshot_ns": 2900,
+      "cache_hit_mean_ns": 9,
+      "full_ns": 2461300,
+      "invalidate_two_ns": 800,
+      "lazy_one_ns": 194600,
+      "objects": 10,
+      "vertices": 100000,
+      "world_point": [
+        0.5,
+        -1.0,
+        2.0
+      ],
+      "trial": 1,
+      "rss": 16039936,
+      "peak_rss": 16039936,
+      "error": 0.0
+    },
+    {
+      "arc_snapshot_ns": 2600,
+      "cache_hit_mean_ns": 9,
+      "full_ns": 2304300,
+      "invalidate_two_ns": 1100,
+      "lazy_one_ns": 197900,
+      "objects": 10,
+      "vertices": 100000,
+      "world_point": [
+        0.5,
+        -1.0,
+        2.0
+      ],
+      "trial": 2,
+      "rss": 16044032,
+      "peak_rss": 16044032,
+      "error": 0.0
+    },
+    {
+      "arc_snapshot_ns": 3100,
+      "cache_hit_mean_ns": 9,
+      "full_ns": 23435500,
+      "invalidate_two_ns": 1200,
+      "lazy_one_ns": 2460000,
+      "objects": 10,
+      "vertices": 1000000,
+      "world_point": [
+        0.5,
+        -1.0,
+        2.0
+      ],
+      "trial": 0,
+      "rss": 106512384,
+      "peak_rss": 108756992,
+      "error": 0.0
+    },
+    {
+      "arc_snapshot_ns": 3600,
+      "cache_hit_mean_ns": 9,
+      "full_ns": 24219100,
+      "invalidate_two_ns": 1800,
+      "lazy_one_ns": 2339000,
+      "objects": 10,
+      "vertices": 1000000,
+      "world_point": [
+        0.5,
+        -1.0,
+        2.0
+      ],
+      "trial": 1,
+      "rss": 106516480,
+      "peak_rss": 108761088,
+      "error": 0.0
+    },
+    {
+      "arc_snapshot_ns": 3800,
+      "cache_hit_mean_ns": 9,
+      "full_ns": 25161900,
+      "invalidate_two_ns": 1700,
+      "lazy_one_ns": 2523900,
+      "objects": 10,
+      "vertices": 1000000,
+      "world_point": [
+        0.5,
+        -1.0,
+        2.0
+      ],
+      "trial": 2,
+      "rss": 106512384,
+      "peak_rss": 108752896,
+      "error": 0.0
+    }
+  ],
+  "tolerance": 0,
+  "max_error": 0.0,
+  "executable_sha256": "27a7eabb6cbd8d71830f964a3592740b2532d8aef8524714bff3a59413867628",
+  "executable_mtime_ns": 1798238103275522200,
+  "scope_note": "Re-executed pre-existing release point-cloud benchmark; not the newly compiled world-surface example, not a pre/post optimization comparison."
+}

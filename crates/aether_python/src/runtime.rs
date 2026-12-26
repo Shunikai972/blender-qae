@@ -52,7 +52,7 @@ impl<T:Clone> BpyRuntime<T>{
             if cmd.operator_id.len()>budget {return Err(bad("Typed plan exceeds data budget"))}
             budget-=cmd.operator_id.len();
             if cmd.kwargs.len()>256 || !cmd.kwargs.iter().all(|(k,v)|{
-                if k.len()>budget{return false}budget-=k.len();bounded(v,0,&mut budget)
+                if !crate::identifier(k)||k.len()>budget{return false}budget-=k.len();bounded(v,0,&mut budget)
             }) {
                 return Err(bad("Typed plan exceeds data budget"))
             }
@@ -74,8 +74,14 @@ fn bounded(v:&Value,depth:usize,budget:&mut usize)->bool{
     match v{
         Value::Array(values)=>values.iter().all(|v|bounded(v,depth+1,budget)),
         Value::String(s)=>{if s.len()>*budget{return false}*budget-=s.len();true},
-        // Objects are not literals recognized by the compatibility parser.
-        Value::Object(_)=>false,
+        Value::Object(entries)=>{
+            if entries.len()>256{return false}
+            entries.iter().all(|(k,v)|{
+                if k.len()>*budget{return false}
+                *budget-=k.len();
+                bounded(v,depth+1,budget)
+            })
+        },
         _=>true,
     }
 }
@@ -103,5 +109,53 @@ mod tests{
         assert_eq!(rt.execute(&mut s,&format!("{script}\n{script}"),&policy).unwrap(),vec![Value::from(3),Value::from(6)]);
         assert_eq!(s,6);
         assert!(rt.execute(&mut s,&format!("{script}\n{script}\n{script}"),&policy).is_err());
+    }
+    #[test]fn nested_objects_commit_and_roll_back(){
+        let mut rt=BpyRuntime::<i64>::default();
+        rt.register("mesh.native_nested",|s,args|{
+            let n=args.get("nested").and_then(Value::as_object)
+                .and_then(|o|o.get("n")).and_then(Value::as_i64)
+                .ok_or_else(||bad("Expected nested integer"))?;
+            *s+=n;
+            Ok(Value::from(*s))
+        }).unwrap();
+        let command=||BpyCommand{
+            operator_id:"mesh.native_nested".into(),
+            kwargs:Map::from_iter([("nested".into(),serde_json::json!({"n":3}))]),
+        };
+        let mut s=0;
+        assert!(rt.execute_plan(&mut s,&[command()],&ExecutionPolicy::default()).is_err());
+        assert_eq!(s,0);
+        let policy=ExecutionPolicy::native_only(["mesh.native_nested".into()],2).unwrap();
+        assert_eq!(rt.execute_plan(&mut s,&[command()],&policy).unwrap(),vec![Value::from(3)]);
+        assert_eq!(s,3);
+        let mut invalid=command();
+        invalid.kwargs=Map::from_iter([("nested".into(),serde_json::json!({"n":"bad"}))]);
+        assert!(rt.execute_plan(&mut s,&[command(),invalid],&policy).is_err());
+        assert_eq!(s,3);
+        assert_eq!(rt.execute(&mut s,r#"bpy.ops.mesh.native_nested(nested={"n":3})"#,&policy).unwrap(),vec![Value::from(6)]);
+        assert_eq!(s,6);
+    }
+    #[test]fn typed_plan_rejects_unbounded_nested_values(){
+        let mut rt=BpyRuntime::<i64>::default();
+        rt.register("mesh.native_nested",|s,_|{*s+=1;Ok(Value::from(*s))}).unwrap();
+        let policy=ExecutionPolicy::native_only(["mesh.native_nested".into()],1).unwrap();
+        let command=|kwargs:Map<String,Value>|BpyCommand{operator_id:"mesh.native_nested".into(),kwargs};
+        let reject=|cmd:BpyCommand|{
+            let mut s=7;
+            assert!(rt.execute_plan(&mut s,&[cmd],&policy).is_err());
+            assert_eq!(s,7);
+        };
+        let mut deep=Value::from(1);
+        for _ in 0..33{
+            deep=Value::Object(Map::from_iter([("n".into(),deep)]));
+        }
+        reject(command(Map::from_iter([("nested".into(),deep)])));
+        let many=(0..257).map(|i|(i.to_string(),Value::from(0))).collect();
+        reject(command(Map::from_iter([("nested".into(),Value::Object(many))])));
+        reject(command(Map::from_iter([("bad-key".into(),Value::from(1))])));
+        let large="x".repeat(1_048_576);
+        reject(command(Map::from_iter([("nested".into(),Value::Object(Map::from_iter([(large.clone(),Value::from(0))])))])));
+        reject(command(Map::from_iter([("nested".into(),Value::Object(Map::from_iter([("s".into(),Value::String(large))])))])));
     }
 }

@@ -1,0 +1,329 @@
+{
+  "wave": "272_topo",
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "passed": 60,
+  "failed": 0,
+  "nodes": [
+    "GeometryNodeEdgesOfVertex",
+    "GeometryNodeInputMeshEdgeVertices",
+    "GeometryNodeCornersOfEdge",
+    "GeometryNodeEdgesOfCorner",
+    "GeometryNodeOffsetCornerInFace",
+    "GeometryNodeInputEdgeSmooth",
+    "GeometryNodeInputShadeSmooth",
+    "GeometryNodeInputMaterialIndex",
+    "GeometryNodeMaterialSelection",
+    "GeometryNodeSetMaterial",
+    "GeometryNodeReplaceMaterial",
+    "GeometryNodeSplitEdges",
+    "GeometryNodeFlipFaces",
+    "GeometryNodeTriangulate",
+    "GeometryNodeScaleElements",
+    "GeometryNodeSetShadeSmooth",
+    "GeometryNodeSetPosition",
+    "GeometryNodeDeleteGeometry"
+  ],
+  "cases": {
+    "edges_of_vertex_default": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "edges_of_vertex_total": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "edges_of_vertex_weighted": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "edge_vert_1": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "edge_vert_2": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "corners_of_edge_default": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "corners_of_edge_total": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "corners_of_edge_weighted": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "edges_of_corner_next": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "edges_of_corner_prev": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "offset_corner_plus1": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "offset_corner_minus2": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "input_edge_smooth": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "input_shade_smooth": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "input_material_index": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "material_selection_matb": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "edge_pos_1": {
+      "pass": true,
+      "max_abs_error": 4.768371586472142e-08,
+      "tolerance": 1e-05
+    },
+    "edge_pos_2": {
+      "pass": true,
+      "max_abs_error": 4.768371586472142e-08,
+      "tolerance": 1e-05
+    },
+    "set_material.materials": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "set_material.material_indices": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "set_material.counts": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "replace_material.materials": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "replace_material.material_indices": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "replace_material.counts": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "split_edges.counts": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "split_edges.sorted_verts": {
+      "pass": true,
+      "max_abs_error": 4.768371586472142e-08,
+      "tolerance": 1e-05
+    },
+    "split_edges.face_arities": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "triangulate_short.counts": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "triangulate_short.sorted_verts": {
+      "pass": true,
+      "max_abs_error": 4.768371586472142e-08,
+      "tolerance": 1e-05
+    },
+    "triangulate_short.face_arities": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "scale_face_uniform.counts": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "scale_face_uniform.sorted_verts": {
+      "pass": true,
+      "max_abs_error": 4.768371586472142e-08,
+      "tolerance": 1e-05
+    },
+    "scale_face_uniform.face_arities": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "scale_face_axis.counts": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "scale_face_axis.sorted_verts": {
+      "pass": true,
+      "max_abs_error": 2.384185791015625e-07,
+      "tolerance": 1e-05
+    },
+    "scale_face_axis.face_arities": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "scale_edge_uniform.counts": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "scale_edge_uniform.sorted_verts": {
+      "pass": true,
+      "max_abs_error": 4.768371586472142e-08,
+      "tolerance": 1e-05
+    },
+    "scale_edge_uniform.face_arities": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "set_position.counts": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "set_position.sorted_verts": {
+      "pass": true,
+      "max_abs_error": 4.768371586472142e-08,
+      "tolerance": 1e-05
+    },
+    "set_position.face_arities": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "delete_point_all.counts": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "delete_point_all.sorted_verts": {
+      "pass": true,
+      "max_abs_error": 4.768371586472142e-08,
+      "tolerance": 1e-05
+    },
+    "delete_point_all.face_arities": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "delete_edge_edge_face.counts": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "delete_edge_edge_face.sorted_verts": {
+      "pass": true,
+      "max_abs_error": 4.768371586472142e-08,
+      "tolerance": 1e-05
+    },
+    "delete_edge_edge_face.face_arities": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "delete_face_only_face.counts": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "delete_face_only_face.sorted_verts": {
+      "pass": true,
+      "max_abs_error": 4.768371586472142e-08,
+      "tolerance": 1e-05
+    },
+    "delete_face_only_face.face_arities": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "delete_face_all.counts": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "delete_face_all.sorted_verts": {
+      "pass": true,
+      "max_abs_error": 4.768371586472142e-08,
+      "tolerance": 1e-05
+    },
+    "delete_face_all.face_arities": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "flip_faces.verts": {
+      "pass": true,
+      "max_abs_error": 4.768371586472142e-08,
+      "tolerance": 1e-05
+    },
+    "flip_faces.faces": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "triangulate_fixed.face_count": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "triangulate_fixed.faces": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "set_shade_smooth.shade_smooth": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "set_shade_smooth.edge_smooth": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    }
+  }
+}

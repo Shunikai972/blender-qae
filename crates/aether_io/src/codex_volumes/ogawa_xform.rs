@@ -15,7 +15,7 @@ fn rotation(axis:[f64;3],angle:f64)->Result<XformMatrix,AetherError>{
 #[derive(Clone,Debug)]
 pub struct OgawaXformFrame {pub local_abc:XformMatrix,pub inherits_parent:bool,pub operations:Vec<u8>,pub channels:Vec<f64>}
 #[derive(Clone,Copy,Debug)]pub enum OgawaTimeSelect{Floor,Nearest}
-fn choose(p:&OgawaProperty<'_>,clocks:&[OgawaClock],seconds:f64,select:OgawaTimeSelect)->Result<usize,AetherError>{
+pub(super) fn choose(p:&OgawaProperty<'_>,clocks:&[OgawaClock],seconds:f64,select:OgawaTimeSelect)->Result<usize,AetherError>{
     if p.count==0||!seconds.is_finite(){return Err(bad())}
     // Constant physical payloads can advertise many logical samples on time sampler 0
     // whose max sample count is one (official cube-rotating1.abc). Do not ask

@@ -13,3 +13,6 @@ aether_render = { workspace = true, optional = true }
 
 [features]
 vulkan = ["dep:aether_render", "aether_render/vulkan"]
+
+[dependencies.aether_scene]
+workspace = true

@@ -3,14 +3,49 @@
 use super::{AetherError,Node,Val,parse_node,find_child};
 use std::collections::BTreeMap;
 pub const TICKS_PER_SECOND:i64=46_186_158_000;
+/// Authored FBX `AnimationLayer` composition metadata matching pinned `ufbx.c`.
+#[derive(Clone,Copy,Debug)]
+pub struct LayerMeta{
+    /// Normalized weight in `[0, 1]` (FBX stores percent in `[0, 100]`).
+    pub weight:f64,
+    pub mute:bool,
+    pub solo:bool,
+    /// `0` = Additive, `1` = Override, `2` = OverridePassthrough.
+    pub blend_mode:i32,
+    /// `0` = ByLayer (quaternion/matrix), `1` = ByChannel (Euler component).
+    pub rotation_accumulation:i32,
+    /// `0` = Multiply (power blend), `1` = Additive (linear component).
+    pub scale_accumulation:i32,
+}
+impl Default for LayerMeta{
+    fn default()->Self{Self{weight:1.,mute:false,solo:false,blend_mode:0,rotation_accumulation:0,scale_accumulation:0}}
+}
 pub struct Curve {pub target_id:i64,pub target:String,pub property:String,pub component:String,pub key_times:Vec<i64>,pub values:Vec<f64>,pub flags:Vec<i32>}
-pub struct Layer {pub name:String,pub curves:Vec<Curve>}
-pub struct Clip {pub name:String,pub layers:BTreeMap<i64,Layer>}
+pub struct Layer {pub name:String,pub meta:LayerMeta,pub curves:Vec<Curve>}
+pub struct Clip {pub name:String,pub layer_order:Vec<i64>,pub layers:BTreeMap<i64,Layer>}
 #[path="fbx_tangents.rs"]
 mod tangents;
 pub use tangents::{DetailedCurve,SourceTangent};
-pub struct DetailedLayer{pub name:String,pub curves:Vec<DetailedCurve>}
-pub struct DetailedClip{pub name:String,pub layers:BTreeMap<i64,DetailedLayer>}
+pub struct DetailedLayer{pub name:String,pub meta:LayerMeta,pub curves:Vec<DetailedCurve>}
+pub struct DetailedClip{pub name:String,pub layer_order:Vec<i64>,pub layers:BTreeMap<i64,DetailedLayer>}
+fn parse_layer_meta(n:&Node)->LayerMeta{
+    let mut m=LayerMeta::default();
+    let Some(p70)=find_child(n,"Properties70") else{return m};
+    for p in p70.children.iter().filter(|c|c.name=="P"){
+        let Some(k)=p.props.first().and_then(Val::as_str) else{continue};
+        let Some(v)=p.props.get(4).and_then(Val::as_f64).filter(|x|x.is_finite()) else{continue};
+        match k{
+            "Weight"=>{let mut w=v/100.;if w<0.{w=0.;}if w>0.99999{w=1.;}m.weight=w;}
+            "Mute"=>m.mute=v!=0.,
+            "Solo"=>m.solo=v!=0.,
+            "BlendMode"=>m.blend_mode=v as i32,
+            "RotationAccumulationMode"=>m.rotation_accumulation=v as i32,
+            "ScaleAccumulationMode"=>m.scale_accumulation=v as i32,
+            _=>{}
+        }
+    }
+    m
+}
 fn bad(t:&str)->AetherError {AetherError::ParseError(t.into())}
 impl Curve {
     /// Clamp endpoints and evaluate stored constant, constant-next or linear intervals.
@@ -32,7 +67,7 @@ impl Curve {
 fn array<'a>(n:&'a Node,s:&str)->Option<&'a Val>{find_child(n,s)?.props.first()}
 /// Historical ABI: preserve curve metadata and explicit constant/linear sampler.
 pub fn read(bytes:&[u8])->Result<BTreeMap<i64,Clip>,AetherError>{
-    Ok(read_detailed(bytes)?.into_iter().map(|(id,c)|(id,Clip{name:c.name,layers:c.layers.into_iter().map(|(i,l)|(i,Layer{name:l.name,curves:l.curves.into_iter().map(|c|c.curve).collect()})).collect()})).collect())
+    Ok(read_detailed(bytes)?.into_iter().map(|(id,c)|(id,Clip{name:c.name,layer_order:c.layer_order,layers:c.layers.into_iter().map(|(i,l)|(i,Layer{name:l.name,meta:l.meta,curves:l.curves.into_iter().map(|c|c.curve).collect()})).collect()})).collect())
 }
 /// Rich source reader including run-length encoded attribute floats for source cubic sampling.
 pub fn read_detailed(bytes:&[u8])->Result<BTreeMap<i64,DetailedClip>,AetherError>{
@@ -53,8 +88,29 @@ pub fn read_detailed(bytes:&[u8])->Result<BTreeMap<i64,DetailedClip>,AetherError
     }
     let links=|id:i64|conns.get(&id).map(Vec::as_slice).unwrap_or(&[]);
     let name=|n:&Node|n.props.get(1).and_then(Val::as_str).unwrap_or("").to_owned();
-    let mut out:BTreeMap<_,_>=nodes.iter().filter(|(_,n)|n.name=="AnimationStack").map(|(&id,n)|(id,DetailedClip{name:name(n),layers:BTreeMap::new()})).collect();
-    for (&id,n) in &nodes{if n.name=="AnimationLayer"{for &(parent,_) in links(id){if let Some(c)=out.get_mut(&parent){c.layers.insert(id,DetailedLayer{name:name(n),curves:vec![]});}}}}
+    let mut out:BTreeMap<_,_>=nodes.iter().filter(|(_,n)|n.name=="AnimationStack").map(|(&id,n)|(id,DetailedClip{name:name(n),layer_order:vec![],layers:BTreeMap::new()})).collect();
+    // Preserve authored layer connection order (FBX `Connections` order defines stack evaluation order).
+    let mut pos2=27;
+    while let Some(Some(n))=parse_node(bytes,&mut pos2,v>=7500){
+        if n.name=="Connections"{
+            for c in n.children{
+                if matches!(c.props.first().and_then(Val::as_str),Some("OO"|"OP")){
+                    if let(Some(child),Some(parent))=(c.props.get(1).and_then(Val::as_i64),c.props.get(2).and_then(Val::as_i64)){
+                        if let Some(node)=nodes.get(&child){
+                            if node.name=="AnimationLayer"{
+                                if let Some(clip)=out.get_mut(&parent){
+                                    if !clip.layers.contains_key(&child){
+                                        clip.layer_order.push(child);
+                                        clip.layers.insert(child,DetailedLayer{name:name(node),meta:parse_layer_meta(node),curves:vec![]});
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
     for (&cid,c) in &nodes{if c.name!="AnimationCurve"{continue;}
         let Some(Val::I64Arr(times))=array(c,"KeyTime") else{return Err(bad("Missing curve times"));};
         let values:Vec<f64>=match array(c,"KeyValueFloat"){Some(Val::F32Arr(x))=>x.iter().map(|&v|v as f64).collect(),Some(Val::F64Arr(x))=>x.clone(),_=>return Err(bad("Missing curve values"))};

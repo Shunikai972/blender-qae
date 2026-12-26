@@ -1,0 +1,209 @@
+{
+  "wave": 263,
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "passed": 40,
+  "failed": 0,
+  "cases": {
+    "curve_quadratic_bezier_verts": {
+      "pass": true,
+      "max_abs_error": 1.5894571969710114e-07,
+      "tolerance": 1e-05
+    },
+    "curve_quadratic_bezier_len": {
+      "pass": true,
+      "max_abs_error": 4.2427918955922905e-08,
+      "tolerance": 1e-05
+    },
+    "curve_spiral_verts": {
+      "pass": true,
+      "max_abs_error": 7.85072881037685e-07,
+      "tolerance": 1e-05
+    },
+    "curve_spiral_len": {
+      "pass": true,
+      "max_abs_error": 1.3373126606097685e-07,
+      "tolerance": 1e-05
+    },
+    "curve_star_verts": {
+      "pass": true,
+      "max_abs_error": 3.015891689717165e-07,
+      "tolerance": 1e-05
+    },
+    "curve_star_len": {
+      "pass": true,
+      "max_abs_error": 5.130729157087899e-07,
+      "tolerance": 1e-05
+    },
+    "bound_box.vert_count": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "bound_box.face_count": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "bound_box.face_arities": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "bound_box.sorted_verts": {
+      "pass": true,
+      "max_abs_error": 1.1920928955078125e-07,
+      "tolerance": 1e-05
+    },
+    "bound_box.bounds_min": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "bound_box.bounds_max": {
+      "pass": true,
+      "max_abs_error": 1.1920928955078125e-07,
+      "tolerance": 1e-05
+    },
+    "bound_box.surface_area": {
+      "pass": true,
+      "max_abs_error": 1.4257431075748173e-06,
+      "tolerance": 0.0001
+    },
+    "bound_box.abs_volume": {
+      "pass": true,
+      "max_abs_error": 7.983843524073109e-07,
+      "tolerance": 0.0001
+    },
+    "convex_hull.vert_count": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "convex_hull.face_count": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "convex_hull.face_arities": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "convex_hull.sorted_verts": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "convex_hull.bounds_min": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "convex_hull.bounds_max": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "convex_hull.surface_area": {
+      "pass": true,
+      "max_abs_error": 4.050033943769904e-07,
+      "tolerance": 0.0001
+    },
+    "convex_hull.abs_volume": {
+      "pass": true,
+      "max_abs_error": 8.443991461604128e-08,
+      "tolerance": 0.0001
+    },
+    "dual_mesh_box.vert_count": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "dual_mesh_box.face_count": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "dual_mesh_box.face_arities": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "dual_mesh_box.sorted_verts": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "dual_mesh_box.bounds_min": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "dual_mesh_box.bounds_max": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "dual_mesh_box.surface_area": {
+      "pass": true,
+      "max_abs_error": 3.108724855316325e-08,
+      "tolerance": 0.0001
+    },
+    "dual_mesh_box.abs_volume": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0.0001
+    },
+    "topology.vertex_neighbors": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "topology.corners_of_vertex": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "topology.face_is_planar": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "topology.corners_of_face": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "topology.face_of_corner": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "topology.vert_of_corner": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "topology.edge_neighbors_sorted": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "topology.edge_angles_sorted": {
+      "pass": true,
+      "max_abs_error": 2.3167816620706105e-07,
+      "tolerance": 1e-05
+    },
+    "topology.total_face_area": {
+      "pass": true,
+      "max_abs_error": 3.6280574988722947e-07,
+      "tolerance": 1e-05
+    },
+    "topology.island_count": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    }
+  }
+}

@@ -22,7 +22,7 @@ pub fn export_blend_scene(
         let m = item.mesh;
         let tr = &item.transform;
         if item.name.is_empty()
-            || item.name.len() > 63
+            || item.name.len() > 255
             || item.name.contains('\0')
             || !names.insert(item.name)
             || m.faces.is_empty()
@@ -53,7 +53,11 @@ pub fn export_blend_scene(
             .unwrap_or_else(|| panic!("Missing pinned SDNA field {ty}.{name}"))
     };
     let id = |buf: &mut [u8], prefix: &str, name: &str| {
-        write_id_name(buf, off("ID", "name"), prefix, name);
+        // The pinned 5.2 layout uses name[258]. Retain the shorter writer for legacy templates.
+        let field = schema.get_struct("ID").unwrap().field("name").unwrap();
+        let slot = &mut buf[field.offset..field.offset + field.size];
+        slot[..2].copy_from_slice(prefix.as_bytes());
+        slot[2..2 + name.len()].copy_from_slice(name.as_bytes());
         write_i32_at(buf, off("ID", "us"), 1);
     };
     let mut out = b"BLENDER17-01v0502".to_vec();
@@ -202,7 +206,10 @@ pub fn export_blend_scene(
         write_u64_at(&mut m, off("Mesh", "poly_offset_indices"), po);
         write_u64_at(&mut m, off("Mesh", "attribute_storage.dna_attributes"), attrs);
         write_f32x3_at(&mut m, off("Mesh", "size"), [1.; 3]);
+        let mut groups = Vec::new();
+        codex_deform::write_groups(&schema, item.mesh, &mut m, &mut groups, &mut alloc)?;
         write_large_bhead8(&mut out, "ME", idx("Mesh"), me, &m, 1);
+        out.extend(groups);
         for (nr, ptr, count, bytes) in blocks {
             write_large_bhead8(&mut out, "DATA", nr, ptr, &bytes, count);
         }

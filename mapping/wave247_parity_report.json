@@ -1,0 +1,116 @@
+{
+  "wave": 247,
+  "blender_version": "5.2.2 LTS",
+  "blender_commit": "d13f752e3b9c4f8c261cda552b1021f8bcc0382c",
+  "throughput": {
+    "bench_768x432_8spp_ms": 1491.06,
+    "m_samples_per_s": 1.78
+  },
+  "total": 6,
+  "passed": 6,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "hero_radial_nishita_lit",
+      "aether": [
+        11.841595,
+        11.495328,
+        0
+      ],
+      "blender": [
+        11.961849212646484,
+        11.654040336608887,
+        0.0
+      ],
+      "max_abs": 0.15871233660888606,
+      "max_rel": 0.013618653447622137,
+      "tolerance": 0.04,
+      "pass": true
+    },
+    {
+      "name": "hero_bump_nishita_lit",
+      "aether": [
+        9.072347,
+        9.454562,
+        10.263036
+      ],
+      "blender": [
+        8.989718437194824,
+        9.415704727172852,
+        10.343137741088867
+      ],
+      "max_abs": 0.08262856280517639,
+      "max_rel": 0.009191451699232531,
+      "tolerance": 0.04,
+      "pass": true
+    },
+    {
+      "name": "hero_bevel_cube_edge",
+      "aether": [
+        0.4856496,
+        0,
+        0.87290907
+      ],
+      "blender": [
+        0.4797741174697876,
+        0.0,
+        0.8707290887832642
+      ],
+      "max_abs": 0.005875482530212417,
+      "max_rel": 0.012246351598119314,
+      "tolerance": 0.04,
+      "pass": true
+    },
+    {
+      "name": "hero_normal_map_tangent",
+      "aether": [
+        -0.49226213,
+        0.49226236,
+        0.71788263
+      ],
+      "blender": [
+        -0.4922623634338379,
+        0.4922623634338379,
+        0.7178826928138733
+      ],
+      "max_abs": 2.3343383787066685e-07,
+      "max_rel": 4.7420614536183474e-07,
+      "tolerance": 0.0005,
+      "pass": true
+    },
+    {
+      "name": "hero_vector_transform_cam",
+      "aether": [
+        -15,
+        -0.5,
+        3
+      ],
+      "blender": [
+        -15.0,
+        -0.5,
+        3.0
+      ],
+      "max_abs": 0.0,
+      "max_rel": 0.0,
+      "tolerance": 0.0005,
+      "pass": true
+    },
+    {
+      "name": "hero_ies_emitter",
+      "aether": [
+        6.7237477,
+        6.7237477,
+        6.7237477
+      ],
+      "blender": [
+        6.7237443923950195,
+        6.7237443923950195,
+        6.7237443923950195
+      ],
+      "max_abs": 3.307604980129497e-06,
+      "max_rel": 4.919290185793808e-07,
+      "tolerance": 0.0005,
+      "pass": true
+    }
+  ]
+}

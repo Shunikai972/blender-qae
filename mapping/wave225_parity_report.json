@@ -1,0 +1,185 @@
+{
+  "wave": 225,
+  "blender_version": "5.2.2 LTS",
+  "passed": 11,
+  "total": 11,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "gabor_2d_phase",
+      "pass": true,
+      "max_error": 3.1e-05,
+      "tolerance": 0.0005,
+      "aether": [
+        0.5794,
+        0.5794,
+        0.5794
+      ],
+      "blender": [
+        0.579431,
+        0.579431,
+        0.579431
+      ]
+    },
+    {
+      "name": "gabor_2d_intensity",
+      "pass": true,
+      "max_error": 9e-06,
+      "tolerance": 0.0005,
+      "aether": [
+        0.207839,
+        0.207839,
+        0.207839
+      ],
+      "blender": [
+        0.207847,
+        0.207847,
+        0.207847
+      ]
+    },
+    {
+      "name": "gabor_3d_value",
+      "pass": true,
+      "max_error": 9e-06,
+      "tolerance": 0.0005,
+      "aether": [
+        0.487359,
+        0.487359,
+        0.487359
+      ],
+      "blender": [
+        0.487368,
+        0.487368,
+        0.487368
+      ]
+    },
+    {
+      "name": "gabor_3d_phase",
+      "pass": true,
+      "max_error": 2e-05,
+      "tolerance": 0.0005,
+      "aether": [
+        0.023868,
+        0.023868,
+        0.023868
+      ],
+      "blender": [
+        0.023848,
+        0.023848,
+        0.023848
+      ]
+    },
+    {
+      "name": "gabor_3d_intensity",
+      "pass": true,
+      "max_error": 1.8e-05,
+      "tolerance": 0.0005,
+      "aether": [
+        0.169219,
+        0.169219,
+        0.169219
+      ],
+      "blender": [
+        0.169237,
+        0.169237,
+        0.169237
+      ]
+    },
+    {
+      "name": "voronoi_2d_color",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.039058,
+        0.337083,
+        0.094003
+      ],
+      "blender": [
+        0.039058,
+        0.337083,
+        0.094003
+      ]
+    },
+    {
+      "name": "voronoi_2d_position",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.212,
+        0.256465,
+        0
+      ],
+      "blender": [
+        0.212,
+        0.256465,
+        0.0
+      ]
+    },
+    {
+      "name": "wave_bands_y",
+      "pass": true,
+      "max_error": 2.6e-05,
+      "tolerance": 0.0005,
+      "aether": [
+        0.017647,
+        0.017647,
+        0.017647
+      ],
+      "blender": [
+        0.017672,
+        0.017672,
+        0.017672
+      ]
+    },
+    {
+      "name": "wave_bands_diagonal",
+      "pass": true,
+      "max_error": 2e-05,
+      "tolerance": 0.0005,
+      "aether": [
+        0.62333,
+        0.62333,
+        0.62333
+      ],
+      "blender": [
+        0.62335,
+        0.62335,
+        0.62335
+      ]
+    },
+    {
+      "name": "wave_rings_z",
+      "pass": true,
+      "max_error": 2.6e-05,
+      "tolerance": 0.0005,
+      "aether": [
+        0.687794,
+        0.687794,
+        0.687794
+      ],
+      "blender": [
+        0.687821,
+        0.687821,
+        0.687821
+      ]
+    },
+    {
+      "name": "wave_rings_spherical",
+      "pass": true,
+      "max_error": 3.5e-05,
+      "tolerance": 0.0005,
+      "aether": [
+        0.778169,
+        0.778169,
+        0.778169
+      ],
+      "blender": [
+        0.778204,
+        0.778204,
+        0.778204
+      ]
+    }
+  ]
+}

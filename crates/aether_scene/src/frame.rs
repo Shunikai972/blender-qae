@@ -1,7 +1,7 @@
 //! Explicit frame evaluation for object-space parenting, shared mesh datablocks,
 //! linear transform tracks, world-space Copy Location and nested collection instances.
 //! Never mutates the editable Scene. A successful frame publishes immutable COW data.
-use crate::{Scene,lattice::Lattice};
+use crate::{Scene,lattice::Lattice,object_constraints::ObjectConstraintKind};
 use aether_core::{AetherError,MeshId,ObjectId};
 use aether_depsgraph::evaluation::EvaluationGraph;
 use aether_geometry::{Mesh,Bvh};
@@ -149,6 +149,7 @@ impl FrameRuntime {
     pub fn evaluate_with_deformations(&mut self,scene:&Scene,options:&FrameOptions,deforms:&FrameDeformOptions,
                                      demand:&FrameDemand,workers:usize)->Result<Vec<FrameKey>,AetherError>{
         if !scene.frame.is_finite() {return Err(bad("Non-finite scene frame"))}
+        scene.validate_object_constraint_records()?;
         for &id in deforms.lattices.keys(){
             if scene.objects.get(&id).is_none_or(|o|o.object_type!="LATTICE"){
                 return Err(bad("Lattice context requires an actual lattice owner object"))
@@ -215,11 +216,14 @@ impl FrameRuntime {
             if constraints.iter().any(|c|!c.influence.is_finite() || !(0.0..=1.0).contains(&c.influence)) {
                 return Err(bad("Invalid Copy Location influence"))
             }
+            let canonical=scene.object_constraints.get(&id).map(Vec::as_slice).unwrap_or_default();
+            if !canonical.is_empty()&&!constraints.is_empty(){return Err(bad("Conflicting canonical and legacy Copy Location stack on same object"))}
             let mut ds=BTreeSet::new();
             if let Some(parent)=obj.parent {ds.insert(FrameKey::Matrix(parent));}
             ds.extend(constraints.iter().map(|c|FrameKey::Matrix(c.target)));
+            ds.extend(canonical.iter().filter(|c|c.is_effective()).filter_map(|c|c.target().map(FrameKey::Matrix)));
             topology.insert(FrameKey::Matrix(id),ds);
-            signatures.insert(FrameKey::Matrix(id),encode(&(t,pinv,obj.parent,constraints))?);
+            signatures.insert(FrameKey::Matrix(id),encode(&(t,pinv,obj.parent,constraints,canonical))?);
             if world.contains(&id){topology.insert(FrameKey::World(id), BTreeSet::from([FrameKey::Matrix(id),FrameKey::Local(id)]));}
         }
         let mut stage=self.graph.clone();
@@ -290,12 +294,13 @@ impl FrameRuntime {
                     }
                     for c in options.copy_location.get(&id).into_iter().flatten() {
                         let target=get_matrix(FrameKey::Matrix(c.target))?;
-                        for i in 0..3 {
-                            if c.axes[i] {
-                                let v=target.m[i][3]*if c.invert[i] {-1.0} else {1.0};
-                                let old=m.m[i][3];
-                                let wanted=v+if c.use_offset {old} else {0.0};
-                                m.m[i][3]=old+(wanted-old)*c.influence;
+                        copy_location_matrix(&mut m,target,c.axes,c.invert,c.use_offset,c.influence);
+                    }
+                    for c in scene.object_constraints.get(&id).into_iter().flatten().filter(|c|c.is_effective()){
+                        match &c.kind{
+                            ObjectConstraintKind::CopyLocation(settings)=>{
+                                let target=get_matrix(FrameKey::Matrix(settings.target.ok_or_else(||bad("Inactive constraint target"))?))?;
+                                copy_location_matrix(&mut m,target,settings.axes,settings.invert,settings.use_offset,c.influence);
                             }
                         }
                     }
@@ -335,6 +340,13 @@ impl FrameRuntime {
     }
 }
 
+fn copy_location_matrix(m:&mut Mat4,target:Mat4,axes:[bool;3],invert:[bool;3],use_offset:bool,influence:f64){
+    for i in 0..3{if axes[i]{
+        let v=target.m[i][3]*if invert[i]{-1.0}else{1.0};
+        let old=m.m[i][3];let wanted=v+if use_offset{old}else{0.0};
+        m.m[i][3]=old+(wanted-old)*influence;
+    }}
+}
 fn mesh(v:&Value)->Option<&Arc<Mesh>> {if let Value::Mesh(m)=v {Some(m)} else {None}}
 fn matrix(v:&Value)->Option<Mat4> {if let Value::Matrix(m)=v {Some(*m)} else {None}}
 fn expand(

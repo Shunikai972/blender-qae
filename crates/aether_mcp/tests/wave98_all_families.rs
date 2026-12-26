@@ -155,9 +155,12 @@ fn wave98_all_134_verified_and_12_refused() {
     op(&mut e, "sculpt.mask_init", json!({"object":"Cube","value":0.0}));
     assert!(op(&mut e, "sculpt.expand", json!({"object":"Cube","steps":1}))["masked_vertices"].as_u64().unwrap() >= 3);
     op(&mut e, "sculpt.color_filter", json!({"object":"Cube","type":"INVERT"}));
+    e.call_tool("mesh.triangulate", &json!({"object":"Cube"})).unwrap();
+    op(&mut e, "sculpt.sculptmode_toggle", json!({"object":"Cube"}));
     assert_eq!(op(&mut e, "sculpt.dynamic_topology_toggle", json!({"object":"Cube"}))["dyntopo_enabled"], true);
+    op(&mut e, "sculpt.detail_flood_fill", json!({"object":"Cube","resolution":4.0,"passes":2}));
+    op(&mut e, "sculpt.sculptmode_toggle", json!({"object":"Cube"}));
     op(&mut e, "sculpt.cloth_filter", json!({"object":"Cube","strength":0.2}));
-    op(&mut e, "sculpt.detail_flood_fill", json!({"object":"Cube","voxel_size":0.8}));
 
     // 7. sequencer.* (13)
     op(&mut e, "sequencer.scene_strip_add", json!({"name":"SeqA","channel":1,"frame_start":1,"length":20}));

@@ -19,6 +19,15 @@ with subprocess.Popen([exe, 'supervise', addr, ROOT / 'tests/aether_out.obj'], c
     def get(path):
         with urllib.request.urlopen('http://' + addr + path, timeout=5) as response:
             return response.read()
+    def post(path):
+        req = urllib.request.Request(
+            'http://' + addr + path,
+            data=b'',
+            method='POST',
+            headers={'X-Aether-Edit': '1'},
+        )
+        with urllib.request.urlopen(req, timeout=5) as response:
+            return response.read()
     try:
         for _ in range(50):
             if server.poll() is not None:
@@ -52,16 +61,22 @@ with subprocess.Popen([exe, 'supervise', addr, ROOT / 'tests/aether_out.obj'], c
         assert pick_center['object_index'] == 0 and pick_center['face_index'] is not None
         pick_corner = json.loads(get('/api/pick_face/2/2/0/0/1/0/0/0'))
         assert pick_corner['object_index'] is None and pick_corner['face_index'] is None
-        # Wave 113: live interactive mutation -> GPU re-upload -> undo roundtrip
-        cr = json.loads(get('/api/create/Block/1.0'))
+        # Wave 113 + Codex D CSRF guard: GET mutations rejected; POST + X-Aether-Edit: 1 accepted
+        try:
+            get('/api/create/Block/1.0')
+        except urllib.error.HTTPError as error:
+            assert error.code == 400
+        else:
+            raise AssertionError('Expected 400 for unauthenticated GET mutation')
+        cr = json.loads(post('/api/create/Block/1.0'))
         assert cr['ok'] and cr['object_count'] == 2
-        mv = json.loads(get('/api/move/0/0.5/0/0'))
+        mv = json.loads(post('/api/move/0/0.5/0/0'))
         assert mv['ok']
         after_mut = get('/api/view/0/0/1')
         assert len(after_mut) == 768 * 432 * 4 and after_mut != a
-        un = json.loads(get('/api/undo'))
+        un = json.loads(post('/api/undo'))
         assert un['ok'] and un['object_count'] == 2
-        un2 = json.loads(get('/api/undo'))
+        un2 = json.loads(post('/api/undo'))
         assert un2['ok'] and un2['object_count'] == 1
         # Wave 158: live EEVEE Next-style SSGI + SSR Vulkan compute stack over HTTP
         eevee = get('/api/view_eevee/0.4/0.3/1/0/0/1/0.6/0.7')

@@ -72,6 +72,7 @@ dependencies = [
 name = "aether_compositor"
 version = "0.1.0"
 dependencies = [
+ "aether_io",
  "aether_materials",
  "serde",
 ]
@@ -304,6 +305,7 @@ dependencies = [
  "aether_core",
  "aether_mcp",
  "aether_render",
+ "aether_scene",
  "serde",
  "serde_json",
 ]

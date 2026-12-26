@@ -299,12 +299,146 @@ impl Bvh {
         best_res
     }
 
+    /// Return inside/outside parity only when every candidate crossing is reliable.
+    fn ray_parity(&self, ray: Ray) -> Option<bool> {
+        let origin = ray.origin.to_array();
+        let direction_array = ray.direction.to_array();
+        if !origin.iter().all(|x| x.is_finite())
+            || !direction_array.iter().all(|x| x.is_finite())
+        {
+            return None;
+        }
+        let direction_length = direction_array
+            .iter()
+            .map(|x| x * x)
+            .sum::<f64>()
+            .sqrt();
+        if !direction_length.is_finite() || direction_length <= 0.0 {
+            return None;
+        }
+        let direction = ray.direction / direction_length;
+        let d = direction.to_array();
+        let normalized_ray = Ray { origin: ray.origin, direction };
+
+        let root = self.root?;
+        let bounds_min = self.nodes[root].bounds.min.to_array();
+        let bounds_max = self.nodes[root].bounds.max.to_array();
+        let geometry_scale = (0..3).fold(0.0_f64, |scale, i| {
+            scale.max((bounds_max[i] - bounds_min[i]).abs())
+        });
+        // In particular, do not claim an outside result for geometry below the ray origin cutoff.
+        if !geometry_scale.is_finite() || geometry_scale <= 1e-9 {
+            return None;
+        }
+
+        let coordinate_scale = origin
+            .iter()
+            .fold(1.0_f64, |scale, x| scale.max(x.abs()));
+        let origin_epsilon = (coordinate_scale * 64.0 * f64::EPSILON).max(1e-9);
+        if !origin_epsilon.is_finite() {
+            return None;
+        }
+
+        let mut hits = Vec::new();
+        let mut stack = vec![root];
+        while let Some(ni) = stack.pop() {
+            let node = &self.nodes[ni];
+            if node.bounds.ray_intersect_dist(normalized_ray).is_none() {
+                continue;
+            }
+            if node.prim_count > 0 {
+                for p in &self.prims[node.prim_start..node.prim_start + node.prim_count] {
+                    if p.bounds.ray_intersect_dist(normalized_ray).is_none() {
+                        continue;
+                    }
+                    let e1 = p.verts[1] - p.verts[0];
+                    let e2 = p.verts[2] - p.verts[0];
+                    let edge_scale = p.verts[0]
+                        .distance(p.verts[1])
+                        .max(p.verts[1].distance(p.verts[2]))
+                        .max(p.verts[2].distance(p.verts[0]));
+                    if !edge_scale.is_finite() || edge_scale <= 1e-9 {
+                        return None;
+                    }
+                    let normal = e1.cross(e2);
+                    let n = normal.to_array();
+                    let normal_length = (n[0] * n[0] + n[1] * n[1] + n[2] * n[2]).sqrt();
+                    if !normal_length.is_finite() || normal_length <= 1e-18 {
+                        return None;
+                    }
+                    let determinant = d[0] * n[0] + d[1] * n[1] + d[2] * n[2];
+                    if !determinant.is_finite()
+                        || determinant.abs() <= aether_math::EPS.max(1e-8 * normal_length)
+                    {
+                        return None;
+                    }
+
+                    if let Some((t, u, v)) = ray_triangle_intersect(
+                        normalized_ray,
+                        p.verts[0],
+                        p.verts[1],
+                        p.verts[2],
+                    ) {
+                        let w = 1.0 - u - v;
+                        if !t.is_finite()
+                            || !u.is_finite()
+                            || !v.is_finite()
+                            || !w.is_finite()
+                            || t <= origin_epsilon
+                        {
+                            return None;
+                        }
+                        let hit_point = normalized_ray.origin + normalized_ray.direction * t;
+                        if !hit_point.to_array().iter().all(|x| x.is_finite()) {
+                            return None;
+                        }
+                        // A shared edge or vertex can be counted once per adjacent triangle.
+                        if u <= 1e-8 || v <= 1e-8 || w <= 1e-8 {
+                            return None;
+                        }
+                        hits.push(t);
+                    }
+                }
+            } else {
+                if let Some(l) = node.left {
+                    stack.push(l);
+                }
+                if let Some(r) = node.right {
+                    stack.push(r);
+                }
+            }
+        }
+
+        // Coincident crossings are not a reliable parity count either.
+        hits.sort_by(|a, b| a.total_cmp(b));
+        for pair in hits.windows(2) {
+            let scale = pair[0].abs().max(pair[1].abs()).max(1.0);
+            if (pair[1] - pair[0]).abs() <= 1e-10 * scale {
+                return None;
+            }
+        }
+        Some(hits.len() % 2 == 1)
+    }
+
     /// Evaluate point SDF against a mesh. Returns `Indeterminate` sign for open or non-manifold meshes.
     pub fn sample_sdf(&self, mesh: &Mesh, query: Vec3) -> SdfSample {
+        let query_array = query.to_array();
+        if !query_array.iter().all(|x| x.is_finite()) {
+            return SdfSample {
+                query_point: query_array,
+                closest_point: query_array,
+                unsigned_distance: f64::INFINITY,
+                signed_distance: None,
+                inside: None,
+                certainty: Certainty::Indeterminate,
+                method: "bvh_nearest_triangle".into(),
+                notes: "Non-finite query point; no reliable nearest distance or sign.".into(),
+            };
+        }
         let Some(nearest) = self.nearest_point(query) else {
             return SdfSample {
-                query_point: query.to_array(),
-                closest_point: query.to_array(),
+                query_point: query_array,
+                closest_point: query_array,
                 unsigned_distance: f64::INFINITY,
                 signed_distance: None,
                 inside: None,
@@ -313,10 +447,52 @@ impl Bvh {
                 notes: "Empty mesh".into(),
             };
         };
+        if !nearest.point.iter().all(|x| x.is_finite())
+            || !nearest.distance.is_finite()
+            || nearest.distance < 0.0
+        {
+            return SdfSample {
+                query_point: query_array,
+                closest_point: nearest.point,
+                unsigned_distance: if nearest.distance.is_finite() && nearest.distance >= 0.0 {
+                    nearest.distance
+                } else {
+                    f64::INFINITY
+                },
+                signed_distance: None,
+                inside: None,
+                certainty: Certainty::Indeterminate,
+                method: "bvh_nearest_triangle".into(),
+                notes: "Invalid nearest-point result; inside/outside cannot be established reliably.".into(),
+            };
+        }
+
+        let coordinate_scale = query_array
+            .iter()
+            .chain(nearest.point.iter())
+            .fold(1.0_f64, |scale, x| scale.max(x.abs()));
+        let surface_epsilon = (coordinate_scale * 64.0 * f64::EPSILON).max(1e-9);
+        if !surface_epsilon.is_finite() || nearest.distance <= surface_epsilon {
+            return SdfSample {
+                query_point: query_array,
+                closest_point: nearest.point,
+                unsigned_distance: nearest.distance,
+                signed_distance: None,
+                inside: None,
+                certainty: Certainty::Indeterminate,
+                method: "bvh_nearest_triangle".into(),
+                notes: if surface_epsilon.is_finite() {
+                    String::from("Query is on or within the scale-aware surface epsilon; signed distance and inside/outside are indeterminate. Unsigned distance is retained.")
+                } else {
+                    String::from("Non-finite surface epsilon; signed distance and inside/outside are indeterminate.")
+                },
+            };
+        }
+
         let topo = TopologyGraph::from_mesh(mesh);
         if !topo.is_watertight_manifold() {
             return SdfSample {
-                query_point: query.to_array(),
+                query_point: query_array,
                 closest_point: nearest.point,
                 unsigned_distance: nearest.distance,
                 signed_distance: None,
@@ -326,30 +502,53 @@ impl Bvh {
                 notes: "Open or non-manifold surface: inside/outside cannot be established reliably.".into(),
             };
         }
-        // Majority vote over 3 non-axis-aligned ray directions to mitigate grazing edges
+
+        // Ambiguous directions are discarded; never turn disagreement into a majority vote.
         let dirs = [
             Vec3::new(0.9173, 0.2731, 0.2896).normalize(),
             Vec3::new(-0.3127, 0.8845, 0.3461).normalize(),
             Vec3::new(0.2419, -0.3712, 0.8965).normalize(),
+            Vec3::new(-0.6731, -0.5123, 0.5237).normalize(),
+            Vec3::new(0.5819, 0.6473, -0.4927).normalize(),
+            Vec3::new(-0.7341, 0.2917, -0.6183).normalize(),
+            Vec3::new(0.3371, -0.8129, -0.4753).normalize(),
         ];
-        let mut inside_votes = 0;
+        let mut votes = Vec::with_capacity(dirs.len());
+        let mut ambiguous_rays = 0;
         for d in dirs {
-            let hits = self.raycast_all_count(Ray { origin: query, direction: d });
-            if hits % 2 == 1 {
-                inside_votes += 1;
+            match self.ray_parity(Ray { origin: query, direction: d }) {
+                Some(inside) => votes.push(inside),
+                None => ambiguous_rays += 1,
             }
         }
-        let inside = inside_votes >= 2;
+        let consistent = votes.len() >= 3 && votes.iter().all(|&vote| vote == votes[0]);
+        if !consistent {
+            return SdfSample {
+                query_point: query_array,
+                closest_point: nearest.point,
+                unsigned_distance: nearest.distance,
+                signed_distance: None,
+                inside: None,
+                certainty: Certainty::Indeterminate,
+                method: "bvh_nearest_triangle_plus_ray_parity".into(),
+                notes: format!(
+                    "Ray parity was ambiguous or disagreed ({} usable votes, {} ambiguous directions); inside/outside cannot be established reliably.",
+                    votes.len(), ambiguous_rays
+                ),
+            };
+        }
+
+        let inside = votes[0];
         let signed = if inside { -nearest.distance } else { nearest.distance };
         SdfSample {
-            query_point: query.to_array(),
+            query_point: query_array,
             closest_point: nearest.point,
             unsigned_distance: nearest.distance,
             signed_distance: Some(signed),
             inside: Some(inside),
             certainty: Certainty::Exact,
-            method: "bvh_nearest_triangle_plus_3ray_parity".into(),
-            notes: "Watertight manifold verified; distance is exact relative to polygonal surface.".into(),
+            method: "bvh_nearest_triangle_plus_ray_parity".into(),
+            notes: "Watertight manifold verified; at least three consistent non-grazing ray parity votes establish the sign for the closed orientable mesh contract. No independent self-intersection proof; distance is exact relative to polygonal surface.".into(),
         }
     }
 
@@ -637,6 +836,67 @@ mod tests {
         let outside = bvh.sample_sdf(&cube, Vec3::new(2.0, 0.0, 0.0));
         assert_eq!(outside.inside, Some(false));
         assert!((outside.signed_distance.unwrap() - 1.0).abs() < 1e-11);
+    }
+
+    #[test]
+    fn sdf_surface_and_near_surface_are_indeterminate() {
+        let cube = Mesh::create_box("SurfaceCube", [2.0, 2.0, 2.0]);
+        let bvh = Bvh::from_mesh(&cube);
+        let queries = [
+            Vec3::new(1.0, 0.0, 0.0),
+            Vec3::new(1.0, 1.0, 0.0),
+            Vec3::new(1.0, 1.0, 1.0),
+            Vec3::new(1.0 + 5e-10, 0.0, 0.0),
+        ];
+        for query in queries {
+            let sample = bvh.sample_sdf(&cube, query);
+            assert_eq!(sample.certainty, Certainty::Indeterminate);
+            assert!(sample.inside.is_none());
+            assert!(sample.signed_distance.is_none());
+        }
+        let near = bvh.sample_sdf(&cube, Vec3::new(1.0 + 5e-10, 0.0, 0.0));
+        assert!(near.unsigned_distance > 0.0);
+        assert!((near.unsigned_distance - 5e-10).abs() < 1e-15);
+    }
+
+    #[test]
+    fn ray_parity_rejects_direct_diagonal_grazing() {
+        let quad = Mesh::new(
+            "GrazingQuad",
+            vec![[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [1.0, 1.0, 0.0], [0.0, 1.0, 0.0]],
+            vec![Face { vertices: vec![0, 1, 2, 3], material_index: 0, smooth: false }],
+        );
+        let bvh = Bvh::from_mesh(&quad);
+        let ray = Ray {
+            origin: Vec3::new(0.5, 0.5, 1.0),
+            direction: Vec3::new(0.0, 0.0, -1.0),
+        };
+        assert_eq!(bvh.ray_parity(ray), None);
+    }
+
+    #[test]
+    fn sdf_tiny_closed_cube_and_nonfinite_query_do_not_claim_sign() {
+        let tiny = Mesh::create_box("TinyCube", [1e-12, 1e-12, 1e-12]);
+        let tiny_bvh = Bvh::from_mesh(&tiny);
+        let outside = tiny_bvh.sample_sdf(&tiny, Vec3::new(1.0, 0.0, 0.0));
+        assert_eq!(outside.certainty, Certainty::Indeterminate);
+        assert!(outside.inside.is_none());
+        assert!(outside.signed_distance.is_none());
+
+        let medium_small = Mesh::create_box("MediumSmallCube", [1e-6; 3]);
+        let medium_small_bvh = Bvh::from_mesh(&medium_small);
+        let center = medium_small_bvh.sample_sdf(&medium_small, Vec3::new(0.0, 0.0, 0.0));
+        assert_ne!(center.inside, Some(false));
+        if center.certainty == Certainty::Indeterminate {
+            assert!(center.signed_distance.is_none());
+        }
+
+        let cube = Mesh::create_box("NonfiniteCube", [2.0, 2.0, 2.0]);
+        let bvh = Bvh::from_mesh(&cube);
+        let nonfinite = bvh.sample_sdf(&cube, Vec3::new(f64::NAN, 0.0, 0.0));
+        assert_eq!(nonfinite.certainty, Certainty::Indeterminate);
+        assert!(nonfinite.inside.is_none());
+        assert!(nonfinite.signed_distance.is_none());
     }
 
     #[test]

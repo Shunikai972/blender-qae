@@ -7,6 +7,7 @@
 
 pub mod codex_w2_nla;
 pub mod codex_w2_slots;
+pub mod easing_w287;
 
 use aether_math::Vec3;
 use serde::{Deserialize, Serialize};
@@ -155,9 +156,6 @@ impl FCurve {
             return 0.0;
         }
         let n = self.keyframes.len();
-        if n == 1 {
-            return self.keyframes[0].value;
-        }
         let first = &self.keyframes[0];
         let last = &self.keyframes[n - 1];
         if frame < first.frame {
@@ -166,21 +164,31 @@ impl FCurve {
                 Extrapolation::Linear => {
                     let slope = match first.interpolation {
                         Interpolation::Bezier => {
+                            // Matches Blender fcurve.cc::fcurve_eval_keyframes_extrapolate:
+                            // even a single BEZIER keyframe extrapolates along its handle slope.
                             let dx = first.handle_left[0] - first.frame;
                             if dx.abs() > 1e-9 { (first.handle_left[1] - first.value) / dx } else { 0.0 }
                         }
-                        Interpolation::Linear => {
+                        Interpolation::Linear if n >= 2 => {
                             let next = &self.keyframes[1];
                             (next.value - first.value) / (next.frame - first.frame).max(1e-12)
                         }
-                        Interpolation::Constant => 0.0,
+                        Interpolation::Linear | Interpolation::Constant => 0.0,
                     };
                     first.value + slope * (frame - first.frame)
                 }
                 Extrapolation::Cycle => {
-                    let period = (last.frame - first.frame).max(1e-12);
-                    let wrapped = first.frame + (frame - first.frame).rem_euclid(period);
-                    self.evaluate(wrapped)
+                    let period = last.frame - first.frame;
+                    if n < 2 || period <= 1e-12 {
+                        return first.value;
+                    }
+                    // Matches Blender fmodifier.cc::fcm_cycles_time: exact boundary maps to first key.
+                    let rem = (frame - first.frame).rem_euclid(period);
+                    if rem.abs() < 1e-12 || (period - rem).abs() < 1e-12 {
+                        first.value
+                    } else {
+                        self.evaluate(first.frame + rem)
+                    }
                 }
             };
         }
@@ -188,23 +196,31 @@ impl FCurve {
             return match extrap {
                 Extrapolation::Constant => last.value,
                 Extrapolation::Linear => {
-                    let prev = &self.keyframes[n - 2];
                     let slope = match last.interpolation {
                         Interpolation::Bezier => {
                             let dx = last.handle_right[0] - last.frame;
                             if dx.abs() > 1e-9 { (last.handle_right[1] - last.value) / dx } else { 0.0 }
                         }
-                        Interpolation::Linear => {
+                        Interpolation::Linear if n >= 2 => {
+                            let prev = &self.keyframes[n - 2];
                             (last.value - prev.value) / (last.frame - prev.frame).max(1e-12)
                         }
-                        Interpolation::Constant => 0.0,
+                        Interpolation::Linear | Interpolation::Constant => 0.0,
                     };
                     last.value + slope * (frame - last.frame)
                 }
                 Extrapolation::Cycle => {
-                    let period = (last.frame - first.frame).max(1e-12);
-                    let wrapped = first.frame + (frame - first.frame).rem_euclid(period);
-                    self.evaluate(wrapped)
+                    let period = last.frame - first.frame;
+                    if n < 2 || period <= 1e-12 {
+                        return last.value;
+                    }
+                    // Matches Blender fmodifier.cc::fcm_cycles_time: exact positive period maps to last key.
+                    let rem = (frame - last.frame).rem_euclid(period);
+                    if rem.abs() < 1e-12 || (period - rem).abs() < 1e-12 {
+                        last.value
+                    } else {
+                        self.evaluate(first.frame + rem)
+                    }
                 }
             };
         }
@@ -249,49 +265,115 @@ impl FCurve {
 }
 
 /// Evaluate cubic Bézier segment `(k0.frame, k0.value) -> k0.handle_right -> k1.handle_left -> (k1.frame, k1.value)`
-/// solving `x(t) = frame` by Newton-Raphson with bisection safeguard.
+/// matching Blender `fcurve.cc` (`BKE_fcurve_correct_bezpart` + `findzero` / `solve_cubic`).
+fn solve_cubic_unit(c0: f64, c1: f64, c2: f64, c3: f64) -> Option<f64> {
+    const SMALL: f64 = -1.0e-10;
+    const LARGE: f64 = 1.000001;
+    let in_unit = |t: f64| (SMALL..=LARGE).contains(&t);
+
+    if c3 != 0.0 {
+        let a = (c2 / c3) / 3.0;
+        let b = c1 / c3;
+        let c = c0 / c3;
+        let p = b / 3.0 - a * a;
+        let q = (2.0 * a * a * a - a * b + c) / 2.0;
+        let d = q * q + p * p * p;
+
+        if d > 0.0 {
+            let t = d.sqrt();
+            let r = (-q + t).cbrt() + (-q - t).cbrt() - a;
+            return in_unit(r).then_some(r);
+        }
+        if d == 0.0 {
+            let t = (-q).cbrt();
+            let r0 = 2.0 * t - a;
+            if in_unit(r0) {
+                return Some(r0);
+            }
+            let r1 = -t - a;
+            return in_unit(r1).then_some(r1);
+        }
+        let denom = (-(p * p * p)).sqrt();
+        let phi = (-q / denom).clamp(-1.0, 1.0).acos();
+        let t = (-p).sqrt();
+        let cp = (phi / 3.0).cos();
+        let cq = (3.0 - 3.0 * cp * cp).max(0.0).sqrt();
+        for r in [
+            2.0 * t * cp - a,
+            -t * (cp + cq) - a,
+            -t * (cp - cq) - a,
+        ] {
+            if in_unit(r) {
+                return Some(r);
+            }
+        }
+        return None;
+    }
+
+    if c2 != 0.0 {
+        let disc = c1 * c1 - 4.0 * c2 * c0;
+        if disc > 0.0 {
+            let s = disc.sqrt();
+            for r in [(-c1 - s) / (2.0 * c2), (-c1 + s) / (2.0 * c2)] {
+                if in_unit(r) {
+                    return Some(r);
+                }
+            }
+            return None;
+        }
+        if disc == 0.0 {
+            let r = -c1 / (2.0 * c2);
+            return in_unit(r).then_some(r);
+        }
+        return None;
+    }
+
+    if c1 != 0.0 {
+        let r = -c0 / c1;
+        return in_unit(r).then_some(r);
+    }
+
+    (c0 == 0.0).then_some(0.0)
+}
+
 fn eval_bezier_segment(k0: &Keyframe, k1: &Keyframe, frame: f64) -> f64 {
     let x0 = k0.frame;
-    let x3=k1.frame;
-    let y0=k0.value;
-    let y3=k1.value;
-    // BKE_fcurve_correct_bezpart: shorten the *whole handle*, preserving its slope.
-    let shorten=|x:f64,y:f64,origin_x:f64,origin_y:f64|->(f64,f64){
-        let dx=x-origin_x;let dy=y-origin_y;
-        let f=if dx.abs()>x3-x0{(x3-x0)/dx.abs()}else{1.};
-        (origin_x+dx*f,origin_y+dy*f)
-    };
-    let (x1,y1)=shorten(k0.handle_right[0],k0.handle_right[1],x0,y0);
-    let (x2,y2)=shorten(k1.handle_left[0],k1.handle_left[1],x3,y3);
+    let x3 = k1.frame;
+    let y0 = k0.value;
+    let y3 = k1.value;
 
-    let cubic = |p0: f64, p1: f64, p2: f64, p3: f64, t: f64| -> f64 {
-        let u = 1.0 - t;
-        u * u * u * p0 + 3.0 * u * u * t * p1 + 3.0 * u * t * t * p2 + t * t * t * p3
-    };
-    let dcubic = |p0: f64, p1: f64, p2: f64, p3: f64, t: f64| -> f64 {
-        let u = 1.0 - t;
-        3.0 * u * u * (p1 - p0) + 6.0 * u * t * (p2 - p1) + 3.0 * t * t * (p3 - p2)
-    };
-
-    let mut lo = 0.0_f64;
-    let mut hi = 1.0_f64;
-    let mut t = ((frame - x0) / (x3 - x0).max(1e-12)).clamp(0.0, 1.0);
-    for _ in 0..24 {
-        let x = cubic(x0, x1, x2, x3, t);
-        let err = x - frame;
-        if err.abs() < 1e-10 {
-            break;
-        }
-        if err < 0.0 {
-            lo = t;
-        } else {
-            hi = t;
-        }
-        let dx = dcubic(x0, x1, x2, x3, t);
-        let cand = if dx.abs() > 1e-12 { t - err / dx } else { 0.5 * (lo + hi) };
-        t = if cand > lo && cand < hi { cand } else { 0.5 * (lo + hi) };
+    // Matches fcurve.cc flat-handle shortcut before handle shortening.
+    let eps = f32::EPSILON as f64;
+    if (y0 - y3).abs() < eps
+        && (k0.handle_right[1] - k1.handle_left[1]).abs() < eps
+        && (k1.handle_left[1] - y3).abs() < eps
+    {
+        return y0;
     }
-    cubic(y0, y1, y2, y3, t)
+
+    // BKE_fcurve_correct_bezpart: shorten the *whole handle*, preserving its slope.
+    let shorten = |x: f64, y: f64, origin_x: f64, origin_y: f64| -> (f64, f64) {
+        let dx = x - origin_x;
+        let dy = y - origin_y;
+        let f = if dx.abs() > x3 - x0 { (x3 - x0) / dx.abs() } else { 1.0 };
+        (origin_x + dx * f, origin_y + dy * f)
+    };
+    let (x1, y1) = shorten(k0.handle_right[0], k0.handle_right[1], x0, y0);
+    let (x2, y2) = shorten(k1.handle_left[0], k1.handle_left[1], x3, y3);
+
+    // fcurve.cc::findzero + berekeny
+    let c0 = x0 - frame;
+    let c1 = 3.0 * (x1 - x0);
+    let c2 = 3.0 * (x0 - 2.0 * x1 + x2);
+    let c3 = x3 - x0 + 3.0 * (x1 - x2);
+    let Some(t) = solve_cubic_unit(c0, c1, c2, c3) else {
+        return 0.0;
+    };
+    let yc0 = y0;
+    let yc1 = 3.0 * (y1 - y0);
+    let yc2 = 3.0 * (y0 - 2.0 * y1 + y2);
+    let yc3 = y3 - y0 + 3.0 * (y1 - y2);
+    yc0 + t * yc1 + t * t * yc2 + t * t * t * yc3
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -443,5 +525,53 @@ mod tests {
         let rep = analyze_trajectory(&pts, 24.0, 0.0, 100.0);
         assert!(rep.anomalies.iter().any(|a| a.kind == "ground_penetration"));
         assert!(rep.anomalies.iter().any(|a| a.kind == "velocity_spike_or_teleport"));
+    }
+
+    #[test]
+    fn single_bezier_linear_extrap_and_cycles_endpoints_match_blender() {
+        let mut fc_single = FCurve::new("location", 0);
+        fc_single.insert_keyframe(Keyframe {
+            frame: 5.0,
+            value: 2.0,
+            interpolation: Interpolation::Bezier,
+            handle_left: [4.0, 0.0],
+            handle_right: [6.0, 4.0],
+        });
+        assert!((fc_single.evaluate_with_extrapolation(3.0, Extrapolation::Linear) - (-2.0)).abs() < 1e-12);
+        assert!((fc_single.evaluate_with_extrapolation(7.0, Extrapolation::Linear) - 6.0).abs() < 1e-12);
+        assert!((fc_single.evaluate_with_extrapolation(3.0, Extrapolation::Constant) - 2.0).abs() < 1e-12);
+
+        let mut fc_cyc = FCurve::new("location", 2);
+        fc_cyc.insert_keyframe(Keyframe::linear(2.0, 1.0));
+        fc_cyc.insert_keyframe(Keyframe::linear(6.0, 5.0));
+        assert!((fc_cyc.evaluate_with_extrapolation(-2.0, Extrapolation::Cycle) - 1.0).abs() < 1e-12);
+        assert!((fc_cyc.evaluate_with_extrapolation(0.0, Extrapolation::Cycle) - 3.0).abs() < 1e-12);
+        assert!((fc_cyc.evaluate_with_extrapolation(7.0, Extrapolation::Cycle) - 2.0).abs() < 1e-12);
+        assert!((fc_cyc.evaluate_with_extrapolation(10.0, Extrapolation::Cycle) - 5.0).abs() < 1e-12);
+
+        let mut fc_flat = FCurve::new("location", 0);
+        fc_flat.insert_keyframe(Keyframe::bezier_auto(1.0, 3.5, 3.0));
+        fc_flat.insert_keyframe(Keyframe::bezier_auto(9.0, 3.5, 3.0));
+        assert_eq!(fc_flat.evaluate(3.0), 3.5);
+        assert_eq!(fc_flat.evaluate(5.0), 3.5);
+
+        let mut fc_rev = FCurve::new("location", 0);
+        fc_rev.insert_keyframe(Keyframe {
+            frame: 1.0,
+            value: 0.0,
+            interpolation: Interpolation::Bezier,
+            handle_left: [0.0, -1.0],
+            handle_right: [-1.0, 2.0],
+        });
+        fc_rev.insert_keyframe(Keyframe {
+            frame: 9.0,
+            value: 10.0,
+            interpolation: Interpolation::Bezier,
+            handle_left: [11.0, 8.0],
+            handle_right: [10.0, 11.0],
+        });
+        assert!((fc_rev.evaluate(2.0) - 2.4470231533050537).abs() < 1e-5);
+        assert!((fc_rev.evaluate(5.0) - 5.0).abs() < 1e-5);
+        assert!((fc_rev.evaluate(8.0) - 7.552976608276367).abs() < 1e-5);
     }
 }

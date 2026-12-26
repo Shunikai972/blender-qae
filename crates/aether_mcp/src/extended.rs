@@ -33,15 +33,14 @@ pub fn dispatch_extended_tool(engine: &mut AetherEngine, name: &str, args: &Valu
             let path = req_s(args, "path");
             match (obj_name, path) {
                 (Ok(o), Ok(p)) => match engine.scene.find_by_name(&o) {
-                    Some(obj) => {
-                        let (m, _) = obj.evaluate_world_mesh();
+                    Some(_) => engine.mesh_for_stage(&o, "evaluated").and_then(|(m, _)| {
                         let glb = export_glb_binary(&m);
                         let pb = PathBuf::from(&p);
                         if let Some(par) = pb.parent() { let _ = fs::create_dir_all(par); }
                         fs::write(&pb, &glb).map_err(|e| AetherError::IoError(e.to_string())).map(|_| {
                             json!({ "exported_path": p, "bytes": glb.len(), "format": "glb_2.0", "backend": "rust_native" })
                         })
-                    }
+                    }),
                     None => Err(AetherError::NotFound(format!("Object '{o}'"))),
                 },
                 (Err(e), _) | (_, Err(e)) => Err(e),
@@ -50,15 +49,14 @@ pub fn dispatch_extended_tool(engine: &mut AetherEngine, name: &str, args: &Valu
         "io.export_usda" => {
             match (req_s(args, "object"), req_s(args, "path")) {
                 (Ok(o), Ok(p)) => match engine.scene.find_by_name(&o) {
-                    Some(obj) => {
-                        let (m, _) = obj.evaluate_world_mesh();
+                    Some(_) => engine.mesh_for_stage(&o, "evaluated").and_then(|(m, _)| {
                         let usda = export_usda_string(&m);
                         let pb = PathBuf::from(&p);
                         if let Some(par) = pb.parent() { let _ = fs::create_dir_all(par); }
                         fs::write(&pb, &usda).map_err(|e| AetherError::IoError(e.to_string())).map(|_| {
                             json!({ "exported_path": p, "bytes": usda.len(), "format": "usda_1.0", "backend": "rust_native" })
                         })
-                    }
+                    }),
                     None => Err(AetherError::NotFound(format!("Object '{o}'"))),
                 },
                 (Err(e), _) | (_, Err(e)) => Err(e),
@@ -200,8 +198,7 @@ pub fn dispatch_extended_tool(engine: &mut AetherEngine, name: &str, args: &Valu
         }
         "io.export_scene_usda" => {
             match req_s(args, "path") {
-                Ok(p) => {
-                    let owned: Vec<(String, aether_geometry::Mesh)> = engine.scene.objects.values().map(|o| (o.name.clone(), o.evaluate_world_mesh().0)).collect();
+                Ok(p) => engine.scene.objects.values().map(|o| engine.mesh_for_stage(&o.name,"evaluated").map(|(mesh,_)| (o.name.clone(),mesh))).collect::<Result<Vec<_>,AetherError>>().and_then(|owned| {
                     let refs: Vec<(&str, &aether_geometry::Mesh)> = owned.iter().map(|(n, m)| (n.as_str(), m)).collect();
                     let usda = export_scene_usda_string(&refs);
                     let pb = PathBuf::from(&p);
@@ -209,14 +206,13 @@ pub fn dispatch_extended_tool(engine: &mut AetherEngine, name: &str, args: &Valu
                     fs::write(&pb, &usda).map_err(|e| AetherError::IoError(e.to_string())).map(|_| {
                         json!({ "exported_path": p, "object_count": refs.len(), "bytes": usda.len(), "format": "usda_1.0_scene", "backend": "rust_native" })
                     })
-                }
+                }),
                 Err(e) => Err(e),
             }
         }
         "io.export_scene_glb" => {
             match req_s(args, "path") {
-                Ok(p) => {
-                    let owned: Vec<(String, aether_geometry::Mesh)> = engine.scene.objects.values().map(|o| (o.name.clone(), o.evaluate_world_mesh().0)).collect();
+                Ok(p) => engine.scene.objects.values().map(|o| engine.mesh_for_stage(&o.name,"evaluated").map(|(mesh,_)| (o.name.clone(),mesh))).collect::<Result<Vec<_>,AetherError>>().and_then(|owned| {
                     let refs: Vec<(&str, &aether_geometry::Mesh)> = owned.iter().map(|(n, m)| (n.as_str(), m)).collect();
                     let glb = export_scene_glb_binary(&refs);
                     let pb = PathBuf::from(&p);
@@ -224,14 +220,13 @@ pub fn dispatch_extended_tool(engine: &mut AetherEngine, name: &str, args: &Valu
                     fs::write(&pb, &glb).map_err(|e| AetherError::IoError(e.to_string())).map(|_| {
                         json!({ "exported_path": p, "object_count": refs.len(), "bytes": glb.len(), "format": "glb_2.0_scene", "backend": "rust_native" })
                     })
-                }
+                }),
                 Err(e) => Err(e),
             }
         }
         "io.export_fbx" => {
             match req_s(args, "path") {
-                Ok(p) => {
-                    let owned: Vec<(String, aether_geometry::Mesh)> = engine.scene.objects.values().map(|o| (o.name.clone(), o.evaluate_world_mesh().0)).collect();
+                Ok(p) => engine.scene.objects.values().map(|o| engine.mesh_for_stage(&o.name,"evaluated").map(|(mesh,_)| (o.name.clone(),mesh))).collect::<Result<Vec<_>,AetherError>>().and_then(|owned| {
                     let refs: Vec<(&str, &aether_geometry::Mesh)> = owned.iter().map(|(n, m)| (n.as_str(), m)).collect();
                     let fbx = export_fbx_ascii_string(&refs);
                     let pb = PathBuf::from(&p);
@@ -239,20 +234,23 @@ pub fn dispatch_extended_tool(engine: &mut AetherEngine, name: &str, args: &Valu
                     fs::write(&pb, &fbx).map_err(|e| AetherError::IoError(e.to_string())).map(|_| {
                         json!({ "exported_path": p, "object_count": refs.len(), "bytes": fbx.len(), "format": "fbx_7.4_ascii", "backend": "rust_native" })
                     })
-                }
+                }),
                 Err(e) => Err(e),
             }
         }
         "io.export_fbx_binary" => {
             match req_s(args, "path") {
                 Ok(p) => {
-                    let owned: Vec<(String, aether_geometry::Mesh)> = engine.scene.objects.values().map(|o| (o.name.clone(), o.evaluate_world_mesh().0)).collect();
-                    let refs: Vec<(&str, &aether_geometry::Mesh)> = owned.iter().map(|(n, m)| (n.as_str(), m)).collect();
-                    let bytes = export_fbx_binary(&refs);
-                    let pb = PathBuf::from(&p);
-                    if let Some(par) = pb.parent() { let _ = fs::create_dir_all(par); }
-                    fs::write(&pb, &bytes).map_err(|e| AetherError::IoError(e.to_string())).map(|_| {
-                        json!({ "exported_path": p, "object_count": refs.len(), "bytes": bytes.len(), "format": "fbx_7.4_binary", "backend": "rust_native" })
+                    engine.scene.objects.values().map(|o| {
+                        engine.mesh_for_stage(&o.name, "evaluated").map(|(mesh, _)| (o.name.clone(), mesh))
+                    }).collect::<Result<Vec<_>, AetherError>>().and_then(|owned| {
+                        let refs: Vec<(&str, &aether_geometry::Mesh)> = owned.iter().map(|(n, m)| (n.as_str(), m)).collect();
+                        let bytes = export_fbx_binary(&refs);
+                        let pb = PathBuf::from(&p);
+                        if let Some(par) = pb.parent() { let _ = fs::create_dir_all(par); }
+                        fs::write(&pb, &bytes).map_err(|e| AetherError::IoError(e.to_string())).map(|_| {
+                            json!({ "exported_path": p, "object_count": refs.len(), "bytes": bytes.len(), "format": "fbx_7.4_binary", "backend": "rust_native" })
+                        })
                     })
                 }
                 Err(e) => Err(e),
@@ -295,8 +293,7 @@ pub fn dispatch_extended_tool(engine: &mut AetherEngine, name: &str, args: &Valu
         }
         "io.export_glb_pbr_anim" => {
             match req_s(args, "path") {
-                Ok(p) => {
-                    let owned: Vec<(String, aether_geometry::Mesh)> = engine.scene.objects.values().map(|o| (o.name.clone(), o.evaluate_world_mesh().0)).collect();
+                Ok(p) => engine.scene.objects.values().map(|o| engine.mesh_for_stage(&o.name,"evaluated").map(|(mesh,_)| (o.name.clone(),mesh))).collect::<Result<Vec<_>,AetherError>>().and_then(|owned| {
                     let col = args.get("base_color").and_then(|v| v.as_array()).and_then(|a| {
                         Some([a.first()?.as_f64()? as f32, a.get(1)?.as_f64()? as f32, a.get(2)?.as_f64()? as f32, 1.0])
                     }).unwrap_or([0.8, 0.8, 0.8, 1.0]);
@@ -310,7 +307,7 @@ pub fn dispatch_extended_tool(engine: &mut AetherEngine, name: &str, args: &Valu
                     fs::write(&pb, &bytes).map_err(|e| AetherError::IoError(e.to_string())).map(|_| {
                         json!({ "exported_path": p, "object_count": items.len(), "bytes": bytes.len(), "format": "glb_2.0_pbr", "backend": "rust_native" })
                     })
-                }
+                }),
                 Err(e) => Err(e),
             }
         }
@@ -391,8 +388,7 @@ pub fn dispatch_extended_tool(engine: &mut AetherEngine, name: &str, args: &Valu
         "io.export_textured_glb" => {
             match (req_s(args, "object"), req_s(args, "path")) {
                 (Ok(o), Ok(p)) => match engine.scene.find_by_name(&o) {
-                    Some(obj) => {
-                        let (m, _) = obj.evaluate_world_mesh();
+                    Some(_) => engine.mesh_for_stage(&o,"evaluated").and_then(|(m,_)| {
                         let rgba = [255u8, 64, 32, 255, 32, 220, 96, 255, 48, 96, 255, 255, 240, 220, 64, 255];
                         let bytes = export_textured_glb(&o, &m, 2, 2, &rgba);
                         let pb = PathBuf::from(&p);
@@ -400,7 +396,7 @@ pub fn dispatch_extended_tool(engine: &mut AetherEngine, name: &str, args: &Valu
                         fs::write(&pb, &bytes).map_err(|e| AetherError::IoError(e.to_string())).map(|_| {
                             json!({ "exported_path": p, "bytes": bytes.len(), "texture": "2x2_png_rgba8", "format": "glb_2.0_textured", "backend": "rust_native" })
                         })
-                    }
+                    }),
                     None => Err(AetherError::NotFound(format!("Object '{o}'"))),
                 },
                 (Err(e), _) | (_, Err(e)) => Err(e),
@@ -408,8 +404,7 @@ pub fn dispatch_extended_tool(engine: &mut AetherEngine, name: &str, args: &Valu
         }
         "io.export_usda_materials" => {
             match req_s(args, "path") {
-                Ok(p) => {
-                    let owned: Vec<(String, aether_geometry::Mesh)> = engine.scene.objects.values().map(|o| (o.name.clone(), o.evaluate_world_mesh().0)).collect();
+                Ok(p) => engine.scene.objects.values().map(|o| engine.mesh_for_stage(&o.name,"evaluated").map(|(mesh,_)| (o.name.clone(),mesh))).collect::<Result<Vec<_>,AetherError>>().and_then(|owned| {
                     let col = args.get("base_color").and_then(|v| v.as_array()).and_then(|a| {
                         Some([a.first()?.as_f64()? as f32, a.get(1)?.as_f64()? as f32, a.get(2)?.as_f64()? as f32])
                     }).unwrap_or([0.8, 0.8, 0.8]);
@@ -422,7 +417,7 @@ pub fn dispatch_extended_tool(engine: &mut AetherEngine, name: &str, args: &Valu
                     fs::write(&pb, &usda).map_err(|e| AetherError::IoError(e.to_string())).map(|_| {
                         json!({ "exported_path": p, "object_count": items.len(), "bytes": usda.len(), "format": "usda_1.0_usdpreviewsurface", "backend": "rust_native" })
                     })
-                }
+                }),
                 Err(e) => Err(e),
             }
         }
@@ -848,8 +843,8 @@ pub fn dispatch_extended_tool(engine: &mut AetherEngine, name: &str, args: &Valu
                             let check = (|| -> Result<bool, AetherError> {
                                 let a = engine.scene.find_by_name(&mov).ok_or_else(|| AetherError::NotFound(mov.clone()))?.id;
                                 let b = engine.scene.find_by_name(&fix).ok_or_else(|| AetherError::NotFound(fix.clone()))?.id;
-                                let m_a = engine.scene.evaluate_object_world_mesh(a)?.0;
-                                let m_b = engine.scene.evaluate_object_world_mesh(b)?.0;
+                                let m_a = engine.scene.evaluated_object_world_mesh(a)?.0;
+                                let m_b = engine.scene.evaluated_object_world_mesh(b)?.0;
                                 Ok(Bvh::from_mesh(&m_a).intersections_with(&Bvh::from_mesh(&m_b), 0.0, 1).intersecting)
                             })();
                             match check {
@@ -910,7 +905,7 @@ pub fn extended_tool_specs() -> Vec<crate::ToolSpec> {
         t("rna.properties", "RNA", "Return typed Blender 5.2.2 LTS RNA property schemas (type, readonly, min, max, default, enum_items) for a core struct.", json!({"type":"object","required":["struct_id"],"properties":{"struct_id":{"type":"string"}}})),
         t("rna.validate_property", "RNA", "Validate a numeric or enum property value against Blender 5.2.2 LTS RNA hard_min/hard_max/enum_items constraints.", json!({"type":"object","required":["struct_id","property"],"properties":{"struct_id":{"type":"string"},"property":{"type":"string"},"number":{"type":"number"},"enum_item":{"type":"string"}}})),
         t("material.eval_shader", "MATERIALS", "Evaluate procedural ShaderPattern (checker/noise/voronoi) at a world position.", json!({"type":"object","properties":{"pattern":{"type":"string"},"scale":{"type":"number"},"position":{"type":"array"}}})),
-        t("rig.apply_constraint", "RIGGING", "Checked one-shot unparented world positive TRS transform from explicit constraint kind/target. No persistent Blender stack, arbitrary parent spaces or implicit Floor fallback.", json!({
+        t("rig.apply_constraint", "RIGGING", "Checked one-shot unparented world positive TRS transform from explicit kind/target, no effective persistent constraint stack on owner or target. No persistent binding, arbitrary parent spaces or implicit Floor fallback.", json!({
             "type":"object","required":["object","kind"],"properties":{
                 "object":{"type":"string"},
                 "kind":{"enum":["TRACK_TO","COPY_LOCATION","COPY_SCALE","COPY_ROTATION","LIMIT_LOCATION","LIMIT_SCALE","LIMIT_DISTANCE","FLOOR"]},

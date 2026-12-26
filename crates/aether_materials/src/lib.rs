@@ -3,11 +3,19 @@
 //! procedural textures (value/gradient noise, Voronoi F1, Checker), and color management
 //! (sRGB <-> Linear, AgX-inspired tone mapping curve).
 
+pub mod shader_curves;
 pub mod shader_graph;
 pub mod shader_group;
 pub mod texture_graph;
+pub use shader_curves::{
+    bake_float_curve_table, bake_rgb_curve_table, bake_vector_curve_table,
+    eval_float_ramp_lookup, eval_rgb_ramp_lookup, ShaderCurveHandle, ShaderCurvePoint,
+};
 pub use shader_graph::{ProceduralMaterial, ShaderLink, ShaderNode, ShaderNodeKind, ShaderNodeTree, ShaderPattern};
-pub use shader_group::{flatten_shader_node_groups, ShaderGroupCall, ShaderGroupDef};
+pub use shader_group::{
+    flatten_shader_node_groups, flatten_shader_node_groups_with_defaults, ShaderGroupCall,
+    ShaderGroupDef, ShaderGroupInputDefault,
+};
 pub use texture_graph::{TextureLink, TextureNode, TextureNodeKind, TextureNodeTree};
 
 use aether_math::Vec3;

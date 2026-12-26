@@ -53,6 +53,9 @@ fn hsv_to_rgb(hsv: [f32; 3]) -> [f32; 3] {
 pub fn execute_img_paint_node(engine: &mut AetherEngine, idname: &str, params: &Value) -> Result<Value, AetherError> {
     if idname.starts_with("image.") {
         let nm = opt_str(params, "name").unwrap_or("Image");
+        if engine.w142.w2_image.file_bound(nm) && matches!(idname,"image.new"|"image.clipboard_paste"|"image.pack"|"image.unpack"|"image.resize") {
+            return Err(AetherError::InvalidInput("Operation requires detaching or repacking a file-backed image".into()));
+        }
         match idname {
             "image.new" => {
                 let w = params.get("width").and_then(|v| v.as_u64()).unwrap_or(64).clamp(1, 2048) as u32;

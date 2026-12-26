@@ -1,0 +1,194 @@
+{
+  "wave": "272_curves",
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "passed": 33,
+  "failed": 0,
+  "nodes": [
+    "GeometryNodeCurveLength",
+    "GeometryNodeSplineLength",
+    "GeometryNodeSplineParameter",
+    "GeometryNodeInputSplineCyclic",
+    "GeometryNodeInputSplineResolution",
+    "GeometryNodeCurveEndpointSelection",
+    "GeometryNodeCurveOfPoint",
+    "GeometryNodePointsOfCurve",
+    "GeometryNodeOffsetPointInCurve",
+    "GeometryNodeReverseCurve",
+    "GeometryNodeSetCurveRadius",
+    "GeometryNodeSetCurveTilt",
+    "GeometryNodeResampleCurve",
+    "GeometryNodeTrimCurve",
+    "GeometryNodeCurveToPoints",
+    "GeometryNodeFillCurve",
+    "GeometryNodeFilletCurve",
+    "GeometryNodeCurveSplineType"
+  ],
+  "cases": {
+    "curve_length": {
+      "pass": true,
+      "max_abs_error": 8.909936255463435e-07,
+      "tolerance": 0.0001
+    },
+    "spline_length": {
+      "pass": true,
+      "max_abs_error": 7.111452475783153e-07,
+      "tolerance": 0.0001
+    },
+    "spline_point_count": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "spline_param_factor": {
+      "pass": true,
+      "max_abs_error": 5.3952326273254414e-08,
+      "tolerance": 0.0001
+    },
+    "spline_param_length": {
+      "pass": true,
+      "max_abs_error": 7.111452475783153e-07,
+      "tolerance": 0.0001
+    },
+    "spline_param_index": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "spline_cyclic": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "spline_resolution": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "endpoint_selection": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "curve_of_point_curve": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "curve_of_point_local": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "points_of_curve_total": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "points_of_curve_sort1": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "offset_point_idx": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "offset_point_valid": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "reverse_curve_verts": {
+      "pass": true,
+      "max_abs_error": 4.768371586472142e-08,
+      "tolerance": 0.0001
+    },
+    "set_radius": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0.0001
+    },
+    "set_tilt": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0.0001
+    },
+    "resample_count_verts": {
+      "pass": true,
+      "max_abs_error": 3.1027359631563556e-07,
+      "tolerance": 0.0001
+    },
+    "resample_len_verts": {
+      "pass": true,
+      "max_abs_error": 5.190228820062259e-07,
+      "tolerance": 0.0001
+    },
+    "trim_factor_verts": {
+      "pass": true,
+      "max_abs_error": 9.789603594434482e-08,
+      "tolerance": 0.0001
+    },
+    "trim_factor_len": {
+      "pass": true,
+      "max_abs_error": 2.374606102861776e-07,
+      "tolerance": 0.0001
+    },
+    "trim_length_verts": {
+      "pass": true,
+      "max_abs_error": 7.635551996232337e-08,
+      "tolerance": 0.0001
+    },
+    "trim_length_len": {
+      "pass": true,
+      "max_abs_error": 1.1256817566973609e-07,
+      "tolerance": 0.0001
+    },
+    "curve_to_points_pos": {
+      "pass": true,
+      "max_abs_error": 3.451623080685806e-07,
+      "tolerance": 0.0001
+    },
+    "curve_to_points_tan": {
+      "pass": true,
+      "max_abs_error": 1.9880818239760567e-07,
+      "tolerance": 0.0001
+    },
+    "fill_curve_area": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0.0001
+    },
+    "fill_curve_verts": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "fillet_open_verts": {
+      "pass": true,
+      "max_abs_error": 1.374997205538797e-07,
+      "tolerance": 0.0001
+    },
+    "fillet_cyc_verts": {
+      "pass": true,
+      "max_abs_error": 2.0514454968090234e-07,
+      "tolerance": 0.0001
+    },
+    "spline_type_bezier_len": {
+      "pass": true,
+      "max_abs_error": 4.417801946487998e-07,
+      "tolerance": 0.0001
+    },
+    "spline_type_catmull_len": {
+      "pass": true,
+      "max_abs_error": 2.008643349427075e-07,
+      "tolerance": 0.0001
+    },
+    "spline_type_poly_len": {
+      "pass": true,
+      "max_abs_error": 1.1983783032576412e-07,
+      "tolerance": 0.0001
+    }
+  }
+}

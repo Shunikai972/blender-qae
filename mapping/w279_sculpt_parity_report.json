@@ -1,0 +1,333 @@
+{
+  "wave": "W279",
+  "suite": "sculpt_13_brushes_parity",
+  "blender_version": "5.2.2 LTS",
+  "build_hash": "d13f752e3b9c",
+  "passed": 18,
+  "failed": 0,
+  "total": 18,
+  "live_blender_checks": 5,
+  "cpp_formula_checks": 13,
+  "max_abs_error": 1.8473869545232446e-08,
+  "live_probe_raw": {
+    "blender_version": "5.2.2 LTS",
+    "build_hash": "d13f752e3b9c",
+    "Clay": {
+      "ret": "{'FINISHED'}",
+      "moved": 44,
+      "max_abs_dx": 0.0,
+      "max_dz": 0.09904728829860687,
+      "min_dz": 0.0,
+      "center_dz": 0.09904728829860687,
+      "center_dx": 0.0
+    },
+    "ClayStrips": {
+      "ret": "{'FINISHED'}",
+      "moved": 45,
+      "max_abs_dx": 0.0,
+      "max_dz": 0.02058999240398407,
+      "min_dz": 0.0,
+      "center_dz": 0.02058999240398407,
+      "center_dx": 0.0
+    },
+    "Thumb": {
+      "ret": "{'FINISHED'}",
+      "moved": 37,
+      "max_abs_dx": 0.17667603492736816,
+      "max_dz": 0.0,
+      "min_dz": 0.0,
+      "center_dz": 0.0,
+      "center_dx": 0.17667603492736816
+    },
+    "SurfaceSmooth": {
+      "ret": "{'FINISHED'}",
+      "moved": 30,
+      "max_abs_dx": 0.0,
+      "max_dz": 0.026004668325185776,
+      "min_dz": -0.23816335201263428,
+      "center_dz": -0.23816335201263428,
+      "center_dx": 0.0
+    },
+    "TopologyRelax": {
+      "ret": "{'FINISHED'}",
+      "moved": 34,
+      "max_abs_dx": 0.316741943359375,
+      "max_dz": 0.10127130150794983,
+      "min_dz": -0.15287889540195465,
+      "center_dz": -0.15287889540195465,
+      "center_dx": 0.15287889540195465
+    },
+    "Cloth": {
+      "ret": "{'FINISHED'}",
+      "moved": 37,
+      "max_abs_dx": 0.06334838271141052,
+      "max_dz": 0.0,
+      "min_dz": 0.0,
+      "center_dz": 0.0,
+      "center_dx": 0.05486488714814186
+    },
+    "ClothInflate": {
+      "ret": "{'FINISHED'}",
+      "moved": 37,
+      "max_abs_dx": 0.0,
+      "max_dz": 0.06334839016199112,
+      "min_dz": 0.0,
+      "center_dz": 0.05486488714814186,
+      "center_dx": 0.0
+    },
+    "Boundary": {
+      "ret": "{'FINISHED'}",
+      "moved": 0,
+      "max_abs_dx": NaN,
+      "max_dz": NaN,
+      "min_dz": NaN,
+      "center_dz": NaN,
+      "center_dx": NaN
+    },
+    "Pose": {
+      "ret": "{'FINISHED'}",
+      "moved": 79,
+      "max_abs_dx": 0.8181558847427368,
+      "max_dz": 0.004537377972155809,
+      "min_dz": -0.011272160336375237,
+      "center_dz": 0.0018097058637067676,
+      "center_dx": 0.04708295688033104
+    }
+  },
+  "checks": [
+    {
+      "id": "sculpt.clay.live_sign",
+      "oracle": "live_blender_stroke",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "blender": {
+          "ret": "{'FINISHED'}",
+          "moved": 44,
+          "max_abs_dx": 0.0,
+          "max_dz": 0.09904728829860687,
+          "min_dz": 0.0,
+          "center_dz": 0.09904728829860687,
+          "center_dx": 0.0
+        },
+        "rust_center_dz": 0.0128
+      }
+    },
+    {
+      "id": "sculpt.clay_strips.live_sign",
+      "oracle": "live_blender_stroke",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "blender": {
+          "ret": "{'FINISHED'}",
+          "moved": 45,
+          "max_abs_dx": 0.0,
+          "max_dz": 0.02058999240398407,
+          "min_dz": 0.0,
+          "center_dz": 0.02058999240398407,
+          "center_dx": 0.0
+        },
+        "rust_center_dz": 0.023438
+      }
+    },
+    {
+      "id": "sculpt.thumb.live_tangent",
+      "oracle": "live_blender_stroke",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "blender": {
+          "ret": "{'FINISHED'}",
+          "moved": 37,
+          "max_abs_dx": 0.17667603492736816,
+          "max_dz": 0.0,
+          "min_dz": 0.0,
+          "center_dz": 0.0,
+          "center_dx": 0.17667603492736816
+        },
+        "rust_center_dx": 0.16,
+        "rust_center_dz": 0.0
+      }
+    },
+    {
+      "id": "sculpt.surface_smooth.live_flatten_spike",
+      "oracle": "live_blender_stroke",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "blender": {
+          "ret": "{'FINISHED'}",
+          "moved": 30,
+          "max_abs_dx": 0.0,
+          "max_dz": 0.026004668325185776,
+          "min_dz": -0.23816335201263428,
+          "center_dz": -0.23816335201263428,
+          "center_dx": 0.0
+        },
+        "rust_center_dz": -0.140451
+      }
+    },
+    {
+      "id": "sculpt.cloth.live_drag_inflate",
+      "oracle": "live_blender_stroke",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "blender_drag": {
+          "ret": "{'FINISHED'}",
+          "moved": 37,
+          "max_abs_dx": 0.06334838271141052,
+          "max_dz": 0.0,
+          "min_dz": 0.0,
+          "center_dz": 0.0,
+          "center_dx": 0.05486488714814186
+        },
+        "blender_inflate": {
+          "ret": "{'FINISHED'}",
+          "moved": 37,
+          "max_abs_dx": 0.0,
+          "max_dz": 0.06334839016199112,
+          "min_dz": 0.0,
+          "center_dz": 0.05486488714814186,
+          "center_dx": 0.0
+        },
+        "rust_drag_dz": 0.45519,
+        "rust_inflate_dz": 0.45519
+      }
+    },
+    {
+      "id": "sculpt.clay.cpp_formula",
+      "oracle": "cpp_formula_oracle",
+      "status": "PASS",
+      "max_abs_error": 3.363119244897961e-13,
+      "detail": {
+        "max_err": 3.363119244897961e-13
+      }
+    },
+    {
+      "id": "sculpt.clay_strips.cpp_formula",
+      "oracle": "cpp_formula_oracle",
+      "status": "PASS",
+      "max_abs_error": 3.469446951953614e-18,
+      "detail": {
+        "max_err": 3.469446951953614e-18
+      }
+    },
+    {
+      "id": "sculpt.thumb.cpp_formula",
+      "oracle": "cpp_formula_oracle",
+      "status": "PASS",
+      "max_abs_error": 4.815037257799304e-13,
+      "detail": {
+        "max_err": 4.815037257799304e-13
+      }
+    },
+    {
+      "id": "sculpt.surface_smooth.cpp_formula",
+      "oracle": "cpp_formula_oracle",
+      "status": "PASS",
+      "max_abs_error": 4.861174397047252e-13,
+      "detail": {
+        "max_err": 4.861174397047252e-13
+      }
+    },
+    {
+      "id": "sculpt.enhance_details.cpp_formula",
+      "oracle": "cpp_formula_oracle",
+      "status": "PASS",
+      "max_abs_error": 3.4819716554501667e-13,
+      "detail": {
+        "max_err": 3.4819716554501667e-13
+      }
+    },
+    {
+      "id": "sculpt.topology_rake.cpp_formula",
+      "oracle": "cpp_formula_oracle",
+      "status": "PASS",
+      "max_abs_error": 4.3243186809149847e-13,
+      "detail": {
+        "max_err": 4.3243186809149847e-13
+      }
+    },
+    {
+      "id": "sculpt.topology_relax.cpp_formula",
+      "oracle": "cpp_formula_oracle",
+      "status": "PASS",
+      "max_abs_error": 4.670014375207643e-13,
+      "detail": {
+        "max_err": 4.670014375207643e-13
+      }
+    },
+    {
+      "id": "sculpt.smooth_mask.cpp_formula",
+      "oracle": "cpp_formula_oracle",
+      "status": "PASS",
+      "max_abs_error": 1.8473869545232446e-08,
+      "detail": {
+        "max_err": 1.8473869545232446e-08
+      }
+    },
+    {
+      "id": "sculpt.displacement_smear.cpp_formula",
+      "oracle": "cpp_formula_oracle",
+      "status": "PASS",
+      "max_abs_error": 4.871103520542874e-13,
+      "detail": {
+        "max_err": 4.871103520542874e-13
+      }
+    },
+    {
+      "id": "sculpt.pose.rotate_and_scale_formula",
+      "oracle": "cpp_formula_oracle",
+      "status": "PASS",
+      "max_abs_error": 3.161915174132446e-13,
+      "detail": {
+        "tip_rot": [
+          0.868243,
+          0.496139,
+          0.0
+        ],
+        "tip_scale": [
+          1.4,
+          0.0,
+          0.0
+        ],
+        "max_scale": 1.4000000000000001
+      }
+    },
+    {
+      "id": "sculpt.boundary.grab_and_bend",
+      "oracle": "cpp_formula_oracle",
+      "status": "PASS",
+      "max_abs_error": 7.467360063628803e-13,
+      "detail": {
+        "grab_z": 0.3,
+        "bend_radius_err": 7.467360063628803e-13
+      }
+    },
+    {
+      "id": "sculpt.cloth.pbd_pins_and_displacement",
+      "oracle": "cpp_formula_oracle",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "pins_ok": true,
+        "drag_z": 0.45519,
+        "inflate_z": 0.45519
+      }
+    },
+    {
+      "id": "sculpt.simplify.adaptive_detail",
+      "oracle": "cpp_formula_oracle",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "verts": 161,
+        "faces": 280,
+        "splits": 112,
+        "collapses": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "wave": 203,
+  "blender_version": "5.2.2 LTS",
+  "passed": 3,
+  "total": 3,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "huang_color_sun",
+      "pass": true,
+      "max_error": 0.000639,
+      "tolerance": 0.03,
+      "aether": [
+        0.064809,
+        0.058085,
+        0.049268
+      ],
+      "blender": [
+        0.06417,
+        0.057486,
+        0.048771
+      ]
+    },
+    {
+      "name": "huang_melanin_hdri",
+      "pass": true,
+      "max_error": 0.003326,
+      "tolerance": 0.04,
+      "aether": [
+        0.576431,
+        0.336962,
+        0.112121
+      ],
+      "blender": [
+        0.573105,
+        0.334244,
+        0.110489
+      ]
+    },
+    {
+      "name": "huang_absorption_backlit_point",
+      "pass": true,
+      "max_error": 0.001316,
+      "tolerance": 0.03,
+      "aether": [
+        0.52528,
+        0.247246,
+        0.053249
+      ],
+      "blender": [
+        0.525604,
+        0.246609,
+        0.051933
+      ]
+    }
+  ]
+}

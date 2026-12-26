@@ -1,0 +1,119 @@
+{
+  "scope": "loopback interactive Rust UI, no Vulkan; no claim of Blender UI parity",
+  "checks": [
+    "real editor is served",
+    "save initial disposable fixture",
+    "load legitimate 64-bit allocator",
+    "empty scene",
+    "create",
+    "stale edit rejected",
+    "stale edit has no effect",
+    "second create",
+    "distinct string IDs",
+    "IDs above JS integer precision stay exact",
+    "group translate",
+    "translated X for both",
+    "unknown object ID rejected",
+    "invalid group is atomic",
+    "modifier add",
+    "save",
+    "real save written",
+    "modifier toggle",
+    "modifier disabled",
+    "undo",
+    "undo restored enabled",
+    "redo",
+    "redo disabled again",
+    "timeline change",
+    "timeline frame",
+    "load",
+    "load restored saved frame",
+    "load restored saved modifier",
+    "load invalidates old token",
+    "read-only validation",
+    "browser selects by stable string ID",
+    "browser create changes engine",
+    "browser multi-select changes both transforms",
+    "browser retains selection",
+    "browser undo restores both transforms",
+    "browser stale view did not create an object",
+    "browser stale view clears selection",
+    "browser drag moves selected mesh by 0.25 m",
+    "browser drag leaves neighbour unchanged",
+    "browser adds second modifier",
+    "browser reorder changes engine stack",
+    "browser disables modifier",
+    "browser removes targeted modifier",
+    "browser timeline changes actual scene frame",
+    "browser reload restores saved frame",
+    "browser supervision reports a real response",
+    "captured the rendered editor card"
+  ],
+  "entry_point": "serve_supervision_interactive (same server as CLI supervise)",
+  "http_transport_status": "PASS",
+  "http_checks_completed": 30,
+  "drag_hit_test": {
+    "x": 559,
+    "y": 384,
+    "target": "<line x1=\"84\" y1=\"72\" x2=\"150\" y2=\"72\" stroke=\"#fe747a\" data-axis=\"x\"></line>",
+    "rect": {
+      "x": 526,
+      "y": 384,
+      "width": 66,
+      "height": 0,
+      "top": 384,
+      "right": 592,
+      "bottom": 384,
+      "left": 526
+    },
+    "step": "0.5",
+    "valid": true,
+    "page": [
+      0,
+      0,
+      1280,
+      960
+    ]
+  },
+  "drag_events": [
+    [
+      "pointermove",
+      "line",
+      "x",
+      559,
+      384
+    ],
+    [
+      "pointerdown",
+      "line",
+      "x",
+      559,
+      384
+    ],
+    [
+      "pointermove",
+      "text",
+      null,
+      609,
+      384
+    ],
+    [
+      "pointerup",
+      "text",
+      null,
+      609,
+      384
+    ]
+  ],
+  "screenshot": {
+    "path": "mapping\\codex_editor_http_browser.png",
+    "size": [
+      1217,
+      767
+    ],
+    "sha256": "fb673405783edb882aa22aaa150751f9887cea49883311d1c5ece4943d2a4b86"
+  },
+  "status": "PASS",
+  "browser_requested": true,
+  "isolated_rustc": false
+}

@@ -1,0 +1,456 @@
+{
+  "wave": "W280",
+  "suite": "dna_sdna_compat_and_live_522",
+  "blender_version": "5.2.2 LTS",
+  "build_hash": "d13f752e3b9c",
+  "passed": 17,
+  "failed": 0,
+  "total": 17,
+  "max_abs_error": 0.0,
+  "checks": [
+    {
+      "id": "dna.header.live_522_zstd",
+      "kind": "live_blender_dna1",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "version": 502,
+        "format_version": 1,
+        "pointer_size": 8,
+        "little_endian": true,
+        "compressed": "zstd",
+        "sdna_structs": 993,
+        "id_name_size": 258
+      }
+    },
+    {
+      "id": "dna.id_name.blender5_258_no_truncation",
+      "kind": "live_blender_dna1",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "id_name_size": 258,
+        "expected_len": 95,
+        "objects": [
+          "ArmObj",
+          "HeroObj_LongSegment_LongSegment_LongSegment_LongSegment_LongSegment_LongSegment_LongSegment_End"
+        ]
+      }
+    },
+    {
+      "id": "dna.struct.FileGlobal",
+      "kind": "live_blender_dna1",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "resolved": "FileGlobal",
+        "size": 1216,
+        "field_count": 17,
+        "fields": {
+          "filename": {
+            "offset": 80,
+            "size": 1024,
+            "type": "char",
+            "is_pointer": false
+          },
+          "curscene": {
+            "offset": 24,
+            "size": 8,
+            "type": "Scene",
+            "is_pointer": true
+          },
+          "subversion": {
+            "offset": 4,
+            "size": 2,
+            "type": "short",
+            "is_pointer": false
+          }
+        }
+      }
+    },
+    {
+      "id": "dna.struct.Scene",
+      "kind": "live_blender_dna1",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "resolved": "Scene",
+        "size": 6928,
+        "field_count": 51,
+        "fields": {
+          "id": {
+            "offset": 0,
+            "size": 408,
+            "type": "ID",
+            "is_pointer": false
+          },
+          "camera": {
+            "offset": 416,
+            "size": 8,
+            "type": "Object",
+            "is_pointer": true
+          },
+          "world": {
+            "offset": 424,
+            "size": 8,
+            "type": "World",
+            "is_pointer": true
+          },
+          "r": {
+            "offset": 608,
+            "size": 4400,
+            "type": "RenderData",
+            "is_pointer": false
+          }
+        }
+      }
+    },
+    {
+      "id": "dna.struct.Object",
+      "kind": "live_blender_dna1",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "resolved": "Object",
+        "size": 1296,
+        "field_count": 103,
+        "fields": {
+          "id": {
+            "offset": 0,
+            "size": 408,
+            "type": "ID",
+            "is_pointer": false
+          },
+          "type": {
+            "offset": 416,
+            "size": 2,
+            "type": "short",
+            "is_pointer": false
+          },
+          "data": {
+            "offset": 560,
+            "size": 8,
+            "type": "ID",
+            "is_pointer": true
+          },
+          "loc": {
+            "offset": 744,
+            "size": 12,
+            "type": "float",
+            "is_pointer": false
+          },
+          "rot": {
+            "offset": 804,
+            "size": 12,
+            "type": "float",
+            "is_pointer": false
+          },
+          "size": {
+            "offset": 768,
+            "size": 12,
+            "type": "float",
+            "is_pointer": false
+          },
+          "modifiers": {
+            "offset": 664,
+            "size": 16,
+            "type": "ListBase",
+            "is_pointer": false
+          }
+        }
+      }
+    },
+    {
+      "id": "dna.struct.Mesh",
+      "kind": "live_blender_dna1",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "resolved": "Mesh",
+        "size": 1960,
+        "field_count": 58,
+        "fields": {
+          "id": {
+            "offset": 0,
+            "size": 408,
+            "type": "ID",
+            "is_pointer": false
+          },
+          "totvert": {
+            "offset": 432,
+            "size": 4,
+            "type": "int",
+            "is_pointer": false
+          },
+          "totedge": {
+            "offset": 436,
+            "size": 4,
+            "type": "int",
+            "is_pointer": false
+          },
+          "totpoly": {
+            "offset": 440,
+            "size": 4,
+            "type": "int",
+            "is_pointer": false
+          },
+          "totloop": {
+            "offset": 444,
+            "size": 4,
+            "type": "int",
+            "is_pointer": false
+          },
+          "attribute_storage": {
+            "offset": 456,
+            "size": 24,
+            "type": "AttributeStorage",
+            "is_pointer": false
+          }
+        }
+      }
+    },
+    {
+      "id": "dna.struct.Material",
+      "kind": "live_blender_dna1",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "resolved": "Material",
+        "size": 584,
+        "field_count": 45,
+        "fields": {
+          "id": {
+            "offset": 0,
+            "size": 408,
+            "type": "ID",
+            "is_pointer": false
+          },
+          "r": {
+            "offset": 420,
+            "size": 4,
+            "type": "float",
+            "is_pointer": false
+          },
+          "g": {
+            "offset": 424,
+            "size": 4,
+            "type": "float",
+            "is_pointer": false
+          },
+          "b": {
+            "offset": 428,
+            "size": 4,
+            "type": "float",
+            "is_pointer": false
+          },
+          "metallic": {
+            "offset": 468,
+            "size": 4,
+            "type": "float",
+            "is_pointer": false
+          },
+          "roughness": {
+            "offset": 464,
+            "size": 4,
+            "type": "float",
+            "is_pointer": false
+          }
+        }
+      }
+    },
+    {
+      "id": "dna.struct.bArmature",
+      "kind": "live_blender_dna1",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "resolved": "bArmature",
+        "size": 608,
+        "field_count": 24,
+        "fields": {
+          "id": {
+            "offset": 0,
+            "size": 408,
+            "type": "ID",
+            "is_pointer": false
+          },
+          "bonebase": {
+            "offset": 416,
+            "size": 16,
+            "type": "ListBase",
+            "is_pointer": false
+          },
+          "edbo": {
+            "offset": 448,
+            "size": 8,
+            "type": "ListBase",
+            "is_pointer": true
+          }
+        }
+      }
+    },
+    {
+      "id": "dna.struct.bAction",
+      "kind": "live_blender_dna1",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "resolved": "bAction",
+        "size": 536,
+        "field_count": 20,
+        "fields": {
+          "id": {
+            "offset": 0,
+            "size": 408,
+            "type": "ID",
+            "is_pointer": false
+          },
+          "curves": {
+            "offset": 456,
+            "size": 16,
+            "type": "ListBase",
+            "is_pointer": false
+          },
+          "layer_array": {
+            "offset": 408,
+            "size": 8,
+            "type": "ActionLayer",
+            "is_pointer": true
+          }
+        }
+      }
+    },
+    {
+      "id": "dna.struct.ModifierData",
+      "kind": "live_blender_dna1",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "resolved": "ModifierData",
+        "size": 128,
+        "field_count": 14,
+        "fields": {
+          "next": {
+            "offset": 0,
+            "size": 8,
+            "type": "ModifierData",
+            "is_pointer": true
+          },
+          "prev": {
+            "offset": 8,
+            "size": 8,
+            "type": "ModifierData",
+            "is_pointer": true
+          },
+          "type": {
+            "offset": 16,
+            "size": 4,
+            "type": "int",
+            "is_pointer": false
+          },
+          "mode": {
+            "offset": 20,
+            "size": 4,
+            "type": "int",
+            "is_pointer": false
+          },
+          "name": {
+            "offset": 40,
+            "size": 64,
+            "type": "char",
+            "is_pointer": false
+          }
+        }
+      }
+    },
+    {
+      "id": "dna.blocks.named_records",
+      "kind": "live_blender_dna1",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "materials": [
+          "TestMat"
+        ],
+        "armatures": [
+          "TestArm"
+        ],
+        "actions": [
+          "TestAct"
+        ]
+      }
+    },
+    {
+      "id": "dna.compat.legacy_32bit_be_parse",
+      "kind": "synthetic_fixture",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "pointer_size": 4,
+        "little_endian": false,
+        "version": 279,
+        "parsed_name": "Legacy1",
+        "parsed_data_ptr": 10531008,
+        "parsed_loc": [
+          1.5,
+          -2.5,
+          3.5
+        ]
+      }
+    },
+    {
+      "id": "dna.compat.reconstruct_32be_to_64le_evolved",
+      "kind": "synthetic_fixture",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "name": "OBLegacy1",
+        "loc": [
+          1.5,
+          -2.5,
+          3.5
+        ],
+        "data_ptr": 10531008,
+        "custom_w": 2.25,
+        "type": 1,
+        "added_v5": 0,
+        "report": {
+          "copied_fields": 5,
+          "widened_fields": 3,
+          "narrowed_fields": 0,
+          "zeroed_added_fields": 1,
+          "dropped_removed_fields": 1,
+          "converted_pointers": 1
+        }
+      }
+    },
+    {
+      "id": "dna.guard.ptr_64_to_32_trunc_rejected",
+      "kind": "synthetic_fixture",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {}
+    },
+    {
+      "id": "dna.guard.bad_magic_rejected",
+      "kind": "synthetic_fixture",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {}
+    },
+    {
+      "id": "dna.guard.truncated_header_rejected",
+      "kind": "synthetic_fixture",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {}
+    },
+    {
+      "id": "dna.guard.negative_bhead4_rejected",
+      "kind": "synthetic_fixture",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {}
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "wave": 234,
+  "blender_version": "5.2.2 LTS",
+  "passed": 6,
+  "total": 6,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "hosek_zenith_t22",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.02129,
+        0.039058,
+        0.084255
+      ],
+      "blender": [
+        0.02129,
+        0.039058,
+        0.084255
+      ]
+    },
+    {
+      "name": "hosek_near_sun_t22",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.0916,
+        0.120273,
+        0.163185
+      ],
+      "blender": [
+        0.0916,
+        0.120273,
+        0.163185
+      ]
+    },
+    {
+      "name": "hosek_horizon_t22",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.088115,
+        0.145253,
+        0.221524
+      ],
+      "blender": [
+        0.088114,
+        0.145253,
+        0.221524
+      ]
+    },
+    {
+      "name": "hosek_opposite_t55",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.049401,
+        0.085064,
+        0.144328
+      ],
+      "blender": [
+        0.0494,
+        0.085064,
+        0.144328
+      ]
+    },
+    {
+      "name": "hosek_low_sun_horizon",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.432912,
+        0.394154,
+        0.274285
+      ],
+      "blender": [
+        0.432912,
+        0.394153,
+        0.274285
+      ]
+    },
+    {
+      "name": "hosek_bake_finite_ok",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        1,
+        1,
+        1
+      ],
+      "blender": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ]
+}

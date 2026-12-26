@@ -272,7 +272,12 @@ impl Graph{
                     if outputs.len()>32||outputs.is_empty(){return Err(bad("invalid catalog output schema"))}
                     // User-owned context must explicitly provide actual data. Disallow
                     // the historical synthetic Mesh defaults in graph import mode.
-                    if bl_idname.starts_with("GeometryNode")&&n.sockets.is_empty(){return Err(bad("geometry catalog inputs must be explicit"))}
+                    if bl_idname.starts_with("GeometryNode") && n.sockets.is_empty()
+                        && !crate::w2_primitives::curves::handles(bl_idname)
+                        && !matches!(bl_idname.as_str(),
+                            "GeometryNodeMeshIcoSphere" | "GeometryNodeMeshCone" | "GeometryNodeMeshCylinder" | "GeometryNodeMeshUVSphere"
+                            | "GeometryNodeMeshGrid" | "GeometryNodeMeshCube" | "GeometryNodeMeshCircle" | "GeometryNodeMeshLine")
+                    {return Err(bad("geometry catalog inputs must be explicit"))}
                     let mut out=Values::new();
                     for (port,desc) in outputs{
                         let mut p=parameters.clone();

@@ -1,0 +1,140 @@
+{
+  "tranche": "W273",
+  "feature": "gltf.extensions",
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "passed": 21,
+  "failed": 0,
+  "cases": {
+    "import.emissive_strength": {
+      "pass": true,
+      "actual": 4.5,
+      "expected": 4.5,
+      "error": 0.0
+    },
+    "import.clearcoat_factor": {
+      "pass": true,
+      "actual": 0.75,
+      "expected": 0.75,
+      "error": 0.0
+    },
+    "import.clearcoat_roughness": {
+      "pass": true,
+      "actual": 0.15000000596046448,
+      "expected": 0.15,
+      "error": 5.960464483090178e-09
+    },
+    "import.transmission_factor": {
+      "pass": true,
+      "actual": 0.6000000238418579,
+      "expected": 0.6,
+      "error": 2.384185793236071e-08
+    },
+    "import.ior": {
+      "pass": true,
+      "actual": 1.649999976158142,
+      "expected": 1.65,
+      "error": 2.3841857821338408e-08
+    },
+    "import.has_tex_transform": {
+      "pass": true,
+      "got": {
+        "offset": [
+          0.25,
+          -2.5
+        ],
+        "rotation": 0.0,
+        "scale": [
+          2.0,
+          3.0
+        ],
+        "tex_coord": null
+      }
+    },
+    "import.lights_count": {
+      "pass": true,
+      "got": 1
+    },
+    "import.light_kind": {
+      "pass": true,
+      "actual": "point",
+      "expected": "point",
+      "error": 0.0
+    },
+    "import.light_color_r": {
+      "pass": true,
+      "actual": 1.0,
+      "expected": 1.0,
+      "error": 0.0
+    },
+    "import.light_color_g": {
+      "pass": true,
+      "actual": 0.75,
+      "expected": 0.75,
+      "error": 0.0
+    },
+    "import.light_color_b": {
+      "pass": true,
+      "actual": 0.5,
+      "expected": 0.5,
+      "error": 0.0
+    },
+    "reimport.lights_count": {
+      "pass": true,
+      "actual": 2,
+      "expected": 2,
+      "error": 0
+    },
+    "reimport.light_types": {
+      "pass": true,
+      "actual": [
+        "POINT",
+        "SPOT"
+      ],
+      "expected": [
+        "POINT",
+        "SPOT"
+      ],
+      "error": 0.0
+    },
+    "reimport.emissive_strength": {
+      "pass": true,
+      "actual": 4.5,
+      "expected": 4.5,
+      "error": 0.0
+    },
+    "reimport.clearcoat": {
+      "pass": true,
+      "actual": 0.75,
+      "expected": 0.75,
+      "error": 0.0
+    },
+    "reimport.clearcoat_roughness": {
+      "pass": true,
+      "actual": 0.15000000596046448,
+      "expected": 0.15,
+      "error": 5.960464483090178e-09
+    },
+    "reimport.transmission": {
+      "pass": true,
+      "actual": 0.6000000238418579,
+      "expected": 0.6,
+      "error": 2.384185793236071e-08
+    },
+    "reimport.ior": {
+      "pass": true,
+      "actual": 1.649999976158142,
+      "expected": 1.65,
+      "error": 2.3841857821338408e-08
+    },
+    "reimport.has_mapping": {
+      "pass": true
+    },
+    "self.ae_roundtrip_ext": {
+      "pass": true
+    },
+    "guard.unknown_required_rejected": {
+      "pass": true
+    }
+  }
+}

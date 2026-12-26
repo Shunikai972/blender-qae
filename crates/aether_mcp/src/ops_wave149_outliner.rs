@@ -68,10 +68,15 @@ pub fn execute_outliner(engine: &mut AetherEngine, idname: &str, params: &Value)
             Ok(json!({ "op": idname, "collection": copy, "backend": "rust_native" }))
         }
         "outliner.collection_hierarchy_delete" => {
-            st.collections.remove(&col);
-            let before = engine.scene.objects.len();
-            engine.scene.objects.retain(|_, o| o.collection != col);
-            Ok(json!({ "op": idname, "removed_objects": before - engine.scene.objects.len(), "backend": "rust_native" }))
+            let ids:std::collections::BTreeSet<_>=engine.scene.objects.values().filter(|o|o.collection==col).map(|o|o.id).collect();
+            let names:Vec<_>=ids.iter().map(|id|engine.scene.objects[id].name.clone()).collect();
+            let staged=crate::ops_codex_w2_persistent_constraints::removed_scene(&engine.scene,&ids)?;
+            engine.scene=staged;st.collections.remove(&col);
+            for name in names{
+                st.selected_objects.remove(&name);engine.w152.selected_objects.remove(&name);
+                engine.w142.hidden_objects.remove(&name);engine.w142.hidden_render.remove(&name);
+            }
+            Ok(json!({ "op": idname, "removed_objects": ids.len(), "backend": "rust_native" }))
         }
         "outliner.collection_objects_select" => {
             st.selected_objects = engine.scene.objects.values().filter(|o| o.collection == col).map(|o| o.name.clone()).collect();

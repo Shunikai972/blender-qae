@@ -1,0 +1,62 @@
+{
+  "constraints": {
+    "rc": 0,
+    "binary_sha256": "69541ce664eb2b782c08d9f5230097390490b0f42340c730ec720f2320aead12",
+    "script_sha256": "70f12946364660f3f4799375eddb580372020c89c171e3d26ef57477c4678e9e",
+    "counts": {
+      "EXACT_MATCH": 648,
+      "NUMERICAL_MATCH": 5
+    },
+    "identical_R10": true
+  },
+  "cross_lattice": {
+    "rc": 0,
+    "binary_sha256": "efd079d835e3d7ec9efd1eac993a58292c3009b2af587d346f928a6a6f6596e2",
+    "script_sha256": "bf7cc4e36a73d433684214c23687ae1af868fe7bb7ef08da5590658f39260167",
+    "counts": {
+      "NUMERICAL_MATCH": 90
+    },
+    "identical_R10": true
+  },
+  "frame_document": {
+    "rc": 0,
+    "binary_sha256": "29178196e02a43206e77fce0812112bfddf03fc4d4e7016c28eb36ba6295cfe6",
+    "script_sha256": "72b5fc3a82626c6df518ebdb9532c31fe4b97b22ea42328fed1850b13507360f",
+    "counts": {
+      "NUMERICAL_MATCH": 2,
+      "QUALITY_COMPARISON": 2
+    },
+    "identical_R10": true
+  },
+  "rna_index": {
+    "rc": 0,
+    "binary_sha256": "032275dcdced4d71a67e7ff209a679ad54a6e05da1f0b6fc3d1a3e3cc9f347b0",
+    "script_sha256": "3bdfd8db99c9a8b42e437697bba1004a25d5493160c7540dd55c6edf7f8c5700",
+    "native_only": {
+      "scope": "same native registry, original linear predicate vs warmed index, debug build, not Blender performance",
+      "properties": 76856,
+      "structs": 4012,
+      "query_count_each_trial": 771,
+      "cold_index_plus_257_queries_ms": 66.5062,
+      "trials": [
+        {
+          "linear_ms": 202.7574,
+          "indexed_ms": 0.6463,
+          "queries": 771
+        },
+        {
+          "linear_ms": 260.232,
+          "indexed_ms": 0.6252,
+          "queries": 771
+        },
+        {
+          "linear_ms": 276.4198,
+          "indexed_ms": 0.8707,
+          "queries": 771
+        }
+      ],
+      "median_ratio": 402.64892464799635,
+      "binary_sha256": "032275dcdced4d71a67e7ff209a679ad54a6e05da1f0b6fc3d1a3e3cc9f347b0"
+    }
+  }
+}

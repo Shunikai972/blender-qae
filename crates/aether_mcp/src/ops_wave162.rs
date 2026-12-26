@@ -677,15 +677,17 @@ pub fn execute(engine: &mut AetherEngine, idname: &str, params: &Value) -> Resul
                 "DELETE" => {
                     let id = engine.scene.find_by_name(&name).map(|o| o.id)
                         .ok_or_else(|| AetherError::NotFound(name.clone()))?;
-                    engine.scene.objects.remove(&id);
-                    engine.scene.bump_revision(idname);
+                    let gone=std::collections::BTreeSet::from([id]);
+                    engine.scene=crate::ops_codex_w2_persistent_constraints::removed_scene(&engine.scene,&gone)?;
+                    engine.w152.selected_objects.remove(&name);engine.w149.outliner.selected_objects.remove(&name);
+                    engine.w142.hidden_objects.remove(&name);engine.w142.hidden_render.remove(&name);
+                    if engine.w153.outliner_active.as_deref()==Some(name.as_str()){engine.w153.outliner_active=None;}
                 }
                 "DUPLICATE" => {
                     let src = engine.scene.find_by_name(&name)
-                        .ok_or_else(|| AetherError::NotFound(name.clone()))?.clone();
+                        .ok_or_else(|| AetherError::NotFound(name.clone()))?.id;
                     let nn = unique_obj_name(engine, &name);
-                    engine.scene.add_object(nn, src.source_mesh, src.transform);
-                    engine.scene.bump_revision(idname);
+                    engine.scene.duplicate_object(src,&nn,false)?;
                 }
                 _ => {
                     engine.w153.outliner_active = Some(name.clone());

@@ -1,0 +1,107 @@
+{
+  "wave": 208,
+  "blender_version": "5.2.2 LTS",
+  "passed": 6,
+  "total": 6,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "blender_exr_load_dimensions",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0
+    },
+    {
+      "name": "blender_compositor_rgb_lossless",
+      "pass": true,
+      "max_error": 4.185218810959235e-07,
+      "tolerance": 1e-06
+    },
+    {
+      "name": "blender_compositor_depth_and_mv_lossless",
+      "pass": true,
+      "max_error": 4.989624020623751e-07,
+      "tolerance": 1e-06,
+      "raw_mv_max": 17.156055450439453,
+      "bl_mv_max": 17.156055450439453,
+      "vec_samples": [
+        {
+          "x": 20,
+          "y": 18,
+          "bl_vec": [
+            17.156055450439453,
+            0.0,
+            -17.156055450439453,
+            -0.0
+          ],
+          "ref_mv": [
+            17.156055,
+            0.0
+          ]
+        },
+        {
+          "x": 32,
+          "y": 18,
+          "bl_vec": [
+            0.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "ref_mv": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "x": 48,
+          "y": 18,
+          "bl_vec": [
+            0.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "ref_mv": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "blender_cryptomatte_v2_matte_roundtrip",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 1e-06,
+      "cm_layer": "CryptoObject",
+      "cm_entries": 1
+    },
+    {
+      "name": "exr_cryptomatte_manifest_attr_exact",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0,
+      "string_attrs": {
+        "cryptomatte/3ae39a5/conversion": "uint32_to_float32",
+        "cryptomatte/3ae39a5/hash": "MurmurHash3_32",
+        "cryptomatte/3ae39a5/manifest": "{\"HeroCube\":\"6be56bd9\",\"BgWall\":\"aaa2a6df\"}",
+        "cryptomatte/3ae39a5/name": "CryptoObject"
+      }
+    },
+    {
+      "name": "blender_compositor_layers_and_channels_present",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0,
+      "compositor_sockets": [
+        "Combined",
+        "Depth",
+        "Vector",
+        "CryptoObject00",
+        "CryptoObject01",
+        "CryptoObject02"
+      ]
+    }
+  ]
+}

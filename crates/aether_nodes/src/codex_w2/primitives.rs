@@ -2,6 +2,9 @@
 //! are defined by the grid and cuboid topology, not a rescaled generic mesh.
 //! UV is an evaluated corner field (Vec3 socket via float2->float3), not a
 //! per-vertex texture: its six cuboid islands remain separate at seams.
+#[path="curves.rs"] pub(crate) mod curves;
+#[path="ico.rs"] mod ico;
+#[path="radial.rs"] mod radial;
 use crate::{CatalogValue as V,ListElementKind as K};
 use crate::w2_mesh_ops::{normals,v32};
 use aether_geometry::{Mesh,Face};
@@ -213,13 +216,15 @@ fn generate(node:&str,p:&P,uv:bool)->R<Primitive>{
         "GeometryNodeMeshCircle"=>mesh_circle(p),
         "GeometryNodeMeshGrid"=>grid("Grid",int(p,"Vertices X",3)?,int(p,"Vertices Y",3)?,scalar(p,"Size X",1.)?,scalar(p,"Size Y",1.)?,uv),
         "GeometryNodeMeshCube"=>mesh_cube(p,uv),
+        "GeometryNodeMeshIcoSphere"=>ico::generate(p,uv),
+        "GeometryNodeMeshUVSphere"=>radial::sphere(p,uv),
         _=>Err("unknown primitive".into())
     }
 }
 fn run(node:&str,p:&P)->R<V>{
     let out=text(p,"Output","Mesh")?;
     let need_uv=matches!(out,"UV Map"|"UV Map Domain");
-    if need_uv&&!matches!(node,"GeometryNodeMeshCube"|"GeometryNodeMeshGrid"){return Err("primitive has no UV output".into());}
+    if need_uv&&!matches!(node,"GeometryNodeMeshCube"|"GeometryNodeMeshGrid"|"GeometryNodeMeshIcoSphere"){return Err("primitive has no UV output".into());}
     let Primitive{mesh,uv}=generate(node,p,need_uv)?;
     match out{
         "Mesh"|"Geometry"=>Ok(V::Geometry(mesh)),
@@ -235,7 +240,9 @@ fn run(node:&str,p:&P)->R<V>{
     }
 }
 pub(crate) fn route(node:&str,p:&P)->Option<V>{
-    if !matches!(node,"GeometryNodeMeshLine"|"GeometryNodeMeshGrid"|"GeometryNodeMeshCircle"|"GeometryNodeMeshCube"){return None;}
+    if curves::handles(node){return Some(curves::generate(node,p).unwrap_or_else(V::InvalidInput));}
+    if let Some(v)=radial::route(node,p){return Some(v);}
+    if !matches!(node,"GeometryNodeMeshLine"|"GeometryNodeMeshGrid"|"GeometryNodeMeshCircle"|"GeometryNodeMeshCube"|"GeometryNodeMeshIcoSphere"){return None;}
     Some(run(node,p).unwrap_or_else(V::InvalidInput))
 }
 pub(crate) fn legacy_mesh(node:&str,p:&P,label:&str)->R<Mesh>{

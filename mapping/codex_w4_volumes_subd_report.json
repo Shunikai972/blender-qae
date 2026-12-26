@@ -1,0 +1,172 @@
+{
+  "reference": "Blender 5.2.2 d13f752e3b9c + bundled Alembic SDK",
+  "cases": [
+    {
+      "id": "reference_crease_indices",
+      "status": "EXACT_MATCH",
+      "native": [
+        0,
+        2,
+        0,
+        1
+      ],
+      "sdk": [
+        0.0,
+        2.0,
+        0.0,
+        1.0
+      ],
+      "max_error": 0.0
+    },
+    {
+      "id": "reference_crease_lengths",
+      "status": "EXACT_MATCH",
+      "native": [
+        2,
+        2
+      ],
+      "sdk": [
+        2.0,
+        2.0
+      ],
+      "max_error": 0.0
+    },
+    {
+      "id": "reference_crease_sharpnesses",
+      "status": "EXACT_MATCH",
+      "native": [
+        0.625,
+        2.5
+      ],
+      "sdk": [
+        0.625,
+        2.5
+      ],
+      "max_error": 0.0
+    },
+    {
+      "id": "reference_corner_indices",
+      "status": "EXACT_MATCH",
+      "native": [
+        3
+      ],
+      "sdk": [
+        3.0
+      ],
+      "max_error": 0.0
+    },
+    {
+      "id": "reference_corner_sharpnesses",
+      "status": "EXACT_MATCH",
+      "native": [
+        5.625
+      ],
+      "sdk": [
+        5.625
+      ],
+      "max_error": 0.0
+    },
+    {
+      "id": "native_crease_indices",
+      "status": "EXACT_MATCH",
+      "native": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "sdk": [
+        0.0,
+        1.0,
+        0.0,
+        2.0
+      ],
+      "max_error": 0.0
+    },
+    {
+      "id": "native_crease_lengths",
+      "status": "EXACT_MATCH",
+      "native": [
+        2,
+        2
+      ],
+      "sdk": [
+        2.0,
+        2.0
+      ],
+      "max_error": 0.0
+    },
+    {
+      "id": "native_crease_sharpnesses",
+      "status": "EXACT_MATCH",
+      "native": [
+        2.5,
+        0.625
+      ],
+      "sdk": [
+        2.5,
+        0.625
+      ],
+      "max_error": 0.0
+    },
+    {
+      "id": "native_corner_indices",
+      "status": "EXACT_MATCH",
+      "native": [
+        3
+      ],
+      "sdk": [
+        3.0
+      ],
+      "max_error": 0.0
+    },
+    {
+      "id": "native_corner_sharpnesses",
+      "status": "EXACT_MATCH",
+      "native": [
+        5.625
+      ],
+      "sdk": [
+        5.625
+      ],
+      "max_error": 0.0
+    },
+    {
+      "id": "native_holes",
+      "status": "EXACT_MATCH",
+      "native": [
+        0
+      ],
+      "sdk": [
+        0.0
+      ],
+      "max_error": 0.0
+    },
+    {
+      "id": "Blender_edges",
+      "status": "NUMERICAL_MATCH",
+      "measured": {
+        "(0, 2)": 0.25,
+        "(0, 1)": 0.5
+      },
+      "expected": {
+        "(0, 1)": 0.5,
+        "(0, 2)": 0.25
+      },
+      "max_error": 0.0
+    },
+    {
+      "id": "Blender_verts",
+      "status": "NUMERICAL_MATCH",
+      "measured": {
+        "3": 0.75
+      },
+      "expected": {
+        "3": 0.75
+      },
+      "max_error": 0.0
+    }
+  ],
+  "passed": 13,
+  "failed": 0
+}

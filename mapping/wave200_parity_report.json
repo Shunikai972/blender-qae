@@ -5,12 +5,12 @@
   "failed": 0,
   "bench": {
     "tris": 100352,
-    "aov_1080p_100k_ms": 1308.67,
+    "aov_1080p_100k_ms": 1210.28,
     "pick_center_hit": true,
-    "mv_1080p_100k_ms": 1317.52,
+    "mv_1080p_100k_ms": 1266.01,
     "mv_nonzero": true,
-    "eevee_768x432_10f_avg_ms": 3.3,
-    "eevee_fps": 302.6
+    "eevee_768x432_10f_avg_ms": 3.25,
+    "eevee_fps": 307.9
   },
   "checks": [
     {
@@ -68,12 +68,12 @@
       "tol": 0.0,
       "bench": {
         "tris": 100352,
-        "aov_1080p_100k_ms": 1308.67,
+        "aov_1080p_100k_ms": 1210.28,
         "pick_center_hit": true,
-        "mv_1080p_100k_ms": 1317.52,
+        "mv_1080p_100k_ms": 1266.01,
         "mv_nonzero": true,
-        "eevee_768x432_10f_avg_ms": 3.3,
-        "eevee_fps": 302.6
+        "eevee_768x432_10f_avg_ms": 3.25,
+        "eevee_fps": 307.9
       }
     }
   ]

@@ -1,7 +1,7 @@
 {
   "blender": "5.2.2 LTS",
   "hash": "d13f752e3b9c",
-  "native_sha256": "72aca0e831c1d37bee5d15a165198e368e7f2225689adc9285efdc44596fc428",
+  "native_sha256": "1cbd68306631965a98dc466301fb3bf880395809341418159037158647579cbc",
   "cases": {
     "line.defaults": {
       "bl_idname": "GeometryNodeMeshLine",

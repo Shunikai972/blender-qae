@@ -75,17 +75,77 @@ fn convex_hull_3d(pts: &[[f64; 3]]) -> Mesh {
         tris = hidden;
     }
 
-    // Compact vertex indices
+    // Compact vertex indices and merge coplanar triangles into convex n-gons (matching Blender's hull output).
     let mut remap: BTreeMap<usize, u32> = BTreeMap::new();
-    let mut out_v = Vec::new();
-    let mut out_f = Vec::with_capacity(tris.len());
+    let mut out_v: Vec<[f64; 3]> = Vec::new();
+    let mut get_id = |idx: usize| -> u32 {
+        *remap.entry(idx).or_insert_with(|| {
+            let k = out_v.len() as u32;
+            out_v.push(pts[idx]);
+            k
+        })
+    };
+    let mut groups: Vec<(Vec3, f64, Vec<[u32; 3]>)> = Vec::new();
     for t in tris {
-        let mut fv = Vec::with_capacity(3);
-        for idx in t {
-            let id = *remap.entry(idx).or_insert_with(|| { let k = out_v.len() as u32; out_v.push(pts[idx]); k });
-            fv.push(id);
+        let ids = [get_id(t[0]), get_id(t[1]), get_id(t[2])];
+        let a = Vec3::from_array(pts[t[0]]);
+        let b = Vec3::from_array(pts[t[1]]);
+        let c = Vec3::from_array(pts[t[2]]);
+        let Some(n) = (b - a).cross(c - a).try_normalize() else {
+            continue;
+        };
+        let d = n.dot(a);
+        if let Some((_, _, gtris)) = groups
+            .iter_mut()
+            .find(|(gn, gd, _)| gn.dot(n) > 1.0 - 1e-6 && (*gd - d).abs() < 1e-6)
+        {
+            gtris.push(ids);
+        } else {
+            groups.push((n, d, vec![ids]));
         }
-        out_f.push(Face { vertices: fv, material_index: 0, smooth: false });
+    }
+    let mut out_f = Vec::with_capacity(groups.len());
+    for (_, _, gtris) in groups {
+        if gtris.len() == 1 {
+            out_f.push(Face { vertices: gtris[0].to_vec(), material_index: 0, smooth: false });
+            continue;
+        }
+        let mut dir_edges: BTreeMap<(u32, u32), usize> = BTreeMap::new();
+        for t in &gtris {
+            for &(ea, eb) in &[(t[0], t[1]), (t[1], t[2]), (t[2], t[0])] {
+                *dir_edges.entry((ea, eb)).or_insert(0) += 1;
+            }
+        }
+        let mut next_map: BTreeMap<u32, u32> = BTreeMap::new();
+        let mut ok_boundary = true;
+        for &(ea, eb) in dir_edges.keys() {
+            if !dir_edges.contains_key(&(eb, ea)) {
+                if next_map.insert(ea, eb).is_some() {
+                    ok_boundary = false;
+                    break;
+                }
+            }
+        }
+        if ok_boundary && next_map.len() >= 3 {
+            let start = *next_map.keys().next().unwrap();
+            let mut loop_vs = Vec::with_capacity(next_map.len());
+            let mut cur = start;
+            for _ in 0..next_map.len() {
+                loop_vs.push(cur);
+                let Some(&nx) = next_map.get(&cur) else {
+                    ok_boundary = false;
+                    break;
+                };
+                cur = nx;
+            }
+            if ok_boundary && cur == start && loop_vs.len() == next_map.len() {
+                out_f.push(Face { vertices: loop_vs, material_index: 0, smooth: false });
+                continue;
+            }
+        }
+        for t in gtris {
+            out_f.push(Face { vertices: t.to_vec(), material_index: 0, smooth: false });
+        }
     }
     let mut m = Mesh::new("ConvexHull", out_v, out_f);
     m.recompute_normals();
@@ -310,8 +370,12 @@ pub fn eval_extra(bl_idname: &str, inputs: &BTreeMap<String, CatalogValue>) -> O
         "GeometryNodeSetGreasePencilColor" | "GeometryNodeSetGreasePencilDepth" | "GeometryNodeSetGreasePencilSoftness"
         | "GeometryNodeMergeLayers" | "GeometryNodeCurvesToGreasePencil" | "GeometryNodeGreasePencilToCurves" =>
             checked(bl_idname, pencil(bl_idname, inputs)),
-        "GeometryNodeInputNamedLayerSelection" | "GeometryNodeTagFilter"
-        | "GeometryNodeToolSelection" => CatalogValue::Bool(b_in("Selection", true)),
+        "GeometryNodeInputNamedLayerSelection" | "GeometryNodeTagFilter" => {
+            CatalogValue::Bool(b_in("Selection", true))
+        }
+        "GeometryNodeToolSelection" => {
+            checked("GeometryNodeToolSelection", tool_selection(inputs))
+        }
         "GeometryNodeStringToCurves" => {
             let txt = s_in("String", "");
             let pts: Vec<[f64; 3]> = txt.chars().enumerate().map(|(i, _)| [i as f64 * 0.6, 0.0, 0.0]).collect();
@@ -359,6 +423,151 @@ type Inputs = BTreeMap<String, V>;
 
 fn checked(id: &str, value: Option<V>) -> V {
     value.unwrap_or_else(|| V::InvalidInput(format!("Invalid or missing inputs for {id}")))
+}
+
+/// Scalar evaluation of caller-supplied mesh selection context.
+/// Legacy explicit Boolean Selection is accepted, but missing Mode and Selection
+/// is invalid: a geometry tool must not fabricate an all-selected mesh state.
+fn tool_selection(inputs: &Inputs) -> Option<V> {
+    let float_output = match inputs.get("Output") {
+        None => false,
+        Some(V::Text(output)) if output == "BOOLEAN" => false,
+        Some(V::Text(output)) if output == "FLOAT" => true,
+        _ => return None,
+    };
+
+    let mode = match inputs.get("Mode") {
+        Some(V::Text(mode)) => mode.as_str(),
+        Some(_) => return None,
+        None => {
+            let selection = match inputs.get("Selection") {
+                Some(V::Bool(selection)) => *selection,
+                _ => return None,
+            };
+            return Some(if float_output {
+                V::Float(if selection { 1.0 } else { 0.0 })
+            } else {
+                V::Bool(selection)
+            });
+        }
+    };
+
+    if mode == "OBJECT" {
+        return Some(if float_output {
+            V::Float(1.0)
+        } else {
+            V::Bool(true)
+        });
+    }
+    if mode != "EDIT" && mode != "SCULPT" {
+        return None;
+    }
+
+    let mesh: &Mesh = match inputs.get("Geometry") {
+        Some(V::Geometry(mesh)) => mesh,
+        _ => return None,
+    };
+    let domain = match inputs.get("Domain") {
+        None => "POINT",
+        Some(V::Text(domain)) => domain.as_str(),
+        _ => return None,
+    };
+    if !matches!(domain, "POINT" | "EDGE" | "FACE" | "CORNER") {
+        return None;
+    }
+
+    let index = match inputs.get("Index") {
+        None => 0,
+        Some(V::Int(index)) => usize::try_from(*index).ok()?,
+        _ => return None,
+    };
+    let domain_len = match domain {
+        "POINT" => mesh.vertices.len(),
+        "EDGE" => mesh.edges.len(),
+        "FACE" => mesh.faces.len(),
+        "CORNER" => mesh.faces.iter().map(|face| face.vertices.len()).sum(),
+        _ => return None,
+    };
+    if index >= domain_len {
+        return None;
+    }
+
+    if mode == "EDIT" {
+        let (name, attribute_domain, attribute_len) = match domain {
+            "POINT" => (".select_vert", "POINT", domain_len),
+            "EDGE" => (".select_edge", "EDGE", domain_len),
+            "FACE" => (".select_poly", "FACE", domain_len),
+            "CORNER" => (".select_poly", "FACE", mesh.faces.len()),
+            _ => return None,
+        };
+        let attribute = match mesh.custom_attributes.iter().find(|a| a.name == name) {
+            None => {
+                return Some(if float_output {
+                    V::Float(0.0)
+                } else {
+                    V::Bool(false)
+                });
+            }
+            Some(attribute) => attribute,
+        };
+        let values = &attribute.values;
+        if attribute.domain != attribute_domain {
+            return None;
+        }
+        let values = match values {
+            AttributeValues::Bool(values) if values.len() == attribute_len => values,
+            _ => return None,
+        };
+
+        let selected = if domain == "CORNER" {
+            let mut corner_start = 0;
+            let mut selected = None;
+            for (face_index, face) in mesh.faces.iter().enumerate() {
+                if index < corner_start + face.vertices.len() {
+                    selected = Some(values[face_index]);
+                    break;
+                }
+                corner_start += face.vertices.len();
+            }
+            selected?
+        } else {
+            values[index]
+        };
+        return Some(if float_output {
+            V::Float(if selected { 1.0 } else { 0.0 })
+        } else {
+            V::Bool(selected)
+        });
+    }
+
+    let attribute = match mesh.custom_attributes.iter().find(|a| a.name == ".sculpt_mask") {
+        None => {
+            return Some(if float_output {
+                V::Float(1.0)
+            } else {
+                V::Bool(true)
+            });
+        }
+        Some(attribute) => attribute,
+    };
+    let values = &attribute.values;
+    if attribute.domain != domain {
+        return None;
+    }
+    let values = match values {
+        AttributeValues::Float(values) if values.len() == domain_len => values,
+        _ => return None,
+    };
+    let mask = values[index];
+    if !mask.is_finite() || mask < 0.0 || mask > 1.0 {
+        return None;
+    }
+    let mask = mask as f64;
+    Some(if float_output {
+        V::Float(1.0 - mask)
+    } else {
+        V::Bool(mask < 1.0)
+    })
 }
 
 fn inline(id: &str, data: Option<&V>) -> Option<V> {

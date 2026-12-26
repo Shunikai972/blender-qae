@@ -555,9 +555,183 @@ fn clip_media_case(x:&Value)->Value{
     out
 }
 
+fn persistent_snapshot(e:&mut AetherEngine,object:&str)->(Value,std::collections::BTreeMap<String,String>){
+    let r=rna_call(e,"constraint.inspect",json!({"object":object}),1);assert_eq!(r["isError"],false,"{r}");
+    let d=&r["structuredContent"];let rows=d["stack"].as_array().unwrap();
+    let mut ids=std::collections::BTreeMap::new();
+    let stack:Vec<_>=rows.iter().map(|r|{
+        let name=r["name"].as_str().unwrap().to_owned();let id=r["id"].as_str().unwrap().to_owned();assert!(ids.insert(name,id).is_none());
+        json!({"name":r["name"],"type":r["type"],"target":r["target"],"influence":r["influence"],"mute":r["mute"],
+            "axes":r["axes"],"invert":r["invert"],"use_offset":r["use_offset"]})
+    }).collect();
+    (json!({"stack":stack,"raw_location":d["raw_location"],"evaluated_matrix":d["evaluated_matrix"]}),ids)
+}
+
+fn persistent_step(e:&mut AetherEngine,last_prior:&mut Option<Value>,result:&mut Vec<Value>,id:&str,operator:&str,p:Value,
+    before_owner:&str,after_owner:&str,direct:bool,duplicate:bool){
+    let scene_before=serde_json::to_value(&e.scene).unwrap();
+    let (before,before_ids)=persistent_snapshot(e,before_owner);
+    let response=if direct{rna_call(e,operator,p,2)}else{call(e,operator,p,2)};
+    assert_eq!(response["isError"],false,"{id}: {response}");
+    let (after,after_ids)=persistent_snapshot(e,after_owner);
+    let scene_after=serde_json::to_value(&e.scene).unwrap();
+    let changed=scene_before!=scene_after;
+    let retained=if duplicate{
+        before_ids.values().all(|id|!after_ids.values().any(|other|other==id))&&
+            persistent_snapshot(e,before_owner)==(before.clone(),before_ids.clone())
+    }else{
+        before_ids.iter().all(|(name,id)|after_ids.get(name).is_none_or(|v|v==id))
+    };
+    let (undo,redo)=if changed{
+        let r=rna_call(e,"transaction.undo",json!({}),3);
+        let u=r["isError"]==false&&serde_json::to_value(&e.scene).unwrap()==scene_before;
+        let r=rna_call(e,"transaction.redo",json!({}),4);
+        let v=r["isError"]==false&&serde_json::to_value(&e.scene).unwrap()==scene_after;
+        *last_prior=Some(scene_before.clone());(u,v)
+    }else{
+        // A no-op must not push an undo entry, even after earlier valid edits.
+        let r=rna_call(e,"transaction.undo",json!({}),3);
+        let u=match last_prior.as_ref(){Some(prev)=>r["isError"]==false&&serde_json::to_value(&e.scene).unwrap()==*prev,
+            None=>r["isError"]==true&&serde_json::to_value(&e.scene).unwrap()==scene_before};
+        let r=rna_call(e,"transaction.redo",json!({}),4);
+        let v=r["isError"]==last_prior.is_none()&&serde_json::to_value(&e.scene).unwrap()==scene_after;
+        (u,v)
+    };
+    let declared=if direct{Value::Null}else{
+        let d=e.call_tool("operator.describe",&json!({"idname":operator})).unwrap();
+        d["rust_native_available"].clone()
+    };
+    result.push(json!({"id":id,"status":response["structuredContent"]["status"],"before":before,"after":after,
+        "declared_route_verified":declared,
+        "retained_identity":retained,"changed":changed,"undo":undo,"redo":redo,"reply":response}));
+}
+
+fn persistent_constraint_lifecycle()->Vec<Value>{
+    use aether_math::Transform;
+    let mut e=AetherEngine::new(std::env::current_dir().unwrap());let mut prior=None;let mut result=Vec::new();
+    let add_obj=|e:&mut AetherEngine,name:&str,location:[f64;3]|{
+        e.scene.add_object(name,aether_geometry::Mesh::new(name,vec![],vec![]),Transform{location,..Default::default()});
+    };
+    add_obj(&mut e,"Owner",[0.2,-0.4,0.7]);add_obj(&mut e,"A",[1.3,1.1,-0.6]);add_obj(&mut e,"B",[-2.,3.,1.]);
+    let op=|e:&mut AetherEngine,prior:&mut Option<Value>,res:&mut Vec<Value>,id:&str,operator:&str,mut p:Value|{
+        p["object"]=json!("Owner");persistent_step(e,prior,res,id,operator,p,"Owner","Owner",operator=="constraint.configure",false)
+    };
+    op(&mut e,&mut prior,&mut result,"add_default","object.constraint_add",json!({"type":"COPY_LOCATION"}));
+    op(&mut e,&mut prior,&mut result,"configure_first","constraint.configure",json!({"constraint":"Copy Location","target_object":"A","influence":0.5}));
+    op(&mut e,&mut prior,&mut result,"add_second","object.constraint_add",json!({"type":"COPY_LOCATION"}));
+    op(&mut e,&mut prior,&mut result,"configure_second","constraint.configure",json!({"constraint":"Copy Location.001","target_object":"B","influence":0.75}));
+    for (id,operator,p) in [
+        ("move_up","constraint.move_up",json!({"constraint":"Copy Location.001","owner":"OBJECT"})),
+        ("move_up_boundary","constraint.move_up",json!({"constraint":"Copy Location.001","owner":"OBJECT"})),
+        ("move_down","constraint.move_down",json!({"constraint":"Copy Location.001","owner":"OBJECT"})),
+        ("move_down_boundary","constraint.move_down",json!({"constraint":"Copy Location.001","owner":"OBJECT"})),
+        ("same_index","constraint.move_to_index",json!({"constraint":"Copy Location.001","owner":"OBJECT","index":1})),
+        ("index_zero","constraint.move_to_index",json!({"constraint":"Copy Location.001","owner":"OBJECT","index":0})),
+        ("index_oob","constraint.move_to_index",json!({"constraint":"Copy Location.001","owner":"OBJECT","index":99})),
+        ("copy","constraint.copy",json!({"constraint":"Copy Location","owner":"OBJECT"})),
+        ("delete","constraint.delete",json!({"constraint":"Copy Location","owner":"OBJECT"})),
+        ("clear_self_target","constraint.configure",json!({"constraint":"Copy Location.002","target_object":"Owner"})),
+        ("configure_mask_clamp","constraint.configure",json!({"constraint":"Copy Location.002","target_object":"A","influence":2.,"axes":[true,false,true],"invert":[true,false,false],"use_offset":true})),
+        ("configure_mute","constraint.configure",json!({"constraint":"Copy Location.002","mute":true}))
+    ]{op(&mut e,&mut prior,&mut result,id,operator,p);}
+    persistent_step(&mut e,&mut prior,&mut result,"duplicate_owner","object.duplicate",
+        json!({"object":"Owner","new_name":"Owner.001","linked":false}),"Owner","Owner.001",false,true);
+    // Independent actual selection context for add_with_targets.
+    let mut f=AetherEngine::new(std::env::current_dir().unwrap());let mut pc=None;
+    add_obj(&mut f,"WithTargets",[0.,1.,0.]);add_obj(&mut f,"OnlyTarget",[4.,-2.,1.]);
+    assert_eq!(call(&mut f,"object.select_all",json!({"action":"SELECT"}),5)["isError"],false);
+    persistent_step(&mut f,&mut pc,&mut result,"with_targets","object.constraint_add_with_targets",
+        json!({"object":"WithTargets","type":"COPY_LOCATION"}),"WithTargets","WithTargets",false,false);
+    persistent_step(&mut e,&mut prior,&mut result,"delete_target","object.delete",json!({"object":"B"}),
+        "Owner","Owner",false,false);
+    let (dup,_)=persistent_snapshot(&mut e,"Owner.001");assert_eq!(dup["stack"][0]["target"],Value::Null);
+    result
+}
+
+fn image_file_snapshot(e:&mut AetherEngine)->(Value,std::collections::BTreeMap<String,String>,Value){
+    let r=rna_call(e,"image.file_info",json!({}),1);assert_eq!(r["isError"],false,"{r}");
+    let info=&r["structuredContent"];let mut ids=std::collections::BTreeMap::new();
+    let rows:Vec<_>=info["images"].as_array().unwrap().iter().map(|x|{
+        let n=x["name"].as_str().unwrap();ids.insert(n.to_string(),x["id"].as_str().unwrap().into());
+        let reply=rna_call(e,"image.file_pixels",json!({"name":n}),2);assert_eq!(reply["isError"],false,"{reply}");
+        let pixels:Vec<u8>=reply["structuredContent"]["pixels"].as_array().unwrap().iter().flat_map(|p|p.as_array().unwrap().iter().map(|c|(c.as_f64().unwrap()*255.).round() as u8)).collect();
+        let base=std::path::Path::new(x["filepath"].as_str().unwrap()).file_name().unwrap().to_str().unwrap();
+        json!({"name":n,"basename":base,"size":x["size"],"source":x["source"],"open_references":x["open_references"],"pixels":pixels})
+    }).collect();
+    (json!({"active":info["active"],"images":rows}),ids,info.clone())
+}
+fn image_file_step(e:&mut AetherEngine,res:&mut Vec<Value>,id:&str,operator:&str,p:Value){
+    let (before,before_ids,history_a)=image_file_snapshot(e);
+    let response=call(e,operator,p,3);assert_eq!(response["isError"],false,"{id}: {response}");
+    let (after,after_ids,history_b)=image_file_snapshot(e);
+    let changed=before!=after||before_ids!=after_ids;
+    let retained=before_ids.iter().all(|(k,id)|after_ids.get(k).is_none_or(|v|v==id));
+    let (undo,redo)=if changed{
+        let r=call(e,"ed.undo",json!({"editor":"IMAGE_EDITOR"}),4);
+        let (x,ids,_)=image_file_snapshot(e);let u=r["isError"]==false&&x==before&&ids==before_ids;
+        let r=call(e,"ed.redo",json!({"editor":"IMAGE_EDITOR"}),5);
+        let (x,ids,h)=image_file_snapshot(e);let d=r["isError"]==false&&x==after&&ids==after_ids&&h==history_b;
+        (u,d)
+    }else{
+        let ok=history_a==history_b&&response["structuredContent"]["changed"]==false;(ok,ok)
+    };
+    res.push(json!({"id":id,"status":response["structuredContent"]["status"],"before":before,"after":after,
+        "retained_identity":retained,"undo":undo,"redo":redo,"reply":response}));
+}
+fn image_media_cases(x:&Value)->Value{
+    use std::{fs,io::Write,time::{SystemTime,UNIX_EPOCH}};
+    let root=std::env::current_dir().unwrap().canonicalize().unwrap();let testing=root.join("tests").canonicalize().unwrap();assert!(testing.starts_with(&root));
+    let now=SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos();let dir=testing.join(format!("w2_png_native_{}_{}",std::process::id(),now));
+    struct Cleanup(std::path::PathBuf);
+    impl Drop for Cleanup {fn drop(&mut self) {
+        for name in ["Alpha.png","Beta.png","Reload.png","Replace.png","Gamma.png","sub/Alpha.png","Bad.png"] {let _=fs::remove_file(self.0.join(name));}
+        let _=fs::remove_dir(self.0.join("sub"));let _=fs::remove_dir(&self.0);
+    }}
+    fs::create_dir(&dir).unwrap();let _cleanup=Cleanup(dir.clone());fs::create_dir(dir.join("sub")).unwrap();
+    let files=["Alpha.png","Beta.png","Reload.png","Replace.png","Gamma.png","sub/Alpha.png"];
+    let mut authored=std::collections::BTreeMap::new();
+    for n in files{
+        let bytes:Vec<u8>=serde_json::from_value(x[n].clone()).unwrap();assert!(!bytes.is_empty()&&bytes.len()<=1024*1024);
+        let mut f=fs::OpenOptions::new().create_new(true).write(true).open(dir.join(n)).unwrap();f.write_all(&bytes).unwrap();f.sync_all().unwrap();
+        authored.insert(n,bytes);
+    }
+    let rel=dir.strip_prefix(&root).unwrap().to_str().unwrap();let sub=dir.join("sub");let rsub=sub.strip_prefix(&root).unwrap().to_str().unwrap();
+    let mut e=AetherEngine::new(&root);let mut cases=Vec::new();
+    let multi=|folder:&str,names:&[&str]|json!({"directory":folder,"files":names.iter().map(|n|json!({"name":n})).collect::<Vec<_>>(),
+        "relative_path":false,"use_sequence_detection":false,"use_udim_detection":false});
+    image_file_step(&mut e,&mut cases,"multi_open","image.open_images",multi(rel,&["Alpha.png","Beta.png"]));
+    image_file_step(&mut e,&mut cases,"multi_reopen","image.open_images",multi(rel,&["Alpha.png","Beta.png"]));
+    fs::write(dir.join("Beta.png"),&authored["Reload.png"]).unwrap();
+    image_file_step(&mut e,&mut cases,"reload","image.reload",json!({}));
+    let disk=fs::read(dir.join("Beta.png")).unwrap()==authored["Reload.png"];
+    let replace=dir.join("Replace.png");let replace=replace.strip_prefix(&root).unwrap().to_str().unwrap();
+    image_file_step(&mut e,&mut cases,"replace","image.replace",json!({"filepath":replace,"relative_path":false}));
+    let gamma=dir.join("Gamma.png");let gamma=gamma.strip_prefix(&root).unwrap().to_str().unwrap();
+    image_file_step(&mut e,&mut cases,"single_open","image.open",json!({"filepath":gamma,"relative_path":false,"use_sequence_detection":false,"use_udim_detecting":false}));
+    image_file_step(&mut e,&mut cases,"duplicate_basename","image.open_images",multi(rsub,&["Alpha.png"]));
+    image_file_step(&mut e,&mut cases,"empty_batch","image.open_images",multi(rel,&[]));
+    let before=image_file_snapshot(&mut e);
+    let mut bad=authored["Gamma.png"].clone();let end=bad.len()-1;bad[end] ^= 1;
+    let mut f=fs::OpenOptions::new().create_new(true).write(true).open(dir.join("Bad.png")).unwrap();f.write_all(&bad).unwrap();drop(f);
+    let crc=call(&mut e,"image.open_images",multi(rel,&["Alpha.png","Bad.png"]),6);
+    let atomic=crc["isError"]==true&&image_file_snapshot(&mut e)==before;
+    let escape=call(&mut e,"image.open_images",multi(rel,&["../Alpha.png"]),7);
+    let blocked=escape["isError"]==true&&image_file_snapshot(&mut e)==before;
+    let dup_name=call(&mut e,"image.new",json!({"name":"Alpha.png","width":2,"height":2}),8);
+    let no_alias=dup_name["isError"]==true&&image_file_snapshot(&mut e)==before;
+    let pack=call(&mut e,"image.pack",json!({"name":"Alpha.png"}),9);let no_fake_pack=pack["isError"]==true&&image_file_snapshot(&mut e)==before;
+    let inv=call(&mut e,"image.invert",json!({"name":"Alpha.png"}),10);
+    let actual_pixel_edit=inv["isError"]==false&&image_file_snapshot(&mut e).0!=before.0;
+    let undo=call(&mut e,"ed.undo",json!({"editor":"IMAGE_EDITOR"}),11);
+    let stale=undo["isError"]==true;
+    drop(e);
+    json!({"cases":cases,"gates":{"reload_disk_unchanged":disk,"bad_crc_batch_atomic":atomic,"parent_path_rejected":blocked,
+        "no_pixel_alias_overwrite":no_alias,"no_fake_pack":no_fake_pack,"canonical_pixel_mutation":actual_pixel_edit,"stale_history_refused":stale}})
+}
 fn main(){
     let mut input=String::new();io::stdin().read_to_string(&mut input).unwrap();
     let request:Value=serde_json::from_str(&input).unwrap();
+    if let Some(f)=request.get("image_media_fixture"){println!("{}",image_media_cases(f));return}
     if let Some(f)=request.get("clip_media_fixture"){
         println!("{}",clip_media_case(f));return
     }
@@ -591,15 +765,19 @@ fn main(){
     if let Some(fs)=request.get("movie_fixtures").and_then(Value::as_array){
         println!("{}",json!(movie_cases(fs)));return
     }
+    if request.get("persistent_constraint_lifecycle").and_then(Value::as_bool)==Some(true){
+        println!("{}",json!(persistent_constraint_lifecycle()));return
+    }
     if let Some(fs)=request.get("constraint_mcp").and_then(Value::as_array){
         println!("{}",json!(track_cases(fs)));return
     }
-    if request.get("constraint_add_gap").and_then(Value::as_bool)==Some(true){
+    if request.get("constraint_add_gap").and_then(Value::as_bool)==Some(true)||request.get("constraint_add_remaining_gap").and_then(Value::as_bool)==Some(true){
+        let supported_copy_location=request.get("constraint_add_remaining_gap").and_then(Value::as_bool)==Some(true);
         let mut e=AetherEngine::new(std::env::current_dir().unwrap());
         let create=call(&mut e,"mesh.primitive_cube_add",json!({"name":"Owner","location":[0.2,-0.4,0.7]}),1);
         assert_eq!(create["isError"],false);
         let before=serde_json::to_value(&e.scene).unwrap();
-        let reply=call(&mut e,"object.constraint_add",json!({"type":"COPY_LOCATION","object":"Owner"}),2);
+        let reply=call(&mut e,"object.constraint_add",json!({"type":if supported_copy_location{"COPY_ROTATION"}else{"COPY_LOCATION"},"object":"Owner"}),2);
         let legacy=call(&mut e,"object.constraint_add",json!({"kind":"COPY_LOCATION","target_location":[1,2,3],"object":"Owner"}),3);
         let unknown=rna_call(&mut e,"rig.apply_constraint",json!({"object":"Owner","kind":"DOES_NOT_EXIST","height_z":100}),4);
         let absent=rna_call(&mut e,"rig.apply_constraint",json!({"object":"Owner","height_z":100}),5);

@@ -5175,10 +5175,10 @@
       "limits": "Unparented finite positive world TRS; explicit actual target object or documented component vectors and optional bounds. No persistent binding, shear, arbitrary spaces."
     }
   ],
-  "native_binary_sha256": "e4bc9c59981ed914749d48e8f103d9e9020ef328a4d9654c4f062912dd230894",
+  "native_binary_sha256": "75f019009c0b23835eaecaf7d7607a1d870f9f73a3bf93ef34e87ab1e8c85fd0",
   "persistent_constraint_gap": {
-    "status": "CONTEXT_REQUIRED",
-    "blender": {
+    "status": "TYPE_SUBSET_REJECTION",
+    "historical_blender_copy_location_reference": {
       "status": [
         "FINISHED"
       ],
@@ -5188,6 +5188,7 @@
       "target_is_none": true,
       "matrix_unchanged": true
     },
+    "blender": null,
     "native_rejection": {
       "absent": {
         "content": [
@@ -5213,7 +5214,7 @@
       "legacy": {
         "content": [
           {
-            "text": "ERROR: InvalidInput: No headless implementation: object.constraint_add requires a real persistent object constraint datablock/stack; use explicit rig.apply_constraint only for one-shot transform evaluation",
+            "text": "ERROR: InvalidInput: Unsupported persistent constraint parameter kind",
             "type": "text"
           }
         ],
@@ -5222,7 +5223,7 @@
       "reply": {
         "content": [
           {
-            "text": "ERROR: InvalidInput: No headless implementation: object.constraint_add requires a real persistent object constraint datablock/stack; use explicit rig.apply_constraint only for one-shot transform evaluation",
+            "text": "ERROR: InvalidInput: Only canonical persistent COPY_LOCATION type supported",
             "type": "text"
           }
         ],
@@ -5240,6 +5241,6 @@
       }
     },
     "passed_fail_closed": true,
-    "limits": "Actual Blender creates persistent constraint, AETHER rejects this operation until canonical stack. This is negative safety/truthfulness proof, NOT operator parity."
+    "limits": "COPY_LOCATION actual lifecycle is proved separately by persistent Scene MCP report. This remaining gap checks actual rejection of unsupported COPY_ROTATION stack and legacy one-shot alias; no comparison against historical COPY_LOCATION add and no false old R9 assertion. See immutable R9 report."
   }
 }

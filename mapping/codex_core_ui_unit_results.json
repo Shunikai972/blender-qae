@@ -1,0 +1,111 @@
+{
+  "scope": "final seven-crate Cargo suite after HTML pointer-capture fix; no workspace-wide claim",
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--offline",
+    "--lib",
+    "--tests",
+    "-j1",
+    "--target-dir",
+    "target/codex_core_ui",
+    "-p",
+    "aether_ui",
+    "-p",
+    "aether_scene",
+    "-p",
+    "aether_depsgraph",
+    "-p",
+    "aether_core",
+    "-p",
+    "aether_rna",
+    "-p",
+    "aether_cinematics",
+    "-p",
+    "aether_semantics"
+  ],
+  "exit_code": 0,
+  "suites": [
+    {
+      "target": "unittests src\\lib.rs",
+      "crate": "aether_cinematics",
+      "status": "ok",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "target": "unittests src\\lib.rs",
+      "crate": "aether_core",
+      "status": "ok",
+      "passed": 8,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "target": "unittests src\\lib.rs",
+      "crate": "aether_depsgraph",
+      "status": "ok",
+      "passed": 7,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "target": "unittests src\\lib.rs",
+      "crate": "aether_rna",
+      "status": "ok",
+      "passed": 7,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "target": "unittests src\\lib.rs",
+      "crate": "aether_scene",
+      "status": "ok",
+      "passed": 4,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "target": "tests\\codex_w2_datablocks.rs",
+      "crate": "aether_scene",
+      "status": "ok",
+      "passed": 17,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "target": "unittests src\\lib.rs",
+      "crate": "aether_semantics",
+      "status": "ok",
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "target": "unittests src\\lib.rs",
+      "crate": "aether_ui",
+      "status": "ok",
+      "passed": 6,
+      "failed": 0,
+      "ignored": 0
+    }
+  ],
+  "warnings": 0,
+  "passed": 52,
+  "failed": 0,
+  "ignored": 0,
+  "stable_selection_unit_pass": true,
+  "source_log": "target\\codex_core_ui\\codex_secondary_d\\ui\\codex_final_seven_crates.log",
+  "by_crate": {
+    "aether_cinematics": 1,
+    "aether_core": 8,
+    "aether_depsgraph": 7,
+    "aether_rna": 7,
+    "aether_scene": 21,
+    "aether_semantics": 2,
+    "aether_ui": 6
+  },
+  "status": "PASS"
+}

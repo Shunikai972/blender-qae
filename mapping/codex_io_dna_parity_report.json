@@ -1,0 +1,13 @@
+{
+  "tiff_max_abs": 7.433049820093629e-08,
+  "tiff_tol": 1.2e-07,
+  "png_max_abs": 2.9754573138696117e-08,
+  "png_tol": 1.2e-07,
+  "version": "5.2.2 LTS",
+  "scene_roundtrip": "PASS",
+  "scene_max_abs": 0,
+  "scene_tol": 0,
+  "png16_adam7": "PASS",
+  "tiff_raw_deflate": "PASS",
+  "hdr_metadata_unit": "PASS"
+}

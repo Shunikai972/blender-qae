@@ -23,7 +23,18 @@ pub struct ScalarComposition{
 struct ArcKey{asset:String,target:String,offset:u64,scale:u64}
 #[derive(Default)]
 struct RefOps{flags:u8,entries:Vec<(&'static str,ArcKey)>}
-struct Layer{meta:Composition,local:BTreeMap<String,DefaultOpinion>,refs:BTreeMap<String,RefOps>,unsupported:Vec<String>}
+#[derive(Default)]
+struct PathOps{flags:u8,entries:Vec<(&'static str,String)>}
+struct Layer{
+    meta:Composition,
+    local:BTreeMap<String,DefaultOpinion>,
+    refs:BTreeMap<String,RefOps>,
+    payloads:BTreeMap<String,RefOps>,
+    inherits:BTreeMap<String,PathOps>,
+    specializes:BTreeMap<String,PathOps>,
+    inactive:BTreeSet<String>,
+    unsupported:Vec<String>,
+}
 
 fn scalar(data:&[u8],v:u64,tokens:&[String],strings:&[&String])->Result<ScalarValue,AetherError>{
     let id=((v>>48)&255) as u8;let off=(v&REP_PAYLOAD_MASK) as usize;let inl=v&REP_INLINE_BIT!=0;
@@ -62,6 +73,22 @@ fn scalar(data:&[u8],v:u64,tokens:&[String],strings:&[&String])->Result<ScalarVa
         _=>ScalarValue::Unsupported(id),
     })
 }
+fn parse_path_list(data:&[u8],rep:u64,paths:&[String])->Result<PathOps,AetherError>{
+    let mut r=data.get((rep&REP_PAYLOAD_MASK) as usize..).ok_or_else(invalid)?;
+    if r.is_empty(){return Err(invalid());}
+    let flags=r[0];r=&r[1..];
+    if flags&128!=0{return Err(invalid());}
+    let mut entries=vec![];
+    for (bit,op) in [(2u8,"explicit"),(4,"add"),(32,"prepend"),(64,"append"),(8,"delete"),(16,"order")]{
+        if flags&bit==0{continue;}
+        for _ in 0..count(&mut r)?{
+            let pi=index(&mut r)?;
+            let target=paths.get(pi).ok_or_else(invalid)?.clone();
+            entries.push((op,target));
+        }
+    }
+    Ok(PathOps{flags,entries})
+}
 fn parse_layer(data:&[u8])->Result<Layer,AetherError>{
     let meta=import_usdc_composition(data)?;
     let h=parse_usdc_header(data)?;let toks=decode_tokens(data,&h)?;
@@ -70,7 +97,8 @@ fn parse_layer(data:&[u8])->Result<Layer,AetherError>{
     let (_,start,len)=h.sections.iter().find(|s|s.0=="STRINGS").ok_or_else(invalid)?;
     let mut r=data.get(*start as usize..).and_then(|b|b.get(..*len as usize)).ok_or_else(invalid)?;
     let mut strings=vec![];for _ in 0..count(&mut r)?{strings.push(toks.get(index(&mut r)?).ok_or_else(invalid)?);}
-    let mut local=BTreeMap::new();let mut refs=BTreeMap::new();let mut unsupported=vec![];
+    let mut local=BTreeMap::new();let mut refs=BTreeMap::new();let mut payloads=BTreeMap::new();
+    let mut inherits=BTreeMap::new();let mut specializes=BTreeMap::new();let mut inactive=BTreeSet::new();let mut unsupported=vec![];
     for (pi,fs,_) in specs{
         let path=paths.get(pi).ok_or_else(invalid)?;
         let mut v=None;let mut ty=None;
@@ -84,8 +112,17 @@ fn parse_layer(data:&[u8])->Result<Layer,AetherError>{
                     let &flags=data.get((rep&REP_PAYLOAD_MASK) as usize).ok_or_else(invalid)?;
                     refs.insert(path.clone(),RefOps{flags,entries:vec![]});
                 }
-                "inheritPaths"|"specializes"|"payload"|"payloads"|"relocates"|"timeSamples"|"clips"=>unsupported.push(format!("{path}:{field}")),
-                "active" if matches!(scalar(data,rep,&toks,&strings)?,ScalarValue::Bool(false))=>unsupported.push(format!("{path}:inactive")),
+                "payload"|"payloads"=>{
+                    let &flags=data.get((rep&REP_PAYLOAD_MASK) as usize).ok_or_else(invalid)?;
+                    payloads.insert(path.clone(),RefOps{flags,entries:vec![]});
+                }
+                "inheritPaths"=>{inherits.insert(path.clone(),parse_path_list(data,rep,&paths)?);}
+                "specializes"=>{specializes.insert(path.clone(),parse_path_list(data,rep,&paths)?);}
+                "relocates"|"timeSamples"|"clips"=>unsupported.push(format!("{path}:{field}")),
+                "active" if matches!(scalar(data,rep,&toks,&strings)?,ScalarValue::Bool(false))=>{
+                    inactive.insert(path.clone());
+                    unsupported.push(format!("{path}:inactive"));
+                }
                 _=>{}
             }
         }
@@ -95,7 +132,11 @@ fn parse_layer(data:&[u8])->Result<Layer,AetherError>{
         let key=ArcKey{asset:a.asset.clone(),target:a.target.clone(),offset:a.offset.to_bits(),scale:a.scale.to_bits()};
         refs.get_mut(&a.owner).ok_or_else(invalid)?.entries.push((a.operation,key));
     }
-    Ok(Layer{meta,local,refs,unsupported})
+    for a in &meta.payloads{
+        let key=ArcKey{asset:a.asset.clone(),target:a.target.clone(),offset:a.offset.to_bits(),scale:a.scale.to_bits()};
+        payloads.get_mut(&a.owner).ok_or_else(invalid)?.entries.push((a.operation,key));
+    }
+    Ok(Layer{meta,local,refs,payloads,inherits,specializes,inactive,unsupported})
 }
 type Selections=BTreeMap<(String,String),String>;
 fn active_path(path:&str,sel:&Selections)->Option<String>{
@@ -200,12 +241,183 @@ impl Engine<'_>{
         active.remove(owner);done.insert(owner.into());Ok(())
     }
 }
+fn apply_path_list(dest:&mut Vec<String>,ops:&PathOps)->bool{
+    if ops.flags&1!=0{
+        dest.clear();
+        for(_,p)in ops.entries.iter().filter(|(op,_)|*op=="explicit"){if !dest.contains(p){dest.push(p.clone());}}
+        return false;
+    }
+    for(_,p)in ops.entries.iter().filter(|(op,_)|*op=="delete"){dest.retain(|d|d!=p);}
+    let mut prefix=vec![];
+    for(_,p)in ops.entries.iter().filter(|(op,_)|*op=="prepend"){
+        dest.retain(|d|d!=p);if !prefix.contains(p){prefix.push(p.clone());}
+    }
+    prefix.append(dest);*dest=prefix;
+    for(_,p)in ops.entries.iter().filter(|(op,_)|*op=="append"){dest.retain(|d|d!=p);dest.push(p.clone());}
+    ops.flags&(4|16)!=0
+}
 /// Bounded scalar/default layer-stack resolver (explicit/prepend/append/delete references).
 /// No ambient filesystem, full USD layer composition, payload, time or value resolution claim.
 /// Arrays and unsupported ValueRep kinds are kept as Unsupported, arcs are reported separately.
 pub fn resolve_scalar_defaults(data:&[u8],resolver:&dyn Fn(&str)->Option<Vec<u8>>,max_depth:usize)->Result<ScalarComposition,AetherError>{
     let mut engine=Engine{resolver,budget:256,seen:BTreeSet::new()};
     Ok(engine.compose(data,max_depth.min(8))?.0)
+}
+
+/// LIVRPS scalar-default resolver supporting nested `variantSet` selections, `subLayers`,
+/// `inheritPaths`, `references`, optional `payload`/`payloads` (`load_payloads`), `specializes`,
+/// and `active = false` prim pruning.
+pub fn resolve_livrps_defaults(
+    data:&[u8],
+    resolver:&dyn Fn(&str)->Option<Vec<u8>>,
+    max_depth:usize,
+    load_payloads:bool,
+)->Result<ScalarComposition,AetherError>{
+    fn collect_layers(
+        bytes:&[u8],
+        resolver:&dyn Fn(&str)->Option<Vec<u8>>,
+        depth:usize,
+        budget:&mut usize,
+        seen:&mut BTreeSet<String>,
+        layers:&mut Vec<Layer>,
+        unresolved:&mut Vec<String>,
+    )->Result<(),AetherError>{
+        if *budget==0{return Err(invalid());}*budget-=1;
+        let l=parse_layer(bytes)?;let sub=l.meta.sub_layers.clone();
+        layers.push(l);
+        for id in sub{
+            if depth==0||!seen.insert(id.clone()){unresolved.push(id);continue;}
+            if let Some(d)=resolver(&id){collect_layers(&d,resolver,depth-1,budget,seen,layers,unresolved)?;}
+            else{unresolved.push(id.clone());}
+            seen.remove(&id);
+        }
+        Ok(())
+    }
+    fn resolve_rec(
+        bytes:&[u8],
+        resolver:&dyn Fn(&str)->Option<Vec<u8>>,
+        depth:usize,
+        load_payloads:bool,
+        budget:&mut usize,
+        seen:&mut BTreeSet<String>,
+    )->Result<(ScalarComposition,Option<String>),AetherError>{
+        let mut report=ScalarComposition::default();
+        let mut layers=vec![];
+        collect_layers(bytes,resolver,depth,budget,seen,&mut layers,&mut report.unresolved_assets)?;
+        let default_prim=layers.first().and_then(|l|l.meta.default_prim.clone());
+        // Iteratively expand nested variant selections (a selection inside an active variant activates child variants).
+        let mut sel=Selections::new();
+        for l in &layers{for(k,v)in &l.meta.selections{if !k.0.contains('{'){sel.entry(k.clone()).or_insert_with(||v.clone());}}}
+        for _ in 0..8{
+            let before=sel.len();
+            for l in &layers{
+                for((p,set),choice)in &l.meta.selections{
+                    if let Some(ap)=active_path(p,&sel){
+                        sel.entry((ap,set.clone())).or_insert_with(||choice.clone());
+                    }
+                }
+            }
+            if sel.len()==before{break;}
+        }
+        let mut inactive=BTreeSet::new();
+        for l in &layers{for p in &l.inactive{if let Some(ap)=active_path(p,&sel){inactive.insert(ap);}}}
+        let is_pruned=|p:&str|inactive.iter().any(|dead|under(p,dead));
+        // L + V: Local layer stack opinions (strong-to-weak), keeping non-variant opinions stronger than variant opinions.
+        let mut local_plain=vec![];
+        let mut local_var=vec![];
+        for l in &layers{
+            for(k,v)in &l.local{
+                if let Some(ap)=active_path(k,&sel){
+                    if k.contains('{'){local_var.push((ap,v.clone()));}else{local_plain.push((ap,v.clone()));}
+                }
+            }
+        }
+        for(p,v)in local_plain{if !is_pruned(&p){report.defaults.entry(p).or_insert(v);}}
+        let apply_path_arc=|src_map:&mut BTreeMap<String,Vec<String>>,layers:&[Layer],get:fn(&Layer)->&BTreeMap<String,PathOps>,report:&mut ScalarComposition|{
+            for l in layers.iter().rev(){
+                for(owner,ops)in get(l){
+                    if let Some(p)=active_path(owner,&sel){
+                        let dest=src_map.entry(p.clone()).or_default();
+                        if apply_path_list(dest,ops){report.unsupported_arcs.push(format!("{p}:legacyPathOp"));}
+                    }
+                }
+            }
+        };
+        let mut inherit_arcs=BTreeMap::new();
+        let mut spec_arcs=BTreeMap::new();
+        apply_path_arc(&mut inherit_arcs,&layers,|l|&l.inherits,&mut report);
+        apply_path_arc(&mut spec_arcs,&layers,|l|&l.specializes,&mut report);
+        // Apply I (inherits) before V (variant opinions) per OpenUSD LIVRPS ordering: L > I > V > R > P > S.
+        let snapshot_before_var=report.defaults.clone();
+        let copy_internal=|arcs:&BTreeMap<String,Vec<String>>,base:&BTreeMap<String,DefaultOpinion>,dst:&mut BTreeMap<String,DefaultOpinion>|{
+            for(owner,targets)in arcs{
+                if is_pruned(owner){continue;}
+                for target in targets{
+                    if under(owner,target){continue;}
+                    for(p,v)in base{
+                        if let Some(q)=map_path(p,target,owner){
+                            if !is_pruned(&q){dst.entry(q).or_insert_with(||v.clone());}
+                        }
+                    }
+                }
+            }
+        };
+        copy_internal(&inherit_arcs,&snapshot_before_var,&mut report.defaults);
+        // V: Variant opinions.
+        for(p,v)in local_var{if !is_pruned(&p){report.defaults.entry(p).or_insert(v);}}
+        // R: References, P: Payloads (when load_payloads).
+        let apply_ref_arcs=|get:fn(&Layer)->&BTreeMap<String,RefOps>,report:&mut ScalarComposition,budget:&mut usize,seen:&mut BTreeSet<String>|->Result<(),AetherError>{
+            let mut arcs=BTreeMap::<String,Vec<ArcKey>>::new();
+            for l in layers.iter().rev(){
+                for(owner,ops)in get(l){
+                    if let Some(p)=active_path(owner,&sel){
+                        let dest=arcs.entry(p.clone()).or_default();
+                        if apply_list(dest,ops){report.unsupported_arcs.push(format!("{p}:legacyRefAddOrOrder"));}
+                    }
+                }
+            }
+            for(owner,links)in arcs{
+                if is_pruned(&owner){continue;}
+                for a in links{
+                    if a.asset.is_empty(){
+                        if a.target.is_empty()||under(&owner,&a.target){continue;}
+                        let mapped:Vec<_>=report.defaults.iter().filter_map(|(p,v)|map_path(p,&a.target,&owner).map(|q|(q,v.clone()))).collect();
+                        for(k,v)in mapped{if !is_pruned(&k){report.defaults.entry(k).or_insert(v);}}
+                    }else{
+                        if depth==0||!seen.insert(a.asset.clone()){report.unresolved_assets.push(a.asset.clone());continue;}
+                        if let Some(sub_bytes)=resolver(&a.asset){
+                            let (sub,def)=resolve_rec(&sub_bytes,resolver,depth-1,load_payloads,budget,seen)?;
+                            report.unresolved_assets.extend(sub.unresolved_assets);
+                            report.unsupported_arcs.extend(sub.unsupported_arcs);
+                            let src=if a.target.is_empty(){def.map(|d|format!("/{}",d.trim_start_matches('/')))}else{Some(a.target.clone())};
+                            if let Some(src)=src{
+                                for(p,v)in sub.defaults{
+                                    if let Some(q)=map_path(&p,&src,&owner){
+                                        if !is_pruned(&q){report.defaults.entry(q).or_insert(v);}
+                                    }
+                                }
+                            }else{report.unresolved_assets.push(a.asset.clone());}
+                        }else{report.unresolved_assets.push(a.asset.clone());}
+                        seen.remove(&a.asset);
+                    }
+                }
+            }
+            Ok(())
+        };
+        apply_ref_arcs(|l|&l.refs,&mut report,budget,seen)?;
+        if load_payloads{apply_ref_arcs(|l|&l.payloads,&mut report,budget,seen)?;}
+        // S: Specializes (weakest arc in LIVRPS).
+        let snap_for_spec=report.defaults.clone();
+        copy_internal(&spec_arcs,&snap_for_spec,&mut report.defaults);
+        // Remove inactive prims from any arc-inherited opinions as well.
+        report.defaults.retain(|p,_|!is_pruned(p));
+        report.unresolved_assets.sort();report.unresolved_assets.dedup();
+        report.unsupported_arcs.sort();report.unsupported_arcs.dedup();
+        Ok((report,default_prim))
+    }
+    let mut budget=256usize;
+    let mut seen=BTreeSet::new();
+    Ok(resolve_rec(data,resolver,max_depth.min(8),load_payloads,&mut budget,&mut seen)?.0)
 }
 
 #[cfg(test)]

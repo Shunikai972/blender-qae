@@ -1,0 +1,92 @@
+{
+  "build": "d13f752e3b9c",
+  "version": "5.2.2 LTS",
+  "cases": [
+    {
+      "frame": 1,
+      "rust_counts": [
+        16,
+        12
+      ],
+      "blender_counts": [
+        16,
+        12
+      ],
+      "rust_topology": {
+        "components": 2,
+        "euler": 4,
+        "non_two_incident": 0,
+        "loose": 0
+      },
+      "blender_topology": {
+        "components": 2,
+        "euler": 4,
+        "non_two_incident": 0,
+        "loose": 0
+      },
+      "exact_topology": true,
+      "vertex_hausdorff_m": 0.0231971097980823,
+      "tolerance_m": 0.125,
+      "status": "PASS"
+    },
+    {
+      "frame": 2,
+      "rust_counts": [
+        16,
+        12
+      ],
+      "blender_counts": [
+        16,
+        12
+      ],
+      "rust_topology": {
+        "components": 2,
+        "euler": 4,
+        "non_two_incident": 0,
+        "loose": 0
+      },
+      "blender_topology": {
+        "components": 2,
+        "euler": 4,
+        "non_two_incident": 0,
+        "loose": 0
+      },
+      "exact_topology": true,
+      "vertex_hausdorff_m": 0.0231971097980823,
+      "tolerance_m": 0.125,
+      "status": "PASS"
+    },
+    {
+      "frame": 3,
+      "rust_counts": [
+        142,
+        140
+      ],
+      "blender_counts": [
+        142,
+        140
+      ],
+      "rust_topology": {
+        "components": 1,
+        "euler": 2,
+        "non_two_incident": 0,
+        "loose": 0
+      },
+      "blender_topology": {
+        "components": 1,
+        "euler": 2,
+        "non_two_incident": 0,
+        "loose": 0
+      },
+      "exact_topology": true,
+      "vertex_hausdorff_m": 2.537296433949819e-08,
+      "tolerance_m": 0.125,
+      "status": "PASS"
+    }
+  ],
+  "passed": 3,
+  "failed": 0,
+  "voxel_size_m": 0.125,
+  "cargo_warnings": [],
+  "scope": "Closed topology invariants and vertex sets, not identical polygon ordering or all OpenVDB cases."
+}

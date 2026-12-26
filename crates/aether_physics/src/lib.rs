@@ -6,12 +6,16 @@
 //! - Seeded reproducible Particle System (emitter, lifespan, drag, forces, ground bounce)
 //! - Versioned simulation cache & numerical validation (NaN/Inf/explosion checks).
 
+pub mod implicit;
+pub mod hydrostatic;
 pub mod advanced;
+pub mod cloth_pressure;
 pub mod continuous;
 pub mod xpbd;
 pub mod dihedral;
 pub mod checkpoint;
 pub mod particles;
+pub mod hair;
 pub mod rigid3d;
 pub use advanced::{
     add_cloth_bending_constraints, resolve_cloth_self_collision, step_rigid_world_ccd,

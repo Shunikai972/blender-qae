@@ -9,7 +9,11 @@ pub mod face_sets_w2;
 pub mod scene_project_w2;
 pub mod rotate_w2;
 pub mod topology_slide_w2;
+pub mod color_w2;
 pub mod layer_w2;
+pub mod brushes_w260;
+pub mod brushes_w262;
+pub mod brushes_w274;
 use aether_geometry::Mesh;
 use aether_math::Vec3;
 use serde::{Deserialize, Serialize};
@@ -351,6 +355,25 @@ pub fn apply_clay_strips_dab(
     plane_trim: Option<f64>,
     falloff: BrushFalloff,
 ) -> usize {
+    clay_strips_with_hardness(mesh,mask,plane_center,plane_normal,grab_delta,radius,bstrength,
+        offset,tip_roundness,tip_scale_x,plane_trim,falloff,0.)
+}
+
+fn clay_strips_with_hardness(
+    mesh: &mut Mesh,
+    mask: &[f32],
+    plane_center: [f64; 3],
+    plane_normal: [f64; 3],
+    grab_delta: [f64; 3],
+    radius: f64,
+    bstrength: f64,
+    offset: f64,
+    tip_roundness: f64,
+    tip_scale_x: f64,
+    plane_trim: Option<f64>,
+    falloff: BrushFalloff,
+    hardness: f64,
+) -> usize {
     if radius <= 1e-12 {
         return 0;
     }
@@ -387,13 +410,30 @@ pub fn apply_clay_strips_dab(
             continue;
         }
         let z_fac = (lz * (1.0 - lz)).max(0.0);
-        let f = m_keep * z_fac * falloff.evaluate(dist, 1.0);
+        let f = m_keep * z_fac * if dist <= hardness { 1.0 } else { falloff.evaluate(dist - hardness, 1.0 - hardness) };
         *v = (p + offset_vec * f).to_array();
         touched += 1;
     }
     mesh.recompute_normals();
     mesh.analytical_source = None;
     touched
+}
+
+/// Rotate the dab center and grab direction about the selected object axis.
+pub fn apply_radial_stroke(mesh: &mut Mesh, mask: &mut [f32], params: &SculptStrokeParams,
+                           axis: usize, copies: usize, hardness: f64) -> usize {
+    if axis >= 3 || copies == 0 {return 0;}
+    let (u,v) = ((axis+1)%3,(axis+2)%3);
+    let mut total = 0;
+    for k in 0..copies {
+        let (s,c) = (std::f64::consts::TAU*k as f64/copies as f64).sin_cos();
+        let mut p = params.clone();
+        for a in [&mut p.center,&mut p.delta] {
+            (a[u],a[v]) = (c*a[u]-s*a[v],s*a[u]+c*a[v]);
+        }
+        total += apply_sculpt_stroke_with_hardness(mesh,mask,&p,hardness);
+    }
+    total
 }
 
 pub fn apply_sculpt_stroke(mesh: &mut Mesh, mask: &mut [f32], params: &SculptStrokeParams) -> usize {
@@ -405,7 +445,7 @@ pub fn apply_sculpt_stroke_with_hardness(mesh:&mut Mesh, mask:&mut [f32], params
     if !hardness.is_finite() {return 0;}
     let inner=params.radius * hardness.clamp(0.,1.);
     // PBVH uses true vertex normals, weighted by face corner angles (mesh_normals.cc).
-    if matches!(params.brush, SculptBrush::Inflate | SculptBrush::Draw | SculptBrush::DrawSharp | SculptBrush::Blob | SculptBrush::Crease | SculptBrush::Clay) && !mesh.faces.is_empty() {
+    if matches!(params.brush, SculptBrush::Inflate | SculptBrush::Draw | SculptBrush::DrawSharp | SculptBrush::Blob | SculptBrush::Crease | SculptBrush::Clay | SculptBrush::ClayStrips) && !mesh.faces.is_empty() {
         mesh.recompute_normals();
         let mut weighted=vec![Vec3::ZERO;mesh.vertices.len()];
         for (f,n) in mesh.faces.iter().zip(&mesh.face_normals) {
@@ -420,18 +460,36 @@ pub fn apply_sculpt_stroke_with_hardness(mesh:&mut Mesh, mask:&mut [f32], params
         }
         mesh.vertex_normals=weighted.into_iter().map(|n|n.normalize().to_array()).collect();
     }
-    let mut centers = vec![Vec3::from_array(params.center)];
+    let mut centers = vec![(Vec3::from_array(params.center), Vec3::from_array(params.delta))];
     if params.symmetry_x {
         let len = centers.len();
-        for i in 0..len { centers.push(Vec3::new(-centers[i].x, centers[i].y, centers[i].z)); }
+        for i in 0..len {
+            let (center, delta) = centers[i];
+            centers.push((
+                Vec3::new(-center.x, center.y, center.z),
+                Vec3::new(-delta.x, delta.y, delta.z),
+            ));
+        }
     }
     if params.symmetry_y {
         let len = centers.len();
-        for i in 0..len { centers.push(Vec3::new(centers[i].x, -centers[i].y, centers[i].z)); }
+        for i in 0..len {
+            let (center, delta) = centers[i];
+            centers.push((
+                Vec3::new(center.x, -center.y, center.z),
+                Vec3::new(delta.x, -delta.y, delta.z),
+            ));
+        }
     }
     if params.symmetry_z {
         let len = centers.len();
-        for i in 0..len { centers.push(Vec3::new(centers[i].x, centers[i].y, -centers[i].z)); }
+        for i in 0..len {
+            let (center, delta) = centers[i];
+            centers.push((
+                Vec3::new(center.x, center.y, -center.z),
+                Vec3::new(delta.x, delta.y, -delta.z),
+            ));
+        }
     }
 
     let mut affected = 0usize;
@@ -450,7 +508,7 @@ pub fn apply_sculpt_stroke_with_hardness(mesh:&mut Mesh, mask:&mut [f32], params
         None
     };
 
-    for c in centers {
+    for (c, brush_delta) in centers {
         let mut avg_n = Vec3::ZERO;
         let mut avg_p = Vec3::ZERO;
         let mut n_cnt = 0usize;
@@ -468,6 +526,14 @@ pub fn apply_sculpt_stroke_with_hardness(mesh:&mut Mesh, mask:&mut [f32], params
             }
         }
 
+        if params.brush == SculptBrush::ClayStrips {
+            if n_cnt > 0 && avg_n.length() > 0. {
+                let delta = brush_delta.to_array();
+                affected += clay_strips_with_hardness(mesh,mask,avg_p.to_array(),avg_n.to_array(),
+                    delta,params.radius,params.strength,0.15,0.15,1.,None,params.falloff,hardness.clamp(0.,1.));
+            }
+            continue;
+        }
         for i in 0..nv {
             let p = Vec3::from_array(orig_verts[i]);
             let d = p.distance(c);
@@ -507,11 +573,11 @@ pub fn apply_sculpt_stroke_with_hardness(mesh:&mut Mesh, mask:&mut [f32], params
                     mesh.vertices[i] = (Vec3::from_array(mesh.vertices[i]) + pinch + avg_n * w).to_array();
                 }
                 SculptBrush::Grab => {
-                    mesh.vertices[i] = (Vec3::from_array(mesh.vertices[i]) + Vec3::from_array(params.delta) * w).to_array();
+                    mesh.vertices[i] = (Vec3::from_array(mesh.vertices[i]) + brush_delta * w).to_array();
                 }
                 SculptBrush::ElasticDeform => {
                     let fade = kelvinlet_grab_fade(d, params.radius, params.pinch_factor.clamp(0.0, 0.499));
-                    mesh.vertices[i] = (Vec3::from_array(mesh.vertices[i]) + Vec3::from_array(params.delta) * (fade * params.strength * 20.0 * m_keep)).to_array();
+                    mesh.vertices[i] = (Vec3::from_array(mesh.vertices[i]) + brush_delta * (fade * params.strength * 20.0 * m_keep)).to_array();
                 }
                 SculptBrush::Flatten => {
                     let dist_plane = (p - avg_p).dot(avg_n);
@@ -536,10 +602,7 @@ pub fn apply_sculpt_stroke_with_hardness(mesh:&mut Mesh, mask:&mut [f32], params
                     let side = (p - plane_co).dot(avg_n);
                     mesh.vertices[i] = (Vec3::from_array(mesh.vertices[i]) - avg_n * (side * w.abs())).to_array();
                 }
-                SculptBrush::ClayStrips => {
-                    let dist_plane = (p - (avg_p + avg_n * (params.radius * 0.2))).dot(avg_n);
-                    mesh.vertices[i] = (Vec3::from_array(mesh.vertices[i]) - avg_n * (dist_plane * (w * 1.25).clamp(-1.0, 1.0))).to_array();
-                }
+                SculptBrush::ClayStrips => unreachable!("handled per plane above"),
                 SculptBrush::Pinch => {
                     mesh.vertices[i] = (Vec3::from_array(mesh.vertices[i]) + (c - p) * (w * 0.5).clamp(-1.0, 1.0)).to_array();
                 }
@@ -613,5 +676,80 @@ mod tests {
         assert!(apply_clay_strips_dab(&mut m3, &mask, [0.0, 0.0, 0.2], [0.0, 0.0, 1.0], [0.2, 0.0, 0.0], 2.0, 0.3, 0.15, 0.15, 1.0, None, BrushFalloff::Smoother) > 0);
         assert!(brush_cube_distance_2d([0.0, 0.0], 0.15) == 0.0);
         assert!((brush_cube_distance_2d([1.0, 0.0], 0.15) - 1.0).abs() < 1e-12);
+    }
+}
+
+#[cfg(test)]
+mod codex_stroke_tests {
+    use super::*;
+
+    #[test]
+    fn symmetry_reflects_directional_delta() {
+        let corners = [
+            [1.0, 1.0, 1.0],
+            [-1.0, 1.0, 1.0],
+            [1.0, -1.0, 1.0],
+            [-1.0, -1.0, 1.0],
+            [1.0, 1.0, -1.0],
+            [-1.0, 1.0, -1.0],
+            [1.0, -1.0, -1.0],
+            [-1.0, -1.0, -1.0],
+        ];
+        let run = |brush, symmetry| {
+            let mut mesh = Mesh::new("symmetry", corners.to_vec(), vec![]);
+            let mut mask = [0.0_f32; 8];
+            let mut params = SculptStrokeParams::draw_dab(
+                [1.0, 1.0, 1.0],
+                0.6,
+                0.5,
+                BrushFalloff::Smooth,
+                symmetry,
+            );
+            params.delta = [0.1, 0.2, 0.3];
+            params.brush = brush;
+            let hits = apply_sculpt_stroke(&mut mesh, &mut mask, &params);
+            assert_eq!(hits, if symmetry[0] { 8 } else { 1 });
+            mesh
+        };
+
+        for brush in [SculptBrush::Grab, SculptBrush::ElasticDeform] {
+            let mesh = run(brush, [true; 3]);
+            for i in 0..corners.len() {
+                for axis in 0..3 {
+                    let movement = mesh.vertices[i][axis] - corners[i][axis];
+                    let first = mesh.vertices[0][axis] - corners[0][axis];
+                    assert!(movement * corners[i][axis] > 0.0);
+                    assert!((movement.abs() - first.abs()).abs() < 1e-12);
+                }
+            }
+        }
+
+        let mesh = run(SculptBrush::Grab, [false; 3]);
+        for i in 0..corners.len() {
+            for axis in 0..3 {
+                if i == 0 {
+                    assert!(mesh.vertices[i][axis] != corners[i][axis]);
+                } else {
+                    assert_eq!(mesh.vertices[i][axis], corners[i][axis]);
+                }
+            }
+        }
+    }
+    #[test]
+    fn clay_strips_dispatch_and_radial_rotation() {
+        let mut mesh = Mesh::new("points", vec![[1.,0.,0.],[-1.,0.,0.]],vec![]);
+        mesh.vertex_normals = vec![[0.,0.,1.]; 2];
+        let mut params = SculptStrokeParams::draw_dab([1.,0.,0.],1.,0.5,BrushFalloff::Smooth,[false;3]);
+        params.brush=SculptBrush::ClayStrips;
+        params.delta=[0.1,0.,0.];
+        let mut direct=mesh.clone();
+        let mut mask=[0.;2];
+        apply_clay_strips_dab(&mut direct,&mask,params.center,[0.,0.,1.],params.delta,
+            params.radius,params.strength,0.15,0.15,1.,None,params.falloff);
+        assert_eq!(apply_sculpt_stroke(&mut mesh,&mut mask,&params),1);
+        assert_eq!(mesh.vertices,direct.vertices);
+        params.brush=SculptBrush::Grab;
+        assert_eq!(apply_radial_stroke(&mut mesh,&mut mask,&params,2,2,0.),2);
+        assert!(mesh.vertices[0][0]>1. && mesh.vertices[1][0]< -1.);
     }
 }

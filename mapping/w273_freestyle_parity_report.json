@@ -1,0 +1,113 @@
+{
+  "tranche": "W273",
+  "feature": "io.freestyle",
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "passed": 17,
+  "failed": 0,
+  "max_proj_error_px": 9.073845347694526e-05,
+  "cases": {
+    "freestyle.depth_sorted_desc": {
+      "pass": true
+    },
+    "freestyle.svg_styled_attrs": {
+      "pass": true,
+      "lines": 20
+    },
+    "freestyle.cube_vis_hid": {
+      "pass": true,
+      "got": {
+        "vis": 9,
+        "hid": 3
+      }
+    },
+    "freestyle.back_0-1.kind_border": {
+      "pass": true
+    },
+    "freestyle.back_0-1.visibility_split": {
+      "pass": true,
+      "got": {
+        "segments": 3,
+        "has_vis": true,
+        "has_hid": true
+      },
+      "expected": {
+        "any_vis": true,
+        "any_hid": true
+      }
+    },
+    "freestyle.back_0-1.proj_px": {
+      "pass": true,
+      "max_abs_error": 9.073845347694526e-05,
+      "tolerance": 0.01
+    },
+    "freestyle.back_1-2.kind_border": {
+      "pass": true
+    },
+    "freestyle.back_1-2.visibility_split": {
+      "pass": true,
+      "got": {
+        "segments": 1,
+        "has_vis": true,
+        "has_hid": false
+      },
+      "expected": {
+        "any_vis": true,
+        "any_hid": false
+      }
+    },
+    "freestyle.back_1-2.proj_px": {
+      "pass": true,
+      "max_abs_error": 9.073845347694526e-05,
+      "tolerance": 0.01
+    },
+    "freestyle.back_2-3.kind_border": {
+      "pass": true
+    },
+    "freestyle.back_2-3.visibility_split": {
+      "pass": true,
+      "got": {
+        "segments": 3,
+        "has_vis": true,
+        "has_hid": true
+      },
+      "expected": {
+        "any_vis": true,
+        "any_hid": true
+      }
+    },
+    "freestyle.back_2-3.proj_px": {
+      "pass": true,
+      "max_abs_error": 8.093618419444108e-05,
+      "tolerance": 0.01
+    },
+    "freestyle.back_0-3.kind_border": {
+      "pass": true
+    },
+    "freestyle.back_0-3.visibility_split": {
+      "pass": true,
+      "got": {
+        "segments": 1,
+        "has_vis": true,
+        "has_hid": false
+      },
+      "expected": {
+        "any_vis": true,
+        "any_hid": false
+      }
+    },
+    "freestyle.back_0-3.proj_px": {
+      "pass": true,
+      "max_abs_error": 9.073845347694526e-05,
+      "tolerance": 0.01
+    },
+    "freestyle.back_0-1.split_3_parts": {
+      "pass": true,
+      "count": 3
+    },
+    "freestyle.back_2-3.split_3_parts": {
+      "pass": true,
+      "count": 3
+    }
+  }
+}

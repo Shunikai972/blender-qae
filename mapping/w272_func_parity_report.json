@@ -1,0 +1,199 @@
+{
+  "wave": "272_func",
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "passed": 33,
+  "failed": 0,
+  "nodes": [
+    "FunctionNodeCompare",
+    "FunctionNodeBooleanMath",
+    "FunctionNodeRandomValue",
+    "FunctionNodeHashValue",
+    "FunctionNodeIntegerMath",
+    "FunctionNodeRotateEuler",
+    "FunctionNodeRotateVector",
+    "FunctionNodeQuaternionToRotation",
+    "FunctionNodeEulerToRotation",
+    "FunctionNodeAxisAngleToRotation",
+    "FunctionNodeAlignRotationToVector",
+    "FunctionNodeMatrixMultiply",
+    "FunctionNodeInvertMatrix",
+    "FunctionNodeTransformPoint",
+    "FunctionNodeTransformDirection",
+    "FunctionNodeProjectPoint",
+    "FunctionNodeTransposeMatrix",
+    "FunctionNodeMatrixDeterminant",
+    "GeometryNodeSampleIndex",
+    "GeometryNodeFieldAtIndex",
+    "GeometryNodeIndexOfNearest",
+    "GeometryNodeGeometryToInstance",
+    "GeometryNodeAttributeDomainSize"
+  ],
+  "cases": {
+    "compare": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "boolean_math": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "random_float": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0.0001
+    },
+    "random_int": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "random_bool": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "random_vec": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0.0001
+    },
+    "hash_int": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "hash_float": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "hash_string": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "hash_vec": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "integer_math": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "rotate_euler_obj": {
+      "pass": true,
+      "max_abs_error": 6.705522537231445e-08,
+      "tolerance": 0.0001
+    },
+    "rotate_euler_loc": {
+      "pass": true,
+      "max_abs_error": 2.9802322387695312e-08,
+      "tolerance": 0.0001
+    },
+    "rotate_euler_aa": {
+      "pass": true,
+      "max_abs_error": 8.940696716308594e-08,
+      "tolerance": 0.0001
+    },
+    "quat_to_rot": {
+      "pass": true,
+      "max_abs_error": 5.960464477539063e-08,
+      "tolerance": 0.0001
+    },
+    "euler_to_rot": {
+      "pass": true,
+      "max_abs_error": 5.960464477539063e-08,
+      "tolerance": 0.0001
+    },
+    "axis_angle_to_rot": {
+      "pass": true,
+      "max_abs_error": 2.9802322387695312e-08,
+      "tolerance": 0.0001
+    },
+    "rotate_vector": {
+      "pass": true,
+      "max_abs_error": 1.7881393432617188e-07,
+      "tolerance": 0.0001
+    },
+    "align_rot_to_vec": {
+      "pass": true,
+      "max_abs_error": 2.2351741790771484e-08,
+      "tolerance": 0.0001
+    },
+    "matrix_mul": {
+      "pass": true,
+      "max_abs_error": 5.960464477539063e-08,
+      "tolerance": 0.0001
+    },
+    "matrix_inv": {
+      "pass": true,
+      "max_abs_error": 1.1920928955078125e-07,
+      "tolerance": 0.0001
+    },
+    "matrix_inv_ok": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "matrix_transpose": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0.0001
+    },
+    "matrix_det": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0.0001
+    },
+    "transform_point": {
+      "pass": true,
+      "max_abs_error": 2.384185791015625e-07,
+      "tolerance": 0.0001
+    },
+    "transform_direction": {
+      "pass": true,
+      "max_abs_error": 2.9802322387695312e-08,
+      "tolerance": 0.0001
+    },
+    "project_point": {
+      "pass": true,
+      "max_abs_error": 9.5367431640625e-07,
+      "tolerance": 0.0001
+    },
+    "sample_index_clamped": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0.0001
+    },
+    "field_at_index": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0.0001
+    },
+    "index_of_nearest_idx": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "index_of_nearest_has": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "geometry_to_instance_count": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "domain_sizes": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    }
+  }
+}

@@ -6,6 +6,8 @@
 //! Supports arbitrary skeletons (humanoids, quadrupeds, wings, tails, extra limbs, fantasy creatures).
 
 pub mod constraints;
+pub mod constraints_w283;
+pub mod constraints_w287;
 pub mod task_ik;
 pub use constraints::{apply_constraint, eval_driver_expr, ConstraintSpec};
 

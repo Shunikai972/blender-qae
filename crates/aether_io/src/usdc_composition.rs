@@ -232,11 +232,14 @@ pub fn import_usdc_composition(data: &[u8]) -> Result<Composition, AetherError> 
                             let target = paths.get(index(&mut r)?).ok_or_else(invalid)?.clone();
                             let offset = f64::from_le_bytes(read(&mut r)?);
                             let scale = f64::from_le_bytes(read(&mut r)?);
-                            let dict_n = count(&mut r)?;
-                            if dict_n > 0 {
-                                let dmap = decode_vt_dict_entries(data, &mut r, dict_n, &tokens, &strings, 1)?;
-                                out.custom_dicts.push((format!("{path}:{field}"), dict_n));
-                                out.decoded_dicts.insert(format!("{path}:{field}"), dmap);
+                            // OpenUSD SdfPayload omits the trailing customData VtDictionary present on SdfReference.
+                            if !is_payload {
+                                let dict_n = count(&mut r)?;
+                                if dict_n > 0 {
+                                    let dmap = decode_vt_dict_entries(data, &mut r, dict_n, &tokens, &strings, 1)?;
+                                    out.custom_dicts.push((format!("{path}:{field}"), dict_n));
+                                    out.decoded_dicts.insert(format!("{path}:{field}"), dmap);
+                                }
                             }
                             let rec = Reference {
                                 owner: path.clone(),

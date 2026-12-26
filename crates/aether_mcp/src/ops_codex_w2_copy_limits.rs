@@ -52,6 +52,9 @@ fn object_target(e:&AetherEngine,p:&Value,owner:aether_core::ObjectId,component:
         if rows.len()!=1||rows[0].id==owner||rows[0].parent.is_some(){
             return Err(err("Target absent/ambiguous, self-target, or unsupported parent space"))
         }
+        if e.scene.has_effective_object_constraints_in_ancestry(rows[0].id)?{
+            return Err(err("One-shot raw target requires no effective persistent constraint stack; inspect evaluated persistent context explicitly"))
+        }
         let t=rows[0].transform;if !valid(t){return Err(err("Target is not finite positive world TRS"))}return Ok(t)
     }
     let v=vec3(p.get(component).ok_or_else(||err(format!("Explicit target_object or {component} required")))?)?;
@@ -67,8 +70,8 @@ pub fn apply(e:&mut AetherEngine,owner_name:&str,kind:&str,p:&Value)->Result<Val
     let owners:Vec<_>=e.scene.objects.values().filter(|o|o.name==owner_name).collect();
     if owners.len()!=1{return Err(err("Constraint owner missing or ambiguous"))}
     let owner=owners[0];let id=owner.id;let before=owner.transform;
-    if owner.parent.is_some()||!valid(before){
-        return Err(err("Checked constraint application requires finite unparented world positive TRS"))
+    if owner.parent.is_some()||!valid(before)||e.scene.has_effective_object_constraints_in_ancestry(id)?{
+        return Err(err("Checked one-shot constraint application requires finite unparented world positive TRS without an effective persistent constraint stack"))
     }
     let w=number(p,"influence",Some(1.))?;
     if !(0.0..=1.0).contains(&w){return Err(err("Constraint influence outside [0,1]"))}

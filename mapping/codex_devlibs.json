@@ -1,0 +1,23 @@
+{
+  "osl/bin/oslc.exe": 38400,
+  "osl/lib/oslexec.lib": 404330,
+  "openimagedenoise/lib/openimagedenoise.lib": 17852,
+  "openvdb/lib/openvdb.lib": 641846,
+  "opencolorio/lib/OpenColorIO.lib": 561330,
+  "webp/lib/libwebp.lib": 1309206,
+  "openjpeg/lib/openjp2.lib": 889560,
+  "ffmpeg/lib/avcodec.lib": 44154,
+  "oslc": {
+    "code": 0,
+    "output": "Compiled REPO_ROOT\\tests\\codex_osl_171dap7a\\codex_check.osl -> REPO_ROOT\\tests\\codex_osl_171dap7a\\codex_check.oso\n",
+    "errors": "",
+    "bytes": 574
+  },
+  "ffmpeg": "ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "decoders": [
+    " V..... libdav1d             dav1d AV1 decoder by VideoLAN (codec av1)",
+    " VFS..D jpeg2000             JPEG 2000",
+    " VF...D webp                 WebP image",
+    " V.S..D webp_anim            Animated WebP image"
+  ]
+}

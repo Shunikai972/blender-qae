@@ -1,10 +1,17 @@
-//! Recursive inline expansion for Blender-style shader node groups (`ShaderNodeGroup`).
+//! Recursive inline expansion for Blender-style shader node groups (`ShaderNodeGroup` / `ShaderNodeCustomGroup`).
 //! Produces a flat `ShaderNodeTree` consumable directly by the Vulkan WGSL shader compiler
-//! with strict cycle detection, duplicate-ID checks, and bounded expansion depth.
+//! with strict cycle detection, socket default forwarding, duplicate-ID checks, and bounded expansion depth.
 
-use crate::{ShaderLink, ShaderNode, ShaderNodeTree};
+use crate::{ShaderLink, ShaderNode, ShaderNodeKind, ShaderNodeTree};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
+
+/// Declared default value for an unlinked external input socket on a shader node group.
+#[derive(Debug, Clone, Copy, Serialize, Deserialize)]
+pub enum ShaderGroupInputDefault {
+    Float(f32),
+    Color([f32; 3]),
+}
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ShaderGroupDef {
@@ -37,6 +44,7 @@ fn expand_recursive(
     tree: &ShaderNodeTree,
     defs: &BTreeMap<String, ShaderGroupDef>,
     calls: &[ShaderGroupCall],
+    group_defaults: &BTreeMap<String, BTreeMap<String, ShaderGroupInputDefault>>,
     prefix: &str,
     active_stack: &mut BTreeSet<String>,
     depth: usize,
@@ -46,6 +54,7 @@ fn expand_recursive(
         return Err(format!("Shader node group nesting exceeded max_depth={max_depth}"));
     }
     let call_map: BTreeMap<&str, &ShaderGroupCall> = calls.iter().map(|c| (c.node_id.as_str(), c)).collect();
+    let linked_sockets: BTreeSet<(&str, &str)> = tree.links.iter().map(|l| (l.to.as_str(), l.to_socket.as_str())).collect();
     let mut out_nodes = Vec::new();
     let mut out_links = Vec::new();
     // Maps caller node_id -> expanded internal output node_id
@@ -55,35 +64,59 @@ fn expand_recursive(
 
     for node in &tree.nodes {
         let fq_id = if prefix.is_empty() { node.id.clone() } else { format!("{prefix}__{}", node.id) };
-        if let Some(call) = call_map.get(node.id.as_str()) {
-            let def = defs.get(&call.group_name)
-                .ok_or_else(|| format!("Unknown shader node group '{}'", call.group_name))?;
-            if !active_stack.insert(call.group_name.clone()) {
-                return Err(format!("Cyclic shader node group '{}'", call.group_name));
+        let explicit_call = call_map.get(node.id.as_str()).copied();
+        let implicit_group_name = match &node.kind {
+            ShaderNodeKind::Group { group_name } | ShaderNodeKind::CustomGroup { group_name } => Some(group_name.as_str()),
+            _ => None,
+        };
+        let resolved_call = explicit_call
+            .map(|c| (c.group_name.as_str(), c.nested_calls.as_slice()))
+            .or_else(|| implicit_group_name.map(|gn| (gn, &[][..])));
+        if let Some((group_name, nested_calls)) = resolved_call {
+            let def = defs.get(group_name)
+                .ok_or_else(|| format!("Unknown shader node group '{group_name}'"))?;
+            if !active_stack.insert(group_name.to_string()) {
+                return Err(format!("Cyclic shader node group '{group_name}'"));
             }
             let (gn, gl, gout, gin) = expand_recursive(
-                &def.tree, defs, &call.nested_calls, &fq_id, active_stack, depth + 1, max_depth,
+                &def.tree, defs, nested_calls, group_defaults, &fq_id, active_stack, depth + 1, max_depth,
             )?;
-            active_stack.remove(&call.group_name);
+            active_stack.remove(group_name);
             out_nodes.extend(gn);
             out_links.extend(gl);
             let resolved_out = gout.get(&def.output_node)
                 .cloned()
-                .ok_or_else(|| format!("Group '{}' output node '{}' missing", call.group_name, def.output_node))?;
+                .ok_or_else(|| format!("Group '{group_name}' output node '{}' missing", def.output_node))?;
             output_alias.insert(node.id.clone(), resolved_out);
             let mut mapped_inputs = Vec::new();
             for (ext_sock, (int_node, int_sock)) in &def.input_map {
-                if let Some(sub) = gin.get(int_node) {
-                    for (sub_ext, target) in sub {
-                        if sub_ext == int_sock {
-                            mapped_inputs.push((ext_sock.clone(), target.clone()));
-                        }
-                    }
+                let targets: Vec<(String, String)> = if let Some(sub) = gin.get(int_node) {
+                    sub.iter().filter(|(sub_ext, _)| sub_ext == int_sock).map(|(_, t)| t.clone()).collect()
                 } else {
                     let target_id = gout.get(int_node)
                         .cloned()
                         .unwrap_or_else(|| format!("{fq_id}__{int_node}"));
-                    mapped_inputs.push((ext_sock.clone(), (target_id, int_sock.clone())));
+                    vec![(target_id, int_sock.clone())]
+                };
+                for target in &targets {
+                    mapped_inputs.push((ext_sock.clone(), target.clone()));
+                }
+                if !linked_sockets.contains(&(node.id.as_str(), ext_sock.as_str())) {
+                    if let Some(def_val) = group_defaults.get(group_name).and_then(|m| m.get(ext_sock)) {
+                        let def_id = format!("{fq_id}__def_{ext_sock}");
+                        let kind = match *def_val {
+                            ShaderGroupInputDefault::Float(value) => ShaderNodeKind::ValueFloat { value },
+                            ShaderGroupInputDefault::Color(rgb) => ShaderNodeKind::RgbConstant { rgb },
+                        };
+                        out_nodes.push(ShaderNode { id: def_id.clone(), kind });
+                        for (tid, tsock) in &targets {
+                            out_links.push(ShaderLink {
+                                from: def_id.clone(),
+                                to: tid.clone(),
+                                to_socket: tsock.clone(),
+                            });
+                        }
+                    }
                 }
             }
             input_alias.insert(node.id.clone(), mapped_inputs);
@@ -131,8 +164,22 @@ pub fn flatten_shader_node_groups(
     calls: &[ShaderGroupCall],
     max_depth: usize,
 ) -> Result<ShaderNodeTree, String> {
+    let empty_defaults = BTreeMap::new();
+    flatten_shader_node_groups_with_defaults(root, defs, calls, &empty_defaults, max_depth)
+}
+
+/// Flatten nested `ShaderNodeGroup` / `ShaderNodeCustomGroup` trees while injecting declared socket
+/// defaults for unlinked external group inputs.
+pub fn flatten_shader_node_groups_with_defaults(
+    root: &ShaderNodeTree,
+    defs: &BTreeMap<String, ShaderGroupDef>,
+    calls: &[ShaderGroupCall],
+    group_defaults: &BTreeMap<String, BTreeMap<String, ShaderGroupInputDefault>>,
+    max_depth: usize,
+) -> Result<ShaderNodeTree, String> {
     let mut stack = BTreeSet::new();
-    let (nodes, links, out_alias, _) = expand_recursive(root, defs, calls, "", &mut stack, 0, max_depth)?;
+    let (nodes, links, out_alias, _) =
+        expand_recursive(root, defs, calls, group_defaults, "", &mut stack, 0, max_depth)?;
     let output_node = root.output_node.as_ref().map(|o| {
         out_alias.get(o).cloned().ok_or_else(|| format!("Unknown root output '{o}'"))
     }).transpose()?;
@@ -195,5 +242,67 @@ mod tests {
             8,
         ).unwrap_err();
         assert!(err.contains("Cyclic"), "got: {err}");
+    }
+
+    #[test]
+    fn three_level_group_and_custom_group_with_socket_defaults() {
+        let l3 = ShaderNodeTree {
+            name: "L3".into(),
+            nodes: vec![ShaderNode { id: "add".into(), kind: K::MathAdd { constant: 0.0 } }],
+            links: vec![],
+            output_node: Some("add".into()),
+        };
+        let l2 = ShaderNodeTree {
+            name: "L2".into(),
+            nodes: vec![
+                ShaderNode { id: "sub".into(), kind: K::CustomGroup { group_name: "L3".into() } },
+                ShaderNode { id: "mul".into(), kind: K::MathMultiply { constant: 2.0 } },
+            ],
+            links: vec![ShaderLink { from: "sub".into(), to: "mul".into(), to_socket: "Value".into() }],
+            output_node: Some("mul".into()),
+        };
+        let l1 = ShaderNodeTree {
+            name: "L1".into(),
+            nodes: vec![ShaderNode { id: "mid".into(), kind: K::Group { group_name: "L2".into() } }],
+            links: vec![],
+            output_node: Some("mid".into()),
+        };
+        let defs = BTreeMap::from([
+            ("L3".into(), ShaderGroupDef {
+                name: "L3".into(), tree: l3,
+                input_map: BTreeMap::from([
+                    ("A".into(), ("add".into(), "Value".into())),
+                    ("B".into(), ("add".into(), "Value2".into())),
+                ]),
+                output_node: "add".into(),
+            }),
+            ("L2".into(), ShaderGroupDef {
+                name: "L2".into(), tree: l2,
+                input_map: BTreeMap::from([("X".into(), ("sub".into(), "A".into()))]),
+                output_node: "mul".into(),
+            }),
+            ("L1".into(), ShaderGroupDef {
+                name: "L1".into(), tree: l1,
+                input_map: BTreeMap::from([("Val".into(), ("mid".into(), "X".into()))]),
+                output_node: "mid".into(),
+            }),
+        ]);
+        let defaults = BTreeMap::from([(
+            "L3".into(),
+            BTreeMap::from([("B".into(), ShaderGroupInputDefault::Float(0.25))]),
+        )]);
+        let root = ShaderNodeTree {
+            name: "Root".into(),
+            nodes: vec![
+                ShaderNode { id: "g".into(), kind: K::Group { group_name: "L1".into() } },
+                ShaderNode { id: "em".into(), kind: K::Emission { color: [1.0; 3], strength: 1.0 } },
+            ],
+            links: vec![ShaderLink { from: "g".into(), to: "em".into(), to_socket: "Color".into() }],
+            output_node: Some("em".into()),
+        };
+        let flat = flatten_shader_node_groups_with_defaults(&root, &defs, &[], &defaults, 8).unwrap();
+        // L1/L2/L3 expanded with injected default node for unlinked L3.B; unlinked L1.Val falls back cleanly.
+        assert!(flat.nodes.iter().any(|n| n.id.ends_with("__def_B")));
+        assert!(!flat.nodes.iter().any(|n| matches!(n.kind, K::Group { .. } | K::CustomGroup { .. })));
     }
 }

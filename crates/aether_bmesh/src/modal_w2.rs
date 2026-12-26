@@ -6,6 +6,7 @@ use std::collections::{BTreeMap,BTreeSet,VecDeque};
 pub struct EditPreview{pub mesh:Mesh,pub inserted_vertices:Vec<u32>,pub inserted_edges:Vec<[u32;2]>}
 fn validate(m:&Mesh)->Result<(),String>{
     if m.vertices.iter().flatten().any(|x|!x.is_finite())||m.vertices.len()>250_000||m.faces.len()>250_000{return Err("mesh capacity/nonfinite".into())}
+    if m.edges.iter().any(|e|e[0]as usize>=m.vertices.len()||e[1]as usize>=m.vertices.len()||e[0]==e[1]){return Err("invalid mesh edge".into())}
     if m.faces.iter().any(|f| f.vertices.len()<3||f.vertices.iter().any(|&v|v as usize>=m.vertices.len())||f.vertices.iter().copied().collect::<BTreeSet<_>>().len()!=f.vertices.len()){return Err("invalid mesh face".into())}
     Ok(())
 }
@@ -65,7 +66,10 @@ pub fn vertex_slide(mesh:&Mesh,rails:&BTreeMap<u32,[Option<u32>;2]>,factor:f64,c
         for &w in pair.iter().flatten(){if !actual.contains(&canon_edge(v,w)){return Err("slide rail is not incident edge".into())}}
         let selected=if t<0.{pair[0]}else{pair[1]};let rail=selected.or(pair[1]).or(pair[0]).ok_or("empty rail")?;
         let sign=if selected.is_some(){t.abs()}else{-t.abs()};
-        let q=Vec3::from_array(mesh.vertices[rail as usize]);out.vertices[v as usize]=(p+(q-p)*sign).to_array();
+        let q=Vec3::from_array(*mesh.vertices.get(rail as usize).ok_or("slide rail index")?);
+        let q=(p+(q-p)*sign).to_array();
+        if q.iter().any(|x|!x.is_finite()){return Err("nonfinite slide output".into())}
+        out.vertices[v as usize]=q;
     }
     out.analytical_source=None;out.recompute_normals();Ok(out)
 }
@@ -97,7 +101,17 @@ pub fn knife_plane(mesh:&Mesh,origin:[f64;3],normal:[f64;3],epsilon:f64)->Result
                 if (a>0.&&b<0.)||(a<0.&&b>0.){crossings.push(i)}
             }
             if crossings.len()<2||crossings.len()%2!=0{return Err("ambiguous knife crossing".into())}
-            let fnormal=Vec3::from_array(mesh.face_normals[fi]);
+            let mut newell=[0.;3];
+            for j in 0..n{
+                let a=mesh.vertices[f.vertices[j] as usize];
+                let b=mesh.vertices[f.vertices[(j+1)%n] as usize];
+                newell[0]+=(a[1]-b[1])*(a[2]+b[2]);
+                newell[1]+=(a[2]-b[2])*(a[0]+b[0]);
+                newell[2]+=(a[0]-b[0])*(a[1]+b[1]);
+            }
+            if newell.iter().any(|x|!x.is_finite()){return Err("nonfinite knife face normal".into())}
+            let fnormal=Vec3::from_array(newell).try_normalize().ok_or("zero knife face normal")?;
+            if fnormal.to_array().iter().any(|x|!x.is_finite()){return Err("nonfinite knife face normal".into())}
             let line=fnormal.cross(normal).try_normalize().ok_or("knife cannot resolve parallel face intersection")?;
             crossings.sort_by(|&i,&j|{
                 let p=Vec3::from_array(a.point[ring[i].0 as usize].position(mesh));let q=Vec3::from_array(a.point[ring[j].0 as usize].position(mesh));
@@ -160,6 +174,38 @@ pub fn edge_slide(mesh:&Mesh,rails:&BTreeMap<u32,[Option<u32>;2]>,opt:EdgeSlideO
             else if (1.-mid).abs()<f32::EPSILON as f64{p}else{p+(b-p)*((t-mid)/(1.-mid))}
         };
         out.vertices[v as usize]=q.to_array();
+    }
+    out.analytical_source=None;out.recompute_normals();Ok(out)
+}
+
+/// Numeric Blender transform.vert_slide stage after view-dependent rail selection.
+/// Unlike the legacy signed two-rail helper, the selected edge is fixed and
+/// clamping constrains [0,1]. Even travels a shared length measured on the
+/// active vertex's rail, and Flip measures that length from the destination.
+#[derive(Clone,Copy,Debug)]pub struct VertSlideOptions{pub factor:f64,pub even:bool,pub flipped:bool,pub clamp:bool,pub active_vertex:u32}
+pub fn transform_vertex_slide(mesh:&Mesh,rails:&BTreeMap<u32,u32>,opt:VertSlideOptions)->Result<Mesh,String>{
+    validate(mesh)?;
+    if rails.is_empty() || !opt.factor.is_finite() || mesh.edges.iter().any(|e|e[0]as usize>=mesh.vertices.len()||e[1]as usize>=mesh.vertices.len()||e[0]==e[1]){return Err("invalid transform.vert_slide context".into())}
+    let actual:BTreeSet<_>=mesh.edges.iter().map(|&[a,b]|canon_edge(a,b)).collect();
+    let mut frames=BTreeMap::new();
+    for (&v,&w)in rails{
+        if v==w||!actual.contains(&canon_edge(v,w)){return Err("not an incident vertex-slide rail".into())}
+        let a=Vec3::from_array(*mesh.vertices.get(v as usize).ok_or("invalid slide point index")?);
+        let b=Vec3::from_array(*mesh.vertices.get(w as usize).ok_or("invalid slide rail index")?);
+        let len=a.distance(b);if !len.is_finite(){return Err("invalid slide rail length".into())}
+        frames.insert(v,(a,b,len));
+    }
+    let factor=if opt.clamp{opt.factor.clamp(0.,1.)}else{opt.factor};
+    let active=frames.get(&opt.active_vertex).ok_or("active slide vertex not selected")?;
+    let distance=factor*active.2;
+    let mut out=mesh.clone();
+    for (&v,&(a,b,len))in &frames{
+        let q=if !opt.even{a+(b-a)*factor}
+        else if len>f32::EPSILON as f64{
+            let d=(b-a)/len;if opt.flipped{b-d*distance}else{a+d*distance}
+        }else{a};
+        let q=q.to_array();if q.iter().any(|x|!x.is_finite()){return Err("nonfinite vert-slide output".into())}
+        out.vertices[v as usize]=q;
     }
     out.analytical_source=None;out.recompute_normals();Ok(out)
 }

@@ -1,0 +1,521 @@
+{
+  "wave": "W288",
+  "driver": "target/sub_w288/debug/examples/w288_mcp_driver.exe",
+  "ledger_partial_count": 21,
+  "operators_passed": 21,
+  "operators_failed": 0,
+  "operators": {
+    "anim.version_bone_hide_property": {
+      "status": "PASS",
+      "classification": "PURE_RUST_HEADLESS",
+      "checks": [
+        "no_context_err",
+        "copy_curve",
+        "idempotent_noop",
+        "undo_redo"
+      ],
+      "error_sample": "ERROR: InvalidInput: No headless implementation: active synchronized object selection and typed slot assignments required"
+    },
+    "clip.open": {
+      "status": "PASS",
+      "classification": "PURE_RUST_HEADLESS_VALIDATED_PATH",
+      "checks": [
+        "missing_path_err",
+        "traversal_err",
+        "missing_file_err",
+        "open_avi_decode",
+        "reopen_same_source"
+      ],
+      "error_sample": "ERROR: InvalidInput: No headless implementation: explicit workspace-relative directory and single AVI required"
+    },
+    "clip.reload": {
+      "status": "PASS",
+      "classification": "PURE_RUST_HEADLESS_VALIDATED_PATH",
+      "checks": [
+        "no_loaded_clip_err",
+        "corrupt_reload_atomic_err",
+        "reload_updated_bytes_preserves_tracks",
+        "undo_redo"
+      ],
+      "error_sample": "ERROR: InvalidInput: No headless implementation: actual loaded native clip source required"
+    },
+    "clip.track_settings_to_track": {
+      "status": "PASS",
+      "classification": "PURE_RUST_HEADLESS",
+      "checks": [
+        "no_context_err",
+        "missing_active_err",
+        "copy_settings_and_window",
+        "idempotent_noop",
+        "undo_redo"
+      ],
+      "error_sample": "ERROR: InvalidInput: No headless implementation: clip.track_settings_to_track without active tracking context"
+    },
+    "grease_pencil.duplicate_move": {
+      "status": "PASS",
+      "classification": "PURE_RUST_HEADLESS",
+      "checks": [
+        "no_context_err",
+        "duplicate_translate_attrs",
+        "selection_updated",
+        "undo_redo"
+      ],
+      "error_sample": "ERROR: InvalidInput: No headless implementation: explicit GP drawing frame/context required"
+    },
+    "node.closure_input_item_move": {
+      "status": "PASS",
+      "classification": "PURE_RUST_HEADLESS",
+      "checks": [
+        "missing_context_err",
+        "oob_err",
+        "mixed_args_err",
+        "noop",
+        "from_index_to_index_move",
+        "undo_redo",
+        "direction_down"
+      ],
+      "error_sample": "ERROR: InvalidInput: No headless implementation: explicit socket editor graph context required"
+    },
+    "node.closure_output_item_move": {
+      "status": "PASS",
+      "classification": "PURE_RUST_HEADLESS",
+      "checks": [
+        "missing_context_err",
+        "oob_err",
+        "mixed_args_err",
+        "noop",
+        "from_index_to_index_move",
+        "undo_redo",
+        "direction_down"
+      ],
+      "error_sample": "ERROR: InvalidInput: No headless implementation: explicit socket editor graph context required"
+    },
+    "node.closure_to_list_item_move": {
+      "status": "PASS",
+      "classification": "PURE_RUST_HEADLESS",
+      "checks": [
+        "missing_context_err",
+        "oob_err",
+        "mixed_args_err",
+        "noop",
+        "from_index_to_index_move",
+        "undo_redo",
+        "direction_down"
+      ],
+      "error_sample": "ERROR: InvalidInput: No headless implementation: explicit socket editor graph context required"
+    },
+    "node.evaluate_closure_input_item_move": {
+      "status": "PASS",
+      "classification": "PURE_RUST_HEADLESS",
+      "checks": [
+        "missing_context_err",
+        "oob_err",
+        "mixed_args_err",
+        "noop",
+        "from_index_to_index_move",
+        "undo_redo",
+        "direction_down"
+      ],
+      "error_sample": "ERROR: InvalidInput: No headless implementation: explicit socket editor graph context required"
+    },
+    "node.evaluate_closure_output_item_move": {
+      "status": "PASS",
+      "classification": "PURE_RUST_HEADLESS",
+      "checks": [
+        "missing_context_err",
+        "oob_err",
+        "mixed_args_err",
+        "noop",
+        "from_index_to_index_move",
+        "undo_redo",
+        "direction_down"
+      ],
+      "error_sample": "ERROR: InvalidInput: No headless implementation: explicit socket editor graph context required"
+    },
+    "node.field_to_grid_item_move": {
+      "status": "PASS",
+      "classification": "PURE_RUST_HEADLESS",
+      "checks": [
+        "missing_context_err",
+        "oob_err",
+        "mixed_args_err",
+        "noop",
+        "from_index_to_index_move",
+        "undo_redo",
+        "direction_down"
+      ],
+      "error_sample": "ERROR: InvalidInput: No headless implementation: explicit socket editor graph context required"
+    },
+    "node.field_to_list_item_move": {
+      "status": "PASS",
+      "classification": "PURE_RUST_HEADLESS",
+      "checks": [
+        "missing_context_err",
+        "oob_err",
+        "mixed_args_err",
+        "noop",
+        "from_index_to_index_move",
+        "undo_redo",
+        "direction_down"
+      ],
+      "error_sample": "ERROR: InvalidInput: No headless implementation: explicit socket editor graph context required"
+    },
+    "node.foreach_geometry_element_zone_generation_item_move": {
+      "status": "PASS",
+      "classification": "PURE_RUST_HEADLESS",
+      "checks": [
+        "missing_context_err",
+        "oob_err",
+        "mixed_args_err",
+        "noop",
+        "from_index_to_index_move",
+        "undo_redo",
+        "direction_down"
+      ],
+      "error_sample": "ERROR: InvalidInput: No headless implementation: explicit socket editor graph context required"
+    },
+    "node.foreach_geometry_element_zone_input_item_move": {
+      "status": "PASS",
+      "classification": "PURE_RUST_HEADLESS",
+      "checks": [
+        "missing_context_err",
+        "oob_err",
+        "mixed_args_err",
+        "noop",
+        "from_index_to_index_move",
+        "undo_redo",
+        "direction_down"
+      ],
+      "error_sample": "ERROR: InvalidInput: No headless implementation: explicit socket editor graph context required"
+    },
+    "node.foreach_geometry_element_zone_main_item_move": {
+      "status": "PASS",
+      "classification": "PURE_RUST_HEADLESS",
+      "checks": [
+        "missing_context_err",
+        "oob_err",
+        "mixed_args_err",
+        "noop",
+        "from_index_to_index_move",
+        "undo_redo",
+        "direction_down"
+      ],
+      "error_sample": "ERROR: InvalidInput: No headless implementation: explicit socket editor graph context required"
+    },
+    "node.sample_attribute_items_item_move": {
+      "status": "PASS",
+      "classification": "PURE_RUST_HEADLESS",
+      "checks": [
+        "missing_context_err",
+        "oob_err",
+        "mixed_args_err",
+        "noop",
+        "from_index_to_index_move",
+        "undo_redo",
+        "direction_down"
+      ],
+      "error_sample": "ERROR: InvalidInput: No headless implementation: explicit socket editor graph context required"
+    },
+    "sequencer.deinterlace_selected_movies": {
+      "status": "PASS",
+      "classification": "PURE_RUST_HEADLESS_VALIDATED_PATH",
+      "checks": [
+        "empty_timeline_err",
+        "deinterlace_pixel_mutation",
+        "idempotent_noop",
+        "undo_redo"
+      ],
+      "error_sample": "ERROR: InvalidInput: No headless implementation: deinterlace without explicit VSE timeline"
+    },
+    "sequencer.duplicate_move": {
+      "status": "PASS",
+      "classification": "PURE_RUST_HEADLESS",
+      "checks": [
+        "no_slide_err",
+        "overlap_err",
+        "duplicate_offset",
+        "undo_redo"
+      ],
+      "error_sample": "ERROR: InvalidInput: No headless implementation: sequencer.duplicate_move without explicit TRANSFORM_OT_seq_slide.value"
+    },
+    "sequencer.duplicate_move_linked": {
+      "status": "PASS",
+      "classification": "PURE_RUST_HEADLESS",
+      "checks": [
+        "no_slide_err",
+        "linked_flag_conflict_err",
+        "duplicate_linked_offset",
+        "undo"
+      ],
+      "error_sample": "ERROR: InvalidInput: No headless implementation: sequencer.duplicate_move_linked without explicit TRANSFORM_OT_seq_slide.value"
+    },
+    "sequencer.select_handles": {
+      "status": "PASS",
+      "classification": "PURE_RUST_HEADLESS",
+      "checks": [
+        "empty_timeline_err",
+        "invalid_side_err",
+        "left_handles_selected",
+        "undo_redo"
+      ],
+      "error_sample": "ERROR: InvalidInput: No headless implementation: sequencer.select_handles without timeline context"
+    },
+    "wm.drop_import_file": {
+      "status": "PASS",
+      "classification": "PURE_RUST_HEADLESS_VALIDATED_PATH",
+      "checks": [
+        "no_path_err",
+        "escape_err",
+        "atomic_batch_rollback",
+        "stl_import_weld",
+        "undo_redo"
+      ],
+      "error_sample": "ERROR: InvalidInput: No headless implementation: wm.drop_import_file without explicit workspace directory/files"
+    }
+  },
+  "blender_free_headless_autonomy": {
+    "status": "PASS",
+    "no_blender_or_adapter": true,
+    "boot_initialize": true,
+    "tools_listed": 50,
+    "modeled_object": "Cube",
+    "animated_frame6_x": 2.0,
+    "render_backend": "rust_native",
+    "render_cube_visibility": 0.3697916666666667,
+    "opt_in_bridge_refusal_inspect": "ERROR: BridgeError: Adapter script missing: REPO_ROOT\\tests\\aether_w288_dtdq5rxj\\autonomy\\__nonexistent_aether_bridge__.py",
+    "opt_in_bridge_refusal_compare": "ERROR: BridgeError: Adapter script missing: REPO_ROOT\\tests\\aether_w288_dtdq5rxj\\autonomy\\__nonexistent_aether_bridge__.py"
+  },
+  "security_refusals": {
+    "status": "PASS",
+    "blocked_count": 8,
+    "note": "ops_wave147 allows declarative bpy.ops.<mod>.<op>(...) via pure-Rust aether_python::parse_safe_bpy_script sandbox; arbitrary Python, OS/eval/exec, nested script/console/text.run_script, and workspace escapes are rejected.",
+    "cases": [
+      {
+        "op": "console.execute",
+        "params": {
+          "text": "import os\nos.system('whoami')"
+        },
+        "rejected": true,
+        "error": "ERROR: ParseError: Line 1: only safe 'bpy.ops.<mod>.<op>(...)' calls are allowed (got 'import os')"
+      },
+      {
+        "op": "console.execute",
+        "params": {
+          "text": "bpy.ops.script.python_file_run(filepath='evil.py')"
+        },
+        "rejected": true,
+        "error": "ERROR: ParseError: Line 1: invalid operator id 'script.python_file_run'"
+      },
+      {
+        "op": "console.execute",
+        "params": {
+          "text": "bpy.ops.console.execute(text='x')"
+        },
+        "rejected": true,
+        "error": "ERROR: ParseError: Line 1: invalid operator id 'console.execute'"
+      },
+      {
+        "op": "text.run_script",
+        "params": {
+          "text": "eval('1+1')"
+        },
+        "rejected": true,
+        "error": "ERROR: ParseError: Line 1: only safe 'bpy.ops.<mod>.<op>(...)' calls are allowed (got 'eval('1+1')')"
+      },
+      {
+        "op": "text.run_script",
+        "params": {
+          "text": "exec('x=1')"
+        },
+        "rejected": true,
+        "error": "ERROR: ParseError: Line 1: only safe 'bpy.ops.<mod>.<op>(...)' calls are allowed (got 'exec('x=1')')"
+      },
+      {
+        "op": "text.run_script",
+        "params": {
+          "text": "bpy.ops.text.run_script(text='x')"
+        },
+        "rejected": true,
+        "error": "ERROR: ParseError: Line 1: invalid operator id 'text.run_script'"
+      },
+      {
+        "op": "script.python_file_run",
+        "params": {},
+        "rejected": true,
+        "error": "ERROR: InvalidInput: requires 'filepath'"
+      },
+      {
+        "op": "script.python_file_run",
+        "params": {
+          "filepath": "../../../Windows/win.ini"
+        },
+        "rejected": true,
+        "error": "ERROR: InvalidInput: Cannot resolve script path: Le chemin d\u2019acc\u00e8s sp\u00e9cifi\u00e9 est introuvable. (os error 3)"
+      }
+    ]
+  },
+  "wave84_missing_60_audit": {
+    "status": "PASS",
+    "total_missing": 60,
+    "missing_by_module": {
+      "asset": 6,
+      "buttons": 3,
+      "extensions": 9,
+      "file": 4,
+      "gizmogroup": 2,
+      "info": 1,
+      "paintcurve": 2,
+      "preferences": 7,
+      "screen": 6,
+      "text": 2,
+      "ui": 15,
+      "view2d": 3
+    },
+    "unexpected_modules": [],
+    "core_3d_modeling_anim_render_ops": [],
+    "missing_ids": [
+      "asset.asset_download",
+      "asset.assets_download",
+      "asset.browse_containing_blend_file",
+      "asset.bundle_install",
+      "asset.open_containing_blend_file",
+      "asset.screenshot_preview",
+      "buttons.context_menu",
+      "buttons.directory_browse",
+      "buttons.file_browse",
+      "extensions.package_install",
+      "extensions.package_install_files",
+      "extensions.package_install_marked",
+      "extensions.package_uninstall_system",
+      "extensions.package_upgrade_all",
+      "extensions.repo_enable_from_drop",
+      "extensions.repo_sync",
+      "extensions.repo_sync_all",
+      "extensions.userpref_allow_online_popup",
+      "file.external_operation",
+      "file.filepath_drop",
+      "file.mouse_execute",
+      "file.select_box",
+      "gizmogroup.gizmo_select",
+      "gizmogroup.gizmo_tweak",
+      "info.select_box",
+      "paintcurve.draw",
+      "paintcurve.slide",
+      "preferences.addon_install",
+      "preferences.app_template_install",
+      "preferences.associate_blend",
+      "preferences.extension_url_drop",
+      "preferences.studiolight_install",
+      "preferences.theme_install",
+      "preferences.unassociate_blend",
+      "screen.actionzone",
+      "screen.edge_merge",
+      "screen.region_blend",
+      "screen.region_context_menu",
+      "screen.screenshot",
+      "screen.screenshot_area",
+      "text.jump_to_file_at_point",
+      "text.scroll_bar",
+      "ui.button_execute",
+      "ui.drop_color",
+      "ui.drop_material",
+      "ui.drop_name",
+      "ui.editsource",
+      "ui.eyedropper_bone",
+      "ui.eyedropper_color",
+      "ui.eyedropper_colorramp",
+      "ui.eyedropper_colorramp_point",
+      "ui.eyedropper_depth",
+      "ui.eyedropper_driver",
+      "ui.eyedropper_grease_pencil_color",
+      "ui.eyedropper_id",
+      "ui.jump_to_target_button",
+      "ui.view_drop",
+      "view2d.edge_pan",
+      "view2d.ndof",
+      "view2d.scroller_activate"
+    ]
+  },
+  "bridge_callers_in_crates": [
+    {
+      "file": "crates/aether_cli/examples/wave129.rs",
+      "line": 4,
+      "text": "use aether_mcp::{bridge::run_bridge_command, AetherEngine};"
+    },
+    {
+      "file": "crates/aether_cli/examples/wave129.rs",
+      "line": 156,
+      "text": "let before = run_bridge_command("
+    },
+    {
+      "file": "crates/aether_cli/examples/wave129.rs",
+      "line": 162,
+      "text": "let after = run_bridge_command(&e.bridge, Some(&blend), \"inspect_scene\", &json!({}))?;"
+    },
+    {
+      "file": "crates/aether_mcp/examples/w288_mcp_driver.rs",
+      "line": 9,
+      "text": "//! or `blender_adapter/aether_bridge.py`."
+    },
+    {
+      "file": "crates/aether_mcp/src/bridge.rs",
+      "line": 1,
+      "text": "//! Temporary subprocess bridge to Blender 5.2.2 LTS executable via `blender_adapter/aether_bridge.py`."
+    },
+    {
+      "file": "crates/aether_mcp/src/bridge.rs",
+      "line": 13,
+      "text": "pub struct BlenderBridgeConfig {"
+    },
+    {
+      "file": "crates/aether_mcp/src/bridge.rs",
+      "line": 18,
+      "text": "impl BlenderBridgeConfig {"
+    },
+    {
+      "file": "crates/aether_mcp/src/bridge.rs",
+      "line": 28,
+      "text": "let adapter_script = repo_root.join(\"blender_adapter\").join(\"aether_bridge.py\");"
+    },
+    {
+      "file": "crates/aether_mcp/src/bridge.rs",
+      "line": 82,
+      "text": "pub fn run_bridge_command("
+    },
+    {
+      "file": "crates/aether_mcp/src/bridge.rs",
+      "line": 83,
+      "text": "cfg: &BlenderBridgeConfig,"
+    },
+    {
+      "file": "crates/aether_mcp/src/lib.rs",
+      "line": 126,
+      "text": "pub bridge: bridge::BlenderBridgeConfig,"
+    },
+    {
+      "file": "crates/aether_mcp/src/lib.rs",
+      "line": 158,
+      "text": "let bridge = bridge::BlenderBridgeConfig::discover(&root);"
+    },
+    {
+      "file": "crates/aether_mcp/src/lib.rs",
+      "line": 3403,
+      "text": "let snap = bridge::run_bridge_command(&self.bridge, Some(&path), \"inspect_scene\", &json!({}))?;"
+    },
+    {
+      "file": "crates/aether_mcp/src/lib.rs",
+      "line": 3427,
+      "text": "let snap = bridge::run_bridge_command("
+    },
+    {
+      "file": "crates/aether_mcp/tests/w288_blender_free_and_security.rs",
+      "line": 7,
+      "text": "//!    without Blender or `blender_adapter/aether_bridge.py`."
+    },
+    {
+      "file": "crates/aether_mcp/tests/w288_blender_free_and_security.rs",
+      "line": 329,
+      "text": "e.bridge.adapter_script = tmp.0.join(\"no_such_aether_bridge.py\");"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "isolated_rustc": true,
+  "scope": "all coordinates, all triangle normals on parented indexed relief meshes; no GPU or animated deformers",
+  "limits": {
+    "position": 0.0,
+    "normal_component": 1e-06
+  },
+  "tolerance_basis": "Dyadic scale/translation/positions are exactly representable. Direction normalization uses Blender float32 vs Rust float64; fixed budget of about eight float32 epsilons at unit magnitude.",
+  "rows": [
+    {
+      "frames": 2,
+      "full_world_mesh_ns": [
+        2502200,
+        2657200
+      ],
+      "includes_file_io_in_timings": false,
+      "objects": 10,
+      "precision": "f64 little endian XYZ",
+      "triangles": 17820,
+      "vertices": 10000,
+      "reference": {
+        "version": "5.2.2 LTS",
+        "commit": "d13f752e3b9c",
+        "objects": 10,
+        "frames": 2,
+        "faces_per_object": 1782,
+        "vertices_per_object": 1000
+      },
+      "peak_working_set_sampled_bytes": 9199616,
+      "max_position_component_error": 0.0,
+      "max_face_normal_component_error": 6.018428766463302e-08,
+      "compared_vertices": 20000,
+      "compared_face_normals": 35640,
+      "status": "PASS"
+    },
+    {
+      "frames": 2,
+      "full_world_mesh_ns": [
+        25552000,
+        23380300
+      ],
+      "includes_file_io_in_timings": false,
+      "objects": 10,
+      "precision": "f64 little endian XYZ",
+      "triangles": 196020,
+      "vertices": 100000,
+      "reference": {
+        "version": "5.2.2 LTS",
+        "commit": "d13f752e3b9c",
+        "objects": 10,
+        "frames": 2,
+        "faces_per_object": 19602,
+        "vertices_per_object": 10000
+      },
+      "peak_working_set_sampled_bytes": 33808384,
+      "max_position_component_error": 0.0,
+      "max_face_normal_component_error": 6.018428766463302e-08,
+      "compared_vertices": 200000,
+      "compared_face_normals": 392040,
+      "status": "PASS"
+    },
+    {
+      "frames": 2,
+      "full_world_mesh_ns": [
+        222307500,
+        226028000
+      ],
+      "includes_file_io_in_timings": false,
+      "objects": 10,
+      "precision": "f64 little endian XYZ",
+      "triangles": 1978020,
+      "vertices": 1000000,
+      "reference": {
+        "version": "5.2.2 LTS",
+        "commit": "d13f752e3b9c",
+        "objects": 10,
+        "frames": 2,
+        "faces_per_object": 197802,
+        "vertices_per_object": 100000
+      },
+      "peak_working_set_sampled_bytes": 280141824,
+      "max_position_component_error": 0.0,
+      "max_face_normal_component_error": 6.018428766463302e-08,
+      "compared_vertices": 2000000,
+      "compared_face_normals": 3956040,
+      "status": "PASS"
+    }
+  ]
+}

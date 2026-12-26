@@ -14,9 +14,6 @@
 <select id="aether-mode" aria-label="Mode de rendu">
 <option value="0">Shaded PBR</option><option value="1">Normals</option><option value="2">Depth</option><option value="3">Object ID</option><option value="4">Wireframe</option><option value="5">Face ID</option><option value="6">World Pos</option><option value="7">EEVEE SSGI+SSR</option>
 </select>
-<button id="aether-add" type="button">+ Cube</button>
-<button id="aether-mx" type="button">X+0.5</button>
-<button id="aether-undo" type="button">Undo</button>
 </nav></header>
 <canvas width="768" height="432" tabindex="0" aria-label="Vue 3D Vulkan interactive. Flèches pour tourner, Maj+glisser pour déplacer, clic pour sélectionner."></canvas>
 <footer><span>Glisser: orbite · Maj+glisser: pan · Molette: zoom · Clic: pick</span><output>Chargement…</output></footer>
@@ -62,7 +59,7 @@ canvas.onpointerup=async e=>{
   const y=Math.floor((e.clientY-r.top)*canvas.height/r.height);
   try{
     const res=await fetch('/api/pick_face/'+[x,y,a,b,z,px,py,persp].join('/'),{cache:'no-store'});
-    if(res.ok){const d=await res.json();picked=d.object_name?('Objet: '+d.object_name+' · Face #'+d.face_index):'Fond';draw();}
+    if(res.ok){const d=await res.json();window.dispatchEvent(new CustomEvent('aether-pick',{detail:d.object_name}));picked=d.object_name?('Objet: '+d.object_name+' · Face #'+d.face_index):'Fond';draw();}
   }catch(_){}
 };
 canvas.addEventListener('wheel',e=>{e.preventDefault();move(0,0,Math.exp(-e.deltaY*.001))},{passive:false});
@@ -75,9 +72,7 @@ for(const btn of view.querySelectorAll('button[data-camera]'))btn.onclick=()=>{
 };
 projBtn.onclick=()=>{persp=persp?0:1;projBtn.textContent=persp?'Persp':'Ortho';draw();};
 modeSel.onchange=()=>{mode=Number(modeSel.value);draw();};
-view.querySelector('#aether-add').onclick=async()=>{await fetch('/api/create/Cube/1.0',{cache:'no-store'});draw();};
-view.querySelector('#aether-mx').onclick=async()=>{await fetch('/api/move/0/0.5/0/0',{cache:'no-store'});draw();};
-view.querySelector('#aether-undo').onclick=async()=>{await fetch('/api/undo',{cache:'no-store'});draw();};
+window.addEventListener('aether-edit',draw);
 draw();
 })();
 </script>

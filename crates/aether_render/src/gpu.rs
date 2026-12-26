@@ -18,10 +18,12 @@ fn main(@builtin(global_invocation_id) id: vec3<u32>) {
 "#;
 
 pub mod compositor;
+pub mod cryptomatte;
 pub mod denoise;
 pub mod env_ibl;
 pub mod irradiance_volume;
 pub mod pathtrace;
+pub mod sparse_points;
 pub mod sparse_vdb;
 pub mod ssgi;
 pub mod ssr;
@@ -51,6 +53,13 @@ fn vulkan_device() -> Result<(wgpu::Device, wgpu::Queue, String), String> {
     let context = (device, queue, format!("{} ({:?})", info.name, info.device_type));
     *shared = Some(context.clone());
     Ok(context)
+}
+
+/// Serialize concurrent submissions/readbacks on the shared `vulkan_device()` queue so AMDVLK
+/// Windows cannot race staging writes, buffer clears, or map/unmap calls across threads.
+pub(crate) fn vulkan_submit_lock() -> std::sync::MutexGuard<'static, ()> {
+    static LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    LOCK.lock().unwrap_or_else(|e| e.into_inner())
 }
 
 pub(crate) fn cached_compute_pipeline(

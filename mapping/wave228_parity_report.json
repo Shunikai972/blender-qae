@@ -1,0 +1,89 @@
+{
+  "wave": 228,
+  "blender_version": "5.2.2 LTS",
+  "passed": 5,
+  "total": 5,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "voronoi_frac_f1_norm",
+      "pass": true,
+      "max_error": 2e-06,
+      "tolerance": 0.0005,
+      "aether": [
+        0.34921,
+        0.34921,
+        0.34921
+      ],
+      "blender": [
+        0.349209,
+        0.349209,
+        0.349209
+      ]
+    },
+    {
+      "name": "voronoi_frac_f2_raw",
+      "pass": true,
+      "max_error": 9e-06,
+      "tolerance": 0.0005,
+      "aether": [
+        1.521487,
+        1.521487,
+        1.521487
+      ],
+      "blender": [
+        1.521496,
+        1.521496,
+        1.521496
+      ]
+    },
+    {
+      "name": "voronoi_frac_dte_norm",
+      "pass": true,
+      "max_error": 4e-06,
+      "tolerance": 0.0005,
+      "aether": [
+        0.257349,
+        0.257349,
+        0.257349
+      ],
+      "blender": [
+        0.257354,
+        0.257354,
+        0.257354
+      ]
+    },
+    {
+      "name": "noise_1d_color_dist",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.462734,
+        0.510212,
+        0.582716
+      ],
+      "blender": [
+        0.462734,
+        0.510212,
+        0.582716
+      ]
+    },
+    {
+      "name": "noise_2d_color_dist",
+      "pass": true,
+      "max_error": 9e-06,
+      "tolerance": 0.0005,
+      "aether": [
+        0.407995,
+        0.526706,
+        0.459303
+      ],
+      "blender": [
+        0.408002,
+        0.526705,
+        0.459312
+      ]
+    }
+  ]
+}

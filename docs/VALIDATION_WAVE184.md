@@ -2,7 +2,7 @@
 
 ## Résumé
 
-- Implémentation d'un pool VRAM persistant `EeveeScratch` dans `VulkanViewport` ([viewport.rs](file:///<AETHER_ROOT>/crates/aether_render/src/gpu/viewport.rs)) et de la méthode `render_with_eevee_stack_live(...)`.
+- Implémentation d'un pool VRAM persistant `EeveeScratch` dans `VulkanViewport` ([viewport.rs](../crates/aether_render/src/gpu/viewport.rs)) et de la méthode `render_with_eevee_stack_live(...)`.
 - Toutes les textures MRT `4 × Rgba16Float`, buffers de décompression, sorties intermédiaires `SSGI` / `IrradianceVolume` / `SSR` / `Volumetrics`, l'historique temporel `TemporalHistory` et le buffer `rm_buf` (mis en cache via `rm_key`) restent résidents en VRAM entre les frames.
 - Un shader de compression `PACK_RGBA8_WGSL` emballe le résultat final en `RGBA8` sur le GPU pour ne rapatrier que `1,3 MB` (`768 × 432 × 4`) via PCIe par frame au lieu de deux plans `Vec<[f32; 4]>` (`10,6 MB`).
 - Le même `CommandEncoder` exécute la shadow map, la passe MRT G-buffer, le dépaquetage `f16 → f32`, toute la chaîne compute EEVEE Next, la copie d'historique VRAM→VRAM et le packing `RGBA8` en un seul `submit` + `poll(Wait)`.

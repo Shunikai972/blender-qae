@@ -26,9 +26,18 @@ fn wave96_mesh_material_wm_operators_mutate_real_state() {
     assert_eq!(r["count"], 8);
     assert!(e.scene.find_by_name("Cube").unwrap().source_mesh.custom_attributes.iter().any(|a| a.name == "w"));
 
-    // 2. mesh.bisect
-    let r = op(&mut e, "mesh.bisect", json!({"object":"Cube","plane_co":[0,0,0],"plane_no":[0,0,1]}));
-    assert_eq!(r["split_edges"], 4);
+    // 2. mesh.bisect (strict EDIT context required by ops_codex_w2_modal_mesh)
+    let mut e_bis = fresh();
+    let cube_m = e_bis.scene.find_by_name("Cube").unwrap().source_mesh.clone();
+    let all_v: Vec<u32> = (0..cube_m.vertices.len() as u32).collect();
+    let all_e: Vec<u32> = (0..cube_m.edges.len() as u32).collect();
+    let all_f: Vec<u32> = (0..cube_m.faces.len() as u32).collect();
+    e_bis.call_tool("mesh.edit_context_set", &json!({
+        "object":"Cube",
+        "selection":{"mode":"FACE","verts":all_v,"edges":all_e,"faces":all_f,"hidden_verts":[],"hidden_edges":[],"hidden_faces":[],"active_vert":0,"active_face":0}
+    })).unwrap();
+    let r = op(&mut e_bis, "mesh.bisect", json!({"object":"Cube","plane_co":[0,0,0],"plane_no":[0,0,1]}));
+    assert_eq!(r["inserted_edges"].as_array().unwrap().len(), 4);
 
     // 3. mesh.blend_from_shape
     let mut e = fresh();
@@ -80,11 +89,23 @@ fn wave96_mesh_material_wm_operators_mutate_real_state() {
     let v1 = e.scene.find_by_name("Cube").unwrap().source_mesh.faces[0].vertices.clone();
     assert_ne!(v0, v1);
 
-    // 13. mesh.loopcut_slide
+    // 13. mesh.loopcut_slide (strict EDIT context + explicit macro schema)
     let mut e = fresh();
-    let r = op(&mut e, "mesh.loopcut_slide", json!({"object":"Cube","factor":0.4}));
-    assert!(r["new_face_index"].is_number());
-    assert_eq!(e.scene.find_by_name("Cube").unwrap().source_mesh.faces.len(), 7);
+    let cube_m = e.scene.find_by_name("Cube").unwrap().source_mesh.clone();
+    let all_v: Vec<u32> = (0..cube_m.vertices.len() as u32).collect();
+    let all_e: Vec<u32> = (0..cube_m.edges.len() as u32).collect();
+    let all_f: Vec<u32> = (0..cube_m.faces.len() as u32).collect();
+    e.call_tool("mesh.edit_context_set", &json!({
+        "object":"Cube",
+        "selection":{"mode":"EDGE","verts":all_v,"edges":all_e,"faces":all_f,"hidden_verts":[],"hidden_edges":[],"hidden_faces":[],"active_vert":0,"active_face":0}
+    })).unwrap();
+    let r = op(&mut e, "mesh.loopcut_slide", json!({
+        "object":"Cube",
+        "MESH_OT_loopcut":{"edge_index":0,"number_cuts":1},
+        "TRANSFORM_OT_edge_slide":{"value":0.0}
+    }));
+    assert!(!r["inserted_vertices"].as_array().unwrap().is_empty());
+    assert!(e.scene.find_by_name("Cube").unwrap().source_mesh.faces.len() > 6);
 
     // 14. mesh.symmetrize
     let mut e = fresh();

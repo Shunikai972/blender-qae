@@ -3,7 +3,7 @@ Not a persistent constraint binding nor an all-space solver."""
 from pathlib import Path
 import tempfile,json,subprocess,sys,hashlib,math,os
 ROOT=Path(__file__).resolve().parents[2];BLENDER=Path(r"C:\Program Files\Blender Foundation\Blender 5.2\blender.exe")
-REV="d13f752e3b9c";BIN=ROOT/"target/codex_w2_operators/debug/examples/codex_w2_operators.exe";REPORT=ROOT/"mapping/codex_w2_copy_limits_mcp_parity_report.json"
+REV="d13f752e3b9c";BIN=ROOT/"target/codex_w2_operators/debug/examples/codex_w2_operators.exe";REPORT=ROOT/"mapping/codex_w2_r11_copy_limits_mcp_parity_report.json"
 def fixture():
     a=dict(location=[.2,-.4,.7],rotation_euler=[.3,-.48,.21],scale=[1.1,.82,1.3])
     b=dict(location=[1.3,1.1,-.6],rotation_euler=[-.2,.37,1.2],scale=[.7,1.3,1.7])
@@ -38,6 +38,7 @@ def fixture():
     return rows
 def probe(job,out):
     import bpy
+    bpy.context.scene.cycles.use_adaptive_sampling=False
     assert tuple(bpy.app.version)==(5,2,2) and bpy.app.build_hash.decode().startswith(REV)
     rows=[]
     for f in json.loads(Path(job).read_text("utf8")):
@@ -86,16 +87,27 @@ def main():
     fs=fixture()
     with tempfile.TemporaryDirectory(prefix="w2_limits_mcp_",dir=ROOT/"tests") as d:
         d=Path(d);job=d/"job.json";out=d/"out.json";job.write_text(json.dumps(fs),encoding="utf8")
-        subprocess.run([str(BLENDER),"--background","--factory-startup","--threads","1","--python-exit-code","37","--python",str(Path(__file__).resolve()),"--","probe",str(job),str(out)],check=True,cwd=ROOT,env={**os.environ,"TEMP":str(d),"TMP":str(d)})
+        probe_file=Path(d)/"oracle.py";probe_file.write_bytes(Path(__file__).read_bytes())
+        subprocess.run([str(BLENDER),"--background","--factory-startup","--threads","1","--python-exit-code","1","--python",str(probe_file),"--","probe",str(job),str(out)],check=True,cwd=ROOT,env={**os.environ,"TEMP":str(d),"TMP":str(d)})
         ref=json.loads(out.read_text("utf8"))
         if "--reference-only" in sys.argv:
             print("Copy/limit references:",len(ref["cases"]));return 0
-        cmd=[str(BIN)] if "--existing-binary" in sys.argv else ["cargo","run","--quiet","--profile","test","--target-dir","target/codex_w2_operators","-p","aether_mcp","--example","codex_w2_operators"]
+        cmd=[str(BIN)] if "--existing-binary" in sys.argv else ["cargo","run","--locked","--offline","--quiet","--profile","test","--target-dir","target/codex_w2_operators","-p","aether_mcp","--example","codex_w2_operators"]
         run=subprocess.run(cmd,cwd=ROOT,input=json.dumps({"constraint_mcp":fs}),capture_output=True,text=True,check=True)
         native=json.loads(run.stdout)
-        gap_cmd=subprocess.run(cmd,cwd=ROOT,input=json.dumps({"constraint_add_gap":True}),capture_output=True,text=True,check=True)
+        # R9 immutable report preserves the former missing persistent stack.
+        # When canonical COPY_LOCATION support exists, replay the 29 one-shot
+        # cases unchanged, and test remaining unsupported type and legacy
+        # faux aliases, not an expectation that COPY_LOCATION must still fail.
+        persistence="--persistent-copy-location" in sys.argv
+        request={"constraint_add_remaining_gap" if persistence else "constraint_add_gap":True}
+        gap_cmd=subprocess.run(cmd,cwd=ROOT,input=json.dumps(request),capture_output=True,text=True,check=True)
         gap=json.loads(gap_cmd.stdout)
-        gap_pass=gap["unchanged"] is True and all(gap[k]["isError"] is True for k in ("reply","legacy","unknown","absent")) and "persistent" in json.dumps(gap["reply"]).lower() and gap["description"]["status"]=="UNSUPPORTED" and gap["description"]["rust_native_available"] is False
+        gap_pass=gap["unchanged"] is True and all(gap[k]["isError"] is True for k in ("reply","legacy","unknown","absent"))
+        if persistence:
+            gap_pass=gap_pass and "COPY_LOCATION" in json.dumps(gap["reply"]) and "persistent" in json.dumps(gap["reply"]).lower()
+        else:
+            gap_pass=gap_pass and "persistent" in json.dumps(gap["reply"]).lower() and gap["description"]["status"]=="UNSUPPORTED" and gap["description"]["rust_native_available"] is False
     assert len(fs)==len(ref["cases"])==len(native)
     result=[]
     for f,b,r in zip(fs,ref["cases"],native):
@@ -112,8 +124,10 @@ def main():
     failed=sum(c["status"]=="FAILED" for c in result)
     with BIN.open("rb") as f:sha=hashlib.file_digest(f,"sha256").hexdigest()
     REPORT.write_text(json.dumps(dict(blender=ref["blender"],hash=ref["hash"],passed=len(result)-failed,failed=failed,cases=result,native_binary_sha256=sha,
-        persistent_constraint_gap={"status":"CONTEXT_REQUIRED","blender":ref["persistent_add_reference"],"native_rejection":gap,
-            "passed_fail_closed":gap_pass,"limits":"Actual Blender creates persistent constraint, AETHER rejects this operation until canonical stack. This is negative safety/truthfulness proof, NOT operator parity."}),indent=2)+"\n",encoding="utf8")
+        persistent_constraint_gap={"status":"TYPE_SUBSET_REJECTION" if persistence else "CONTEXT_REQUIRED",
+            "historical_blender_copy_location_reference":ref["persistent_add_reference"] if persistence else None,
+            "blender":None if persistence else ref["persistent_add_reference"],"native_rejection":gap,
+            "passed_fail_closed":gap_pass,"limits":("COPY_LOCATION actual lifecycle is proved separately by persistent Scene MCP report. This remaining gap checks actual rejection of unsupported COPY_ROTATION stack and legacy one-shot alias; no comparison against historical COPY_LOCATION add and no false old R9 assertion. See immutable R9 report." if persistence else "Actual Blender creates persistent constraint, AETHER rejects this operation until canonical stack. This is negative safety/truthfulness proof, NOT operator parity.")}),indent=2)+"\n",encoding="utf8")
     print("Copy/limit MCP",len(result)-failed,"passed;",failed,"failed:",[(c["id"],c["max_abs_error"]) for c in result])
     print("Persistent constraint add explicit gap:",gap_pass)
     return int(bool(failed) or not gap_pass)

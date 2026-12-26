@@ -94,6 +94,85 @@ impl Transforms{
         }
         self.world_overrides(id,with_geometry,&properties)
     }
+    /// Evaluate a full multi-layer FBX `AnimationStack` (`Clip`) matching pinned `ufbx.c`
+    /// `ufbxi_combine_anim_layer`: respects layer order, `Weight`, `Mute`, `Solo`, `BlendMode`
+    /// (`0`=Additive, `1`=Override, `2`=OverridePassthrough), `RotationAccumulationMode`
+    /// (`0`=ByLayer quaternion, `1`=ByChannel Euler), and `ScaleAccumulationMode` (`0`=Multiply, `1`=Additive).
+    pub fn world_stack(&self,id:i64,with_geometry:bool,clip:&super::clips::Clip,tick:i64)->Result<Matrix,AetherError>{
+        let any_solo=clip.layers.values().any(|l|l.meta.solo);
+        let pow_abs=|v:f64,e:f64|->f64{
+            if e<=0.{1.}else if e>=1.{v}else{let s=if v<0.{-1.}else{1.};s*(v*s).powf(e)}
+        };
+        let mut properties=BTreeMap::<i64,Properties>::new();
+        let order:Vec<i64>=if clip.layer_order.is_empty(){clip.layers.keys().copied().collect()}else{clip.layer_order.clone()};
+        for (layer_ix,lid) in order.into_iter().enumerate(){
+            let Some(layer)=clip.layers.get(&lid) else{continue};
+            if layer.meta.mute||(any_solo&&!layer.meta.solo){continue;}
+            let w=layer.meta.weight.clamp(0.,1.);
+            let additive=layer.meta.blend_mode==0;
+            let blended=layer.meta.blend_mode==0||layer.meta.blend_mode==2;
+            let compose_rot=layer.meta.rotation_accumulation==0;
+            let compose_scl=layer.meta.scale_accumulation==0;
+            // Collect per-node overrides contributed by this layer.
+            let mut layer_vals=BTreeMap::<i64,([bool;3],[f64;3],[bool;3],[f64;3],[bool;3],[f64;3])>::new();
+            for c in &layer.curves{
+                let Some(n)=self.nodes.get(&c.target_id) else{continue};
+                let entry=layer_vals.entry(c.target_id).or_insert_with(||(
+                    [false;3],if additive&&layer_ix>0{[0.;3]}else{n.data.t},
+                    [false;3],if additive&&layer_ix>0{[0.;3]}else{n.data.r},
+                    [false;3],if additive&&layer_ix>0&&compose_scl{[1.;3]}else if additive&&layer_ix>0{[0.;3]}else{n.data.s},
+                ));
+                let j=match c.component.as_str(){"d|X"=>0,"d|Y"=>1,"d|Z"=>2,_=>return Err(err("Unsupported component"))};
+                let v=c.sample(tick)?;
+                match c.property.as_str(){
+                    "Lcl Translation"=>{entry.0[j]=true;entry.1[j]=v;}
+                    "Lcl Rotation"=>{entry.2[j]=true;entry.3[j]=v;}
+                    "Lcl Scaling"=>{entry.4[j]=true;entry.5[j]=v;}
+                    _=>{}
+                }
+            }
+            for (nid,(ht,vt,hr,vr,hs,vs)) in layer_vals{
+                let n=&self.nodes[&nid];
+                let p=properties.entry(nid).or_insert(n.data);
+                if layer_ix==0{
+                    if ht.iter().any(|&b|b){p.t=vt;}
+                    if hr.iter().any(|&b|b){p.r=vr;}
+                    if hs.iter().any(|&b|b){p.s=vs;}
+                    continue;
+                }
+                if ht.iter().any(|&b|b){
+                    for j in 0..3{
+                        p.t[j]=if additive{p.t[j]+vt[j]*w}else if blended{p.t[j]*(1.-w)+vt[j]*w}else{vt[j]};
+                    }
+                }
+                if hr.iter().any(|&b|b){
+                    if additive&&compose_rot{
+                        let qa=mat3_to_quat(rot(p.r,p.order));
+                        let qb=quat_slerp([1.,0.,0.,0.],mat3_to_quat(rot(vr,p.order)),w);
+                        p.r=quat_to_euler(quat_mul(qa,qb),p.order);
+                    }else if blended&&compose_rot{
+                        let qa=mat3_to_quat(rot(p.r,p.order));
+                        let qb=mat3_to_quat(rot(vr,p.order));
+                        p.r=quat_to_euler(quat_slerp(qa,qb,w),p.order);
+                    }else{
+                        for j in 0..3{
+                            p.r[j]=if additive{p.r[j]+vr[j]*w}else if blended{p.r[j]*(1.-w)+vr[j]*w}else{vr[j]};
+                        }
+                    }
+                }
+                if hs.iter().any(|&b|b){
+                    for j in 0..3{
+                        p.s[j]=if additive&&compose_scl{p.s[j]*pow_abs(vs[j],w)}
+                        else if additive{p.s[j]+vs[j]*w}
+                        else if blended&&compose_scl{pow_abs(p.s[j],1.-w)*pow_abs(vs[j],w)}
+                        else if blended{p.s[j]*(1.-w)+vs[j]*w}
+                        else{vs[j]};
+                    }
+                }
+            }
+        }
+        self.world_overrides(id,with_geometry,&properties)
+    }
     fn world_overrides(&self,id:i64,geometry:bool,override_:&BTreeMap<i64,Properties>)->Result<Matrix,AetherError>{
         let mut list=vec![];let mut seen=BTreeSet::new();let mut cur=Some(id);
         while let Some(i)=cur {
@@ -116,4 +195,44 @@ impl Transforms{
         if geometry{world=mul(world,self.nodes[&id].geometry);}
         Ok(world)
     }
+}
+fn mat3_to_quat(m:Matrix)->[f64;4]{
+    let tr=m[0][0]+m[1][1]+m[2][2];
+    let q=if tr>0.{let s=(tr+1.).sqrt()*2.;[0.25*s,(m[2][1]-m[1][2])/s,(m[0][2]-m[2][0])/s,(m[1][0]-m[0][1])/s]}
+    else if m[0][0]>m[1][1]&&m[0][0]>m[2][2]{let s=(1.+m[0][0]-m[1][1]-m[2][2]).sqrt()*2.;[(m[2][1]-m[1][2])/s,0.25*s,(m[0][1]+m[1][0])/s,(m[0][2]+m[2][0])/s]}
+    else if m[1][1]>m[2][2]{let s=(1.+m[1][1]-m[0][0]-m[2][2]).sqrt()*2.;[(m[0][2]-m[2][0])/s,(m[0][1]+m[1][0])/s,0.25*s,(m[1][2]+m[2][1])/s]}
+    else{let s=(1.+m[2][2]-m[0][0]-m[1][1]).sqrt()*2.;[(m[1][0]-m[0][1])/s,(m[0][2]+m[2][0])/s,(m[1][2]+m[2][1])/s,0.25*s]};
+    let l=(q[0]*q[0]+q[1]*q[1]+q[2]*q[2]+q[3]*q[3]).sqrt().max(1e-12);
+    q.map(|x|x/l)
+}
+fn quat_mul(a:[f64;4],b:[f64;4])->[f64;4]{
+    [a[0]*b[0]-a[1]*b[1]-a[2]*b[2]-a[3]*b[3],
+     a[0]*b[1]+a[1]*b[0]+a[2]*b[3]-a[3]*b[2],
+     a[0]*b[2]-a[1]*b[3]+a[2]*b[0]+a[3]*b[1],
+     a[0]*b[3]+a[1]*b[2]-a[2]*b[1]+a[3]*b[0]]
+}
+fn quat_slerp(a:[f64;4],mut b:[f64;4],t:f64)->[f64;4]{
+    let mut dot=(0..4).map(|i|a[i]*b[i]).sum::<f64>();
+    if dot<0.{dot=-dot;b=b.map(|x|-x);}
+    let (wa,wb)=if dot>0.9995{(1.-t,t)}else{let th=dot.clamp(-1.,1.).acos();let s=th.sin();(((1.-t)*th).sin()/s,(t*th).sin()/s)};
+    let r=std::array::from_fn(|i|wa*a[i]+wb*b[i]);
+    let l=(r[0]*r[0]+r[1]*r[1]+r[2]*r[2]+r[3]*r[3]).sqrt().max(1e-12);
+    r.map(|x|x/l)
+}
+fn quat_to_euler(q:[f64;4],order:i32)->[f64;3]{
+    let [w,x,y,z]=q;
+    let m=[[1.-2.*(y*y+z*z),2.*(x*y-w*z),2.*(x*z+w*y)],
+           [2.*(x*y+w*z),1.-2.*(x*x+z*z),2.*(y*z-w*x)],
+           [2.*(x*z-w*y),2.*(y*z+w*x),1.-2.*(x*x+y*y)]];
+    // Inverse of `mat4_euler_fbx`: 0=XYZ(Rz*Ry*Rx), 1=XZY(Ry*Rz*Rx), 2=YZX(Rx*Rz*Ry),
+    // 3=YXZ(Rz*Rx*Ry), 4=ZXY(Ry*Rx*Rz), 5=ZYX(Rx*Ry*Rz).
+    let (rx,ry,rz)=match order{
+        1=>{let sz=m[1][0].clamp(-1.,1.);let rz=sz.asin();if sz.abs()<1.-1e-12{((-m[1][2]).atan2(m[1][1]),(-m[2][0]).atan2(m[0][0]),rz)}else{(m[2][1].atan2(m[2][2]),0.,rz)}}
+        2=>{let sz=(-m[0][1]).clamp(-1.,1.);let rz=sz.asin();if sz.abs()<1.-1e-12{(m[2][1].atan2(m[1][1]),m[0][2].atan2(m[0][0]),rz)}else{(0.,(-m[2][0]).atan2(m[2][2]),rz)}}
+        3=>{let sx=(-m[1][2]).clamp(-1.,1.);let rx=sx.asin();if sx.abs()<1.-1e-12{(rx,m[0][2].atan2(m[2][2]),m[1][0].atan2(m[1][1]))}else{(rx,(-m[2][0]).atan2(m[0][0]),0.)}}
+        4=>{let sx=m[2][1].clamp(-1.,1.);let rx=sx.asin();if sx.abs()<1.-1e-12{(rx,(-m[2][0]).atan2(m[2][2]),(-m[0][1]).atan2(m[1][1]))}else{(rx,0.,m[1][0].atan2(m[0][0]))}}
+        5=>{let sy=m[0][2].clamp(-1.,1.);let ry=sy.asin();if sy.abs()<1.-1e-12{((-m[1][2]).atan2(m[2][2]),ry,(-m[0][1]).atan2(m[0][0]))}else{(m[2][1].atan2(m[1][1]),ry,0.)}}
+        _=>{let sy=(-m[2][0]).clamp(-1.,1.);let ry=sy.asin();if sy.abs()<1.-1e-12{(m[2][1].atan2(m[2][2]),ry,m[1][0].atan2(m[0][0]))}else{((-m[1][2]).atan2(m[1][1]),ry,0.)}}
+    };
+    [rx.to_degrees(),ry.to_degrees(),rz.to_degrees()]
 }

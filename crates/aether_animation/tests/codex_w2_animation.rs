@@ -34,3 +34,13 @@ fn quaternion_combine_rotates_about_known_axis(){
     let q=evaluate_channel(&[Track{clips:vec![c],mute:false}],"rotation_quaternion",ChannelKind::Quaternion,&[1.,0.,0.,0.],3.).unwrap();
     assert!((q[3]-std::f64::consts::FRAC_PI_8.sin()).abs()<1e-12);
 }
+#[test]
+fn overlapping_blend_in_takes_precedence_like_blender(){
+    let mut a=Action::new("b");
+    a.set_keyframe("location",0,Keyframe::linear(2.,10.));
+    a.set_keyframe("location",0,Keyframe::linear(6.,10.));
+    let clip=Clip{action:&a,scene_start:0.,scene_end:12.,action_start:2.,action_end:6.,repeat:1.,scale:3.,reverse:false,
+        hold:Hold::None,blend:Blend::Replace,influence:1.,blend_in:8.,blend_out:8.};
+    let v=evaluate_channel(&[Track{clips:vec![clip],mute:false}],"location",ChannelKind::Additive,&[0.;3],8.).unwrap()[0];
+    assert!((v-10.).abs()<1e-12);
+}

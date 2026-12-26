@@ -6,6 +6,18 @@
 //!   `SubdivisionSurface`, `JoinGeometry`, `Math`, `CombineXYZ`, `GroupOutput`)
 
 pub mod catalog;
+pub mod field_stats_w270;
+pub mod w272_curves;
+pub mod w272_func;
+pub mod w272_tex;
+pub mod w272_topo;
+pub mod w278_func;
+pub mod w278_tex;
+pub mod w284_geom_core;
+pub mod w285_grids;
+mod sparse_grid_window;
+pub mod w290_levelset;
+mod w278_tex_tables;
 #[path = "codex_w2/domains.rs"]
 mod w2_domains;
 #[path = "codex_w2/graph.rs"]
@@ -320,7 +332,9 @@ impl NodeTree {
                     outputs.insert((nid.clone(),"Mesh".into()),SocketValue::Geometry(m));
                 }
                 NodeKind::MeshUvSphere { radius, segments, rings } => {
-                    outputs.insert((nid.clone(), "Mesh".into()), SocketValue::Geometry(Mesh::create_uv_sphere(&node.label, *radius, *segments, *rings)));
+                    let p=BTreeMap::from([("Radius".into(),CatalogValue::Float(*radius)),("Segments".into(),CatalogValue::Int(i64::from(*segments))),("Rings".into(),CatalogValue::Int(i64::from(*rings)))]);
+                    let m=crate::w2_primitives::legacy_mesh("GeometryNodeMeshUVSphere",&p,&node.label).map_err(AetherError::InvalidInput)?;
+                    outputs.insert((nid.clone(),"Mesh".into()),SocketValue::Geometry(m));
                 }
                 NodeKind::ValueFloat { value } => {
                     outputs.insert((nid.clone(), "Value".into()), SocketValue::Float(*value));
@@ -1059,7 +1073,12 @@ impl NodeTree {
                     outputs.insert((nid.clone(), "Geometry".into()), SocketValue::Geometry(Mesh::new("MeshTetrahedron", verts, faces)));
                 }
                 NodeKind::MeshIcoSphere { radius, subdivisions } => {
-                    let m = Mesh::create_uv_sphere("IcoSphere", *radius, 12 + (*subdivisions).min(3) * 6, 8 + (*subdivisions).min(3) * 4);
+                    let p = BTreeMap::from([
+                        ("Radius".into(), CatalogValue::Float(*radius)),
+                        ("Subdivisions".into(), CatalogValue::Int(i64::from(*subdivisions))),
+                    ]);
+                    let m = crate::w2_primitives::legacy_mesh("GeometryNodeMeshIcoSphere", &p, &node.label)
+                        .map_err(AetherError::InvalidInput)?;
                     outputs.insert((nid.clone(), "Geometry".into()), SocketValue::Geometry(m));
                 }
                 NodeKind::TransformRotateZ { angle_rad } => {

@@ -1,0 +1,138 @@
+{
+  "wave": 204,
+  "blender_version": "5.2.2 LTS",
+  "gpu_bytes": 397632,
+  "passed": 6,
+  "total": 6,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "trilinear_near_vs_a4_cpu",
+      "pass": true,
+      "max_error": 2.3800000000240296e-06,
+      "tolerance": 5e-06
+    },
+    {
+      "name": "trilinear_near_vs_blender_openvdb",
+      "pass": true,
+      "max_error": 2.3800000000240296e-06,
+      "tolerance": 5e-06,
+      "aether": [
+        [
+          2.1562502,
+          1.0
+        ],
+        [
+          2.3749998,
+          0.49999997
+        ],
+        [
+          0.96875,
+          0.5
+        ],
+        [
+          0.75,
+          1.0
+        ],
+        [
+          -0.34375238,
+          0.12499809
+        ],
+        [
+          1.25,
+          1.0
+        ]
+      ],
+      "blender": [
+        [
+          2.15625,
+          1.0
+        ],
+        [
+          2.375,
+          0.5
+        ],
+        [
+          0.96875,
+          0.5
+        ],
+        [
+          0.75,
+          1.0
+        ],
+        [
+          -0.34375,
+          0.125
+        ],
+        [
+          1.25,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "trilinear_far_coord_f32_ulp",
+      "pass": true,
+      "max_error": 0.015715600000000052,
+      "tolerance": 0.0625,
+      "note": "f32 world->index transform ULP at |x|=1e6 is 0.0625; exact i32 index queries stay 0.0 in W199",
+      "aether": [
+        5.4842844,
+        0.74803555
+      ],
+      "blender": [
+        5.5,
+        0.75
+      ]
+    },
+    {
+      "name": "lit_sparse_hg_anisotropy",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0,
+      "hg_ratio": 33.676,
+      "fwd": [
+        1.5275172,
+        1.5090234,
+        1.4878898,
+        0.039100744
+      ],
+      "back": [
+        0.04535896,
+        0.044809822,
+        0.044182256,
+        0.039100744
+      ]
+    },
+    {
+      "name": "lit_sparse_self_shadow_attenuation",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0,
+      "shad": [
+        0.197483,
+        0.22005111,
+        0.24435222,
+        0.039100744
+      ],
+      "noshad": [
+        1.5275172,
+        1.5090234,
+        1.4878898,
+        0.039100744
+      ]
+    },
+    {
+      "name": "lit_sparse_inactive_tile_ignored",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0,
+      "value": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

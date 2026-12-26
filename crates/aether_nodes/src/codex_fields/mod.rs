@@ -275,7 +275,7 @@ impl<'a> Context<'a> {
             },
         }
     }
-    fn adapt(&self, src: Domain, dst: Domain, data: Data) -> Option<Data> {
+    pub(crate) fn adapt(&self, src: Domain, dst: Domain, data: Data) -> Option<Data> {
         if !self.supports(src) || !self.supports(dst) || self.len(src) != data.values.len() {
             return None;
         }

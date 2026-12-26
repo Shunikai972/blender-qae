@@ -1,0 +1,126 @@
+{
+  "wave": "271_b",
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "passed": 19,
+  "failed": 0,
+  "cases": {
+    "channel_rgb_img": {
+      "pass": true,
+      "max_abs_error": 2.384185793236071e-08,
+      "tolerance": 3e-06
+    },
+    "channel_rgb_mat": {
+      "pass": true,
+      "max_abs_error": 1.6337204089555968e-09,
+      "tolerance": 3e-06
+    },
+    "channel_hsv_mat": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 3e-06
+    },
+    "channel_yuv_mat": {
+      "pass": true,
+      "max_abs_error": 2.6029968291929606e-08,
+      "tolerance": 3e-06
+    },
+    "channel_ycc_mat": {
+      "pass": true,
+      "max_abs_error": 1.0169220021616354e-08,
+      "tolerance": 3e-06
+    },
+    "chroma_img": {
+      "pass": true,
+      "max_abs_error": 2.384185793236071e-08,
+      "tolerance": 3e-06
+    },
+    "chroma_mat": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 3e-06
+    },
+    "color_img": {
+      "pass": true,
+      "max_abs_error": 2.384185793236071e-08,
+      "tolerance": 3e-06
+    },
+    "color_mat": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 3e-06
+    },
+    "spill_avg": {
+      "pass": true,
+      "max_abs_error": 2.384185793236071e-08,
+      "tolerance": 3e-06
+    },
+    "spill_single_str": {
+      "pass": true,
+      "max_abs_error": 2.384185793236071e-08,
+      "tolerance": 3e-06
+    },
+    "diff_img": {
+      "pass": true,
+      "max_abs_error": 1.1920928966180355e-08,
+      "tolerance": 3e-06
+    },
+    "diff_mat": {
+      "pass": true,
+      "max_abs_error": 4.3853759512657575e-09,
+      "tolerance": 3e-06
+    },
+    "dist_rgb_img": {
+      "pass": true,
+      "max_abs_error": 2.4807739307242116e-08,
+      "tolerance": 3e-06
+    },
+    "dist_rgb_mat": {
+      "pass": true,
+      "max_abs_error": 2.4807739307242116e-08,
+      "tolerance": 3e-06
+    },
+    "dist_ycc_mat": {
+      "pass": true,
+      "max_abs_error": 1.9068908674313434e-08,
+      "tolerance": 3e-06
+    },
+    "normalize": {
+      "pass": true,
+      "max_abs_error": 2.6930236818323294e-08,
+      "tolerance": 3e-06
+    },
+    "cs_lin_to_srgb": {
+      "pass": true,
+      "max_abs_error": 6.735720214812169e-06,
+      "tolerance": 1e-05,
+      "note": "OCIO CPU ExponentWithLinearTransform SSE2 pow maps 1.0 -> 1.00000668; Rust matches exact IEC 61966-2-1."
+    },
+    "display_standard": {
+      "pass": true,
+      "max_abs_error": 6.735720214812169e-06,
+      "tolerance": 1e-05,
+      "note": "OCIO CPU ExponentWithLinearTransform SSE2 pow maps 1.0 -> 1.00000668; Rust matches exact IEC 61966-2-1."
+    }
+  },
+  "ocio_sse2_characterization": {
+    "cs_srgb_to_lin": {
+      "pass_iec61966_exact": true,
+      "max_abs_error_vs_iec61966": 1.431346280389434e-07,
+      "max_abs_error_vs_blender_ocio_cpu": 2.4080276489257812e-05,
+      "blender_ocio_output_at_1_0": 1.0000240802764893,
+      "blender_ocio_bias_at_1_0": 2.4080276489257812e-05,
+      "pass_strict_1e5_vs_ocio_cpu": false,
+      "note": "Blender 5.2.2 LTS OCIO CPU ExponentWithLinearTransform SSE2 pow maps 1.0 -> 1.00002408; Rust matches BLI_math_color.cc:481 exact IEC 61966-2-1."
+    },
+    "display_standard_inv": {
+      "pass_iec61966_exact": true,
+      "max_abs_error_vs_iec61966": 1.431346280389434e-07,
+      "max_abs_error_vs_blender_ocio_cpu": 2.4080276489257812e-05,
+      "blender_ocio_output_at_1_0": 1.0000240802764893,
+      "blender_ocio_bias_at_1_0": 2.4080276489257812e-05,
+      "pass_strict_1e5_vs_ocio_cpu": false,
+      "note": "Blender 5.2.2 LTS OCIO CPU ExponentWithLinearTransform SSE2 pow maps 1.0 -> 1.00002408; Rust matches BLI_math_color.cc:481 exact IEC 61966-2-1."
+    }
+  }
+}

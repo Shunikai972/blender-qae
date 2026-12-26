@@ -1,0 +1,840 @@
+{
+  "generated_at": "2026-12-25T17:51:20.083619+00:00",
+  "blender_version": "5.2.2 LTS",
+  "blender_hash": "d13f752e3b9c",
+  "cases": [
+    {
+      "id": "quantized.local",
+      "type": "Blender differential",
+      "actual": [
+        [
+          -100.0,
+          -0.0,
+          0.0
+        ],
+        [
+          100.0,
+          -0.0,
+          0.0
+        ],
+        [
+          -100.0,
+          -100.0,
+          100.0
+        ],
+        [
+          100.0,
+          -100.0,
+          100.0
+        ]
+      ],
+      "reference": [
+        [
+          -100.0,
+          -0.0,
+          0.0
+        ],
+        [
+          100.0,
+          -0.0,
+          0.0
+        ],
+        [
+          -100.0,
+          -100.0,
+          100.0
+        ],
+        [
+          100.0,
+          -100.0,
+          100.0
+        ]
+      ],
+      "max_abs_error": 0.0,
+      "tolerance": 2e-06,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "quantized.world",
+      "type": "Blender differential",
+      "actual": [
+        [
+          -0.5,
+          -0.7,
+          -0.4
+        ],
+        [
+          1.5,
+          -0.7,
+          -0.4
+        ],
+        [
+          -0.5,
+          -1.7,
+          0.6
+        ],
+        [
+          1.5,
+          -1.7,
+          0.6
+        ]
+      ],
+      "reference": [
+        [
+          -0.5,
+          -0.699999988079071,
+          -0.4000000059604645
+        ],
+        [
+          1.5,
+          -0.699999988079071,
+          -0.4000000059604645
+        ],
+        [
+          -0.5,
+          -1.7000000476837158,
+          0.6000000238418579
+        ],
+        [
+          1.5,
+          -1.7000000476837158,
+          0.6000000238418579
+        ]
+      ],
+      "max_abs_error": 4.768371586472142e-08,
+      "tolerance": 2e-06,
+      "status": "NUMERICAL_MATCH"
+    },
+    {
+      "id": "quantized.matrix",
+      "type": "Blender differential",
+      "actual": [
+        [
+          0.01,
+          0.0,
+          0.0,
+          0.5
+        ],
+        [
+          0.0,
+          0.01,
+          0.0,
+          -0.7
+        ],
+        [
+          0.0,
+          0.0,
+          0.01,
+          -0.4
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "reference": [
+        [
+          0.009999999776482582,
+          0.0,
+          0.0,
+          0.5
+        ],
+        [
+          0.0,
+          0.009999999776482582,
+          0.0,
+          -0.699999988079071
+        ],
+        [
+          0.0,
+          0.0,
+          0.009999999776482582,
+          -0.4000000059604645
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "max_abs_error": 1.1920928910669204e-08,
+      "tolerance": 2e-06,
+      "status": "NUMERICAL_MATCH"
+    },
+    {
+      "id": "quantized.faces",
+      "type": "Blender differential",
+      "actual": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          2,
+          1,
+          3
+        ]
+      ],
+      "reference": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          2,
+          1,
+          3
+        ]
+      ],
+      "max_abs_error": 0,
+      "tolerance": 2e-06,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "quantized.smooth",
+      "type": "Blender differential",
+      "actual": [
+        true,
+        true
+      ],
+      "reference": [
+        true,
+        true
+      ],
+      "max_abs_error": 0.0,
+      "tolerance": 2e-06,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "quantized.loop_normals",
+      "type": "Blender differential",
+      "actual": [
+        [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.8643483519554138,
+          0.5028935670852661
+        ],
+        [
+          -0.5028935670852661,
+          -0.8643483519554138,
+          0.0
+        ],
+        [
+          -0.5028935670852661,
+          -0.8643483519554138,
+          0.0
+        ],
+        [
+          0.0,
+          -0.8643483519554138,
+          0.5028935670852661
+        ],
+        [
+          1.0,
+          -0.0,
+          0.0
+        ]
+      ],
+      "reference": [
+        [
+          -3.0909362180864264e-08,
+          -1.0000001192092896,
+          2.3990869522094727e-05
+        ],
+        [
+          0.0,
+          -0.8643627762794495,
+          0.5028688311576843
+        ],
+        [
+          -0.502932071685791,
+          -0.864326000213623,
+          1.8388032913208008e-05
+        ],
+        [
+          -0.502932071685791,
+          -0.864326000213623,
+          1.8388032913208008e-05
+        ],
+        [
+          0.0,
+          -0.8643627762794495,
+          0.5028688311576843
+        ],
+        [
+          1.0,
+          3.3810207241913304e-05,
+          -3.37483907060232e-05
+        ]
+      ],
+      "max_abs_error": 3.8504600524902344e-05,
+      "tolerance": 0.0001,
+      "status": "NUMERICAL_MATCH"
+    },
+    {
+      "id": "quantized.loop_indices",
+      "type": "Blender differential",
+      "actual": [
+        0,
+        1,
+        2,
+        2,
+        1,
+        3
+      ],
+      "reference": [
+        0,
+        1,
+        2,
+        2,
+        1,
+        3
+      ],
+      "max_abs_error": 0,
+      "tolerance": 2e-06,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "quantized.uvs",
+      "type": "Blender differential",
+      "actual": [
+        [
+          [
+            [
+              -2.0,
+              0.0
+            ],
+            0
+          ],
+          [
+            [
+              3.0,
+              2.0
+            ],
+            1
+          ],
+          [
+            [
+              7.0,
+              -1.0
+            ],
+            2
+          ],
+          [
+            [
+              7.0,
+              -1.0
+            ],
+            2
+          ],
+          [
+            [
+              3.0,
+              2.0
+            ],
+            1
+          ],
+          [
+            [
+              -4.0,
+              3.0
+            ],
+            3
+          ]
+        ],
+        [
+          [
+            [
+              -1.0,
+              0.0
+            ],
+            0
+          ],
+          [
+            [
+              0.5039370059967041,
+              1.503937005996704
+            ],
+            1
+          ],
+          [
+            [
+              0.0,
+              0.0
+            ],
+            2
+          ],
+          [
+            [
+              0.0,
+              0.0
+            ],
+            2
+          ],
+          [
+            [
+              0.5039370059967041,
+              1.503937005996704
+            ],
+            1
+          ],
+          [
+            [
+              -0.787401556968689,
+              0.21259844303131104
+            ],
+            3
+          ]
+        ]
+      ],
+      "reference": [
+        [
+          [
+            [
+              -2.0,
+              0.0
+            ],
+            0
+          ],
+          [
+            [
+              3.0,
+              2.0
+            ],
+            1
+          ],
+          [
+            [
+              7.0,
+              -1.0
+            ],
+            2
+          ],
+          [
+            [
+              7.0,
+              -1.0
+            ],
+            2
+          ],
+          [
+            [
+              3.0,
+              2.0
+            ],
+            1
+          ],
+          [
+            [
+              -4.0,
+              3.0
+            ],
+            3
+          ]
+        ],
+        [
+          [
+            [
+              -1.0,
+              0.0
+            ],
+            0
+          ],
+          [
+            [
+              0.5039370059967041,
+              1.503937005996704
+            ],
+            1
+          ],
+          [
+            [
+              0.0,
+              0.0
+            ],
+            2
+          ],
+          [
+            [
+              0.0,
+              0.0
+            ],
+            2
+          ],
+          [
+            [
+              0.5039370059967041,
+              1.503937005996704
+            ],
+            1
+          ],
+          [
+            [
+              -0.787401556968689,
+              0.21259844303131104
+            ],
+            3
+          ]
+        ]
+      ],
+      "max_abs_error": 0.0,
+      "tolerance": 2e-06,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "quantized.colors",
+      "type": "Blender differential",
+      "actual": [
+        {
+          "colors": [
+            [
+              1.0,
+              0.0,
+              0.2501583695411682,
+              1.0
+            ],
+            [
+              0.2501583695411682,
+              0.5028865933418274,
+              1.0,
+              0.501960813999176
+            ],
+            [
+              0.0,
+              0.1247718408703804,
+              0.06301002949476242,
+              1.0
+            ],
+            [
+              0.0,
+              0.1247718408703804,
+              0.06301002949476242,
+              1.0
+            ],
+            [
+              0.2501583695411682,
+              0.5028865933418274,
+              1.0,
+              0.501960813999176
+            ],
+            [
+              1.0,
+              1.0,
+              0.0,
+              0.250980406999588
+            ]
+          ],
+          "domain": "CORNER",
+          "name": "Color"
+        }
+      ],
+      "reference": [
+        {
+          "name": "Color",
+          "domain": "CORNER",
+          "colors": [
+            [
+              1.0,
+              0.0,
+              0.2501583695411682,
+              1.0
+            ],
+            [
+              0.2501583695411682,
+              0.5028864741325378,
+              1.0,
+              0.501960813999176
+            ],
+            [
+              0.0,
+              0.1247718408703804,
+              0.06301002204418182,
+              1.0
+            ],
+            [
+              0.0,
+              0.1247718408703804,
+              0.06301002204418182,
+              1.0
+            ],
+            [
+              0.2501583695411682,
+              0.5028864741325378,
+              1.0,
+              0.501960813999176
+            ],
+            [
+              1.0,
+              1.0,
+              0.0,
+              0.250980406999588
+            ]
+          ]
+        }
+      ],
+      "max_abs_error": 1.1920928955078125e-07,
+      "tolerance": 2e-06,
+      "status": "NUMERICAL_MATCH"
+    },
+    {
+      "id": "quantized.morphs",
+      "type": "Blender differential",
+      "actual": [
+        [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        [
+          0.0,
+          10.0,
+          10.0
+        ],
+        [
+          10.0,
+          -0.0,
+          0.0
+        ],
+        [
+          -4.0,
+          -2.0,
+          -4.0
+        ]
+      ],
+      "reference": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          10.0,
+          10.0
+        ],
+        [
+          10.0,
+          0.0,
+          0.0
+        ],
+        [
+          -4.0,
+          -2.0,
+          -4.0
+        ]
+      ],
+      "max_abs_error": 0.0,
+      "tolerance": 2e-06,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "quantized.morph_weight",
+      "type": "Blender differential",
+      "actual": 0.30000001192092896,
+      "reference": 0.30000001192092896,
+      "max_abs_error": 0.0,
+      "tolerance": 2e-06,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "source_color_no_lossy_projection",
+      "type": "native authoring guard",
+      "actual": [
+        {
+          "colors": [
+            [
+              1.0,
+              0.0,
+              0.250980406999588,
+              1.0
+            ],
+            [
+              0.250980406999588,
+              0.501960813999176,
+              1.0,
+              0.501960813999176
+            ],
+            [
+              0.0,
+              0.125490203499794,
+              0.062745101749897,
+              1.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0,
+              0.250980406999588
+            ]
+          ],
+          "name": "Color"
+        }
+      ],
+      "reference": [
+        {
+          "name": "Color",
+          "colors": [
+            [
+              1.0,
+              0.0,
+              0.25098039215686274,
+              1.0
+            ],
+            [
+              0.25098039215686274,
+              0.5019607843137255,
+              1.0,
+              0.5019607843137255
+            ],
+            [
+              0.0,
+              0.12549019607843137,
+              0.06274509803921569,
+              1.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0,
+              0.25098039215686274
+            ]
+          ]
+        }
+      ],
+      "max_abs_error": 2.9685450542160652e-08,
+      "tolerance": 3e-08,
+      "status": "NUMERICAL_MATCH"
+    },
+    {
+      "id": "source_tangent_handedness",
+      "type": "native authoring guard",
+      "actual": {
+        "gltf_tangent": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "gltf_tangent_sign": [
+          1.0,
+          -1.0,
+          1.0,
+          -1.0
+        ],
+        "gltf_tangent_valid": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "reference": {
+        "gltf_tangent": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "gltf_tangent_sign": [
+          1.0,
+          -1.0,
+          1.0,
+          -1.0
+        ],
+        "gltf_tangent_valid": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "max_abs_error": 0.0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "negative.no_extension",
+      "type": "native strict rejection",
+      "actual": true,
+      "reference": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "negative.invalid_normal",
+      "type": "native strict rejection",
+      "actual": true,
+      "reference": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "negative.unknown_required",
+      "type": "native strict rejection",
+      "actual": true,
+      "reference": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "id": "negative.missing_used",
+      "type": "native strict rejection",
+      "actual": true,
+      "reference": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0,
+      "status": "EXACT_MATCH"
+    }
+  ],
+  "scope": "Required KHR_mesh_quantization signed integer POSITION/morph/UV, normalized normals/tangents, authored linear COLOR_0; explicit Blender byte-color projection. No material transforms, general KHR, or full glTF skin claim.",
+  "binary_sha256": "39cb03edcc444c24b0fd2ad73d39f003422f4619e05d20d219602a0ce1a6b337",
+  "source_sha256": "150397656d9c5aac9f8ef7497d40c4f3392ae3f38738ba004fb20f435295bd32",
+  "duration_s": 3.780999999959022,
+  "passed": 17,
+  "failed": 0
+}

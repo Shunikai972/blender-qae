@@ -72,19 +72,36 @@ fn subset(m:&Mesh, d:Domain, keep: &[bool], mode:&str, constant:bool)->R<Mesh>{
     Ok(out)
 }
 
+// R10 additive draft, applies to R9 list_field only after proof and GO.
+// Accept optional explicit source domain, adapt actual typed values on the same
+// mesh using the A2 incidence kernel. NONE means no field source -> typed zeros.
 fn list_field(m:&Mesh,d:Domain,p:&P,ty:Value)->R<Option<Vec<Value>>>{
     let Some(V::List{element,values})=p.get("Value")else{return Ok(None);};
     use crate::ListElementKind as K;
     let kind=match ty{Value::Bool(_)=>K::Bool,Value::Int(_)=>K::Int,Value::Float(_)=>K::Float,Value::Vector(_)=>K::Vec3};
-    if *element!=kind||values.len()!=n(m,d)||!p.contains_key("Domain"){return Err("explicit stored field list requires matching domain, size and element type");}
+    if *element!=kind||!p.contains_key("Domain"){return Err("explicit stored field list requires matching domain and element type");}
     crate::w2_lists::validate(*element,values)?;
-    values.iter().map(|v|match v{
+    let source=match p.get("Value Domain"){
+        None=>d,
+        Some(V::Text(s))if s=="NONE"=>{
+            if !values.is_empty(){return Err("absent field domain must have empty list");}
+            return Ok(Some(vec![ty;n(m,d)]));
+        }
+        Some(V::Text(s))=>match Domain::parse(s){Some(v@ (Domain::Point|Domain::Edge|Domain::Face|Domain::Corner))=>v,_=>return Err("invalid source field domain")},
+        _=>return Err("Value Domain requires explicit domain name")
+    };
+    if values.len()!=n(m,source){return Err("field list length does not match source domain");}
+    let values=values.iter().map(|v|match v{
         V::Bool(x)=>Ok(Value::Bool(*x)),
         V::Int(x)=>Ok(Value::Int(i32::try_from(*x).map_err(|_|"int32 field value overflow")?)),
         V::Float(x)if (*x as f32).is_finite()=>Ok(Value::Float(*x as f32)),
         V::Vec3(x)if x.iter().all(|v|(*v as f32).is_finite())=>Ok(Value::Vector(x.map(|v|v as f32))),
         _=>Err("invalid explicit stored field list value")
-    }).collect::<R<Vec<_>>>().map(Some)
+    }).collect::<R<Vec<_>>>()?;
+    if source==d{return Ok(Some(values));}
+    let ctx=Context::new(m).ok_or("invalid field adaptation mesh")?;
+    let data=crate::fields::mesh_fields::Data{prototype:ty,values};
+    Ok(Some(ctx.adapt(source,d,data).ok_or("unsupported field domain adaptation")?.values))
 }
 fn store(m:&Mesh,p:&P)->R<Mesh>{
     let d=domain(p,Domain::Point)?;

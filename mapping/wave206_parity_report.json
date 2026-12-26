@@ -1,0 +1,153 @@
+{
+  "wave": 206,
+  "blender_version": "5.2.2 LTS",
+  "passed": 9,
+  "total": 9,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "tex_magic",
+      "pass": true,
+      "max_error": 0.000132,
+      "tolerance": 0.0005,
+      "aether": [
+        0.008882,
+        0.496213,
+        0.198955
+      ],
+      "blender": [
+        0.008892,
+        0.496081,
+        0.199063
+      ]
+    },
+    {
+      "name": "tex_brick",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.735311,
+        0.241166,
+        0.232332
+      ],
+      "blender": [
+        0.735311,
+        0.241166,
+        0.232332
+      ]
+    },
+    {
+      "name": "tex_checker",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "blender": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "tex_wave",
+      "pass": true,
+      "max_error": 0.000346,
+      "tolerance": 0.0005,
+      "aether": [
+        0.622068,
+        0.622068,
+        0.622068
+      ],
+      "blender": [
+        0.621722,
+        0.621722,
+        0.621722
+      ]
+    },
+    {
+      "name": "hue_saturation",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.6864,
+        0.88,
+        0.352
+      ],
+      "blender": [
+        0.6864,
+        0.88,
+        0.352
+      ]
+    },
+    {
+      "name": "layer_weight_facing",
+      "pass": true,
+      "max_error": 1e-06,
+      "tolerance": 0.0005,
+      "aether": [
+        0.268162,
+        0.268162,
+        0.268162
+      ],
+      "blender": [
+        0.268163,
+        0.268163,
+        0.268163
+      ]
+    },
+    {
+      "name": "fresnel_15",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.058031,
+        0.058031,
+        0.058031
+      ],
+      "blender": [
+        0.058031,
+        0.058031,
+        0.058031
+      ]
+    },
+    {
+      "name": "blackbody_2800k",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        1.876213,
+        0.818372,
+        0.218398
+      ],
+      "blender": [
+        1.876213,
+        0.818372,
+        0.218398
+      ]
+    },
+    {
+      "name": "wavelength_550nm",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.0,
+        0.574158,
+        0.0
+      ],
+      "blender": [
+        0.0,
+        0.574158,
+        0.0
+      ]
+    }
+  ]
+}

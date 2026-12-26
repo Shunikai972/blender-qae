@@ -11,8 +11,10 @@
 
 pub mod blend_thumb;
 pub mod override_lib;
+pub mod sdna_compat;
 mod codex_w2_legacy;
 pub mod thumb;
+mod codex_deform;
 pub mod writer;
 pub mod writer_anim;
 pub mod writer_combined;
@@ -234,8 +236,12 @@ impl BlendFile {
             .iter()
             .find(|b| b.code == "DNA1")
             .ok_or_else(|| AetherError::ParseError("Missing DNA1 block in .blend file".into()))?;
+        let dna_end = dna_block
+            .data_offset
+            .checked_add(dna_block.len)
+            .ok_or_else(|| AetherError::ParseError("DNA1 block offset overflow".into()))?;
         let dna_slice = raw
-            .get(dna_block.data_offset..dna_block.data_offset + dna_block.len)
+            .get(dna_block.data_offset..dna_end)
             .ok_or_else(|| AetherError::ParseError("Truncated DNA1 block".into()))?;
         let sdna = parse_sdna(dna_slice, header.pointer_size as usize, header.little_endian)?;
 
@@ -268,9 +274,12 @@ impl BlendFile {
     }
 
     fn read_id_name(&self, data: &[u8]) -> String {
-        let off = self.sdna.field_path_offset("ID", "name").unwrap_or(0);
+        let id_name = self.sdna.get_struct("ID").and_then(|s| s.field("name"));
+        let off = id_name.map(|f| f.offset).unwrap_or(0);
+        // Blender <5.0 uses char name[66]; Blender 5.x expanded MAX_ID_NAME to 258.
+        let max_len = id_name.map(|f| f.size).filter(|&sz| sz > 0).unwrap_or(66);
         // Blender ID names are 2-char type prefix (e.g. "OBCube", "MECube")
-        let s = self.read_cstr_at(data, off, 66);
+        let s = self.read_cstr_at(data, off, max_len);
         if s.len() > 2 {
             s[2..].to_string()
         } else {
@@ -434,8 +443,17 @@ impl BlendFile {
             return Vec::new();
         };
         let le = self.header.little_endian;
+        // Blender may serialize several owners' temporary DATA structures at the
+        // same old address. Each ID's directly following DATA records form a local
+        // address space. A shared payload outside it is usable only if unambiguous.
+        let mut ambiguous = std::collections::BTreeSet::new();
+        for (i, b) in self.blocks.iter().enumerate() {
+            if b.code == "DATA" && self.block_by_old_ptr.get(&b.old_ptr) != Some(&i) {
+                ambiguous.insert(b.old_ptr);
+            }
+        }
         let mut out = Vec::new();
-        for b in &self.blocks {
+        for (index, b) in self.blocks.iter().enumerate() {
             if b.code != "ME" {
                 continue;
             }
@@ -446,7 +464,17 @@ impl BlendFile {
             let totpoly = me_s.field_offset("totpoly").or_else(|| me_s.field_offset("faces_num")).and_then(|o| read_i32(d, o, le)).unwrap_or(0);
             let totloop = me_s.field_offset("totloop").or_else(|| me_s.field_offset("corners_num")).and_then(|o| read_i32(d, o, le)).unwrap_or(0);
 
-            let (mesh, storage_source) = self.extract_mesh_geometry_v5(&name, d, me_s, totvert, totedge, totpoly, totloop);
+            let local: BTreeMap<_, _> = self.blocks[index + 1..].iter()
+                .take_while(|direct| direct.code == "DATA")
+                .map(|direct| (direct.old_ptr, direct)).collect();
+            let data_by_ptr = |p: u64| {
+                if p == 0 { return None; }
+                local.get(&p).copied().or_else(|| {
+                    if ambiguous.contains(&p) { None }
+                    else { self.block_by_ptr(p).filter(|direct| direct.code == "DATA") }
+                })
+            };
+            let (mesh, storage_source) = self.extract_mesh_geometry_v5(&data_by_ptr, &name, d, me_s, totvert, totedge, totpoly, totloop);
             let (mesh, storage_source,totedge,totpoly,totloop)=if mesh.is_none(){
                 if let Some(m)=self.legacy_mesh_direct(&name,d,me_s,totvert.max(0) as usize){
                     let ne=m.edges.len() as i32;let nf=m.faces.len() as i32;
@@ -468,8 +496,9 @@ impl BlendFile {
         out
     }
 
-    fn extract_mesh_geometry_v5(
-        &self,
+    fn extract_mesh_geometry_v5<'a>(
+        &'a self,
+        data_by_ptr: &dyn Fn(u64) -> Option<&'a BHead>,
         name: &str,
         me_data: &[u8],
         me_s: &SdnaStruct,
@@ -486,7 +515,7 @@ impl BlendFile {
             .or_else(|| me_s.field_offset("face_offset_indices"))
             .map(|o| self.read_ptr(me_data, o))
             .unwrap_or(0);
-        let poly_offsets: Vec<i32> = if let Some(pb) = self.block_by_ptr(poly_off_ptr) {
+        let poly_offsets: Vec<i32> = if let Some(pb) = data_by_ptr(poly_off_ptr) {
             if let Some(ps) = self.block_slice(pb) {
                 (0..=(totpoly.max(0) as usize))
                     .filter_map(|i| read_i32(ps, i * 4, le))
@@ -505,7 +534,7 @@ impl BlendFile {
             let attrs_num = num_off.and_then(|o| read_i32(me_data, o, le)).unwrap_or(0).max(0) as usize;
             if attrs_ptr != 0 && attrs_num > 0 {
                 if let (Some(ab), Some(attr_s), Some(arr_s)) = (
-                    self.block_by_ptr(attrs_ptr),
+                    data_by_ptr(attrs_ptr),
                     self.sdna.get_struct("Attribute"),
                     self.sdna.get_struct("AttributeArray"),
                 ) {
@@ -521,6 +550,7 @@ impl BlendFile {
                         let mut corner_verts: Vec<u32> = Vec::new();
                         let mut uvs = Vec::new();
                         let mut sharp = Vec::new();
+                        let mut materials = Vec::new();
 
                         for i in 0..attrs_num {
                             let base = i * stride;
@@ -529,16 +559,16 @@ impl BlendFile {
                             }
                             let nptr = self.read_ptr(ab_data, base + name_off);
                             let dptr = self.read_ptr(ab_data, base + data_off);
-                            let attr_name = if let Some(nb) = self.block_by_ptr(nptr) {
+                            let attr_name = if let Some(nb) = data_by_ptr(nptr) {
                                 self.read_cstr_at(&self.raw, nb.data_offset, nb.len)
                             } else {
                                 continue;
                             };
-                            let Some(arr_b) = self.block_by_ptr(dptr) else { continue };
+                            let Some(arr_b) = data_by_ptr(dptr) else { continue };
                             let Some(arr_bytes) = self.block_slice(arr_b) else { continue };
                             let payload_ptr = self.read_ptr(arr_bytes, arr_data_off);
                             let count = read_i64(arr_bytes, arr_size_off, le).unwrap_or(0).max(0) as usize;
-                            let Some(pay_b) = self.block_by_ptr(payload_ptr) else { continue };
+                            let Some(pay_b) = data_by_ptr(payload_ptr) else { continue };
                             let Some(pay) = self.block_slice(pay_b) else { continue };
 
                             let kind=read_i16(ab_data,base+attr_s.field_offset("data_type").unwrap_or(8),le);
@@ -571,6 +601,9 @@ impl BlendFile {
                                         }
                                     }
                                 }
+                                "material_index" if kind==Some(3) && domain==Some(2) && count<=pay.len()/4 => {
+                                    materials=(0..count).map(|k|read_i32(pay,k*4,le).unwrap_or(0).max(0) as u32).collect();
+                                }
                                 "sharp_face" if kind==Some(0) && domain==Some(2) && count<=pay.len() => {
                                     sharp=pay[..count].to_vec();
                                 }
@@ -592,12 +625,13 @@ impl BlendFile {
                                 if end <= corner_verts.len() && end >= start + 3 {
                                     faces.push(Face {
                                         vertices: corner_verts[start..end].to_vec(),
-                                        material_index: 0,
+                                        material_index: materials.get(fi).copied().unwrap_or(0),
                                         smooth: sharp.get(fi).copied().unwrap_or(0)==0,
                                     });
                                 }
                             }
                             let mut m = Mesh::new(name, positions, faces);
+                            self.read_deform_groups(data_by_ptr,me_data,&mut m);
                             for (name,coords) in uvs {
                                 let rows: Vec<_>=poly_offsets.windows(2).filter_map(|p| {
                                     let row=coords.get(p[0] as usize..p[1] as usize)?;
@@ -700,8 +734,15 @@ fn decompress_if_needed(bytes: &[u8]) -> Result<(Vec<u8>, String), AetherError> 
                     .map_err(|e| AetherError::ParseError(format!("Zstd decode failed at {pos}: {e}")))?;
             } else if (0x184D_2A50..=0x184D_2A5F).contains(&magic) && pos + 8 <= bytes.len() {
                 // Skip Zstd skippable frame (e.g. Blender seek table metadata)
-                let frame_len = u32::from_le_bytes([bytes[pos + 4], bytes[pos + 5], bytes[pos + 6], bytes[pos + 7]]) as u64;
-                cursor.set_position(pos as u64 + 8 + frame_len);
+                let frame_len = u32::from_le_bytes([bytes[pos + 4], bytes[pos + 5], bytes[pos + 6], bytes[pos + 7]]) as usize;
+                let next_pos = pos
+                    .checked_add(8)
+                    .and_then(|x| x.checked_add(frame_len))
+                    .ok_or_else(|| AetherError::ParseError("Zstd skippable frame overflow".into()))?;
+                if next_pos > bytes.len() {
+                    return Err(AetherError::ParseError("Truncated Zstd skippable frame".into()));
+                }
+                cursor.set_position(next_pos as u64);
             } else {
                 break;
             }
@@ -789,7 +830,9 @@ fn parse_bheads(raw: &[u8], header: &BlendHeader) -> Result<(Vec<BHead>, BTreeMa
             BHeadFormat::BHead4 => {
                 if off + 20 > raw.len() { break; }
                 let code = &raw[off..off + 4];
-                let len = read_i32(raw, off + 4, le).unwrap_or(0) as usize;
+                let raw_len = read_i32(raw, off + 4, le).unwrap_or(-1);
+                let len = usize::try_from(raw_len)
+                    .map_err(|_| AetherError::ParseError("Negative BHead4 length".into()))?;
                 let old = read_u32(raw, off + 8, le).unwrap_or(0) as u64;
                 let sdna = read_i32(raw, off + 12, le).unwrap_or(0);
                 let nr = read_i32(raw, off + 16, le).unwrap_or(0) as i64;
@@ -798,7 +841,9 @@ fn parse_bheads(raw: &[u8], header: &BlendHeader) -> Result<(Vec<BHead>, BTreeMa
             BHeadFormat::SmallBHead8 => {
                 if off + 24 > raw.len() { break; }
                 let code = &raw[off..off + 4];
-                let len = read_i32(raw, off + 4, le).unwrap_or(0) as usize;
+                let raw_len = read_i32(raw, off + 4, le).unwrap_or(-1);
+                let len = usize::try_from(raw_len)
+                    .map_err(|_| AetherError::ParseError("Negative SmallBHead8 length".into()))?;
                 let old = read_u64(raw, off + 8, le).unwrap_or(0);
                 let sdna = read_i32(raw, off + 16, le).unwrap_or(0);
                 let nr = read_i32(raw, off + 20, le).unwrap_or(0) as i64;
@@ -809,7 +854,9 @@ fn parse_bheads(raw: &[u8], header: &BlendHeader) -> Result<(Vec<BHead>, BTreeMa
                 let code = &raw[off..off + 4];
                 let sdna = read_i32(raw, off + 4, le).unwrap_or(0);
                 let old = read_u64(raw, off + 8, le).unwrap_or(0);
-                let len = read_i64(raw, off + 16, le).unwrap_or(0).max(0) as usize;
+                let raw_len = read_i64(raw, off + 16, le).unwrap_or(-1);
+                let len = usize::try_from(raw_len)
+                    .map_err(|_| AetherError::ParseError("Negative LargeBHead8 length".into()))?;
                 let nr = read_i64(raw, off + 24, le).unwrap_or(0);
                 (code, sdna, old, len, nr, 32)
             }
@@ -846,20 +893,32 @@ fn parse_sdna(d: &[u8], pointer_size: usize, le: bool) -> Result<SdnaSchema, Aet
     let mut p = 4usize;
 
     let read_cstr_list = |tag: &[u8; 4], pos: &mut usize| -> Result<Vec<String>, AetherError> {
-        if d.get(*pos..*pos + 4) != Some(tag) {
+        let tag_end = pos
+            .checked_add(4)
+            .ok_or_else(|| AetherError::ParseError("SDNA offset overflow".into()))?;
+        if d.get(*pos..tag_end) != Some(tag) {
             return Err(AetherError::ParseError(format!(
                 "Expected SDNA tag {}",
                 String::from_utf8_lossy(tag)
             )));
         }
-        *pos += 4;
-        let count = read_i32(d, *pos, le)
-            .ok_or_else(|| AetherError::ParseError("Truncated SDNA count".into()))?
-            .max(0) as usize;
-        *pos += 4;
+        *pos = tag_end;
+        let raw_count = read_i32(d, *pos, le)
+            .ok_or_else(|| AetherError::ParseError("Truncated SDNA count".into()))?;
+        let count = usize::try_from(raw_count)
+            .map_err(|_| AetherError::ParseError("Negative SDNA count".into()))?;
+        *pos = pos
+            .checked_add(4)
+            .ok_or_else(|| AetherError::ParseError("SDNA offset overflow".into()))?;
+        if *pos > d.len() || count > d.len() - *pos {
+            return Err(AetherError::ParseError("SDNA string count exceeds block".into()));
+        }
         let mut list = Vec::with_capacity(count);
         for _ in 0..count {
-            let end = d[*pos..]
+            let tail = d
+                .get(*pos..)
+                .ok_or_else(|| AetherError::ParseError("Truncated SDNA string table".into()))?;
+            let end = tail
                 .iter()
                 .position(|&b| b == 0)
                 .ok_or_else(|| AetherError::ParseError("Unterminated SDNA string".into()))?
@@ -868,6 +927,9 @@ fn parse_sdna(d: &[u8], pointer_size: usize, le: bool) -> Result<SdnaSchema, Aet
             *pos = end + 1;
         }
         *pos = (*pos + 3) & !3;
+        if *pos > d.len() {
+            return Err(AetherError::ParseError("Truncated SDNA alignment padding".into()));
+        }
         Ok(list)
     };
 
@@ -909,13 +971,15 @@ fn parse_sdna(d: &[u8], pointer_size: usize, le: bool) -> Result<SdnaSchema, Aet
             p += 4;
             let type_name = types.get(fti).cloned().unwrap_or_default();
             let raw_name = names.get(fni).cloned().unwrap_or_default();
-            let (field_name, is_ptr, array_mul) = parse_sdna_member_name(&raw_name);
+            let (field_name, is_ptr, array_mul) = parse_sdna_member_name(&raw_name)?;
             let elem_sz = if is_ptr {
                 pointer_size
             } else {
                 type_lens.get(fti).copied().unwrap_or(0) as usize
             };
-            let size = elem_sz * array_mul;
+            let size = elem_sz
+                .checked_mul(array_mul)
+                .ok_or_else(|| AetherError::ParseError("SDNA field size overflow".into()))?;
             fields.push(SdnaField {
                 type_name,
                 raw_name,
@@ -924,7 +988,9 @@ fn parse_sdna(d: &[u8], pointer_size: usize, le: bool) -> Result<SdnaSchema, Aet
                 size,
                 is_pointer: is_ptr,
             });
-            field_off += size;
+            field_off = field_off
+                .checked_add(size)
+                .ok_or_else(|| AetherError::ParseError("SDNA struct offset overflow".into()))?;
         }
         let sname = types.get(ti).cloned().unwrap_or_default();
         let ssize = type_lens.get(ti).copied().unwrap_or(0) as usize;
@@ -945,14 +1011,16 @@ fn parse_sdna(d: &[u8], pointer_size: usize, le: bool) -> Result<SdnaSchema, Aet
     })
 }
 
-fn parse_sdna_member_name(raw: &str) -> (String, bool, usize) {
+fn parse_sdna_member_name(raw: &str) -> Result<(String, bool, usize), AetherError> {
     let is_ptr = raw.starts_with('*') || raw.starts_with("(*");
     let mut mul = 1usize;
     let mut rest = raw;
     while let Some(lb) = rest.find('[') {
         if let Some(rb) = rest[lb..].find(']') {
             if let Ok(dim) = rest[lb + 1..lb + rb].parse::<usize>() {
-                mul *= dim;
+                mul = mul
+                    .checked_mul(dim)
+                    .ok_or_else(|| AetherError::ParseError("SDNA array dimension overflow".into()))?;
             }
             rest = &rest[lb + rb + 1..];
         } else {
@@ -970,7 +1038,7 @@ fn parse_sdna_member_name(raw: &str) -> (String, bool, usize) {
         .next()
         .unwrap_or(raw)
         .to_string();
-    (clean, is_ptr, mul)
+    Ok((clean, is_ptr, mul))
 }
 
 fn read_u16(b: &[u8], off: usize, le: bool) -> Option<u16> {

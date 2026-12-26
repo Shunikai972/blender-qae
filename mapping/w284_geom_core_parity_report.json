@@ -1,0 +1,650 @@
+{
+  "wave": "284_geom_core",
+  "blender": "5.2.2 LTS",
+  "hash": "d13f752e3b9c",
+  "total_target_classes": 55,
+  "class_status_counts": {
+    "BLOCKED": 1,
+    "CONTEXT_REQUIRED": 1,
+    "PARTIAL": 3,
+    "TESTED": 2,
+    "PARITY_VERIFIED": 48
+  },
+  "cases_passed": 82,
+  "cases_failed": 0,
+  "max_passing_abs_error": 2.384185791015625e-07,
+  "classes": {
+    "GeometryNodeApplySimulatedData": {
+      "status": "BLOCKED",
+      "note": "Undefined node type in Blender 5.2.2 LTS (missing from bpy and upstream node_geo_*.cc)."
+    },
+    "GeometryNodeClusterByConnected": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['cluster_by_connected.ids']"
+    },
+    "GeometryNodeClusterByDistance": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['cluster_by_distance.partition']"
+    },
+    "GeometryNodeCurveHandleTypeSelection": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['curve_handle_type_selection.auto', 'curve_handle_type_selection.vector']"
+    },
+    "GeometryNodeDeformCurvesOnSurface": {
+      "status": "TESTED",
+      "note": "Orthonormal tangent/bitangent/normal frame transport matches exact rigid 90-deg analytical test; Blender requires Object rest_position+UV attachment modifier link."
+    },
+    "GeometryNodeEdgePathsToCurves": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['edge_paths_to_curves.verts']"
+    },
+    "GeometryNodeEdgePathsToSelection": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['edge_paths_to_selection']"
+    },
+    "GeometryNodeGetAttributeNames": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['get_attribute_names.counts']"
+    },
+    "GeometryNodeGetGeometryComponent": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['get_geometry_component.exists', 'get_geometry_component.comp_verts']"
+    },
+    "GeometryNodeIndexSwitch": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['index_switch']"
+    },
+    "GeometryNodeInputCurveHandlePositions": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['input_curve_handles.abs_l', 'input_curve_handles.abs_r', 'input_curve_handles.rel_l', 'input_curve_handles.rel_r']"
+    },
+    "GeometryNodeInputInstanceBounds": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['input_instance_bounds.min', 'input_instance_bounds.max']"
+    },
+    "GeometryNodeInputInstanceReference": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['input_instance_reference']"
+    },
+    "GeometryNodeInputInstanceRotation": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['input_instance_rotation']"
+    },
+    "GeometryNodeInputInstanceScale": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['input_instance_scale']"
+    },
+    "GeometryNodeInputNamedLayerSelection": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['input_named_layer_selection']"
+    },
+    "GeometryNodeInputShortestEdgePaths": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['shortest_edge_paths.next', 'shortest_edge_paths.total']"
+    },
+    "GeometryNodeInputVoxelIndex": {
+      "status": "TESTED",
+      "note": "Dense voxel index API implemented ([x,y,z], is_tile=false, extent=[1,1,1]); sparse OpenVDB tile topology not yet differential-probed."
+    },
+    "GeometryNodeInstanceTransform": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['instance_transform']"
+    },
+    "GeometryNodeInstancesToPoints": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['instances_to_points.verts', 'instances_to_points.radii']"
+    },
+    "GeometryNodeInterpolateCurves": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['interpolate_curves.verts', 'interpolate_curves.closest_idx', 'interpolate_curves.closest_wt']"
+    },
+    "GeometryNodeMergeLayers": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['merge_layers.by_name', 'merge_layers.by_id']"
+    },
+    "GeometryNodeMergePoints": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['merge_points.vert_count', 'merge_points.sorted_verts']"
+    },
+    "GeometryNodeMeshBevel": {
+      "status": "PARITY_VERIFIED",
+      "note": "Unit-cube uniform edge bevel vs Blender 5.2.2 GeometryNodeMeshBevel."
+    },
+    "GeometryNodeMeshFaceSetBoundaries": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['mesh_face_set_boundaries']"
+    },
+    "GeometryNodePointsToCurves": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['points_to_curves.verts']"
+    },
+    "GeometryNodeRemoveAttribute": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['remove_attribute.exact', 'remove_attribute.wildcard']"
+    },
+    "GeometryNodeRenameAttribute": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['rename_attribute.single', 'rename_attribute.prefix']"
+    },
+    "GeometryNodeRotateInstances": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['rotate_instances.local', 'rotate_instances.world']"
+    },
+    "GeometryNodeSampleCurve": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['sample_curve.poly_factor', 'sample_curve.poly_length', 'sample_curve.bez_factor']"
+    },
+    "GeometryNodeSampleUVSurface": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['sample_uv_surface.valid', 'sample_uv_surface.vals']"
+    },
+    "GeometryNodeScaleInstances": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['scale_instances.local', 'scale_instances.world']"
+    },
+    "GeometryNodeSeparateComponents": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['separate_components.mesh_verts']"
+    },
+    "GeometryNodeSetCurveHandlePositions": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['set_curve_handles.left', 'set_curve_handles.right']"
+    },
+    "GeometryNodeSetCurveNormal": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['set_curve_normal.z_up']"
+    },
+    "GeometryNodeSetGeometryName": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['set_geometry_name']"
+    },
+    "GeometryNodeSetID": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['set_id']"
+    },
+    "GeometryNodeSetInstanceTransform": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['set_instance_transform']"
+    },
+    "GeometryNodeSetMaterialIndex": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['set_material_index']"
+    },
+    "GeometryNodeSetMeshNormal": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['set_mesh_normal.sharp_edge', 'set_mesh_normal.sharp_face', 'set_mesh_normal.free_cn']"
+    },
+    "GeometryNodeSetNURBSOrder": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['set_nurbs_order']"
+    },
+    "GeometryNodeSetNURBSWeight": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['set_nurbs_weight', 'set_nurbs_weight.clamp_neg']"
+    },
+    "GeometryNodeSetPointRadius": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['set_point_radius']"
+    },
+    "GeometryNodeSortElements": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['sort_elements.point_verts', 'sort_elements.face_centers']"
+    },
+    "GeometryNodeSplitToInstances": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['split_to_instances.count']"
+    },
+    "GeometryNodeStringJoin": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['string_join.value', 'string_join.blender_eq', 'string_join.blender_len']"
+    },
+    "GeometryNodeStringToCurves": {
+      "status": "CONTEXT_REQUIRED",
+      "note": "Requires TrueType/OpenType font glyph outline loader / Blender built-in Bfont; no external font deps in pure-Rust crate."
+    },
+    "GeometryNodeSubdivideCurve": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['subdivide_curve.poly', 'subdivide_curve.bezier']"
+    },
+    "GeometryNodeTagFilter": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['tag_filter.empty', 'tag_filter.match', 'tag_filter.miss']"
+    },
+    "GeometryNodeTransferAttributes": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['transfer_attributes.vals']"
+    },
+    "GeometryNodeTranslateInstances": {
+      "status": "PARITY_VERIFIED",
+      "note": "Differential cases: ['translate_instances.local', 'translate_instances.world']"
+    },
+    "GeometryNodeUVPackIslands": {
+      "status": "PARTIAL",
+      "note": "Pure-Rust shelf AABB packer verified in-bounds & disjoint with rotation/margin; heuristic differs from Blender UVPacker2."
+    },
+    "GeometryNodeUVTangent": {
+      "status": "PARITY_VERIFIED",
+      "note": "FAST method matches Blender 5.2.2 LTS; EXACT MikkTSpace mode is not implemented."
+    },
+    "GeometryNodeUVUnwrap": {
+      "status": "PARTIAL",
+      "note": "Pure-Rust seam-aware LSCM conformal solver + packer verified finite & in [0,1] bounds; pin-vertex & packing choices differ from Blender SLIM/ABM."
+    },
+    "GeometryNodeXPBDSolver": {
+      "status": "PARTIAL",
+      "note": "Upstream node_geo_xpbd_solver.cc is a 3,380-line multi-constraint Cosserat-rod + BVH collision bundle solver; Aether keeps simple gravity/floor step only."
+    }
+  },
+  "cases": {
+    "cluster_by_connected.ids": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "cluster_by_distance.partition": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "mesh_face_set_boundaries": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "remove_attribute.exact": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "remove_attribute.wildcard": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "rename_attribute.single": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "rename_attribute.prefix": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "get_attribute_names.counts": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "set_id": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "set_material_index": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "set_geometry_name": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "set_point_radius": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06
+    },
+    "set_mesh_normal.sharp_edge": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "set_mesh_normal.sharp_face": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "set_mesh_normal.free_cn": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "merge_points.vert_count": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "merge_points.sorted_verts": {
+      "pass": true,
+      "max_abs_error": 1.4901161193847656e-08,
+      "tolerance": 1e-05
+    },
+    "sort_elements.point_verts": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "sort_elements.face_centers": {
+      "pass": true,
+      "max_abs_error": 2.9802322387695312e-08,
+      "tolerance": 1e-05
+    },
+    "transfer_attributes.vals": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "string_join.value": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "string_join.blender_eq": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "string_join.blender_len": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "tag_filter.empty": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "tag_filter.match": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "tag_filter.miss": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "index_switch": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-06
+    },
+    "input_named_layer_selection": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "get_geometry_component.exists": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "get_geometry_component.comp_verts": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "separate_components.mesh_verts": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "shortest_edge_paths.next": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "shortest_edge_paths.total": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "edge_paths_to_selection": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "edge_paths_to_curves.verts": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "points_to_curves.verts": {
+      "pass": true,
+      "max_abs_error": 1.9073486345888568e-07,
+      "tolerance": 1e-05
+    },
+    "split_to_instances.count": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "translate_instances.local": {
+      "pass": true,
+      "max_abs_error": 1.9520521155058645e-07,
+      "tolerance": 1e-05
+    },
+    "translate_instances.world": {
+      "pass": true,
+      "max_abs_error": 4.768371586472142e-08,
+      "tolerance": 1e-05
+    },
+    "rotate_instances.local": {
+      "pass": true,
+      "max_abs_error": 1.0992265461751138e-07,
+      "tolerance": 1e-05
+    },
+    "rotate_instances.world": {
+      "pass": true,
+      "max_abs_error": 1.5967312394504773e-07,
+      "tolerance": 1e-05
+    },
+    "scale_instances.local": {
+      "pass": true,
+      "max_abs_error": 8.344650281877364e-08,
+      "tolerance": 1e-05
+    },
+    "scale_instances.world": {
+      "pass": true,
+      "max_abs_error": 8.344650281877364e-08,
+      "tolerance": 1e-05
+    },
+    "set_instance_transform": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "instances_to_points.verts": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "instances_to_points.radii": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "instance_transform": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "input_instance_rotation": {
+      "pass": true,
+      "max_abs_error": 5.3658888499175106e-08,
+      "tolerance": 1e-05
+    },
+    "input_instance_scale": {
+      "pass": true,
+      "max_abs_error": 4.5124469938429e-08,
+      "tolerance": 1e-05
+    },
+    "input_instance_bounds.min": {
+      "pass": true,
+      "max_abs_error": 2.980232227667301e-09,
+      "tolerance": 1e-05
+    },
+    "input_instance_bounds.max": {
+      "pass": true,
+      "max_abs_error": 1.1920928966180355e-08,
+      "tolerance": 1e-05
+    },
+    "input_instance_reference": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "subdivide_curve.poly": {
+      "pass": true,
+      "max_abs_error": 1.748402915779934e-07,
+      "tolerance": 1e-05
+    },
+    "subdivide_curve.bezier": {
+      "pass": true,
+      "max_abs_error": 2.384185791015625e-07,
+      "tolerance": 1e-05
+    },
+    "sample_curve.poly_factor": {
+      "pass": true,
+      "max_abs_error": 1.2282710248889828e-07,
+      "tolerance": 0.0001
+    },
+    "sample_curve.poly_length": {
+      "pass": true,
+      "max_abs_error": 7.051365291665945e-08,
+      "tolerance": 0.0001
+    },
+    "sample_curve.bez_factor": {
+      "pass": true,
+      "max_abs_error": 1.7902011428816422e-07,
+      "tolerance": 0.001
+    },
+    "input_curve_handles.abs_l": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "input_curve_handles.abs_r": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "input_curve_handles.rel_l": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "input_curve_handles.rel_r": {
+      "pass": true,
+      "max_abs_error": 1.4901161193847656e-08,
+      "tolerance": 1e-05
+    },
+    "set_curve_handles.left": {
+      "pass": true,
+      "max_abs_error": 1.4901161193847656e-08,
+      "tolerance": 1e-05
+    },
+    "set_curve_handles.right": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "curve_handle_type_selection.auto": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "curve_handle_type_selection.vector": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "set_curve_normal.z_up": {
+      "pass": true,
+      "max_abs_error": 1.3845668708767356e-08,
+      "tolerance": 0.0001
+    },
+    "set_nurbs_order": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "set_nurbs_weight": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "set_nurbs_weight.clamp_neg": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "deform_curves_on_surface.rigid_rot90": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "interpolate_curves.verts": {
+      "pass": true,
+      "max_abs_error": 2.2107649710889632e-08,
+      "tolerance": 0.0001
+    },
+    "interpolate_curves.closest_idx": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "interpolate_curves.closest_wt": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0.0001
+    },
+    "sample_uv_surface.valid": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "sample_uv_surface.vals": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 1e-05
+    },
+    "uv_tangent.fast": {
+      "pass": true,
+      "max_abs_error": 6.77038192176127e-08,
+      "tolerance": 0.0001
+    },
+    "uv_pack_islands.bounds_and_disjoint": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "uv_unwrap.valid_bounds": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "merge_layers.by_name": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "merge_layers.by_id": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "mesh_bevel.counts": {
+      "pass": true,
+      "max_abs_error": 0.0,
+      "tolerance": 0
+    },
+    "mesh_bevel.sorted_verts": {
+      "pass": true,
+      "max_abs_error": 5.960464455334602e-09,
+      "tolerance": 1e-05
+    }
+  }
+}

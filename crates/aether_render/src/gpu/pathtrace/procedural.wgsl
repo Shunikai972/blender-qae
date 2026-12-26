@@ -1,39 +1,241 @@
+// Cycles 5.2.2 LTS exact `util/hash.h` Jenkins Lookup3 + PCG3D hashes (Apache-2.0).
+fn rotl32_u(x: u32, k: u32) -> u32 { return (x << k) | (x >> (32u - k)); }
+fn j_final(a_in: u32, b_in: u32, c_in: u32) -> u32 {
+    var a = a_in; var b = b_in; var c = c_in;
+    c = c ^ b; c = c - rotl32_u(b, 14u);
+    a = a ^ c; a = a - rotl32_u(c, 11u);
+    b = b ^ a; b = b - rotl32_u(a, 25u);
+    c = c ^ b; c = c - rotl32_u(b, 16u);
+    a = a ^ c; a = a - rotl32_u(c, 4u);
+    b = b ^ a; b = b - rotl32_u(a, 14u);
+    c = c ^ b; c = c - rotl32_u(b, 24u);
+    return c;
+}
+fn hash_uint3(kx: u32, ky: u32, kz: u32) -> u32 {
+    let init = 0xdeadbeefu + (3u << 2u) + 13u;
+    return j_final(init + kx, init + ky, init + kz);
+}
+fn hash_float3_to_float(k: vec3f) -> f32 {
+    return f32(hash_uint3(bitcast<u32>(k.x), bitcast<u32>(k.y), bitcast<u32>(k.z))) * (1.0 / 4294967295.0);
+}
+fn hash_float3_to_float2(k: vec3f) -> vec2f {
+    return vec2f(hash_float3_to_float(k), hash_float3_to_float(vec3f(k.z, k.x, k.y)));
+}
+fn hash_int3_to_float3(c: vec3i) -> vec3f {
+    var v = c * 1664525 + vec3i(1013904223);
+    v.x = v.x + v.y * v.z;
+    v.y = v.y + v.z * v.x;
+    v.z = v.z + v.x * v.y;
+    v = v ^ (v >> vec3u(16u));
+    v.x = v.x + v.y * v.z;
+    v.y = v.y + v.z * v.x;
+    v.z = v.z + v.x * v.y;
+    return vec3f(v & vec3i(0x7fffffff)) * (1.0 / 2147483647.0);
+}
 fn hash3(c:vec3i)->f32{
     var n=c.x*374761393+c.y*668265263+c.z*2147483647;
     n=(n^(n>>13u))*1274126177;
     return f32(bitcast<u32>(n^(n>>16u)))/4294967295.0;
 }
-fn noise3(q:vec3f)->f32{
-    let cell=vec3i(floor(q));
-    let t=smoothstep(vec3f(0.0),vec3f(1.0),fract(q));
-    var acc=0.0;
-    for(var i=0;i<8;i++){
-        let step=vec3i(i&1,(i>>1u)&1,(i>>2u)&1);
-        let weight=select(vec3f(1.0)-t,t,step==vec3i(1));
-        acc+=hash3(cell+step)*weight.x*weight.y*weight.z;
-    }
-    return acc;
+// Cycles 5.2.2 LTS exact `perlin_3d` / `snoise_3d` / `noise_fbm` (`svm/noise.h`, `svm/fractal_noise.h`).
+fn fade_p(t: f32) -> f32 { return t * t * t * (t * (t * 6.0 - 15.0) + 10.0); }
+fn grad3_p(h_in: u32, x: f32, y: f32, z: f32) -> f32 {
+    let h = h_in & 15u;
+    let u = select(y, x, h < 8u);
+    let vt = select(z, x, h == 12u || h == 14u);
+    let v = select(vt, y, h < 4u);
+    return select(u, -u, (h & 1u) != 0u) + select(v, -v, (h & 2u) != 0u);
 }
+fn perlin_3d(p: vec3f) -> f32 {
+    let pf = floor(p);
+    let xi = bitcast<u32>(i32(pf.x));
+    let yi = bitcast<u32>(i32(pf.y));
+    let zi = bitcast<u32>(i32(pf.z));
+    let f = p - pf;
+    let u = fade_p(f.x); let v = fade_p(f.y); let w = fade_p(f.z);
+    let g000 = grad3_p(hash_uint3(xi, yi, zi), f.x, f.y, f.z);
+    let g100 = grad3_p(hash_uint3(xi + 1u, yi, zi), f.x - 1.0, f.y, f.z);
+    let g010 = grad3_p(hash_uint3(xi, yi + 1u, zi), f.x, f.y - 1.0, f.z);
+    let g110 = grad3_p(hash_uint3(xi + 1u, yi + 1u, zi), f.x - 1.0, f.y - 1.0, f.z);
+    let g001 = grad3_p(hash_uint3(xi, yi, zi + 1u), f.x, f.y, f.z - 1.0);
+    let g101 = grad3_p(hash_uint3(xi + 1u, yi, zi + 1u), f.x - 1.0, f.y, f.z - 1.0);
+    let g011 = grad3_p(hash_uint3(xi, yi + 1u, zi + 1u), f.x, f.y - 1.0, f.z - 1.0);
+    let g111 = grad3_p(hash_uint3(xi + 1u, yi + 1u, zi + 1u), f.x - 1.0, f.y - 1.0, f.z - 1.0);
+    let c0 = mix(mix(g000, g100, u), mix(g010, g110, u), v);
+    let c1 = mix(mix(g001, g101, u), mix(g011, g111, u), v);
+    return mix(c0, c1, w);
+}
+fn snoise_3d(p_in: vec3f) -> f32 {
+    let pc = select(vec3f(0.0), vec3f(0.5), abs(p_in) >= vec3f(1000000.0));
+    let p = (p_in - 100000.0 * trunc(p_in / 100000.0)) + pc;
+    return 0.9820 * perlin_3d(p);
+}
+fn noise_fbm(p: vec3f, detail: f32, roughness: f32, lacunarity: f32) -> f32 {
+    var fscale = 1.0;
+    var amp = 1.0;
+    var maxamp = 0.0;
+    var sum = 0.0;
+    let octs = i32(detail);
+    for (var i = 0; i <= octs; i = i + 1) {
+        sum = sum + snoise_3d(p * fscale) * amp;
+        maxamp = maxamp + amp;
+        amp = amp * roughness;
+        fscale = fscale * lacunarity;
+    }
+    let rmd = detail - floor(detail);
+    if (rmd != 0.0) {
+        let sum2 = sum + snoise_3d(p * fscale) * amp;
+        return mix(0.5 * sum / maxamp + 0.5, 0.5 * sum2 / (maxamp + amp) + 0.5, rmd);
+    }
+    return 0.5 * sum / maxamp + 0.5;
+}
+fn noise3(q:vec3f)->f32{
+    return noise_fbm(q, 2.0, 0.5, 2.0);
+}
+// Cycles 5.2.2 LTS exact `voronoi_f1` 3D Euclidean (`svm/voronoi.h`).
 fn voronoi(q:vec3f)->f32{
-    var closest=1.0;
-    for(var i=0;i<27;i++){
-        let c=vec3i(floor(q))+vec3i(i%3,(i/3)%3,i/9)-vec3i(1);
-        let point=vec3f(c)+vec3f(hash3(c),hash3(c+vec3i(17,0,0)),hash3(c+vec3i(0,31,0)));
-        closest=min(closest,distance(point,q));
+    let cell_f = floor(q);
+    let cell = vec3i(cell_f);
+    let loc = q - cell_f;
+    var closest = 1e30;
+    for (var k = -1; k <= 1; k = k + 1) {
+        for (var j = -1; j <= 1; j = j + 1) {
+            for (var i = -1; i <= 1; i = i + 1) {
+                let off = vec3i(i, j, k);
+                let pt = vec3f(off) + hash_int3_to_float3(cell + off);
+                closest = min(closest, distance(pt, loc));
+            }
+        }
     }
     return closest;
 }
-fn magic(q:vec3f,depth:u32)->vec3f{
-    var v=(sin(q.x)+cos(q.y)+sin(q.z))/3.0;
-    for(var i=0u;i<depth;i++){ v=sin(v*3.14159265); }
-    let val=0.5+0.5*v;
-    return vec3f(val,1.0-val,abs(sin(val*2.0)));
+// Cycles 5.2.2 LTS exact `svm_node_tex_gabor` 2D (`svm/gabor.h:63-186, 305-359`).
+fn gabor_2d(coords: vec2f, freq_in: f32, anisotropy: f32, base_ori: f32) -> f32 {
+    let freq = max(0.001, freq_in);
+    let isotropy = 1.0 - clamp(anisotropy, 0.0, 1.0);
+    let cell_p = floor(coords);
+    let loc_p = coords - cell_p;
+    var sum = vec2f(0.0);
+    for (var j = -1; j <= 1; j = j + 1) {
+        for (var i = -1; i <= 1; i = i + 1) {
+            let off = vec2f(f32(i), f32(j));
+            let cp = cell_p + off;
+            let pos = loc_p - off;
+            for (var imp = 0; imp < 8; imp = imp + 1) {
+                let s_ori = vec3f(cp.x, cp.y, f32(imp * 3));
+                let s_ctr = vec3f(cp.x, cp.y, f32(imp * 3 + 1));
+                let s_wgt = vec3f(cp.x, cp.y, f32(imp * 3 + 2));
+                let r_ori = (hash_float3_to_float(s_ori) - 0.5) * 3.14159265359;
+                let ori = base_ori + r_ori * isotropy;
+                let ctr = hash_float3_to_float2(s_ctr);
+                let pk = pos - ctr;
+                let d2 = dot(pk, pk);
+                if (d2 >= 1.0) { continue; }
+                let wgt = select(1.0, -1.0, hash_float3_to_float(s_wgt) < 0.5);
+                let hann = 0.5 + 0.5 * cos(3.14159265359 * d2);
+                let env = exp(-3.14159265359 * d2) * hann;
+                let ang = 6.28318530718 * dot(pk, vec2f(freq * cos(ori), freq * sin(ori)));
+                sum = sum + wgt * vec2f(env * cos(ang), env * sin(ang));
+            }
+        }
+    }
+    let norm_fac = 6.0;
+    return (sum.y / norm_fac) * 0.5 + 0.5;
 }
-fn brick(q:vec2f,mortar:f32,a:vec3f,b:vec3f,c:vec3f)->vec3f{
-    let row=i32(floor(q.y));
-    let shift=select(0.0,0.5,(row&1)==1);
-    let st=fract(q+vec2f(shift,0.0));
-    return select(select(a,b,((i32(floor(q.x))+row)&1)==1),c,min(st.x,st.y)<mortar);
+// Cycles 5.2.2 LTS exact `svm_magic` (`kernel/svm/magic.h:14-100`).
+fn fmod_tau(v: f32) -> f32 {
+    let tau = 6.28318530718;
+    return v - tau * trunc(v / tau);
+}
+fn magic(p: vec3f, depth: u32, distortion_in: f32) -> vec3f {
+    let px = fmod_tau(p.x);
+    let py = fmod_tau(p.y);
+    let pz = fmod_tau(p.z);
+    var x = sin((px + py + pz) * 5.0);
+    var y = cos((-px + py - pz) * 5.0);
+    var z = -cos((-px - py + pz) * 5.0);
+    var d = distortion_in;
+    if (depth > 0u) {
+        x = x * d; y = y * d; z = z * d;
+        y = -cos(x - y + z) * d;
+        if (depth > 1u) {
+            x = cos(x - y - z) * d;
+            if (depth > 2u) {
+                z = sin(-x - y - z) * d;
+                if (depth > 3u) {
+                    x = -cos(-x + y - z) * d;
+                    if (depth > 4u) {
+                        y = -sin(-x + y + z) * d;
+                        if (depth > 5u) {
+                            y = -cos(-x + y + z) * d;
+                            if (depth > 6u) {
+                                x = cos(x + y + z) * d;
+                                if (depth > 7u) {
+                                    z = sin(x + y - z) * d;
+                                    if (depth > 8u) {
+                                        x = -cos(-x - y + z) * d;
+                                        if (depth > 9u) {
+                                            y = -sin(x - y + z) * d;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (d != 0.0) {
+        d = d * 2.0;
+        x = x / d; y = y / d; z = z / d;
+    }
+    return vec3f(0.5 - x, 0.5 - y, 0.5 - z);
+}
+// Cycles 5.2.2 LTS exact `svm_brick` (`kernel/svm/brick.h:14-111`, default offset=0.5/freq=2, squash=1.0/freq=2, width=0.5, row=0.25).
+fn brick_noise(n_in: u32) -> f32 {
+    var n = (n_in + 1013u) & 0x7fffffffu;
+    n = (n >> 13u) ^ n;
+    let nn = (n * (n * n * 60493u + 19990303u) + 1376312589u) & 0x7fffffffu;
+    return 0.5 * (f32(nn) / 1073741824.0);
+}
+fn brick(p: vec2f, mortar_size: f32, a: vec3f, b: vec3f, c: vec3f) -> vec3f {
+    let row_h = 0.25;
+    let brick_w = 0.5;
+    let rownum = i32(floor(p.y / row_h));
+    let offset = select(0.0, brick_w * 0.5, (rownum % 2) == 0);
+    let bricknum = i32(floor((p.x + offset) / brick_w));
+    let x = (p.x + offset) - brick_w * f32(bricknum);
+    let y = p.y - row_h * f32(rownum);
+    let key = bitcast<u32>((rownum << 16u) + (bricknum & 0xffff));
+    let tint = clamp(brick_noise(key), 0.0, 1.0);
+    let min_d = min(min(x, y), min(brick_w - x, row_h - y));
+    var mortar = 0.0;
+    if (min_d >= mortar_size) {
+        mortar = 0.0;
+    } else {
+        let t = clamp((1.0 - min_d / max(mortar_size, 1e-6)) / 0.1, 0.0, 1.0);
+        mortar = t * t * (3.0 - 2.0 * t);
+    }
+    let bcol = mix(a, b, tint);
+    return mix(bcol, c, mortar);
+}
+// Cycles 5.2.2 LTS exact `svm_checker` (`kernel/svm/checker.h:14-26`).
+fn checker_exact(p_in: vec3f) -> f32 {
+    let p = (p_in + vec3f(0.000001)) * 0.999999;
+    let xi = abs(i32(floor(p.x)));
+    let yi = abs(i32(floor(p.y)));
+    let zi = abs(i32(floor(p.z)));
+    return select(0.0, 1.0, ((xi & 1) == (yi & 1)) == ((zi & 1) == 1));
+}
+// Cycles 5.2.2 LTS exact `svm_wave` (`kernel/svm/wave.h:15-77`, BANDS X SIN).
+fn wave_exact(p_in: vec3f, distortion: f32) -> f32 {
+    let p = (p_in + vec3f(0.000001)) * 0.999999;
+    var n = p.x * 20.0;
+    if (distortion != 0.0) {
+        n = n + distortion * (noise_fbm(p * 1.0, 2.0, 0.5, 2.0) * 2.0 - 1.0);
+    }
+    return 0.5 + 0.5 * sin(n - 1.57079632679);
 }
 fn safe_div(a:f32,b:f32)->f32{ return select(0.0,a/b,abs(b)>1e-8); }
 
@@ -205,9 +407,11 @@ fn ambient(pos:vec3f,n:vec3f,d:f32,rng:ptr<function,u32>)->f32{
     return select(1.0,0.0,h.y>=0.0 && h.x<d);
 }
 fn apply_normal_map(c:vec3f,strength:f32,tangent:vec3f,bitangent:vec3f,normal:vec3f)->vec3f{
-    let tn=c*2.0-vec3f(1.0);
-    let blended=normalize(mix(vec3f(0.0,0.0,1.0),tn,clamp(strength,0.0,1.0)));
-    let wn=tangent*blended.x+bitangent*blended.y+normal*blended.z;
+    var tn=c*2.0-vec3f(1.0);
+    tn.x=tn.x*strength;
+    tn.y=tn.y*strength;
+    tn.z=mix(1.0,tn.z,clamp(strength,0.0,1.0));
+    let wn=tangent*tn.x+bitangent*tn.y+normal*tn.z;
     return select(normal,normalize(wn),dot(wn,wn)>1e-8);
 }
 fn apply_bump_grad(h0:f32,hx:f32,hy:f32,scale:f32,tangent:vec3f,bitangent:vec3f,normal:vec3f)->vec3f{

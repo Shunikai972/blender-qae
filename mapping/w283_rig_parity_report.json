@@ -1,0 +1,106 @@
+{
+  "wave": 283,
+  "blender_version": "5.2.2 LTS",
+  "blender_hash": "d13f752e3b9c",
+  "total": 12,
+  "passed": 12,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "damped_track_y",
+      "max_abs_error": 1.46751831131553e-07,
+      "tol": 1e-05,
+      "pass": true,
+      "aether": null,
+      "blender": null
+    },
+    {
+      "name": "damped_track_negz_06",
+      "max_abs_error": 2.231458557377941e-07,
+      "tol": 1e-05,
+      "pass": true,
+      "aether": null,
+      "blender": null
+    },
+    {
+      "name": "locked_track_y_lockx",
+      "max_abs_error": 1.102894897631046e-07,
+      "tol": 1e-05,
+      "pass": true,
+      "aether": null,
+      "blender": null
+    },
+    {
+      "name": "locked_track_negz_locky",
+      "max_abs_error": 2.0182741700125462e-07,
+      "tol": 1e-05,
+      "pass": true,
+      "aether": null,
+      "blender": null
+    },
+    {
+      "name": "stretch_to_xz_swingy",
+      "max_abs_error": 2.384185791015625e-07,
+      "tol": 1e-05,
+      "pass": true,
+      "aether": null,
+      "blender": null
+    },
+    {
+      "name": "stretch_to_x_planex_clamp",
+      "max_abs_error": 9.13087280229874e-08,
+      "tol": 1e-05,
+      "pass": true,
+      "aether": null,
+      "blender": null
+    },
+    {
+      "name": "stretch_to_none_planez_075",
+      "max_abs_error": 2.174829494480668e-07,
+      "tol": 1e-05,
+      "pass": true,
+      "aether": null,
+      "blender": null
+    },
+    {
+      "name": "copy_transforms_replace",
+      "max_abs_error": 5.505001832162293e-08,
+      "tol": 1e-05,
+      "pass": true,
+      "aether": null,
+      "blender": null
+    },
+    {
+      "name": "copy_transforms_before",
+      "max_abs_error": 2.642513674544489e-07,
+      "tol": 1e-05,
+      "pass": true,
+      "aether": null,
+      "blender": null
+    },
+    {
+      "name": "copy_transforms_after",
+      "max_abs_error": 3.89709130743654e-07,
+      "tol": 1e-05,
+      "pass": true,
+      "aether": null,
+      "blender": null
+    },
+    {
+      "name": "child_of_full",
+      "max_abs_error": 3.49966601476126e-07,
+      "tol": 1e-05,
+      "pass": true,
+      "aether": null,
+      "blender": null
+    },
+    {
+      "name": "limit_rotation_xyz",
+      "max_abs_error": 1.4239862056175667e-07,
+      "tol": 1e-05,
+      "pass": true,
+      "aether": null,
+      "blender": null
+    }
+  ]
+}

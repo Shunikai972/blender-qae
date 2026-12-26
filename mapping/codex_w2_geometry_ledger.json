@@ -33,9 +33,22 @@
           "rust: opposing nearest-source normals"
         ],
         "rejected_experiment": "mapping/codex_w2_geometry_torus_orientation.json",
-        "production_replay": "mapping/codex_w2_geometry_quad_r5.json"
+        "production_replay": "mapping/codex_w2_geometry_quad_r5.json",
+        "post_w251": {
+          "report": "mapping/codex_w2_geometry_quad_volume.json",
+          "rejected": "mapping/codex_w2_geometry_quad_volume_rejected.json",
+          "scope": "Standalone periodic grid only; production unchanged",
+          "status": "QUALITY_COMPARISON",
+          "rustc_rc": 0,
+          "differential_rc": 0,
+          "initial_rc": 1,
+          "checks_passed": 12,
+          "checks_total": 12,
+          "volume_error_source": 1.2859160314349083e-07,
+          "estimated_reversed_faces": 0
+        }
       },
-      "remaining": "Candidate removes 3 opposing normals and improves aspect/Hausdorff/area, but volume error increased 0.1003874 to 0.10863155. Automatic activation rejected; production remains R4. Need Pareto-safe improvement."
+      "remaining": "Production remains R4. Integrate and validate periodic-grid path on diverse closed meshes and attribute transfer; arbitrary topology not covered."
     },
     {
       "id": "quad.suzanne",
@@ -113,9 +126,12 @@
         "comparison": "NUMERICAL_MATCH",
         "max_abs_error": 0.0,
         "actual_edge_slide": "mapping/codex_w2_geometry_edge_slide.json",
-        "edge_slide_cases": 4
+        "edge_slide_cases": 4,
+        "actual_vertex_slide": "mapping/codex_w2_geometry_vert_slide.json",
+        "actual_vertex_slide_cases": 9,
+        "vertex_slide_max_abs_error": 4.768371586472142e-08
       },
-      "remaining": "Explicit rails, proportional positive/negative, even/flip four actual transform.edge_slide exact coordinates; arbitrary viewport rail/selection preparation and vertex_slide remain pending. A6 route validation separate."
+      "remaining": "Actual edge_slide 4 NUM and transform.vert_slide 9 NUM with explicit destination rails and active index, true clamp [0,1]/even distance/flip. Legacy signed rail helper retained and not claimed exact Blender operator. Arbitrary projected mouse rail selection and active-context preparation, route A6 separately remain."
     },
     {
       "id": "bmesh.modal.knife",
@@ -602,33 +618,63 @@
     },
     {
       "id": "sculpt.brush.paint",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "criterion": "Actual Blender sculpt brush type PAINT with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
       "evidence": {
         "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
-        "historical_scoped_report": null
+        "historical_scoped_report": null,
+        "post_w251": {
+          "report": "mapping/codex_w2_geometry_color.json",
+          "scope": "Visible planar grid FLOAT_COLOR POINT. Constant full radius, no symmetry, full pressure. Dry MIX, blur and pinch smear at origin.",
+          "cases": {
+            "PAINT_0.5": "EXACT_MATCH",
+            "PAINT_0.8": "EXACT_MATCH",
+            "PAINT_1.0": "EXACT_MATCH"
+          },
+          "max_abs_error": 0.0
+        }
       },
-      "remaining": "Dedicated native brush implementation and direct positive Blender fixture; or explicit context required."
+      "remaining": "CORNER and byte colors, textured or partial radius strokes, symmetry, pressure, hidden regions, PBVH node boundaries and UI stroke routing. Wet mix and non-MIX modes."
     },
     {
       "id": "sculpt.brush.smear",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "criterion": "Actual Blender sculpt brush type SMEAR with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
       "evidence": {
         "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
-        "historical_scoped_report": null
+        "historical_scoped_report": null,
+        "post_w251": {
+          "report": "mapping/codex_w2_geometry_color.json",
+          "scope": "Visible planar grid FLOAT_COLOR POINT. Constant full radius, no symmetry, full pressure. Dry MIX, blur and pinch smear at origin.",
+          "cases": {
+            "SMEAR_0.5": "EXACT_MATCH",
+            "SMEAR_0.8": "EXACT_MATCH",
+            "SMEAR_1.0": "EXACT_MATCH"
+          },
+          "max_abs_error": 0.0
+        }
       },
-      "remaining": "Dedicated native brush implementation and direct positive Blender fixture; or explicit context required."
+      "remaining": "CORNER and byte colors, textured or partial radius strokes, symmetry, pressure, hidden regions, PBVH node boundaries and UI stroke routing. Drag and expand directions."
     },
     {
       "id": "sculpt.brush.blur",
-      "status": "UNTESTED",
+      "status": "PARTIAL",
       "criterion": "Actual Blender sculpt brush type BLUR with valid mode/undo, explicit geometric/texture/mask/visibility context and native mutation; compare actual fixture.",
       "evidence": {
         "inventory": "mapping/codex_w2_geometry_brush_inventory.json",
-        "historical_scoped_report": null
+        "historical_scoped_report": null,
+        "post_w251": {
+          "report": "mapping/codex_w2_geometry_color.json",
+          "scope": "Visible planar grid FLOAT_COLOR POINT. Constant full radius, no symmetry, full pressure. Dry MIX, blur and pinch smear at origin.",
+          "cases": {
+            "BLUR_0.5": "NUMERICAL_MATCH",
+            "BLUR_0.8": "EXACT_MATCH",
+            "BLUR_1.0": "NUMERICAL_MATCH"
+          },
+          "max_abs_error": 5.960464477539063e-08
+        }
       },
-      "remaining": "Dedicated native brush implementation and direct positive Blender fixture; or explicit context required."
+      "remaining": "CORNER and byte colors, textured or partial radius strokes, symmetry, pressure, hidden regions, PBVH node boundaries and UI stroke routing. Cross-node blur order."
     },
     {
       "id": "sculpt.mask_filter.mesh",
@@ -653,11 +699,11 @@
     }
   ],
   "tests_current_scope": {
-    "bmesh": 11,
+    "bmesh": 12,
     "geometry": 22,
     "modifiers": 16,
     "sculpt": 13,
-    "total": 62,
+    "total": 63,
     "failed": 0
   },
   "verification_reports": [
@@ -681,6 +727,38 @@
     "mapping/codex_w2_geometry_displacement_erase.json",
     "mapping/codex_w2_geometry_rotate_topology.json",
     "mapping/codex_w2_geometry_layer.json",
-    "mapping/codex_w2_geometry_nudge_thumb_context.json"
-  ]
+    "mapping/codex_w2_geometry_nudge_thumb_context.json",
+    "mapping/codex_w2_geometry_vert_slide.json",
+    "mapping/codex_w2_geometry_color.json",
+    "mapping/codex_w2_geometry_quad_volume.json",
+    "mapping/codex_w2_geometry_quad_volume_rejected.json"
+  ],
+  "checkpoint_a3_r11_curves": {
+    "status_counts": {
+      "PARTIAL": 36,
+      "QUALITY_COMPARISON": 1,
+      "NUMERICAL_MATCH": 4,
+      "UNTESTED": 13,
+      "FAILED": 1,
+      "CONTEXT_REQUIRED": 2
+    },
+    "scope": "Inventory recount only. Earlier evidence retained."
+  },
+  "post_w251_color_tests": {
+    "mode": "isolated rustc --test color_w2.rs, not a Cargo replay",
+    "passed": 4,
+    "failed": 0,
+    "rc": 0,
+    "differential_rc": 0,
+    "exact": 7,
+    "numerical": 2
+  },
+  "post258_recount": {
+    "PARTIAL": 39,
+    "QUALITY_COMPARISON": 1,
+    "NUMERICAL_MATCH": 4,
+    "UNTESTED": 10,
+    "FAILED": 1,
+    "CONTEXT_REQUIRED": 2
+  }
 }

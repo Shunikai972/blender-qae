@@ -1,0 +1,286 @@
+{
+  "wave": 202,
+  "blender_version": "5.2.2 LTS",
+  "passed": 4,
+  "total": 4,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "cryptomatte_murmurhash3_manifest_exact",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0,
+      "compared_names": [
+        "BgWall",
+        "Cube",
+        "HeroCube",
+        "Suzanne_01",
+        "ab",
+        "abc",
+        "abcd",
+        "abcde",
+        "aether.armor.left",
+        "unicode_\u00e9_\u03c0",
+        "x"
+      ],
+      "mismatches": {},
+      "blender_manifest": {
+        "HeroCube": "6be56bd9",
+        "BgWall": "aaa2a6df",
+        "Cube": "a8fce865",
+        "Suzanne_01": "3b4762c5",
+        "aether.armor.left": "ea546909",
+        "unicode_\u00e9_\u03c0": "67b75a8d",
+        "x": "3e9a9b1b",
+        "ab": "9bbfd75f",
+        "abc": "b3dd93fa",
+        "abcd": "43ed676a",
+        "abcde": "e89b9af6",
+        "object": "055ec73d"
+      }
+    },
+    {
+      "name": "cryptomatte_static_coverage",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.02,
+      "aether": [
+        {
+          "x": 24,
+          "hero_cov": 0.0,
+          "wall_cov": 1.0,
+          "mv_x": -0.0,
+          "mv_y": 0.0
+        },
+        {
+          "x": 32,
+          "hero_cov": 1.0,
+          "wall_cov": 0.0,
+          "mv_x": 25.7341,
+          "mv_y": 0.0
+        },
+        {
+          "x": 40,
+          "hero_cov": 1.0,
+          "wall_cov": 0.0,
+          "mv_x": 25.7341,
+          "mv_y": 0.0
+        },
+        {
+          "x": 48,
+          "hero_cov": 0.0,
+          "wall_cov": 1.0,
+          "mv_x": -0.0,
+          "mv_y": 0.0
+        },
+        {
+          "x": 56,
+          "hero_cov": 0.0,
+          "wall_cov": 1.0,
+          "mv_x": -0.0,
+          "mv_y": 0.0
+        },
+        {
+          "x": 64,
+          "hero_cov": 0.0,
+          "wall_cov": 1.0,
+          "mv_x": 0.0,
+          "mv_y": 0.0
+        },
+        {
+          "x": 72,
+          "hero_cov": 0.0,
+          "wall_cov": 1.0,
+          "mv_x": -0.0,
+          "mv_y": 0.0
+        }
+      ],
+      "blender": [
+        {
+          "x": 24,
+          "hero_cov": 0.0,
+          "wall_cov": 1.0,
+          "vec_x": -0.0,
+          "vec_next_x": 0.0
+        },
+        {
+          "x": 32,
+          "hero_cov": 1.0,
+          "wall_cov": 0.0,
+          "vec_x": 0.0,
+          "vec_next_x": -25.7341
+        },
+        {
+          "x": 40,
+          "hero_cov": 1.0,
+          "wall_cov": 0.0,
+          "vec_x": 0.0,
+          "vec_next_x": -25.7341
+        },
+        {
+          "x": 48,
+          "hero_cov": 0.0,
+          "wall_cov": 1.0,
+          "vec_x": 0.0,
+          "vec_next_x": 0.0
+        },
+        {
+          "x": 56,
+          "hero_cov": 0.0,
+          "wall_cov": 1.0,
+          "vec_x": 0.0,
+          "vec_next_x": -0.0
+        },
+        {
+          "x": 64,
+          "hero_cov": 0.0,
+          "wall_cov": 1.0,
+          "vec_x": 0.0,
+          "vec_next_x": -0.0
+        },
+        {
+          "x": 72,
+          "hero_cov": 0.0,
+          "wall_cov": 1.0,
+          "vec_x": 0.0,
+          "vec_next_x": -0.0
+        }
+      ]
+    },
+    {
+      "name": "cryptomatte_object_motion_blur_coverage",
+      "pass": true,
+      "max_error": 0.015625,
+      "tolerance": 0.06,
+      "aether": [
+        {
+          "x": 24,
+          "hero_cov": 0.0,
+          "wall_cov": 1.0,
+          "mv_x": -0.0,
+          "mv_y": 0.0
+        },
+        {
+          "x": 32,
+          "hero_cov": 0.15625,
+          "wall_cov": 0.84375,
+          "mv_x": 25.7341,
+          "mv_y": 0.0
+        },
+        {
+          "x": 40,
+          "hero_cov": 0.460938,
+          "wall_cov": 0.539062,
+          "mv_x": 25.7341,
+          "mv_y": 0.0
+        },
+        {
+          "x": 48,
+          "hero_cov": 0.5,
+          "wall_cov": 0.5,
+          "mv_x": -0.0,
+          "mv_y": 0.0
+        },
+        {
+          "x": 56,
+          "hero_cov": 0.421875,
+          "wall_cov": 0.578125,
+          "mv_x": -0.0,
+          "mv_y": 0.0
+        },
+        {
+          "x": 64,
+          "hero_cov": 0.101562,
+          "wall_cov": 0.898438,
+          "mv_x": 0.0,
+          "mv_y": 0.0
+        },
+        {
+          "x": 72,
+          "hero_cov": 0.0,
+          "wall_cov": 1.0,
+          "mv_x": -0.0,
+          "mv_y": 0.0
+        }
+      ],
+      "blender": [
+        {
+          "x": 24,
+          "hero_cov": 0.0,
+          "wall_cov": 1.0,
+          "vec_x": 0.0,
+          "vec_next_x": 0.0
+        },
+        {
+          "x": 32,
+          "hero_cov": 0.15625,
+          "wall_cov": 0.84375,
+          "vec_x": 0.0,
+          "vec_next_x": 0.0
+        },
+        {
+          "x": 40,
+          "hero_cov": 0.453125,
+          "wall_cov": 0.546875,
+          "vec_x": 0.0,
+          "vec_next_x": 0.0
+        },
+        {
+          "x": 48,
+          "hero_cov": 0.5,
+          "wall_cov": 0.5,
+          "vec_x": 0.0,
+          "vec_next_x": 0.0
+        },
+        {
+          "x": 56,
+          "hero_cov": 0.40625,
+          "wall_cov": 0.59375,
+          "vec_x": 0.0,
+          "vec_next_x": 0.0
+        },
+        {
+          "x": 64,
+          "hero_cov": 0.09375,
+          "wall_cov": 0.90625,
+          "vec_x": 0.0,
+          "vec_next_x": 0.0
+        },
+        {
+          "x": 72,
+          "hero_cov": 0.0,
+          "wall_cov": 1.0,
+          "vec_x": 0.0,
+          "vec_next_x": 0.0
+        }
+      ]
+    },
+    {
+      "name": "object_motion_vector_px",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.5,
+      "aether_mv_x": {
+        "24": -0.0,
+        "32": 25.7341,
+        "56": -0.0,
+        "64": 0.0,
+        "72": -0.0
+      },
+      "blender_vec_z": {
+        "24": 0.0,
+        "32": -25.7341,
+        "56": -0.0,
+        "64": -0.0,
+        "72": -0.0
+      },
+      "blender_vec_x": {
+        "24": -0.0,
+        "32": 0.0,
+        "56": 0.0,
+        "64": 0.0,
+        "72": 0.0
+      }
+    }
+  ]
+}

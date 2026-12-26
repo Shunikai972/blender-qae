@@ -11,6 +11,7 @@ pub mod metaball;
 pub mod media_data;
 pub mod persistence;
 pub mod frame_document;
+pub mod object_constraints;
 pub mod join;
 use aether_core::{
     AetherError, CorrespondenceStatus, ElementMappingRecord, IdAllocator, MaterialId, MeshId,
@@ -73,8 +74,18 @@ impl SceneObject {
     /// Evaluated world-space mesh (source -> modifiers -> object world transform).
     pub fn evaluate_world_mesh(&self) -> (Mesh, Vec<String>) {
         let (local, notes) = self.evaluate_local_mesh();
-        (local.transformed(self.transform.to_matrix()), notes)
+        (world_from_owned(local, self.transform.to_matrix()), notes)
     }
+}
+
+/// A modifier stack has already produced an owned local mesh. Reuse its
+/// storage when applying the world matrix; normals must reflect transformed faces.
+pub(crate) fn world_from_owned(mut mesh: Mesh, matrix: aether_math::Mat4) -> Mesh {
+    for vertex in &mut mesh.vertices {
+        *vertex=matrix.transform_point(Vec3::from_array(*vertex)).to_array();
+    }
+    mesh.recompute_normals();
+    mesh
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -103,6 +114,10 @@ pub struct Scene {
     pub objects: BTreeMap<ObjectId, SceneObject>,
     #[serde(default)]
     pub edit_selections: BTreeMap<ObjectId, MeshSelection>,
+    /// Canonical authored object constraints. Legacy JSON without the field
+    /// remains empty; empty maps do not change the serialized field set.
+    #[serde(default,skip_serializing_if="BTreeMap::is_empty")]
+    pub object_constraints:BTreeMap<ObjectId,Vec<object_constraints::ObjectConstraintRecord>>,
     pub semantics: SemanticGraph,
     pub memory: ProjectMemory,
 }
@@ -121,6 +136,7 @@ impl Scene {
             allocator,
             objects: BTreeMap::new(),
             edit_selections: BTreeMap::new(),
+            object_constraints:BTreeMap::new(),
             semantics: SemanticGraph::default(),
             memory: ProjectMemory::default(),
         }
@@ -247,6 +263,16 @@ impl Scene {
     pub fn apply_transform(&mut self, object_name: &str) -> Result<(), AetherError> {
         let obj=self.find_by_name(object_name).ok_or_else(||AetherError::NotFound(format!("Object '{object_name}'")))?;
         let id=obj.id;
+        if !self.object_constraints.is_empty(){
+            // Legacy raw transform apply cannot silently ignore active constraints
+            // on the selected object, its ancestry or descendants.
+            let mut queue=vec![id];let mut visited=std::collections::BTreeSet::new();
+            while let Some(oid)=queue.pop(){
+                if !visited.insert(oid){return Err(AetherError::InvalidInput("Cyclic apply transform hierarchy".into()))}
+                if self.has_effective_object_constraints_in_ancestry(oid)?{return Err(AetherError::InvalidInput("Constrained apply transform requires explicit evaluated bake context".into()))}
+                queue.extend(self.objects.values().filter(|o|o.parent==Some(oid)).map(|o|o.id));
+            }
+        }
         let is_empty=obj.object_type=="EMPTY"&&obj.source_mesh.vertices.is_empty()&&obj.source_mesh.edges.is_empty()&&obj.source_mesh.faces.is_empty();
         if obj.object_type!="MESH"&&!is_empty{return Err(AetherError::InvalidInput("Apply transform requires mesh or empty context; object data transform not modeled".into()))}
         if !is_empty&&self.mesh_users(obj.mesh_id)>1 {
@@ -349,8 +375,19 @@ impl Scene {
         if !touch_tol_m.is_finite()||touch_tol_m<0. {
             return Err(AetherError::InvalidInput("Invalid spatial tolerance".into()))
         }
-        let evals=self.objects.values().map(|o|Ok((o.id,o.name.clone(),self.evaluate_object_world_mesh(o.id)?.0)))
-            .collect::<Result<Vec<_>,AetherError>>()?;
+        let evals=if self.object_constraints.is_empty(){
+            self.objects.values().map(|o|Ok((o.id,o.name.clone(),self.evaluate_object_world_mesh(o.id)?.0)))
+                .collect::<Result<Vec<_>,AetherError>>()?
+        }else{
+            // Evaluate canonical matrices once, not recursively per object; no
+            // request-local animation/parent inverse options are invented here.
+            let mut rt=frame::FrameRuntime::default();
+            rt.evaluate_demand(self,&frame::FrameOptions::default(),&frame::FrameDemand::default(),1)?;
+            self.objects.values().map(|o|{
+                let m=rt.matrix(o.id).ok_or_else(||AetherError::InvalidInput("Missing evaluated semantic matrix".into()))?;
+                Ok((o.id,o.name.clone(),o.evaluate_local_mesh().0.transformed(m)))
+            }).collect::<Result<Vec<_>,AetherError>>()?
+        };
         let mut next=self.semantics.clone();
         next.clear_inferred();
         for i in 0..evals.len() {
@@ -395,6 +432,7 @@ impl Scene {
                             oa.source_mesh.vertices.len(),oa.source_mesh.faces.len(),
                             ob.source_mesh.vertices.len(),ob.source_mesh.faces.len()));
                     }
+                    if self.object_constraints.get(id)!=other.object_constraints.get(id){details.push("object constraints changed".into());}
                     if oa.parent!=ob.parent {details.push("parent changed".into());}
                     if oa.collection!=ob.collection {details.push("collection changed".into());}
                     if oa.object_type!=ob.object_type {details.push("object type changed".into());}
@@ -443,6 +481,9 @@ impl Scene {
         let dir=Vec3::from_array(preferred_axis).try_normalize().unwrap_or(Vec3::X);
         let mov_id=self.find_by_name(movable).ok_or_else(||AetherError::NotFound(movable.into()))?.id;
         let fixed_id=self.find_by_name(fixed).ok_or_else(||AetherError::NotFound(fixed.into()))?.id;
+        if !self.object_constraints.is_empty()&&(self.has_effective_object_constraints_in_ancestry(mov_id)?||self.has_effective_object_constraints_in_ancestry(fixed_id)?){
+            return Err(AetherError::InvalidInput("Constrained clearance requires explicit evaluated solve context".into()))
+        }
         // A fixed descendant would move together with the movable object.
         let mut current=Some(fixed_id);
         let mut visited=std::collections::BTreeSet::new();
@@ -497,7 +538,8 @@ impl Scene {
 
     pub fn load_json(path: &Path) -> Result<Self, AetherError> {
         let content = fs::read_to_string(path).map_err(|e| AetherError::IoError(e.to_string()))?;
-        serde_json::from_str(&content).map_err(|e| AetherError::IoError(e.to_string()))
+        let scene:Self=serde_json::from_str(&content).map_err(|e|AetherError::IoError(e.to_string()))?;
+        scene.validate_object_constraints()?;Ok(scene)
     }
 }
 

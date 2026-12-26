@@ -2,11 +2,11 @@
 
 ## Implémentation (`crates/aether_render/` uniquement)
 
-- [cycles_tables.rs](file:///<AETHER_ROOT>/crates/aether_render/src/gpu/pathtrace/cycles_tables.rs) : ajout des 4 tables exactes Apache-2.0 extraites de `upstream/blender/intern/cycles/scene/shader.tables` (`table_ggx_glass_E[4096]`, `table_ggx_glass_Eavg[256]`, `table_ggx_glass_inv_E[4096]`, `table_ggx_glass_inv_Eavg[256]`, total `15 904` floats).
-- [pathtrace.rs](file:///<AETHER_ROOT>/crates/aether_render/src/gpu/pathtrace.rs) :
+- [cycles_tables.rs](../crates/aether_render/src/gpu/pathtrace/cycles_tables.rs) : ajout des 4 tables exactes Apache-2.0 extraites de `upstream/blender/intern/cycles/scene/shader.tables` (`table_ggx_glass_E[4096]`, `table_ggx_glass_Eavg[256]`, `table_ggx_glass_inv_E[4096]`, `table_ggx_glass_inv_Eavg[256]`, total `15 904` floats).
+- [pathtrace.rs](../crates/aether_render/src/gpu/pathtrace.rs) :
   - Ajout de `cycles_lut_3d` (`kernel/util/lookup_table.h:49-72`) et `ggx_glass_energy_comp` (`kernel/closure/bsdf_microfacet.h:448-484`).
   - Câblage sur `BsdfGlass` (`kind == 3u`), `Principled BSDF` Transmission volumique (`fss = sqrt(base_color)`), et `Principled BSDF Thin Wall` rugueux (`ggx_multiscatter_boost`).
-- Exemple & suite différentielle : [wave194_cycles_multiggx_glass.rs](file:///<AETHER_ROOT>/crates/aether_render/examples/wave194_cycles_multiggx_glass.rs), [verify_wave194.py](file:///<AETHER_ROOT>/tests/differential/verify_wave194.py), [wave194_parity_report.json](file:///<AETHER_ROOT>/mapping/wave194_parity_report.json).
+- Exemple & suite différentielle : [wave194_cycles_multiggx_glass.rs](../crates/aether_render/examples/wave194_cycles_multiggx_glass.rs), [verify_wave194.py](../tests/differential/verify_wave194.py), [wave194_parity_report.json](../mapping/wave194_parity_report.json).
 
 ## Résultats différentiels vs Blender 5.2.2 LTS (`d13f752e3b9c`, float32 EXR, BOX filter, `use_adaptive_sampling = False`, 2048 SPP)
 

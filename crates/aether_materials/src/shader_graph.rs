@@ -162,6 +162,59 @@ pub enum ShaderNodeKind {
     UvMap,
     VertexColor { color: [f32; 3] },
     Wireframe { size: f32 },
+    Raycast { distance: f32, only_local: bool },
+    /// Cycles `ShaderNodeCameraData` (`svm/camera.h:14-35`).
+    CameraData,
+    /// Cycles `ShaderNodeNewGeometry` (`svm/geometry.h:20-85`).
+    NewGeometry,
+    /// Cycles `ShaderNodeLightPath` (`svm/light_path.h:14-106`).
+    LightPath,
+    /// Cycles `ShaderNodeObjectInfo` (`svm/geometry.h:89-125`).
+    ObjectInfo,
+    /// Cycles `ShaderNodeNormal` (`svm/normal.h:12-27`).
+    NormalVec { direction: [f32; 3] },
+    /// Cycles `ShaderNodeFloatCurve` (`svm/ramp.h:136-154`).
+    FloatCurve { min_x: f32, max_x: f32, extrapolate: bool, table: Vec<f32> },
+    /// Cycles `ShaderNodeRGBCurve` (`svm/ramp.h:114-134`, `mapR(mapI(t))`).
+    RgbCurve { min_x: f32, max_x: f32, extrapolate: bool, table: Vec<[f32; 3]> },
+    /// Cycles `ShaderNodeVectorCurve` (`svm/ramp.h:114-134`, non-premul).
+    VectorCurve { min_x: f32, max_x: f32, extrapolate: bool, table: Vec<[f32; 3]> },
+    /// Cycles `ShaderNodeTangent` (`svm/tex_coord.h:344-417`).
+    Tangent { radial: bool, axis: usize },
+    /// Cycles `ShaderNodeHairInfo` (`svm/geometry.h:191-222`; zeros on triangle meshes).
+    HairInfo,
+    /// Cycles `ShaderNodePointInfo` (`svm/geometry.h:229-245`; zeros on triangle meshes).
+    PointInfo,
+    /// Cycles `ShaderNodeVolumeInfo` (zeros outside volume domains).
+    VolumeInfo,
+    /// Cycles `ShaderNodeParticleInfo` (zeros on non-particle meshes).
+    ParticleInfo,
+    /// Cycles `ShaderNodeBsdfRayPortal` (`closure/bsdf_ray_portal.h:22-58`).
+    BsdfRayPortal { color: [f32; 3] },
+    /// Cycles `ShaderNodeVolumeCoefficients` (`svm/closure.h:1254-1298`).
+    VolumeCoefficients { scatter: [f32; 3], absorption: [f32; 3], emission: [f32; 3], anisotropy: f32 },
+    /// EEVEE `ShaderNodeEeveeSpecular` (no Cycles SVM op; dielectric + coat surface fallback).
+    EeveeSpecular { base_color: [f32; 3], specular: [f32; 3], roughness: f32 },
+    /// Cycles `ShaderNodeAttribute` (`svm/attribute.h:93-155`).
+    Attribute { name: String, domain: String },
+    /// Cycles/EEVEE `ShaderNodeVertexColor` with real `mesh.vertex_colors` lookup, active fallback, and alpha.
+    VertexColorAttr { layer_name: String, fallback: [f32; 3] },
+    /// `ShaderNodeGroup` placeholder flattened by `flatten_shader_node_groups*`.
+    Group { group_name: String },
+    /// `ShaderNodeCustomGroup` placeholder (subclass of `ShaderNodeGroup`) flattened by `flatten_shader_node_groups*`.
+    CustomGroup { group_name: String },
+    /// Cycles `ShaderNodeOutputAOV` (`svm/aov.h:14-61`).
+    OutputAov { name: String, is_color: bool },
+    /// Cycles `ShaderNodeOutputLight` (`node_shader_output_light.cc:11-30`).
+    OutputLight,
+    /// Freestyle `ShaderNodeOutputLineStyle` (`BlenderStrokeRenderer.cpp:335-398`).
+    OutputLineStyle { color: [f32; 3], color_fac: f32, alpha: f32, alpha_fac: f32, blend_type: u32, use_clamp: bool },
+    /// OSL `ShaderNodeScript` (fail-closed: `oslc` / `liboslexec.dll` absent in this environment).
+    Script { name: String },
+    /// EEVEE `ShaderNodeShaderToRGB` (`gpu_shader_material_shader_to_rgba.glsl:6-14`).
+    ShaderToRgb,
+    /// Freestyle `ShaderNodeUVAlongStroke` (`BlenderStrokeRenderer.cpp:400-425`).
+    UvAlongStroke { use_tips: bool },
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -607,6 +660,138 @@ impl ShaderNodeTree {
                     ShaderNodeKind::LightFalloff { smooth } => {
                         let d2 = (p_cur.length_sq() as f32) + smooth.max(0.0);
                         scalars.insert(node.id.clone(), 1.0 / d2.max(1e-6));
+                    }
+                    ShaderNodeKind::Raycast { distance, .. } => {
+                        // CPU material preview lacks a scene BVH; report miss defaults matching Cycles (`raycast.h:121-125`).
+                        scalars.insert(node.id.clone(), 0.0);
+                        colors.insert(node.id.clone(), [(*distance).max(0.0), 0.0, 0.0]);
+                    }
+                    ShaderNodeKind::CameraData => {
+                        // CPU material preview lacks camera state; report unit view vector and zero depth.
+                        scalars.insert(node.id.clone(), 0.0);
+                        colors.insert(node.id.clone(), [0.0, 0.0, 1.0]);
+                    }
+                    ShaderNodeKind::NewGeometry => {
+                        scalars.insert(node.id.clone(), 0.0);
+                        colors.insert(node.id.clone(), [p_cur.x as f32, p_cur.y as f32, p_cur.z as f32]);
+                    }
+                    ShaderNodeKind::LightPath => {
+                        // CPU material preview evaluates direct camera-ray defaults.
+                        scalars.insert(node.id.clone(), 1.0);
+                        colors.insert(node.id.clone(), [1.0, 1.0, 1.0]);
+                    }
+                    ShaderNodeKind::ObjectInfo => {
+                        // CPU material preview lacks per-object scene metadata.
+                        scalars.insert(node.id.clone(), 0.0);
+                        colors.insert(node.id.clone(), [1.0, 1.0, 1.0]);
+                    }
+                    ShaderNodeKind::NormalVec { direction } => {
+                        let dlen = (direction[0] * direction[0] + direction[1] * direction[1] + direction[2] * direction[2]).sqrt().max(1e-8);
+                        let d = [direction[0] / dlen, direction[1] / dlen, direction[2] / dlen];
+                        let n_in = self.links.iter().find(|l| l.to == node.id && l.to_socket == "Normal").and_then(|l| colors.get(&l.from).copied()).unwrap_or([0.0, 0.0, 1.0]);
+                        let nlen = (n_in[0] * n_in[0] + n_in[1] * n_in[1] + n_in[2] * n_in[2]).sqrt().max(1e-8);
+                        let dot_v = (d[0] * n_in[0] + d[1] * n_in[1] + d[2] * n_in[2]) / nlen;
+                        scalars.insert(node.id.clone(), dot_v);
+                        colors.insert(node.id.clone(), d);
+                    }
+                    ShaderNodeKind::FloatCurve { min_x, max_x, extrapolate, table } => {
+                        let fac = self.links.iter().find(|l| l.to == node.id && matches!(l.to_socket.as_str(), "Fac" | "Factor")).and_then(|l| scalars.get(&l.from).copied()).unwrap_or(1.0);
+                        let v_in = self.links.iter().find(|l| l.to == node.id && l.to_socket == "Value").and_then(|l| scalars.get(&l.from).copied()).unwrap_or(0.0);
+                        let rel = (v_in - min_x) / (max_x - min_x).max(1e-6);
+                        let mapped = crate::shader_curves::eval_float_ramp_lookup(table, rel, *extrapolate);
+                        let out = (1.0 - fac) * v_in + fac * mapped;
+                        scalars.insert(node.id.clone(), out);
+                        colors.insert(node.id.clone(), [out, out, out]);
+                    }
+                    ShaderNodeKind::RgbCurve { min_x, max_x, extrapolate, table } | ShaderNodeKind::VectorCurve { min_x, max_x, extrapolate, table } => {
+                        let fac = self.links.iter().find(|l| l.to == node.id && matches!(l.to_socket.as_str(), "Fac" | "Factor")).and_then(|l| scalars.get(&l.from).copied()).unwrap_or(1.0);
+                        let c_in = self.links.iter().find(|l| l.to == node.id && matches!(l.to_socket.as_str(), "Color" | "Vector")).and_then(|l| colors.get(&l.from).copied()).unwrap_or([0.0; 3]);
+                        let span = (max_x - min_x).max(1e-6);
+                        let r = crate::shader_curves::eval_rgb_ramp_lookup(table, (c_in[0] - min_x) / span, *extrapolate)[0];
+                        let g = crate::shader_curves::eval_rgb_ramp_lookup(table, (c_in[1] - min_x) / span, *extrapolate)[1];
+                        let b = crate::shader_curves::eval_rgb_ramp_lookup(table, (c_in[2] - min_x) / span, *extrapolate)[2];
+                        colors.insert(node.id.clone(), [(1.0 - fac) * c_in[0] + fac * r, (1.0 - fac) * c_in[1] + fac * g, (1.0 - fac) * c_in[2] + fac * b]);
+                    }
+                    ShaderNodeKind::Tangent { radial, axis } => {
+                        let t = if *radial {
+                            let gx = p_cur.x as f32 - 0.5;
+                            let gy = p_cur.y as f32 - 0.5;
+                            let gz = p_cur.z as f32 - 0.5;
+                            match axis % 3 { 0 => [0.0, -gz, gy], 1 => [-gz, 0.0, gx], _ => [-gy, gx, 0.0] }
+                        } else { [1.0, 0.0, 0.0] };
+                        colors.insert(node.id.clone(), t);
+                    }
+                    ShaderNodeKind::HairInfo | ShaderNodeKind::PointInfo | ShaderNodeKind::VolumeInfo | ShaderNodeKind::ParticleInfo => {
+                        scalars.insert(node.id.clone(), 0.0);
+                        colors.insert(node.id.clone(), [0.0, 0.0, 0.0]);
+                    }
+                    ShaderNodeKind::BsdfRayPortal { color } => {
+                        bsdf.base_color = *color;
+                    }
+                    ShaderNodeKind::VolumeCoefficients { scatter, absorption, .. } => {
+                        scalars.insert(node.id.clone(), (scatter[0] + absorption[0]).max(0.0));
+                    }
+                    ShaderNodeKind::EeveeSpecular { base_color, roughness, .. } => {
+                        bsdf.base_color = *base_color;
+                        bsdf.roughness = roughness.clamp(0.0, 1.0);
+                    }
+                    ShaderNodeKind::Attribute { .. } => {
+                        // CPU material preview lacks mesh attribute buffers; emit attribute-not-found defaults.
+                        scalars.insert(node.id.clone(), 0.0);
+                        colors.insert(node.id.clone(), [0.0, 0.0, 0.0]);
+                    }
+                    ShaderNodeKind::VertexColorAttr { fallback, .. } => {
+                        scalars.insert(node.id.clone(), 1.0);
+                        colors.insert(node.id.clone(), *fallback);
+                    }
+                    ShaderNodeKind::Group { .. } | ShaderNodeKind::CustomGroup { .. } => {
+                        // Unflattened group placeholders produce neutral defaults on CPU preview.
+                        scalars.insert(node.id.clone(), 0.0);
+                        colors.insert(node.id.clone(), [0.0, 0.0, 0.0]);
+                    }
+                    ShaderNodeKind::OutputAov { is_color, .. } => {
+                        if *is_color {
+                            let c = self.links.iter().find(|l| l.to == node.id && l.to_socket == "Color").and_then(|l| colors.get(&l.from).copied()).unwrap_or([0.0; 3]);
+                            colors.insert(node.id.clone(), c);
+                        } else {
+                            let v = self.links.iter().find(|l| l.to == node.id && l.to_socket == "Value").and_then(|l| scalars.get(&l.from).copied()).unwrap_or(0.0);
+                            scalars.insert(node.id.clone(), v);
+                            colors.insert(node.id.clone(), [v, v, v]);
+                        }
+                    }
+                    ShaderNodeKind::OutputLight => {}
+                    ShaderNodeKind::OutputLineStyle { color, color_fac, alpha, alpha_fac, use_clamp, .. } => {
+                        let base_c = self.links.iter().find(|l| l.to == node.id && l.to_socket == "Base Color").and_then(|l| colors.get(&l.from).copied()).unwrap_or([0.0; 3]);
+                        let c = self.links.iter().find(|l| l.to == node.id && l.to_socket == "Color").and_then(|l| colors.get(&l.from).copied()).unwrap_or(*color);
+                        let cf = self.links.iter().find(|l| l.to == node.id && l.to_socket == "Color Fac").and_then(|l| scalars.get(&l.from).copied()).unwrap_or(*color_fac);
+                        let base_a = self.links.iter().find(|l| l.to == node.id && l.to_socket == "Base Alpha").and_then(|l| scalars.get(&l.from).copied()).unwrap_or(1.0);
+                        let a = self.links.iter().find(|l| l.to == node.id && l.to_socket == "Alpha").and_then(|l| scalars.get(&l.from).copied()).unwrap_or(*alpha);
+                        let af = self.links.iter().find(|l| l.to == node.id && l.to_socket == "Alpha Fac").and_then(|l| scalars.get(&l.from).copied()).unwrap_or(*alpha_fac).clamp(0.0, 1.0);
+                        let mut out_c = lerp3(base_c, c, cf);
+                        let mut out_a = base_a + (a - base_a) * af;
+                        if *use_clamp {
+                            out_c = [out_c[0].clamp(0.0, 1.0), out_c[1].clamp(0.0, 1.0), out_c[2].clamp(0.0, 1.0)];
+                            out_a = out_a.clamp(0.0, 1.0);
+                        }
+                        colors.insert(node.id.clone(), out_c);
+                        scalars.insert(node.id.clone(), out_a);
+                        bsdf.base_color = out_c;
+                        bsdf.alpha = out_a;
+                    }
+                    ShaderNodeKind::Script { .. } => {
+                        // OSL runtime unavailable; do not fake execution.
+                    }
+                    ShaderNodeKind::ShaderToRgb => {
+                        let out_c = [
+                            bsdf.base_color[0] + bsdf.emission_color[0] * bsdf.emission_strength,
+                            bsdf.base_color[1] + bsdf.emission_color[1] * bsdf.emission_strength,
+                            bsdf.base_color[2] + bsdf.emission_color[2] * bsdf.emission_strength,
+                        ];
+                        colors.insert(node.id.clone(), out_c);
+                        scalars.insert(node.id.clone(), bsdf.alpha);
+                    }
+                    ShaderNodeKind::UvAlongStroke { .. } => {
+                        colors.insert(node.id.clone(), [p_cur.x as f32, p_cur.y as f32, 0.0]);
                     }
                 }
                 done.insert(node.id.clone());

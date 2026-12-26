@@ -1,0 +1,81 @@
+{
+  "wave": "W279",
+  "suite": "physics_cloth_pressure_sewing_parity",
+  "blender_version": "5.2.2 LTS",
+  "build_hash": "d13f752e3b9c",
+  "passed": 6,
+  "failed": 0,
+  "total": 6,
+  "max_abs_error": 0.09019926400000067,
+  "checks": [
+    {
+      "id": "physics.pressure.force_conservation_and_scaling",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "net_force": 0.0,
+        "sym_err": 0.0,
+        "scale_err": 0.0,
+        "zero_err": 0.0
+      }
+    },
+    {
+      "id": "physics.pressure.open_quad_exact_force",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "total_fz": 12.0,
+        "expected_fz": 12.0,
+        "p_eff": 6.0
+      }
+    },
+    {
+      "id": "physics.pressure.boyle_volume_term",
+      "status": "PASS",
+      "max_abs_error": 2.9620750296999176e-13,
+      "detail": {
+        "p_eff_big": 2.296296296296,
+        "exp_big": 2.2962962962962963,
+        "p_eff_small": 10.0,
+        "exp_small": 10.0
+      }
+    },
+    {
+      "id": "physics.pressure.live_multiframe_sign_and_scaling",
+      "status": "PASS",
+      "max_abs_error": 0.09019926400000067,
+      "detail": {
+        "blender_p3_f6_vol": 8.84826694,
+        "rust_p3_f6_vol": 8.758068,
+        "blender_n3_f6_vol": 6.41744515,
+        "rust_n3_f6_vol": 7.314804,
+        "blender_f2_f6_vol": 10.70757713,
+        "rust_f2_f6_vol": 9.583819,
+        "solver_step_vol_diff_note": "Symplectic explicit vs Blender Baraff-Witkin implicit CG"
+      }
+    },
+    {
+      "id": "physics.sewing.force_formula_and_zero_unlimited",
+      "status": "PASS",
+      "max_abs_error": 1.1723955140041653e-13,
+      "detail": {
+        "sf_2": 2.0,
+        "sf_20": 19.999996821086,
+        "sf_0": 19.999996821086,
+        "expected_unclamped": 19.999996821086118
+      }
+    },
+    {
+      "id": "physics.sewing.live_blender_clamp_and_pins",
+      "status": "PASS",
+      "max_abs_error": 0.0,
+      "detail": {
+        "blender_sew_2_f6_gap": 0.81636125,
+        "blender_sew_20_f6_gap": 0.35662287,
+        "blender_sew_0_f6_gap": 0.35662287,
+        "zero_eq_20_err": 0.0,
+        "pins_ok": true
+      }
+    }
+  ]
+}

@@ -1,10 +1,14 @@
 """Read-only live actual JSON-RPC operator.describe audit on linked W2 example."""
 from pathlib import Path
+import sys
 import collections,json,hashlib,subprocess
 ROOT=Path(__file__).resolve().parents[2]
 BIN=ROOT/"target/codex_w2_operators/debug/examples/codex_w2_operators.exe"
 CAT=ROOT/"mapping/operators.json";STATIC=ROOT/"mapping/wave84_operator_audit.json"
 REPORT=ROOT/"mapping/codex_w2_r6_live_operator_audit.json"
+if "--codex-r11" in sys.argv:
+    STATIC=ROOT/"mapping/codex_w2_r11_static_operator_audit.json"
+    REPORT=ROOT/"mapping/codex_w2_r11_live_operator_audit.json"
 def sha(p):
     with p.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
 def main():

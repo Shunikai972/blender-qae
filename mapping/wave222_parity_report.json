@@ -1,0 +1,249 @@
+{
+  "wave": 222,
+  "blender_version": "5.2.2 LTS",
+  "passed": 15,
+  "total": 15,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "mix_multiply",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.35712,
+        0.3108,
+        0.36394
+      ],
+      "blender": [
+        0.35712,
+        0.3108,
+        0.36394
+      ]
+    },
+    {
+      "name": "mix_screen",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.77488,
+        0.7322,
+        0.72906
+      ],
+      "blender": [
+        0.77488,
+        0.7322,
+        0.72906
+      ]
+    },
+    {
+      "name": "mix_overlay",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.63376,
+        0.5166,
+        0.57212
+      ],
+      "blender": [
+        0.63376,
+        0.5166,
+        0.57212
+      ]
+    },
+    {
+      "name": "mix_soft_light",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.657907,
+        0.45829,
+        0.590314
+      ],
+      "blender": [
+        0.657907,
+        0.45829,
+        0.590314
+      ]
+    },
+    {
+      "name": "mix_difference",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.524,
+        0.448,
+        0.333
+      ],
+      "blender": [
+        0.524,
+        0.448,
+        0.333
+      ]
+    },
+    {
+      "name": "mix_color_dodge",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.865385,
+        0.705645,
+        0.822281
+      ],
+      "blender": [
+        0.865385,
+        0.705645,
+        0.822281
+      ]
+    },
+    {
+      "name": "mix_hue",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.424,
+        0.646,
+        0.472714
+      ],
+      "blender": [
+        0.424,
+        0.646,
+        0.472714
+      ]
+    },
+    {
+      "name": "map_stepped",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.7,
+        0.7,
+        0.7
+      ],
+      "blender": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    {
+      "name": "map_smoothstep",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.2728,
+        0.2728,
+        0.2728
+      ],
+      "blender": [
+        0.2728,
+        0.2728,
+        0.2728
+      ]
+    },
+    {
+      "name": "map_smootherstep",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.0005,
+      "aether": [
+        0.751346,
+        0.751346,
+        0.751346
+      ],
+      "blender": [
+        0.751346,
+        0.751346,
+        0.751346
+      ]
+    },
+    {
+      "name": "voronoi_randomness_035",
+      "pass": true,
+      "max_error": 3.1e-05,
+      "tolerance": 0.0005,
+      "aether": [
+        0.528717,
+        0.528717,
+        0.528717
+      ],
+      "blender": [
+        0.528748,
+        0.528748,
+        0.528748
+      ]
+    },
+    {
+      "name": "ramp_hsv_near",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.002,
+      "aether": [
+        0.9,
+        0.15,
+        0.793
+      ],
+      "blender": [
+        0.9,
+        0.15,
+        0.793
+      ]
+    },
+    {
+      "name": "ramp_hsv_far",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.002,
+      "aether": [
+        0.403,
+        0.9,
+        0.15
+      ],
+      "blender": [
+        0.403,
+        0.9,
+        0.15
+      ]
+    },
+    {
+      "name": "ramp_hsl_cw",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.002,
+      "aether": [
+        0.403,
+        0.9,
+        0.15
+      ],
+      "blender": [
+        0.403,
+        0.9,
+        0.15
+      ]
+    },
+    {
+      "name": "ramp_hsl_ccw",
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.002,
+      "aether": [
+        0.9,
+        0.15,
+        0.793
+      ],
+      "blender": [
+        0.9,
+        0.15,
+        0.793
+      ]
+    }
+  ]
+}

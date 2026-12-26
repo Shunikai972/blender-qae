@@ -1,0 +1,4305 @@
+{
+  "reference": "Blender 5.2.2 d13f752e3b9c",
+  "checks": [
+    {
+      "id": "root.lifecycle.default_none.base[0]",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.default_none.base[1]",
+      "status": "EXACT_MATCH",
+      "expected": 2.0,
+      "actual": 2.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.default_none.base[2]",
+      "status": "EXACT_MATCH",
+      "expected": 3.0,
+      "actual": 3.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.default_none.world[0]",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.default_none.world[1]",
+      "status": "EXACT_MATCH",
+      "expected": 2.0,
+      "actual": 2.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.default_none.world[2]",
+      "status": "EXACT_MATCH",
+      "expected": 3.0,
+      "actual": 3.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.default_none.constraints[0].name",
+      "status": "EXACT_MATCH",
+      "expected": "Copy Location",
+      "actual": "Copy Location"
+    },
+    {
+      "id": "root.lifecycle.default_none.constraints[0].type",
+      "status": "EXACT_MATCH",
+      "expected": "COPY_LOCATION",
+      "actual": "COPY_LOCATION"
+    },
+    {
+      "id": "root.lifecycle.default_none.constraints[0].target",
+      "status": "EXACT_MATCH",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "id": "root.lifecycle.default_none.constraints[0].axes[0]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.default_none.constraints[0].axes[1]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.default_none.constraints[0].axes[2]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.default_none.constraints[0].invert[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.default_none.constraints[0].invert[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.default_none.constraints[0].invert[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.default_none.constraints[0].offset",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.default_none.constraints[0].influence",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.default_none.constraints[0].mute",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.default_none.constraints[0].owner_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.default_none.constraints[0].target_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.single.base[0]",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.single.base[1]",
+      "status": "EXACT_MATCH",
+      "expected": 2.0,
+      "actual": 2.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.single.base[2]",
+      "status": "EXACT_MATCH",
+      "expected": 3.0,
+      "actual": 3.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.single.world[0]",
+      "status": "EXACT_MATCH",
+      "expected": 2.0,
+      "actual": 2.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.single.world[1]",
+      "status": "EXACT_MATCH",
+      "expected": 2.0,
+      "actual": 2.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.single.world[2]",
+      "status": "EXACT_MATCH",
+      "expected": 1.25,
+      "actual": 1.25,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.single.constraints[0].name",
+      "status": "EXACT_MATCH",
+      "expected": "Copy Location",
+      "actual": "Copy Location"
+    },
+    {
+      "id": "root.lifecycle.single.constraints[0].type",
+      "status": "EXACT_MATCH",
+      "expected": "COPY_LOCATION",
+      "actual": "COPY_LOCATION"
+    },
+    {
+      "id": "root.lifecycle.single.constraints[0].target",
+      "status": "EXACT_MATCH",
+      "expected": "TargetB",
+      "actual": "TargetB"
+    },
+    {
+      "id": "root.lifecycle.single.constraints[0].axes[0]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.single.constraints[0].axes[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.single.constraints[0].axes[2]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.single.constraints[0].invert[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.single.constraints[0].invert[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.single.constraints[0].invert[2]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.single.constraints[0].offset",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.single.constraints[0].influence",
+      "status": "EXACT_MATCH",
+      "expected": 0.25,
+      "actual": 0.25,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.single.constraints[0].mute",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.single.constraints[0].owner_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.single.constraints[0].target_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.stack.base[0]",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.stack.base[1]",
+      "status": "EXACT_MATCH",
+      "expected": 2.0,
+      "actual": 2.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.stack.base[2]",
+      "status": "EXACT_MATCH",
+      "expected": 3.0,
+      "actual": 3.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.stack.world[0]",
+      "status": "EXACT_MATCH",
+      "expected": 2.0,
+      "actual": 2.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.stack.world[1]",
+      "status": "EXACT_MATCH",
+      "expected": 4.0,
+      "actual": 4.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.stack.world[2]",
+      "status": "EXACT_MATCH",
+      "expected": 1.25,
+      "actual": 1.25,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.stack.constraints[0].name",
+      "status": "EXACT_MATCH",
+      "expected": "Copy Location",
+      "actual": "Copy Location"
+    },
+    {
+      "id": "root.lifecycle.stack.constraints[0].type",
+      "status": "EXACT_MATCH",
+      "expected": "COPY_LOCATION",
+      "actual": "COPY_LOCATION"
+    },
+    {
+      "id": "root.lifecycle.stack.constraints[0].target",
+      "status": "EXACT_MATCH",
+      "expected": "TargetB",
+      "actual": "TargetB"
+    },
+    {
+      "id": "root.lifecycle.stack.constraints[0].axes[0]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.stack.constraints[0].axes[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.stack.constraints[0].axes[2]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.stack.constraints[0].invert[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.stack.constraints[0].invert[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.stack.constraints[0].invert[2]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.stack.constraints[0].offset",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.stack.constraints[0].influence",
+      "status": "EXACT_MATCH",
+      "expected": 0.25,
+      "actual": 0.25,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.stack.constraints[0].mute",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.stack.constraints[0].owner_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.stack.constraints[0].target_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.stack.constraints[1].name",
+      "status": "EXACT_MATCH",
+      "expected": "Copy Location.001",
+      "actual": "Copy Location.001"
+    },
+    {
+      "id": "root.lifecycle.stack.constraints[1].type",
+      "status": "EXACT_MATCH",
+      "expected": "COPY_LOCATION",
+      "actual": "COPY_LOCATION"
+    },
+    {
+      "id": "root.lifecycle.stack.constraints[1].target",
+      "status": "EXACT_MATCH",
+      "expected": "TargetC",
+      "actual": "TargetC"
+    },
+    {
+      "id": "root.lifecycle.stack.constraints[1].axes[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.stack.constraints[1].axes[1]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.stack.constraints[1].axes[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.stack.constraints[1].invert[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.stack.constraints[1].invert[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.stack.constraints[1].invert[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.stack.constraints[1].offset",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.stack.constraints[1].influence",
+      "status": "EXACT_MATCH",
+      "expected": 0.5,
+      "actual": 0.5,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.stack.constraints[1].mute",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.stack.constraints[1].owner_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.stack.constraints[1].target_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.mute_second.base[0]",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.mute_second.base[1]",
+      "status": "EXACT_MATCH",
+      "expected": 2.0,
+      "actual": 2.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.mute_second.base[2]",
+      "status": "EXACT_MATCH",
+      "expected": 3.0,
+      "actual": 3.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.mute_second.world[0]",
+      "status": "EXACT_MATCH",
+      "expected": 2.0,
+      "actual": 2.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.mute_second.world[1]",
+      "status": "EXACT_MATCH",
+      "expected": 2.0,
+      "actual": 2.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.mute_second.world[2]",
+      "status": "EXACT_MATCH",
+      "expected": 1.25,
+      "actual": 1.25,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.mute_second.constraints[0].name",
+      "status": "EXACT_MATCH",
+      "expected": "Copy Location",
+      "actual": "Copy Location"
+    },
+    {
+      "id": "root.lifecycle.mute_second.constraints[0].type",
+      "status": "EXACT_MATCH",
+      "expected": "COPY_LOCATION",
+      "actual": "COPY_LOCATION"
+    },
+    {
+      "id": "root.lifecycle.mute_second.constraints[0].target",
+      "status": "EXACT_MATCH",
+      "expected": "TargetB",
+      "actual": "TargetB"
+    },
+    {
+      "id": "root.lifecycle.mute_second.constraints[0].axes[0]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.mute_second.constraints[0].axes[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.mute_second.constraints[0].axes[2]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.mute_second.constraints[0].invert[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.mute_second.constraints[0].invert[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.mute_second.constraints[0].invert[2]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.mute_second.constraints[0].offset",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.mute_second.constraints[0].influence",
+      "status": "EXACT_MATCH",
+      "expected": 0.25,
+      "actual": 0.25,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.mute_second.constraints[0].mute",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.mute_second.constraints[0].owner_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.mute_second.constraints[0].target_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.mute_second.constraints[1].name",
+      "status": "EXACT_MATCH",
+      "expected": "Copy Location.001",
+      "actual": "Copy Location.001"
+    },
+    {
+      "id": "root.lifecycle.mute_second.constraints[1].type",
+      "status": "EXACT_MATCH",
+      "expected": "COPY_LOCATION",
+      "actual": "COPY_LOCATION"
+    },
+    {
+      "id": "root.lifecycle.mute_second.constraints[1].target",
+      "status": "EXACT_MATCH",
+      "expected": "TargetC",
+      "actual": "TargetC"
+    },
+    {
+      "id": "root.lifecycle.mute_second.constraints[1].axes[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.mute_second.constraints[1].axes[1]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.mute_second.constraints[1].axes[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.mute_second.constraints[1].invert[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.mute_second.constraints[1].invert[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.mute_second.constraints[1].invert[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.mute_second.constraints[1].offset",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.mute_second.constraints[1].influence",
+      "status": "EXACT_MATCH",
+      "expected": 0.5,
+      "actual": 0.5,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.mute_second.constraints[1].mute",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.mute_second.constraints[1].owner_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.mute_second.constraints[1].target_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.duplicate_name.base[0]",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.duplicate_name.base[1]",
+      "status": "EXACT_MATCH",
+      "expected": 2.0,
+      "actual": 2.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.duplicate_name.base[2]",
+      "status": "EXACT_MATCH",
+      "expected": 3.0,
+      "actual": 3.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.duplicate_name.world[0]",
+      "status": "EXACT_MATCH",
+      "expected": 2.0,
+      "actual": 2.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.duplicate_name.world[1]",
+      "status": "EXACT_MATCH",
+      "expected": 4.0,
+      "actual": 4.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.duplicate_name.world[2]",
+      "status": "EXACT_MATCH",
+      "expected": 1.25,
+      "actual": 1.25,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.duplicate_name.constraints[0].name",
+      "status": "EXACT_MATCH",
+      "expected": "Copy Location",
+      "actual": "Copy Location"
+    },
+    {
+      "id": "root.lifecycle.duplicate_name.constraints[0].type",
+      "status": "EXACT_MATCH",
+      "expected": "COPY_LOCATION",
+      "actual": "COPY_LOCATION"
+    },
+    {
+      "id": "root.lifecycle.duplicate_name.constraints[0].target",
+      "status": "EXACT_MATCH",
+      "expected": "TargetB",
+      "actual": "TargetB"
+    },
+    {
+      "id": "root.lifecycle.duplicate_name.constraints[0].axes[0]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.duplicate_name.constraints[0].axes[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.duplicate_name.constraints[0].axes[2]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.duplicate_name.constraints[0].invert[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.duplicate_name.constraints[0].invert[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.duplicate_name.constraints[0].invert[2]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.duplicate_name.constraints[0].offset",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.duplicate_name.constraints[0].influence",
+      "status": "EXACT_MATCH",
+      "expected": 0.25,
+      "actual": 0.25,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.duplicate_name.constraints[0].mute",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.duplicate_name.constraints[0].owner_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.duplicate_name.constraints[0].target_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.duplicate_name.constraints[1].name",
+      "status": "EXACT_MATCH",
+      "expected": "Copy Location.001",
+      "actual": "Copy Location.001"
+    },
+    {
+      "id": "root.lifecycle.duplicate_name.constraints[1].type",
+      "status": "EXACT_MATCH",
+      "expected": "COPY_LOCATION",
+      "actual": "COPY_LOCATION"
+    },
+    {
+      "id": "root.lifecycle.duplicate_name.constraints[1].target",
+      "status": "EXACT_MATCH",
+      "expected": "TargetC",
+      "actual": "TargetC"
+    },
+    {
+      "id": "root.lifecycle.duplicate_name.constraints[1].axes[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.duplicate_name.constraints[1].axes[1]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.duplicate_name.constraints[1].axes[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.duplicate_name.constraints[1].invert[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.duplicate_name.constraints[1].invert[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.duplicate_name.constraints[1].invert[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.duplicate_name.constraints[1].offset",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.duplicate_name.constraints[1].influence",
+      "status": "EXACT_MATCH",
+      "expected": 0.5,
+      "actual": 0.5,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.duplicate_name.constraints[1].mute",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.duplicate_name.constraints[1].owner_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.duplicate_name.constraints[1].target_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.moved.base[0]",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.moved.base[1]",
+      "status": "EXACT_MATCH",
+      "expected": 2.0,
+      "actual": 2.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.moved.base[2]",
+      "status": "EXACT_MATCH",
+      "expected": 3.0,
+      "actual": 3.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.moved.world[0]",
+      "status": "EXACT_MATCH",
+      "expected": 2.0,
+      "actual": 2.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.moved.world[1]",
+      "status": "EXACT_MATCH",
+      "expected": 4.0,
+      "actual": 4.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.moved.world[2]",
+      "status": "EXACT_MATCH",
+      "expected": 1.25,
+      "actual": 1.25,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.moved.constraints[0].name",
+      "status": "EXACT_MATCH",
+      "expected": "Copy Location.001",
+      "actual": "Copy Location.001"
+    },
+    {
+      "id": "root.lifecycle.moved.constraints[0].type",
+      "status": "EXACT_MATCH",
+      "expected": "COPY_LOCATION",
+      "actual": "COPY_LOCATION"
+    },
+    {
+      "id": "root.lifecycle.moved.constraints[0].target",
+      "status": "EXACT_MATCH",
+      "expected": "TargetC",
+      "actual": "TargetC"
+    },
+    {
+      "id": "root.lifecycle.moved.constraints[0].axes[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.moved.constraints[0].axes[1]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.moved.constraints[0].axes[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.moved.constraints[0].invert[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.moved.constraints[0].invert[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.moved.constraints[0].invert[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.moved.constraints[0].offset",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.moved.constraints[0].influence",
+      "status": "EXACT_MATCH",
+      "expected": 0.5,
+      "actual": 0.5,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.moved.constraints[0].mute",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.moved.constraints[0].owner_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.moved.constraints[0].target_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.moved.constraints[1].name",
+      "status": "EXACT_MATCH",
+      "expected": "Copy Location",
+      "actual": "Copy Location"
+    },
+    {
+      "id": "root.lifecycle.moved.constraints[1].type",
+      "status": "EXACT_MATCH",
+      "expected": "COPY_LOCATION",
+      "actual": "COPY_LOCATION"
+    },
+    {
+      "id": "root.lifecycle.moved.constraints[1].target",
+      "status": "EXACT_MATCH",
+      "expected": "TargetB",
+      "actual": "TargetB"
+    },
+    {
+      "id": "root.lifecycle.moved.constraints[1].axes[0]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.moved.constraints[1].axes[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.moved.constraints[1].axes[2]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.moved.constraints[1].invert[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.moved.constraints[1].invert[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.moved.constraints[1].invert[2]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.moved.constraints[1].offset",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.moved.constraints[1].influence",
+      "status": "EXACT_MATCH",
+      "expected": 0.25,
+      "actual": 0.25,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.moved.constraints[1].mute",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.moved.constraints[1].owner_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.moved.constraints[1].target_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.duplicate.name",
+      "status": "EXACT_MATCH",
+      "expected": "Owner.001",
+      "actual": "Owner.001"
+    },
+    {
+      "id": "root.lifecycle.duplicate.owner.base[0]",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.duplicate.owner.base[1]",
+      "status": "EXACT_MATCH",
+      "expected": 2.0,
+      "actual": 2.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.duplicate.owner.base[2]",
+      "status": "EXACT_MATCH",
+      "expected": 3.0,
+      "actual": 3.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.duplicate.owner.world[0]",
+      "status": "EXACT_MATCH",
+      "expected": 2.0,
+      "actual": 2.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.duplicate.owner.world[1]",
+      "status": "EXACT_MATCH",
+      "expected": 4.0,
+      "actual": 4.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.duplicate.owner.world[2]",
+      "status": "EXACT_MATCH",
+      "expected": 1.25,
+      "actual": 1.25,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.duplicate.owner.constraints[0].name",
+      "status": "EXACT_MATCH",
+      "expected": "Copy Location",
+      "actual": "Copy Location"
+    },
+    {
+      "id": "root.lifecycle.duplicate.owner.constraints[0].type",
+      "status": "EXACT_MATCH",
+      "expected": "COPY_LOCATION",
+      "actual": "COPY_LOCATION"
+    },
+    {
+      "id": "root.lifecycle.duplicate.owner.constraints[0].target",
+      "status": "EXACT_MATCH",
+      "expected": "TargetB",
+      "actual": "TargetB"
+    },
+    {
+      "id": "root.lifecycle.duplicate.owner.constraints[0].axes[0]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.duplicate.owner.constraints[0].axes[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.duplicate.owner.constraints[0].axes[2]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.duplicate.owner.constraints[0].invert[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.duplicate.owner.constraints[0].invert[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.duplicate.owner.constraints[0].invert[2]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.duplicate.owner.constraints[0].offset",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.duplicate.owner.constraints[0].influence",
+      "status": "EXACT_MATCH",
+      "expected": 0.25,
+      "actual": 0.25,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.duplicate.owner.constraints[0].mute",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.duplicate.owner.constraints[0].owner_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.duplicate.owner.constraints[0].target_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.duplicate.owner.constraints[1].name",
+      "status": "EXACT_MATCH",
+      "expected": "Copy Location.001",
+      "actual": "Copy Location.001"
+    },
+    {
+      "id": "root.lifecycle.duplicate.owner.constraints[1].type",
+      "status": "EXACT_MATCH",
+      "expected": "COPY_LOCATION",
+      "actual": "COPY_LOCATION"
+    },
+    {
+      "id": "root.lifecycle.duplicate.owner.constraints[1].target",
+      "status": "EXACT_MATCH",
+      "expected": "TargetC",
+      "actual": "TargetC"
+    },
+    {
+      "id": "root.lifecycle.duplicate.owner.constraints[1].axes[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.duplicate.owner.constraints[1].axes[1]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.duplicate.owner.constraints[1].axes[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.duplicate.owner.constraints[1].invert[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.duplicate.owner.constraints[1].invert[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.duplicate.owner.constraints[1].invert[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.duplicate.owner.constraints[1].offset",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.duplicate.owner.constraints[1].influence",
+      "status": "EXACT_MATCH",
+      "expected": 0.5,
+      "actual": 0.5,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.duplicate.owner.constraints[1].mute",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.duplicate.owner.constraints[1].owner_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.duplicate.owner.constraints[1].target_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.duplicate.duplicate.base[0]",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.duplicate.duplicate.base[1]",
+      "status": "EXACT_MATCH",
+      "expected": 2.0,
+      "actual": 2.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.duplicate.duplicate.base[2]",
+      "status": "EXACT_MATCH",
+      "expected": 3.0,
+      "actual": 3.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.duplicate.duplicate.world[0]",
+      "status": "EXACT_MATCH",
+      "expected": 2.0,
+      "actual": 2.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.duplicate.duplicate.world[1]",
+      "status": "EXACT_MATCH",
+      "expected": 4.0,
+      "actual": 4.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.duplicate.duplicate.world[2]",
+      "status": "EXACT_MATCH",
+      "expected": 1.25,
+      "actual": 1.25,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.duplicate.duplicate.constraints[0].name",
+      "status": "EXACT_MATCH",
+      "expected": "Copy Location",
+      "actual": "Copy Location"
+    },
+    {
+      "id": "root.lifecycle.duplicate.duplicate.constraints[0].type",
+      "status": "EXACT_MATCH",
+      "expected": "COPY_LOCATION",
+      "actual": "COPY_LOCATION"
+    },
+    {
+      "id": "root.lifecycle.duplicate.duplicate.constraints[0].target",
+      "status": "EXACT_MATCH",
+      "expected": "TargetB",
+      "actual": "TargetB"
+    },
+    {
+      "id": "root.lifecycle.duplicate.duplicate.constraints[0].axes[0]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.duplicate.duplicate.constraints[0].axes[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.duplicate.duplicate.constraints[0].axes[2]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.duplicate.duplicate.constraints[0].invert[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.duplicate.duplicate.constraints[0].invert[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.duplicate.duplicate.constraints[0].invert[2]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.duplicate.duplicate.constraints[0].offset",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.duplicate.duplicate.constraints[0].influence",
+      "status": "EXACT_MATCH",
+      "expected": 0.25,
+      "actual": 0.25,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.duplicate.duplicate.constraints[0].mute",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.duplicate.duplicate.constraints[0].owner_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.duplicate.duplicate.constraints[0].target_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.duplicate.duplicate.constraints[1].name",
+      "status": "EXACT_MATCH",
+      "expected": "Copy Location.001",
+      "actual": "Copy Location.001"
+    },
+    {
+      "id": "root.lifecycle.duplicate.duplicate.constraints[1].type",
+      "status": "EXACT_MATCH",
+      "expected": "COPY_LOCATION",
+      "actual": "COPY_LOCATION"
+    },
+    {
+      "id": "root.lifecycle.duplicate.duplicate.constraints[1].target",
+      "status": "EXACT_MATCH",
+      "expected": "TargetC",
+      "actual": "TargetC"
+    },
+    {
+      "id": "root.lifecycle.duplicate.duplicate.constraints[1].axes[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.duplicate.duplicate.constraints[1].axes[1]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.duplicate.duplicate.constraints[1].axes[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.duplicate.duplicate.constraints[1].invert[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.duplicate.duplicate.constraints[1].invert[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.duplicate.duplicate.constraints[1].invert[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.duplicate.duplicate.constraints[1].offset",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.duplicate.duplicate.constraints[1].influence",
+      "status": "EXACT_MATCH",
+      "expected": 0.5,
+      "actual": 0.5,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.duplicate.duplicate.constraints[1].mute",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.duplicate.duplicate.constraints[1].owner_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.duplicate.duplicate.constraints[1].target_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.separate_edit.owner.base[0]",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.separate_edit.owner.base[1]",
+      "status": "EXACT_MATCH",
+      "expected": 2.0,
+      "actual": 2.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.separate_edit.owner.base[2]",
+      "status": "EXACT_MATCH",
+      "expected": 3.0,
+      "actual": 3.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.separate_edit.owner.world[0]",
+      "status": "EXACT_MATCH",
+      "expected": 2.0,
+      "actual": 2.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.separate_edit.owner.world[1]",
+      "status": "EXACT_MATCH",
+      "expected": 4.0,
+      "actual": 4.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.separate_edit.owner.world[2]",
+      "status": "EXACT_MATCH",
+      "expected": 1.25,
+      "actual": 1.25,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.separate_edit.owner.constraints[0].name",
+      "status": "EXACT_MATCH",
+      "expected": "Copy Location",
+      "actual": "Copy Location"
+    },
+    {
+      "id": "root.lifecycle.separate_edit.owner.constraints[0].type",
+      "status": "EXACT_MATCH",
+      "expected": "COPY_LOCATION",
+      "actual": "COPY_LOCATION"
+    },
+    {
+      "id": "root.lifecycle.separate_edit.owner.constraints[0].target",
+      "status": "EXACT_MATCH",
+      "expected": "TargetB",
+      "actual": "TargetB"
+    },
+    {
+      "id": "root.lifecycle.separate_edit.owner.constraints[0].axes[0]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.separate_edit.owner.constraints[0].axes[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.separate_edit.owner.constraints[0].axes[2]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.separate_edit.owner.constraints[0].invert[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.separate_edit.owner.constraints[0].invert[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.separate_edit.owner.constraints[0].invert[2]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.separate_edit.owner.constraints[0].offset",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.separate_edit.owner.constraints[0].influence",
+      "status": "EXACT_MATCH",
+      "expected": 0.25,
+      "actual": 0.25,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.separate_edit.owner.constraints[0].mute",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.separate_edit.owner.constraints[0].owner_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.separate_edit.owner.constraints[0].target_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.separate_edit.owner.constraints[1].name",
+      "status": "EXACT_MATCH",
+      "expected": "Copy Location.001",
+      "actual": "Copy Location.001"
+    },
+    {
+      "id": "root.lifecycle.separate_edit.owner.constraints[1].type",
+      "status": "EXACT_MATCH",
+      "expected": "COPY_LOCATION",
+      "actual": "COPY_LOCATION"
+    },
+    {
+      "id": "root.lifecycle.separate_edit.owner.constraints[1].target",
+      "status": "EXACT_MATCH",
+      "expected": "TargetC",
+      "actual": "TargetC"
+    },
+    {
+      "id": "root.lifecycle.separate_edit.owner.constraints[1].axes[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.separate_edit.owner.constraints[1].axes[1]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.separate_edit.owner.constraints[1].axes[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.separate_edit.owner.constraints[1].invert[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.separate_edit.owner.constraints[1].invert[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.separate_edit.owner.constraints[1].invert[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.separate_edit.owner.constraints[1].offset",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.separate_edit.owner.constraints[1].influence",
+      "status": "EXACT_MATCH",
+      "expected": 0.5,
+      "actual": 0.5,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.separate_edit.owner.constraints[1].mute",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.separate_edit.owner.constraints[1].owner_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.separate_edit.owner.constraints[1].target_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.separate_edit.duplicate.base[0]",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.separate_edit.duplicate.base[1]",
+      "status": "EXACT_MATCH",
+      "expected": 2.0,
+      "actual": 2.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.separate_edit.duplicate.base[2]",
+      "status": "EXACT_MATCH",
+      "expected": 3.0,
+      "actual": 3.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.separate_edit.duplicate.world[0]",
+      "status": "EXACT_MATCH",
+      "expected": 4.599999904632568,
+      "actual": 4.599999904632568,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.separate_edit.duplicate.world[1]",
+      "status": "EXACT_MATCH",
+      "expected": 4.0,
+      "actual": 4.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.separate_edit.duplicate.world[2]",
+      "status": "NUMERICAL_MATCH",
+      "expected": -3.299999713897705,
+      "actual": -3.2999998331069946,
+      "max_abs": 1.1920928955078125e-07
+    },
+    {
+      "id": "root.lifecycle.separate_edit.duplicate.constraints[0].name",
+      "status": "EXACT_MATCH",
+      "expected": "Copy Location",
+      "actual": "Copy Location"
+    },
+    {
+      "id": "root.lifecycle.separate_edit.duplicate.constraints[0].type",
+      "status": "EXACT_MATCH",
+      "expected": "COPY_LOCATION",
+      "actual": "COPY_LOCATION"
+    },
+    {
+      "id": "root.lifecycle.separate_edit.duplicate.constraints[0].target",
+      "status": "EXACT_MATCH",
+      "expected": "TargetB",
+      "actual": "TargetB"
+    },
+    {
+      "id": "root.lifecycle.separate_edit.duplicate.constraints[0].axes[0]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.separate_edit.duplicate.constraints[0].axes[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.separate_edit.duplicate.constraints[0].axes[2]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.separate_edit.duplicate.constraints[0].invert[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.separate_edit.duplicate.constraints[0].invert[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.separate_edit.duplicate.constraints[0].invert[2]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.separate_edit.duplicate.constraints[0].offset",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.separate_edit.duplicate.constraints[0].influence",
+      "status": "EXACT_MATCH",
+      "expected": 0.8999999761581421,
+      "actual": 0.8999999761581421,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.separate_edit.duplicate.constraints[0].mute",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.separate_edit.duplicate.constraints[0].owner_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.separate_edit.duplicate.constraints[0].target_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.separate_edit.duplicate.constraints[1].name",
+      "status": "EXACT_MATCH",
+      "expected": "Copy Location.001",
+      "actual": "Copy Location.001"
+    },
+    {
+      "id": "root.lifecycle.separate_edit.duplicate.constraints[1].type",
+      "status": "EXACT_MATCH",
+      "expected": "COPY_LOCATION",
+      "actual": "COPY_LOCATION"
+    },
+    {
+      "id": "root.lifecycle.separate_edit.duplicate.constraints[1].target",
+      "status": "EXACT_MATCH",
+      "expected": "TargetC",
+      "actual": "TargetC"
+    },
+    {
+      "id": "root.lifecycle.separate_edit.duplicate.constraints[1].axes[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.separate_edit.duplicate.constraints[1].axes[1]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.separate_edit.duplicate.constraints[1].axes[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.separate_edit.duplicate.constraints[1].invert[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.separate_edit.duplicate.constraints[1].invert[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.separate_edit.duplicate.constraints[1].invert[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.separate_edit.duplicate.constraints[1].offset",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.separate_edit.duplicate.constraints[1].influence",
+      "status": "EXACT_MATCH",
+      "expected": 0.5,
+      "actual": 0.5,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.separate_edit.duplicate.constraints[1].mute",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.separate_edit.duplicate.constraints[1].owner_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.separate_edit.duplicate.constraints[1].target_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.target_move.owner.base[0]",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.target_move.owner.base[1]",
+      "status": "EXACT_MATCH",
+      "expected": 2.0,
+      "actual": 2.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.target_move.owner.base[2]",
+      "status": "EXACT_MATCH",
+      "expected": 3.0,
+      "actual": 3.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.target_move.owner.world[0]",
+      "status": "EXACT_MATCH",
+      "expected": 0.5,
+      "actual": 0.5,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.target_move.owner.world[1]",
+      "status": "EXACT_MATCH",
+      "expected": 4.0,
+      "actual": 4.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.target_move.owner.world[2]",
+      "status": "NUMERICAL_MATCH",
+      "expected": 2.674999952316284,
+      "actual": 2.675000011920929,
+      "max_abs": 5.960464477539063e-08
+    },
+    {
+      "id": "root.lifecycle.target_move.owner.constraints[0].name",
+      "status": "EXACT_MATCH",
+      "expected": "Copy Location",
+      "actual": "Copy Location"
+    },
+    {
+      "id": "root.lifecycle.target_move.owner.constraints[0].type",
+      "status": "EXACT_MATCH",
+      "expected": "COPY_LOCATION",
+      "actual": "COPY_LOCATION"
+    },
+    {
+      "id": "root.lifecycle.target_move.owner.constraints[0].target",
+      "status": "EXACT_MATCH",
+      "expected": "TargetB",
+      "actual": "TargetB"
+    },
+    {
+      "id": "root.lifecycle.target_move.owner.constraints[0].axes[0]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.target_move.owner.constraints[0].axes[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.target_move.owner.constraints[0].axes[2]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.target_move.owner.constraints[0].invert[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.target_move.owner.constraints[0].invert[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.target_move.owner.constraints[0].invert[2]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.target_move.owner.constraints[0].offset",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.target_move.owner.constraints[0].influence",
+      "status": "EXACT_MATCH",
+      "expected": 0.25,
+      "actual": 0.25,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.target_move.owner.constraints[0].mute",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.target_move.owner.constraints[0].owner_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.target_move.owner.constraints[0].target_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.target_move.owner.constraints[1].name",
+      "status": "EXACT_MATCH",
+      "expected": "Copy Location.001",
+      "actual": "Copy Location.001"
+    },
+    {
+      "id": "root.lifecycle.target_move.owner.constraints[1].type",
+      "status": "EXACT_MATCH",
+      "expected": "COPY_LOCATION",
+      "actual": "COPY_LOCATION"
+    },
+    {
+      "id": "root.lifecycle.target_move.owner.constraints[1].target",
+      "status": "EXACT_MATCH",
+      "expected": "TargetC",
+      "actual": "TargetC"
+    },
+    {
+      "id": "root.lifecycle.target_move.owner.constraints[1].axes[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.target_move.owner.constraints[1].axes[1]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.target_move.owner.constraints[1].axes[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.target_move.owner.constraints[1].invert[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.target_move.owner.constraints[1].invert[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.target_move.owner.constraints[1].invert[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.target_move.owner.constraints[1].offset",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.target_move.owner.constraints[1].influence",
+      "status": "EXACT_MATCH",
+      "expected": 0.5,
+      "actual": 0.5,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.target_move.owner.constraints[1].mute",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.target_move.owner.constraints[1].owner_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.target_move.owner.constraints[1].target_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.target_move.duplicate.base[0]",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.target_move.duplicate.base[1]",
+      "status": "EXACT_MATCH",
+      "expected": 2.0,
+      "actual": 2.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.target_move.duplicate.base[2]",
+      "status": "EXACT_MATCH",
+      "expected": 3.0,
+      "actual": 3.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.target_move.duplicate.world[0]",
+      "status": "EXACT_MATCH",
+      "expected": -0.7999999523162842,
+      "actual": -0.7999999523162842,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.target_move.duplicate.world[1]",
+      "status": "EXACT_MATCH",
+      "expected": 4.0,
+      "actual": 4.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.target_move.duplicate.world[2]",
+      "status": "NUMERICAL_MATCH",
+      "expected": 1.8300000429153442,
+      "actual": 1.8300000739097584,
+      "max_abs": 3.099441414633475e-08
+    },
+    {
+      "id": "root.lifecycle.target_move.duplicate.constraints[0].name",
+      "status": "EXACT_MATCH",
+      "expected": "Copy Location",
+      "actual": "Copy Location"
+    },
+    {
+      "id": "root.lifecycle.target_move.duplicate.constraints[0].type",
+      "status": "EXACT_MATCH",
+      "expected": "COPY_LOCATION",
+      "actual": "COPY_LOCATION"
+    },
+    {
+      "id": "root.lifecycle.target_move.duplicate.constraints[0].target",
+      "status": "EXACT_MATCH",
+      "expected": "TargetB",
+      "actual": "TargetB"
+    },
+    {
+      "id": "root.lifecycle.target_move.duplicate.constraints[0].axes[0]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.target_move.duplicate.constraints[0].axes[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.target_move.duplicate.constraints[0].axes[2]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.target_move.duplicate.constraints[0].invert[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.target_move.duplicate.constraints[0].invert[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.target_move.duplicate.constraints[0].invert[2]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.target_move.duplicate.constraints[0].offset",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.target_move.duplicate.constraints[0].influence",
+      "status": "EXACT_MATCH",
+      "expected": 0.8999999761581421,
+      "actual": 0.8999999761581421,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.target_move.duplicate.constraints[0].mute",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.target_move.duplicate.constraints[0].owner_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.target_move.duplicate.constraints[0].target_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.target_move.duplicate.constraints[1].name",
+      "status": "EXACT_MATCH",
+      "expected": "Copy Location.001",
+      "actual": "Copy Location.001"
+    },
+    {
+      "id": "root.lifecycle.target_move.duplicate.constraints[1].type",
+      "status": "EXACT_MATCH",
+      "expected": "COPY_LOCATION",
+      "actual": "COPY_LOCATION"
+    },
+    {
+      "id": "root.lifecycle.target_move.duplicate.constraints[1].target",
+      "status": "EXACT_MATCH",
+      "expected": "TargetC",
+      "actual": "TargetC"
+    },
+    {
+      "id": "root.lifecycle.target_move.duplicate.constraints[1].axes[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.target_move.duplicate.constraints[1].axes[1]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.target_move.duplicate.constraints[1].axes[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.target_move.duplicate.constraints[1].invert[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.target_move.duplicate.constraints[1].invert[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.target_move.duplicate.constraints[1].invert[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.target_move.duplicate.constraints[1].offset",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.target_move.duplicate.constraints[1].influence",
+      "status": "EXACT_MATCH",
+      "expected": 0.5,
+      "actual": 0.5,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.target_move.duplicate.constraints[1].mute",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.target_move.duplicate.constraints[1].owner_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.target_move.duplicate.constraints[1].target_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.reload.owner.base[0]",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.reload.owner.base[1]",
+      "status": "EXACT_MATCH",
+      "expected": 2.0,
+      "actual": 2.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.reload.owner.base[2]",
+      "status": "EXACT_MATCH",
+      "expected": 3.0,
+      "actual": 3.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.reload.owner.world[0]",
+      "status": "EXACT_MATCH",
+      "expected": 0.5,
+      "actual": 0.5,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.reload.owner.world[1]",
+      "status": "EXACT_MATCH",
+      "expected": 4.0,
+      "actual": 4.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.reload.owner.world[2]",
+      "status": "NUMERICAL_MATCH",
+      "expected": 2.674999952316284,
+      "actual": 2.675000011920929,
+      "max_abs": 5.960464477539063e-08
+    },
+    {
+      "id": "root.lifecycle.reload.owner.constraints[0].name",
+      "status": "EXACT_MATCH",
+      "expected": "Copy Location",
+      "actual": "Copy Location"
+    },
+    {
+      "id": "root.lifecycle.reload.owner.constraints[0].type",
+      "status": "EXACT_MATCH",
+      "expected": "COPY_LOCATION",
+      "actual": "COPY_LOCATION"
+    },
+    {
+      "id": "root.lifecycle.reload.owner.constraints[0].target",
+      "status": "EXACT_MATCH",
+      "expected": "TargetB",
+      "actual": "TargetB"
+    },
+    {
+      "id": "root.lifecycle.reload.owner.constraints[0].axes[0]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.reload.owner.constraints[0].axes[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.reload.owner.constraints[0].axes[2]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.reload.owner.constraints[0].invert[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.reload.owner.constraints[0].invert[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.reload.owner.constraints[0].invert[2]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.reload.owner.constraints[0].offset",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.reload.owner.constraints[0].influence",
+      "status": "EXACT_MATCH",
+      "expected": 0.25,
+      "actual": 0.25,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.reload.owner.constraints[0].mute",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.reload.owner.constraints[0].owner_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.reload.owner.constraints[0].target_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.reload.owner.constraints[1].name",
+      "status": "EXACT_MATCH",
+      "expected": "Copy Location.001",
+      "actual": "Copy Location.001"
+    },
+    {
+      "id": "root.lifecycle.reload.owner.constraints[1].type",
+      "status": "EXACT_MATCH",
+      "expected": "COPY_LOCATION",
+      "actual": "COPY_LOCATION"
+    },
+    {
+      "id": "root.lifecycle.reload.owner.constraints[1].target",
+      "status": "EXACT_MATCH",
+      "expected": "TargetC",
+      "actual": "TargetC"
+    },
+    {
+      "id": "root.lifecycle.reload.owner.constraints[1].axes[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.reload.owner.constraints[1].axes[1]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.reload.owner.constraints[1].axes[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.reload.owner.constraints[1].invert[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.reload.owner.constraints[1].invert[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.reload.owner.constraints[1].invert[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.reload.owner.constraints[1].offset",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.reload.owner.constraints[1].influence",
+      "status": "EXACT_MATCH",
+      "expected": 0.5,
+      "actual": 0.5,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.reload.owner.constraints[1].mute",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.reload.owner.constraints[1].owner_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.reload.owner.constraints[1].target_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.reload.duplicate.base[0]",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.reload.duplicate.base[1]",
+      "status": "EXACT_MATCH",
+      "expected": 2.0,
+      "actual": 2.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.reload.duplicate.base[2]",
+      "status": "EXACT_MATCH",
+      "expected": 3.0,
+      "actual": 3.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.reload.duplicate.world[0]",
+      "status": "EXACT_MATCH",
+      "expected": -0.7999999523162842,
+      "actual": -0.7999999523162842,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.reload.duplicate.world[1]",
+      "status": "EXACT_MATCH",
+      "expected": 4.0,
+      "actual": 4.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.reload.duplicate.world[2]",
+      "status": "NUMERICAL_MATCH",
+      "expected": 1.8300000429153442,
+      "actual": 1.8300000739097584,
+      "max_abs": 3.099441414633475e-08
+    },
+    {
+      "id": "root.lifecycle.reload.duplicate.constraints[0].name",
+      "status": "EXACT_MATCH",
+      "expected": "Copy Location",
+      "actual": "Copy Location"
+    },
+    {
+      "id": "root.lifecycle.reload.duplicate.constraints[0].type",
+      "status": "EXACT_MATCH",
+      "expected": "COPY_LOCATION",
+      "actual": "COPY_LOCATION"
+    },
+    {
+      "id": "root.lifecycle.reload.duplicate.constraints[0].target",
+      "status": "EXACT_MATCH",
+      "expected": "TargetB",
+      "actual": "TargetB"
+    },
+    {
+      "id": "root.lifecycle.reload.duplicate.constraints[0].axes[0]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.reload.duplicate.constraints[0].axes[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.reload.duplicate.constraints[0].axes[2]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.reload.duplicate.constraints[0].invert[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.reload.duplicate.constraints[0].invert[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.reload.duplicate.constraints[0].invert[2]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.reload.duplicate.constraints[0].offset",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.reload.duplicate.constraints[0].influence",
+      "status": "EXACT_MATCH",
+      "expected": 0.8999999761581421,
+      "actual": 0.8999999761581421,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.reload.duplicate.constraints[0].mute",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.reload.duplicate.constraints[0].owner_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.reload.duplicate.constraints[0].target_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.reload.duplicate.constraints[1].name",
+      "status": "EXACT_MATCH",
+      "expected": "Copy Location.001",
+      "actual": "Copy Location.001"
+    },
+    {
+      "id": "root.lifecycle.reload.duplicate.constraints[1].type",
+      "status": "EXACT_MATCH",
+      "expected": "COPY_LOCATION",
+      "actual": "COPY_LOCATION"
+    },
+    {
+      "id": "root.lifecycle.reload.duplicate.constraints[1].target",
+      "status": "EXACT_MATCH",
+      "expected": "TargetC",
+      "actual": "TargetC"
+    },
+    {
+      "id": "root.lifecycle.reload.duplicate.constraints[1].axes[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.reload.duplicate.constraints[1].axes[1]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.reload.duplicate.constraints[1].axes[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.reload.duplicate.constraints[1].invert[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.reload.duplicate.constraints[1].invert[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.reload.duplicate.constraints[1].invert[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.reload.duplicate.constraints[1].offset",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.reload.duplicate.constraints[1].influence",
+      "status": "EXACT_MATCH",
+      "expected": 0.5,
+      "actual": 0.5,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.reload.duplicate.constraints[1].mute",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.reload.duplicate.constraints[1].owner_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.reload.duplicate.constraints[1].target_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.delete_target.owner.base[0]",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.delete_target.owner.base[1]",
+      "status": "EXACT_MATCH",
+      "expected": 2.0,
+      "actual": 2.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.delete_target.owner.base[2]",
+      "status": "EXACT_MATCH",
+      "expected": 3.0,
+      "actual": 3.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.delete_target.owner.world[0]",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.delete_target.owner.world[1]",
+      "status": "EXACT_MATCH",
+      "expected": 4.0,
+      "actual": 4.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.delete_target.owner.world[2]",
+      "status": "EXACT_MATCH",
+      "expected": 3.0,
+      "actual": 3.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.delete_target.owner.constraints[0].name",
+      "status": "EXACT_MATCH",
+      "expected": "Copy Location",
+      "actual": "Copy Location"
+    },
+    {
+      "id": "root.lifecycle.delete_target.owner.constraints[0].type",
+      "status": "EXACT_MATCH",
+      "expected": "COPY_LOCATION",
+      "actual": "COPY_LOCATION"
+    },
+    {
+      "id": "root.lifecycle.delete_target.owner.constraints[0].target",
+      "status": "EXACT_MATCH",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "id": "root.lifecycle.delete_target.owner.constraints[0].axes[0]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.delete_target.owner.constraints[0].axes[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.delete_target.owner.constraints[0].axes[2]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.delete_target.owner.constraints[0].invert[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.delete_target.owner.constraints[0].invert[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.delete_target.owner.constraints[0].invert[2]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.delete_target.owner.constraints[0].offset",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.delete_target.owner.constraints[0].influence",
+      "status": "EXACT_MATCH",
+      "expected": 0.25,
+      "actual": 0.25,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.delete_target.owner.constraints[0].mute",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.delete_target.owner.constraints[0].owner_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.delete_target.owner.constraints[0].target_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.delete_target.owner.constraints[1].name",
+      "status": "EXACT_MATCH",
+      "expected": "Copy Location.001",
+      "actual": "Copy Location.001"
+    },
+    {
+      "id": "root.lifecycle.delete_target.owner.constraints[1].type",
+      "status": "EXACT_MATCH",
+      "expected": "COPY_LOCATION",
+      "actual": "COPY_LOCATION"
+    },
+    {
+      "id": "root.lifecycle.delete_target.owner.constraints[1].target",
+      "status": "EXACT_MATCH",
+      "expected": "TargetC",
+      "actual": "TargetC"
+    },
+    {
+      "id": "root.lifecycle.delete_target.owner.constraints[1].axes[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.delete_target.owner.constraints[1].axes[1]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.delete_target.owner.constraints[1].axes[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.delete_target.owner.constraints[1].invert[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.delete_target.owner.constraints[1].invert[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.delete_target.owner.constraints[1].invert[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.delete_target.owner.constraints[1].offset",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.delete_target.owner.constraints[1].influence",
+      "status": "EXACT_MATCH",
+      "expected": 0.5,
+      "actual": 0.5,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.delete_target.owner.constraints[1].mute",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.delete_target.owner.constraints[1].owner_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.delete_target.owner.constraints[1].target_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.delete_target.duplicate.base[0]",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.delete_target.duplicate.base[1]",
+      "status": "EXACT_MATCH",
+      "expected": 2.0,
+      "actual": 2.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.delete_target.duplicate.base[2]",
+      "status": "EXACT_MATCH",
+      "expected": 3.0,
+      "actual": 3.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.delete_target.duplicate.world[0]",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.delete_target.duplicate.world[1]",
+      "status": "EXACT_MATCH",
+      "expected": 4.0,
+      "actual": 4.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.delete_target.duplicate.world[2]",
+      "status": "EXACT_MATCH",
+      "expected": 3.0,
+      "actual": 3.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.delete_target.duplicate.constraints[0].name",
+      "status": "EXACT_MATCH",
+      "expected": "Copy Location",
+      "actual": "Copy Location"
+    },
+    {
+      "id": "root.lifecycle.delete_target.duplicate.constraints[0].type",
+      "status": "EXACT_MATCH",
+      "expected": "COPY_LOCATION",
+      "actual": "COPY_LOCATION"
+    },
+    {
+      "id": "root.lifecycle.delete_target.duplicate.constraints[0].target",
+      "status": "EXACT_MATCH",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "id": "root.lifecycle.delete_target.duplicate.constraints[0].axes[0]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.delete_target.duplicate.constraints[0].axes[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.delete_target.duplicate.constraints[0].axes[2]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.delete_target.duplicate.constraints[0].invert[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.delete_target.duplicate.constraints[0].invert[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.delete_target.duplicate.constraints[0].invert[2]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.delete_target.duplicate.constraints[0].offset",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.delete_target.duplicate.constraints[0].influence",
+      "status": "EXACT_MATCH",
+      "expected": 0.8999999761581421,
+      "actual": 0.8999999761581421,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.delete_target.duplicate.constraints[0].mute",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.delete_target.duplicate.constraints[0].owner_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.delete_target.duplicate.constraints[0].target_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.delete_target.duplicate.constraints[1].name",
+      "status": "EXACT_MATCH",
+      "expected": "Copy Location.001",
+      "actual": "Copy Location.001"
+    },
+    {
+      "id": "root.lifecycle.delete_target.duplicate.constraints[1].type",
+      "status": "EXACT_MATCH",
+      "expected": "COPY_LOCATION",
+      "actual": "COPY_LOCATION"
+    },
+    {
+      "id": "root.lifecycle.delete_target.duplicate.constraints[1].target",
+      "status": "EXACT_MATCH",
+      "expected": "TargetC",
+      "actual": "TargetC"
+    },
+    {
+      "id": "root.lifecycle.delete_target.duplicate.constraints[1].axes[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.delete_target.duplicate.constraints[1].axes[1]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.delete_target.duplicate.constraints[1].axes[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.delete_target.duplicate.constraints[1].invert[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.delete_target.duplicate.constraints[1].invert[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.delete_target.duplicate.constraints[1].invert[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.delete_target.duplicate.constraints[1].offset",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.delete_target.duplicate.constraints[1].influence",
+      "status": "EXACT_MATCH",
+      "expected": 0.5,
+      "actual": 0.5,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.delete_target.duplicate.constraints[1].mute",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.delete_target.duplicate.constraints[1].owner_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.delete_target.duplicate.constraints[1].target_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.remove_one.base[0]",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.remove_one.base[1]",
+      "status": "EXACT_MATCH",
+      "expected": 2.0,
+      "actual": 2.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.remove_one.base[2]",
+      "status": "EXACT_MATCH",
+      "expected": 3.0,
+      "actual": 3.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.remove_one.world[0]",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.remove_one.world[1]",
+      "status": "EXACT_MATCH",
+      "expected": 4.0,
+      "actual": 4.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.remove_one.world[2]",
+      "status": "EXACT_MATCH",
+      "expected": 3.0,
+      "actual": 3.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.remove_one.constraints[0].name",
+      "status": "EXACT_MATCH",
+      "expected": "Copy Location.001",
+      "actual": "Copy Location.001"
+    },
+    {
+      "id": "root.lifecycle.remove_one.constraints[0].type",
+      "status": "EXACT_MATCH",
+      "expected": "COPY_LOCATION",
+      "actual": "COPY_LOCATION"
+    },
+    {
+      "id": "root.lifecycle.remove_one.constraints[0].target",
+      "status": "EXACT_MATCH",
+      "expected": "TargetC",
+      "actual": "TargetC"
+    },
+    {
+      "id": "root.lifecycle.remove_one.constraints[0].axes[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.remove_one.constraints[0].axes[1]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.remove_one.constraints[0].axes[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.remove_one.constraints[0].invert[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.remove_one.constraints[0].invert[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.remove_one.constraints[0].invert[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.remove_one.constraints[0].offset",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.remove_one.constraints[0].influence",
+      "status": "EXACT_MATCH",
+      "expected": 0.5,
+      "actual": 0.5,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.remove_one.constraints[0].mute",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.remove_one.constraints[0].owner_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.remove_one.constraints[0].target_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.join.active.base[0]",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.join.active.base[1]",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.join.active.base[2]",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.join.active.world[0]",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.join.active.world[1]",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.join.active.world[2]",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.join.active.constraints[0].name",
+      "status": "EXACT_MATCH",
+      "expected": "Copy Location",
+      "actual": "Copy Location"
+    },
+    {
+      "id": "root.lifecycle.join.active.constraints[0].type",
+      "status": "EXACT_MATCH",
+      "expected": "COPY_LOCATION",
+      "actual": "COPY_LOCATION"
+    },
+    {
+      "id": "root.lifecycle.join.active.constraints[0].target",
+      "status": "EXACT_MATCH",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "id": "root.lifecycle.join.active.constraints[0].axes[0]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.join.active.constraints[0].axes[1]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.join.active.constraints[0].axes[2]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.join.active.constraints[0].invert[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.join.active.constraints[0].invert[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.join.active.constraints[0].invert[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.join.active.constraints[0].offset",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.join.active.constraints[0].influence",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.join.active.constraints[0].mute",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.join.active.constraints[0].owner_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.join.active.constraints[0].target_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.join.witness.base[0]",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.join.witness.base[1]",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.join.witness.base[2]",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.join.witness.world[0]",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.join.witness.world[1]",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.join.witness.world[2]",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.join.witness.constraints[0].name",
+      "status": "EXACT_MATCH",
+      "expected": "Copy Location",
+      "actual": "Copy Location"
+    },
+    {
+      "id": "root.lifecycle.join.witness.constraints[0].type",
+      "status": "EXACT_MATCH",
+      "expected": "COPY_LOCATION",
+      "actual": "COPY_LOCATION"
+    },
+    {
+      "id": "root.lifecycle.join.witness.constraints[0].target",
+      "status": "EXACT_MATCH",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "id": "root.lifecycle.join.witness.constraints[0].axes[0]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.join.witness.constraints[0].axes[1]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.join.witness.constraints[0].axes[2]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.lifecycle.join.witness.constraints[0].invert[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.join.witness.constraints[0].invert[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.join.witness.constraints[0].invert[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.join.witness.constraints[0].offset",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.join.witness.constraints[0].influence",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.lifecycle.join.witness.constraints[0].mute",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.join.witness.constraints[0].owner_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.join.witness.constraints[0].target_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.lifecycle.join.source_exists",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.lifecycle.join.active_vertices",
+      "status": "EXACT_MATCH",
+      "expected": 6,
+      "actual": 6,
+      "max_abs": 0
+    },
+    {
+      "id": "root.lifecycle.self_target.target",
+      "status": "EXACT_MATCH",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "id": "root.lifecycle.self_target.error",
+      "status": "EXACT_MATCH",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "id": "root.overlap_and_assignment.forward.base[0]",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.overlap_and_assignment.forward.base[1]",
+      "status": "EXACT_MATCH",
+      "expected": 2.0,
+      "actual": 2.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.overlap_and_assignment.forward.base[2]",
+      "status": "EXACT_MATCH",
+      "expected": 3.0,
+      "actual": 3.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.overlap_and_assignment.forward.world[0]",
+      "status": "EXACT_MATCH",
+      "expected": -0.625,
+      "actual": -0.625,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.overlap_and_assignment.forward.world[1]",
+      "status": "EXACT_MATCH",
+      "expected": 2.0,
+      "actual": 2.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.overlap_and_assignment.forward.world[2]",
+      "status": "EXACT_MATCH",
+      "expected": 3.0,
+      "actual": 3.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.overlap_and_assignment.forward.constraints[0].name",
+      "status": "EXACT_MATCH",
+      "expected": "Copy Location",
+      "actual": "Copy Location"
+    },
+    {
+      "id": "root.overlap_and_assignment.forward.constraints[0].type",
+      "status": "EXACT_MATCH",
+      "expected": "COPY_LOCATION",
+      "actual": "COPY_LOCATION"
+    },
+    {
+      "id": "root.overlap_and_assignment.forward.constraints[0].target",
+      "status": "EXACT_MATCH",
+      "expected": "A1",
+      "actual": "A1"
+    },
+    {
+      "id": "root.overlap_and_assignment.forward.constraints[0].axes[0]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.overlap_and_assignment.forward.constraints[0].axes[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.overlap_and_assignment.forward.constraints[0].axes[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.overlap_and_assignment.forward.constraints[0].invert[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.overlap_and_assignment.forward.constraints[0].invert[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.overlap_and_assignment.forward.constraints[0].invert[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.overlap_and_assignment.forward.constraints[0].offset",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.overlap_and_assignment.forward.constraints[0].influence",
+      "status": "EXACT_MATCH",
+      "expected": 0.25,
+      "actual": 0.25,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.overlap_and_assignment.forward.constraints[0].mute",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.overlap_and_assignment.forward.constraints[0].owner_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.overlap_and_assignment.forward.constraints[0].target_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.overlap_and_assignment.forward.constraints[1].name",
+      "status": "EXACT_MATCH",
+      "expected": "Copy Location.001",
+      "actual": "Copy Location.001"
+    },
+    {
+      "id": "root.overlap_and_assignment.forward.constraints[1].type",
+      "status": "EXACT_MATCH",
+      "expected": "COPY_LOCATION",
+      "actual": "COPY_LOCATION"
+    },
+    {
+      "id": "root.overlap_and_assignment.forward.constraints[1].target",
+      "status": "EXACT_MATCH",
+      "expected": "A2",
+      "actual": "A2"
+    },
+    {
+      "id": "root.overlap_and_assignment.forward.constraints[1].axes[0]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.overlap_and_assignment.forward.constraints[1].axes[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.overlap_and_assignment.forward.constraints[1].axes[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.overlap_and_assignment.forward.constraints[1].invert[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.overlap_and_assignment.forward.constraints[1].invert[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.overlap_and_assignment.forward.constraints[1].invert[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.overlap_and_assignment.forward.constraints[1].offset",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.overlap_and_assignment.forward.constraints[1].influence",
+      "status": "EXACT_MATCH",
+      "expected": 0.5,
+      "actual": 0.5,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.overlap_and_assignment.forward.constraints[1].mute",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.overlap_and_assignment.forward.constraints[1].owner_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.overlap_and_assignment.forward.constraints[1].target_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.overlap_and_assignment.reverse.base[0]",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.overlap_and_assignment.reverse.base[1]",
+      "status": "EXACT_MATCH",
+      "expected": 2.0,
+      "actual": 2.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.overlap_and_assignment.reverse.base[2]",
+      "status": "EXACT_MATCH",
+      "expected": 3.0,
+      "actual": 3.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.overlap_and_assignment.reverse.world[0]",
+      "status": "EXACT_MATCH",
+      "expected": 0.25,
+      "actual": 0.25,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.overlap_and_assignment.reverse.world[1]",
+      "status": "EXACT_MATCH",
+      "expected": 2.0,
+      "actual": 2.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.overlap_and_assignment.reverse.world[2]",
+      "status": "EXACT_MATCH",
+      "expected": 3.0,
+      "actual": 3.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.overlap_and_assignment.reverse.constraints[0].name",
+      "status": "EXACT_MATCH",
+      "expected": "Copy Location.001",
+      "actual": "Copy Location.001"
+    },
+    {
+      "id": "root.overlap_and_assignment.reverse.constraints[0].type",
+      "status": "EXACT_MATCH",
+      "expected": "COPY_LOCATION",
+      "actual": "COPY_LOCATION"
+    },
+    {
+      "id": "root.overlap_and_assignment.reverse.constraints[0].target",
+      "status": "EXACT_MATCH",
+      "expected": "A2",
+      "actual": "A2"
+    },
+    {
+      "id": "root.overlap_and_assignment.reverse.constraints[0].axes[0]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.overlap_and_assignment.reverse.constraints[0].axes[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.overlap_and_assignment.reverse.constraints[0].axes[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.overlap_and_assignment.reverse.constraints[0].invert[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.overlap_and_assignment.reverse.constraints[0].invert[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.overlap_and_assignment.reverse.constraints[0].invert[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.overlap_and_assignment.reverse.constraints[0].offset",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.overlap_and_assignment.reverse.constraints[0].influence",
+      "status": "EXACT_MATCH",
+      "expected": 0.5,
+      "actual": 0.5,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.overlap_and_assignment.reverse.constraints[0].mute",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.overlap_and_assignment.reverse.constraints[0].owner_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.overlap_and_assignment.reverse.constraints[0].target_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.overlap_and_assignment.reverse.constraints[1].name",
+      "status": "EXACT_MATCH",
+      "expected": "Copy Location",
+      "actual": "Copy Location"
+    },
+    {
+      "id": "root.overlap_and_assignment.reverse.constraints[1].type",
+      "status": "EXACT_MATCH",
+      "expected": "COPY_LOCATION",
+      "actual": "COPY_LOCATION"
+    },
+    {
+      "id": "root.overlap_and_assignment.reverse.constraints[1].target",
+      "status": "EXACT_MATCH",
+      "expected": "A1",
+      "actual": "A1"
+    },
+    {
+      "id": "root.overlap_and_assignment.reverse.constraints[1].axes[0]",
+      "status": "EXACT_MATCH",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "root.overlap_and_assignment.reverse.constraints[1].axes[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.overlap_and_assignment.reverse.constraints[1].axes[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.overlap_and_assignment.reverse.constraints[1].invert[0]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.overlap_and_assignment.reverse.constraints[1].invert[1]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.overlap_and_assignment.reverse.constraints[1].invert[2]",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.overlap_and_assignment.reverse.constraints[1].offset",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.overlap_and_assignment.reverse.constraints[1].influence",
+      "status": "EXACT_MATCH",
+      "expected": 0.25,
+      "actual": 0.25,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.overlap_and_assignment.reverse.constraints[1].mute",
+      "status": "EXACT_MATCH",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "root.overlap_and_assignment.reverse.constraints[1].owner_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.overlap_and_assignment.reverse.constraints[1].target_space",
+      "status": "EXACT_MATCH",
+      "expected": "WORLD",
+      "actual": "WORLD"
+    },
+    {
+      "id": "root.overlap_and_assignment.self_replace.target",
+      "status": "EXACT_MATCH",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "id": "root.overlap_and_assignment.self_replace.error",
+      "status": "EXACT_MATCH",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "id": "root.overlap_and_assignment.clamp_low",
+      "status": "EXACT_MATCH",
+      "expected": 0.0,
+      "actual": 0.0,
+      "max_abs": 0.0
+    },
+    {
+      "id": "root.overlap_and_assignment.clamp_high",
+      "status": "EXACT_MATCH",
+      "expected": 1.0,
+      "actual": 1.0,
+      "max_abs": 0.0
+    }
+  ],
+  "excluded": [
+    {
+      "id": "root.lifecycle.default_none.constraints[0].is_valid",
+      "reference": false,
+      "reason": "Blender transient/stale flag; native reported target/actual evaluated matrix instead."
+    },
+    {
+      "id": "root.lifecycle.single.constraints[0].is_valid",
+      "reference": true,
+      "reason": "Blender transient/stale flag; native reported target/actual evaluated matrix instead."
+    },
+    {
+      "id": "root.lifecycle.stack.constraints[0].is_valid",
+      "reference": true,
+      "reason": "Blender transient/stale flag; native reported target/actual evaluated matrix instead."
+    },
+    {
+      "id": "root.lifecycle.stack.constraints[1].is_valid",
+      "reference": true,
+      "reason": "Blender transient/stale flag; native reported target/actual evaluated matrix instead."
+    },
+    {
+      "id": "root.lifecycle.mute_second.constraints[0].is_valid",
+      "reference": true,
+      "reason": "Blender transient/stale flag; native reported target/actual evaluated matrix instead."
+    },
+    {
+      "id": "root.lifecycle.mute_second.constraints[1].is_valid",
+      "reference": true,
+      "reason": "Blender transient/stale flag; native reported target/actual evaluated matrix instead."
+    },
+    {
+      "id": "root.lifecycle.duplicate_name.constraints[0].is_valid",
+      "reference": true,
+      "reason": "Blender transient/stale flag; native reported target/actual evaluated matrix instead."
+    },
+    {
+      "id": "root.lifecycle.duplicate_name.constraints[1].is_valid",
+      "reference": true,
+      "reason": "Blender transient/stale flag; native reported target/actual evaluated matrix instead."
+    },
+    {
+      "id": "root.lifecycle.moved.constraints[0].is_valid",
+      "reference": true,
+      "reason": "Blender transient/stale flag; native reported target/actual evaluated matrix instead."
+    },
+    {
+      "id": "root.lifecycle.moved.constraints[1].is_valid",
+      "reference": true,
+      "reason": "Blender transient/stale flag; native reported target/actual evaluated matrix instead."
+    },
+    {
+      "id": "root.lifecycle.duplicate.owner.constraints[0].is_valid",
+      "reference": true,
+      "reason": "Blender transient/stale flag; native reported target/actual evaluated matrix instead."
+    },
+    {
+      "id": "root.lifecycle.duplicate.owner.constraints[1].is_valid",
+      "reference": true,
+      "reason": "Blender transient/stale flag; native reported target/actual evaluated matrix instead."
+    },
+    {
+      "id": "root.lifecycle.duplicate.duplicate.constraints[0].is_valid",
+      "reference": true,
+      "reason": "Blender transient/stale flag; native reported target/actual evaluated matrix instead."
+    },
+    {
+      "id": "root.lifecycle.duplicate.duplicate.constraints[1].is_valid",
+      "reference": true,
+      "reason": "Blender transient/stale flag; native reported target/actual evaluated matrix instead."
+    },
+    {
+      "id": "root.lifecycle.separate_edit.owner.constraints[0].is_valid",
+      "reference": true,
+      "reason": "Blender transient/stale flag; native reported target/actual evaluated matrix instead."
+    },
+    {
+      "id": "root.lifecycle.separate_edit.owner.constraints[1].is_valid",
+      "reference": true,
+      "reason": "Blender transient/stale flag; native reported target/actual evaluated matrix instead."
+    },
+    {
+      "id": "root.lifecycle.separate_edit.duplicate.constraints[0].is_valid",
+      "reference": true,
+      "reason": "Blender transient/stale flag; native reported target/actual evaluated matrix instead."
+    },
+    {
+      "id": "root.lifecycle.separate_edit.duplicate.constraints[1].is_valid",
+      "reference": true,
+      "reason": "Blender transient/stale flag; native reported target/actual evaluated matrix instead."
+    },
+    {
+      "id": "root.lifecycle.target_move.owner.constraints[0].is_valid",
+      "reference": true,
+      "reason": "Blender transient/stale flag; native reported target/actual evaluated matrix instead."
+    },
+    {
+      "id": "root.lifecycle.target_move.owner.constraints[1].is_valid",
+      "reference": true,
+      "reason": "Blender transient/stale flag; native reported target/actual evaluated matrix instead."
+    },
+    {
+      "id": "root.lifecycle.target_move.duplicate.constraints[0].is_valid",
+      "reference": true,
+      "reason": "Blender transient/stale flag; native reported target/actual evaluated matrix instead."
+    },
+    {
+      "id": "root.lifecycle.target_move.duplicate.constraints[1].is_valid",
+      "reference": true,
+      "reason": "Blender transient/stale flag; native reported target/actual evaluated matrix instead."
+    },
+    {
+      "id": "root.lifecycle.reload.owner.constraints[0].is_valid",
+      "reference": true,
+      "reason": "Blender transient/stale flag; native reported target/actual evaluated matrix instead."
+    },
+    {
+      "id": "root.lifecycle.reload.owner.constraints[1].is_valid",
+      "reference": true,
+      "reason": "Blender transient/stale flag; native reported target/actual evaluated matrix instead."
+    },
+    {
+      "id": "root.lifecycle.reload.duplicate.constraints[0].is_valid",
+      "reference": true,
+      "reason": "Blender transient/stale flag; native reported target/actual evaluated matrix instead."
+    },
+    {
+      "id": "root.lifecycle.reload.duplicate.constraints[1].is_valid",
+      "reference": true,
+      "reason": "Blender transient/stale flag; native reported target/actual evaluated matrix instead."
+    },
+    {
+      "id": "root.lifecycle.delete_target.owner.constraints[0].is_valid",
+      "reference": true,
+      "reason": "Blender transient/stale flag; native reported target/actual evaluated matrix instead."
+    },
+    {
+      "id": "root.lifecycle.delete_target.owner.constraints[1].is_valid",
+      "reference": true,
+      "reason": "Blender transient/stale flag; native reported target/actual evaluated matrix instead."
+    },
+    {
+      "id": "root.lifecycle.delete_target.duplicate.constraints[0].is_valid",
+      "reference": true,
+      "reason": "Blender transient/stale flag; native reported target/actual evaluated matrix instead."
+    },
+    {
+      "id": "root.lifecycle.delete_target.duplicate.constraints[1].is_valid",
+      "reference": true,
+      "reason": "Blender transient/stale flag; native reported target/actual evaluated matrix instead."
+    },
+    {
+      "id": "root.lifecycle.remove_one.constraints[0].is_valid",
+      "reference": true,
+      "reason": "Blender transient/stale flag; native reported target/actual evaluated matrix instead."
+    },
+    {
+      "id": "root.lifecycle.join.active.constraints[0].is_valid",
+      "reference": false,
+      "reason": "Blender transient/stale flag; native reported target/actual evaluated matrix instead."
+    },
+    {
+      "id": "root.lifecycle.join.witness.constraints[0].is_valid",
+      "reference": true,
+      "reason": "Blender transient/stale flag; native reported target/actual evaluated matrix instead."
+    },
+    {
+      "id": "root.lifecycle.self_target.is_valid",
+      "reference": false,
+      "reason": "Blender transient/stale flag; native reported target/actual evaluated matrix instead."
+    },
+    {
+      "id": "root.overlap_and_assignment.forward.constraints[0].is_valid",
+      "reference": true,
+      "reason": "Blender transient/stale flag; native reported target/actual evaluated matrix instead."
+    },
+    {
+      "id": "root.overlap_and_assignment.forward.constraints[1].is_valid",
+      "reference": true,
+      "reason": "Blender transient/stale flag; native reported target/actual evaluated matrix instead."
+    },
+    {
+      "id": "root.overlap_and_assignment.reverse.constraints[0].is_valid",
+      "reference": true,
+      "reason": "Blender transient/stale flag; native reported target/actual evaluated matrix instead."
+    },
+    {
+      "id": "root.overlap_and_assignment.reverse.constraints[1].is_valid",
+      "reference": true,
+      "reason": "Blender transient/stale flag; native reported target/actual evaluated matrix instead."
+    }
+  ],
+  "counts": {
+    "EXACT_MATCH": 648,
+    "NUMERICAL_MATCH": 5,
+    "FAILED": 0
+  },
+  "passed": 653,
+  "failed": 0,
+  "atol": 3e-06,
+  "binary_sha256": "69541ce664eb2b782c08d9f5230097390490b0f42340c730ec720f2320aead12",
+  "hashes": {
+    "crates/aether_scene/src/object_constraints.rs": "1594fe8210e3ab1a48cb281e362a843f7f0337f91c9eaeac0ac1f13b47888f20",
+    "crates/aether_scene/src/lib.rs": "fe4b5306cffc6fb71619f25829ab480aa9fd141c69385a924532e0ed3aa7c6ae",
+    "crates/aether_scene/src/datablocks.rs": "2e8ea27ea768bb9199bd7da1166a1dc26ce9f58e77a0bb126fd430b3d286f72d",
+    "crates/aether_scene/src/frame.rs": "672c5676aa073c383ee4320632c5abb3ed529f86850f4c1bea6ea4be0cc042de",
+    "crates/aether_scene/src/frame_document.rs": "20e115359cd370bb1d6822a137258b6fd9e6c92e40798ce806297d0e69023e93",
+    "crates/aether_scene/src/join.rs": "5607a2392b43cb02cb950de74c5f90a982c1f35e30de45b448535a84c0de9a48",
+    "crates/aether_scene/src/persistence.rs": "2b4929177be3a57b63f68734500244ef78e13f9db07d39e2e61ea0c8e094ba0e",
+    "crates/aether_scene/examples/codex_w2_object_constraints.rs": "bdd92756d260fa99b885e351d16513c8fed8839ec860e51522f1c8b2b30afc03",
+    "crates/aether_scene/tests/codex_w2_datablocks.rs": "effdd78606c625435524622a077657369d3e9285bcedbdf8e53d1c23c4846475",
+    "tests/differential/verify_codex_w2_core_constraints.py": "70f12946364660f3f4799375eddb580372020c89c171e3d26ef57477c4678e9e",
+    "target/codex_w2_core/debug/examples/codex_w2_object_constraints.exe": "69541ce664eb2b782c08d9f5230097390490b0f42340c730ec720f2320aead12"
+  },
+  "scope": "actual pinned Blender COPY_LOCATION WORLD lifecycle and overlap/assignment, native canonical Scene record/graph and AETHER JSON reload vs actual Blender .blend reopen; no other types or constrained join geometry claimed; actual MCP A6 pending",
+  "max_abs": 1.1920928955078125e-07
+}

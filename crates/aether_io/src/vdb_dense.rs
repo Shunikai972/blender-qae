@@ -606,6 +606,8 @@ mod gpu_stream;
 pub use gpu_stream::{SparseAffineStream,SparseStreamBudget,SparseStreamStats,SparseTileRef,SparseLeafRef};
 #[path = "codex_volumes/manta_cache.rs"]
 pub mod manta_cache;
+#[path = "codex_volumes/bphys_cache.rs"]
+pub mod bphys_cache;
 #[path = "codex_volumes/sparse_io.rs"]
 mod sparse_io;
 pub use sparse_io::{SparseArchiveGrid, SparseEncoding, FrustumTransform, SparseGridInstance, write_sparse_archive, write_sparse_archive_with_instances,write_sparse_archive_with_points};

@@ -1,0 +1,58 @@
+{
+  "wave": 214,
+  "blender_version": "5.2.2 LTS",
+  "passed": 6,
+  "total": 6,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "pointdata_count_and_bounds_match_blender",
+      "passed": true,
+      "count": 644,
+      "bmin_err": 0.049954000000000054,
+      "bmax_err": 0.05566599999999999,
+      "gpu_bytes": 10304
+    },
+    {
+      "name": "pointdata_gpu_spheres_visible",
+      "passed": true,
+      "hit1": 835,
+      "mean1": [
+        0.30489334,
+        0.12476054,
+        0.47135532
+      ]
+    },
+    {
+      "name": "pointdata_frame2_velocity_color_ramp",
+      "passed": true,
+      "max_speed1": 0.87284005,
+      "max_speed2": 1.7456803,
+      "red_shift": 0.30508046
+    },
+    {
+      "name": "pointdata_bvh_sun_shadow_blocks_light",
+      "passed": true,
+      "lit_mean": [
+        0.30489334,
+        0.12476054,
+        0.47135532
+      ],
+      "shadow_mean": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "pointdata_depth_composite_fg_and_bg",
+      "passed": true,
+      "fg_err": 0,
+      "bg_leak_err": 0
+    },
+    {
+      "name": "pointdata_budget_and_buffer_rejects",
+      "passed": true
+    }
+  ]
+}

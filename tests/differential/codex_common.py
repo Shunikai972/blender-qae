@@ -12,11 +12,12 @@ def blender(directory, body):
     script.write_text(f"""import bpy, json, pathlib
 assert bpy.app.version == (5,2,2) and bpy.app.build_hash.decode() == '{HASH}'
 D=pathlib.Path(__file__).parent
+bpy.context.scene.cycles.use_adaptive_sampling=False
 out={{}}
 {body}
 (D/'reference.json').write_text(json.dumps(out,allow_nan=False))
 """, encoding="utf8")
-    subprocess.run([BLENDER, "--background", "--factory-startup", "--python", script],env=dict(os.environ,TEMP=str(directory),TMP=str(directory)),cwd=ROOT,check=True)
+    subprocess.run([BLENDER, "--background", "--factory-startup", "--python-exit-code", "1", "--python", script],env=dict(os.environ,TEMP=str(directory),TMP=str(directory)),cwd=ROOT,check=True)
     return json.loads(result.read_text())
 
 def native(crate, example, *args):

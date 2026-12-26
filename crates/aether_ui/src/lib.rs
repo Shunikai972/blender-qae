@@ -3,6 +3,7 @@
 //! Serves a self-contained web panel displaying real-time scene objects, topology stats,
 //! semantic relations, project memory, modification log, provenance, and live API calls.
 
+mod codex_editor;
 pub mod bitmap_font;
 pub mod font_metrics;
 pub use bitmap_font::{draw_text_rgba8, measure_text_px, GLYPH_H, GLYPH_W};
@@ -201,7 +202,7 @@ pub fn handle_interactive_mutation(engine: &mut AetherEngine, path: &str) -> Opt
         }
         let name = engine.scene.objects.values().nth(idx)?.name.clone();
         let cur = engine.scene.objects.values().nth(idx)?.transform.location;
-        let _ = engine.call_tool("transaction.begin", &json!({ "label": format!("ui.move:{name}") }));
+        engine.call_tool("transaction.begin", &json!({ "label": format!("ui.move:{name}") })).ok()?;
         let res = engine.call_tool("mesh.transform", &json!({ "name": name, "location": [cur[0] + dx, cur[1] + dy, cur[2] + dz] }));
         if res.is_ok() {
             let _ = engine.call_tool("transaction.commit", &json!({}));
@@ -220,7 +221,7 @@ pub fn handle_interactive_mutation(engine: &mut AetherEngine, path: &str) -> Opt
         let clean: String = raw_name.chars().filter(|c| c.is_ascii_alphanumeric() || *c == '_' || *c == '-').take(32).collect();
         if clean.is_empty() { return None; }
         let idx = engine.scene.objects.len();
-        let _ = engine.call_tool("transaction.begin", &json!({ "label": format!("ui.create:{clean}") }));
+        engine.call_tool("transaction.begin", &json!({ "label": format!("ui.create:{clean}") })).ok()?;
         let res = engine.call_tool("mesh.create", &json!({ "name": format!("{clean}_{idx}"), "size": size, "location": [idx as f64 * 1.5, 0.0, 0.0] }));
         if res.is_ok() {
             let _ = engine.call_tool("transaction.commit", &json!({}));
@@ -243,7 +244,10 @@ pub fn serve_supervision_interactive(engine: &mut AetherEngine, addr: &str) -> R
         return Err(AetherError::InvalidInput("Supervision UI refuses non-localhost bind by default.".into()));
     }
     let listener = TcpListener::bind(addr).map_err(|e| AetherError::IoError(e.to_string()))?;
-    eprintln!("[aether-ui] Interactive supervision panel listening on http://{addr}/");
+    let bound=listener.local_addr().map_err(|e|AetherError::IoError(e.to_string()))?;
+    eprintln!("[aether-ui] Interactive supervision panel listening on http://{bound}/");
+    // Monotonic per listener, unlike scene.revision which is restored by undo/load.
+    let mut view_token=0u64;
     #[cfg(feature="vulkan")]
     let mut viewport = if engine.scene.objects.is_empty(){None}else{
         let meshes:Vec<_>=engine.scene.objects.values().map(|o|o.evaluate_world_mesh().0).collect();
@@ -260,11 +264,41 @@ pub fn serve_supervision_interactive(engine: &mut AetherEngine, addr: &str) -> R
         let mut req_line = String::new();
         if reader.read_line(&mut req_line).is_err() { continue; }
         let path = req_line.split_whitespace().nth(1).unwrap_or("/");
-        if path.starts_with("/api/move/") || path.starts_with("/api/create/") || path == "/api/undo" {
+        if path=="/api/editor" || path.starts_with("/api/edit/") || path.starts_with("/api/move/") || path.starts_with("/api/create/") || path=="/api/undo" {
             let mut s = stream;
-            if let Some(txt) = handle_interactive_mutation(engine, path) {
+            let raw=path.strip_prefix("/api/edit/");
+            let checked=raw.and_then(|s|s.strip_prefix("at/")).map(|s|s.split_once('/'));
+            let stale=checked.is_some_and(|inner|inner.and_then(|(v,_)|v.parse::<u64>().ok())!=Some(view_token));
+            let command=match checked {Some(Some((_,cmd)))=>Some(cmd),_=>raw};
+            let reply=if path=="/api/editor" {
+                let mut state=codex_editor::state(engine);
+                state["view_token"]=json!(view_token.to_string());
+                Some(state.to_string())
+            } else {
+                // Require a custom header for edits. Never accept cross-origin form submissions.
+                let mut allowed=false;
+                if req_line.starts_with("POST ") {
+                    for line in reader.lines().take(64).map_while(Result::ok) {
+                        if line.is_empty(){break}
+                        if line.eq_ignore_ascii_case("X-Aether-Edit: 1"){allowed=true;}
+                    }
+                }
+                if !allowed {None}
+                else if stale {Some(json!({"ok":false,"stale":true,"error":"La scène a changé. Sélection actualisée ; vérifiez-la avant de réessayer."}).to_string())}
+                else if let Some(cmd)=command {
+                    Some(match codex_editor::run(engine,cmd){
+                        Ok(v)=>json!({"ok":true,"result":v}),
+                        Err(err)=>json!({"ok":false,"error":err.to_string()})
+                    }.to_string())
+                } else {handle_interactive_mutation(engine,path)}
+            };
+            if let Some(txt) = reply {
+                let changed=path!="/api/editor" && !matches!(command,Some("save"|"validate"))
+                    && serde_json::from_str::<serde_json::Value>(&txt).is_ok_and(|v|v["ok"]==true);
+                if changed { view_token=view_token.wrapping_add(1); }
                 #[cfg(feature="vulkan")]
-                if !engine.scene.objects.is_empty() {
+                if changed {
+                    if engine.scene.objects.is_empty(){viewport=None;} else {
                     let meshes: Vec<_> = engine.scene.objects.values().map(|o| o.evaluate_world_mesh().0).collect();
                     if let Some(vp) = viewport.as_mut() {
                         let _ = vp.upload_meshes(&meshes);
@@ -272,13 +306,14 @@ pub fn serve_supervision_interactive(engine: &mut AetherEngine, addr: &str) -> R
                         viewport = Some(vp);
                     }
                 }
+                }
                 let _ = write!(s, "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nCache-Control: no-store\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{txt}", txt.len());
             } else {
                 let _ = s.write_all(b"HTTP/1.1 400 Bad Request\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
             }
             continue;
         }
-        handle_req_path(engine, stream, path, #[cfg(feature="vulkan")] viewport.as_mut());
+        handle_req_path(engine, stream, path, true, #[cfg(feature="vulkan")] viewport.as_mut());
     }
     Ok(())
 }
@@ -292,10 +327,10 @@ fn handle_req(engine: &AetherEngine, stream: TcpStream,
     let mut req_line = String::new();
     if reader.read_line(&mut req_line).is_err() { return; }
     let path = req_line.split_whitespace().nth(1).unwrap_or("/");
-    handle_req_path(engine, stream, path, #[cfg(feature="vulkan")] viewport);
+    handle_req_path(engine, stream, path, false, #[cfg(feature="vulkan")] viewport);
 }
 
-fn handle_req_path(engine: &AetherEngine, mut stream: TcpStream, path: &str,
+fn handle_req_path(engine: &AetherEngine, mut stream: TcpStream, path: &str, interactive:bool,
     #[cfg(feature="vulkan")] mut viewport: Option<&mut VulkanViewport>) {
     #[cfg(feature="vulkan")]
     if path.starts_with("/api/view/") {
@@ -386,6 +421,9 @@ fn handle_req_path(engine: &AetherEngine, mut stream: TcpStream, path: &str,
             #[cfg(feature="vulkan")]
             let html=if viewport.is_some(){
                 html.replacen("<div class=\"grid\">",concat!(include_str!("viewport.html"),"<div class=\"grid\">"),1)
+            }else{html};
+            let html=if interactive {
+                html.replacen("<div class=\"grid\">",concat!(include_str!("codex_editor.html"),"<div class=\"grid\">"),1)
             }else{html};
             ("text/html; charset=utf-8",html)
         },
